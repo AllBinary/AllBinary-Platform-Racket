@@ -19,6 +19,7 @@
   "./VectorAnimation.rkt")
 (lazy-require ["../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./VectorAnimation.rkt"))
 
 (define ColorLessVectorAnimation%
   (class VectorAnimation%
@@ -29,11 +30,14 @@
         (send this jm_paintVectors_3 _graphics _x _y))))))
 (define (ColorLessVectorAnimation.jclassValue) ColorLessVectorAnimation%)
 
-(define (ColorLessVectorAnimation.jnew_2 _currentPoints _animationBehavior)
-  (define this (new ColorLessVectorAnimation% [jclass "ColorLessVectorAnimation"]))
+(define (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
+  (VectorAnimation.jinit_3 this _currentPoints (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _animationBehavior)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ColorLessVectorAnimation.jnew_2 _currentPoints _animationBehavior)
+  (define this (new ColorLessVectorAnimation% [jclass "ColorLessVectorAnimation"]))
+  (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
   this)
 
 

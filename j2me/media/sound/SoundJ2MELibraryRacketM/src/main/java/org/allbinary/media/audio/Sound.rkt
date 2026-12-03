@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["./NoPlayer.rkt" (NoPlayer.jstatic_NO_PLAYER)])
 (provide (all-defined-out))
+(provide (all-from-out "./SoundInterface.rkt"))
 
 (define Sound%
   (class JObject%
@@ -56,13 +57,15 @@
             (send (get-field f_player this) jm_start_0)))))))
 (define (Sound.jclassValue) Sound%)
 
-(define (Sound.jnew_1 _resource)
-  (define this (new Sound% [jclass "Sound"]))
+(define (Sound.jinit_1 this _resource)
     
     (set-field! f_player this (NoPlayer.jstatic_NO_PLAYER))
     (let ()
       (let/ec jreturn
-        (set-field! f_resource this _resource)))
+        (set-field! f_resource this _resource))))
+(define (Sound.jnew_1 _resource)
+  (define this (new Sound% [jclass "Sound"]))
+  (Sound.jinit_1 this _resource)
   this)
 
 

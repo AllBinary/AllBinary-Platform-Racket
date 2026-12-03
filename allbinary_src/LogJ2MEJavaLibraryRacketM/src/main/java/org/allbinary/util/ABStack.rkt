@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABStack.jclassValue) ABStack%)
 
+(define (ABStack.jinit_0 this)
+  (void))
 (define (ABStack.jnew_0)
   (define this (new ABStack% [jclass "ABStack"]))
+  (ABStack.jinit_0 this)
   this)
 
 

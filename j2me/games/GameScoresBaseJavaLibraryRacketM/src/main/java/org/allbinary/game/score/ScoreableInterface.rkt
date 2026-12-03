@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "removePoints")))))
 (define (ScoreableInterface.jclassValue) ScoreableInterface%)
 
+(define (ScoreableInterface.jinit_0 this)
+  (void))
 (define (ScoreableInterface.jnew_0)
   (define this (new ScoreableInterface% [jclass "ScoreableInterface"]))
+  (ScoreableInterface.jinit_0 this)
   this)
 
 

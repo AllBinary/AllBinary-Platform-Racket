@@ -19,6 +19,7 @@
   "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt")
 (lazy-require ["./HealLayer.rkt" (HealLayer.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt"))
 
 (define HealLayerFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (HealLayer.jnew_0)))))))
 (define (HealLayerFactory.jclassValue) HealLayerFactory%)
 
+(define (HealLayerFactory.jinit_0 this)
+  (void))
 (define (HealLayerFactory.jnew_0)
   (define this (new HealLayerFactory% [jclass "HealLayerFactory"]))
+  (HealLayerFactory.jinit_0 this)
   this)
 
 

@@ -53,7 +53,7 @@
     (define/public (jm_readAsString_1 _fileName)
     (let ([_bytes JR.null])
       (let/ec jreturn
-        (set! _bytes (JR.newArray 0 1000000))
+        (set! _bytes (JR.newTypedArray #\B 0 1000000))
         (jreturn (send this jm_readAsString_2 _fileName _bytes)))))
     (define/public (jm_readAsString_2 _fileName _bytes)
     (let ([_closeable JR.null][_idFile JR.null][_size JR.null])
@@ -89,10 +89,13 @@
   AbFileSystem.jcell_instance)
 (define (AbFileSystem.jsetstatic_instance value) (set! AbFileSystem.jcell_instance value))
 
-(define (AbFileSystem.jnew_0)
-  (define this (new AbFileSystem% [jclass "AbFileSystem"]))
+(define (AbFileSystem.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
+(define (AbFileSystem.jnew_0)
+  (define this (new AbFileSystem% [jclass "AbFileSystem"]))
+  (AbFileSystem.jinit_0 this)
   this)
 
 (define (AbFileSystem.jm_getInstance_0)

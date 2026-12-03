@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define BasicRandomAI%
   (class BasicAI%
@@ -46,7 +47,7 @@
                 (begin
                 (set! _likelyhoodIntegerArray (send (get-field f_inputProbability this) jm_getLikelyhoodIntegerArray_0))
                 (set-field! f_i_random this (send (get-field f_myRandomFactory this) jm_getAbsoluteNextInt_1 (send (get-field f_inputProbability this) jm_getMax_0)))
-                (set! _size (vector-length (get-field f_keyArray this)))
+                (set! _size (JR.length (get-field f_keyArray this)))
                 (set! _likelyhoodIntegerKeyArray JR.null)
                 (begin
                     (set! _index 0)
@@ -54,7 +55,7 @@
                         (let/ec jcontinue
                     (set! _key (vector-ref (get-field f_keyArray this) _index))
                     (set! _likelyhoodIntegerKeyArray (vector-ref _likelyhoodIntegerArray _key))
-                    (when (and (>= (vector-length _likelyhoodIntegerArray) _key) (not (JR.null? (vector-ref _likelyhoodIntegerKeyArray 0))))
+                    (when (and (>= (JR.length _likelyhoodIntegerArray) _key) (not (JR.null? (vector-ref _likelyhoodIntegerKeyArray 0))))
                         (begin
                         (when (and (>= (get-field f_i_random this) (JR.className (vector-ref _likelyhoodIntegerKeyArray 0))) (< (get-field f_i_random this) (JR.className (vector-ref _likelyhoodIntegerKeyArray 1))))
                             (begin
@@ -64,18 +65,21 @@
             (send (get-field f_visitor this) jm_visit_1 this))))))))
 (define (BasicRandomAI.jclassValue) BasicRandomAI%)
 
-(define (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)
-  (define this (new BasicRandomAI% [jclass "BasicRandomAI"]))
+(define (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_i_random this 0)
     
     
-    (set-field! f_keyArray this (vector (Canvas.jstatic_UP) (Canvas.jstatic_DOWN) (Canvas.jstatic_LEFT) (Canvas.jstatic_RIGHT) (Canvas.jstatic_KEY_NUM1) (Canvas.jstatic_KEY_NUM7) (Canvas.jstatic_KEY_NUM9)))
+    (set-field! f_keyArray this (JR.typedArray #\I (vector (Canvas.jstatic_UP) (Canvas.jstatic_DOWN) (Canvas.jstatic_LEFT) (Canvas.jstatic_RIGHT) (Canvas.jstatic_KEY_NUM1) (Canvas.jstatic_KEY_NUM7) (Canvas.jstatic_KEY_NUM9))))
     (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_inputProbability this _inputProbability)
-        (set-field! f_visitor this _visitor)))
+        (set-field! f_visitor this _visitor))))
+(define (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)
+  (define this (new BasicRandomAI% [jclass "BasicRandomAI"]))
+  (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
   this)
 
 

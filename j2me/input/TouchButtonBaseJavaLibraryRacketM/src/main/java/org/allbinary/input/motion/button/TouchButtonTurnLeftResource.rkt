@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./TouchButtonResource.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResource.rkt"))
 
 (define TouchButtonTurnLeftResource%
   (class TouchButtonResource%
@@ -30,11 +31,14 @@
   TouchButtonTurnLeftResource.jcell_instance)
 (define (TouchButtonTurnLeftResource.jsetstatic_instance value) (set! TouchButtonTurnLeftResource.jcell_instance value))
 
-(define (TouchButtonTurnLeftResource.jnew_0)
-  (define this (new TouchButtonTurnLeftResource% [jclass "TouchButtonTurnLeftResource"]))
+(define (TouchButtonTurnLeftResource.jinit_0 this)
+  (TouchButtonResource.jinit_2 this "/touch_button_turn_left_arrow_64_by_64.png" "/touch_button_turn_left_arrow_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonTurnLeftResource.jnew_0)
+  (define this (new TouchButtonTurnLeftResource% [jclass "TouchButtonTurnLeftResource"]))
+  (TouchButtonTurnLeftResource.jinit_0 this)
   this)
 
 (define (TouchButtonTurnLeftResource.jm_getInstance_0)

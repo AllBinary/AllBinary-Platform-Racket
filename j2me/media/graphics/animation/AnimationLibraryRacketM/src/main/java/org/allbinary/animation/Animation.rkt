@@ -21,6 +21,8 @@
 (lazy-require ["../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/graphics/color/BasicColorSetUtil.rkt" (BasicColorSetUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.rkt"))
 
 (define Animation%
   (class JObject%
@@ -103,8 +105,7 @@
         (jreturn 0))))))
 (define (Animation.jclassValue) Animation%)
 
-(define (Animation.jnew_0)
-  (define this (new Animation% [jclass "Animation"]))
+(define (Animation.jinit_0 this)
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
@@ -112,7 +113,10 @@
     
     
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (Animation.jnew_0)
+  (define this (new Animation% [jclass "Animation"]))
+  (Animation.jinit_0 this)
   this)
 
 

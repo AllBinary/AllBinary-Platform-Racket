@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_defaultStringWidth_2)])
 (lazy-require ["../../../../../../../../org/allbinary/logic/math/PrimitiveLongSingleton.rkt" (PrimitiveLongSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
 
 (define TimeHudWidget%
   (class BasicHud%
@@ -55,13 +56,13 @@
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintDX_8 _graphics (get-field f_TIME_CHAR_ARRAY this) 0 (vector-length (get-field f_TIME_CHAR_ARRAY this)) (get-field f_string this) 0 (get-field f_totalDigits this) (get-field f_offset this)))))))
+        (super jm_paintDX_8 _graphics (get-field f_TIME_CHAR_ARRAY this) 0 (JR.length (get-field f_TIME_CHAR_ARRAY this)) (get-field f_string this) 0 (get-field f_totalDigits this) (get-field f_offset this)))))))
 (define (TimeHudWidget.jclassValue) TimeHudWidget%)
 
-(define (TimeHudWidget.jnew_5 _location _direction _bufferZone _basicColor _timer)
-  (define this (new TimeHudWidget% [jclass "TimeHudWidget"]))
+(define (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
+  (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_TIME_STRING this "Time ")
-    (set-field! f_TIME_CHAR_ARRAY this (vector (char->integer #\T) (char->integer #\i) (char->integer #\m) (char->integer #\e) 32))
+    (set-field! f_TIME_CHAR_ARRAY this (JR.typedArray #\C (vector (char->integer #\T) (char->integer #\i) (char->integer #\m) (char->integer #\e) 32)))
     
     (set-field! f_string this (get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
     (set-field! f_totalDigits this 1)
@@ -71,7 +72,10 @@
         (void)
         (set-field! f_timer this _timer)
         (send this jm_set_0)
-        (set-field! f_updateMaxHeight this 14)))
+        (set-field! f_updateMaxHeight this 14))))
+(define (TimeHudWidget.jnew_5 _location _direction _bufferZone _basicColor _timer)
+  (define this (new TimeHudWidget% [jclass "TimeHudWidget"]))
+  (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
   this)
 
 (define (TimeHudWidget.jm_getInstance_4 _location _direction _basicColor _timer)

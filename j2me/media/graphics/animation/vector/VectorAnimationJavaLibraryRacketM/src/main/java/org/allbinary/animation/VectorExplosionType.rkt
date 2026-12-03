@@ -23,8 +23,11 @@
     (super-new)))
 (define (VectorExplosionType.jclassValue) VectorExplosionType%)
 
+(define (VectorExplosionType.jinit_0 this)
+  (void))
 (define (VectorExplosionType.jnew_0)
   (define this (new VectorExplosionType% [jclass "VectorExplosionType"]))
+  (VectorExplosionType.jinit_0 this)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/thread/ABRunnable.rkt"))
 
 (define DemoGameStartupRunnable%
   (class ABRunnable%
@@ -50,13 +51,16 @@
   DemoGameStartupRunnable.jcell_TYPE)
 (define (DemoGameStartupRunnable.jsetstatic_TYPE value) (set! DemoGameStartupRunnable.jcell_TYPE value))
 
-(define (DemoGameStartupRunnable.jnew_1 _demoCanvas)
-  (define this (new DemoGameStartupRunnable% [jclass "DemoGameStartupRunnable"]))
+(define (DemoGameStartupRunnable.jinit_1 this _demoCanvas)
+  (ABRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_demoCanvas this _demoCanvas)))
+        (set-field! f_demoCanvas this _demoCanvas))))
+(define (DemoGameStartupRunnable.jnew_1 _demoCanvas)
+  (define this (new DemoGameStartupRunnable% [jclass "DemoGameStartupRunnable"]))
+  (DemoGameStartupRunnable.jinit_1 this _demoCanvas)
   this)
 
 

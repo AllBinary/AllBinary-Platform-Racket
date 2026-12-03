@@ -34,8 +34,11 @@
   ModelViewProjection.jcell_instance)
 (define (ModelViewProjection.jsetstatic_instance value) (set! ModelViewProjection.jcell_instance value))
 
+(define (ModelViewProjection.jinit_0 this)
+  (void))
 (define (ModelViewProjection.jnew_0)
   (define this (new ModelViewProjection% [jclass "ModelViewProjection"]))
+  (ModelViewProjection.jinit_0 this)
   this)
 
 (define (ModelViewProjection.jm_getInstance_0)

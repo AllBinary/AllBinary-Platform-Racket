@@ -39,8 +39,11 @@
         (jreturn 0))))))
 (define (ShakeAnimationListener.jclassValue) ShakeAnimationListener%)
 
+(define (ShakeAnimationListener.jinit_0 this)
+  (void))
 (define (ShakeAnimationListener.jnew_0)
   (define this (new ShakeAnimationListener% [jclass "ShakeAnimationListener"]))
+  (ShakeAnimationListener.jinit_0 this)
   this)
 
 

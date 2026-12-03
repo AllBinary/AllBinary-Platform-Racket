@@ -56,11 +56,14 @@
         (set-field! f_range this _range))))))
 (define (SimpleWeaponProperties.jclassValue) SimpleWeaponProperties%)
 
+(define (SimpleWeaponProperties.jinit_0 this)
+    
+    
+    
+  (void))
 (define (SimpleWeaponProperties.jnew_0)
   (define this (new SimpleWeaponProperties% [jclass "SimpleWeaponProperties"]))
-    
-    
-    
+  (SimpleWeaponProperties.jinit_0 this)
   this)
 
 

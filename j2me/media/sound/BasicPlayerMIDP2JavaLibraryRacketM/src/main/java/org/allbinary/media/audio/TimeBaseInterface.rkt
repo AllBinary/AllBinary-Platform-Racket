@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "setTimeBase")))))
 (define (TimeBaseInterface.jclassValue) TimeBaseInterface%)
 
+(define (TimeBaseInterface.jinit_0 this)
+  (void))
 (define (TimeBaseInterface.jnew_0)
   (define this (new TimeBaseInterface% [jclass "TimeBaseInterface"]))
+  (TimeBaseInterface.jinit_0 this)
   this)
 
 

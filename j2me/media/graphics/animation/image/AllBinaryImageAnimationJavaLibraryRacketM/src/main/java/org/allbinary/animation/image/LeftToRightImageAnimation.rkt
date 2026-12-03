@@ -20,6 +20,7 @@
 (lazy-require ["../../../../javax/microedition/lcdui/game/Sprite.rkt" (Sprite.jstatic_TRANS_NONE)])
 (lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageSegmentAnimation.rkt"))
 
 (define LeftToRightImageAnimation%
   (class ImageSegmentAnimation%
@@ -58,8 +59,8 @@
         (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (send this jm_getStartX_0) (send this jm_getStartY_0) (get-field f_currentWidth this) (send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) _x _y (get-field f_anchor this)))))))
 (define (LeftToRightImageAnimation.jclassValue) LeftToRightImageAnimation%)
 
-(define (LeftToRightImageAnimation.jnew_3 _image _sequenceArray _animationBehavior)
-  (define this (new LeftToRightImageAnimation% [jclass "LeftToRightImageAnimation"]))
+(define (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
+  (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
@@ -68,7 +69,10 @@
         (set-field! f_currentWidth this 0)
         (when (eq? (vector-ref (send this jm_getSequence_0) 0) (JR.i32 (- 1)))
             (begin
-            (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1)))))))
+            (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))))
+(define (LeftToRightImageAnimation.jnew_3 _image _sequenceArray _animationBehavior)
+  (define this (new LeftToRightImageAnimation% [jclass "LeftToRightImageAnimation"]))
+  (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   this)
 
 

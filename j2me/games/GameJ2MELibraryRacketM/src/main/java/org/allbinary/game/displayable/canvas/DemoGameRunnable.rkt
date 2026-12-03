@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameRunnable.rkt"))
 
 (define DemoGameRunnable%
   (class GameRunnable%
@@ -42,14 +43,17 @@
         (send (get-field f_demoCanvas this) jm_processLoopSleep_0))))))
 (define (DemoGameRunnable.jclassValue) DemoGameRunnable%)
 
-(define (DemoGameRunnable.jnew_1 _demoCanvas)
-  (define this (new DemoGameRunnable% [jclass "DemoGameRunnable"]))
+(define (DemoGameRunnable.jinit_1 this _demoCanvas)
+  (GameRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_demoCanvas this _demoCanvas)))
+        (set-field! f_demoCanvas this _demoCanvas))))
+(define (DemoGameRunnable.jnew_1 _demoCanvas)
+  (define this (new DemoGameRunnable% [jclass "DemoGameRunnable"]))
+  (DemoGameRunnable.jinit_1 this _demoCanvas)
   this)
 
 

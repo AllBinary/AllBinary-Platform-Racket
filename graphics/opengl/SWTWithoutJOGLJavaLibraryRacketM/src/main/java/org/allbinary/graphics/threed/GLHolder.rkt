@@ -33,11 +33,13 @@
       (let/ec jreturn (void))))))
 (define (GLHolder.jclassValue) GLHolder%)
 
-(define (GLHolder.jnew_0)
-  (define this (new GLHolder% [jclass "GLHolder"]))
+(define (GLHolder.jinit_0 this)
     (set-field! f_isCreated this #t)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GLHolder.jnew_0)
+  (define this (new GLHolder% [jclass "GLHolder"]))
+  (GLHolder.jinit_0 this)
   this)
 
 

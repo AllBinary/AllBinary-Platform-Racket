@@ -54,11 +54,11 @@
     (define/public (jm_shuffle_1 _intArray)
     (let ()
       (let/ec jreturn
-        (send this jm_shuffleTotal_2 _intArray (JR.i32 (* (vector-length _intArray) 7))))))
+        (send this jm_shuffleTotal_2 _intArray (JR.i32 (* (JR.length _intArray) 7))))))
     (define/public (jm_shuffleTotal_2 _intArray _shuffleTotal)
     (let ([_size JR.null][_randomIndex JR.null][_randomIndex2 JR.null][_value JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length _intArray))
+        (set! _size (JR.length _intArray))
         (set! _randomIndex 0)
         (set! _randomIndex2 0)
         (set! _value 0)
@@ -75,11 +75,11 @@
     (define/public (jm_shuffle2_2 _intArray _intArray2)
     (let ()
       (let/ec jreturn
-        (send this jm_shuffle2Total_3 _intArray _intArray2 (JR.i32 (* (vector-length _intArray) 7))))))
+        (send this jm_shuffle2Total_3 _intArray _intArray2 (JR.i32 (* (JR.length _intArray) 7))))))
     (define/public (jm_shuffle2Total_3 _intArray _intArray2 _shuffleTotal)
     (let ([_size JR.null][_randomIndex JR.null][_randomIndex2 JR.null][_value JR.null][_value2 JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length _intArray))
+        (set! _size (JR.length _intArray))
         (set! _randomIndex 0)
         (set! _randomIndex2 0)
         (set! _value 0)
@@ -105,13 +105,15 @@
   MyRandomFactory.jcell_instance)
 (define (MyRandomFactory.jsetstatic_instance value) (set! MyRandomFactory.jcell_instance value))
 
-(define (MyRandomFactory.jnew_0)
-  (define this (new MyRandomFactory% [jclass "MyRandomFactory"]))
+(define (MyRandomFactory.jinit_0 this)
     (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_rand this (Random.jnew_1 (JR.currentTimeMillis)))))
+        (set-field! f_rand this (Random.jnew_1 (JR.currentTimeMillis))))))
+(define (MyRandomFactory.jnew_0)
+  (define this (new MyRandomFactory% [jclass "MyRandomFactory"]))
+  (MyRandomFactory.jinit_0 this)
   this)
 
 (define (MyRandomFactory.jm_getInstance_0)
@@ -134,9 +136,9 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (JR.println (send _stringBuilder jm_toString_0))
         (send _stringBuilder jm_delete_2 0 (send _stringBuilder jm_length_0))
-        (set! _intArray (JR.newArray 0 52))
-        (set! _intArray2 (JR.newArray 0 52))
-        (set! _size (vector-length _intArray))
+        (set! _intArray (JR.newTypedArray #\I 0 52))
+        (set! _intArray2 (JR.newTypedArray #\I 0 52))
+        (set! _size (JR.length _intArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)

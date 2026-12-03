@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/image/ImageCacheFactory.rkt" (ImageCacheFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.rkt"))
 
 (define TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%
   (class BaseResourceAnimationInterfaceFactoryInterfaceFactory%
@@ -57,11 +58,14 @@
             (jreturn #f))))))))
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
 
-(define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew_1 _name)
-  (define this (new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory"]))
+(define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
+  (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew_1 _name)
+  (define this (new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory"]))
+  (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
   this)
 
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jm_createFactory_0)

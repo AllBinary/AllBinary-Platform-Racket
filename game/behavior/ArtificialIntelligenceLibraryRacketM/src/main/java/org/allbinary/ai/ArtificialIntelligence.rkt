@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ArtificialIntelligenceInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ArtificialIntelligenceInterface.rkt"))
 
 (define ArtificialIntelligence%
   (class JObject%
@@ -43,10 +44,12 @@
   ArtificialIntelligence.jcell_instance)
 (define (ArtificialIntelligence.jsetstatic_instance value) (set! ArtificialIntelligence.jcell_instance value))
 
+(define (ArtificialIntelligence.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ArtificialIntelligence.jnew_0)
   (define this (new ArtificialIntelligence% [jclass "ArtificialIntelligence"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ArtificialIntelligence.jinit_0 this)
   this)
 
 (define (ArtificialIntelligence.jm_getInstance_0)

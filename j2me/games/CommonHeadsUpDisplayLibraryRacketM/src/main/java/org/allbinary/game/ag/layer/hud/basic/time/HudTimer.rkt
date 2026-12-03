@@ -78,8 +78,7 @@
         (jreturn (get-field f_totalDigits this)))))))
 (define (HudTimer.jclassValue) HudTimer%)
 
-(define (HudTimer.jnew_1 _maxTime)
-  (define this (new HudTimer% [jclass "HudTimer"]))
+(define (HudTimer.jinit_1 this _maxTime)
     (set-field! f_startTime this (JR.i32 (- 1)))
     
     
@@ -87,12 +86,15 @@
     (set-field! f_hundrethsString this (get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
     (set-field! f_totalDigits this 1)
     
-    (set-field! f_MAX this (vector (char->integer #\L) (char->integer #\O) (char->integer #\L)))
+    (set-field! f_MAX this (JR.typedArray #\C (vector (char->integer #\L) (char->integer #\O) (char->integer #\L))))
     (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 _maxTime))
-        (set-field! f_maxTime this _maxTime)))
+        (set-field! f_maxTime this _maxTime))))
+(define (HudTimer.jnew_1 _maxTime)
+  (define this (new HudTimer% [jclass "HudTimer"]))
+  (HudTimer.jinit_1 this _maxTime)
   this)
 
 

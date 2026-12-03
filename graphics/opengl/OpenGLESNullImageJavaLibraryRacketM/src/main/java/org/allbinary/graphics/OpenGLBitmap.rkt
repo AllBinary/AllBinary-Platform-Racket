@@ -6,6 +6,7 @@
   "../../../allbinary_java.rkt"
   "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/platform/graphics/PlatformBitmapBase.rkt"))
 
 (define OpenGLBitmap%
   (class PlatformBitmapBase%
@@ -22,12 +23,15 @@
       (let/ec jreturn (void))))))
 (define (OpenGLBitmap.jclassValue) OpenGLBitmap%)
 
-(define (OpenGLBitmap.jnew_1 _bitmap)
-  (define this (new OpenGLBitmap% [jclass "OpenGLBitmap"]))
+(define (OpenGLBitmap.jinit_1 this _bitmap)
+  (PlatformBitmapBase.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_bitmap this _bitmap)))
+        (set-field! f_bitmap this _bitmap))))
+(define (OpenGLBitmap.jnew_1 _bitmap)
+  (define this (new OpenGLBitmap% [jclass "OpenGLBitmap"]))
+  (OpenGLBitmap.jinit_1 this _bitmap)
   this)
 
 

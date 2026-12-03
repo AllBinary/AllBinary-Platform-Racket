@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define KeyValueDrawCharArray%
   (class JObject%
@@ -50,8 +51,7 @@
         (set-field! f_len this _len))))))
 (define (KeyValueDrawCharArray.jclassValue) KeyValueDrawCharArray%)
 
-(define (KeyValueDrawCharArray.jnew_2 _label _x)
-  (define this (new KeyValueDrawCharArray% [jclass "KeyValueDrawCharArray"]))
+(define (KeyValueDrawCharArray.jinit_2 this _label _x)
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
@@ -61,7 +61,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_LABEL this _label)
-        (set-field! f_labelX this _x)))
+        (set-field! f_labelX this _x))))
+(define (KeyValueDrawCharArray.jnew_2 _label _x)
+  (define this (new KeyValueDrawCharArray% [jclass "KeyValueDrawCharArray"]))
+  (KeyValueDrawCharArray.jinit_2 this _label _x)
   this)
 
 

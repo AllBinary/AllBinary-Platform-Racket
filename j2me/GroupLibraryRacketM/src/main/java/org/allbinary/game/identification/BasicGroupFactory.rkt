@@ -41,8 +41,7 @@
   BasicGroupFactory.jcell_instance)
 (define (BasicGroupFactory.jsetstatic_instance value) (set! BasicGroupFactory.jcell_instance value))
 
-(define (BasicGroupFactory.jnew_0)
-  (define this (new BasicGroupFactory% [jclass "BasicGroupFactory"]))
+(define (BasicGroupFactory.jinit_0 this)
     (set-field! f_NAME this "GROUP_NAME")
     (set-field! f_NO_SUCH_GROUP this "No Such Group: ")
     (set-field! f_GOOD this (Group.jnew_2 "Good Guys" (JR.i16 0)))
@@ -53,6 +52,10 @@
     (set-field! f_ENEMY_ARRAY this (vector (get-field f_ENEMY this)))
     (set-field! f_ENEMY_ON_LEVEL_ARRAY this (vector (get-field f_ENEMY this) (get-field f_ENEMY_ON_LEVEL this)))
     (set-field! f_NONE_ARRAY this (vector (get-field f_NONE this)))
+  (void))
+(define (BasicGroupFactory.jnew_0)
+  (define this (new BasicGroupFactory% [jclass "BasicGroupFactory"]))
+  (BasicGroupFactory.jinit_0 this)
   this)
 
 (define (BasicGroupFactory.jm_getInstance_0)

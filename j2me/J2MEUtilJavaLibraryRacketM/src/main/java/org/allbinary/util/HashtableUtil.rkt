@@ -67,9 +67,12 @@
   HashtableUtil.jcell_instance)
 (define (HashtableUtil.jsetstatic_instance value) (set! HashtableUtil.jcell_instance value))
 
+(define (HashtableUtil.jinit_0 this)
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+  (void))
 (define (HashtableUtil.jnew_0)
   (define this (new HashtableUtil% [jclass "HashtableUtil"]))
-    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+  (HashtableUtil.jinit_0 this)
   this)
 
 (define (HashtableUtil.jm_getInstance_0)

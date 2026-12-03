@@ -113,8 +113,7 @@
   Layer.jcell_ID)
 (define (Layer.jsetstatic_ID value) (set! Layer.jcell_ID value))
 
-(define (Layer.jnew_2 _width _height)
-  (define this (new Layer% [jclass "Layer"]))
+(define (Layer.jinit_2 this _width _height)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -125,7 +124,10 @@
     (let ()
       (let/ec jreturn
         (send this jm_setLayerWidth_1 _width)
-        (send this jm_setLayerHeight_1 _height)))
+        (send this jm_setLayerHeight_1 _height))))
+(define (Layer.jnew_2 _width _height)
+  (define this (new Layer% [jclass "Layer"]))
+  (Layer.jinit_2 this _width _height)
   this)
 
 

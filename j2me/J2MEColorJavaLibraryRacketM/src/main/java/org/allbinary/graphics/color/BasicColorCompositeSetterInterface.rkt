@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setBasicColorP")))))
 (define (BasicColorCompositeSetterInterface.jclassValue) BasicColorCompositeSetterInterface%)
 
+(define (BasicColorCompositeSetterInterface.jinit_0 this)
+  (void))
 (define (BasicColorCompositeSetterInterface.jnew_0)
   (define this (new BasicColorCompositeSetterInterface% [jclass "BasicColorCompositeSetterInterface"]))
+  (BasicColorCompositeSetterInterface.jinit_0 this)
   this)
 
 

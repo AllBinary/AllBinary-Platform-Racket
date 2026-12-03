@@ -52,7 +52,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_listOfList this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_listOfList this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_availableListOfList this) _index))
@@ -63,7 +63,7 @@
     (let ([_foundIndex JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _foundIndex (JR.i32 (- 1)))
-        (set! _size (vector-length (get-field f_widths this)))
+        (set! _size (JR.length (get-field f_widths this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -135,14 +135,13 @@
       (let/ec jreturn (void))))))
 (define (ImageCacheBase.jclassValue) ImageCacheBase%)
 
-(define (ImageCacheBase.jnew_0)
-  (define this (new ImageCacheBase% [jclass "ImageCacheBase"]))
+(define (ImageCacheBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_imageFactory this (ImageFactory.jm_getInstance_0))
     (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (set-field! f_SIZE this 128)
-    (set-field! f_widths this (JR.newArray 0 (get-field f_SIZE this)))
-    (set-field! f_heights this (JR.newArray 0 (get-field f_SIZE this)))
+    (set-field! f_widths this (JR.newTypedArray #\I 0 (get-field f_SIZE this)))
+    (set-field! f_heights this (JR.newTypedArray #\I 0 (get-field f_SIZE this)))
     (set-field! f_listOfList this (JR.newArray JR.null (get-field f_SIZE this)))
     (set-field! f_availableListOfList this (JR.newArray JR.null (get-field f_SIZE this)))
     (set-field! f_volume this 0)
@@ -150,17 +149,20 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_listOfList this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_listOfList this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_listOfList this) _index (BasicArrayListD.jnew_0)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_availableListOfList this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_availableListOfList this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_availableListOfList this) _index (BasicArrayListD.jnew_0)))
-                (set! _index (JR.i32 (- _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+(define (ImageCacheBase.jnew_0)
+  (define this (new ImageCacheBase% [jclass "ImageCacheBase"]))
+  (ImageCacheBase.jinit_0 this)
   this)
 
 

@@ -30,8 +30,11 @@
   PaintableToImageUtil.jcell_instance)
 (define (PaintableToImageUtil.jsetstatic_instance value) (set! PaintableToImageUtil.jcell_instance value))
 
+(define (PaintableToImageUtil.jinit_0 this)
+  (void))
 (define (PaintableToImageUtil.jnew_0)
   (define this (new PaintableToImageUtil% [jclass "PaintableToImageUtil"]))
+  (PaintableToImageUtil.jinit_0 this)
   this)
 
 (define (PaintableToImageUtil.jm_getImage_3 _paintableInterface _width _height)

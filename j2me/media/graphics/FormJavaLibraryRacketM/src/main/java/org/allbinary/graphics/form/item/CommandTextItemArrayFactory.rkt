@@ -53,13 +53,13 @@
             (when (< (send _command jm_getPriority_0) _priorityLimit)
                 (begin
                 (set! _aBoolean (send (get-field f_visitorInterface this) jm_visit_1 _command))
-                (when (send _aBoolean jm_booleanValue_0)
+                (when _aBoolean
                     (begin
                     (set! _textItem (CommandTextItem.jnew_5 _command (ImageItem.jstatic_LAYOUT_DEFAULT) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _backgroundBasicColor _foregroundBasicColor))
                     (send (get-field f_list this) jm_add_1 _textItem))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (set! _textItemArray (JR.newArray JR.null (send (get-field f_list this) jm_size_0)))
-        (set! _size2 (vector-length _textItemArray))
+        (set! _size2 (JR.length _textItemArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size2)
@@ -69,13 +69,15 @@
         (jreturn _textItemArray))))))
 (define (CommandTextItemArrayFactory.jclassValue) CommandTextItemArrayFactory%)
 
-(define (CommandTextItemArrayFactory.jnew_1 _visitorInterface)
-  (define this (new CommandTextItemArrayFactory% [jclass "CommandTextItemArrayFactory"]))
+(define (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_visitorInterface this _visitorInterface)))
+        (set-field! f_visitorInterface this _visitorInterface))))
+(define (CommandTextItemArrayFactory.jnew_1 _visitorInterface)
+  (define this (new CommandTextItemArrayFactory% [jclass "CommandTextItemArrayFactory"]))
+  (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)
   this)
 
 

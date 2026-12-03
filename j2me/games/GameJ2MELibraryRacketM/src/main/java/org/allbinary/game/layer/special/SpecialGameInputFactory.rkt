@@ -30,8 +30,11 @@
   SpecialGameInputFactory.jcell_NO_SPECIAL_GAME_INPUT)
 (define (SpecialGameInputFactory.jsetstatic_NO_SPECIAL_GAME_INPUT value) (set! SpecialGameInputFactory.jcell_NO_SPECIAL_GAME_INPUT value))
 
+(define (SpecialGameInputFactory.jinit_0 this)
+  (void))
 (define (SpecialGameInputFactory.jnew_0)
   (define this (new SpecialGameInputFactory% [jclass "SpecialGameInputFactory"]))
+  (SpecialGameInputFactory.jinit_0 this)
   this)
 
 

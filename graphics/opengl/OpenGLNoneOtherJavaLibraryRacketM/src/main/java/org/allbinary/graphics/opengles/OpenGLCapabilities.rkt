@@ -65,8 +65,7 @@
   OpenGLCapabilities.jcell_instance)
 (define (OpenGLCapabilities.jsetstatic_instance value) (set! OpenGLCapabilities.jcell_instance value))
 
-(define (OpenGLCapabilities.jnew_0)
-  (define this (new OpenGLCapabilities% [jclass "OpenGLCapabilities"]))
+(define (OpenGLCapabilities.jinit_0 this)
     (set-field! f_CUSTOM_GL_SURFACE_VIEW this #t)
     (set-field! f_VERSION_1_0 this "1.0")
     (set-field! f_VERSION_1_1 this "1.1")
@@ -80,7 +79,10 @@
     (set-field! f_glInstanceVersion this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_maxTextureSize this 64)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OpenGLCapabilities.jnew_0)
+  (define this (new OpenGLCapabilities% [jclass "OpenGLCapabilities"]))
+  (OpenGLCapabilities.jinit_0 this)
   this)
 
 (define (OpenGLCapabilities.jm_getInstance_0)

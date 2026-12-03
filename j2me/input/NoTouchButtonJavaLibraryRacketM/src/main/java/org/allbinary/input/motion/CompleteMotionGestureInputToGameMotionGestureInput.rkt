@@ -36,9 +36,12 @@
   CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance)
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jsetstatic_instance value) (set! CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance value))
 
+(define (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jnew_0)
   (define this (new CompleteMotionGestureInputToGameMotionGestureInput% [jclass "CompleteMotionGestureInputToGameMotionGestureInput"]))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
   this)
 
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jm_getInstance_0)

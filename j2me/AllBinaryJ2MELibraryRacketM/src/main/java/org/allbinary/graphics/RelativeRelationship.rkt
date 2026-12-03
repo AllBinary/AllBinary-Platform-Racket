@@ -55,8 +55,7 @@
   RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP)
 (define (RelativeRelationship.jsetstatic_NULL_RELATIVE_RELATIONSHIP value) (set! RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP value))
 
-(define (RelativeRelationship.jnew_2 _point _typesAllowedList)
-  (define this (new RelativeRelationship% [jclass "RelativeRelationship"]))
+(define (RelativeRelationship.jinit_2 this _point _typesAllowedList)
     
     
     
@@ -66,7 +65,10 @@
         (set-field! f_x this (send _point jm_getX_0))
         (set-field! f_y this (send _point jm_getY_0))
         (set-field! f_z this (send _point jm_getZ_0))
-        (set-field! f_typesAllowedList this _typesAllowedList)))
+        (set-field! f_typesAllowedList this _typesAllowedList))))
+(define (RelativeRelationship.jnew_2 _point _typesAllowedList)
+  (define this (new RelativeRelationship% [jclass "RelativeRelationship"]))
+  (RelativeRelationship.jinit_2 this _point _typesAllowedList)
   this)
 
 

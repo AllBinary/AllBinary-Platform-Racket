@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "process")))))
 (define (BasicLayerProcessorInterface.jclassValue) BasicLayerProcessorInterface%)
 
+(define (BasicLayerProcessorInterface.jinit_0 this)
+  (void))
 (define (BasicLayerProcessorInterface.jnew_0)
   (define this (new BasicLayerProcessorInterface% [jclass "BasicLayerProcessorInterface"]))
+  (BasicLayerProcessorInterface.jinit_0 this)
   this)
 
 

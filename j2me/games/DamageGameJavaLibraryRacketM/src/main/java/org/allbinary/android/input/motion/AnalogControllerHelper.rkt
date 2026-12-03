@@ -59,8 +59,7 @@
             (send _collidableDestroyableDamageableLayer jm_down_0))))))))
 (define (AnalogControllerHelper.jclassValue) AnalogControllerHelper%)
 
-(define (AnalogControllerHelper.jnew_1 _reduceTimeFactor)
-  (define this (new AnalogControllerHelper% [jclass "AnalogControllerHelper"]))
+(define (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)
     
     (set-field! f_SCALE_VALUE this (get-field f_SCALE_VALUE (AnalogControllerConfigurationFactory.jm_getInstance_0)))
     (set-field! f_rightTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
@@ -69,7 +68,10 @@
     (set-field! f_upTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
-        (set-field! f_reduceTimeFactor this _reduceTimeFactor)))
+        (set-field! f_reduceTimeFactor this _reduceTimeFactor))))
+(define (AnalogControllerHelper.jnew_1 _reduceTimeFactor)
+  (define this (new AnalogControllerHelper% [jclass "AnalogControllerHelper"]))
+  (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)
   this)
 
 

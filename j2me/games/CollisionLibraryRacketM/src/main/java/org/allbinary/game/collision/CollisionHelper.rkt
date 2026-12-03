@@ -36,12 +36,14 @@
         (set-field! f_sourceLayerInterface this _sourceLayerInterface))))))
 (define (CollisionHelper.jclassValue) CollisionHelper%)
 
-(define (CollisionHelper.jnew_1 _sourceLayerInterface)
-  (define this (new CollisionHelper% [jclass "CollisionHelper"]))
+(define (CollisionHelper.jinit_1 this _sourceLayerInterface)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_sourceLayerInterface this _sourceLayerInterface)))
+        (set-field! f_sourceLayerInterface this _sourceLayerInterface))))
+(define (CollisionHelper.jnew_1 _sourceLayerInterface)
+  (define this (new CollisionHelper% [jclass "CollisionHelper"]))
+  (CollisionHelper.jinit_1 this _sourceLayerInterface)
   this)
 
 

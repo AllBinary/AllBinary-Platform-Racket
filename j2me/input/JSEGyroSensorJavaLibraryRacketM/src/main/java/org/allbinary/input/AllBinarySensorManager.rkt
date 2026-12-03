@@ -44,13 +44,15 @@
   AllBinarySensorManager.jcell_instance)
 (define (AllBinarySensorManager.jsetstatic_instance value) (set! AllBinarySensorManager.jcell_instance value))
 
-(define (AllBinarySensorManager.jnew_0)
-  (define this (new AllBinarySensorManager% [jclass "AllBinarySensorManager"]))
+(define (AllBinarySensorManager.jinit_0 this)
     (set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
     (set-field! f_ORIENTATION_TYPE this "Orientation Type")
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AllBinarySensorManager.jnew_0)
+  (define this (new AllBinarySensorManager% [jclass "AllBinarySensorManager"]))
+  (AllBinarySensorManager.jinit_0 this)
   this)
 
 (define (AllBinarySensorManager.jm_getInstance_0)

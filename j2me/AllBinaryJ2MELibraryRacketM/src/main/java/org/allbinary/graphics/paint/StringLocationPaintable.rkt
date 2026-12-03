@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./LocationPaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LocationPaintable.rkt"))
 
 (define StringLocationPaintable%
   (class LocationPaintable%
@@ -29,12 +30,15 @@
         (send _graphics jm_drawString_4 (get-field f_value this) _x _y 0))))))
 (define (StringLocationPaintable.jclassValue) StringLocationPaintable%)
 
-(define (StringLocationPaintable.jnew_1 _value)
-  (define this (new StringLocationPaintable% [jclass "StringLocationPaintable"]))
+(define (StringLocationPaintable.jinit_1 this _value)
+  (LocationPaintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_value this _value)))
+        (set-field! f_value this _value))))
+(define (StringLocationPaintable.jnew_1 _value)
+  (define this (new StringLocationPaintable% [jclass "StringLocationPaintable"]))
+  (StringLocationPaintable.jinit_1 this _value)
   this)
 
 

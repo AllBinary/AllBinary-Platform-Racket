@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
 (define SpecialGameInputInterface%
   (class JObject%
@@ -48,8 +49,11 @@
       (raise (JR.newException "AbstractMethodError" "special5")))))
 (define (SpecialGameInputInterface.jclassValue) SpecialGameInputInterface%)
 
+(define (SpecialGameInputInterface.jinit_0 this)
+  (void))
 (define (SpecialGameInputInterface.jnew_0)
   (define this (new SpecialGameInputInterface% [jclass "SpecialGameInputInterface"]))
+  (SpecialGameInputInterface.jinit_0 this)
   this)
 
 

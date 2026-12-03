@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define DownTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   DownTouchInputToGameKeyEventAction.jcell_instance)
 (define (DownTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! DownTouchInputToGameKeyEventAction.jcell_instance value))
 
-(define (DownTouchInputToGameKeyEventAction.jnew_0)
-  (define this (new DownTouchInputToGameKeyEventAction% [jclass "DownTouchInputToGameKeyEventAction"]))
+(define (DownTouchInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (get-field f_DOWN (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DownTouchInputToGameKeyEventAction.jnew_0)
+  (define this (new DownTouchInputToGameKeyEventAction% [jclass "DownTouchInputToGameKeyEventAction"]))
+  (DownTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DownTouchInputToGameKeyEventAction.jm_getInstance_0)

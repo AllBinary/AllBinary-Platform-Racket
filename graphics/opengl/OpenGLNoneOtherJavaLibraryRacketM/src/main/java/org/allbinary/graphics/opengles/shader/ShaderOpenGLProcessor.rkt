@@ -6,6 +6,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/opengles/OpenGLProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/opengles/OpenGLProcessor.rkt"))
 
 (define ShaderOpenGLProcessor%
   (class OpenGLProcessor%
@@ -27,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (ShaderOpenGLProcessor.jclassValue) ShaderOpenGLProcessor%)
 
+(define (ShaderOpenGLProcessor.jinit_0 this)
+  (OpenGLProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ShaderOpenGLProcessor.jnew_0)
   (define this (new ShaderOpenGLProcessor% [jclass "ShaderOpenGLProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ShaderOpenGLProcessor.jinit_0 this)
   this)
 
 

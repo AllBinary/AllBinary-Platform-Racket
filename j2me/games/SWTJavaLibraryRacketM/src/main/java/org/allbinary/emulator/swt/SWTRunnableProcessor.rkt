@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./SWTProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SWTProcessor.rkt"))
 
 (define SWTRunnableProcessor%
   (class SWTProcessor%
@@ -34,10 +35,13 @@
   SWTRunnableProcessor.jcell_instanceR)
 (define (SWTRunnableProcessor.jsetstatic_instanceR value) (set! SWTRunnableProcessor.jcell_instanceR value))
 
+(define (SWTRunnableProcessor.jinit_0 this)
+  (SWTProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (SWTRunnableProcessor.jnew_0)
   (define this (new SWTRunnableProcessor% [jclass "SWTRunnableProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (SWTRunnableProcessor.jinit_0 this)
   this)
 
 (define (SWTRunnableProcessor.jm_getInstance_0)

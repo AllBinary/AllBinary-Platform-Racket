@@ -37,8 +37,11 @@
       (raise (JR.newException "AbstractMethodError" "isAlive")))))
 (define (LifeInterface.jclassValue) LifeInterface%)
 
+(define (LifeInterface.jinit_0 this)
+  (void))
 (define (LifeInterface.jnew_0)
   (define this (new LifeInterface% [jclass "LifeInterface"]))
+  (LifeInterface.jinit_0 this)
   this)
 
 

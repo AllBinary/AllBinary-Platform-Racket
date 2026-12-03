@@ -26,6 +26,7 @@
 (lazy-require ["./MineLayerCircularStaticPool.rkt" (MineLayerCircularStaticPool.jm_getInstance_0)])
 (lazy-require ["./MineWeaponResources.rkt" (MineWeaponResources.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.rkt"))
 
 (define MineCountedPickedUpLayerInterfaceFactory%
   (class CountedPickedUpLayerInterfaceFactory%
@@ -43,7 +44,7 @@
         (set! _sourceLayerInterface (send _hashtable jm_get_1 (send (get-field f_smallIntegerSingletonFactory this) jm_getAt_1 0)))
         (set! _angle (send _hashtable jm_get_1 (send (get-field f_smallIntegerSingletonFactory this) jm_getAt_1 1)))
         (set! _scoreableInterface _sourceLayerInterface)
-        (jreturn (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z (send _angle jm_intValue_0) 0 (get-field f_weaponProperties this) _scoreableInterface)))))))
+        (jreturn (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z (JR.i32 (JR.toIntegral _angle)) 0 (get-field f_weaponProperties this) _scoreableInterface)))))))
 (define (MineCountedPickedUpLayerInterfaceFactory.jclassValue) MineCountedPickedUpLayerInterfaceFactory%)
 
 (define MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone)
@@ -52,14 +53,17 @@
   MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
 (define (MineCountedPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
-(define (MineCountedPickedUpLayerInterfaceFactory.jnew_0)
-  (define this (new MineCountedPickedUpLayerInterfaceFactory% [jclass "MineCountedPickedUpLayerInterfaceFactory"]))
+(define (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
+  (CountedPickedUpLayerInterfaceFactory.jinit_3 this (get-field f_MINE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_ICON_RESOURCE (MineWeaponResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_RESOURCE (MineWeaponResources.jm_getInstance_0)))))
     (set-field! f_weaponLayerCircularStaticPool this (MineLayerCircularStaticPool.jm_getInstance_0))
     (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 8000 (JR.i16 10)))
     (set-field! f_smallIntegerSingletonFactory this (SmallIntegerSingletonFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (MineCountedPickedUpLayerInterfaceFactory.jnew_0)
+  (define this (new MineCountedPickedUpLayerInterfaceFactory% [jclass "MineCountedPickedUpLayerInterfaceFactory"]))
+  (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (MineCountedPickedUpLayerInterfaceFactory.jm_init_0)

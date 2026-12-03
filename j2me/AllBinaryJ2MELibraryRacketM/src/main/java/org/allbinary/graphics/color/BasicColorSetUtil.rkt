@@ -37,10 +37,12 @@
   BasicColorSetUtil.jcell_instance)
 (define (BasicColorSetUtil.jsetstatic_instance value) (set! BasicColorSetUtil.jcell_instance value))
 
+(define (BasicColorSetUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (BasicColorSetUtil.jnew_0)
   (define this (new BasicColorSetUtil% [jclass "BasicColorSetUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (BasicColorSetUtil.jinit_0 this)
   this)
 
 (define (BasicColorSetUtil.jm_getInstance_0)

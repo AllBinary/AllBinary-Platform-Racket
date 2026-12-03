@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./VectorAnimation.rkt"))
 
 (define TimedVectorAnimation%
   (class VectorAnimation%
@@ -33,12 +34,15 @@
             (super jm_nextFrame_0))))))))
 (define (TimedVectorAnimation.jclassValue) TimedVectorAnimation%)
 
-(define (TimedVectorAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
-  (define this (new TimedVectorAnimation% [jclass "TimedVectorAnimation"]))
+(define (TimedVectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+  (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
     (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 200))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TimedVectorAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
+  (define this (new TimedVectorAnimation% [jclass "TimedVectorAnimation"]))
+  (TimedVectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   this)
 
 

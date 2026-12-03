@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringValidationUtil.rkt" (StringValidationUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
 (define TextItemNumberVisitor%
   (class Visitor%
@@ -48,11 +49,14 @@
             (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
 (define (TextItemNumberVisitor.jclassValue) TextItemNumberVisitor%)
 
-(define (TextItemNumberVisitor.jnew_0)
-  (define this (new TextItemNumberVisitor% [jclass "TextItemNumberVisitor"]))
+(define (TextItemNumberVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (TextItemNumberVisitor.jnew_0)
+  (define this (new TextItemNumberVisitor% [jclass "TextItemNumberVisitor"]))
+  (TextItemNumberVisitor.jinit_0 this)
   this)
 
 

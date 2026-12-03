@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageSegmentAnimation.rkt"))
 
 (define RightToLeftImageAnimation%
   (class ImageSegmentAnimation%
@@ -53,15 +54,18 @@
         (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (get-field f_startWidth this) (send this jm_getStartY_0) (get-field f_currentWidth this) (send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) (JR.i32 (+ _x (get-field f_startWidth this))) _y (get-field f_anchor this)))))))
 (define (RightToLeftImageAnimation.jclassValue) RightToLeftImageAnimation%)
 
-(define (RightToLeftImageAnimation.jnew_2 _image _animationBehavior)
-  (define this (new RightToLeftImageAnimation% [jclass "RightToLeftImageAnimation"]))
+(define (RightToLeftImageAnimation.jinit_2 this _image _animationBehavior)
+  (ImageSegmentAnimation.jinit_3 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _animationBehavior)
     
     
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1)))))
+        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))
+(define (RightToLeftImageAnimation.jnew_2 _image _animationBehavior)
+  (define this (new RightToLeftImageAnimation% [jclass "RightToLeftImageAnimation"]))
+  (RightToLeftImageAnimation.jinit_2 this _image _animationBehavior)
   this)
 
 

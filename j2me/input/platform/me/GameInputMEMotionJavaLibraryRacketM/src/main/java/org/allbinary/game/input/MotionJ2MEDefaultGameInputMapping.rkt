@@ -22,14 +22,15 @@
 (lazy-require ["../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["./GameKeyFactory.rkt" (GameKeyFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/mapping/PersistentInputMapping.rkt"))
 
 (define MotionJ2MEDefaultGameInputMapping%
   (class PersistentInputMapping%
     (super-new)))
 (define (MotionJ2MEDefaultGameInputMapping.jclassValue) MotionJ2MEDefaultGameInputMapping%)
 
-(define (MotionJ2MEDefaultGameInputMapping.jnew_0)
-  (define this (new MotionJ2MEDefaultGameInputMapping% [jclass "MotionJ2MEDefaultGameInputMapping"]))
+(define (MotionJ2MEDefaultGameInputMapping.jinit_0 this)
+  (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_gameKeyFactory JR.null][_basicTouchInputFactory JR.null])
       (let/ec jreturn
         (void)
@@ -72,7 +73,10 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM9 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_THREE _basicTouchInputFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM1 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_TWO _basicTouchInputFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM3 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_ONE _basicTouchInputFactory))
-        (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM2 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_SIX _basicTouchInputFactory))))
+        (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM2 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_SIX _basicTouchInputFactory)))))
+(define (MotionJ2MEDefaultGameInputMapping.jnew_0)
+  (define this (new MotionJ2MEDefaultGameInputMapping% [jclass "MotionJ2MEDefaultGameInputMapping"]))
+  (MotionJ2MEDefaultGameInputMapping.jinit_0 this)
   this)
 
 

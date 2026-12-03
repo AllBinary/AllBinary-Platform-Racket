@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Input.rkt"))
 
 (define GameKey%
   (class Input%
@@ -36,11 +37,14 @@
   GameKey.jcell_NULL_GAME_KEY)
 (define (GameKey.jsetstatic_NULL_GAME_KEY value) (set! GameKey.jcell_NULL_GAME_KEY value))
 
-(define (GameKey.jnew_2 _key _name)
-  (define this (new GameKey% [jclass "GameKey"]))
+(define (GameKey.jinit_2 this _key _name)
+  (Input.jinit_2 this _key _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameKey.jnew_2 _key _name)
+  (define this (new GameKey% [jclass "GameKey"]))
+  (GameKey.jinit_2 this _key _name)
   this)
 
 

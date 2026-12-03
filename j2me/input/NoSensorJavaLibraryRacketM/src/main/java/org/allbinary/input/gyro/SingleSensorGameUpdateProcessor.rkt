@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./SensorGameUpdateProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SensorGameUpdateProcessor.rkt"))
 
 (define SingleSensorGameUpdateProcessor%
   (class SensorGameUpdateProcessor%
@@ -30,8 +31,12 @@
       (let/ec jreturn (void))))))
 (define (SingleSensorGameUpdateProcessor.jclassValue) SingleSensorGameUpdateProcessor%)
 
+(define (SingleSensorGameUpdateProcessor.jinit_0 this)
+  (SensorGameUpdateProcessor.jinit_0 this)
+  (void))
 (define (SingleSensorGameUpdateProcessor.jnew_0)
   (define this (new SingleSensorGameUpdateProcessor% [jclass "SingleSensorGameUpdateProcessor"]))
+  (SingleSensorGameUpdateProcessor.jinit_0 this)
   this)
 
 

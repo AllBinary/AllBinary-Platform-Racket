@@ -24,6 +24,7 @@
 (lazy-require ["../../../../org/allbinary/game/configuration/feature/InGameFeatureChoiceGroups.rkt" (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0 InGameFeatureChoiceGroups.jm_getMultipleInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/screen/CommandForm.rkt"))
 
 (define InGameOptionsForm%
   (class CommandForm%
@@ -55,8 +56,8 @@
   InGameOptionsForm.jcell_DEFAULT)
 (define (InGameOptionsForm.jsetstatic_DEFAULT value) (set! InGameOptionsForm.jcell_DEFAULT value))
 
-(define (InGameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-  (define this (new InGameOptionsForm% [jclass "InGameOptionsForm"]))
+(define (InGameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (let ([_gameFeatureFormUtil JR.null])
       (let/ec jreturn
         (void)
@@ -64,7 +65,10 @@
         (set! _gameFeatureFormUtil (GameFeatureFormUtil.jm_getInstance_0))
         (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0)) (Choice.jstatic_EXCLUSIVE))
         (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (InGameFeatureChoiceGroups.jm_getMultipleInstance_0)) (Choice.jstatic_MULTIPLE))
-        (send this jm_initCommands_1 _commandListener)))
+        (send this jm_initCommands_1 _commandListener))))
+(define (InGameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (define this (new InGameOptionsForm% [jclass "InGameOptionsForm"]))
+  (InGameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)
 
 

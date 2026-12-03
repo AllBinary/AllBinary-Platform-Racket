@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "createBehavior")))))
 (define (CollidableBaseBehaviorFactoryInterface.jclassValue) CollidableBaseBehaviorFactoryInterface%)
 
+(define (CollidableBaseBehaviorFactoryInterface.jinit_0 this)
+  (void))
 (define (CollidableBaseBehaviorFactoryInterface.jnew_0)
   (define this (new CollidableBaseBehaviorFactoryInterface% [jclass "CollidableBaseBehaviorFactoryInterface"]))
+  (CollidableBaseBehaviorFactoryInterface.jinit_0 this)
   this)
 
 

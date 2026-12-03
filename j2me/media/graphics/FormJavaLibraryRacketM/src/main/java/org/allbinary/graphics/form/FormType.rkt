@@ -28,12 +28,14 @@
         (jreturn (get-field f_name this)))))))
 (define (FormType.jclassValue) FormType%)
 
-(define (FormType.jnew_1 _name)
-  (define this (new FormType% [jclass "FormType"]))
+(define (FormType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (FormType.jnew_1 _name)
+  (define this (new FormType% [jclass "FormType"]))
+  (FormType.jinit_1 this _name)
   this)
 
 

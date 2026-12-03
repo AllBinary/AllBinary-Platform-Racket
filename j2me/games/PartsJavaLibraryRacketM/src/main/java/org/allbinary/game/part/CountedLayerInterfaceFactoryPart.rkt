@@ -25,6 +25,8 @@
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveLongUtil.rkt" (PrimitiveLongUtil.jm_createPowerOfTen_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./PartInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define CountedLayerInterfaceFactoryPart%
   (class JObject%
@@ -110,8 +112,7 @@
   CountedLayerInterfaceFactoryPart.jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
 (define (CountedLayerInterfaceFactoryPart.jsetstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY value) (set! CountedLayerInterfaceFactoryPart.jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY value))
 
-(define (CountedLayerInterfaceFactoryPart.jnew_2 _total _countedPickedUpLayerInterfaceFactory)
-  (define this (new CountedLayerInterfaceFactoryPart% [jclass "CountedLayerInterfaceFactoryPart"]))
+(define (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
     (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
@@ -123,7 +124,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
-        (send this jm_init_2 _total _countedPickedUpLayerInterfaceFactory)))
+        (send this jm_init_2 _total _countedPickedUpLayerInterfaceFactory))))
+(define (CountedLayerInterfaceFactoryPart.jnew_2 _total _countedPickedUpLayerInterfaceFactory)
+  (define this (new CountedLayerInterfaceFactoryPart% [jclass "CountedLayerInterfaceFactoryPart"]))
+  (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
   this)
 
 

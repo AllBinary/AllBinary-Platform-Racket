@@ -28,6 +28,8 @@
 (lazy-require ["../../../../org/allbinary/view/ViewPositionBase.rkt" (ViewPositionBase.jstatic_NULL_VIEW_POSITION)])
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryGameLayer.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/collision/CollidableInterfaceCompositeInterface.rkt"))
 
 (define CollidableCompositeLayer%
   (class AllBinaryGameLayer%
@@ -71,15 +73,18 @@
   CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER)
 (define (CollidableCompositeLayer.jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER value) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER value))
 
-(define (CollidableCompositeLayer.jnew_4 _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
-  (define this (new CollidableCompositeLayer% [jclass "CollidableCompositeLayer"]))
+(define (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
+  (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
     (set-field! f_collidableInferface this (send (CollidableNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
     (let ()
       (let/ec jreturn
         (void)
         (when (not (eq? _collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))
             (begin
-            (send this jm_setCollidableInferface_1 (send _collidableBaseBehaviorFactory jm_createBehavior_0))))))
+            (send this jm_setCollidableInferface_1 (send _collidableBaseBehaviorFactory jm_createBehavior_0)))))))
+(define (CollidableCompositeLayer.jnew_4 _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
+  (define this (new CollidableCompositeLayer% [jclass "CollidableCompositeLayer"]))
+  (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   this)
 
 (define (CollidableCompositeLayer.jm_getNullInstance_0)

@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/graph/V.rkt"))
 
 (define CellPosition%
   (class V%
@@ -45,8 +46,8 @@
         (jreturn (get-field f_id this)))))))
 (define (CellPosition.jclassValue) CellPosition%)
 
-(define (CellPosition.jnew_4 _column _row _columns _rows)
-  (define this (new CellPosition% [jclass "CellPosition"]))
+(define (CellPosition.jinit_4 this _column _row _columns _rows)
+  (V.jinit_0 this)
     
     
     
@@ -54,7 +55,10 @@
       (let/ec jreturn
         (set-field! f_column this _column)
         (set-field! f_row this _row)
-        (set-field! f_id this (JR.i32 (+ (JR.i32 (* _row _columns)) _column)))))
+        (set-field! f_id this (JR.i32 (+ (JR.i32 (* _row _columns)) _column))))))
+(define (CellPosition.jnew_4 _column _row _columns _rows)
+  (define this (new CellPosition% [jclass "CellPosition"]))
+  (CellPosition.jinit_4 this _column _row _columns _rows)
   this)
 
 (define (CellPosition.jm_toStringCellPosition_1 _basicGeographicMapCellPosition)

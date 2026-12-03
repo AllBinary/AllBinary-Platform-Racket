@@ -33,14 +33,16 @@
         (jreturn (get-field f_name this)))))))
 (define (ResourceLoadingLevel.jclassValue) ResourceLoadingLevel%)
 
-(define (ResourceLoadingLevel.jnew_2 _name _level)
-  (define this (new ResourceLoadingLevel% [jclass "ResourceLoadingLevel"]))
+(define (ResourceLoadingLevel.jinit_2 this _name _level)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_name this _name)
-        (set-field! f_level this _level)))
+        (set-field! f_level this _level))))
+(define (ResourceLoadingLevel.jnew_2 _name _level)
+  (define this (new ResourceLoadingLevel% [jclass "ResourceLoadingLevel"]))
+  (ResourceLoadingLevel.jinit_2 this _name _level)
   this)
 
 

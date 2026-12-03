@@ -38,13 +38,15 @@
   BasicGameInfoFactory.jcell_SINGLETON)
 (define (BasicGameInfoFactory.jsetstatic_SINGLETON value) (set! BasicGameInfoFactory.jcell_SINGLETON value))
 
-(define (BasicGameInfoFactory.jnew_0)
-  (define this (new BasicGameInfoFactory% [jclass "BasicGameInfoFactory"]))
+(define (BasicGameInfoFactory.jinit_0 this)
     
     
     
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BasicGameInfoFactory.jnew_0)
+  (define this (new BasicGameInfoFactory% [jclass "BasicGameInfoFactory"]))
+  (BasicGameInfoFactory.jinit_0 this)
   this)
 
 (define (BasicGameInfoFactory.jm_getInstance_0)

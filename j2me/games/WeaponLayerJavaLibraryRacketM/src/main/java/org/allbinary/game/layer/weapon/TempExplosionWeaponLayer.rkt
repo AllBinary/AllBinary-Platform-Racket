@@ -10,6 +10,7 @@
 (lazy-require ["../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./SimpleWeaponLayer.rkt"))
 
 (define TempExplosionWeaponLayer%
   (class SimpleWeaponLayer%
@@ -25,14 +26,17 @@
         (super jm_processTick_1 _allBinaryLayerManager))))))
 (define (TempExplosionWeaponLayer.jclassValue) TempExplosionWeaponLayer%)
 
-(define (TempExplosionWeaponLayer.jnew_6 _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
-  (define this (new TempExplosionWeaponLayer% [jclass "TempExplosionWeaponLayer"]))
+(define (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
+  (SimpleWeaponLayer.jinit_8 this _name (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) _movement _animationInterface (SimpleWeaponLayer.jm_createDestroyed_0) _rectangle _viewPosition)
     (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.i16 0)))
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_delay (get-field f_timeDelayHelper this) _timeDelay)))
+        (set-field! f_delay (get-field f_timeDelayHelper this) _timeDelay))))
+(define (TempExplosionWeaponLayer.jnew_6 _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
+  (define this (new TempExplosionWeaponLayer% [jclass "TempExplosionWeaponLayer"]))
+  (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   this)
 
 

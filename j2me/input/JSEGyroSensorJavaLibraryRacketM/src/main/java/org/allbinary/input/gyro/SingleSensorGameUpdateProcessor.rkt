@@ -20,6 +20,7 @@
 (lazy-require ["./AccelerometerSensorUpdateProcessor.rkt" (AccelerometerSensorUpdateProcessor.jnew_0)])
 (lazy-require ["./GyroSensorUpdateProcessor.rkt" (GyroSensorUpdateProcessor.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./SensorGameUpdateProcessor.rkt"))
 
 (define SingleSensorGameUpdateProcessor%
   (class SensorGameUpdateProcessor%
@@ -35,10 +36,14 @@
       (let/ec jreturn (void))))))
 (define (SingleSensorGameUpdateProcessor.jclassValue) SingleSensorGameUpdateProcessor%)
 
-(define (SingleSensorGameUpdateProcessor.jnew_0)
-  (define this (new SingleSensorGameUpdateProcessor% [jclass "SingleSensorGameUpdateProcessor"]))
+(define (SingleSensorGameUpdateProcessor.jinit_0 this)
+  (SensorGameUpdateProcessor.jinit_0 this)
     (set-field! f_accelerometerSensorUpdateProcessor this (AccelerometerSensorUpdateProcessor.jnew_0))
     (set-field! f_gyroSensorUpdateProcessor this (GyroSensorUpdateProcessor.jnew_0))
+  (void))
+(define (SingleSensorGameUpdateProcessor.jnew_0)
+  (define this (new SingleSensorGameUpdateProcessor% [jclass "SingleSensorGameUpdateProcessor"]))
+  (SingleSensorGameUpdateProcessor.jinit_0 this)
   this)
 
 

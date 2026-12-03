@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getGameNotificationHud")))))
 (define (GameNotificationHudCompositeInterface.jclassValue) GameNotificationHudCompositeInterface%)
 
+(define (GameNotificationHudCompositeInterface.jinit_0 this)
+  (void))
 (define (GameNotificationHudCompositeInterface.jnew_0)
   (define this (new GameNotificationHudCompositeInterface% [jclass "GameNotificationHudCompositeInterface"]))
+  (GameNotificationHudCompositeInterface.jinit_0 this)
   this)
 
 

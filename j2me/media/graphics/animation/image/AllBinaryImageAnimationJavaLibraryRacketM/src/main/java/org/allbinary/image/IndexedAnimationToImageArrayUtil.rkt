@@ -24,8 +24,11 @@
     (super-new)))
 (define (IndexedAnimationToImageArrayUtil.jclassValue) IndexedAnimationToImageArrayUtil%)
 
+(define (IndexedAnimationToImageArrayUtil.jinit_0 this)
+  (void))
 (define (IndexedAnimationToImageArrayUtil.jnew_0)
   (define this (new IndexedAnimationToImageArrayUtil% [jclass "IndexedAnimationToImageArrayUtil"]))
+  (IndexedAnimationToImageArrayUtil.jinit_0 this)
   this)
 
 (define (IndexedAnimationToImageArrayUtil.jm_getInstance_3 _width _height _sequentialAnimationInterface)

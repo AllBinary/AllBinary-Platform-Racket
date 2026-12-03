@@ -14,8 +14,11 @@
       (let/ec jreturn (void))))))
 (define (CustomDisplayable.jclassValue) CustomDisplayable%)
 
+(define (CustomDisplayable.jinit_0 this)
+  (void))
 (define (CustomDisplayable.jnew_0)
   (define this (new CustomDisplayable% [jclass "CustomDisplayable"]))
+  (CustomDisplayable.jinit_0 this)
   this)
 
 

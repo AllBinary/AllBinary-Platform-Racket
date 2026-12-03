@@ -24,6 +24,7 @@
 (lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseGameInitialization.rkt"))
 
 (define CommonGameInitialization%
   (class BaseGameInitialization%
@@ -54,12 +55,15 @@
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
 (define (CommonGameInitialization.jclassValue) CommonGameInitialization%)
 
-(define (CommonGameInitialization.jnew_2 _resourceInitializationArray _portion)
-  (define this (new CommonGameInitialization% [jclass "CommonGameInitialization"]))
+(define (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
+  (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CommonGameInitialization.jnew_2 _resourceInitializationArray _portion)
+  (define this (new CommonGameInitialization% [jclass "CommonGameInitialization"]))
+  (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./NoPlayer.rkt" (NoPlayer.jstatic_NO_PLAYER)])
 (provide (all-defined-out))
+(provide (all-from-out "./Sound.rkt"))
 
 (define NoSound%
   (class Sound%
@@ -32,12 +33,15 @@
   NoSound.jcell_instance)
 (define (NoSound.jsetstatic_instance value) (set! NoSound.jcell_instance value))
 
-(define (NoSound.jnew_0)
-  (define this (new NoSound% [jclass "NoSound"]))
+(define (NoSound.jinit_0 this)
+  (Sound.jinit_1 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setPlayerP_1 (NoPlayer.jstatic_NO_PLAYER))))
+        (send this jm_setPlayerP_1 (NoPlayer.jstatic_NO_PLAYER)))))
+(define (NoSound.jnew_0)
+  (define this (new NoSound% [jclass "NoSound"]))
+  (NoSound.jinit_0 this)
   this)
 
 (define (NoSound.jm_getInstance_0)

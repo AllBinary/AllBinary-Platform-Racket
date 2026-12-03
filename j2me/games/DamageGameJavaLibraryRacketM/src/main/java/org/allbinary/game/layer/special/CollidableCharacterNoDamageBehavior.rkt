@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/game/collision/CollisionTypeFactory.rkt" (CollisionTypeFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableDestroyableDamageableBehavior.rkt"))
 
 (define CollidableCharacterNoDamageBehavior%
   (class CollidableDestroyableDamageableBehavior%
@@ -41,11 +42,14 @@
         (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this))))))
 (define (CollidableCharacterNoDamageBehavior.jclassValue) CollidableCharacterNoDamageBehavior%)
 
-(define (CollidableCharacterNoDamageBehavior.jnew_1 _collidable)
-  (define this (new CollidableCharacterNoDamageBehavior% [jclass "CollidableCharacterNoDamageBehavior"]))
+(define (CollidableCharacterNoDamageBehavior.jinit_1 this _collidable)
+  (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CollidableCharacterNoDamageBehavior.jnew_1 _collidable)
+  (define this (new CollidableCharacterNoDamageBehavior% [jclass "CollidableCharacterNoDamageBehavior"]))
+  (CollidableCharacterNoDamageBehavior.jinit_1 this _collidable)
   this)
 
 

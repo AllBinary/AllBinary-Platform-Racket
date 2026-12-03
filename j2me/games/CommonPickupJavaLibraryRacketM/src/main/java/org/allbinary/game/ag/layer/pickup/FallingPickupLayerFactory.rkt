@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/game/multiplayer/layer/RemoteInfo.rkt" (RemoteInfo.jstatic_REMOTE_INFO)])
 (lazy-require ["./FallingPickupLayer.rkt" (FallingPickupLayer.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt"))
 
 (define FallingPickupLayerFactory%
   (class JObject%
@@ -30,8 +31,11 @@
         (jreturn (FallingPickupLayer.jnew_1 (RemoteInfo.jstatic_REMOTE_INFO))))))))
 (define (FallingPickupLayerFactory.jclassValue) FallingPickupLayerFactory%)
 
+(define (FallingPickupLayerFactory.jinit_0 this)
+  (void))
 (define (FallingPickupLayerFactory.jnew_0)
   (define this (new FallingPickupLayerFactory% [jclass "FallingPickupLayerFactory"]))
+  (FallingPickupLayerFactory.jinit_0 this)
   this)
 
 

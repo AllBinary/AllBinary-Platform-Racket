@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setPingInfo")))))
 (define (PingInfoCompositeInterface.jclassValue) PingInfoCompositeInterface%)
 
+(define (PingInfoCompositeInterface.jinit_0 this)
+  (void))
 (define (PingInfoCompositeInterface.jnew_0)
   (define this (new PingInfoCompositeInterface% [jclass "PingInfoCompositeInterface"]))
+  (PingInfoCompositeInterface.jinit_0 this)
   this)
 
 

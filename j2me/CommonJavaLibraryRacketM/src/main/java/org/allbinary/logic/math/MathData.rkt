@@ -37,8 +37,7 @@
   MathData.jcell_instance)
 (define (MathData.jsetstatic_instance value) (set! MathData.jcell_instance value))
 
-(define (MathData.jnew_0)
-  (define this (new MathData% [jclass "MathData"]))
+(define (MathData.jinit_0 this)
     
     (set-field! f_PLUS this "+")
     (set-field! f_GREATER_THAN this ">")
@@ -51,7 +50,10 @@
         (set-field! f_EQUALS this (get-field f_EQUALS _commonSeps))
         (set-field! f_MINUS this (get-field f_DASH _commonSeps))
         (set-field! f_DIVIDE this (get-field f_FORWARD_SLASH _commonSeps))
-        (set-field! f_MULTIPLY this (get-field f_STAR (CommonPhoneStrings.jm_getInstance_0)))))
+        (set-field! f_MULTIPLY this (get-field f_STAR (CommonPhoneStrings.jm_getInstance_0))))))
+(define (MathData.jnew_0)
+  (define this (new MathData% [jclass "MathData"]))
+  (MathData.jinit_0 this)
   this)
 
 (define (MathData.jm_getInstance_0)

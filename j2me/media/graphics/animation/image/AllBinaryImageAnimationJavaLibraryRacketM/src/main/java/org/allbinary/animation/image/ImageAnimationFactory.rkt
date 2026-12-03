@@ -23,6 +23,7 @@
 (lazy-require ["./ImageAnimation.rkt" (ImageAnimation.jnew_2)])
 (lazy-require ["./AdjustedImageAnimation.rkt" (AdjustedImageAnimation.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define ImageAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -36,16 +37,19 @@
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
             (JR.className (get-field f_animationFactoryImageScaleUtil this))
-            (jreturn (AdjustedImageAnimation.jnew_4 _scaledImage (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedImageAnimation.jnew_4 _scaledImage (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (ImageAnimation.jnew_2 _scaledImage (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))))
+            (jreturn (ImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (ImageAnimationFactory.jclassValue) ImageAnimationFactory%)
 
-(define (ImageAnimationFactory.jnew_6 _image _width _height _dx _dy _animationBehaviorFactory)
-  (define this (new ImageAnimationFactory% [jclass "ImageAnimationFactory"]))
+(define (ImageAnimationFactory.jinit_6 this _image _width _height _dx _dy _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height _dx _dy _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ImageAnimationFactory.jnew_6 _image _width _height _dx _dy _animationBehaviorFactory)
+  (define this (new ImageAnimationFactory% [jclass "ImageAnimationFactory"]))
+  (ImageAnimationFactory.jinit_6 this _image _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (ImageAnimationFactory.jm_createFactory_1 _image)

@@ -30,10 +30,12 @@
   ProcessPaintableSingletonFactory.jcell_SINGLETON)
 (define (ProcessPaintableSingletonFactory.jsetstatic_SINGLETON value) (set! ProcessPaintableSingletonFactory.jcell_SINGLETON value))
 
+(define (ProcessPaintableSingletonFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ProcessPaintableSingletonFactory.jnew_0)
   (define this (new ProcessPaintableSingletonFactory% [jclass "ProcessPaintableSingletonFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ProcessPaintableSingletonFactory.jinit_0 this)
   this)
 
 (define (ProcessPaintableSingletonFactory.jm_getInstance_0)

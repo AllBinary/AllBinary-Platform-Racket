@@ -42,9 +42,12 @@
   FeatureResourceInitializationUtil.jcell_instance)
 (define (FeatureResourceInitializationUtil.jsetstatic_instance value) (set! FeatureResourceInitializationUtil.jcell_instance value))
 
+(define (FeatureResourceInitializationUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (FeatureResourceInitializationUtil.jnew_0)
   (define this (new FeatureResourceInitializationUtil% [jclass "FeatureResourceInitializationUtil"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (FeatureResourceInitializationUtil.jinit_0 this)
   this)
 
 (define (FeatureResourceInitializationUtil.jm_getInstance_0)

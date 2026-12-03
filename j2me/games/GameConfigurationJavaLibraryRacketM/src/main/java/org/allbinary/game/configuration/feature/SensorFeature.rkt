@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Feature.rkt"))
 
 (define SensorFeature%
   (class Feature%
     (super-new)))
 (define (SensorFeature.jclassValue) SensorFeature%)
 
-(define (SensorFeature.jnew_1 _name)
-  (define this (new SensorFeature% [jclass "SensorFeature"]))
+(define (SensorFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SensorFeature.jnew_1 _name)
+  (define this (new SensorFeature% [jclass "SensorFeature"]))
+  (SensorFeature.jinit_1 this _name)
   this)
 
 

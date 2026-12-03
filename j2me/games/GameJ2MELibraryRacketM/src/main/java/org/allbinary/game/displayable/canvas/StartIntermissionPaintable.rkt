@@ -29,6 +29,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define StartIntermissionPaintable%
   (class InitUpdatePaintable%
@@ -66,7 +68,7 @@
         (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (get-field f_basicColor this) (get-field f_color this))
         (set! _beginWidth 0)
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_lineYOffsetArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_lineYOffsetArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (when (get-field f_hasChanged this)
@@ -83,7 +85,7 @@
         (set! _level (JR.className (JR.className (send (get-field f_gameCanvas this) jm_getLayerManager_0))))
         (vector-set! (get-field f_stringArray this) 0 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_BEGIN_LEVEL this)) jm_appendint_1 _level) jm_toString_0))
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_stringArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_stringArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 1)
                 (let/ec jcontinue
             (vector-set! (get-field f_stringArray this) _index (get-field f_EMPTY_STRING this)))
@@ -98,8 +100,8 @@
         (jreturn (get-field f_basicColor this)))))))
 (define (StartIntermissionPaintable.jclassValue) StartIntermissionPaintable%)
 
-(define (StartIntermissionPaintable.jnew_4 _gameCanvas _stringArray _basicColor _font)
-  (define this (new StartIntermissionPaintable% [jclass "StartIntermissionPaintable"]))
+(define (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
+  (InitUpdatePaintable.jinit_0 this)
     (set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     
@@ -121,11 +123,14 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas)
         (set-field! f_stringArray this _stringArray)
-        (set-field! f_lastWidth this (JR.newArray 0 (vector-length (get-field f_stringArray this))))
+        (set-field! f_lastWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_stringArray this))))
         (send this jm_setBasicColorP_1 _basicColor)
         (set-field! f_color this (send _basicColor jm_intValue_0))
         (set-field! f_fontSize this (send _font jm_getSize_0))
-        (set-field! f_font this _font)))
+        (set-field! f_font this _font))))
+(define (StartIntermissionPaintable.jnew_4 _gameCanvas _stringArray _basicColor _font)
+  (define this (new StartIntermissionPaintable% [jclass "StartIntermissionPaintable"]))
+  (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
   this)
 
 

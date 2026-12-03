@@ -19,6 +19,7 @@
   "./AnimationBehaviorFactory.rkt")
 (lazy-require ["./IndexedAnimationBehavior.rkt" (IndexedAnimationBehavior.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationBehaviorFactory.rkt"))
 
 (define IndexedAnimationBehaviorFactory%
   (class AnimationBehaviorFactory%
@@ -31,14 +32,17 @@
         (jreturn (IndexedAnimationBehavior.jnew_2 (get-field f_loopTotal this) (get-field f_frameDelayTime this))))))))
 (define (IndexedAnimationBehaviorFactory.jclassValue) IndexedAnimationBehaviorFactory%)
 
-(define (IndexedAnimationBehaviorFactory.jnew_2 _loopTotal _frameDelayTime)
-  (define this (new IndexedAnimationBehaviorFactory% [jclass "IndexedAnimationBehaviorFactory"]))
+(define (IndexedAnimationBehaviorFactory.jinit_2 this _loopTotal _frameDelayTime)
+  (AnimationBehaviorFactory.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_loopTotal this _loopTotal)
-        (set-field! f_frameDelayTime this _frameDelayTime)))
+        (set-field! f_frameDelayTime this _frameDelayTime))))
+(define (IndexedAnimationBehaviorFactory.jnew_2 _loopTotal _frameDelayTime)
+  (define this (new IndexedAnimationBehaviorFactory% [jclass "IndexedAnimationBehaviorFactory"]))
+  (IndexedAnimationBehaviorFactory.jinit_2 this _loopTotal _frameDelayTime)
   this)
 
 

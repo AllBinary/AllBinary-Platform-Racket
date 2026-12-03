@@ -34,9 +34,12 @@
   CharArrayFactory.jcell_instance)
 (define (CharArrayFactory.jsetstatic_instance value) (set! CharArrayFactory.jcell_instance value))
 
+(define (CharArrayFactory.jinit_0 this)
+    (set-field! f_zeroCharArray this (JR.newTypedArray #\C 0 0))
+  (void))
 (define (CharArrayFactory.jnew_0)
   (define this (new CharArrayFactory% [jclass "CharArrayFactory"]))
-    (set-field! f_zeroCharArray this (JR.newArray 0 0))
+  (CharArrayFactory.jinit_0 this)
   this)
 
 (define (CharArrayFactory.jm_getInstance_0)

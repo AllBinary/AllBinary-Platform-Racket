@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ImageArrayBaseRotationAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ImageArrayBaseRotationAnimation.rkt"))
 
 (define ImageArrayRotationAnimation%
   (class ImageArrayBaseRotationAnimation%
@@ -26,8 +27,8 @@
     (define/public (jm_initImageArray_3 _imageArray _angleInfo _totalAngle)
     (let ()
       (let/ec jreturn
-        (set-field! f_expectedTotalFrames this (JR.idiv _totalAngle (JR.className (send (get-field f_angleInfo this) jm_getAngleIncrementInfo_0))))
-        (send (get-field f_angleInfo this) jm_adjustAngle_1 0)
+        (set-field! f_expectedTotalFrames this (JR.idiv _totalAngle (JR.className (JR.className (get-field f_angleInfo this)))))
+        (JR.className (get-field f_angleInfo this))
         (when (not (= (get-field f_expectedTotalFrames this) (send this jm_getSize_0)))
             (begin
             (raise (JR.newException "Exception" "Wrong Number of Frames")))))))
@@ -35,16 +36,19 @@
     (let ()
       (let/ec jreturn
         (super jm_setImageArray_1 _imageArray)
-        (send (get-field f_angleInfo this) jm_adjustAngle_1 0))))))
+        (JR.className (get-field f_angleInfo this)))))))
 (define (ImageArrayRotationAnimation.jclassValue) ImageArrayRotationAnimation%)
 
-(define (ImageArrayRotationAnimation.jnew_4 _imageArray _angleInfo _totalAngle _animationBehavior)
-  (define this (new ImageArrayRotationAnimation% [jclass "ImageArrayRotationAnimation"]))
+(define (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
+  (ImageArrayBaseRotationAnimation.jinit_3 this _imageArray _angleInfo _animationBehavior)
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_initImageArray_3 _imageArray _angleInfo _totalAngle)))
+        (send this jm_initImageArray_3 _imageArray _angleInfo _totalAngle))))
+(define (ImageArrayRotationAnimation.jnew_4 _imageArray _angleInfo _totalAngle _animationBehavior)
+  (define this (new ImageArrayRotationAnimation% [jclass "ImageArrayRotationAnimation"]))
+  (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
   this)
 
 (define (ImageArrayRotationAnimation.jm_createAnimation_2 _anyType _animationBehavior)

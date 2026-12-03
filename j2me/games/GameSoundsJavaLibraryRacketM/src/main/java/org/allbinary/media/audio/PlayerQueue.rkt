@@ -77,14 +77,16 @@
   PlayerQueue.jcell_TOTAL)
 (define (PlayerQueue.jsetstatic_TOTAL value) (set! PlayerQueue.jcell_TOTAL value))
 
-(define (PlayerQueue.jnew_1 _max)
-  (define this (new PlayerQueue% [jclass "PlayerQueue"]))
+(define (PlayerQueue.jinit_1 this _max)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_max this _max)))
+        (set-field! f_max this _max))))
+(define (PlayerQueue.jnew_1 _max)
+  (define this (new PlayerQueue% [jclass "PlayerQueue"]))
+  (PlayerQueue.jinit_1 this _max)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./TouchButtonResource.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResource.rkt"))
 
 (define TouchButtonFireResource%
   (class TouchButtonResource%
@@ -30,11 +31,14 @@
   TouchButtonFireResource.jcell_instance)
 (define (TouchButtonFireResource.jsetstatic_instance value) (set! TouchButtonFireResource.jcell_instance value))
 
-(define (TouchButtonFireResource.jnew_0)
-  (define this (new TouchButtonFireResource% [jclass "TouchButtonFireResource"]))
+(define (TouchButtonFireResource.jinit_0 this)
+  (TouchButtonResource.jinit_2 this "/touch_button_fire_64_by_64.png" "/touch_button_fire_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonFireResource.jnew_0)
+  (define this (new TouchButtonFireResource% [jclass "TouchButtonFireResource"]))
+  (TouchButtonFireResource.jinit_0 this)
   this)
 
 (define (TouchButtonFireResource.jm_getInstance_0)

@@ -53,8 +53,11 @@
   TsUtil.jcell_instance)
 (define (TsUtil.jsetstatic_instance value) (set! TsUtil.jcell_instance value))
 
+(define (TsUtil.jinit_0 this)
+  (void))
 (define (TsUtil.jnew_0)
   (define this (new TsUtil% [jclass "TsUtil"]))
+  (TsUtil.jinit_0 this)
   this)
 
 (define (TsUtil.jm_getInstance_0)

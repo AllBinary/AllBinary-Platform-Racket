@@ -45,10 +45,13 @@
   RandomRotationFactory.jcell_instance)
 (define (RandomRotationFactory.jsetstatic_instance value) (set! RandomRotationFactory.jcell_instance value))
 
-(define (RandomRotationFactory.jnew_0)
-  (define this (new RandomRotationFactory% [jclass "RandomRotationFactory"]))
+(define (RandomRotationFactory.jinit_0 this)
     (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
     (set-field! f_angleFactory this (AngleFactory.jm_getInstance_0))
+  (void))
+(define (RandomRotationFactory.jnew_0)
+  (define this (new RandomRotationFactory% [jclass "RandomRotationFactory"]))
+  (RandomRotationFactory.jinit_0 this)
   this)
 
 (define (RandomRotationFactory.jm_getInstance_0)

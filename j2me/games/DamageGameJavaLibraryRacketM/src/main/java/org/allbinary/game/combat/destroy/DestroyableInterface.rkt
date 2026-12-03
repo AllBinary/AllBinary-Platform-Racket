@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define DestroyableInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "isDestroyed")))))
 (define (DestroyableInterface.jclassValue) DestroyableInterface%)
 
+(define (DestroyableInterface.jinit_0 this)
+  (void))
 (define (DestroyableInterface.jnew_0)
   (define this (new DestroyableInterface% [jclass "DestroyableInterface"]))
+  (DestroyableInterface.jinit_0 this)
   this)
 
 

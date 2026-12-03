@@ -44,10 +44,12 @@
   ImageToRotationImageArrayUtil.jcell_instance)
 (define (ImageToRotationImageArrayUtil.jsetstatic_instance value) (set! ImageToRotationImageArrayUtil.jcell_instance value))
 
+(define (ImageToRotationImageArrayUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ImageToRotationImageArrayUtil.jnew_0)
   (define this (new ImageToRotationImageArrayUtil% [jclass "ImageToRotationImageArrayUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ImageToRotationImageArrayUtil.jinit_0 this)
   this)
 
 (define (ImageToRotationImageArrayUtil.jm_getInstance_0)

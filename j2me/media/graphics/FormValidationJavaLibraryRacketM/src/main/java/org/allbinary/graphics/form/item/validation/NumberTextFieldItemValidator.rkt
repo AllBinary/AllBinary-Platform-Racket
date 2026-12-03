@@ -24,6 +24,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/control/validate/ValidatorBase.rkt"))
 
 (define NumberTextFieldItemValidator%
   (class ValidatorBase%
@@ -75,11 +76,11 @@
                 (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
                 (send _list jm_add_1 (send (send (send _stringMaker jm_append_1 _name) jm_append_1 " is not a number") jm_toString_0)))])
                 (set! _number (send _smallIntegerSingletonFactory jm_createInstance_1 (Integer.jm_parseInt_1 (send (get-field f_textFieldItem this) jm_getString_0))))
-                (if (> (send _number jm_intValue_0) (get-field f_min this))
+                (if (> (JR.i32 (JR.toIntegral _number)) (get-field f_min this))
                     (begin
                     (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
                     (send _list jm_add_1 (send (send (send _stringMaker jm_append_1 _name) jm_append_1 " is to small") jm_toString_0)))
-                    (when (> (send _number jm_intValue_0) (get-field f_max this))
+                    (when (> (JR.i32 (JR.toIntegral _number)) (get-field f_max this))
                     (begin
                     (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
                     (send _list jm_add_1 (send (send (send _stringMaker jm_append_1 _name) jm_append_1 " is to large") jm_toString_0)))))))
@@ -95,8 +96,8 @@
         (jreturn _list))))))
 (define (NumberTextFieldItemValidator.jclassValue) NumberTextFieldItemValidator%)
 
-(define (NumberTextFieldItemValidator.jnew_4 _textFieldItem _maxChars _min _max)
-  (define this (new NumberTextFieldItemValidator% [jclass "NumberTextFieldItemValidator"]))
+(define (NumberTextFieldItemValidator.jinit_4 this _textFieldItem _maxChars _min _max)
+  (ValidatorBase.jinit_0 this)
     
     
     
@@ -106,7 +107,10 @@
         (set-field! f_textFieldItem this _textFieldItem)
         (set-field! f_min this _min)
         (set-field! f_max this _max)
-        (set-field! f_maxChars this _maxChars)))
+        (set-field! f_maxChars this _maxChars))))
+(define (NumberTextFieldItemValidator.jnew_4 _textFieldItem _maxChars _min _max)
+  (define this (new NumberTextFieldItemValidator% [jclass "NumberTextFieldItemValidator"]))
+  (NumberTextFieldItemValidator.jinit_4 this _textFieldItem _maxChars _min _max)
   this)
 
 

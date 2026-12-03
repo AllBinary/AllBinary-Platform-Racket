@@ -34,8 +34,7 @@
   HttpData.jcell_instance)
 (define (HttpData.jsetstatic_instance value) (set! HttpData.jcell_instance value))
 
-(define (HttpData.jnew_0)
-  (define this (new HttpData% [jclass "HttpData"]))
+(define (HttpData.jinit_0 this)
     
     
     
@@ -45,7 +44,10 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (set-field! f_EQUALS this (get-field f_EQUALS _commonSeps))
         (set-field! f_PARAM_SEP this (get-field f_AMPERSAND _commonSeps))
-        (set-field! f_URL_PARAM_SEP this (get-field f_QUESTION _commonSeps))))
+        (set-field! f_URL_PARAM_SEP this (get-field f_QUESTION _commonSeps)))))
+(define (HttpData.jnew_0)
+  (define this (new HttpData% [jclass "HttpData"]))
+  (HttpData.jinit_0 this)
   this)
 
 (define (HttpData.jm_getInstance_0)

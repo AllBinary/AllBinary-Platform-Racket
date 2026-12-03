@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./PaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PaintableInterface.rkt"))
 
 (define Paintable%
   (class JObject%
@@ -33,8 +34,11 @@
       (let/ec jreturn (void))))))
 (define (Paintable.jclassValue) Paintable%)
 
+(define (Paintable.jinit_0 this)
+  (void))
 (define (Paintable.jnew_0)
   (define this (new Paintable% [jclass "Paintable"]))
+  (Paintable.jinit_0 this)
   this)
 
 

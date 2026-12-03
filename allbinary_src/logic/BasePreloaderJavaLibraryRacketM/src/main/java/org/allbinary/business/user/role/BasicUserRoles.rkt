@@ -50,9 +50,12 @@
   BasicUserRoles.jcell_instance)
 (define (BasicUserRoles.jsetstatic_instance value) (set! BasicUserRoles.jcell_instance value))
 
+(define (BasicUserRoles.jinit_0 this)
+    (set-field! f_roleVector this (BasicArrayListD.jnew_0))
+  (void))
 (define (BasicUserRoles.jnew_0)
   (define this (new BasicUserRoles% [jclass "BasicUserRoles"]))
-    (set-field! f_roleVector this (BasicArrayListD.jnew_0))
+  (BasicUserRoles.jinit_0 this)
   this)
 
 (define (BasicUserRoles.jm_getInstance_0)

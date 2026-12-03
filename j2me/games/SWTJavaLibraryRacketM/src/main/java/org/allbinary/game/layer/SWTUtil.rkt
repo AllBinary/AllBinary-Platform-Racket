@@ -35,8 +35,11 @@
   SWTUtil.jcell_SWT)
 (define (SWTUtil.jsetstatic_SWT value) (set! SWTUtil.jcell_SWT value))
 
+(define (SWTUtil.jinit_0 this)
+  (void))
 (define (SWTUtil.jnew_0)
   (define this (new SWTUtil% [jclass "SWTUtil"]))
+  (SWTUtil.jinit_0 this)
   this)
 
 

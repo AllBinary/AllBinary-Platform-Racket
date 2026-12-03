@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onMotionGestureCompleted")))))
 (define (CompleteMotionGestureListenerInterface.jclassValue) CompleteMotionGestureListenerInterface%)
 
+(define (CompleteMotionGestureListenerInterface.jinit_0 this)
+  (void))
 (define (CompleteMotionGestureListenerInterface.jnew_0)
   (define this (new CompleteMotionGestureListenerInterface% [jclass "CompleteMotionGestureListenerInterface"]))
+  (CompleteMotionGestureListenerInterface.jinit_0 this)
   this)
 
 

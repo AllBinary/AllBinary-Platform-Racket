@@ -75,11 +75,14 @@
             (send (StreamUtil.jm_getInstance_0) jm_close_1 _fileOutputStream))))))))
 (define (LicenseServerInitFileUtil.jclassValue) LicenseServerInitFileUtil%)
 
-(define (LicenseServerInitFileUtil.jnew_0)
-  (define this (new LicenseServerInitFileUtil% [jclass "LicenseServerInitFileUtil"]))
+(define (LicenseServerInitFileUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_NULL_OUTPUT_STREAM this (SimpleFileUtil.jm_nullOutputStream_0))
+  (void))
+(define (LicenseServerInitFileUtil.jnew_0)
+  (define this (new LicenseServerInitFileUtil% [jclass "LicenseServerInitFileUtil"]))
+  (LicenseServerInitFileUtil.jinit_0 this)
   this)
 
 

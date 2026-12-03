@@ -32,8 +32,11 @@
       (let/ec jreturn (void))))))
 (define (AdvertisementProcessorInterface.jclassValue) AdvertisementProcessorInterface%)
 
+(define (AdvertisementProcessorInterface.jinit_0 this)
+  (void))
 (define (AdvertisementProcessorInterface.jnew_0)
   (define this (new AdvertisementProcessorInterface% [jclass "AdvertisementProcessorInterface"]))
+  (AdvertisementProcessorInterface.jinit_0 this)
   this)
 
 

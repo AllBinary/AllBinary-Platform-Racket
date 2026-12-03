@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "setListener")))))
 (define (IntermissionInterface.jclassValue) IntermissionInterface%)
 
+(define (IntermissionInterface.jinit_0 this)
+  (void))
 (define (IntermissionInterface.jnew_0)
   (define this (new IntermissionInterface% [jclass "IntermissionInterface"]))
+  (IntermissionInterface.jinit_0 this)
   this)
 
 

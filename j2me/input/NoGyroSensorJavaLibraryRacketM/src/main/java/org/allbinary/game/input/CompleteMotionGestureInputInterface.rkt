@@ -18,14 +18,18 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define CompleteMotionGestureInputInterface%
   (class JObject%
     (super-new)))
 (define (CompleteMotionGestureInputInterface.jclassValue) CompleteMotionGestureInputInterface%)
 
+(define (CompleteMotionGestureInputInterface.jinit_0 this)
+  (void))
 (define (CompleteMotionGestureInputInterface.jnew_0)
   (define this (new CompleteMotionGestureInputInterface% [jclass "CompleteMotionGestureInputInterface"]))
+  (CompleteMotionGestureInputInterface.jinit_0 this)
   this)
 
 

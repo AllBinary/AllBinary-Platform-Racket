@@ -37,12 +37,14 @@
   PlacedLayerFactory.jcell_instance)
 (define (PlacedLayerFactory.jsetstatic_instance value) (set! PlacedLayerFactory.jcell_instance value))
 
-(define (PlacedLayerFactory.jnew_0)
-  (define this (new PlacedLayerFactory% [jclass "PlacedLayerFactory"]))
+(define (PlacedLayerFactory.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (PlacedLayerFactory.jnew_0)
+  (define this (new PlacedLayerFactory% [jclass "PlacedLayerFactory"]))
+  (PlacedLayerFactory.jinit_0 this)
   this)
 
 (define (PlacedLayerFactory.jm_getInstance_0)

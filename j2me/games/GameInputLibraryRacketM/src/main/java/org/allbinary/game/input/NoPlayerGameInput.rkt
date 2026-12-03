@@ -19,6 +19,7 @@
   "./PlayerGameInput.rkt")
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PlayerGameInput.rkt"))
 
 (define NoPlayerGameInput%
   (class PlayerGameInput%
@@ -37,11 +38,14 @@
   NoPlayerGameInput.jcell_SINGLETON)
 (define (NoPlayerGameInput.jsetstatic_SINGLETON value) (set! NoPlayerGameInput.jcell_SINGLETON value))
 
-(define (NoPlayerGameInput.jnew_0)
-  (define this (new NoPlayerGameInput% [jclass "NoPlayerGameInput"]))
+(define (NoPlayerGameInput.jinit_0 this)
+  (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoPlayerGameInput.jnew_0)
+  (define this (new NoPlayerGameInput% [jclass "NoPlayerGameInput"]))
+  (NoPlayerGameInput.jinit_0 this)
   this)
 
 (define (NoPlayerGameInput.jm_getInstance_0)

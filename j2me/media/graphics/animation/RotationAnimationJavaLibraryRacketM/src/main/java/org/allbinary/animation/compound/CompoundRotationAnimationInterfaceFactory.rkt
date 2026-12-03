@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (lazy-require ["./CompoundRotationAnimation.rkt" (CompoundRotationAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./CompoundAnimationInterfaceFactory.rkt"))
 
 (define CompoundRotationAnimationInterfaceFactory%
   (class CompoundAnimationInterfaceFactory%
@@ -32,17 +33,20 @@
     (define/override (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (CompoundRotationAnimation.jnew_2 _animationInterfaceArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (CompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (CompoundRotationAnimationInterfaceFactory.jclassValue) CompoundRotationAnimationInterfaceFactory%)
 
-(define (CompoundRotationAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
-  (define this (new CompoundRotationAnimationInterfaceFactory% [jclass "CompoundRotationAnimationInterfaceFactory"]))
+(define (CompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void)
         (when (eq? _animationBehaviorFactory (AnimationBehaviorFactory.jm_getInstance_0))
             (begin
-            (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this)))))
+            (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this))))))
+(define (CompoundRotationAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (define this (new CompoundRotationAnimationInterfaceFactory% [jclass "CompoundRotationAnimationInterfaceFactory"]))
+  (CompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)
 
 

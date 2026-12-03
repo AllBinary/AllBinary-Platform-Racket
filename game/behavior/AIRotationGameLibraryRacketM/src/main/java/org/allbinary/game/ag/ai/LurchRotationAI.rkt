@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/ag/ai/tactical/LurchAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ag/ai/tactical/LurchAI.rkt"))
 
 (define LurchRotationAI%
   (class LurchAI%
@@ -45,15 +46,18 @@
             (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_LEFT_FRAME _angleIncrementInfo)))))))))))
 (define (LurchRotationAI.jclassValue) LurchRotationAI%)
 
-(define (LurchRotationAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new LurchRotationAI% [jclass "LurchRotationAI"]))
+(define (LurchRotationAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (LurchAI.jinit_2 this _ownerLayerInterface _gameInput)
     
     (let ([_rotationAnimationInterfaceCompositeInterface JR.null])
       (let/ec jreturn
         (void)
         (set! _rotationAnimationInterfaceCompositeInterface (send this jm_getOwnerLayerInterface_0))
         (set-field! f_rotationAnimationInterface this (send _rotationAnimationInterfaceCompositeInterface jm_getRotationAnimationInterface_0))
-        (send this jm_update_0)))
+        (send this jm_update_0))))
+(define (LurchRotationAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new LurchRotationAI% [jclass "LurchRotationAI"]))
+  (LurchRotationAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

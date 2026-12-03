@@ -19,6 +19,7 @@
   "./BaseMenuBehavior.rkt")
 (lazy-require ["./GameCanvasNonBotPaintable.rkt" (GameCanvasNonBotPaintable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseMenuBehavior.rkt"))
 
 (define InGameMenuBehavior%
   (class BaseMenuBehavior%
@@ -55,8 +56,12 @@
   InGameMenuBehavior.jcell_instanceC)
 (define (InGameMenuBehavior.jsetstatic_instanceC value) (set! InGameMenuBehavior.jcell_instanceC value))
 
+(define (InGameMenuBehavior.jinit_0 this)
+  (BaseMenuBehavior.jinit_0 this)
+  (void))
 (define (InGameMenuBehavior.jnew_0)
   (define this (new InGameMenuBehavior% [jclass "InGameMenuBehavior"]))
+  (InGameMenuBehavior.jinit_0 this)
   this)
 
 (define (InGameMenuBehavior.jm_getInstance_0)

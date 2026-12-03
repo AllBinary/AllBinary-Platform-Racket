@@ -19,6 +19,7 @@
   "./BaseImageAnimationFactory.rkt")
 (lazy-require ["./TopToBottomImageAnimation.rkt" (TopToBottomImageAnimation.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define TopToBottomImageAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -27,14 +28,17 @@
     (let ([_scaledImage JR.null])
       (let/ec jreturn
         (set! _scaledImage (JR.className (get-field f_animationFactoryImageScaleUtil this)))
-        (jreturn (TopToBottomImageAnimation.jnew_3 _scaledImage (send this jm_getSequenceArray_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (TopToBottomImageAnimation.jnew_3 _scaledImage (send this jm_getSequenceArray_0) (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (TopToBottomImageAnimationFactory.jclassValue) TopToBottomImageAnimationFactory%)
 
-(define (TopToBottomImageAnimationFactory.jnew_3 _image _sequenceArray _animationBehaviorFactory)
-  (define this (new TopToBottomImageAnimationFactory% [jclass "TopToBottomImageAnimationFactory"]))
+(define (TopToBottomImageAnimationFactory.jinit_3 this _image _sequenceArray _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray (send _image jm_getWidth_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TopToBottomImageAnimationFactory.jnew_3 _image _sequenceArray _animationBehaviorFactory)
+  (define this (new TopToBottomImageAnimationFactory% [jclass "TopToBottomImageAnimationFactory"]))
+  (TopToBottomImageAnimationFactory.jinit_3 this _image _sequenceArray _animationBehaviorFactory)
   this)
 
 

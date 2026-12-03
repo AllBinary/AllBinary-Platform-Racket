@@ -103,14 +103,16 @@
         (jreturn #f))))))
 (define (GameAdStateBase.jclassValue) GameAdStateBase%)
 
-(define (GameAdStateBase.jnew_1 _adConfiguration)
-  (define this (new GameAdStateBase% [jclass "GameAdStateBase"]))
+(define (GameAdStateBase.jinit_1 this _adConfiguration)
     
     (set-field! f_advertisementsP this (Advertisements.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_adConfigurationP this _adConfiguration)))
+        (set-field! f_adConfigurationP this _adConfiguration))))
+(define (GameAdStateBase.jnew_1 _adConfiguration)
+  (define this (new GameAdStateBase% [jclass "GameAdStateBase"]))
+  (GameAdStateBase.jinit_1 this _adConfiguration)
   this)
 
 

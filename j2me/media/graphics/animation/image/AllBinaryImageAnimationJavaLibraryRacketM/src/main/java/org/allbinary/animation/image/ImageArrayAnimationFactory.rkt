@@ -21,6 +21,7 @@
 (lazy-require ["./ImageArrayAnimation.rkt" (ImageArrayAnimation.jnew_2)])
 (lazy-require ["./AdjustedImageArrayAnimation.rkt" (AdjustedImageArrayAnimation.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define ImageArrayAnimationFactory%
   (class JObject%
@@ -42,8 +43,7 @@
       (let/ec jreturn (void))))))
 (define (ImageArrayAnimationFactory.jclassValue) ImageArrayAnimationFactory%)
 
-(define (ImageArrayAnimationFactory.jnew_4 _imageArray _dx _dy _animationBehaviorFactory)
-  (define this (new ImageArrayAnimationFactory% [jclass "ImageArrayAnimationFactory"]))
+(define (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)
     (set-field! f_dx this 0)
     (set-field! f_dy this 0)
     
@@ -53,7 +53,10 @@
         (set-field! f_imageArray this _imageArray)
         (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
         (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy)))
+        (set-field! f_dy this _dy))))
+(define (ImageArrayAnimationFactory.jnew_4 _imageArray _dx _dy _animationBehaviorFactory)
+  (define this (new ImageArrayAnimationFactory% [jclass "ImageArrayAnimationFactory"]))
+  (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)
   this)
 
 

@@ -50,8 +50,7 @@
   AllBinarySensorManager.jcell_instance)
 (define (AllBinarySensorManager.jsetstatic_instance value) (set! AllBinarySensorManager.jcell_instance value))
 
-(define (AllBinarySensorManager.jnew_0)
-  (define this (new AllBinarySensorManager% [jclass "AllBinarySensorManager"]))
+(define (AllBinarySensorManager.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
@@ -62,7 +61,10 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
             (GyroSensorFactory.jm_init_0)
-            (AccelerometerSensorFactory.jm_init_0))))
+            (AccelerometerSensorFactory.jm_init_0)))))
+(define (AllBinarySensorManager.jnew_0)
+  (define this (new AllBinarySensorManager% [jclass "AllBinarySensorManager"]))
+  (AllBinarySensorManager.jinit_0 this)
   this)
 
 (define (AllBinarySensorManager.jm_getInstance_0)

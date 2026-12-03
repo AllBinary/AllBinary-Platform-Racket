@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (AnalogControllerVisitor.jclassValue) AnalogControllerVisitor%)
 
+(define (AnalogControllerVisitor.jinit_0 this)
+  (void))
 (define (AnalogControllerVisitor.jnew_0)
   (define this (new AnalogControllerVisitor% [jclass "AnalogControllerVisitor"]))
+  (AnalogControllerVisitor.jinit_0 this)
   this)
 
 

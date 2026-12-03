@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
 (define LastKeyAIVisitor%
   (class Visitor%
@@ -42,12 +43,15 @@
         (jreturn (get-field f_TRUE this)))))))
 (define (LastKeyAIVisitor.jclassValue) LastKeyAIVisitor%)
 
-(define (LastKeyAIVisitor.jnew_0)
-  (define this (new LastKeyAIVisitor% [jclass "LastKeyAIVisitor"]))
+(define (LastKeyAIVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_TRUE this (get-field f_TRUE (BooleanFactory.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LastKeyAIVisitor.jnew_0)
+  (define this (new LastKeyAIVisitor% [jclass "LastKeyAIVisitor"]))
+  (LastKeyAIVisitor.jinit_0 this)
   this)
 
 

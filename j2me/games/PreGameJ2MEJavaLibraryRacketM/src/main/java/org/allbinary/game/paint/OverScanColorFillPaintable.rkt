@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ColorFillPaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ColorFillPaintable.rkt"))
 
 (define OverScanColorFillPaintable%
   (class ColorFillPaintable%
@@ -29,11 +30,14 @@
         (send _graphics jm_fillRect_4 (JR.i32 (- (send _graphics jm_getClipX_0))) (JR.i32 (- (send _graphics jm_getClipY_0))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipX_0) 2)))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipY_0) 2))))))))))
 (define (OverScanColorFillPaintable.jclassValue) OverScanColorFillPaintable%)
 
-(define (OverScanColorFillPaintable.jnew_1 _basicColor)
-  (define this (new OverScanColorFillPaintable% [jclass "OverScanColorFillPaintable"]))
+(define (OverScanColorFillPaintable.jinit_1 this _basicColor)
+  (ColorFillPaintable.jinit_1 this _basicColor)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OverScanColorFillPaintable.jnew_1 _basicColor)
+  (define this (new OverScanColorFillPaintable% [jclass "OverScanColorFillPaintable"]))
+  (OverScanColorFillPaintable.jinit_1 this _basicColor)
   this)
 
 

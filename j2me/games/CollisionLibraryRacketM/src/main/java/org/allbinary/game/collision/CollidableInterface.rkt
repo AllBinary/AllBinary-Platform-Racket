@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define CollidableInterface%
   (class JObject%
@@ -32,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "getCollisionTypeWith")))))
 (define (CollidableInterface.jclassValue) CollidableInterface%)
 
+(define (CollidableInterface.jinit_0 this)
+  (void))
 (define (CollidableInterface.jnew_0)
   (define this (new CollidableInterface% [jclass "CollidableInterface"]))
+  (CollidableInterface.jinit_0 this)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/game/physics/velocity/BasicVelocityProperties.rkt" (BasicVelocityProperties.jnew_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/BasicDecimal.rkt" (BasicDecimal.jstatic_ZERO_BIGDECIMAL)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicConstantVelocityMovement.rkt"))
 
 (define NoBasicConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
@@ -29,11 +30,14 @@
       (let/ec jreturn (void))))))
 (define (NoBasicConstantVelocityMovement.jclassValue) NoBasicConstantVelocityMovement%)
 
-(define (NoBasicConstantVelocityMovement.jnew_0)
-  (define this (new NoBasicConstantVelocityMovement% [jclass "NoBasicConstantVelocityMovement"]))
+(define (NoBasicConstantVelocityMovement.jinit_0 this)
+  (BasicConstantVelocityMovement.jinit_2 this (BasicDecimal.jstatic_ZERO_BIGDECIMAL) (BasicVelocityProperties.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoBasicConstantVelocityMovement.jnew_0)
+  (define this (new NoBasicConstantVelocityMovement% [jclass "NoBasicConstantVelocityMovement"]))
+  (NoBasicConstantVelocityMovement.jinit_0 this)
   this)
 
 

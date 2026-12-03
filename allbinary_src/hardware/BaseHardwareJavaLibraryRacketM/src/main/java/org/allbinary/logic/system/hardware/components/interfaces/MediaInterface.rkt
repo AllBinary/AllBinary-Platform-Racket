@@ -23,8 +23,11 @@
     (super-new)))
 (define (MediaInterface.jclassValue) MediaInterface%)
 
+(define (MediaInterface.jinit_0 this)
+  (void))
 (define (MediaInterface.jnew_0)
   (define this (new MediaInterface% [jclass "MediaInterface"]))
+  (MediaInterface.jinit_0 this)
   this)
 
 

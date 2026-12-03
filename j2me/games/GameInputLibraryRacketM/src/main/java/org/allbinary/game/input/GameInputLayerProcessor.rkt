@@ -19,6 +19,7 @@
   "../../../../org/allbinary/layer/LayerProcessor.rkt")
 (lazy-require ["./GameInputLayerManager.rkt" (GameInputLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define GameInputLayerProcessor%
   (class LayerProcessor%
@@ -38,11 +39,14 @@
             (jreturn #f))))))))
 (define (GameInputLayerProcessor.jclassValue) GameInputLayerProcessor%)
 
-(define (GameInputLayerProcessor.jnew_0)
-  (define this (new GameInputLayerProcessor% [jclass "GameInputLayerProcessor"]))
+(define (GameInputLayerProcessor.jinit_0 this)
+  (LayerProcessor.jinit_1 this (GameInputLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameInputLayerProcessor.jnew_0)
+  (define this (new GameInputLayerProcessor% [jclass "GameInputLayerProcessor"]))
+  (GameInputLayerProcessor.jinit_0 this)
   this)
 
 

@@ -42,10 +42,12 @@
   LogUtil.jcell_instance)
 (define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
+(define (LogUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (LogUtil.jnew_0)
   (define this (new LogUtil% [jclass "LogUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (LogUtil.jinit_0 this)
   this)
 
 (define (LogUtil.jm_getInstance_0)

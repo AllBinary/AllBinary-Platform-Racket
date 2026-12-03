@@ -19,6 +19,7 @@
   "./CollidableNeverCollideBehavior.rkt")
 (lazy-require ["./CollisionTypeFactory.rkt" (CollisionTypeFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableNeverCollideBehavior.rkt"))
 
 (define CollidableAlwaysPickupNeverCollideBehavior%
   (class CollidableNeverCollideBehavior%
@@ -29,11 +30,14 @@
         (jreturn (get-field f_PICKUP (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableAlwaysPickupNeverCollideBehavior.jclassValue) CollidableAlwaysPickupNeverCollideBehavior%)
 
-(define (CollidableAlwaysPickupNeverCollideBehavior.jnew_0)
-  (define this (new CollidableAlwaysPickupNeverCollideBehavior% [jclass "CollidableAlwaysPickupNeverCollideBehavior"]))
+(define (CollidableAlwaysPickupNeverCollideBehavior.jinit_0 this)
+  (CollidableNeverCollideBehavior.jinit_1 this #t)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CollidableAlwaysPickupNeverCollideBehavior.jnew_0)
+  (define this (new CollidableAlwaysPickupNeverCollideBehavior% [jclass "CollidableAlwaysPickupNeverCollideBehavior"]))
+  (CollidableAlwaysPickupNeverCollideBehavior.jinit_0 this)
   this)
 
 

@@ -43,14 +43,16 @@
         (jreturn (get-field f_name this)))))))
 (define (GameInputMapping.jclassValue) GameInputMapping%)
 
-(define (GameInputMapping.jnew_2 _name _gameKey)
-  (define this (new GameInputMapping% [jclass "GameInputMapping"]))
+(define (GameInputMapping.jinit_2 this _name _gameKey)
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
     (let ()
       (let/ec jreturn
         (send this jm_setName_1 _name)
-        (send this jm_setGameKey_1 _gameKey)))
+        (send this jm_setGameKey_1 _gameKey))))
+(define (GameInputMapping.jnew_2 _name _gameKey)
+  (define this (new GameInputMapping% [jclass "GameInputMapping"]))
+  (GameInputMapping.jinit_2 this _name _gameKey)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define ViewPositionEventHandler%
   (class BasicEventHandler%
@@ -66,11 +67,14 @@
   ViewPositionEventHandler.jcell_SINGLETON)
 (define (ViewPositionEventHandler.jsetstatic_SINGLETON value) (set! ViewPositionEventHandler.jcell_SINGLETON value))
 
-(define (ViewPositionEventHandler.jnew_0)
-  (define this (new ViewPositionEventHandler% [jclass "ViewPositionEventHandler"]))
+(define (ViewPositionEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ViewPositionEventHandler.jnew_0)
+  (define this (new ViewPositionEventHandler% [jclass "ViewPositionEventHandler"]))
+  (ViewPositionEventHandler.jinit_0 this)
   this)
 
 (define (ViewPositionEventHandler.jm_getInstance_0)

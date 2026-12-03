@@ -19,17 +19,21 @@
   "../../../../org/allbinary/layer/LayerManager.rkt")
 (lazy-require ["../../../../org/allbinary/layer/LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerManager.rkt"))
 
 (define OptimizedAllBinaryCollisionLayerManager%
   (class LayerManager%
     (super-new)))
 (define (OptimizedAllBinaryCollisionLayerManager.jclassValue) OptimizedAllBinaryCollisionLayerManager%)
 
-(define (OptimizedAllBinaryCollisionLayerManager.jnew_0)
-  (define this (new OptimizedAllBinaryCollisionLayerManager% [jclass "OptimizedAllBinaryCollisionLayerManager"]))
+(define (OptimizedAllBinaryCollisionLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OptimizedAllBinaryCollisionLayerManager.jnew_0)
+  (define this (new OptimizedAllBinaryCollisionLayerManager% [jclass "OptimizedAllBinaryCollisionLayerManager"]))
+  (OptimizedAllBinaryCollisionLayerManager.jinit_0 this)
   this)
 
 

@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "setPoints")))))
 (define (VectorInterface.jclassValue) VectorInterface%)
 
+(define (VectorInterface.jinit_0 this)
+  (void))
 (define (VectorInterface.jnew_0)
   (define this (new VectorInterface% [jclass "VectorInterface"]))
+  (VectorInterface.jinit_0 this)
   this)
 
 

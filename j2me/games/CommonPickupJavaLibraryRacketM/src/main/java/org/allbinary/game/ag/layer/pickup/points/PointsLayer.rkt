@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../../org/allbinary/view/ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayer.rkt"))
 
 (define PointsLayer%
   (class AllBinaryLayer%
@@ -36,13 +37,16 @@
         (send _scoreableInterface jm_addPoints_1 (get-field f_points this)))))))
 (define (PointsLayer.jclassValue) PointsLayer%)
 
-(define (PointsLayer.jnew_1 _points)
-  (define this (new PointsLayer% [jclass "PointsLayer"]))
+(define (PointsLayer.jinit_1 this _points)
+  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_points this _points)))
+        (set-field! f_points this _points))))
+(define (PointsLayer.jnew_1 _points)
+  (define this (new PointsLayer% [jclass "PointsLayer"]))
+  (PointsLayer.jinit_1 this _points)
   this)
 
 

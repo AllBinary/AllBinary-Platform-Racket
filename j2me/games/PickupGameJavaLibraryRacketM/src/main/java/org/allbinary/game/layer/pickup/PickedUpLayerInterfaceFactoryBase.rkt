@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./PickedUpLayerInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PickedUpLayerInterfaceFactoryInterface.rkt"))
 
 (define PickedUpLayerInterfaceFactoryBase%
   (class JObject%
@@ -42,8 +43,11 @@
   PickedUpLayerInterfaceFactoryBase.jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE)
 (define (PickedUpLayerInterfaceFactoryBase.jsetstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE value) (set! PickedUpLayerInterfaceFactoryBase.jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE value))
 
+(define (PickedUpLayerInterfaceFactoryBase.jinit_0 this)
+  (void))
 (define (PickedUpLayerInterfaceFactoryBase.jnew_0)
   (define this (new PickedUpLayerInterfaceFactoryBase% [jclass "PickedUpLayerInterfaceFactoryBase"]))
+  (PickedUpLayerInterfaceFactoryBase.jinit_0 this)
   this)
 
 

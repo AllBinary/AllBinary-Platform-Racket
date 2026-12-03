@@ -19,6 +19,7 @@
   "./DestroyableInterface.rkt")
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./DestroyableInterface.rkt"))
 
 (define DestroyableBaseBehavior%
   (class JObject%
@@ -42,8 +43,11 @@
   DestroyableBaseBehavior.jcell_instance)
 (define (DestroyableBaseBehavior.jsetstatic_instance value) (set! DestroyableBaseBehavior.jcell_instance value))
 
+(define (DestroyableBaseBehavior.jinit_0 this)
+  (void))
 (define (DestroyableBaseBehavior.jnew_0)
   (define this (new DestroyableBaseBehavior% [jclass "DestroyableBaseBehavior"]))
+  (DestroyableBaseBehavior.jinit_0 this)
   this)
 
 (define (DestroyableBaseBehavior.jm_getInstance_0)

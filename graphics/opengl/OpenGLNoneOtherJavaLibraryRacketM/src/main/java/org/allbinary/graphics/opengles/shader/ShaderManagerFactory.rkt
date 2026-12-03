@@ -34,8 +34,11 @@
   ShaderManagerFactory.jcell_instance)
 (define (ShaderManagerFactory.jsetstatic_instance value) (set! ShaderManagerFactory.jcell_instance value))
 
+(define (ShaderManagerFactory.jinit_0 this)
+  (void))
 (define (ShaderManagerFactory.jnew_0)
   (define this (new ShaderManagerFactory% [jclass "ShaderManagerFactory"]))
+  (ShaderManagerFactory.jinit_0 this)
   this)
 
 (define (ShaderManagerFactory.jm_getInstance_0)

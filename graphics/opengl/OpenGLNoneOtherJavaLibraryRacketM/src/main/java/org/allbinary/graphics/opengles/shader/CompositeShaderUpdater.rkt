@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ShaderUpdater.rkt"))
 
 (define CompositeShaderUpdater%
   (class ShaderUpdater%
@@ -40,11 +41,14 @@
   CompositeShaderUpdater.jcell_instanceC)
 (define (CompositeShaderUpdater.jsetstatic_instanceC value) (set! CompositeShaderUpdater.jcell_instanceC value))
 
-(define (CompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
-  (define this (new CompositeShaderUpdater% [jclass "CompositeShaderUpdater"]))
+(define (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (ShaderUpdater.jinit_0 this)
     (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (CompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (define this (new CompositeShaderUpdater% [jclass "CompositeShaderUpdater"]))
+  (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   this)
 
 (define (CompositeShaderUpdater.jm_getInstance_0)

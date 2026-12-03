@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseTouchInput.rkt"))
 
 (define BasicTouchButtonsBuilder%
   (class BaseTouchInput%
@@ -43,9 +44,13 @@
   BasicTouchButtonsBuilder.jcell_SINGLETON)
 (define (BasicTouchButtonsBuilder.jsetstatic_SINGLETON value) (set! BasicTouchButtonsBuilder.jcell_SINGLETON value))
 
+(define (BasicTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (BasicTouchButtonsBuilder.jnew_0)
   (define this (new BasicTouchButtonsBuilder% [jclass "BasicTouchButtonsBuilder"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (BasicTouchButtonsBuilder.jinit_0 this)
   this)
 
 (define (BasicTouchButtonsBuilder.jm_getInstance_0)

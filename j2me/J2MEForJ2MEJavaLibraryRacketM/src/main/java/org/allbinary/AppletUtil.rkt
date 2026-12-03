@@ -23,10 +23,12 @@
     (super-new)))
 (define (AppletUtil.jclassValue) AppletUtil%)
 
+(define (AppletUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AppletUtil.jnew_0)
   (define this (new AppletUtil% [jclass "AppletUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AppletUtil.jinit_0 this)
   this)
 
 (define (AppletUtil.jm_isAppletLoader_1 _anyType)

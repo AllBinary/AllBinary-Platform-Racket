@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./DebugInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./DebugInterface.rkt"))
 
 (define NoDebug%
   (class JObject%
@@ -48,8 +49,11 @@
   NoDebug.jcell_SINGLETON)
 (define (NoDebug.jsetstatic_SINGLETON value) (set! NoDebug.jcell_SINGLETON value))
 
+(define (NoDebug.jinit_0 this)
+  (void))
 (define (NoDebug.jnew_0)
   (define this (new NoDebug% [jclass "NoDebug"]))
+  (NoDebug.jinit_0 this)
   this)
 
 (define (NoDebug.jm_getInstance_0)

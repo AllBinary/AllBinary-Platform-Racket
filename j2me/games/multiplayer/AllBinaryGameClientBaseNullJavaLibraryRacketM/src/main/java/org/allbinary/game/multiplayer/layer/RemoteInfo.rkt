@@ -28,10 +28,12 @@
   RemoteInfo.jcell_REMOTE_INFO)
 (define (RemoteInfo.jsetstatic_REMOTE_INFO value) (set! RemoteInfo.jcell_REMOTE_INFO value))
 
+(define (RemoteInfo.jinit_4 this _username _actorSessionId _playerInputId _id)
+    (let ()
+      (let/ec jreturn (void))))
 (define (RemoteInfo.jnew_4 _username _actorSessionId _playerInputId _id)
   (define this (new RemoteInfo% [jclass "RemoteInfo"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (RemoteInfo.jinit_4 this _username _actorSessionId _playerInputId _id)
   this)
 
 

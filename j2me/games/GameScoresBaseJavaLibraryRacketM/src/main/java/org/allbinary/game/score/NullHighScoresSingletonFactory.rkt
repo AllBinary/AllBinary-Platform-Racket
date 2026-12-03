@@ -31,8 +31,11 @@
   NullHighScoresSingletonFactory.jcell_SINGLETON)
 (define (NullHighScoresSingletonFactory.jsetstatic_SINGLETON value) (set! NullHighScoresSingletonFactory.jcell_SINGLETON value))
 
+(define (NullHighScoresSingletonFactory.jinit_0 this)
+  (void))
 (define (NullHighScoresSingletonFactory.jnew_0)
   (define this (new NullHighScoresSingletonFactory% [jclass "NullHighScoresSingletonFactory"]))
+  (NullHighScoresSingletonFactory.jinit_0 this)
   this)
 
 (define (NullHighScoresSingletonFactory.jm_getInstance_0)

@@ -42,11 +42,13 @@
   DestroyEventCircularStaticPool.jcell_instance)
 (define (DestroyEventCircularStaticPool.jsetstatic_instance value) (set! DestroyEventCircularStaticPool.jcell_instance value))
 
-(define (DestroyEventCircularStaticPool.jnew_0)
-  (define this (new DestroyEventCircularStaticPool% [jclass "DestroyEventCircularStaticPool"]))
+(define (DestroyEventCircularStaticPool.jinit_0 this)
     (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DestroyEventCircularStaticPool.jnew_0)
+  (define this (new DestroyEventCircularStaticPool% [jclass "DestroyEventCircularStaticPool"]))
+  (DestroyEventCircularStaticPool.jinit_0 this)
   this)
 
 (define (DestroyEventCircularStaticPool.jm_getInstance_0)

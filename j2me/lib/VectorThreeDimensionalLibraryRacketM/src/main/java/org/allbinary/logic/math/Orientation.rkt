@@ -51,8 +51,7 @@
   Orientation.jcell_SINGLETON)
 (define (Orientation.jsetstatic_SINGLETON value) (set! Orientation.jcell_SINGLETON value))
 
-(define (Orientation.jnew_3 _yaw _pitch _roll)
-  (define this (new Orientation% [jclass "Orientation"]))
+(define (Orientation.jinit_3 this _yaw _pitch _roll)
     (set-field! f_yaw this (BasicDecimal.jnew_1 0))
     (set-field! f_pitch this (BasicDecimal.jnew_1 0))
     (set-field! f_roll this (BasicDecimal.jnew_1 0))
@@ -60,7 +59,10 @@
       (let/ec jreturn
         (send (get-field f_yaw this) jm_setint_1 _yaw)
         (send (get-field f_pitch this) jm_setint_1 _pitch)
-        (send (get-field f_roll this) jm_setint_1 _roll)))
+        (send (get-field f_roll this) jm_setint_1 _roll))))
+(define (Orientation.jnew_3 _yaw _pitch _roll)
+  (define this (new Orientation% [jclass "Orientation"]))
+  (Orientation.jinit_3 this _yaw _pitch _roll)
   this)
 
 (define (Orientation.jm_getInstance_3 _yaw _pitch _roll)

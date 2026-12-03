@@ -54,7 +54,7 @@
                 (set-field! f_offsetY this (JR.i32 (+ 2 (JR.idiv (JR.i32 (* (get-field f_charHeight this) 2)) 3)))))))))
         (set! _size (string-length _string))
         (set! _aChar 0)
-        (set! _offsetXArray (JR.newArray 0 _size))
+        (set! _offsetXArray (JR.newTypedArray #\I 0 _size))
         (begin
             (set! _index (JR.i32 (- _size 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
@@ -90,7 +90,7 @@
         (set! _extraLines 0)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _stringArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _stringArray))
                 (let/ec jcontinue
             (set! _string (vector-ref _stringArray _index))
             (when (not (eq? _string (get-field f_EMPTY_STRING this)))
@@ -130,13 +130,16 @@
   DrawVerticalStringUtil.jcell_instance)
 (define (DrawVerticalStringUtil.jsetstatic_instance value) (set! DrawVerticalStringUtil.jcell_instance value))
 
-(define (DrawVerticalStringUtil.jnew_0)
-  (define this (new DrawVerticalStringUtil% [jclass "DrawVerticalStringUtil"]))
+(define (DrawVerticalStringUtil.jinit_0 this)
     (set-field! f_EMPTY_STRING this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     
     (set-field! f_offsetXArray this (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
+  (void))
+(define (DrawVerticalStringUtil.jnew_0)
+  (define this (new DrawVerticalStringUtil% [jclass "DrawVerticalStringUtil"]))
+  (DrawVerticalStringUtil.jinit_0 this)
   this)
 
 (define (DrawVerticalStringUtil.jm_getInstance_0)

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/draw/DrawStringUtil.rkt" (DrawStringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameCommandCanvas.rkt"))
 
 (define GameInputMappingInstructionsCanvas%
   (class GameCommandCanvas%
@@ -69,8 +70,8 @@
   GameInputMappingInstructionsCanvas.jcell_NAME)
 (define (GameInputMappingInstructionsCanvas.jsetstatic_NAME value) (set! GameInputMappingInstructionsCanvas.jcell_NAME value))
 
-(define (GameInputMappingInstructionsCanvas.jnew_2 _commandListener _allBinaryGameLayerManager)
-  (define this (new GameInputMappingInstructionsCanvas% [jclass "GameInputMappingInstructionsCanvas"]))
+(define (GameInputMappingInstructionsCanvas.jinit_2 this _commandListener _allBinaryGameLayerManager)
+  (GameCommandCanvas.jinit_4 this _commandListener (GameInputMappingInstructionsCanvas.jstatic_NAME) (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
     (set-field! f_drawStringUtil this (DrawStringUtil.jm_getInstance_0))
     (set-field! f_TITLE this "Input Instructions")
     (set-field! f_instructions this (vector "Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."))
@@ -80,7 +81,10 @@
       (let/ec jreturn
         (void)
         (JR.className (get-field f_logUtil this))
-        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f))))
+        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
+(define (GameInputMappingInstructionsCanvas.jnew_2 _commandListener _allBinaryGameLayerManager)
+  (define this (new GameInputMappingInstructionsCanvas% [jclass "GameInputMappingInstructionsCanvas"]))
+  (GameInputMappingInstructionsCanvas.jinit_2 this _commandListener _allBinaryGameLayerManager)
   this)
 
 

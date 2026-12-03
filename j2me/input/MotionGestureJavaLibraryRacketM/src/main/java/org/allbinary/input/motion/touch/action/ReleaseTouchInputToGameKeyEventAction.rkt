@@ -24,6 +24,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define ReleaseTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -40,8 +41,8 @@
   ReleaseTouchInputToGameKeyEventAction.jcell_instance)
 (define (ReleaseTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! ReleaseTouchInputToGameKeyEventAction.jcell_instance value))
 
-(define (ReleaseTouchInputToGameKeyEventAction.jnew_0)
-  (define this (new ReleaseTouchInputToGameKeyEventAction% [jclass "ReleaseTouchInputToGameKeyEventAction"]))
+(define (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Release Action" (get-field f_RELEASED (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (set-field! f_NONE this (get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
@@ -50,7 +51,10 @@
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.className (get-field f_logUtil this)))])
             (send this jm_setGameKey_1 (get-field f_NONE this))
-            (send this jm_setGameKeyEvent_1 (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_NONE this))))))
+            (send this jm_setGameKeyEvent_1 (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_NONE this)))))))
+(define (ReleaseTouchInputToGameKeyEventAction.jnew_0)
+  (define this (new ReleaseTouchInputToGameKeyEventAction% [jclass "ReleaseTouchInputToGameKeyEventAction"]))
+  (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (ReleaseTouchInputToGameKeyEventAction.jm_getInstance_0)

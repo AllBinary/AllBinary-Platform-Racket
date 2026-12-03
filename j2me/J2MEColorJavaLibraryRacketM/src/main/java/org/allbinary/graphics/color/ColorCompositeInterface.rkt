@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./BasicColorCompositeSetterInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicColorCompositeSetterInterface.rkt"))
 
 (define ColorCompositeInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getBasicColorP")))))
 (define (ColorCompositeInterface.jclassValue) ColorCompositeInterface%)
 
+(define (ColorCompositeInterface.jinit_0 this)
+  (void))
 (define (ColorCompositeInterface.jnew_0)
   (define this (new ColorCompositeInterface% [jclass "ColorCompositeInterface"]))
+  (ColorCompositeInterface.jinit_0 this)
   this)
 
 

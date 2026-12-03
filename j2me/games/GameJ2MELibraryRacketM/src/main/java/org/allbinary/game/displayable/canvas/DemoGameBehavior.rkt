@@ -70,9 +70,12 @@
   DemoGameBehavior.jcell_instance)
 (define (DemoGameBehavior.jsetstatic_instance value) (set! DemoGameBehavior.jcell_instance value))
 
+(define (DemoGameBehavior.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (DemoGameBehavior.jnew_0)
   (define this (new DemoGameBehavior% [jclass "DemoGameBehavior"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (DemoGameBehavior.jinit_0 this)
   this)
 
 (define (DemoGameBehavior.jm_getInstance_0)

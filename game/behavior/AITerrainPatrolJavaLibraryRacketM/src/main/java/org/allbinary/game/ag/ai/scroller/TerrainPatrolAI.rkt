@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/game/terrain/TerrainEventListener.rkt" (TerrainEventListener.jnew_0)])
 (lazy-require ["../../../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PacePatrolAI.rkt"))
 
 (define TerrainPatrolAI%
   (class PacePatrolAI%
@@ -57,8 +58,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TerrainPatrolAI.jclassValue) TerrainPatrolAI%)
 
-(define (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new TerrainPatrolAI% [jclass "TerrainPatrolAI"]))
+(define (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_terrainEventListener this (TerrainEventListener.jnew_0))
     (set-field! f_DOWN this (get-field f_DOWN (AngleFactory.jm_getInstance_0)))
     (set-field! f_CLIFF this (BasicTerrainInfo.jnew_1 (get-field f_DOWN this)))
@@ -66,7 +67,10 @@
       (let/ec jreturn
         (void)
         (send (TerrainEventHandler.jm_getInstance_1 _ownerLayerInterface) jm_addListener_1 (get-field f_terrainEventListener this))
-        (send (get-field f_terrainEventListener this) jm_onTerrainEvent_1 (send (TerrainEventCircularStaticPool.jm_getInstance_0) jm_getNext_1 (get-field f_CLIFF this)))))
+        (send (get-field f_terrainEventListener this) jm_onTerrainEvent_1 (send (TerrainEventCircularStaticPool.jm_getInstance_0) jm_getNext_1 (get-field f_CLIFF this))))))
+(define (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new TerrainPatrolAI% [jclass "TerrainPatrolAI"]))
+  (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

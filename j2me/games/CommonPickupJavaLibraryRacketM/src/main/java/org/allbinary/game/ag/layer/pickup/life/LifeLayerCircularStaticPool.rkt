@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define LifeLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
@@ -31,11 +32,14 @@
         (send _lifeLayer jm_visit_1 _lifeInterface))))))
 (define (LifeLayerCircularStaticPool.jclassValue) LifeLayerCircularStaticPool%)
 
-(define (LifeLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
-  (define this (new LifeLayerCircularStaticPool% [jclass "LifeLayerCircularStaticPool"]))
+(define (LifeLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
+  (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total)))
+        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
+(define (LifeLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
+  (define this (new LifeLayerCircularStaticPool% [jclass "LifeLayerCircularStaticPool"]))
+  (LifeLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   this)
 
 

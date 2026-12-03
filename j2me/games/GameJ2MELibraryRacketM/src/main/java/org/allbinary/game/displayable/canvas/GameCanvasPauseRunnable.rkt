@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameRunnable.rkt"))
 
 (define GameCanvasPauseRunnable%
   (class GameRunnable%
@@ -44,13 +45,16 @@
                 (send (get-field f_allBinaryGameCanvas this) jm_processSleep_0)))))))))
 (define (GameCanvasPauseRunnable.jclassValue) GameCanvasPauseRunnable%)
 
-(define (GameCanvasPauseRunnable.jnew_1 _allBinaryGameCanvas)
-  (define this (new GameCanvasPauseRunnable% [jclass "GameCanvasPauseRunnable"]))
+(define (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
+  (GameRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas)))
+        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
+(define (GameCanvasPauseRunnable.jnew_1 _allBinaryGameCanvas)
+  (define this (new GameCanvasPauseRunnable% [jclass "GameCanvasPauseRunnable"]))
+  (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
   this)
 
 

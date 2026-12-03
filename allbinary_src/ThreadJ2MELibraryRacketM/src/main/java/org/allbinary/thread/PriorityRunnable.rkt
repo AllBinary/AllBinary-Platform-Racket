@@ -30,8 +30,11 @@
       (raise (JR.newException "AbstractMethodError" "reset")))))
 (define (PriorityRunnable.jclassValue) PriorityRunnable%)
 
+(define (PriorityRunnable.jinit_0 this)
+  (void))
 (define (PriorityRunnable.jnew_0)
   (define this (new PriorityRunnable% [jclass "PriorityRunnable"]))
+  (PriorityRunnable.jinit_0 this)
   this)
 
 

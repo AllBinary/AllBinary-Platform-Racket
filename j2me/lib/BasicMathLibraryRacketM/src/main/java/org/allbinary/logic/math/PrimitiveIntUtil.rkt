@@ -24,10 +24,12 @@
     (super-new)))
 (define (PrimitiveIntUtil.jclassValue) PrimitiveIntUtil%)
 
+(define (PrimitiveIntUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (PrimitiveIntUtil.jnew_0)
   (define this (new PrimitiveIntUtil% [jclass "PrimitiveIntUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (PrimitiveIntUtil.jinit_0 this)
   this)
 
 (define (PrimitiveIntUtil.jm_getArrayInstance_0)

@@ -24,10 +24,12 @@
     (super-new)))
 (define (GameLayerUtil.jclassValue) GameLayerUtil%)
 
+(define (GameLayerUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GameLayerUtil.jnew_0)
   (define this (new GameLayerUtil% [jclass "GameLayerUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GameLayerUtil.jinit_0 this)
   this)
 
 (define (GameLayerUtil.jm_isOnScreen_1 _layer)

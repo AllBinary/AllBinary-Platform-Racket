@@ -20,6 +20,8 @@
   "./CacheableInterface.rkt")
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/util/BasicArrayListD.rkt"))
+(provide (all-from-out "./CacheableInterface.rkt"))
 
 (define BasicArrayListCacheable%
   (class BasicArrayListD%
@@ -30,8 +32,12 @@
         (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (BasicArrayListCacheable.jclassValue) BasicArrayListCacheable%)
 
+(define (BasicArrayListCacheable.jinit_0 this)
+  (BasicArrayListD.jinit_0 this)
+  (void))
 (define (BasicArrayListCacheable.jnew_0)
   (define this (new BasicArrayListCacheable% [jclass "BasicArrayListCacheable"]))
+  (BasicArrayListCacheable.jinit_0 this)
   this)
 
 

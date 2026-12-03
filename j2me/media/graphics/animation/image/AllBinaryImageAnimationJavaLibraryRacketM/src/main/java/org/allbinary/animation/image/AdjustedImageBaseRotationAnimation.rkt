@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ImageBaseRotationAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ImageBaseRotationAnimation.rkt"))
 
 (define AdjustedImageBaseRotationAnimation%
   (class ImageBaseRotationAnimation%
@@ -35,14 +36,17 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustedImageBaseRotationAnimation.jclassValue) AdjustedImageBaseRotationAnimation%)
 
-(define (AdjustedImageBaseRotationAnimation.jnew_6 _image _angleInfo _totalAngle _dx _dy _animationBehavior)
-  (define this (new AdjustedImageBaseRotationAnimation% [jclass "AdjustedImageBaseRotationAnimation"]))
+(define (AdjustedImageBaseRotationAnimation.jinit_6 this _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy)))
+        (send this jm_init_2 _dx _dy))))
+(define (AdjustedImageBaseRotationAnimation.jnew_6 _image _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (define this (new AdjustedImageBaseRotationAnimation% [jclass "AdjustedImageBaseRotationAnimation"]))
+  (AdjustedImageBaseRotationAnimation.jinit_6 this _image _angleInfo _totalAngle _dx _dy _animationBehavior)
   this)
 
 

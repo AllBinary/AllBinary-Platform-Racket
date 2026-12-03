@@ -19,6 +19,7 @@
   "../../../java/lang/Thread.rkt"
   "./RunnableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./RunnableInterface.rkt"))
 
 (define ABRunnable%
   (class JObject%
@@ -44,9 +45,12 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (ABRunnable.jclassValue) ABRunnable%)
 
+(define (ABRunnable.jinit_0 this)
+    (set-field! f_running this #f)
+  (void))
 (define (ABRunnable.jnew_0)
   (define this (new ABRunnable% [jclass "ABRunnable"]))
-    (set-field! f_running this #f)
+  (ABRunnable.jinit_0 this)
   this)
 
 

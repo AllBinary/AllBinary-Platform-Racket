@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/system/os/OperatingSystemFactory.rkt" (OperatingSystemFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ClientInformation.rkt"))
 
 ; This is the information sent to the license server
 (define AbeClientInformation%
@@ -51,12 +52,15 @@
             (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Special Name: ") jm_append_1 (send this jm_getSpecialName_0)) jm_toString_0) this (get-field f_CONSTRUCTOR _commonStrings))))))))
 (define (AbeClientInformation.jclassValue) AbeClientInformation%)
 
-(define (AbeClientInformation.jnew_4 _name _version _specialName _shortName)
-  (define this (new AbeClientInformation% [jclass "AbeClientInformation"]))
+(define (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
+  (ClientInformation.jinit_4 this _name _version _specialName _shortName)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AbeClientInformation.jnew_4 _name _version _specialName _shortName)
+  (define this (new AbeClientInformation% [jclass "AbeClientInformation"]))
+  (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
   this)
 
 

@@ -23,6 +23,7 @@
 (lazy-require ["./LastFetchHighScoresFactory.rkt" (LastFetchHighScoresFactory.jm_getInstance_0)])
 (lazy-require ["./NullHighScoresSingletonFactory.rkt" (NullHighScoresSingletonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresHelperBaseInterface.rkt"))
 
 (define HighScoresHelperBase%
   (class JObject%
@@ -35,7 +36,7 @@
         (if (not (JR.null? _highScoresArrayP))
             (begin
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START _commonStrings)) jm_appendint_1 (vector-length _highScoresArrayP)) jm_toString_0) this "setHighScoresArray"))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START _commonStrings)) jm_appendint_1 (JR.length _highScoresArrayP)) jm_toString_0) this "setHighScoresArray"))
             (begin
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START _commonStrings) this "setHighScoresArray")))
@@ -64,10 +65,13 @@
       (let/ec jreturn (void))))))
 (define (HighScoresHelperBase.jclassValue) HighScoresHelperBase%)
 
-(define (HighScoresHelperBase.jnew_0)
-  (define this (new HighScoresHelperBase% [jclass "HighScoresHelperBase"]))
+(define (HighScoresHelperBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_highScoresArrayP this (get-field f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0)))
+  (void))
+(define (HighScoresHelperBase.jnew_0)
+  (define this (new HighScoresHelperBase% [jclass "HighScoresHelperBase"]))
+  (HighScoresHelperBase.jinit_0 this)
   this)
 
 

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (BasicWeaponPartFactoryInterface.jclassValue) BasicWeaponPartFactoryInterface%)
 
+(define (BasicWeaponPartFactoryInterface.jinit_0 this)
+  (void))
 (define (BasicWeaponPartFactoryInterface.jnew_0)
   (define this (new BasicWeaponPartFactoryInterface% [jclass "BasicWeaponPartFactoryInterface"]))
+  (BasicWeaponPartFactoryInterface.jinit_0 this)
   this)
 
 

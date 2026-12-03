@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./NoPlayerGameInput.rkt" (NoPlayerGameInput.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PlayerGameInputCompositeInterface.rkt"))
 
 (define NullPlayerGameInputComposite%
   (class JObject%
@@ -46,8 +47,11 @@
   NullPlayerGameInputComposite.jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE)
 (define (NullPlayerGameInputComposite.jsetstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE value) (set! NullPlayerGameInputComposite.jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE value))
 
+(define (NullPlayerGameInputComposite.jinit_0 this)
+  (void))
 (define (NullPlayerGameInputComposite.jnew_0)
   (define this (new NullPlayerGameInputComposite% [jclass "NullPlayerGameInputComposite"]))
+  (NullPlayerGameInputComposite.jinit_0 this)
   this)
 
 

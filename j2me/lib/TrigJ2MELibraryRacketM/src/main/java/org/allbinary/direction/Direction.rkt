@@ -61,8 +61,7 @@
   Direction.jcell_directionArray)
 (define (Direction.jsetstatic_directionArray value) (set! Direction.jcell_directionArray value))
 
-(define (Direction.jnew_4 _name _otherName _value _frameFactor)
-  (define this (new Direction% [jclass "Direction"]))
+(define (Direction.jinit_4 this _name _otherName _value _frameFactor)
     
     
     
@@ -73,7 +72,10 @@
         (set-field! f_otherName this _otherName)
         (set-field! f_value this _value)
         (set-field! f_frameFactor this _frameFactor)
-        (vector-set! (Direction.jstatic_directionArray) _value this)))
+        (vector-set! (Direction.jstatic_directionArray) _value this))))
+(define (Direction.jnew_4 _name _otherName _value _frameFactor)
+  (define this (new Direction% [jclass "Direction"]))
+  (Direction.jinit_4 this _name _otherName _value _frameFactor)
   this)
 
 (define (Direction.jm_getInstance_1 _direction)

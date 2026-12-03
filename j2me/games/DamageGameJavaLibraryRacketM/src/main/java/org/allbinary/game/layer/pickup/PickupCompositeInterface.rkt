@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "setPickupBehavior")))))
 (define (PickupCompositeInterface.jclassValue) PickupCompositeInterface%)
 
+(define (PickupCompositeInterface.jinit_0 this)
+  (void))
 (define (PickupCompositeInterface.jnew_0)
   (define this (new PickupCompositeInterface% [jclass "PickupCompositeInterface"]))
+  (PickupCompositeInterface.jinit_0 this)
   this)
 
 

@@ -19,6 +19,7 @@
   "../../../../org/allbinary/graphics/RelativeRelationship.rkt")
 (lazy-require ["../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/RelativeRelationship.rkt"))
 
 (define RelativeLayerRelationship%
   (class RelativeRelationship%
@@ -38,13 +39,16 @@
         (jreturn (JR.i32 (+ (send (get-field f_layer this) jm_getZP_0) (super jm_getZ_0)))))))))
 (define (RelativeLayerRelationship.jclassValue) RelativeLayerRelationship%)
 
-(define (RelativeLayerRelationship.jnew_3 _layer _point _typesAllowedList)
-  (define this (new RelativeLayerRelationship% [jclass "RelativeLayerRelationship"]))
+(define (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
+  (RelativeRelationship.jinit_2 this _point _typesAllowedList)
     (set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_layer this _layer)))
+        (set-field! f_layer this _layer))))
+(define (RelativeLayerRelationship.jnew_3 _layer _point _typesAllowedList)
+  (define this (new RelativeLayerRelationship% [jclass "RelativeLayerRelationship"]))
+  (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
   this)
 
 

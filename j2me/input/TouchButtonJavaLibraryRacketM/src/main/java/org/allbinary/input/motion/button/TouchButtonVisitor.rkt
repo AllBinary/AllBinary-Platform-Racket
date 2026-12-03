@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (TouchButtonVisitor.jclassValue) TouchButtonVisitor%)
 
+(define (TouchButtonVisitor.jinit_0 this)
+  (void))
 (define (TouchButtonVisitor.jnew_0)
   (define this (new TouchButtonVisitor% [jclass "TouchButtonVisitor"]))
+  (TouchButtonVisitor.jinit_0 this)
   this)
 
 

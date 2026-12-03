@@ -45,10 +45,12 @@
   GameInputProcessor.jcell_instance)
 (define (GameInputProcessor.jsetstatic_instance value) (set! GameInputProcessor.jcell_instance value))
 
+(define (GameInputProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GameInputProcessor.jnew_0)
   (define this (new GameInputProcessor% [jclass "GameInputProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GameInputProcessor.jinit_0 this)
   this)
 
 (define (GameInputProcessor.jm_getInstance_0)

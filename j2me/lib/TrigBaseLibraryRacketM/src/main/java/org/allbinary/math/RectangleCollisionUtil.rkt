@@ -45,10 +45,12 @@
   RectangleCollisionUtil.jcell_instance)
 (define (RectangleCollisionUtil.jsetstatic_instance value) (set! RectangleCollisionUtil.jcell_instance value))
 
+(define (RectangleCollisionUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (RectangleCollisionUtil.jnew_0)
   (define this (new RectangleCollisionUtil% [jclass "RectangleCollisionUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (RectangleCollisionUtil.jinit_0 this)
   this)
 
 (define (RectangleCollisionUtil.jm_getInstance_0)

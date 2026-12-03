@@ -29,8 +29,11 @@
   PartInterfaceUtil.jcell_SINGLETON)
 (define (PartInterfaceUtil.jsetstatic_SINGLETON value) (set! PartInterfaceUtil.jcell_SINGLETON value))
 
+(define (PartInterfaceUtil.jinit_0 this)
+  (void))
 (define (PartInterfaceUtil.jnew_0)
   (define this (new PartInterfaceUtil% [jclass "PartInterfaceUtil"]))
+  (PartInterfaceUtil.jinit_0 this)
   this)
 
 (define (PartInterfaceUtil.jm_getZeroArray_0)

@@ -40,12 +40,14 @@
   ExceptionUtil.jcell_instance)
 (define (ExceptionUtil.jsetstatic_instance value) (set! ExceptionUtil.jcell_instance value))
 
-(define (ExceptionUtil.jnew_0)
-  (define this (new ExceptionUtil% [jclass "ExceptionUtil"]))
+(define (ExceptionUtil.jinit_0 this)
     (set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
     (set-field! f_NONE this "No Stack Trace")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ExceptionUtil.jnew_0)
+  (define this (new ExceptionUtil% [jclass "ExceptionUtil"]))
+  (ExceptionUtil.jinit_0 this)
   this)
 
 (define (ExceptionUtil.jm_getInstance_0)

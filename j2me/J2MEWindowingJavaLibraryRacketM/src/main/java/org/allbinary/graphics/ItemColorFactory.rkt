@@ -32,11 +32,14 @@
   ItemColorFactory.jcell_instance)
 (define (ItemColorFactory.jsetstatic_instance value) (set! ItemColorFactory.jcell_instance value))
 
-(define (ItemColorFactory.jnew_0)
-  (define this (new ItemColorFactory% [jclass "ItemColorFactory"]))
+(define (ItemColorFactory.jinit_0 this)
     (set-field! f_INVERT_PAINT this #xFF000000)
     (set-field! f_PAINT this #xFFe07718)
     (set-field! f_TEXT_FIELD_NO_FOCUS this #x7F7F7F)
+  (void))
+(define (ItemColorFactory.jnew_0)
+  (define this (new ItemColorFactory% [jclass "ItemColorFactory"]))
+  (ItemColorFactory.jinit_0 this)
   this)
 
 (define (ItemColorFactory.jm_getInstance_0)

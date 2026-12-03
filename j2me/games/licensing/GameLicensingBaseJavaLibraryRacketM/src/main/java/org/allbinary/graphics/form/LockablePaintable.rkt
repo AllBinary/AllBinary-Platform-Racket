@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/system/security/licensing/LockedResources.rkt" (LockedResources.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/system/security/licensing/LockedUtil.rkt" (LockedUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ItemPaintable.rkt"))
 
 (define LockablePaintable%
   (class ItemPaintable%
@@ -43,13 +44,16 @@
         (jreturn (get-field f_animation this)))))))
 (define (LockablePaintable.jclassValue) LockablePaintable%)
 
-(define (LockablePaintable.jnew_1 _lockedIndex)
-  (define this (new LockablePaintable% [jclass "LockablePaintable"]))
+(define (LockablePaintable.jinit_1 this _lockedIndex)
+  (ItemPaintable.jinit_0 this)
     (set-field! f_animation this (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0)))))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_lockedIndex this _lockedIndex)))
+        (set-field! f_lockedIndex this _lockedIndex))))
+(define (LockablePaintable.jnew_1 _lockedIndex)
+  (define this (new LockablePaintable% [jclass "LockablePaintable"]))
+  (LockablePaintable.jinit_1 this _lockedIndex)
   this)
 
 

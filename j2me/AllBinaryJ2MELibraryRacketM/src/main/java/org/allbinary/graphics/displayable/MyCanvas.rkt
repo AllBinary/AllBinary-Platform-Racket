@@ -29,6 +29,8 @@
 (lazy-require ["./CanvasStrings.rkt" (CanvasStrings.jm_getInstance_0)])
 (lazy-require ["./DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./DisplayableInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/command/MyCommandInterface.rkt"))
 
 (define MyCanvas%
   (class Canvas%
@@ -170,8 +172,7 @@
       (let/ec jreturn (void))))))
 (define (MyCanvas.jclassValue) MyCanvas%)
 
-(define (MyCanvas.jnew_2 _name _childNameList)
-  (define this (new MyCanvas% [jclass "MyCanvas"]))
+(define (MyCanvas.jinit_2 this _name _childNameList)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
@@ -189,7 +190,10 @@
         (send (get-field f_displayInfo this) jm_update_2 this (get-field f_CONSTRUCTOR (get-field f_canvasStrings this)))
         (set-field! f_name this _name)
         (set-field! f_childNameList this _childNameList)
-        (set-field! f_commandStack this (send (StdUtil.jm_getInstance_0) jm_createStack_0))))
+        (set-field! f_commandStack this (send (StdUtil.jm_getInstance_0) jm_createStack_0)))))
+(define (MyCanvas.jnew_2 _name _childNameList)
+  (define this (new MyCanvas% [jclass "MyCanvas"]))
+  (MyCanvas.jinit_2 this _name _childNameList)
   this)
 
 

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/thread/ARunnable.rkt"))
 
 (define HighScoreRunnable%
   (class ARunnable%
@@ -58,12 +59,15 @@
             (send _highScoresCanvas jm_executeUpdate_0)))))))
 (define (HighScoreRunnable.jclassValue) HighScoreRunnable%)
 
-(define (HighScoreRunnable.jnew_1 _highScoresCanvas)
-  (define this (new HighScoreRunnable% [jclass "HighScoreRunnable"]))
+(define (HighScoreRunnable.jinit_1 this _highScoresCanvas)
+  (ARunnable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_highScoresCanvas this _highScoresCanvas)))
+        (set-field! f_highScoresCanvas this _highScoresCanvas))))
+(define (HighScoreRunnable.jnew_1 _highScoresCanvas)
+  (define this (new HighScoreRunnable% [jclass "HighScoreRunnable"]))
+  (HighScoreRunnable.jinit_1 this _highScoresCanvas)
   this)
 
 

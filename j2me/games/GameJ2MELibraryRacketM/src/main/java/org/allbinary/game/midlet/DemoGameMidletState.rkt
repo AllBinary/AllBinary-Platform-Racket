@@ -23,10 +23,12 @@
     (super-new)))
 (define (DemoGameMidletState.jclassValue) DemoGameMidletState%)
 
+(define (DemoGameMidletState.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DemoGameMidletState.jnew_0)
   (define this (new DemoGameMidletState% [jclass "DemoGameMidletState"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DemoGameMidletState.jinit_0 this)
   this)
 
 

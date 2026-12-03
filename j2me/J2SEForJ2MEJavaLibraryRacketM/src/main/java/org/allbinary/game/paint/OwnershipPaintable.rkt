@@ -25,6 +25,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 ;J2SEForJ2ME
 (define OwnershipPaintable%
@@ -65,8 +67,8 @@
         (send _graphics jm_drawString_4 (get-field f_COPYRIGHT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_COPYRIGHT_Y this))) (get-field f_anchor this)))))))
 (define (OwnershipPaintable.jclassValue) OwnershipPaintable%)
 
-(define (OwnershipPaintable.jnew_0)
-  (define this (new OwnershipPaintable% [jclass "OwnershipPaintable"]))
+(define (OwnershipPaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -77,7 +79,10 @@
     
     
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OwnershipPaintable.jnew_0)
+  (define this (new OwnershipPaintable% [jclass "OwnershipPaintable"]))
+  (OwnershipPaintable.jinit_0 this)
   this)
 
 (define (OwnershipPaintable.jm_getInstance_0)

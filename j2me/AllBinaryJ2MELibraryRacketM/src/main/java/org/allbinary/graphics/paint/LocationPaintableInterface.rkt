@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "paintXY")))))
 (define (LocationPaintableInterface.jclassValue) LocationPaintableInterface%)
 
+(define (LocationPaintableInterface.jinit_0 this)
+  (void))
 (define (LocationPaintableInterface.jnew_0)
   (define this (new LocationPaintableInterface% [jclass "LocationPaintableInterface"]))
+  (LocationPaintableInterface.jinit_0 this)
   this)
 
 

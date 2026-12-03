@@ -22,6 +22,8 @@
 (lazy-require ["../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageArrayAnimation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/animation/special/SpecialAnimationInterface.rkt"))
 
 (define ImageArraySpecialAnimation%
   (class ImageArrayAnimation%
@@ -69,15 +71,18 @@
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ImageArraySpecialAnimation.jclassValue) ImageArraySpecialAnimation%)
 
-(define (ImageArraySpecialAnimation.jnew_2 _imageArray _animationBehavior)
-  (define this (new ImageArraySpecialAnimation% [jclass "ImageArraySpecialAnimation"]))
+(define (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
+  (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
     (set-field! f_loopCount this 0)
     (set-field! f_loopCountTotal this 1)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_reset_0)))
+        (send this jm_reset_0))))
+(define (ImageArraySpecialAnimation.jnew_2 _imageArray _animationBehavior)
+  (define this (new ImageArraySpecialAnimation% [jclass "ImageArraySpecialAnimation"]))
+  (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
   this)
 
 

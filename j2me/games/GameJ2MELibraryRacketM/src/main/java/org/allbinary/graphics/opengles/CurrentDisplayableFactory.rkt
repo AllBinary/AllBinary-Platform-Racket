@@ -139,8 +139,7 @@
   CurrentDisplayableFactory.jcell_instance)
 (define (CurrentDisplayableFactory.jsetstatic_instance value) (set! CurrentDisplayableFactory.jcell_instance value))
 
-(define (CurrentDisplayableFactory.jnew_0)
-  (define this (new CurrentDisplayableFactory% [jclass "CurrentDisplayableFactory"]))
+(define (CurrentDisplayableFactory.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
     (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
@@ -161,7 +160,10 @@
         (send (get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (get-field f_OPTIONS (get-field f_canvasStrings this)))
         (send (get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (GameInputMappingCanvas.jstatic_NAME))
         (send (get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (GameInputMappingInstructionsCanvas.jstatic_NAME))
-        (send (get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (HighScoresCanvas.jstatic_NAME))))
+        (send (get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (HighScoresCanvas.jstatic_NAME)))))
+(define (CurrentDisplayableFactory.jnew_0)
+  (define this (new CurrentDisplayableFactory% [jclass "CurrentDisplayableFactory"]))
+  (CurrentDisplayableFactory.jinit_0 this)
   this)
 
 (define (CurrentDisplayableFactory.jm_getInstance_0)

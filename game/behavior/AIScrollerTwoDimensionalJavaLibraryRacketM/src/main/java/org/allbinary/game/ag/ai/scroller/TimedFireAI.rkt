@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define TimedFireAI%
   (class BasicAI%
@@ -46,14 +47,17 @@
   TimedFireAI.jcell_TIME)
 (define (TimedFireAI.jsetstatic_TIME value) (set! TimedFireAI.jcell_TIME value))
 
-(define (TimedFireAI.jnew_3 _delay _ownerLayerInterface _gameInput)
-  (define this (new TimedFireAI% [jclass "TimedFireAI"]))
+(define (TimedFireAI.jinit_3 this _delay _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_maxFireDelayTimeHelper this (TimeDelayHelper.jnew_1 0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_delay this _delay)))
+        (set-field! f_delay this _delay))))
+(define (TimedFireAI.jnew_3 _delay _ownerLayerInterface _gameInput)
+  (define this (new TimedFireAI% [jclass "TimedFireAI"]))
+  (TimedFireAI.jinit_3 this _delay _ownerLayerInterface _gameInput)
   this)
 
 

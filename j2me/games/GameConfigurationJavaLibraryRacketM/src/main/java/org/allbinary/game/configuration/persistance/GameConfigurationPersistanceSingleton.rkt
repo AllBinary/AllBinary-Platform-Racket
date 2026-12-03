@@ -19,6 +19,7 @@
   "./KeyValuePersistance.rkt")
 (lazy-require ["./GamePersistanceStrings.rkt" (GamePersistanceStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./KeyValuePersistance.rkt"))
 
 (define GameConfigurationPersistanceSingleton%
   (class KeyValuePersistance%
@@ -31,11 +32,14 @@
   GameConfigurationPersistanceSingleton.jcell_GAME_PERSISTANCE)
 (define (GameConfigurationPersistanceSingleton.jsetstatic_GAME_PERSISTANCE value) (set! GameConfigurationPersistanceSingleton.jcell_GAME_PERSISTANCE value))
 
-(define (GameConfigurationPersistanceSingleton.jnew_0)
-  (define this (new GameConfigurationPersistanceSingleton% [jclass "GameConfigurationPersistanceSingleton"]))
+(define (GameConfigurationPersistanceSingleton.jinit_0 this)
+  (KeyValuePersistance.jinit_1 this (get-field f_SAVED_GAME_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameConfigurationPersistanceSingleton.jnew_0)
+  (define this (new GameConfigurationPersistanceSingleton% [jclass "GameConfigurationPersistanceSingleton"]))
+  (GameConfigurationPersistanceSingleton.jinit_0 this)
   this)
 
 (define (GameConfigurationPersistanceSingleton.jm_getInstance_0)

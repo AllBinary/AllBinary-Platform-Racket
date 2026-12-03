@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define DiagonalUpRightTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   DiagonalUpRightTouchInputToGameKeyEventAction.jcell_instance)
 (define (DiagonalUpRightTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! DiagonalUpRightTouchInputToGameKeyEventAction.jcell_instance value))
 
-(define (DiagonalUpRightTouchInputToGameKeyEventAction.jnew_0)
-  (define this (new DiagonalUpRightTouchInputToGameKeyEventAction% [jclass "DiagonalUpRightTouchInputToGameKeyEventAction"]))
+(define (DiagonalUpRightTouchInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Right Action" (get-field f_DIAGONAL_UP_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DiagonalUpRightTouchInputToGameKeyEventAction.jnew_0)
+  (define this (new DiagonalUpRightTouchInputToGameKeyEventAction% [jclass "DiagonalUpRightTouchInputToGameKeyEventAction"]))
+  (DiagonalUpRightTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DiagonalUpRightTouchInputToGameKeyEventAction.jm_getInstance_0)

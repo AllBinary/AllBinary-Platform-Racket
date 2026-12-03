@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/media/audio/CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/audio/CompositeSound.rkt"))
 
 (define DropWeaponSound%
   (class CompositeSound%
@@ -30,11 +31,14 @@
   DropWeaponSound.jcell_soundInterface)
 (define (DropWeaponSound.jsetstatic_soundInterface value) (set! DropWeaponSound.jcell_soundInterface value))
 
-(define (DropWeaponSound.jnew_0)
-  (define this (new DropWeaponSound% [jclass "DropWeaponSound"]))
+(define (DropWeaponSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/mine.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DropWeaponSound.jnew_0)
+  (define this (new DropWeaponSound% [jclass "DropWeaponSound"]))
+  (DropWeaponSound.jinit_0 this)
   this)
 
 (define (DropWeaponSound.jm_getInstance_0)

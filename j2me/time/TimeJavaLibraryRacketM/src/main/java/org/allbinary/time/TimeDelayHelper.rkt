@@ -146,15 +146,17 @@
             (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))))
 (define (TimeDelayHelper.jclassValue) TimeDelayHelper%)
 
-(define (TimeDelayHelper.jnew_1 _delay)
-  (define this (new TimeDelayHelper% [jclass "TimeDelayHelper"]))
+(define (TimeDelayHelper.jinit_1 this _delay)
     (set-field! f_startTime this (JR.i32 (- 1)))
     (set-field! f_elapsedTimeAtPause this (Long.jstatic_MIN_VALUE))
     
     (let ()
       (let/ec jreturn
         (set-field! f_delay this _delay)
-        (send this jm_setStartTimeTNT_0)))
+        (send this jm_setStartTimeTNT_0))))
+(define (TimeDelayHelper.jnew_1 _delay)
+  (define this (new TimeDelayHelper% [jclass "TimeDelayHelper"]))
+  (TimeDelayHelper.jinit_1 this _delay)
   this)
 
 

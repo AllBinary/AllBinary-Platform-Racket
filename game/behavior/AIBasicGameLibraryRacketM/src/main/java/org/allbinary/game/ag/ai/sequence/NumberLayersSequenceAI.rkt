@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "./SequenceAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SequenceAI.rkt"))
 
 (define NumberLayersSequenceAI%
   (class SequenceAI%
@@ -34,13 +35,16 @@
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberLayersSequenceAI.jclassValue) NumberLayersSequenceAI%)
 
-(define (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
-  (define this (new NumberLayersSequenceAI% [jclass "NumberLayersSequenceAI"]))
+(define (NumberLayersSequenceAI.jinit_4 this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (SequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_numberOfLayersLeft this _numberOfEnemiesLeft)))
+        (set-field! f_numberOfLayersLeft this _numberOfEnemiesLeft))))
+(define (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (define this (new NumberLayersSequenceAI% [jclass "NumberLayersSequenceAI"]))
+  (NumberLayersSequenceAI.jinit_4 this _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)
 
 

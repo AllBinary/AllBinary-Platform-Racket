@@ -77,15 +77,17 @@
   CircularIndexUtil.jcell_NULL_CIRCULAR_INDEX_UTIL)
 (define (CircularIndexUtil.jsetstatic_NULL_CIRCULAR_INDEX_UTIL value) (set! CircularIndexUtil.jcell_NULL_CIRCULAR_INDEX_UTIL value))
 
-(define (CircularIndexUtil.jnew_2 _index _size)
-  (define this (new CircularIndexUtil% [jclass "CircularIndexUtil"]))
+(define (CircularIndexUtil.jinit_2 this _index _size)
     (set-field! f_index this 0)
     (set-field! f_lastIndex this 0)
     (set-field! f_size this 0)
     (let ()
       (let/ec jreturn
         (send this jm_setSize_1 _size)
-        (send this jm_setIndex_1 _index)))
+        (send this jm_setIndex_1 _index))))
+(define (CircularIndexUtil.jnew_2 _index _size)
+  (define this (new CircularIndexUtil% [jclass "CircularIndexUtil"]))
+  (CircularIndexUtil.jinit_2 this _index _size)
   this)
 
 (define (CircularIndexUtil.jm_createInstance_1 _max)

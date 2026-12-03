@@ -20,6 +20,7 @@
 (lazy-require ["../../../../javax/microedition/lcdui/game/Sprite.rkt" (Sprite.jnew_3)])
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./SpriteFactoryInterface.rkt"))
 
 (define SpriteFactory%
   (class JObject%
@@ -37,9 +38,12 @@
   SpriteFactory.jcell_instance)
 (define (SpriteFactory.jsetstatic_instance value) (set! SpriteFactory.jcell_instance value))
 
+(define (SpriteFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (SpriteFactory.jnew_0)
   (define this (new SpriteFactory% [jclass "SpriteFactory"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (SpriteFactory.jinit_0 this)
   this)
 
 (define (SpriteFactory.jm_getInstance_0)

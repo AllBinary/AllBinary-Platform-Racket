@@ -22,6 +22,8 @@
 (lazy-require ["../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./RotationAnimation.rkt"))
+(provide (all-from-out "./VectorAnimationInterface.rkt"))
 
 (define VectorBaseRotationAnimation%
   (class RotationAnimation%
@@ -50,7 +52,7 @@
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-length (get-field f_currentPoints this))))))
+        (jreturn (JR.length (get-field f_currentPoints this))))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -69,7 +71,7 @@
             (set! _nextPoint JR.null)
             (set! _point JR.null)
             (set! _currentPointsFrame (vector-ref (get-field f_currentPoints this) (JR.className (get-field f_circularIndexUtil this))))
-            (set! _size (vector-length _currentPointsFrame))
+            (set! _size (JR.length _currentPointsFrame))
             (set! _index (JR.i32 (- _size 2)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                     (let/ec jcontinue
@@ -90,7 +92,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_currentPoints this _currentPoints)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (vector-length (get-field f_currentPoints this)))))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_currentPoints this)))))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -101,14 +103,17 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (VectorBaseRotationAnimation.jclassValue) VectorBaseRotationAnimation%)
 
-(define (VectorBaseRotationAnimation.jnew_4 _angleInfo _currentPoints _basicColor _animationBehavior)
-  (define this (new VectorBaseRotationAnimation% [jclass "VectorBaseRotationAnimation"]))
+(define (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
         (send this jm_setPoints_1 _currentPoints)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (VectorBaseRotationAnimation.jnew_4 _angleInfo _currentPoints _basicColor _animationBehavior)
+  (define this (new VectorBaseRotationAnimation% [jclass "VectorBaseRotationAnimation"]))
+  (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
   this)
 
 

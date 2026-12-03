@@ -23,8 +23,11 @@
     (super-new)))
 (define (FireWireInterface.jclassValue) FireWireInterface%)
 
+(define (FireWireInterface.jinit_0 this)
+  (void))
 (define (FireWireInterface.jnew_0)
   (define this (new FireWireInterface% [jclass "FireWireInterface"]))
+  (FireWireInterface.jinit_0 this)
   this)
 
 

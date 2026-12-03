@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onFullScreenDisplay")))))
 (define (ScreenListenerInterface.jclassValue) ScreenListenerInterface%)
 
+(define (ScreenListenerInterface.jinit_0 this)
+  (void))
 (define (ScreenListenerInterface.jnew_0)
   (define this (new ScreenListenerInterface% [jclass "ScreenListenerInterface"]))
+  (ScreenListenerInterface.jinit_0 this)
   this)
 
 

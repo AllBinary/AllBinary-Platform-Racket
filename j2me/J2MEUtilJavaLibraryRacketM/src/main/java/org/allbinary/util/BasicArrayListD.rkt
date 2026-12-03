@@ -18,17 +18,21 @@
   "../../../allbinary_java.rkt"
   "./BasicArrayListS.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicArrayListS.rkt"))
 
 (define BasicArrayListD%
   (class BasicArrayListS%
     (super-new)))
 (define (BasicArrayListD.jclassValue) BasicArrayListD%)
 
-(define (BasicArrayListD.jnew_0)
-  (define this (new BasicArrayListD% [jclass "BasicArrayListD"]))
+(define (BasicArrayListD.jinit_0 this)
+  (BasicArrayListS.jinit_1 this 7)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (BasicArrayListD.jnew_0)
+  (define this (new BasicArrayListD% [jclass "BasicArrayListD"]))
+  (BasicArrayListD.jinit_0 this)
   this)
 
 

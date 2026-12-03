@@ -20,6 +20,8 @@
   "../../../org/allbinary/input/event/VirtualKeyboardEventListenerInterface.rkt")
 (lazy-require ["../../../org/allbinary/input/event/VirtualKeyboardEventHandler.rkt" (VirtualKeyboardEventHandler.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/business/advertisement/GameAdStateBase.rkt"))
+(provide (all-from-out "../../../org/allbinary/input/event/VirtualKeyboardEventListenerInterface.rkt"))
 
 (define GameAdState%
   (class GameAdStateBase%
@@ -33,12 +35,15 @@
         (super jm_onEvent_1 _eventObject))))))
 (define (GameAdState.jclassValue) GameAdState%)
 
-(define (GameAdState.jnew_1 _adConfiguration)
-  (define this (new GameAdState% [jclass "GameAdState"]))
+(define (GameAdState.jinit_1 this _adConfiguration)
+  (GameAdStateBase.jinit_1 this _adConfiguration)
     (let ()
       (let/ec jreturn
         (void)
-        (send (VirtualKeyboardEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)))
+        (send (VirtualKeyboardEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
+(define (GameAdState.jnew_1 _adConfiguration)
+  (define this (new GameAdState% [jclass "GameAdState"]))
+  (GameAdState.jinit_1 this _adConfiguration)
   this)
 
 

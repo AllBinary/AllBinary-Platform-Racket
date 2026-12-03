@@ -55,12 +55,14 @@
   GameMode.jcell_CLIENT)
 (define (GameMode.jsetstatic_CLIENT value) (set! GameMode.jcell_CLIENT value))
 
-(define (GameMode.jnew_1 _name)
-  (define this (new GameMode% [jclass "GameMode"]))
+(define (GameMode.jinit_1 this _name)
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (send this jm_setName_1 _name)))
+        (send this jm_setName_1 _name))))
+(define (GameMode.jnew_1 _name)
+  (define this (new GameMode% [jclass "GameMode"]))
+  (GameMode.jinit_1 this _name)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./PickedUpLayerInterfaceFactoryBase.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PickedUpLayerInterfaceFactoryBase.rkt"))
 
 (define PickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactoryBase%
@@ -39,8 +40,8 @@
         (jreturn (get-field f_pickedUpLayerType this)))))))
 (define (PickedUpLayerInterfaceFactory.jclassValue) PickedUpLayerInterfaceFactory%)
 
-(define (PickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
-  (define this (new PickedUpLayerInterfaceFactory% [jclass "PickedUpLayerInterfaceFactory"]))
+(define (PickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
+  (PickedUpLayerInterfaceFactoryBase.jinit_0 this)
     
     
     
@@ -48,7 +49,10 @@
       (let/ec jreturn
         (set-field! f_pickedUpLayerType this _pickeUpLayerType)
         (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_iconLayer this _iconLayer)))
+        (set-field! f_iconLayer this _iconLayer))))
+(define (PickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
+  (define this (new PickedUpLayerInterfaceFactory% [jclass "PickedUpLayerInterfaceFactory"]))
+  (PickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
   this)
 
 

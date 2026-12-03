@@ -87,15 +87,17 @@
   CellPositionFactory.jcell_SINGLETON)
 (define (CellPositionFactory.jsetstatic_SINGLETON value) (set! CellPositionFactory.jcell_SINGLETON value))
 
-(define (CellPositionFactory.jnew_0)
-  (define this (new CellPositionFactory% [jclass "CellPositionFactory"]))
+(define (CellPositionFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_NONE this (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
     (set-field! f_cellPositionArray this (JR.newArray JR.null 0 0))
     
     
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (CellPositionFactory.jnew_0)
+  (define this (new CellPositionFactory% [jclass "CellPositionFactory"]))
+  (CellPositionFactory.jinit_0 this)
   this)
 
 (define (CellPositionFactory.jm_getInstance_0)

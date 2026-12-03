@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./GameInputInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GameInputInterface.rkt"))
 
 (define PlayerGameInputCompositeInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getPlayerGameInput")))))
 (define (PlayerGameInputCompositeInterface.jclassValue) PlayerGameInputCompositeInterface%)
 
+(define (PlayerGameInputCompositeInterface.jinit_0 this)
+  (void))
 (define (PlayerGameInputCompositeInterface.jnew_0)
   (define this (new PlayerGameInputCompositeInterface% [jclass "PlayerGameInputCompositeInterface"]))
+  (PlayerGameInputCompositeInterface.jinit_0 this)
   this)
 
 

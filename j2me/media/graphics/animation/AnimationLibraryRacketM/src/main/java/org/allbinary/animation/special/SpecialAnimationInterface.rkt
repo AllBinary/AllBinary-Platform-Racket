@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/animation/IndexedAnimationInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimationInterface.rkt"))
 
 (define SpecialAnimationInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "isComplete")))))
 (define (SpecialAnimationInterface.jclassValue) SpecialAnimationInterface%)
 
+(define (SpecialAnimationInterface.jinit_0 this)
+  (void))
 (define (SpecialAnimationInterface.jnew_0)
   (define this (new SpecialAnimationInterface% [jclass "SpecialAnimationInterface"]))
+  (SpecialAnimationInterface.jinit_0 this)
   this)
 
 

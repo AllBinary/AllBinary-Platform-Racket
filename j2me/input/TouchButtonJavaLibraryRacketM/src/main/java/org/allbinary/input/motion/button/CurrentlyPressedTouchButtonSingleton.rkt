@@ -55,11 +55,13 @@
   CurrentlyPressedTouchButtonSingleton.jcell_instance)
 (define (CurrentlyPressedTouchButtonSingleton.jsetstatic_instance value) (set! CurrentlyPressedTouchButtonSingleton.jcell_instance value))
 
-(define (CurrentlyPressedTouchButtonSingleton.jnew_0)
-  (define this (new CurrentlyPressedTouchButtonSingleton% [jclass "CurrentlyPressedTouchButtonSingleton"]))
+(define (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (CurrentlyPressedTouchButtonSingleton.jnew_0)
+  (define this (new CurrentlyPressedTouchButtonSingleton% [jclass "CurrentlyPressedTouchButtonSingleton"]))
+  (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
   this)
 
 (define (CurrentlyPressedTouchButtonSingleton.jm_getInstance_0)

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getMovement")))))
 (define (MovementCompositeInterface.jclassValue) MovementCompositeInterface%)
 
+(define (MovementCompositeInterface.jinit_0 this)
+  (void))
 (define (MovementCompositeInterface.jnew_0)
   (define this (new MovementCompositeInterface% [jclass "MovementCompositeInterface"]))
+  (MovementCompositeInterface.jinit_0 this)
   this)
 
 

@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "setThread")))))
 (define (RunnableInterface.jclassValue) RunnableInterface%)
 
+(define (RunnableInterface.jinit_0 this)
+  (void))
 (define (RunnableInterface.jnew_0)
   (define this (new RunnableInterface% [jclass "RunnableInterface"]))
+  (RunnableInterface.jinit_0 this)
   this)
 
 

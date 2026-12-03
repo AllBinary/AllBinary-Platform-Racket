@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
 (lazy-require ["./VirtualKeyboardEvent.rkt" (VirtualKeyboardEvent.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define VirtualKeyboardEventHandler%
   (class BasicEventHandler%
@@ -54,12 +55,15 @@
   VirtualKeyboardEventHandler.jcell_gameKeyEventHandler)
 (define (VirtualKeyboardEventHandler.jsetstatic_gameKeyEventHandler value) (set! VirtualKeyboardEventHandler.jcell_gameKeyEventHandler value))
 
-(define (VirtualKeyboardEventHandler.jnew_0)
-  (define this (new VirtualKeyboardEventHandler% [jclass "VirtualKeyboardEventHandler"]))
+(define (VirtualKeyboardEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_SHOW_EVENT this (VirtualKeyboardEvent.jnew_1 (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
     (set-field! f_HIDE_EVENT this (VirtualKeyboardEvent.jnew_1 (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (VirtualKeyboardEventHandler.jnew_0)
+  (define this (new VirtualKeyboardEventHandler% [jclass "VirtualKeyboardEventHandler"]))
+  (VirtualKeyboardEventHandler.jinit_0 this)
   this)
 
 (define (VirtualKeyboardEventHandler.jm_getInstance_0)

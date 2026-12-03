@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./BaseChangedGameFeatureListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BaseChangedGameFeatureListener.rkt"))
 
 (define ChangedGameFeatureListener%
   (class BaseChangedGameFeatureListener%
@@ -34,8 +35,12 @@
   ChangedGameFeatureListener.jcell_gameFeatureListener)
 (define (ChangedGameFeatureListener.jsetstatic_gameFeatureListener value) (set! ChangedGameFeatureListener.jcell_gameFeatureListener value))
 
+(define (ChangedGameFeatureListener.jinit_0 this)
+  (BaseChangedGameFeatureListener.jinit_0 this)
+  (void))
 (define (ChangedGameFeatureListener.jnew_0)
   (define this (new ChangedGameFeatureListener% [jclass "ChangedGameFeatureListener"]))
+  (ChangedGameFeatureListener.jinit_0 this)
   this)
 
 (define (ChangedGameFeatureListener.jm_getInstance_0)

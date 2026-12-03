@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (ItemPaintable.jclassValue) ItemPaintable%)
 
+(define (ItemPaintable.jinit_0 this)
+  (void))
 (define (ItemPaintable.jnew_0)
   (define this (new ItemPaintable% [jclass "ItemPaintable"]))
+  (ItemPaintable.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./Angle.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Angle.rkt"))
 
 (define NamedAngle%
   (class Angle%
@@ -25,13 +26,16 @@
     (field [f_name JR.null])))
 (define (NamedAngle.jclassValue) NamedAngle%)
 
-(define (NamedAngle.jnew_2 _angle _name)
-  (define this (new NamedAngle% [jclass "NamedAngle"]))
+(define (NamedAngle.jinit_2 this _angle _name)
+  (Angle.jinit_1 this _angle)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (NamedAngle.jnew_2 _angle _name)
+  (define this (new NamedAngle% [jclass "NamedAngle"]))
+  (NamedAngle.jinit_2 this _angle _name)
   this)
 
 

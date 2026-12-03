@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./PlatformImage.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PlatformImage.rkt"))
 
 ;PlatformNullImageJavaLibrary
 (define PreLoadPlatformImage%
@@ -31,8 +32,12 @@
   PreLoadPlatformImage.jcell_instance)
 (define (PreLoadPlatformImage.jsetstatic_instance value) (set! PreLoadPlatformImage.jcell_instance value))
 
+(define (PreLoadPlatformImage.jinit_0 this)
+  (PlatformImage.jinit_0 this)
+  (void))
 (define (PreLoadPlatformImage.jnew_0)
   (define this (new PreLoadPlatformImage% [jclass "PreLoadPlatformImage"]))
+  (PreLoadPlatformImage.jinit_0 this)
   this)
 
 (define (PreLoadPlatformImage.jm_getInstance_0)

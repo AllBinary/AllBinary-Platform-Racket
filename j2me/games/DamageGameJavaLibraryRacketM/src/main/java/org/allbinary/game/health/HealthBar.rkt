@@ -19,6 +19,8 @@
   "../../../../org/allbinary/graphics/paint/Paintable.rkt"
   "./HealthListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "./HealthListenerInterface.rkt"))
 
 (define HealthBar%
   (class Paintable%
@@ -40,8 +42,8 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthBar.jclassValue) HealthBar%)
 
-(define (HealthBar.jnew_4 _layerInterface _healthInterface _animationInterface _direction)
-  (define this (new HealthBar% [jclass "HealthBar"]))
+(define (HealthBar.jinit_4 this _layerInterface _healthInterface _animationInterface _direction)
+  (Paintable.jinit_0 this)
     
     
     
@@ -51,7 +53,10 @@
         (set-field! f_animationInterface this _animationInterface)
         (set-field! f_healthInterface this _healthInterface)
         (send (get-field f_healthInterface this) jm_addListener_1 this)
-        (send this jm_onHealthChange_0)))
+        (send this jm_onHealthChange_0))))
+(define (HealthBar.jnew_4 _layerInterface _healthInterface _animationInterface _direction)
+  (define this (new HealthBar% [jclass "HealthBar"]))
+  (HealthBar.jinit_4 this _layerInterface _healthInterface _animationInterface _direction)
   this)
 
 

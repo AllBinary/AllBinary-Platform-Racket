@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (AnalogLocationInputProcessor.jclassValue) AnalogLocationInputProcessor%)
 
+(define (AnalogLocationInputProcessor.jinit_0 this)
+  (void))
 (define (AnalogLocationInputProcessor.jnew_0)
   (define this (new AnalogLocationInputProcessor% [jclass "AnalogLocationInputProcessor"]))
+  (AnalogLocationInputProcessor.jinit_0 this)
   this)
 
 

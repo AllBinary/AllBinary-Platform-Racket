@@ -38,6 +38,7 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["./HighScore.rkt" (HighScore.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScores.rkt"))
 
 (define RecordStoreHighScores%
   (class HighScores%
@@ -68,7 +69,7 @@
                 (send this jm_removeLowestHighScore_0)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (send this jm_getRecordId_1 (get-field f_abeClientInformation this)) #t))
             (set! _highScoreBytes (send _newHighScore jm_getAsBytes_0))
-            (set! _recordId (send _recordStore jm_addRecord_3 _highScoreBytes 0 (vector-length _highScoreBytes)))
+            (set! _recordId (send _recordStore jm_addRecord_3 _highScoreBytes 0 (JR.length _highScoreBytes)))
             (send this jm_load_0)))
             (lambda ()
             (with-handlers ([(lambda (jerror) #t) (lambda (_e)
@@ -220,8 +221,8 @@
   RecordStoreHighScores.jcell_hashTable)
 (define (RecordStoreHighScores.jsetstatic_hashTable value) (set! RecordStoreHighScores.jcell_hashTable value))
 
-(define (RecordStoreHighScores.jnew_6 _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
-  (define this (new RecordStoreHighScores% [jclass "RecordStoreHighScores"]))
+(define (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
+  (HighScores.jinit_3 this _name _heading _columnTwoHeading)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_platformRecordIdUtil this (PlatformRecordIdUtil.jm_getInstance_0))
@@ -237,7 +238,10 @@
         (set-field! f_abeClientInformation this _abeClientInformation)
         (set-field! f_gameInfo this _gameInfo)
         (set-field! f_recordComparatorInterface this _recordComparatorInterface)
-        (send this jm_load_0)))
+        (send this jm_load_0))))
+(define (RecordStoreHighScores.jnew_6 _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
+  (define this (new RecordStoreHighScores% [jclass "RecordStoreHighScores"]))
+  (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
   this)
 
 (define (RecordStoreHighScores.jm_getInstance_6 _abeClientInformation _gameInfo _highScoreName _heading _columnTwoHeading _recordComparatorInterface)

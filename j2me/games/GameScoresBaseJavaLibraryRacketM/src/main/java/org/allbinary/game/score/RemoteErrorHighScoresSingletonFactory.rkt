@@ -31,8 +31,11 @@
   RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON)
 (define (RemoteErrorHighScoresSingletonFactory.jsetstatic_SINGLETON value) (set! RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON value))
 
+(define (RemoteErrorHighScoresSingletonFactory.jinit_0 this)
+  (void))
 (define (RemoteErrorHighScoresSingletonFactory.jnew_0)
   (define this (new RemoteErrorHighScoresSingletonFactory% [jclass "RemoteErrorHighScoresSingletonFactory"]))
+  (RemoteErrorHighScoresSingletonFactory.jinit_0 this)
   this)
 
 (define (RemoteErrorHighScoresSingletonFactory.jm_getInstance_0)

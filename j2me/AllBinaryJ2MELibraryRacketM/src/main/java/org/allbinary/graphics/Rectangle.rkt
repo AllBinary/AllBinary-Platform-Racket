@@ -77,8 +77,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (Rectangle.jclassValue) Rectangle%)
 
-(define (Rectangle.jnew_3 _point _width _height)
-  (define this (new Rectangle% [jclass "Rectangle"]))
+(define (Rectangle.jinit_3 this _point _width _height)
     
     
     
@@ -86,7 +85,10 @@
       (let/ec jreturn
         (set-field! f_point this _point)
         (set-field! f_width this _width)
-        (set-field! f_height this _height)))
+        (set-field! f_height this _height))))
+(define (Rectangle.jnew_3 _point _width _height)
+  (define this (new Rectangle% [jclass "Rectangle"]))
+  (Rectangle.jinit_3 this _point _width _height)
   this)
 
 

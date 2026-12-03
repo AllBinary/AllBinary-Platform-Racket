@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define GameNotificationListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onGameNotificationEvent")))))
 (define (GameNotificationListenerInterface.jclassValue) GameNotificationListenerInterface%)
 
+(define (GameNotificationListenerInterface.jinit_0 this)
+  (void))
 (define (GameNotificationListenerInterface.jnew_0)
   (define this (new GameNotificationListenerInterface% [jclass "GameNotificationListenerInterface"]))
+  (GameNotificationListenerInterface.jinit_0 this)
   this)
 
 

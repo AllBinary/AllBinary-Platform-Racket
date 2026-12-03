@@ -24,6 +24,7 @@
 (lazy-require ["./LayerCollisionUtil.rkt" (LayerCollisionUtil.jm_getInstance_0)])
 (lazy-require ["./CollisionTypeFactory.rkt" (CollisionTypeFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableInterface.rkt"))
 
 (define CollidableBaseBehavior%
   (class JObject%
@@ -72,15 +73,17 @@
         (jreturn (get-field f_NONE (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableBaseBehavior.jclassValue) CollidableBaseBehavior%)
 
-(define (CollidableBaseBehavior.jnew_1 _collidable)
-  (define this (new CollidableBaseBehavior% [jclass "CollidableBaseBehavior"]))
+(define (CollidableBaseBehavior.jinit_1 this _collidable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_layerCollisionUtil this (LayerCollisionUtil.jm_getInstance_0))
     (set-field! f_collidable this #t)
     (let ()
       (let/ec jreturn
-        (set-field! f_collidable this _collidable)))
+        (set-field! f_collidable this _collidable))))
+(define (CollidableBaseBehavior.jnew_1 _collidable)
+  (define this (new CollidableBaseBehavior% [jclass "CollidableBaseBehavior"]))
+  (CollidableBaseBehavior.jinit_1 this _collidable)
   this)
 
 

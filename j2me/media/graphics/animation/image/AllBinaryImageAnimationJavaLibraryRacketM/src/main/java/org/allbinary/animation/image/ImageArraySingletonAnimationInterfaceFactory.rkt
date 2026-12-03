@@ -20,17 +20,21 @@
 (lazy-require ["../../../../org/allbinary/animation/AnimationBehavior.rkt" (AnimationBehavior.jm_getInstance_0)])
 (lazy-require ["./ImageArrayAnimation.rkt" (ImageArrayAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/SingletonAnimationInterfaceFactory.rkt"))
 
 (define ImageArraySingletonAnimationInterfaceFactory%
   (class SingletonAnimationInterfaceFactory%
     (super-new)))
 (define (ImageArraySingletonAnimationInterfaceFactory.jclassValue) ImageArraySingletonAnimationInterfaceFactory%)
 
-(define (ImageArraySingletonAnimationInterfaceFactory.jnew_1 _imageArray)
-  (define this (new ImageArraySingletonAnimationInterfaceFactory% [jclass "ImageArraySingletonAnimationInterfaceFactory"]))
+(define (ImageArraySingletonAnimationInterfaceFactory.jinit_1 this _imageArray)
+  (SingletonAnimationInterfaceFactory.jinit_1 this (ImageArrayAnimation.jnew_2 _imageArray (AnimationBehavior.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ImageArraySingletonAnimationInterfaceFactory.jnew_1 _imageArray)
+  (define this (new ImageArraySingletonAnimationInterfaceFactory% [jclass "ImageArraySingletonAnimationInterfaceFactory"]))
+  (ImageArraySingletonAnimationInterfaceFactory.jinit_1 this _imageArray)
   this)
 
 

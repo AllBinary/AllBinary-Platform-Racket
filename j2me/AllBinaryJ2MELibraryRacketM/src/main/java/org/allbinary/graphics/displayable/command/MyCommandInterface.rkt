@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "removeAllCommands")))))
 (define (MyCommandInterface.jclassValue) MyCommandInterface%)
 
+(define (MyCommandInterface.jinit_0 this)
+  (void))
 (define (MyCommandInterface.jnew_0)
   (define this (new MyCommandInterface% [jclass "MyCommandInterface"]))
+  (MyCommandInterface.jinit_0 this)
   this)
 
 

@@ -11,8 +11,11 @@
     (super-new)))
 (define (ABImageStringItem.jclassValue) ABImageStringItem%)
 
+(define (ABImageStringItem.jinit_0 this)
+  (void))
 (define (ABImageStringItem.jnew_0)
   (define this (new ABImageStringItem% [jclass "ABImageStringItem"]))
+  (ABImageStringItem.jinit_0 this)
   this)
 
 

@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (Display.jclassValue) Display%)
 
+(define (Display.jinit_0 this)
+  (void))
 (define (Display.jnew_0)
   (define this (new Display% [jclass "Display"]))
+  (Display.jinit_0 this)
   this)
 
 

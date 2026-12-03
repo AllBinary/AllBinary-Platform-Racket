@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define StopAtEdgeAI%
   (class BasicAI%
@@ -54,11 +55,14 @@
             (JR.className (send _velocityProperties jm_getVelocityXBasicDecimalP_0)))))))))
 (define (StopAtEdgeAI.jclassValue) StopAtEdgeAI%)
 
-(define (StopAtEdgeAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new StopAtEdgeAI% [jclass "StopAtEdgeAI"]))
+(define (StopAtEdgeAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (StopAtEdgeAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new StopAtEdgeAI% [jclass "StopAtEdgeAI"]))
+  (StopAtEdgeAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

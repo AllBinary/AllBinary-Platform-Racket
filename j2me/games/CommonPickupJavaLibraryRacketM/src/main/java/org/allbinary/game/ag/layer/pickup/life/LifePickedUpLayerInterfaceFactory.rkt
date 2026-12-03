@@ -26,6 +26,8 @@
 (lazy-require ["./LifeLayerFactory.rkt" (LifeLayerFactory.jnew_0)])
 (lazy-require ["./LifeResources.rkt" (LifeResources.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickupProcessorInterface.rkt"))
 
 (define LifePickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
@@ -47,12 +49,15 @@
   LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
 (define (LifePickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
-(define (LifePickedUpLayerInterfaceFactory.jnew_0)
-  (define this (new LifePickedUpLayerInterfaceFactory% [jclass "LifePickedUpLayerInterfaceFactory"]))
+(define (LifePickedUpLayerInterfaceFactory.jinit_0 this)
+  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_LIFE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))))
     (set-field! f_pool this (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (LifePickedUpLayerInterfaceFactory.jnew_0)
+  (define this (new LifePickedUpLayerInterfaceFactory% [jclass "LifePickedUpLayerInterfaceFactory"]))
+  (LifePickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (LifePickedUpLayerInterfaceFactory.jm_init_0)

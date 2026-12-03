@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./Scoreable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Scoreable.rkt"))
 
 (define NoScoreable%
   (class Scoreable%
@@ -36,11 +37,14 @@
   NoScoreable.jcell_SINGLETON)
 (define (NoScoreable.jsetstatic_SINGLETON value) (set! NoScoreable.jcell_SINGLETON value))
 
-(define (NoScoreable.jnew_0)
-  (define this (new NoScoreable% [jclass "NoScoreable"]))
+(define (NoScoreable.jinit_0 this)
+  (Scoreable.jinit_1 this 0)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoScoreable.jnew_0)
+  (define this (new NoScoreable% [jclass "NoScoreable"]))
+  (NoScoreable.jinit_0 this)
   this)
 
 (define (NoScoreable.jm_getInstance_0)

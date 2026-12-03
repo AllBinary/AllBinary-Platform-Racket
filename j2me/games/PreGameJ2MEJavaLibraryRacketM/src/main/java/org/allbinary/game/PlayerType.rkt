@@ -38,14 +38,16 @@
         (jreturn (send this jm_getName_0)))))))
 (define (PlayerType.jclassValue) PlayerType%)
 
-(define (PlayerType.jnew_2 _name _value)
-  (define this (new PlayerType% [jclass "PlayerType"]))
+(define (PlayerType.jinit_2 this _name _value)
     
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (set-field! f_name this _name)
-        (set-field! f_id this _value)))
+        (set-field! f_id this _value))))
+(define (PlayerType.jnew_2 _name _value)
+  (define this (new PlayerType% [jclass "PlayerType"]))
+  (PlayerType.jinit_2 this _name _value)
   this)
 
 

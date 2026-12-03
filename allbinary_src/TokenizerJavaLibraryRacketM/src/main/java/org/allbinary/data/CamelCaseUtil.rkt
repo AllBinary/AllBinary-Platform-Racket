@@ -55,9 +55,12 @@
   CamelCaseUtil.jcell_instance)
 (define (CamelCaseUtil.jsetstatic_instance value) (set! CamelCaseUtil.jcell_instance value))
 
+(define (CamelCaseUtil.jinit_0 this)
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+  (void))
 (define (CamelCaseUtil.jnew_0)
   (define this (new CamelCaseUtil% [jclass "CamelCaseUtil"]))
-    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+  (CamelCaseUtil.jinit_0 this)
   this)
 
 (define (CamelCaseUtil.jm_getInstance_0)

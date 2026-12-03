@@ -46,9 +46,12 @@
   NumberStringHudFactory.jcell_instance)
 (define (NumberStringHudFactory.jsetstatic_instance value) (set! NumberStringHudFactory.jcell_instance value))
 
+(define (NumberStringHudFactory.jinit_0 this)
+    (set-field! f_NULL_NUMBER_STRING_HUD this (send this jm_createHud_0))
+  (void))
 (define (NumberStringHudFactory.jnew_0)
   (define this (new NumberStringHudFactory% [jclass "NumberStringHudFactory"]))
-    (set-field! f_NULL_NUMBER_STRING_HUD this (send this jm_createHud_0))
+  (NumberStringHudFactory.jinit_0 this)
   this)
 
 (define (NumberStringHudFactory.jm_getInstance_0)

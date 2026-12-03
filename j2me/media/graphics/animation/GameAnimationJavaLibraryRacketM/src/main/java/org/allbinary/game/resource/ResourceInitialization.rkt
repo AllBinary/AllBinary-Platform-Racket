@@ -18,14 +18,19 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/init/Init.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/init/Init.rkt"))
 
 (define ResourceInitialization%
   (class Init%
     (super-new)))
 (define (ResourceInitialization.jclassValue) ResourceInitialization%)
 
+(define (ResourceInitialization.jinit_0 this)
+  (Init.jinit_0 this)
+  (void))
 (define (ResourceInitialization.jnew_0)
   (define this (new ResourceInitialization% [jclass "ResourceInitialization"]))
+  (ResourceInitialization.jinit_0 this)
   this)
 
 

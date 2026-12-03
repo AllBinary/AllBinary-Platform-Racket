@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["./HighScoresHelperBase.rkt" (HighScoresHelperBase.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresBase.rkt"))
 
 (define NoHighScoresFactory%
   (class HighScoresBase%
@@ -43,12 +44,15 @@
   NoHighScoresFactory.jcell_instance)
 (define (NoHighScoresFactory.jsetstatic_instance value) (set! NoHighScoresFactory.jcell_instance value))
 
-(define (NoHighScoresFactory.jnew_0)
-  (define this (new NoHighScoresFactory% [jclass "NoHighScoresFactory"]))
+(define (NoHighScoresFactory.jinit_0 this)
+  (HighScoresBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_NO_HIGH_SCORES this (JR.newArray JR.null 0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (NoHighScoresFactory.jnew_0)
+  (define this (new NoHighScoresFactory% [jclass "NoHighScoresFactory"]))
+  (NoHighScoresFactory.jinit_0 this)
   this)
 
 (define (NoHighScoresFactory.jm_getInstance_0)

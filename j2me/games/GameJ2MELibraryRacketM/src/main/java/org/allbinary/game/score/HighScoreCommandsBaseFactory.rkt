@@ -28,7 +28,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_HIGH_SCORE_COMMANDS this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_HIGH_SCORE_COMMANDS this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (when (eq? _command (vector-ref (get-field f_HIGH_SCORE_COMMANDS this) _index))
@@ -40,7 +40,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_HIGH_SCORE_COMMANDS this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_HIGH_SCORE_COMMANDS this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (when (eq? _command (vector-ref (get-field f_HIGH_SCORE_COMMANDS this) _index))
@@ -50,13 +50,15 @@
         (raise (JR.newException "Exception" "No Such Command")))))))
 (define (HighScoreCommandsBaseFactory.jclassValue) HighScoreCommandsBaseFactory%)
 
-(define (HighScoreCommandsBaseFactory.jnew_1 _HIGH_SCORE_COMMANDS)
-  (define this (new HighScoreCommandsBaseFactory% [jclass "HighScoreCommandsBaseFactory"]))
+(define (HighScoreCommandsBaseFactory.jinit_1 this _HIGH_SCORE_COMMANDS)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_HIGH_SCORE_COMMANDS this _HIGH_SCORE_COMMANDS)))
+        (set-field! f_HIGH_SCORE_COMMANDS this _HIGH_SCORE_COMMANDS))))
+(define (HighScoreCommandsBaseFactory.jnew_1 _HIGH_SCORE_COMMANDS)
+  (define this (new HighScoreCommandsBaseFactory% [jclass "HighScoreCommandsBaseFactory"]))
+  (HighScoreCommandsBaseFactory.jinit_1 this _HIGH_SCORE_COMMANDS)
   this)
 
 

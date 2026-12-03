@@ -24,6 +24,7 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./LayerManagerLoggingBase.rkt"))
 
 (define LayerManagerLogging%
   (class LayerManagerLoggingBase%
@@ -111,8 +112,8 @@
   LayerManagerLogging.jcell_removeFailed)
 (define (LayerManagerLogging.jsetstatic_removeFailed value) (set! LayerManagerLogging.jcell_removeFailed value))
 
-(define (LayerManagerLogging.jnew_0)
-  (define this (new LayerManagerLogging% [jclass "LayerManagerLogging"]))
+(define (LayerManagerLogging.jinit_0 this)
+  (LayerManagerLoggingBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_stringBuilder this (StringMaker.jnew_0))
     (set-field! f_APPEND this "append")
@@ -123,6 +124,10 @@
     (set-field! f_REMOVE this "remove")
     (set-field! f_DID_NOT_REMOVE this " Did not remove: ")
     (set-field! f_CLEAR this " Clear List")
+  (void))
+(define (LayerManagerLogging.jnew_0)
+  (define this (new LayerManagerLogging% [jclass "LayerManagerLogging"]))
+  (LayerManagerLogging.jinit_0 this)
   this)
 
 (define (LayerManagerLogging.jm_getInstance_0)

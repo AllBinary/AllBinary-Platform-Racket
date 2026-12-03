@@ -51,9 +51,12 @@
         (send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
 (define (SensorGameUpdateProcessor.jclassValue) SensorGameUpdateProcessor%)
 
+(define (SensorGameUpdateProcessor.jinit_0 this)
+    (set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
+  (void))
 (define (SensorGameUpdateProcessor.jnew_0)
   (define this (new SensorGameUpdateProcessor% [jclass "SensorGameUpdateProcessor"]))
-    (set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
+  (SensorGameUpdateProcessor.jinit_0 this)
   this)
 
 

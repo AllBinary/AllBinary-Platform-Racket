@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_KEY_POUND Canvas.jstatic_KEY_NUM0)])
 (lazy-require ["../../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define LurchAI%
   (class BasicAI%
@@ -87,13 +88,16 @@
         (send _ownerLayerInterface jm_setPosition_3 (send _ownerLayerInterface jm_getXP_0) _y (send _ownerLayerInterface jm_getZP_0)))))))
 (define (LurchAI.jclassValue) LurchAI%)
 
-(define (LurchAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new LurchAI% [jclass "LurchAI"]))
+(define (LurchAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_currentRelativeAngle this 0)
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (LurchAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new LurchAI% [jclass "LurchAI"]))
+  (LurchAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

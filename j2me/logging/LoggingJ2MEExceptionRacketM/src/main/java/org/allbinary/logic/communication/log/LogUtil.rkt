@@ -66,12 +66,14 @@
   LogUtil.jcell_instance)
 (define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
-(define (LogUtil.jnew_0)
-  (define this (new LogUtil% [jclass "LogUtil"]))
+(define (LogUtil.jinit_0 this)
     (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
     (set-field! f_LOG_SUCCESS this "org.allbinary: ")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LogUtil.jnew_0)
+  (define this (new LogUtil% [jclass "LogUtil"]))
+  (LogUtil.jinit_0 this)
   this)
 
 (define (LogUtil.jm_getInstance_0)

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/system/hardware/HardwareInterface.rkt"))
 
 (define LinuxHardware%
   (class JObject%
@@ -90,10 +91,12 @@
         (jreturn #f))))))
 (define (LinuxHardware.jclassValue) LinuxHardware%)
 
+(define (LinuxHardware.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (LinuxHardware.jnew_0)
   (define this (new LinuxHardware% [jclass "LinuxHardware"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (LinuxHardware.jinit_0 this)
   this)
 
 

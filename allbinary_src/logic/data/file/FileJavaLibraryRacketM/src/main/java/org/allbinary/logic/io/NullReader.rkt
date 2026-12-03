@@ -50,8 +50,11 @@
   NullReader.jcell_NULL_READER)
 (define (NullReader.jsetstatic_NULL_READER value) (set! NullReader.jcell_NULL_READER value))
 
+(define (NullReader.jinit_0 this)
+  (void))
 (define (NullReader.jnew_0)
   (define this (new NullReader% [jclass "NullReader"]))
+  (NullReader.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./AllBinarySensor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinarySensor.rkt"))
 
 (define NoAllBinarySensor%
   (class AllBinarySensor%
@@ -30,10 +31,13 @@
   NoAllBinarySensor.jcell_instance)
 (define (NoAllBinarySensor.jsetstatic_instance value) (set! NoAllBinarySensor.jcell_instance value))
 
+(define (NoAllBinarySensor.jinit_0 this)
+  (AllBinarySensor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NoAllBinarySensor.jnew_0)
   (define this (new NoAllBinarySensor% [jclass "NoAllBinarySensor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NoAllBinarySensor.jinit_0 this)
   this)
 
 (define (NoAllBinarySensor.jm_getInstance_0)

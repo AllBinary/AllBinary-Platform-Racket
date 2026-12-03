@@ -29,10 +29,12 @@
   FrictionData.jcell_FRICTION_DENOMINATOR)
 (define (FrictionData.jsetstatic_FRICTION_DENOMINATOR value) (set! FrictionData.jcell_FRICTION_DENOMINATOR value))
 
+(define (FrictionData.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FrictionData.jnew_0)
   (define this (new FrictionData% [jclass "FrictionData"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FrictionData.jinit_0 this)
   this)
 
 (define (FrictionData.jm_getFrictionDenominator_0)

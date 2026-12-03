@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define DestroyedEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onDestroyed")))))
 (define (DestroyedEventListenerInterface.jclassValue) DestroyedEventListenerInterface%)
 
+(define (DestroyedEventListenerInterface.jinit_0 this)
+  (void))
 (define (DestroyedEventListenerInterface.jnew_0)
   (define this (new DestroyedEventListenerInterface% [jclass "DestroyedEventListenerInterface"]))
+  (DestroyedEventListenerInterface.jinit_0 this)
   this)
 
 

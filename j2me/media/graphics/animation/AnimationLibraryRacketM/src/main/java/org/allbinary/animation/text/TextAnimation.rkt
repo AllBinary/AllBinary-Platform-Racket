@@ -26,6 +26,8 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["./TextChangeListener.rkt" (TextChangeListener.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define TextAnimation%
   (class IndexedAnimation%
@@ -59,7 +61,7 @@
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
         (JR.className (get-field f_basicSetColorUtil this))
-        (set! _size (vector-length (get-field f_textArrayP this)))
+        (set! _size (JR.length (get-field f_textArrayP this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -117,8 +119,8 @@
         (jreturn (get-field f_fontHeight this)))))))
 (define (TextAnimation.jclassValue) TextAnimation%)
 
-(define (TextAnimation.jnew_2 _text _animationBehavior)
-  (define this (new TextAnimation% [jclass "TextAnimation"]))
+(define (TextAnimation.jinit_2 this _text _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
     (set-field! f_textArrayP this (get-field f_ONE_EMPTY_STRING_ARRAY (StringUtil.jm_getInstance_0)))
@@ -129,7 +131,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setText_1 _text)))
+        (send this jm_setText_1 _text))))
+(define (TextAnimation.jnew_2 _text _animationBehavior)
+  (define this (new TextAnimation% [jclass "TextAnimation"]))
+  (TextAnimation.jinit_2 this _text _animationBehavior)
   this)
 
 

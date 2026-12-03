@@ -23,8 +23,11 @@
     (super-new)))
 (define (MachineAccessControlAddressInterface.jclassValue) MachineAccessControlAddressInterface%)
 
+(define (MachineAccessControlAddressInterface.jinit_0 this)
+  (void))
 (define (MachineAccessControlAddressInterface.jnew_0)
   (define this (new MachineAccessControlAddressInterface% [jclass "MachineAccessControlAddressInterface"]))
+  (MachineAccessControlAddressInterface.jinit_0 this)
   this)
 
 

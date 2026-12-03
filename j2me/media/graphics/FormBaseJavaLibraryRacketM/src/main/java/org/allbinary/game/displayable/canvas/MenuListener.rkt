@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
 
 (define MenuListener%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "close")))))
 (define (MenuListener.jclassValue) MenuListener%)
 
+(define (MenuListener.jinit_0 this)
+  (void))
 (define (MenuListener.jnew_0)
   (define this (new MenuListener% [jclass "MenuListener"]))
+  (MenuListener.jinit_0 this)
   this)
 
 

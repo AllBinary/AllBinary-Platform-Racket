@@ -48,8 +48,11 @@
   EnumerationUtil.jcell_instance)
 (define (EnumerationUtil.jsetstatic_instance value) (set! EnumerationUtil.jcell_instance value))
 
+(define (EnumerationUtil.jinit_0 this)
+  (void))
 (define (EnumerationUtil.jnew_0)
   (define this (new EnumerationUtil% [jclass "EnumerationUtil"]))
+  (EnumerationUtil.jinit_0 this)
   this)
 
 (define (EnumerationUtil.jm_getInstance_0)

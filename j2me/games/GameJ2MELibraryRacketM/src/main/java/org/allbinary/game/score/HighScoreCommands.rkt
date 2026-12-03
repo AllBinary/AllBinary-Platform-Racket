@@ -34,11 +34,14 @@
   HighScoreCommands.jcell_instance)
 (define (HighScoreCommands.jsetstatic_instance value) (set! HighScoreCommands.jcell_instance value))
 
-(define (HighScoreCommands.jnew_0)
-  (define this (new HighScoreCommands% [jclass "HighScoreCommands"]))
+(define (HighScoreCommands.jinit_0 this)
     (set-field! f_DISPLAY this (Command.jnew_4 "Scores" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (set-field! f_PERSONAL this (Command.jnew_4 "Personal" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (set-field! f_WORLD this (Command.jnew_4 "World" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
+  (void))
+(define (HighScoreCommands.jnew_0)
+  (define this (new HighScoreCommands% [jclass "HighScoreCommands"]))
+  (HighScoreCommands.jinit_0 this)
   this)
 
 (define (HighScoreCommands.jm_getInstance_0)

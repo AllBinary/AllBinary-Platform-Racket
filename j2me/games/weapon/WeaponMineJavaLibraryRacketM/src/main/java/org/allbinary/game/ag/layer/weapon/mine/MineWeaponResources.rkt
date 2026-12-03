@@ -19,6 +19,7 @@
   "../../../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt")
 (lazy-require ["../../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt"))
 
 (define MineWeaponResources%
   (class BasicGameResources%
@@ -34,8 +35,8 @@
   MineWeaponResources.jcell_instance)
 (define (MineWeaponResources.jsetstatic_instance value) (set! MineWeaponResources.jcell_instance value))
 
-(define (MineWeaponResources.jnew_0)
-  (define this (new MineWeaponResources% [jclass "MineWeaponResources"]))
+(define (MineWeaponResources.jinit_0 this)
+  (BasicGameResources.jinit_0 this)
     (set-field! f_DROP_TEXT_RESOURCE this "/mine_drop_text_20_by_20.png")
     (set-field! f_DROP_RESOURCE this "/mine_drop_20_by_20.png")
     (set-field! f_DROP_ICON_RESOURCE this "/mine_drop_icon_20_by_20.png")
@@ -48,7 +49,10 @@
         (set! _SIZE_FIVE _SMALL)
         (set! _SIZE_SIX _SMALL)
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
-        (send this jm_init_2 _ROOT _SIZE)))
+        (send this jm_init_2 _ROOT _SIZE))))
+(define (MineWeaponResources.jnew_0)
+  (define this (new MineWeaponResources% [jclass "MineWeaponResources"]))
+  (MineWeaponResources.jinit_0 this)
   this)
 
 (define (MineWeaponResources.jm_getInstance_0)

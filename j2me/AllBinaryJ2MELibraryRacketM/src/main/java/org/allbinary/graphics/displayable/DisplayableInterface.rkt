@@ -33,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "setCommandListener")))))
 (define (DisplayableInterface.jclassValue) DisplayableInterface%)
 
+(define (DisplayableInterface.jinit_0 this)
+  (void))
 (define (DisplayableInterface.jnew_0)
   (define this (new DisplayableInterface% [jclass "DisplayableInterface"]))
+  (DisplayableInterface.jinit_0 this)
   this)
 
 

@@ -32,10 +32,12 @@
     (super-new)))
 (define (DatabaseEncoder.jclassValue) DatabaseEncoder%)
 
+(define (DatabaseEncoder.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DatabaseEncoder.jnew_0)
   (define this (new DatabaseEncoder% [jclass "DatabaseEncoder"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DatabaseEncoder.jinit_0 this)
   this)
 
 (define (DatabaseEncoder.jm_encode_1 _value)
@@ -49,10 +51,10 @@
             (set! _stringBuffer (StringMaker.jnew_0))
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (vector-length _array))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length _array))
                     (let/ec jcontinue
                 (send _stringBuffer jm_append_1 (send (vector-ref _array _index) jm_toString_0))
-                (when (< _index (JR.i32 (- (vector-length _array) 1)))
+                (when (< _index (JR.i32 (- (JR.length _array) 1)))
                     (begin
                     (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -68,7 +70,7 @@
             (set! _tokenizer (Tokenizer.jnew_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))))
             (set! _vector (send _tokenizer jm_getTokensFromString_2 _value (BasicArrayListD.jnew_0)))
             (set! _size (send _vector jm_size_0))
-            (set! _decode (JR.newArray 0 _size))
+            (set! _decode (JR.newTypedArray #\B 0 _size))
             (set! _byteOfData JR.null)
             (begin
                 (set! _index 0)

@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABHashSet.jclassValue) ABHashSet%)
 
+(define (ABHashSet.jinit_0 this)
+  (void))
 (define (ABHashSet.jnew_0)
   (define this (new ABHashSet% [jclass "ABHashSet"]))
+  (ABHashSet.jinit_0 this)
   this)
 
 

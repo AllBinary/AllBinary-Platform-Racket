@@ -169,8 +169,7 @@
   PCKeyFactory.jcell_SINGLETON)
 (define (PCKeyFactory.jsetstatic_SINGLETON value) (set! PCKeyFactory.jcell_SINGLETON value))
 
-(define (PCKeyFactory.jnew_0)
-  (define this (new PCKeyFactory% [jclass "PCKeyFactory"]))
+(define (PCKeyFactory.jinit_0 this)
     (set-field! f_UNKNOWN this (PCGameKey.jnew_2 254 "UNKNOWN"))
     (set-field! f_ENTER this (PCGameKey.jnew_2 13 "Enter"))
     (set-field! f__A this (PCGameKey.jnew_2 65 "A"))
@@ -251,6 +250,10 @@
     (set-field! f_PERIOD this (PCGameKey.jnew_2 46 (get-field f_PERIOD (CommonSeps.jm_getInstance_0))))
     (set-field! f_ESCAPE this (PCGameKey.jnew_2 27 "Esc"))
     (set-field! f_BACK_SPACE this (PCGameKey.jnew_2 8 "Backspace"))
+  (void))
+(define (PCKeyFactory.jnew_0)
+  (define this (new PCKeyFactory% [jclass "PCKeyFactory"]))
+  (PCKeyFactory.jinit_0 this)
   this)
 
 (define (PCKeyFactory.jm_getInstance_0)

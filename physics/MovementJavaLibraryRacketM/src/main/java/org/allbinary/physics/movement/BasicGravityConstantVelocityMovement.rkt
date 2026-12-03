@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/game/physics/acceleration/GravityUtil.rkt" (GravityUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/game/physics/velocity/VelocityProperties.rkt" (VelocityProperties.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicConstantVelocityMovement.rkt"))
 
 (define BasicGravityConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
@@ -32,12 +33,15 @@
         (send (get-field f_gravityUtil this) jm_process_2 (send this jm_getVelocityProperties_0) (get-field f_GAME_GRAVITY_VELOCITY (get-field f_gravityUtil this))))))))
 (define (BasicGravityConstantVelocityMovement.jclassValue) BasicGravityConstantVelocityMovement%)
 
-(define (BasicGravityConstantVelocityMovement.jnew_1 _speedBasicDecimal)
-  (define this (new BasicGravityConstantVelocityMovement% [jclass "BasicGravityConstantVelocityMovement"]))
+(define (BasicGravityConstantVelocityMovement.jinit_1 this _speedBasicDecimal)
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     (set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (BasicGravityConstantVelocityMovement.jnew_1 _speedBasicDecimal)
+  (define this (new BasicGravityConstantVelocityMovement% [jclass "BasicGravityConstantVelocityMovement"]))
+  (BasicGravityConstantVelocityMovement.jinit_1 this _speedBasicDecimal)
   this)
 
 

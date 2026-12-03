@@ -29,6 +29,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/screen/CommandForm.rkt"))
 
 (define LoadGameForm%
   (class CommandForm%
@@ -102,8 +103,8 @@
             (jreturn (JR.i32 (- 1))))))))))
 (define (LoadGameForm.jclassValue) LoadGameForm%)
 
-(define (LoadGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-  (define this (new LoadGameForm% [jclass "LoadGameForm"]))
+(define (LoadGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     
     (let ()
@@ -111,7 +112,10 @@
         (void)
         (JR.className (get-field f_logUtil this))
         (send this jm_update_0)
-        (send this jm_initCommands_1 _commandListener)))
+        (send this jm_initCommands_1 _commandListener))))
+(define (LoadGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (define this (new LoadGameForm% [jclass "LoadGameForm"]))
+  (LoadGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)
 
 

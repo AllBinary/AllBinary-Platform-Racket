@@ -99,10 +99,13 @@
   GameFeatureFormUtil.jcell_instance)
 (define (GameFeatureFormUtil.jsetstatic_instance value) (set! GameFeatureFormUtil.jcell_instance value))
 
-(define (GameFeatureFormUtil.jnew_0)
-  (define this (new GameFeatureFormUtil% [jclass "GameFeatureFormUtil"]))
+(define (GameFeatureFormUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
+  (void))
+(define (GameFeatureFormUtil.jnew_0)
+  (define this (new GameFeatureFormUtil% [jclass "GameFeatureFormUtil"]))
+  (GameFeatureFormUtil.jinit_0 this)
   this)
 
 (define (GameFeatureFormUtil.jm_getInstance_0)

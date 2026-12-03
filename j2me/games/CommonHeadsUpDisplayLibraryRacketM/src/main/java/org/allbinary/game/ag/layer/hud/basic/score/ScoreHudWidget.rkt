@@ -19,6 +19,7 @@
   "../../../../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHud.rkt")
 (lazy-require ["../../../../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/ag/layer/hud/basic/NumberStringHud.rkt"))
 
 (define ScoreHudWidget%
   (class NumberStringHud%
@@ -31,12 +32,15 @@
         (super jm_updateMeasurement_1 _graphics))))))
 (define (ScoreHudWidget.jclassValue) ScoreHudWidget%)
 
-(define (ScoreHudWidget.jnew_5 _maxscore _location _direction _bufferZone _basicColor)
-  (define this (new ScoreHudWidget% [jclass "ScoreHudWidget"]))
+(define (ScoreHudWidget.jinit_5 this _maxscore _location _direction _bufferZone _basicColor)
+  (NumberStringHud.jinit_6 this "Pts " _maxscore _location _direction _bufferZone _basicColor)
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_updateMaxHeight this 14)))
+        (set-field! f_updateMaxHeight this 14))))
+(define (ScoreHudWidget.jnew_5 _maxscore _location _direction _bufferZone _basicColor)
+  (define this (new ScoreHudWidget% [jclass "ScoreHudWidget"]))
+  (ScoreHudWidget.jinit_5 this _maxscore _location _direction _bufferZone _basicColor)
   this)
 
 (define (ScoreHudWidget.jm_getInstance_3 _maxscore _location _direction)

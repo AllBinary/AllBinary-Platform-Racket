@@ -7,6 +7,7 @@
   "./ABTextItem.rkt")
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ABTextItem.rkt"))
 
 (define ABTextFieldItem%
   (class ABTextItem%
@@ -41,13 +42,16 @@
       (let/ec jreturn (void))))))
 (define (ABTextFieldItem.jclassValue) ABTextFieldItem%)
 
-(define (ABTextFieldItem.jnew_10 _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ABTextFieldItem% [jclass "ABTextFieldItem"]))
+(define (ABTextFieldItem.jinit_10 this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
+  (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_font this _font)))
+        (set-field! f_font this _font))))
+(define (ABTextFieldItem.jnew_10 _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ABTextFieldItem% [jclass "ABTextFieldItem"]))
+  (ABTextFieldItem.jinit_10 this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

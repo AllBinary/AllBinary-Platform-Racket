@@ -24,8 +24,11 @@
     (super-new)))
 (define (IconLayerFactory.jclassValue) IconLayerFactory%)
 
+(define (IconLayerFactory.jinit_0 this)
+  (void))
 (define (IconLayerFactory.jnew_0)
   (define this (new IconLayerFactory% [jclass "IconLayerFactory"]))
+  (IconLayerFactory.jinit_0 this)
   this)
 
 (define (IconLayerFactory.jm_getInstance_3 _animationInterface _width _height)

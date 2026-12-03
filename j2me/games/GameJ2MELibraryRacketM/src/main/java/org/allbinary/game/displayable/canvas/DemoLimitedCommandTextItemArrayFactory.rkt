@@ -36,9 +36,12 @@
   DemoLimitedCommandTextItemArrayFactory.jcell_instance)
 (define (DemoLimitedCommandTextItemArrayFactory.jsetstatic_instance value) (set! DemoLimitedCommandTextItemArrayFactory.jcell_instance value))
 
+(define (DemoLimitedCommandTextItemArrayFactory.jinit_0 this)
+    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+  (void))
 (define (DemoLimitedCommandTextItemArrayFactory.jnew_0)
   (define this (new DemoLimitedCommandTextItemArrayFactory% [jclass "DemoLimitedCommandTextItemArrayFactory"]))
-    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+  (DemoLimitedCommandTextItemArrayFactory.jinit_0 this)
   this)
 
 (define (DemoLimitedCommandTextItemArrayFactory.jm_getInstance_0)

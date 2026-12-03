@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define GameFeatureListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onGameFeatureChange")))))
 (define (GameFeatureListenerInterface.jclassValue) GameFeatureListenerInterface%)
 
+(define (GameFeatureListenerInterface.jinit_0 this)
+  (void))
 (define (GameFeatureListenerInterface.jnew_0)
   (define this (new GameFeatureListenerInterface% [jclass "GameFeatureListenerInterface"]))
+  (GameFeatureListenerInterface.jinit_0 this)
   this)
 
 

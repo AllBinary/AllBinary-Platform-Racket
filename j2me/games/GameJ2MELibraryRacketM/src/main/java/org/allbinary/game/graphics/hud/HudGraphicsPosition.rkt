@@ -48,14 +48,16 @@
   HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION)
 (define (HudGraphicsPosition.jsetstatic_NULL_HUD_GRAPHICS_POSITION value) (set! HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION value))
 
-(define (HudGraphicsPosition.jnew_2 _point _anchor)
-  (define this (new HudGraphicsPosition% [jclass "HudGraphicsPosition"]))
+(define (HudGraphicsPosition.jinit_2 this _point _anchor)
     
     (set-field! f_point this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (send this jm_setAnchor_1 _anchor)
-        (send this jm_setPoint_1 _point)))
+        (send this jm_setPoint_1 _point))))
+(define (HudGraphicsPosition.jnew_2 _point _anchor)
+  (define this (new HudGraphicsPosition% [jclass "HudGraphicsPosition"]))
+  (HudGraphicsPosition.jinit_2 this _point _anchor)
   this)
 
 

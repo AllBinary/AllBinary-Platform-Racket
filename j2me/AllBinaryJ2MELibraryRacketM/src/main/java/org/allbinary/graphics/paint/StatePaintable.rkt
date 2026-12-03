@@ -19,6 +19,8 @@
   "../../../../org/allbinary/graphics/displayable/StateControlledInterface.rkt"
   "./Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/StateControlledInterface.rkt"))
 
 (define StatePaintable%
   (class Paintable%
@@ -28,10 +30,13 @@
       (let/ec jreturn (void))))))
 (define (StatePaintable.jclassValue) StatePaintable%)
 
+(define (StatePaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (StatePaintable.jnew_0)
   (define this (new StatePaintable% [jclass "StatePaintable"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (StatePaintable.jinit_0 this)
   this)
 
 

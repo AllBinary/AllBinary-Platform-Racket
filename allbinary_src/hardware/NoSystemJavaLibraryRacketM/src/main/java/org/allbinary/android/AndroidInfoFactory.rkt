@@ -34,9 +34,12 @@
   AndroidInfoFactory.jcell_instance)
 (define (AndroidInfoFactory.jsetstatic_instance value) (set! AndroidInfoFactory.jcell_instance value))
 
+(define (AndroidInfoFactory.jinit_0 this)
+    (set-field! f_version this 8)
+  (void))
 (define (AndroidInfoFactory.jnew_0)
   (define this (new AndroidInfoFactory% [jclass "AndroidInfoFactory"]))
-    (set-field! f_version this 8)
+  (AndroidInfoFactory.jinit_0 this)
   this)
 
 (define (AndroidInfoFactory.jm_getInstance_0)

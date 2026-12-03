@@ -28,12 +28,14 @@
         (jreturn (get-field f_name this)))))))
 (define (GameType.jclassValue) GameType%)
 
-(define (GameType.jnew_1 _name)
-  (define this (new GameType% [jclass "GameType"]))
+(define (GameType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (GameType.jnew_1 _name)
+  (define this (new GameType% [jclass "GameType"]))
+  (GameType.jinit_1 this _name)
   this)
 
 

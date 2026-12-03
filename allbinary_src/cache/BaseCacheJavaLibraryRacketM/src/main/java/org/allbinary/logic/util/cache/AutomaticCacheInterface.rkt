@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./CacheInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CacheInterface.rkt"))
 
 (define AutomaticCacheInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "get")))))
 (define (AutomaticCacheInterface.jclassValue) AutomaticCacheInterface%)
 
+(define (AutomaticCacheInterface.jinit_0 this)
+  (void))
 (define (AutomaticCacheInterface.jnew_0)
   (define this (new AutomaticCacheInterface% [jclass "AutomaticCacheInterface"]))
+  (AutomaticCacheInterface.jinit_0 this)
   this)
 
 

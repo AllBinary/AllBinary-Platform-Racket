@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "init")))))
 (define (InitInterface.jclassValue) InitInterface%)
 
+(define (InitInterface.jinit_0 this)
+  (void))
 (define (InitInterface.jnew_0)
   (define this (new InitInterface% [jclass "InitInterface"]))
+  (InitInterface.jinit_0 this)
   this)
 
 

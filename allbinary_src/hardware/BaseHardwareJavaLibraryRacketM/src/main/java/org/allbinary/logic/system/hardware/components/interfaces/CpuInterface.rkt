@@ -41,8 +41,11 @@
       (raise (JR.newException "AbstractMethodError" "compareTo")))))
 (define (CpuInterface.jclassValue) CpuInterface%)
 
+(define (CpuInterface.jinit_0 this)
+  (void))
 (define (CpuInterface.jnew_0)
   (define this (new CpuInterface% [jclass "CpuInterface"]))
+  (CpuInterface.jinit_0 this)
   this)
 
 

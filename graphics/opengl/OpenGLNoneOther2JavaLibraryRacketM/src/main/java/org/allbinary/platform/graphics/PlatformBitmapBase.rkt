@@ -45,10 +45,13 @@
   PlatformBitmapBase.jcell_NULL_PLATFORM_BITMAP_BASE)
 (define (PlatformBitmapBase.jsetstatic_NULL_PLATFORM_BITMAP_BASE value) (set! PlatformBitmapBase.jcell_NULL_PLATFORM_BITMAP_BASE value))
 
-(define (PlatformBitmapBase.jnew_0)
-  (define this (new PlatformBitmapBase% [jclass "PlatformBitmapBase"]))
+(define (PlatformBitmapBase.jinit_0 this)
     (set-field! f_alpha this 255)
     (set-field! f_basicColor this (get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
+  (void))
+(define (PlatformBitmapBase.jnew_0)
+  (define this (new PlatformBitmapBase% [jclass "PlatformBitmapBase"]))
+  (PlatformBitmapBase.jinit_0 this)
   this)
 
 

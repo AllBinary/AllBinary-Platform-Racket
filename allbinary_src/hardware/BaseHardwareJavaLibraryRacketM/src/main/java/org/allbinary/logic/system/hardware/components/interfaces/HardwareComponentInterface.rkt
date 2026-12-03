@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "toString")))))
 (define (HardwareComponentInterface.jclassValue) HardwareComponentInterface%)
 
+(define (HardwareComponentInterface.jinit_0 this)
+  (void))
 (define (HardwareComponentInterface.jnew_0)
   (define this (new HardwareComponentInterface% [jclass "HardwareComponentInterface"]))
+  (HardwareComponentInterface.jinit_0 this)
   this)
 
 

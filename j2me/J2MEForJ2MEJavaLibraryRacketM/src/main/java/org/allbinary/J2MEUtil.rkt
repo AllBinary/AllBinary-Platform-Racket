@@ -23,10 +23,12 @@
     (super-new)))
 (define (J2MEUtil.jclassValue) J2MEUtil%)
 
+(define (J2MEUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (J2MEUtil.jnew_0)
   (define this (new J2MEUtil% [jclass "J2MEUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (J2MEUtil.jinit_0 this)
   this)
 
 (define (J2MEUtil.jm_isJ2ME_0)

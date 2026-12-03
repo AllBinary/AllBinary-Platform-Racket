@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define UpGameKeyEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onUpGameKeyEvent")))))
 (define (UpGameKeyEventListenerInterface.jclassValue) UpGameKeyEventListenerInterface%)
 
+(define (UpGameKeyEventListenerInterface.jinit_0 this)
+  (void))
 (define (UpGameKeyEventListenerInterface.jnew_0)
   (define this (new UpGameKeyEventListenerInterface% [jclass "UpGameKeyEventListenerInterface"]))
+  (UpGameKeyEventListenerInterface.jinit_0 this)
   this)
 
 

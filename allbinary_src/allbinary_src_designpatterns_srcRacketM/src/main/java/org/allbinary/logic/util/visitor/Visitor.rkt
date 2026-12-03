@@ -19,6 +19,7 @@
   "./VisitorInterface.rkt")
 (lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./VisitorInterface.rkt"))
 
 (define Visitor%
   (class JObject%
@@ -36,9 +37,12 @@
   Visitor.jcell_instance)
 (define (Visitor.jsetstatic_instance value) (set! Visitor.jcell_instance value))
 
+(define (Visitor.jinit_0 this)
+    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+  (void))
 (define (Visitor.jnew_0)
   (define this (new Visitor% [jclass "Visitor"]))
-    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+  (Visitor.jinit_0 this)
   this)
 
 (define (Visitor.jm_getInstance_0)

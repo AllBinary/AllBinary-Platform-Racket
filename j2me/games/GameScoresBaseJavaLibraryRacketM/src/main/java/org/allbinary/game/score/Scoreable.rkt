@@ -20,6 +20,7 @@
   "./ScoreableInterface.rkt")
 (lazy-require ["../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ScoreableInterface.rkt"))
 
 (define Scoreable%
   (class JObject%
@@ -49,12 +50,14 @@
   Scoreable.jcell_ID)
 (define (Scoreable.jsetstatic_ID value) (set! Scoreable.jcell_ID value))
 
-(define (Scoreable.jnew_1 _points)
-  (define this (new Scoreable% [jclass "Scoreable"]))
+(define (Scoreable.jinit_1 this _points)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points)))
+        (set-field! f_points this _points))))
+(define (Scoreable.jnew_1 _points)
+  (define this (new Scoreable% [jclass "Scoreable"]))
+  (Scoreable.jinit_1 this _points)
   this)
 
 

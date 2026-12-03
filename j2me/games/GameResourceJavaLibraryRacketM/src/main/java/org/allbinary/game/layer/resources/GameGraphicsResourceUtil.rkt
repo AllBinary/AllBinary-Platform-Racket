@@ -95,8 +95,7 @@
   GameGraphicsResourceUtil.jcell_instance)
 (define (GameGraphicsResourceUtil.jsetstatic_instance value) (set! GameGraphicsResourceUtil.jcell_instance value))
 
-(define (GameGraphicsResourceUtil.jnew_0)
-  (define this (new GameGraphicsResourceUtil% [jclass "GameGraphicsResourceUtil"]))
+(define (GameGraphicsResourceUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_SPRITE this "_sprite")
     (set-field! f_QUARTER this "_quarter")
@@ -106,7 +105,10 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e))])
-            (set-field! f_name this (send this jm_getString_0)))))
+            (set-field! f_name this (send this jm_getString_0))))))
+(define (GameGraphicsResourceUtil.jnew_0)
+  (define this (new GameGraphicsResourceUtil% [jclass "GameGraphicsResourceUtil"]))
+  (GameGraphicsResourceUtil.jinit_0 this)
   this)
 
 (define (GameGraphicsResourceUtil.jm_getInstance_0)

@@ -19,6 +19,7 @@
   "./ImageAnimation.rkt")
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageAnimation.rkt"))
 
 (define ImageSegmentAnimation%
   (class ImageAnimation%
@@ -94,8 +95,8 @@
         (set-field! f_drawHeight this _drawHeight))))))
 (define (ImageSegmentAnimation.jclassValue) ImageSegmentAnimation%)
 
-(define (ImageSegmentAnimation.jnew_3 _image _sequenceArray _animationBehavior)
-  (define this (new ImageSegmentAnimation% [jclass "ImageSegmentAnimation"]))
+(define (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
+  (ImageAnimation.jinit_2 this _image _animationBehavior)
     
     
     
@@ -110,7 +111,10 @@
         (set-field! f_drawWidth this (JR.className (send this jm_getImage_0)))
         (set-field! f_drawHeight this (JR.className (send this jm_getImage_0)))
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_drawHeight this)))
-        (set-field! f_sequenceArray this _sequenceArray)))
+        (set-field! f_sequenceArray this _sequenceArray))))
+(define (ImageSegmentAnimation.jnew_3 _image _sequenceArray _animationBehavior)
+  (define this (new ImageSegmentAnimation% [jclass "ImageSegmentAnimation"]))
+  (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   this)
 
 

@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../org/allbinary/game/layer/identification/GroupLayerManagerListener.rkt" (GroupLayerManagerListener.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.rkt" (ProgressCanvasFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.rkt"))
 
 (define CombatGameCanvas%
   (class AllBinaryGameCanvas%
@@ -60,7 +61,7 @@
       (let/ec jreturn
         (super jm_processPlayingGame_0)
         (begin
-            (set! _index (vector-length (CombatGameCanvas.jstatic_basicLayerProcessor)))
+            (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index))) (jloop))))))))
@@ -69,7 +70,7 @@
       (let/ec jreturn
         (super jm_cleanupGame_0)
         (begin
-            (set! _index (vector-length (CombatGameCanvas.jstatic_basicLayerProcessor)))
+            (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (JR.className (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index)))) (jloop)))))
@@ -80,7 +81,7 @@
     (define/public (jm_cleanupManager_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_gameLayerManager this) jm_cleanup_0))))))
+        (JR.className (get-field f_gameLayerManager this)))))))
 (define (CombatGameCanvas.jclassValue) CombatGameCanvas%)
 
 (define CombatGameCanvas.jcell_basicLayerProcessor 'jnone)
@@ -89,11 +90,14 @@
   CombatGameCanvas.jcell_basicLayerProcessor)
 (define (CombatGameCanvas.jsetstatic_basicLayerProcessor value) (set! CombatGameCanvas.jcell_basicLayerProcessor value))
 
-(define (CombatGameCanvas.jnew_5 _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
-  (define this (new CombatGameCanvas% [jclass "CombatGameCanvas"]))
+(define (CombatGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (AllBinaryGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CombatGameCanvas.jnew_5 _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (define this (new CombatGameCanvas% [jclass "CombatGameCanvas"]))
+  (CombatGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   this)
 
 

@@ -19,6 +19,8 @@
   "./AnimationInterfaceFactoryInterface.rkt"
   "./ProceduralAnimationInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define SingletonAnimationInterfaceFactory%
   (class JObject%
@@ -37,12 +39,14 @@
       (let/ec jreturn (void))))))
 (define (SingletonAnimationInterfaceFactory.jclassValue) SingletonAnimationInterfaceFactory%)
 
-(define (SingletonAnimationInterfaceFactory.jnew_1 _animationInterface)
-  (define this (new SingletonAnimationInterfaceFactory% [jclass "SingletonAnimationInterfaceFactory"]))
+(define (SingletonAnimationInterfaceFactory.jinit_1 this _animationInterface)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface)))
+        (set-field! f_animationInterface this _animationInterface))))
+(define (SingletonAnimationInterfaceFactory.jnew_1 _animationInterface)
+  (define this (new SingletonAnimationInterfaceFactory% [jclass "SingletonAnimationInterfaceFactory"]))
+  (SingletonAnimationInterfaceFactory.jinit_1 this _animationInterface)
   this)
 
 

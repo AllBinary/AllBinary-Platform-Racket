@@ -23,8 +23,11 @@
     (super-new)))
 (define (UsbInterface.jclassValue) UsbInterface%)
 
+(define (UsbInterface.jinit_0 this)
+  (void))
 (define (UsbInterface.jnew_0)
   (define this (new UsbInterface% [jclass "UsbInterface"]))
+  (UsbInterface.jinit_0 this)
   this)
 
 

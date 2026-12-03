@@ -24,6 +24,7 @@
 (lazy-require ["./ImageArrayRotationAnimationInfo.rkt" (ImageArrayRotationAnimationInfo.jnew_5)])
 (lazy-require ["./AdjustedImageArrayRotationAnimation.rkt" (AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 ;TWB - Adjustments should be done in the resource creation and not at the animation level
 (define PooledImageArrayRotationAnimationFactory%
@@ -40,8 +41,7 @@
       (let/ec jreturn (void))))))
 (define (PooledImageArrayRotationAnimationFactory.jclassValue) PooledImageArrayRotationAnimationFactory%)
 
-(define (PooledImageArrayRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
-  (define this (new PooledImageArrayRotationAnimationFactory% [jclass "PooledImageArrayRotationAnimationFactory"]))
+(define (PooledImageArrayRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
     (set-field! f_allBinaryImageRotationAnimationInfo this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
     
     (let ([_totalAngle JR.null][_imageArray JR.null])
@@ -49,7 +49,10 @@
         (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
         (set! _totalAngle (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
         (set! _imageArray (send (ImageToRotationImageArrayUtil.jm_getInstance_0) jm_generate_3 _image _angleIncrement _totalAngle))
-        (set-field! f_allBinaryImageRotationAnimationInfo this (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy))))
+        (set-field! f_allBinaryImageRotationAnimationInfo this (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy)))))
+(define (PooledImageArrayRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (define this (new PooledImageArrayRotationAnimationFactory% [jclass "PooledImageArrayRotationAnimationFactory"]))
+  (PooledImageArrayRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   this)
 
 (define (PooledImageArrayRotationAnimationFactory.jm_createFactory_2 _image _animationBehaviorFactory)

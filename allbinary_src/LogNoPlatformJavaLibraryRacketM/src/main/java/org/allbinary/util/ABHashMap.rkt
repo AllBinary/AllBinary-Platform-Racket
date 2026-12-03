@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABHashMap.jclassValue) ABHashMap%)
 
+(define (ABHashMap.jinit_0 this)
+  (void))
 (define (ABHashMap.jnew_0)
   (define this (new ABHashMap% [jclass "ABHashMap"]))
+  (ABHashMap.jinit_0 this)
   this)
 
 

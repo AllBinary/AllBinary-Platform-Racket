@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["./MotionGestureEvent.rkt" (MotionGestureEvent.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.rkt"))
 
 (define MotionEventFactory%
   (class JObject%
@@ -45,15 +46,17 @@
   MotionEventFactory.jcell_index)
 (define (MotionEventFactory.jsetstatic_index value) (set! MotionEventFactory.jcell_index value))
 
-(define (MotionEventFactory.jnew_2 _source _id)
-  (define this (new MotionEventFactory% [jclass "MotionEventFactory"]))
+(define (MotionEventFactory.jinit_2 this _source _id)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_source this _source)
         (set-field! f_id this _id)
-        (set! MotionEventFactory.jcell_index (JR.className (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0))))))
+        (set! MotionEventFactory.jcell_index (JR.className (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))))))
+(define (MotionEventFactory.jnew_2 _source _id)
+  (define this (new MotionEventFactory% [jclass "MotionEventFactory"]))
+  (MotionEventFactory.jinit_2 this _source _id)
   this)
 
 

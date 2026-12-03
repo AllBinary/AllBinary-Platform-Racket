@@ -29,8 +29,11 @@
     (super-new)))
 (define (BufferedIOUtil.jclassValue) BufferedIOUtil%)
 
+(define (BufferedIOUtil.jinit_0 this)
+  (void))
 (define (BufferedIOUtil.jnew_0)
   (define this (new BufferedIOUtil% [jclass "BufferedIOUtil"]))
+  (BufferedIOUtil.jinit_0 this)
   this)
 
 (define (BufferedIOUtil.jm_copy_2 _backupFile _backupFileBak)

@@ -26,6 +26,8 @@
 (lazy-require ["../../../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["./GameNotification.rkt" (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.rkt"))
 
 (define GameNotificationHud%
   (class BasicHud%
@@ -64,13 +66,16 @@
   GameNotificationHud.jcell_NULL_GAME_NOTIFICATION)
 (define (GameNotificationHud.jsetstatic_NULL_GAME_NOTIFICATION value) (set! GameNotificationHud.jcell_NULL_GAME_NOTIFICATION value))
 
-(define (GameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
-  (define this (new GameNotificationHud% [jclass "GameNotificationHud"]))
+(define (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
+  (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_METHOD_NAME this "onGameNotificationEvent")
     (set-field! f_lastGameNotificationEvent this (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
+  (define this (new GameNotificationHud% [jclass "GameNotificationHud"]))
+  (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   this)
 
 

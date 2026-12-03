@@ -56,7 +56,7 @@
     (let ([_stringMaker JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _stringMaker (StringMaker.jnew_0))
-        (set! _size (vector-length _booleanArray))
+        (set! _size (JR.length _booleanArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -72,11 +72,13 @@
   BooleanUtil.jcell_instance)
 (define (BooleanUtil.jsetstatic_instance value) (set! BooleanUtil.jcell_instance value))
 
-(define (BooleanUtil.jnew_0)
-  (define this (new BooleanUtil% [jclass "BooleanUtil"]))
+(define (BooleanUtil.jinit_0 this)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BooleanUtil.jnew_0)
+  (define this (new BooleanUtil% [jclass "BooleanUtil"]))
+  (BooleanUtil.jinit_0 this)
   this)
 
 (define (BooleanUtil.jm_getInstance_0)

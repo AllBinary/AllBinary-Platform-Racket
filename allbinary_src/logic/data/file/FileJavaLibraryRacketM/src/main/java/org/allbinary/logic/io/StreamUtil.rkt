@@ -34,7 +34,7 @@
         (set! _len 0)
         (let/ec jbreak (let jloop () (when #t
                 (let/ec jcontinue
-            (set! _len (send _inputStream jm_read_3 _buffer 0 (vector-length _buffer)))
+            (set! _len (send _inputStream jm_read_3 _buffer 0 (JR.length _buffer)))
             (if (not (= _len (JR.i32 (- 1))))
                 (begin
                 (void))
@@ -71,11 +71,13 @@
   StreamUtil.jcell_instance)
 (define (StreamUtil.jsetstatic_instance value) (set! StreamUtil.jcell_instance value))
 
-(define (StreamUtil.jnew_0)
-  (define this (new StreamUtil% [jclass "StreamUtil"]))
+(define (StreamUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (StreamUtil.jnew_0)
+  (define this (new StreamUtil% [jclass "StreamUtil"]))
+  (StreamUtil.jinit_0 this)
   this)
 
 (define (StreamUtil.jm_getInstance_0)

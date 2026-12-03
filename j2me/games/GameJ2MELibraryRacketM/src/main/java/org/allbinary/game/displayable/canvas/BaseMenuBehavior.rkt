@@ -49,8 +49,11 @@
   BaseMenuBehavior.jcell_instance)
 (define (BaseMenuBehavior.jsetstatic_instance value) (set! BaseMenuBehavior.jcell_instance value))
 
+(define (BaseMenuBehavior.jinit_0 this)
+  (void))
 (define (BaseMenuBehavior.jnew_0)
   (define this (new BaseMenuBehavior% [jclass "BaseMenuBehavior"]))
+  (BaseMenuBehavior.jinit_0 this)
   this)
 
 (define (BaseMenuBehavior.jm_getInstance_0)

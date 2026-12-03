@@ -9,6 +9,7 @@
   "../../../../java/nio/IntBuffer.rkt"
   "./GL10.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GL10.rkt"))
 
 (define GL11%
   (class JObject%
@@ -835,8 +836,11 @@
   GL11.jcell_GL_WRITE_ONLY)
 (define (GL11.jsetstatic_GL_WRITE_ONLY value) (set! GL11.jcell_GL_WRITE_ONLY value))
 
+(define (GL11.jinit_0 this)
+  (void))
 (define (GL11.jnew_0)
   (define this (new GL11% [jclass "GL11"]))
+  (GL11.jinit_0 this)
   this)
 
 

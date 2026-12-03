@@ -21,6 +21,7 @@
 (lazy-require ["./J2MEKeyFactory.rkt" (J2MEKeyFactory.jm_getInstance_0)])
 (lazy-require ["./GameKeyFactory.rkt" (GameKeyFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/mapping/PersistentInputMapping.rkt"))
 
 (define J2MEGameInputMapping%
   (class PersistentInputMapping%
@@ -49,11 +50,14 @@
         (jreturn #f))))))
 (define (J2MEGameInputMapping.jclassValue) J2MEGameInputMapping%)
 
-(define (J2MEGameInputMapping.jnew_0)
-  (define this (new J2MEGameInputMapping% [jclass "J2MEGameInputMapping"]))
+(define (J2MEGameInputMapping.jinit_0 this)
+  (PersistentInputMapping.jinit_1 this (get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (J2MEGameInputMapping.jnew_0)
+  (define this (new J2MEGameInputMapping% [jclass "J2MEGameInputMapping"]))
+  (J2MEGameInputMapping.jinit_0 this)
   this)
 
 

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (AllBinaryEventObjectFactoryInterface.jclassValue) AllBinaryEventObjectFactoryInterface%)
 
+(define (AllBinaryEventObjectFactoryInterface.jinit_0 this)
+  (void))
 (define (AllBinaryEventObjectFactoryInterface.jnew_0)
   (define this (new AllBinaryEventObjectFactoryInterface% [jclass "AllBinaryEventObjectFactoryInterface"]))
+  (AllBinaryEventObjectFactoryInterface.jinit_0 this)
   this)
 
 

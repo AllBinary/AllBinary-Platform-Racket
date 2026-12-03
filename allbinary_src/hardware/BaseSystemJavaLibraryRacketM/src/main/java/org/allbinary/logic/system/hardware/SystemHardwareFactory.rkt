@@ -48,13 +48,15 @@
   SystemHardwareFactory.jcell_instance)
 (define (SystemHardwareFactory.jsetstatic_instance value) (set! SystemHardwareFactory.jcell_instance value))
 
-(define (SystemHardwareFactory.jnew_0)
-  (define this (new SystemHardwareFactory% [jclass "SystemHardwareFactory"]))
+(define (SystemHardwareFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_hardwareInterface this (NoHardware.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (SystemHardwareFactory.jnew_0)
+  (define this (new SystemHardwareFactory% [jclass "SystemHardwareFactory"]))
+  (SystemHardwareFactory.jinit_0 this)
   this)
 
 (define (SystemHardwareFactory.jm_getInstance_0)

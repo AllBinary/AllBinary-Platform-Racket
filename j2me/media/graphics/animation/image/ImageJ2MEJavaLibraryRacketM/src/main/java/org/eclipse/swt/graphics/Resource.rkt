@@ -18,8 +18,11 @@
         (jreturn #f))))))
 (define (Resource.jclassValue) Resource%)
 
+(define (Resource.jinit_0 this)
+  (void))
 (define (Resource.jnew_0)
   (define this (new Resource% [jclass "Resource"]))
+  (Resource.jinit_0 this)
   this)
 
 

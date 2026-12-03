@@ -24,6 +24,8 @@
 (lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstanceAt_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/ai/ArtificialIntelligenceTransitionInterface.rkt"))
 
 (define HorizontaRotationManeuverAI%
   (class BasicAI%
@@ -112,8 +114,8 @@
         (jreturn (ArtificialIntelligence.jstatic_AI_ID)))))))
 (define (HorizontaRotationManeuverAI.jclassValue) HorizontaRotationManeuverAI%)
 
-(define (HorizontaRotationManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new HorizontaRotationManeuverAI% [jclass "HorizontaRotationManeuverAI"]))
+(define (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 10 (Integer.jstatic_MAX_VALUE)))
     (set-field! f_currentSpeedDivisor this 5)
     
@@ -129,7 +131,10 @@
         (set-field! f_velocityInterface this (get-field f_baseVelocityInterface this))
         (set! _rotationAnimationInterface (get-field f_rotationAnimationInterface this))
         (set! _angleIncrementInfo (JR.className (send _rotationAnimationInterface jm_getAngleInfoP_0)))
-        (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_RIGHT_FRAME _angleIncrementInfo)))))
+        (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_RIGHT_FRAME _angleIncrementInfo))))))
+(define (HorizontaRotationManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new HorizontaRotationManeuverAI% [jclass "HorizontaRotationManeuverAI"]))
+  (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

@@ -28,8 +28,11 @@
         (jreturn (NullABRunnable.jm_getInstance_0)))))))
 (define (LicenseCheckRunnableFactory.jclassValue) LicenseCheckRunnableFactory%)
 
+(define (LicenseCheckRunnableFactory.jinit_0 this)
+  (void))
 (define (LicenseCheckRunnableFactory.jnew_0)
   (define this (new LicenseCheckRunnableFactory% [jclass "LicenseCheckRunnableFactory"]))
+  (LicenseCheckRunnableFactory.jinit_0 this)
   this)
 
 

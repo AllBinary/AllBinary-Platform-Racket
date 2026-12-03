@@ -33,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "removeListener")))))
 (define (BasicEventHandlerInterface.jclassValue) BasicEventHandlerInterface%)
 
+(define (BasicEventHandlerInterface.jinit_0 this)
+  (void))
 (define (BasicEventHandlerInterface.jnew_0)
   (define this (new BasicEventHandlerInterface% [jclass "BasicEventHandlerInterface"]))
+  (BasicEventHandlerInterface.jinit_0 this)
   this)
 
 

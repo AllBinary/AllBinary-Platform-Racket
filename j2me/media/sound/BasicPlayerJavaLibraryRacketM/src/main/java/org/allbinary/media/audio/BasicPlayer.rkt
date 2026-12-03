@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["./NullControl.rkt" (NullControl.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Controllable2.rkt"))
 
 ;BasicPlayerJavaLibrary
 (define BasicPlayer%
@@ -113,8 +114,7 @@
   BasicPlayer.jcell_CONTROL_TYPE)
 (define (BasicPlayer.jsetstatic_CONTROL_TYPE value) (set! BasicPlayer.jcell_CONTROL_TYPE value))
 
-(define (BasicPlayer.jnew_0)
-  (define this (new BasicPlayer% [jclass "BasicPlayer"]))
+(define (BasicPlayer.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_listenersList this (BasicArrayListD.jnew_0))
     
@@ -122,7 +122,10 @@
     (let ()
       (let/ec jreturn
         (send this jm_setLoopCount_1 0)
-        (send this jm_setState_1 (Player.jstatic_UNREALIZED))))
+        (send this jm_setState_1 (Player.jstatic_UNREALIZED)))))
+(define (BasicPlayer.jnew_0)
+  (define this (new BasicPlayer% [jclass "BasicPlayer"]))
+  (BasicPlayer.jinit_0 this)
   this)
 
 

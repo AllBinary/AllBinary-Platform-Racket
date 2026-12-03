@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getOnDemandResources")))))
 (define (LayerPlacementInterfaceBasicArrayListFactoryInterface.jclassValue) LayerPlacementInterfaceBasicArrayListFactoryInterface%)
 
+(define (LayerPlacementInterfaceBasicArrayListFactoryInterface.jinit_0 this)
+  (void))
 (define (LayerPlacementInterfaceBasicArrayListFactoryInterface.jnew_0)
   (define this (new LayerPlacementInterfaceBasicArrayListFactoryInterface% [jclass "LayerPlacementInterfaceBasicArrayListFactoryInterface"]))
+  (LayerPlacementInterfaceBasicArrayListFactoryInterface.jinit_0 this)
   this)
 
 

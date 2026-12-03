@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define MainGameDemoStatePaintable%
   (class Paintable%
@@ -39,14 +40,17 @@
         (jreturn (get-field f_menuPaintableInterface this)))))))
 (define (MainGameDemoStatePaintable.jclassValue) MainGameDemoStatePaintable%)
 
-(define (MainGameDemoStatePaintable.jnew_2 _ownershipPaintableInterface _menuPaintableInterface)
-  (define this (new MainGameDemoStatePaintable% [jclass "MainGameDemoStatePaintable"]))
+(define (MainGameDemoStatePaintable.jinit_2 this _ownershipPaintableInterface _menuPaintableInterface)
+  (Paintable.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_ownershipPaintableInterface this _ownershipPaintableInterface)
-        (set-field! f_menuPaintableInterface this _menuPaintableInterface)))
+        (set-field! f_menuPaintableInterface this _menuPaintableInterface))))
+(define (MainGameDemoStatePaintable.jnew_2 _ownershipPaintableInterface _menuPaintableInterface)
+  (define this (new MainGameDemoStatePaintable% [jclass "MainGameDemoStatePaintable"]))
+  (MainGameDemoStatePaintable.jinit_2 this _ownershipPaintableInterface _menuPaintableInterface)
   this)
 
 

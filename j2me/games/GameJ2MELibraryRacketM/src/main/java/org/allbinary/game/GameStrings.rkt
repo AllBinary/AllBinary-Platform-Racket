@@ -39,8 +39,7 @@
   GameStrings.jcell_instance)
 (define (GameStrings.jsetstatic_instance value) (set! GameStrings.jcell_instance value))
 
-(define (GameStrings.jnew_0)
-  (define this (new GameStrings% [jclass "GameStrings"]))
+(define (GameStrings.jinit_0 this)
     (set-field! f_PROCESS_TICK this "processTick")
     (set-field! f_ON_GAME_INITIALIZED this "onGameInitialized")
     (set-field! f_UPDATESURFACE this "updateSurface")
@@ -51,6 +50,10 @@
     (set-field! f_GAME_STATE this "Game State: ")
     (set-field! f_SET_GAME_STATE this "setGameState")
     (set-field! f_STOP_GAME_CANVAS_RUNNABLE_INTERFACE this "stopGameCanvasRunnableInterface")
+  (void))
+(define (GameStrings.jnew_0)
+  (define this (new GameStrings% [jclass "GameStrings"]))
+  (GameStrings.jinit_0 this)
   this)
 
 (define (GameStrings.jm_getInstance_0)

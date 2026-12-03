@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./DemoPaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./DemoPaintableInterface.rkt"))
 
 (define NullDemoPaintable%
   (class JObject%
@@ -33,8 +34,11 @@
   NullDemoPaintable.jcell_NULL_DEMO_PAINTABLE)
 (define (NullDemoPaintable.jsetstatic_NULL_DEMO_PAINTABLE value) (set! NullDemoPaintable.jcell_NULL_DEMO_PAINTABLE value))
 
+(define (NullDemoPaintable.jinit_0 this)
+  (void))
 (define (NullDemoPaintable.jnew_0)
   (define this (new NullDemoPaintable% [jclass "NullDemoPaintable"]))
+  (NullDemoPaintable.jinit_0 this)
   this)
 
 

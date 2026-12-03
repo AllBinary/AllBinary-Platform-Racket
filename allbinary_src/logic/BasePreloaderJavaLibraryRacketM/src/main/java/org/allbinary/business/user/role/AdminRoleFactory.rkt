@@ -86,8 +86,7 @@
   AdminRoleFactory.jcell_instance)
 (define (AdminRoleFactory.jsetstatic_instance value) (set! AdminRoleFactory.jcell_instance value))
 
-(define (AdminRoleFactory.jnew_0)
-  (define this (new AdminRoleFactory% [jclass "AdminRoleFactory"]))
+(define (AdminRoleFactory.jinit_0 this)
     (set-field! f_adminRoles this (BasicArrayListD.jnew_0))
     (set-field! f_storeAdminRoles this (BasicArrayListD.jnew_0))
     (set-field! f_storeManagementRoles this (BasicArrayListD.jnew_0))
@@ -136,7 +135,10 @@
         (send (get-field f_webManagementRoles this) jm_add_1 (get-field f_STOREMANAGER _basicUserRoleFactory))
         (send (get-field f_webManagementRoles this) jm_add_1 (get-field f_WEBMANAGER _basicUserRoleFactory))
         (send (get-field f_webManagementRoles this) jm_add_1 (get-field f_WORKFLOWEDITOR _basicUserRoleFactory))
-        (send (get-field f_webManagementRoles this) jm_add_1 (get-field f_VIEWEDITOR _basicUserRoleFactory))))
+        (send (get-field f_webManagementRoles this) jm_add_1 (get-field f_VIEWEDITOR _basicUserRoleFactory)))))
+(define (AdminRoleFactory.jnew_0)
+  (define this (new AdminRoleFactory% [jclass "AdminRoleFactory"]))
+  (AdminRoleFactory.jinit_0 this)
   this)
 
 (define (AdminRoleFactory.jm_getInstance_0)

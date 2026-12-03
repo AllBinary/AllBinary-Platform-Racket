@@ -35,8 +35,7 @@
   CharacterSetData.jcell_instance)
 (define (CharacterSetData.jsetstatic_instance value) (set! CharacterSetData.jcell_instance value))
 
-(define (CharacterSetData.jnew_0)
-  (define this (new CharacterSetData% [jclass "CharacterSetData"]))
+(define (CharacterSetData.jinit_0 this)
     (set-field! f_US_ASCII this "US-ASCII")
     (set-field! f_ISO_8859_1 this "ISO-8859-1")
     (set-field! f_UTF_8 this "UTF-8")
@@ -44,7 +43,10 @@
     (set-field! f_UTF_16BE this "UTF-16BE")
     (set-field! f_UTF_16LE this "UTF-16LE")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (CharacterSetData.jnew_0)
+  (define this (new CharacterSetData% [jclass "CharacterSetData"]))
+  (CharacterSetData.jinit_0 this)
   this)
 
 (define (CharacterSetData.jm_getInstance_0)

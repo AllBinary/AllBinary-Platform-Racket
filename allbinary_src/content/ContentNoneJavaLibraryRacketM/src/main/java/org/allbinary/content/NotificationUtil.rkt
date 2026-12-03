@@ -32,8 +32,11 @@
   NotificationUtil.jcell_SINGLETON)
 (define (NotificationUtil.jsetstatic_SINGLETON value) (set! NotificationUtil.jcell_SINGLETON value))
 
+(define (NotificationUtil.jinit_0 this)
+  (void))
 (define (NotificationUtil.jnew_0)
   (define this (new NotificationUtil% [jclass "NotificationUtil"]))
+  (NotificationUtil.jinit_0 this)
   this)
 
 (define (NotificationUtil.jm_getInstance_0)

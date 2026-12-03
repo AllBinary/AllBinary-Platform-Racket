@@ -19,6 +19,7 @@
   "../../../../org/allbinary/layer/LayerProcessor.rkt")
 (lazy-require ["./TickableLayerManager.rkt" (TickableLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define TickableLayerProcessor%
   (class LayerProcessor%
@@ -38,11 +39,14 @@
             (jreturn #f))))))))
 (define (TickableLayerProcessor.jclassValue) TickableLayerProcessor%)
 
-(define (TickableLayerProcessor.jnew_0)
-  (define this (new TickableLayerProcessor% [jclass "TickableLayerProcessor"]))
+(define (TickableLayerProcessor.jinit_0 this)
+  (LayerProcessor.jinit_1 this (TickableLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TickableLayerProcessor.jnew_0)
+  (define this (new TickableLayerProcessor% [jclass "TickableLayerProcessor"]))
+  (TickableLayerProcessor.jinit_0 this)
   this)
 
 

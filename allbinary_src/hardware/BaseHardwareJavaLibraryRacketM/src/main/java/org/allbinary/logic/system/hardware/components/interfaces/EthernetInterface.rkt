@@ -23,8 +23,11 @@
     (super-new)))
 (define (EthernetInterface.jclassValue) EthernetInterface%)
 
+(define (EthernetInterface.jinit_0 this)
+  (void))
 (define (EthernetInterface.jnew_0)
   (define this (new EthernetInterface% [jclass "EthernetInterface"]))
+  (EthernetInterface.jinit_0 this)
   this)
 
 

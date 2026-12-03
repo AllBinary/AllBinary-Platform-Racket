@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "isInitialized")))))
 (define (SoundsFactoryInterface.jclassValue) SoundsFactoryInterface%)
 
+(define (SoundsFactoryInterface.jinit_0 this)
+  (void))
 (define (SoundsFactoryInterface.jnew_0)
   (define this (new SoundsFactoryInterface% [jclass "SoundsFactoryInterface"]))
+  (SoundsFactoryInterface.jinit_0 this)
   this)
 
 

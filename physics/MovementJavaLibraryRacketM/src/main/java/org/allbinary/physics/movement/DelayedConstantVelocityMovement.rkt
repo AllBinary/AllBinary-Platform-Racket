@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicConstantVelocityMovement.rkt"))
 
 (define DelayedConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
@@ -36,12 +37,15 @@
             (super jm_process_1 _layer))))))))
 (define (DelayedConstantVelocityMovement.jclassValue) DelayedConstantVelocityMovement%)
 
-(define (DelayedConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
-  (define this (new DelayedConstantVelocityMovement% [jclass "DelayedConstantVelocityMovement"]))
+(define (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
+  (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DelayedConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (define this (new DelayedConstantVelocityMovement% [jclass "DelayedConstantVelocityMovement"]))
+  (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)
 
 

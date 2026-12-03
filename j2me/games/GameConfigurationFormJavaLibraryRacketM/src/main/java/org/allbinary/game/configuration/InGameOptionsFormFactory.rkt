@@ -50,10 +50,13 @@
   InGameOptionsFormFactory.jcell_instance)
 (define (InGameOptionsFormFactory.jsetstatic_instance value) (set! InGameOptionsFormFactory.jcell_instance value))
 
-(define (InGameOptionsFormFactory.jnew_0)
-  (define this (new InGameOptionsFormFactory% [jclass "InGameOptionsFormFactory"]))
+(define (InGameOptionsFormFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_SINGLETON this (CommandForm.jm_getNullCommandForm_0))
+  (void))
+(define (InGameOptionsFormFactory.jnew_0)
+  (define this (new InGameOptionsFormFactory% [jclass "InGameOptionsFormFactory"]))
+  (InGameOptionsFormFactory.jinit_0 this)
   this)
 
 (define (InGameOptionsFormFactory.jm_getInstance_0)

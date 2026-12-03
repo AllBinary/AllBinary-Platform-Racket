@@ -24,8 +24,8 @@
     (define/public (jm_xor_2 _array _mask)
     (let ([_bytes JR.null][_size JR.null][_index JR.null][_currentByte JR.null])
       (let/ec jreturn
-        (set! _bytes (JR.newArray 0 (vector-length _array)))
-        (set! _size (vector-length _array))
+        (set! _bytes (JR.newTypedArray #\B 0 (JR.length _array)))
+        (set! _size (JR.length _array))
         (set! _index 0)
         (set! _currentByte 0)
         (let/ec jbreak (let jloop () (when (< _index _size)
@@ -37,8 +37,8 @@
     (define/public (jm_not_1 _array)
     (let ([_bytes JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _bytes (JR.newArray 0 (vector-length _array)))
-        (set! _size (vector-length _array))
+        (set! _bytes (JR.newTypedArray #\B 0 (JR.length _array)))
+        (set! _size (JR.length _array))
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
@@ -77,12 +77,12 @@
     (define/public (jm_compare_2 _newByteArray _oldByteArray)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (if (not (= (vector-length _newByteArray) (vector-length _oldByteArray)))
+        (if (not (= (JR.length _newByteArray) (JR.length _oldByteArray)))
             (begin
             (jreturn #f))
             (begin
             (void)))
-        (set! _size (vector-length _newByteArray))
+        (set! _size (JR.length _newByteArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -95,11 +95,11 @@
     (define/public (jm_compareWithStats_4 _newByteArray _newSize _oldByteArray _stats)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (if (not (= _newSize (vector-length _oldByteArray)))
+        (if (not (= _newSize (JR.length _oldByteArray)))
             (begin
             (vector-set! _stats 0 (JR.i32 (- 1)))
             (vector-set! _stats 2 _newSize)
-            (vector-set! _stats 3 (vector-length _oldByteArray))
+            (vector-set! _stats 3 (JR.length _oldByteArray))
             (jreturn #f))
             (begin
             (vector-set! _stats 0 _newSize)))
@@ -123,10 +123,12 @@
   ByteUtil.jcell_instance)
 (define (ByteUtil.jsetstatic_instance value) (set! ByteUtil.jcell_instance value))
 
+(define (ByteUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ByteUtil.jnew_0)
   (define this (new ByteUtil% [jclass "ByteUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ByteUtil.jinit_0 this)
   this)
 
 (define (ByteUtil.jm_getInstance_0)

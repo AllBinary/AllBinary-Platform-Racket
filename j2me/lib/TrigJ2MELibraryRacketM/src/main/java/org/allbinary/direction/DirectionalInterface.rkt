@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "adjustFrame")))))
 (define (DirectionalInterface.jclassValue) DirectionalInterface%)
 
+(define (DirectionalInterface.jinit_0 this)
+  (void))
 (define (DirectionalInterface.jnew_0)
   (define this (new DirectionalInterface% [jclass "DirectionalInterface"]))
+  (DirectionalInterface.jinit_0 this)
   this)
 
 

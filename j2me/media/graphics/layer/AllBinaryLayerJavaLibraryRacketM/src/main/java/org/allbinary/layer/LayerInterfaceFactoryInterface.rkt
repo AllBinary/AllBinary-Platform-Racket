@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getNextInstance")))))
 (define (LayerInterfaceFactoryInterface.jclassValue) LayerInterfaceFactoryInterface%)
 
+(define (LayerInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (LayerInterfaceFactoryInterface.jnew_0)
   (define this (new LayerInterfaceFactoryInterface% [jclass "LayerInterfaceFactoryInterface"]))
+  (LayerInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

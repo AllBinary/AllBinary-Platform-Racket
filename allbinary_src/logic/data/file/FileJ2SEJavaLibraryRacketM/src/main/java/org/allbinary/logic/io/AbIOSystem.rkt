@@ -42,9 +42,12 @@
   AbIOSystem.jcell_instance)
 (define (AbIOSystem.jsetstatic_instance value) (set! AbIOSystem.jcell_instance value))
 
+(define (AbIOSystem.jinit_0 this)
+    (set-field! f_type this "java.io")
+  (void))
 (define (AbIOSystem.jnew_0)
   (define this (new AbIOSystem% [jclass "AbIOSystem"]))
-    (set-field! f_type this "java.io")
+  (AbIOSystem.jinit_0 this)
   this)
 
 (define (AbIOSystem.jm_getInstance_0)

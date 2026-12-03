@@ -45,15 +45,17 @@
         (jreturn (JR.i64 (- (get-field f_startTime this) (get-field f_lastStartTime this)))))))))
 (define (GameTickTimeDelayHelper.jclassValue) GameTickTimeDelayHelper%)
 
-(define (GameTickTimeDelayHelper.jnew_1 _startTime)
-  (define this (new GameTickTimeDelayHelper% [jclass "GameTickTimeDelayHelper"]))
+(define (GameTickTimeDelayHelper.jinit_1 this _startTime)
     
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_startTime this _startTime)
-        (set-field! f_lastStartTime this 0)))
+        (set-field! f_lastStartTime this 0))))
+(define (GameTickTimeDelayHelper.jnew_1 _startTime)
+  (define this (new GameTickTimeDelayHelper% [jclass "GameTickTimeDelayHelper"]))
+  (GameTickTimeDelayHelper.jinit_1 this _startTime)
   this)
 
 

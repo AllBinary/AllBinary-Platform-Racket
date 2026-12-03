@@ -30,10 +30,12 @@
   GameTickTimeDelayHelperFactory.jcell_instance)
 (define (GameTickTimeDelayHelperFactory.jsetstatic_instance value) (set! GameTickTimeDelayHelperFactory.jcell_instance value))
 
+(define (GameTickTimeDelayHelperFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GameTickTimeDelayHelperFactory.jnew_0)
   (define this (new GameTickTimeDelayHelperFactory% [jclass "GameTickTimeDelayHelperFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GameTickTimeDelayHelperFactory.jinit_0 this)
   this)
 
 (define (GameTickTimeDelayHelperFactory.jm_getInstance_0)

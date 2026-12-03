@@ -33,11 +33,13 @@
         (jreturn (get-field f_name this)))))))
 (define (ImageCacheable.jclassValue) ImageCacheable%)
 
-(define (ImageCacheable.jnew_2 _name _anyType)
-  (define this (new ImageCacheable% [jclass "ImageCacheable"]))
+(define (ImageCacheable.jinit_2 this _name _anyType)
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ImageCacheable.jnew_2 _name _anyType)
+  (define this (new ImageCacheable% [jclass "ImageCacheable"]))
+  (ImageCacheable.jinit_2 this _name _anyType)
   this)
 
 

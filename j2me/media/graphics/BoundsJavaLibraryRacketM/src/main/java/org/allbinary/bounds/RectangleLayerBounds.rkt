@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./LayerBounds.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LayerBounds.rkt"))
 
 (define RectangleLayerBounds%
   (class LayerBounds%
@@ -25,25 +26,28 @@
     (define/override (jm_visit_1 _boundsVisitorInterface)
     (let ()
       (let/ec jreturn
-        (when (> (send _boundsVisitorInterface jm_getX_0) (send (get-field f_rectangle this) jm_getMaxX_0))
+        (when (> (send _boundsVisitorInterface jm_getX_0) (JR.className (get-field f_rectangle this)))
             (begin
             (send _boundsVisitorInterface jm_maxX_0)))
-        (when (> (send _boundsVisitorInterface jm_getY_0) (send (get-field f_rectangle this) jm_getMaxY_0))
+        (when (> (send _boundsVisitorInterface jm_getY_0) (JR.className (get-field f_rectangle this)))
             (begin
             (send _boundsVisitorInterface jm_maxY_0)))
-        (when (< (send _boundsVisitorInterface jm_getX_0) (JR.className (send (get-field f_rectangle this) jm_getPoint_0)))
+        (when (< (send _boundsVisitorInterface jm_getX_0) (JR.className (JR.className (get-field f_rectangle this))))
             (begin
             (send _boundsVisitorInterface jm_minX_0)))
-        (when (< (send _boundsVisitorInterface jm_getY_0) (JR.className (send (get-field f_rectangle this) jm_getPoint_0)))
+        (when (< (send _boundsVisitorInterface jm_getY_0) (JR.className (JR.className (get-field f_rectangle this))))
             (begin
             (send _boundsVisitorInterface jm_minY_0))))))))
 (define (RectangleLayerBounds.jclassValue) RectangleLayerBounds%)
 
-(define (RectangleLayerBounds.jnew_1 _rectangle)
-  (define this (new RectangleLayerBounds% [jclass "RectangleLayerBounds"]))
+(define (RectangleLayerBounds.jinit_1 this _rectangle)
+  (LayerBounds.jinit_1 this _rectangle)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (RectangleLayerBounds.jnew_1 _rectangle)
+  (define this (new RectangleLayerBounds% [jclass "RectangleLayerBounds"]))
+  (RectangleLayerBounds.jinit_1 this _rectangle)
   this)
 
 

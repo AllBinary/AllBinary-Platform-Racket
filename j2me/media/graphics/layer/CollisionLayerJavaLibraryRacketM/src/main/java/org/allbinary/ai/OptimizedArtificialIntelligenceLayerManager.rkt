@@ -19,17 +19,21 @@
   "../../../org/allbinary/layer/LayerManager.rkt")
 (lazy-require ["../../../org/allbinary/layer/LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/layer/LayerManager.rkt"))
 
 (define OptimizedArtificialIntelligenceLayerManager%
   (class LayerManager%
     (super-new)))
 (define (OptimizedArtificialIntelligenceLayerManager.jclassValue) OptimizedArtificialIntelligenceLayerManager%)
 
-(define (OptimizedArtificialIntelligenceLayerManager.jnew_0)
-  (define this (new OptimizedArtificialIntelligenceLayerManager% [jclass "OptimizedArtificialIntelligenceLayerManager"]))
+(define (OptimizedArtificialIntelligenceLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OptimizedArtificialIntelligenceLayerManager.jnew_0)
+  (define this (new OptimizedArtificialIntelligenceLayerManager% [jclass "OptimizedArtificialIntelligenceLayerManager"]))
+  (OptimizedArtificialIntelligenceLayerManager.jinit_0 this)
   this)
 
 

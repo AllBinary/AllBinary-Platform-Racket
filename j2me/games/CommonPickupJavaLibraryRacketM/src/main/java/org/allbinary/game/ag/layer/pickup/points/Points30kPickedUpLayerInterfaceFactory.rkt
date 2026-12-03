@@ -27,6 +27,8 @@
 (lazy-require ["./PointsLayerFactory.rkt" (PointsLayerFactory.jnew_1)])
 (lazy-require ["./PointsResources.rkt" (PointsResources.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickupProcessorInterface.rkt"))
 
 (define Points30kPickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
@@ -48,12 +50,15 @@
   Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
 (define (Points30kPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
-(define (Points30kPickedUpLayerInterfaceFactory.jnew_0)
-  (define this (new Points30kPickedUpLayerInterfaceFactory% [jclass "Points30kPickedUpLayerInterfaceFactory"]))
+(define (Points30kPickedUpLayerInterfaceFactory.jinit_0 this)
+  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0)))))
     (set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 30000))) 1))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (Points30kPickedUpLayerInterfaceFactory.jnew_0)
+  (define this (new Points30kPickedUpLayerInterfaceFactory% [jclass "Points30kPickedUpLayerInterfaceFactory"]))
+  (Points30kPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (Points30kPickedUpLayerInterfaceFactory.jm_init_0)

@@ -48,10 +48,13 @@
   ThreadUtil.jcell_instance)
 (define (ThreadUtil.jsetstatic_instance value) (set! ThreadUtil.jcell_instance value))
 
-(define (ThreadUtil.jnew_0)
-  (define this (new ThreadUtil% [jclass "ThreadUtil"]))
+(define (ThreadUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_JOIN this "join")
+  (void))
+(define (ThreadUtil.jnew_0)
+  (define this (new ThreadUtil% [jclass "ThreadUtil"]))
+  (ThreadUtil.jinit_0 this)
   this)
 
 (define (ThreadUtil.jm_getInstance_0)

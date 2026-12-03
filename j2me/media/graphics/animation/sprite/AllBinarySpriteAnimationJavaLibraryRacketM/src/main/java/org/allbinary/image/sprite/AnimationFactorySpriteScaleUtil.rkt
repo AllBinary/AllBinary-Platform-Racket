@@ -77,13 +77,16 @@
   AnimationFactorySpriteScaleUtil.jcell_instance)
 (define (AnimationFactorySpriteScaleUtil.jsetstatic_instance value) (set! AnimationFactorySpriteScaleUtil.jcell_instance value))
 
-(define (AnimationFactorySpriteScaleUtil.jnew_0)
-  (define this (new AnimationFactorySpriteScaleUtil% [jclass "AnimationFactorySpriteScaleUtil"]))
+(define (AnimationFactorySpriteScaleUtil.jinit_0 this)
     (set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
     (set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
     (set-field! f_openGLUtil this (OpenGLUtil.jm_getInstance_0))
     (set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
     (set-field! f_openGLESImageExclusionUtil this (OpenGLESImageExclusionUtil.jm_getInstance_0))
+  (void))
+(define (AnimationFactorySpriteScaleUtil.jnew_0)
+  (define this (new AnimationFactorySpriteScaleUtil% [jclass "AnimationFactorySpriteScaleUtil"]))
+  (AnimationFactorySpriteScaleUtil.jinit_0 this)
   this)
 
 (define (AnimationFactorySpriteScaleUtil.jm_getInstance_0)

@@ -48,8 +48,11 @@
   AnimationFrameToImageUtil.jcell_instance)
 (define (AnimationFrameToImageUtil.jsetstatic_instance value) (set! AnimationFrameToImageUtil.jcell_instance value))
 
+(define (AnimationFrameToImageUtil.jinit_0 this)
+  (void))
 (define (AnimationFrameToImageUtil.jnew_0)
   (define this (new AnimationFrameToImageUtil% [jclass "AnimationFrameToImageUtil"]))
+  (AnimationFrameToImageUtil.jinit_0 this)
   this)
 
 (define (AnimationFrameToImageUtil.jm_getInstance_0)

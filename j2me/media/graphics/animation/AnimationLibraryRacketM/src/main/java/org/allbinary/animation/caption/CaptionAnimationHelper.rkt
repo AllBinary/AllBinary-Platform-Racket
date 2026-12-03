@@ -25,6 +25,7 @@
 (lazy-require ["../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (lazy-require ["./CaptionAnimation.rkt" (CaptionAnimation.jnew_6)])
 (provide (all-defined-out))
+(provide (all-from-out "./CaptionAnimationHelperBase.rkt"))
 
 (define CaptionAnimationHelper%
   (class CaptionAnimationHelperBase%
@@ -60,15 +61,18 @@
         (send (get-field f_animation this) jm_paintXY_3 _graphics _x _y))))))
 (define (CaptionAnimationHelper.jclassValue) CaptionAnimationHelper%)
 
-(define (CaptionAnimationHelper.jnew_5 _captionAnimation _captionDx _captionDy _dx _dy)
-  (define this (new CaptionAnimationHelper% [jclass "CaptionAnimationHelper"]))
+(define (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
+  (CaptionAnimationHelperBase.jinit_0 this)
     (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 620))
     (set-field! f_textAnimation this (TextAnimation.jnew_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (AnimationBehavior.jm_getInstance_0)))
     
     (set-field! f_animation this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
     (let ()
       (let/ec jreturn
-        (set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (get-field f_textAnimation this) _captionDx _captionDy _dx _dy))))
+        (set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (get-field f_textAnimation this) _captionDx _captionDy _dx _dy)))))
+(define (CaptionAnimationHelper.jnew_5 _captionAnimation _captionDx _captionDy _dx _dy)
+  (define this (new CaptionAnimationHelper% [jclass "CaptionAnimationHelper"]))
+  (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
   this)
 
 

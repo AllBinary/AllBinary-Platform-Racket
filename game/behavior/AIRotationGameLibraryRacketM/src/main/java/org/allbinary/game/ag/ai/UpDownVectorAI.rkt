@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define UpDownVectorAI%
   (class BasicAI%
@@ -45,8 +46,8 @@
             (send this jm_processAI_1 _allBinaryLayerManager)))))))))
 (define (UpDownVectorAI.jclassValue) UpDownVectorAI%)
 
-(define (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new UpDownVectorAI% [jclass "UpDownVectorAI"]))
+(define (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
     (set-field! f_index this 0)
     (let ([_velocityInterfaceCompositeInterface JR.null])
@@ -54,7 +55,10 @@
         (void)
         (set! _velocityInterfaceCompositeInterface (send this jm_getOwnerLayerInterface_0))
         (set-field! f_velocityInterface this (send _velocityInterfaceCompositeInterface jm_getVelocityProperties_0))
-        (JR.className (send (get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0))))
+        (JR.className (send (get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0)))))
+(define (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new UpDownVectorAI% [jclass "UpDownVectorAI"]))
+  (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

@@ -30,8 +30,11 @@
   ThrustAIVisitorFactory.jcell_instance)
 (define (ThrustAIVisitorFactory.jsetstatic_instance value) (set! ThrustAIVisitorFactory.jcell_instance value))
 
+(define (ThrustAIVisitorFactory.jinit_0 this)
+  (void))
 (define (ThrustAIVisitorFactory.jnew_0)
   (define this (new ThrustAIVisitorFactory% [jclass "ThrustAIVisitorFactory"]))
+  (ThrustAIVisitorFactory.jinit_0 this)
   this)
 
 (define (ThrustAIVisitorFactory.jm_getInstance_0)

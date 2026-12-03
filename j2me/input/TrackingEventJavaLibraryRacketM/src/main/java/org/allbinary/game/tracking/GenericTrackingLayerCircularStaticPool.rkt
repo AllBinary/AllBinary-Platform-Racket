@@ -32,6 +32,7 @@
 (define (GenericTrackingLayerCircularStaticPool.jsetstatic_SINGLETON value) (set! GenericTrackingLayerCircularStaticPool.jcell_SINGLETON value))
 
 (define (GenericTrackingLayerCircularStaticPool.jinit_0 this)
+  (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (GenericTrackingLayerCircularStaticPool.jnew_0)

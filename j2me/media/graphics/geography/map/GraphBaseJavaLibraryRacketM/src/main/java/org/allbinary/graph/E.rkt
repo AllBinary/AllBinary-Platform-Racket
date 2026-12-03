@@ -21,8 +21,11 @@
   E.jcell_e)
 (define (E.jsetstatic_e value) (set! E.jcell_e value))
 
+(define (E.jinit_0 this)
+  (void))
 (define (E.jnew_0)
   (define this (new E% [jclass "E"]))
+  (E.jinit_0 this)
   this)
 
 

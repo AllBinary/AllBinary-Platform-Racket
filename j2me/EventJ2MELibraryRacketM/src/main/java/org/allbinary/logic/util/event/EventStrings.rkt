@@ -33,12 +33,15 @@
   EventStrings.jcell_instance)
 (define (EventStrings.jsetstatic_instance value) (set! EventStrings.jcell_instance value))
 
-(define (EventStrings.jnew_0)
-  (define this (new EventStrings% [jclass "EventStrings"]))
+(define (EventStrings.jinit_0 this)
     (set-field! f_PERFORMANCE_MESSAGE this "Use Custom onEvent Methods for needed optimization")
     (set-field! f_TOTAL_LISTENERS this "Total Listeners: ")
     (set-field! f_LISTENER_LABEL this " Listener: ")
     (set-field! f_FIRE_EVENT this "fireEvent")
+  (void))
+(define (EventStrings.jnew_0)
+  (define this (new EventStrings% [jclass "EventStrings"]))
+  (EventStrings.jinit_0 this)
   this)
 
 (define (EventStrings.jm_getInstance_0)

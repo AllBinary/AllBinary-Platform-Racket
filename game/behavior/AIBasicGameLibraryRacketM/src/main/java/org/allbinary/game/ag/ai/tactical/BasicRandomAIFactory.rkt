@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/game/ag/ai/InputProbability.rkt" (InputProbability.jstatic_INPUT_PROBABILITY)])
 (lazy-require ["./BasicRandomAI.rkt" (BasicRandomAI.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define BasicRandomAIFactory%
   (class JObject%
@@ -36,8 +37,11 @@
         (jreturn (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)))))))
 (define (BasicRandomAIFactory.jclassValue) BasicRandomAIFactory%)
 
+(define (BasicRandomAIFactory.jinit_0 this)
+  (void))
 (define (BasicRandomAIFactory.jnew_0)
   (define this (new BasicRandomAIFactory% [jclass "BasicRandomAIFactory"]))
+  (BasicRandomAIFactory.jinit_0 this)
   this)
 
 

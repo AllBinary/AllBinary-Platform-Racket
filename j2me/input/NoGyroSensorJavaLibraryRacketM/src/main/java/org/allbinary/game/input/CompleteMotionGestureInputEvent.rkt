@@ -23,6 +23,8 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
+(provide (all-from-out "./CompleteMotionGestureInputInterface.rkt"))
 
 (define CompleteMotionGestureInputEvent%
   (class AllBinaryEventObject%
@@ -48,8 +50,8 @@
         (jreturn (get-field f_motionGestureInput this)))))))
 (define (CompleteMotionGestureInputEvent.jclassValue) CompleteMotionGestureInputEvent%)
 
-(define (CompleteMotionGestureInputEvent.jnew_2 _name _motionGestureInput)
-  (define this (new CompleteMotionGestureInputEvent% [jclass "CompleteMotionGestureInputEvent"]))
+(define (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
+  (AllBinaryEventObject.jinit_1 this _motionGestureInput)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_motionGestureInput this (get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
@@ -60,7 +62,10 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "InputToGameKeyEventAction" _e))])
-            (send this jm_setMotionGestureInput_1 _motionGestureInput))))
+            (send this jm_setMotionGestureInput_1 _motionGestureInput)))))
+(define (CompleteMotionGestureInputEvent.jnew_2 _name _motionGestureInput)
+  (define this (new CompleteMotionGestureInputEvent% [jclass "CompleteMotionGestureInputEvent"]))
+  (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
   this)
 
 

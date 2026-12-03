@@ -28,12 +28,14 @@
         (jreturn (get-field f_name this)))))))
 (define (LockableFeature.jclassValue) LockableFeature%)
 
-(define (LockableFeature.jnew_1 _name)
-  (define this (new LockableFeature% [jclass "LockableFeature"]))
+(define (LockableFeature.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (LockableFeature.jnew_1 _name)
+  (define this (new LockableFeature% [jclass "LockableFeature"]))
+  (LockableFeature.jinit_1 this _name)
   this)
 
 

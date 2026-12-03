@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define PressGameKeyEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onPressGameKeyEvent")))))
 (define (PressGameKeyEventListenerInterface.jclassValue) PressGameKeyEventListenerInterface%)
 
+(define (PressGameKeyEventListenerInterface.jinit_0 this)
+  (void))
 (define (PressGameKeyEventListenerInterface.jnew_0)
   (define this (new PressGameKeyEventListenerInterface% [jclass "PressGameKeyEventListenerInterface"]))
+  (PressGameKeyEventListenerInterface.jinit_0 this)
   this)
 
 

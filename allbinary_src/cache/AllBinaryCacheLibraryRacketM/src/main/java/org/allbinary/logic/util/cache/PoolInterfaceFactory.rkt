@@ -23,10 +23,12 @@
     (super-new)))
 (define (PoolInterfaceFactory.jclassValue) PoolInterfaceFactory%)
 
+(define (PoolInterfaceFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (PoolInterfaceFactory.jnew_0)
   (define this (new PoolInterfaceFactory% [jclass "PoolInterfaceFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (PoolInterfaceFactory.jinit_0 this)
   this)
 
 (define (PoolInterfaceFactory.jm_getInstance_3 _cacheableInterfaceFactoryInterface _poolType _cachePolicy)

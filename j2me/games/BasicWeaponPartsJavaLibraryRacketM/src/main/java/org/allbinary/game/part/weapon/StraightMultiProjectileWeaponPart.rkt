@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (lazy-require ["../../../../../org/allbinary/math/NoDecimalTrigTable.rkt" (NoDecimalTrigTable.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicWeaponPart.rkt"))
 
 (define StraightMultiProjectileWeaponPart%
   (class BasicWeaponPart%
@@ -36,8 +37,8 @@
         (set! _sourceLayerInterface (send this jm_getOwnerLayerInterface_0))
         (set! _reducedWidth (JR.idiv (JR.i32 (* (send _sourceLayerInterface jm_getWidth_0) 8)) 10))
         (set! _halfWidth (arithmetic-shift _reducedWidth (- (bitwise-and 1 31))))
-        (set! _x (send (get-field f_relativeRelationship this) jm_getX_0))
-        (set! _y (send (get-field f_relativeRelationship this) jm_getY_0))
+        (set! _x (JR.className (get-field f_relativeRelationship this)))
+        (set! _y (JR.className (get-field f_relativeRelationship this)))
         (set! _sine 0)
         (set! _beamX 0)
         (set! _cosine 0)
@@ -59,8 +60,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (StraightMultiProjectileWeaponPart.jclassValue) StraightMultiProjectileWeaponPart%)
 
-(define (StraightMultiProjectileWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
-  (define this (new StraightMultiProjectileWeaponPart% [jclass "StraightMultiProjectileWeaponPart"]))
+(define (StraightMultiProjectileWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
     
     (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
@@ -68,7 +69,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_total this _total)
-        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool)))
+        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
+(define (StraightMultiProjectileWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (define this (new StraightMultiProjectileWeaponPart% [jclass "StraightMultiProjectileWeaponPart"]))
+  (StraightMultiProjectileWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 (define (StraightMultiProjectileWeaponPart.jm_createStraightMultiProjectileWeaponPart_2 _animationInterface _weaponLayerCircularStaticPool)

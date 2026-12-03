@@ -35,8 +35,7 @@
   GameInfoData.jcell_instance)
 (define (GameInfoData.jsetstatic_instance value) (set! GameInfoData.jcell_instance value))
 
-(define (GameInfoData.jnew_0)
-  (define this (new GameInfoData% [jclass "GameInfoData"]))
+(define (GameInfoData.jinit_0 this)
     (set-field! f_GAME_TYPE this "GAME_TYPE")
     (set-field! f_GAME_MODE this "GAME_MODE")
     (set-field! f_PLAYER_TYPE this "PLAYER_TYPE")
@@ -44,7 +43,10 @@
     (set-field! f_CURRENT_LEVEL this "CURRENT_LEVEL")
     (set-field! f_SOFTWARE_INFORMATION this "SOFTWARE_INFORMATION")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameInfoData.jnew_0)
+  (define this (new GameInfoData% [jclass "GameInfoData"]))
+  (GameInfoData.jinit_0 this)
   this)
 
 (define (GameInfoData.jm_getInstance_0)

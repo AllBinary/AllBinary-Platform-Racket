@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getLifeInterface")))))
 (define (LifeInterfaceCompositeInterface.jclassValue) LifeInterfaceCompositeInterface%)
 
+(define (LifeInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (LifeInterfaceCompositeInterface.jnew_0)
   (define this (new LifeInterfaceCompositeInterface% [jclass "LifeInterfaceCompositeInterface"]))
+  (LifeInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

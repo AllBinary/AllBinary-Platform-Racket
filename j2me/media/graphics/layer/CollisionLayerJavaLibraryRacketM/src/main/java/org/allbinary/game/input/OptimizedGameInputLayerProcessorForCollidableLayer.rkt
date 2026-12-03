@@ -19,6 +19,7 @@
   "../../../../org/allbinary/layer/LayerProcessor.rkt")
 (lazy-require ["./OptimizedGameInputLayerManager.rkt" (OptimizedGameInputLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define OptimizedGameInputLayerProcessorForCollidableLayer%
   (class LayerProcessor%
@@ -38,11 +39,14 @@
             (jreturn #f))))))))
 (define (OptimizedGameInputLayerProcessorForCollidableLayer.jclassValue) OptimizedGameInputLayerProcessorForCollidableLayer%)
 
-(define (OptimizedGameInputLayerProcessorForCollidableLayer.jnew_0)
-  (define this (new OptimizedGameInputLayerProcessorForCollidableLayer% [jclass "OptimizedGameInputLayerProcessorForCollidableLayer"]))
+(define (OptimizedGameInputLayerProcessorForCollidableLayer.jinit_0 this)
+  (LayerProcessor.jinit_1 this (OptimizedGameInputLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OptimizedGameInputLayerProcessorForCollidableLayer.jnew_0)
+  (define this (new OptimizedGameInputLayerProcessorForCollidableLayer% [jclass "OptimizedGameInputLayerProcessorForCollidableLayer"]))
+  (OptimizedGameInputLayerProcessorForCollidableLayer.jinit_0 this)
   this)
 
 

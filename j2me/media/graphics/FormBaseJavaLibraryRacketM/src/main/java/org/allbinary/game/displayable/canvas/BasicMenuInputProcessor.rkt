@@ -21,6 +21,8 @@
 (lazy-require ["../../../../../javax/microedition/lcdui/NullCanvas.rkt" (NullCanvas.jstatic_NULL_CANVAS)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/PlayerGameInput.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.rkt"))
 
 (define BasicMenuInputProcessor%
   (class PlayerGameInput%
@@ -48,14 +50,17 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (BasicMenuInputProcessor.jclassValue) BasicMenuInputProcessor%)
 
-(define (BasicMenuInputProcessor.jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
-  (define this (new BasicMenuInputProcessor% [jclass "BasicMenuInputProcessor"]))
+(define (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
+  (PlayerGameInput.jinit_3 this _gameKeyEventList (BasicArrayListD.jnew_0) _playerInputId)
     (set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
     (set-field! f_canvas this (NullCanvas.jstatic_NULL_CANVAS))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_canvas this _gameCanvas)))
+        (set-field! f_canvas this _gameCanvas))))
+(define (BasicMenuInputProcessor.jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
+  (define this (new BasicMenuInputProcessor% [jclass "BasicMenuInputProcessor"]))
+  (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
   this)
 
 

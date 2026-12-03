@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./GPoint.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GPoint.rkt"))
 
 (define CustomGPoint%
   (class GPoint%
@@ -57,14 +58,17 @@
   CustomGPoint.jcell_NULL_CUSTOM_POINT)
 (define (CustomGPoint.jsetstatic_NULL_CUSTOM_POINT value) (set! CustomGPoint.jcell_NULL_CUSTOM_POINT value))
 
-(define (CustomGPoint.jnew_3 _x _y _z)
-  (define this (new CustomGPoint% [jclass "CustomGPoint"]))
+(define (CustomGPoint.jinit_3 this _x _y _z)
+  (GPoint.jinit_3 this _x _y _z)
     
     
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CustomGPoint.jnew_3 _x _y _z)
+  (define this (new CustomGPoint% [jclass "CustomGPoint"]))
+  (CustomGPoint.jinit_3 this _x _y _z)
   this)
 
 (define (CustomGPoint.jm_getInstance_1 _point)

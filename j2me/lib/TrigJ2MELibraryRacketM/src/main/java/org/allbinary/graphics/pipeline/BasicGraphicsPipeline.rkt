@@ -122,13 +122,15 @@
         (jreturn (get-field f_pointBasicArrayList this)))))))
 (define (BasicGraphicsPipeline.jclassValue) BasicGraphicsPipeline%)
 
-(define (BasicGraphicsPipeline.jnew_1 _points)
-  (define this (new BasicGraphicsPipeline% [jclass "BasicGraphicsPipeline"]))
+(define (BasicGraphicsPipeline.jinit_1 this _points)
     
     (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_pointBasicArrayList this _points)))
+        (set-field! f_pointBasicArrayList this _points))))
+(define (BasicGraphicsPipeline.jnew_1 _points)
+  (define this (new BasicGraphicsPipeline% [jclass "BasicGraphicsPipeline"]))
+  (BasicGraphicsPipeline.jinit_1 this _points)
   this)
 
 

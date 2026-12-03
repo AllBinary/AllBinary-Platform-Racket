@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "processScore")))))
 (define (SalvoInterface.jclassValue) SalvoInterface%)
 
+(define (SalvoInterface.jinit_0 this)
+  (void))
 (define (SalvoInterface.jnew_0)
   (define this (new SalvoInterface% [jclass "SalvoInterface"]))
+  (SalvoInterface.jinit_0 this)
   this)
 
 

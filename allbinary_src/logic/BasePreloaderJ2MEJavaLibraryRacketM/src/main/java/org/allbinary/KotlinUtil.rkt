@@ -12,8 +12,11 @@
     (super-new)))
 (define (KotlinUtil.jclassValue) KotlinUtil%)
 
+(define (KotlinUtil.jinit_0 this)
+  (void))
 (define (KotlinUtil.jnew_0)
   (define this (new KotlinUtil% [jclass "KotlinUtil"]))
+  (KotlinUtil.jinit_0 this)
   this)
 
 (define (KotlinUtil.jm_isKotlin_0)

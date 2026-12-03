@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define PointsLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
@@ -30,11 +31,14 @@
         (send _pointsLayer jm_visit_1 _scoreableInterface))))))
 (define (PointsLayerCircularStaticPool.jclassValue) PointsLayerCircularStaticPool%)
 
-(define (PointsLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
-  (define this (new PointsLayerCircularStaticPool% [jclass "PointsLayerCircularStaticPool"]))
+(define (PointsLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
+  (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total)))
+        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
+(define (PointsLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
+  (define this (new PointsLayerCircularStaticPool% [jclass "PointsLayerCircularStaticPool"]))
+  (PointsLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   this)
 
 

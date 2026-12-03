@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./IndexedAnimationInterfaceCompositeInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimationInterfaceCompositeInterface.rkt"))
 
 (define RotationAnimationInterfaceCompositeInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "setFrame")))))
 (define (RotationAnimationInterfaceCompositeInterface.jclassValue) RotationAnimationInterfaceCompositeInterface%)
 
+(define (RotationAnimationInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (RotationAnimationInterfaceCompositeInterface.jnew_0)
   (define this (new RotationAnimationInterfaceCompositeInterface% [jclass "RotationAnimationInterfaceCompositeInterface"]))
+  (RotationAnimationInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

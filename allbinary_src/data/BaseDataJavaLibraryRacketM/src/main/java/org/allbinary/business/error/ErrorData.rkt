@@ -31,12 +31,14 @@
   ErrorData.jcell_instance)
 (define (ErrorData.jsetstatic_instance value) (set! ErrorData.jcell_instance value))
 
-(define (ErrorData.jnew_0)
-  (define this (new ErrorData% [jclass "ErrorData"]))
+(define (ErrorData.jinit_0 this)
     (set-field! f_NAME this "ERROR_NAME")
     (set-field! f_TEXT this "ERROR_TEXT")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ErrorData.jnew_0)
+  (define this (new ErrorData% [jclass "ErrorData"]))
+  (ErrorData.jinit_0 this)
   this)
 
 (define (ErrorData.jm_getInstance_0)

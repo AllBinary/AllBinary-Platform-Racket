@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "clear")))))
 (define (CacheInterface.jclassValue) CacheInterface%)
 
+(define (CacheInterface.jinit_0 this)
+  (void))
 (define (CacheInterface.jnew_0)
   (define this (new CacheInterface% [jclass "CacheInterface"]))
+  (CacheInterface.jinit_0 this)
   this)
 
 

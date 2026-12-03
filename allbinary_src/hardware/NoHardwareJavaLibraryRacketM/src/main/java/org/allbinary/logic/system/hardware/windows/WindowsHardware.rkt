@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/system/hardware/HardwareInterface.rkt"))
 
 (define WindowsHardware%
   (class JObject%
@@ -86,10 +87,12 @@
         (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
 (define (WindowsHardware.jclassValue) WindowsHardware%)
 
+(define (WindowsHardware.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (WindowsHardware.jnew_0)
   (define this (new WindowsHardware% [jclass "WindowsHardware"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (WindowsHardware.jinit_0 this)
   this)
 
 

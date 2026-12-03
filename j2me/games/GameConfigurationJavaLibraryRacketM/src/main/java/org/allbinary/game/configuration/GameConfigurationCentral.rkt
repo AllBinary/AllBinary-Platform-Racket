@@ -140,8 +140,7 @@
   GameConfigurationCentral.jcell_SINGLETON)
 (define (GameConfigurationCentral.jsetstatic_SINGLETON value) (set! GameConfigurationCentral.jcell_SINGLETON value))
 
-(define (GameConfigurationCentral.jnew_0)
-  (define this (new GameConfigurationCentral% [jclass "GameConfigurationCentral"]))
+(define (GameConfigurationCentral.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -176,7 +175,10 @@
         (set-field! f_SPEED this (GameConfiguration.jnew_4 "Game Speed (Device Specific)" (send _smallIntegerSingletonFactory jm_getAt_1 5) (send _smallIntegerSingletonFactory jm_getAt_1 1) (send _smallIntegerSingletonFactory jm_getAt_1 10)))
         (set-field! f_SOUND_VOLUME this (GameConfiguration.jnew_4 "Sound Volume" (send _smallIntegerSingletonFactory jm_getAt_1 6) (send _smallIntegerSingletonFactory jm_getAt_1 0) (send _smallIntegerSingletonFactory jm_getAt_1 10)))
         (set-field! f_MAX_GAME_OBJECTS this (GameConfiguration.jnew_4 "Max Game Objects" (send _smallIntegerSingletonFactory jm_getAt_1 20) (send _smallIntegerSingletonFactory jm_getAt_1 1) (send _smallIntegerSingletonFactory jm_getAt_1 50)))
-        (set-field! f_MAX_LAYERS this (GameConfiguration.jnew_4 "Max Layers" (send _smallIntegerSingletonFactory jm_getAt_1 20) (send _smallIntegerSingletonFactory jm_getAt_1 1) (send _smallIntegerSingletonFactory jm_getAt_1 50)))))
+        (set-field! f_MAX_LAYERS this (GameConfiguration.jnew_4 "Max Layers" (send _smallIntegerSingletonFactory jm_getAt_1 20) (send _smallIntegerSingletonFactory jm_getAt_1 1) (send _smallIntegerSingletonFactory jm_getAt_1 50))))))
+(define (GameConfigurationCentral.jnew_0)
+  (define this (new GameConfigurationCentral% [jclass "GameConfigurationCentral"]))
+  (GameConfigurationCentral.jinit_0 this)
   this)
 
 (define (GameConfigurationCentral.jm_getInstance_0)

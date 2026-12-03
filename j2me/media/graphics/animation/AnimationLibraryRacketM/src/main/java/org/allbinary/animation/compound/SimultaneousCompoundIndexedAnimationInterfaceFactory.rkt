@@ -19,6 +19,7 @@
   "./CompoundAnimationInterfaceFactory.rkt")
 (lazy-require ["./SimultaneousCompoundIndexedAnimation.rkt" (SimultaneousCompoundIndexedAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./CompoundAnimationInterfaceFactory.rkt"))
 
 (define SimultaneousCompoundIndexedAnimationInterfaceFactory%
   (class CompoundAnimationInterfaceFactory%
@@ -30,14 +31,17 @@
     (define/override (jm_createAnimation_1 _animationArray)
     (let ()
       (let/ec jreturn
-        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jclassValue) SimultaneousCompoundIndexedAnimationInterfaceFactory%)
 
-(define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
-  (define this (new SimultaneousCompoundIndexedAnimationInterfaceFactory% [jclass "SimultaneousCompoundIndexedAnimationInterfaceFactory"]))
+(define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (define this (new SimultaneousCompoundIndexedAnimationInterfaceFactory% [jclass "SimultaneousCompoundIndexedAnimationInterfaceFactory"]))
+  (SimultaneousCompoundIndexedAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)
 
 

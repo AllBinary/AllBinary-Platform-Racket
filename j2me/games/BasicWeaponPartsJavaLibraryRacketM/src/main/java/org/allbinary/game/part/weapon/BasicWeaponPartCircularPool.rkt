@@ -40,9 +40,12 @@
   BasicWeaponPartCircularPool.jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL)
 (define (BasicWeaponPartCircularPool.jsetstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL value) (set! BasicWeaponPartCircularPool.jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL value))
 
+(define (BasicWeaponPartCircularPool.jinit_0 this)
+    (set-field! f_basicWeaponPart this (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
+  (void))
 (define (BasicWeaponPartCircularPool.jnew_0)
   (define this (new BasicWeaponPartCircularPool% [jclass "BasicWeaponPartCircularPool"]))
-    (set-field! f_basicWeaponPart this (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
+  (BasicWeaponPartCircularPool.jinit_0 this)
   this)
 
 

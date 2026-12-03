@@ -30,8 +30,11 @@
   GyroSensorFactory.jcell_allBinaryGyroSensor)
 (define (GyroSensorFactory.jsetstatic_allBinaryGyroSensor value) (set! GyroSensorFactory.jcell_allBinaryGyroSensor value))
 
+(define (GyroSensorFactory.jinit_0 this)
+  (void))
 (define (GyroSensorFactory.jnew_0)
   (define this (new GyroSensorFactory% [jclass "GyroSensorFactory"]))
+  (GyroSensorFactory.jinit_0 this)
   this)
 
 (define (GyroSensorFactory.jm_init_0)

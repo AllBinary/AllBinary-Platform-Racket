@@ -41,8 +41,11 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLImageUtilBase.jclassValue) OpenGLImageUtilBase%)
 
+(define (OpenGLImageUtilBase.jinit_0 this)
+  (void))
 (define (OpenGLImageUtilBase.jnew_0)
   (define this (new OpenGLImageUtilBase% [jclass "OpenGLImageUtilBase"]))
+  (OpenGLImageUtilBase.jinit_0 this)
   this)
 
 

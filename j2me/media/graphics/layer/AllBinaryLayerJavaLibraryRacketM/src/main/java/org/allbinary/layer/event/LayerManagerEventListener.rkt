@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./LayerManagerEventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LayerManagerEventListenerInterface.rkt"))
 
 (define LayerManagerEventListener%
   (class JObject%
@@ -33,8 +34,11 @@
       (let/ec jreturn (void))))))
 (define (LayerManagerEventListener.jclassValue) LayerManagerEventListener%)
 
+(define (LayerManagerEventListener.jinit_0 this)
+  (void))
 (define (LayerManagerEventListener.jnew_0)
   (define this (new LayerManagerEventListener% [jclass "LayerManagerEventListener"]))
+  (LayerManagerEventListener.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define FormPaintable%
   (class Paintable%
@@ -33,12 +34,15 @@
         (jreturn (get-field f_form this)))))))
 (define (FormPaintable.jclassValue) FormPaintable%)
 
-(define (FormPaintable.jnew_1 _form)
-  (define this (new FormPaintable% [jclass "FormPaintable"]))
+(define (FormPaintable.jinit_1 this _form)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_form this _form)))
+        (set-field! f_form this _form))))
+(define (FormPaintable.jnew_1 _form)
+  (define this (new FormPaintable% [jclass "FormPaintable"]))
+  (FormPaintable.jinit_1 this _form)
   this)
 
 

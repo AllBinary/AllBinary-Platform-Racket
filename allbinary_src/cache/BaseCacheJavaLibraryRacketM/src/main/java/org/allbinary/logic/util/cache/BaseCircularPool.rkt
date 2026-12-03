@@ -48,10 +48,13 @@
         (jreturn (vector-ref (get-field f_OBJECT_ARRAY this) _index)))))))
 (define (BaseCircularPool.jclassValue) BaseCircularPool%)
 
-(define (BaseCircularPool.jnew_0)
-  (define this (new BaseCircularPool% [jclass "BaseCircularPool"]))
+(define (BaseCircularPool.jinit_0 this)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
     (set-field! f_OBJECT_ARRAY this (get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
+  (void))
+(define (BaseCircularPool.jnew_0)
+  (define this (new BaseCircularPool% [jclass "BaseCircularPool"]))
+  (BaseCircularPool.jinit_0 this)
   this)
 
 

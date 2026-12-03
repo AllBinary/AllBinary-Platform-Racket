@@ -134,8 +134,7 @@
   BasicDecimal.jcell_ZERO_BIGDECIMAL)
 (define (BasicDecimal.jsetstatic_ZERO_BIGDECIMAL value) (set! BasicDecimal.jcell_ZERO_BIGDECIMAL value))
 
-(define (BasicDecimal.jnew_1 _units)
-  (define this (new BasicDecimal% [jclass "BasicDecimal"]))
+(define (BasicDecimal.jinit_1 this _units)
     
     
     (set-field! f_factor this (get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
@@ -143,7 +142,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_units this _units)
-        (send this jm_updateScaled_0)))
+        (send this jm_updateScaled_0))))
+(define (BasicDecimal.jnew_1 _units)
+  (define this (new BasicDecimal% [jclass "BasicDecimal"]))
+  (BasicDecimal.jinit_1 this _units)
   this)
 
 (define (BasicDecimal.jm_createBigDecimal_1 _bigDecimal)

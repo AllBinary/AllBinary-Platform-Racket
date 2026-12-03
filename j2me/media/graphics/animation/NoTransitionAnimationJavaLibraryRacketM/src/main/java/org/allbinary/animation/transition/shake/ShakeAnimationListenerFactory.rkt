@@ -24,8 +24,11 @@
     (super-new)))
 (define (ShakeAnimationListenerFactory.jclassValue) ShakeAnimationListenerFactory%)
 
+(define (ShakeAnimationListenerFactory.jinit_0 this)
+  (void))
 (define (ShakeAnimationListenerFactory.jnew_0)
   (define this (new ShakeAnimationListenerFactory% [jclass "ShakeAnimationListenerFactory"]))
+  (ShakeAnimationListenerFactory.jinit_0 this)
   this)
 
 (define (ShakeAnimationListenerFactory.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define DownGameKeyEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onDownGameKeyEvent")))))
 (define (DownGameKeyEventListenerInterface.jclassValue) DownGameKeyEventListenerInterface%)
 
+(define (DownGameKeyEventListenerInterface.jinit_0 this)
+  (void))
 (define (DownGameKeyEventListenerInterface.jnew_0)
   (define this (new DownGameKeyEventListenerInterface% [jclass "DownGameKeyEventListenerInterface"]))
+  (DownGameKeyEventListenerInterface.jinit_0 this)
   this)
 
 

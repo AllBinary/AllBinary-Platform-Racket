@@ -24,10 +24,12 @@
     (super-new)))
 (define (RectangleCollisionPointUtil.jclassValue) RectangleCollisionPointUtil%)
 
+(define (RectangleCollisionPointUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (RectangleCollisionPointUtil.jnew_0)
   (define this (new RectangleCollisionPointUtil% [jclass "RectangleCollisionPointUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (RectangleCollisionPointUtil.jinit_0 this)
   this)
 
 (define (RectangleCollisionPointUtil.jm_allPointsInside_5 _rectX1 _rectY1 _rectX2 _rectY2 _list)

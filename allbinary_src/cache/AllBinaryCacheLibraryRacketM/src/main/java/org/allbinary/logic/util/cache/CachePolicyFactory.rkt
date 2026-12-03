@@ -38,8 +38,7 @@
   CachePolicyFactory.jcell_instance)
 (define (CachePolicyFactory.jsetstatic_instance value) (set! CachePolicyFactory.jcell_instance value))
 
-(define (CachePolicyFactory.jnew_0)
-  (define this (new CachePolicyFactory% [jclass "CachePolicyFactory"]))
+(define (CachePolicyFactory.jinit_0 this)
     (set-field! f_NAME this "lru")
     (set-field! f_MAX_TIME_THOUSAND_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (Long.jstatic_MAX_VALUE) 1000))
     (set-field! f_THIRTY_MINUTES_TEN_THOUSAND_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 30)) 10000))
@@ -47,6 +46,10 @@
     (set-field! f_ONE_MINUTE_FIVE_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 5))
     (set-field! f_ONE_MINUTE_TEN_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 10))
     (set-field! f_ONE_MINUTE_ONE_HUNDRED_MAX this (CachePolicy.jnew_3 (get-field f_NAME this) (JR.i32 (* (JR.i32 (* 1000 60)) 1)) 100))
+  (void))
+(define (CachePolicyFactory.jnew_0)
+  (define this (new CachePolicyFactory% [jclass "CachePolicyFactory"]))
+  (CachePolicyFactory.jinit_0 this)
   this)
 
 (define (CachePolicyFactory.jm_getInstance_0)

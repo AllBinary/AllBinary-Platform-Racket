@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/GPointCircularPool.rkt" (GPointCircularPool.jnew_1)])
 (lazy-require ["../../../../org/allbinary/input/motion/gesture/MotionGestureRecognizer.rkt" (MotionGestureRecognizer.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./MotionRecognizer.rkt"))
 
 (define GestureOnlyMotionRecognizer%
   (class MotionRecognizer%
@@ -61,14 +62,17 @@
   GestureOnlyMotionRecognizer.jcell_pointCircularPool)
 (define (GestureOnlyMotionRecognizer.jsetstatic_pointCircularPool value) (set! GestureOnlyMotionRecognizer.jcell_pointCircularPool value))
 
-(define (GestureOnlyMotionRecognizer.jnew_0)
-  (define this (new GestureOnlyMotionRecognizer% [jclass "GestureOnlyMotionRecognizer"]))
+(define (GestureOnlyMotionRecognizer.jinit_0 this)
+  (MotionRecognizer.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_id this (let ([jvalue (GestureOnlyMotionRecognizer.jstatic_index)]) (set! GestureOnlyMotionRecognizer.jcell_index (JR.i32 (+ (GestureOnlyMotionRecognizer.jstatic_index) 1))) jvalue))
-        (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this)))))
+        (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this))))))
+(define (GestureOnlyMotionRecognizer.jnew_0)
+  (define this (new GestureOnlyMotionRecognizer% [jclass "GestureOnlyMotionRecognizer"]))
+  (GestureOnlyMotionRecognizer.jinit_0 this)
   this)
 
 

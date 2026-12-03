@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PlayerGameInput.rkt"))
 
 (define GameInputProcessorComposite%
   (class PlayerGameInput%
@@ -40,8 +41,8 @@
         (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (get-field f_name this)) jm_toString_0)))))))
 (define (GameInputProcessorComposite.jclassValue) GameInputProcessorComposite%)
 
-(define (GameInputProcessorComposite.jnew_2 _name _gameInputProcessorInterface)
-  (define this (new GameInputProcessorComposite% [jclass "GameInputProcessorComposite"]))
+(define (GameInputProcessorComposite.jinit_2 this _name _gameInputProcessorInterface)
+  (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     
     
     (set-field! f_NAME_LABEL this " GameInputProcessorInterface: ")
@@ -49,7 +50,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_name this _name)
-        (set-field! f_gameInputProcessorInterface this _gameInputProcessorInterface)))
+        (set-field! f_gameInputProcessorInterface this _gameInputProcessorInterface))))
+(define (GameInputProcessorComposite.jnew_2 _name _gameInputProcessorInterface)
+  (define this (new GameInputProcessorComposite% [jclass "GameInputProcessorComposite"]))
+  (GameInputProcessorComposite.jinit_2 this _name _gameInputProcessorInterface)
   this)
 
 

@@ -37,8 +37,7 @@
   PositionStrings.jcell_instance)
 (define (PositionStrings.jsetstatic_instance value) (set! PositionStrings.jcell_instance value))
 
-(define (PositionStrings.jnew_0)
-  (define this (new PositionStrings% [jclass "PositionStrings"]))
+(define (PositionStrings.jinit_0 this)
     (set-field! f_X this "x")
     (set-field! f_Y this "y")
     (set-field! f_X_LABEL this "x: ")
@@ -47,6 +46,10 @@
     (set-field! f_DX_LABEL this "dx: ")
     (set-field! f_DY_LABEL this "dy: ")
     (set-field! f_DZ_LABEL this "dz: ")
+  (void))
+(define (PositionStrings.jnew_0)
+  (define this (new PositionStrings% [jclass "PositionStrings"]))
+  (PositionStrings.jinit_0 this)
   this)
 
 (define (PositionStrings.jm_getInstance_0)

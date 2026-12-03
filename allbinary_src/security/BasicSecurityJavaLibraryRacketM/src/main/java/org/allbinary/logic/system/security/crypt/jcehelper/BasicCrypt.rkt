@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../../org/allbinary/logic/java/byteutil/ByteUtil.rkt" (ByteUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt"))
 
 (define BasicCrypt%
   (class JObject%
@@ -49,7 +50,7 @@
         (set! _value 0)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_key this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_key this)))
                 (let/ec jcontinue
             (set! _value (vector-ref (get-field f_key this) _index))
             (set! _array (send (get-field f_byteUtil this) jm_xor_2 _array _value)))
@@ -57,8 +58,7 @@
         (jreturn _array))))))
 (define (BasicCrypt.jclassValue) BasicCrypt%)
 
-(define (BasicCrypt.jnew_1 _keyAsString)
-  (define this (new BasicCrypt% [jclass "BasicCrypt"]))
+(define (BasicCrypt.jinit_1 this _keyAsString)
     (set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
     
     (let ([_key JR.null][_commonStrings JR.null])
@@ -68,7 +68,10 @@
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this "AbCrypt(alg,key)" _e))])
             (set! _key (send (TsUtil.jm_getInstance_0) jm_getByteArray_1 _keyAsString)))
-        (set-field! f_key this _key)))
+        (set-field! f_key this _key))))
+(define (BasicCrypt.jnew_1 _keyAsString)
+  (define this (new BasicCrypt% [jclass "BasicCrypt"]))
+  (BasicCrypt.jinit_1 this _keyAsString)
   this)
 
 

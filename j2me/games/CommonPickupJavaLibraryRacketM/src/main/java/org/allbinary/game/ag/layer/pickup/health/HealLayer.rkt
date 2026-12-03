@@ -23,6 +23,8 @@
 (lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../../org/allbinary/view/ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayer.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/game/health/HealthVisitorInterface.rkt"))
 
 (define HealLayer%
   (class AllBinaryLayer%
@@ -40,11 +42,14 @@
             (JR.className (get-field f_logUtil this)))))))))
 (define (HealLayer.jclassValue) HealLayer%)
 
-(define (HealLayer.jnew_0)
-  (define this (new HealLayer% [jclass "HealLayer"]))
+(define (HealLayer.jinit_0 this)
+  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (HealLayer.jnew_0)
+  (define this (new HealLayer% [jclass "HealLayer"]))
+  (HealLayer.jinit_0 this)
   this)
 
 

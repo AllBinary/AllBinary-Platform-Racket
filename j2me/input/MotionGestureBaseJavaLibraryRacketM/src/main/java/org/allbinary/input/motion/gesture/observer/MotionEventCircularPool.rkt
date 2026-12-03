@@ -33,13 +33,15 @@
         (jreturn (send (get-field f_eventPool this) jm_getInstance_1 (JR.i32 (- (send _motionGestureInput jm_getId_0) (get-field f_MIN this))))))))))
 (define (MotionEventCircularPool.jclassValue) MotionEventCircularPool%)
 
-(define (MotionEventCircularPool.jnew_1 _id)
-  (define this (new MotionEventCircularPool% [jclass "MotionEventCircularPool"]))
+(define (MotionEventCircularPool.jinit_1 this _id)
     (set-field! f_MIN this (JR.className (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0))))
     (set-field! f_eventPool this (AllBinaryEventCircularPool.jnew_1 (JR.i32 (- (JR.i32 (- (get-field f_MAX (InputFactory.jm_getInstance_0)) 1)) (get-field f_MIN this)))))
     (let ()
       (let/ec jreturn
-        (send (get-field f_eventPool this) jm_initAllBinaryEventCircularPool_1 (MotionEventFactory.jnew_2 (get-field f_eventPool this) _id))))
+        (send (get-field f_eventPool this) jm_initAllBinaryEventCircularPool_1 (MotionEventFactory.jnew_2 (get-field f_eventPool this) _id)))))
+(define (MotionEventCircularPool.jnew_1 _id)
+  (define this (new MotionEventCircularPool% [jclass "MotionEventCircularPool"]))
+  (MotionEventCircularPool.jinit_1 this _id)
   this)
 
 (define (MotionEventCircularPool.jm_createPool_1 _id)

@@ -19,6 +19,7 @@
   "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["./SimultaneousCompoundIndexAnimation.rkt" (SimultaneousCompoundIndexAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define SimultaneousCompoundIndexAnimationInterfaceFactory%
   (class JObject%
@@ -28,7 +29,7 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ([_size JR.null][_animationInterfaceArray JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_basicAnimationInterfaceFactoryInterfaceArray this)))
+        (set! _size (JR.length (get-field f_basicAnimationInterfaceFactoryInterfaceArray this)))
         (set! _animationInterfaceArray (JR.newArray JR.null _size))
         (begin
             (set! _index 0)
@@ -50,14 +51,16 @@
       (let/ec jreturn (void))))))
 (define (SimultaneousCompoundIndexAnimationInterfaceFactory.jclassValue) SimultaneousCompoundIndexAnimationInterfaceFactory%)
 
-(define (SimultaneousCompoundIndexAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
-  (define this (new SimultaneousCompoundIndexAnimationInterfaceFactory% [jclass "SimultaneousCompoundIndexAnimationInterfaceFactory"]))
+(define (SimultaneousCompoundIndexAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_basicAnimationInterfaceFactoryInterfaceArray this _basicAnimationInterfaceFactoryInterfaceArray)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)))
+        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+(define (SimultaneousCompoundIndexAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (define this (new SimultaneousCompoundIndexAnimationInterfaceFactory% [jclass "SimultaneousCompoundIndexAnimationInterfaceFactory"]))
+  (SimultaneousCompoundIndexAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)
 
 

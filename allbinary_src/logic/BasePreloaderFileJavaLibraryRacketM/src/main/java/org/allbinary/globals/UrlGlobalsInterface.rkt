@@ -40,8 +40,11 @@
         (jreturn #f))))))
 (define (UrlGlobalsInterface.jclassValue) UrlGlobalsInterface%)
 
+(define (UrlGlobalsInterface.jinit_0 this)
+  (void))
 (define (UrlGlobalsInterface.jnew_0)
   (define this (new UrlGlobalsInterface% [jclass "UrlGlobalsInterface"]))
+  (UrlGlobalsInterface.jinit_0 this)
   this)
 
 

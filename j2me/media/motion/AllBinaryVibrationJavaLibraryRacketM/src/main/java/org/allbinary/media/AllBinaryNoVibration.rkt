@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./AllBinaryVibrationME.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryVibrationME.rkt"))
 
 (define AllBinaryNoVibration%
   (class AllBinaryVibrationME%
@@ -33,8 +34,12 @@
   AllBinaryNoVibration.jcell_NO_VIBRATION)
 (define (AllBinaryNoVibration.jsetstatic_NO_VIBRATION value) (set! AllBinaryNoVibration.jcell_NO_VIBRATION value))
 
+(define (AllBinaryNoVibration.jinit_0 this)
+  (AllBinaryVibrationME.jinit_0 this)
+  (void))
 (define (AllBinaryNoVibration.jnew_0)
   (define this (new AllBinaryNoVibration% [jclass "AllBinaryNoVibration"]))
+  (AllBinaryNoVibration.jinit_0 this)
   this)
 
 

@@ -20,6 +20,8 @@
   "./SpecialAnimationInterface.rkt")
 (lazy-require ["../../../../org/allbinary/animation/IndexedAnimationBehavior.rkt" (IndexedAnimationBehavior.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
+(provide (all-from-out "./SpecialAnimationInterface.rkt"))
 
 (define SpecialAnimation%
   (class IndexedAnimation%
@@ -53,11 +55,14 @@
   SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION)
 (define (SpecialAnimation.jsetstatic_NULL_SPECIAL_ANIMATION value) (set! SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION value))
 
-(define (SpecialAnimation.jnew_1 _animationBehavior)
-  (define this (new SpecialAnimation% [jclass "SpecialAnimation"]))
+(define (SpecialAnimation.jinit_1 this _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SpecialAnimation.jnew_1 _animationBehavior)
+  (define this (new SpecialAnimation% [jclass "SpecialAnimation"]))
+  (SpecialAnimation.jinit_1 this _animationBehavior)
   this)
 
 (define (SpecialAnimation.jm_getInstance_0)

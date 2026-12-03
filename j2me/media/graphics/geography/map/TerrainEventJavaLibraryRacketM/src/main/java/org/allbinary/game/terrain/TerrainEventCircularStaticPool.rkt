@@ -42,9 +42,12 @@
   TerrainEventCircularStaticPool.jcell_instance)
 (define (TerrainEventCircularStaticPool.jsetstatic_instance value) (set! TerrainEventCircularStaticPool.jcell_instance value))
 
+(define (TerrainEventCircularStaticPool.jinit_0 this)
+    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+  (void))
 (define (TerrainEventCircularStaticPool.jnew_0)
   (define this (new TerrainEventCircularStaticPool% [jclass "TerrainEventCircularStaticPool"]))
-    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+  (TerrainEventCircularStaticPool.jinit_0 this)
   this)
 
 (define (TerrainEventCircularStaticPool.jm_getInstance_0)

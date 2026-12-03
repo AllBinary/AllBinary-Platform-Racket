@@ -39,8 +39,7 @@
   BasicHudFactory.jcell_instance)
 (define (BasicHudFactory.jsetstatic_instance value) (set! BasicHudFactory.jcell_instance value))
 
-(define (BasicHudFactory.jnew_0)
-  (define this (new BasicHudFactory% [jclass "BasicHudFactory"]))
+(define (BasicHudFactory.jinit_0 this)
     (set-field! f_DIRECTION_EXCEPTION this "Only Horizontal Direction is Allowed Currently")
     (set-field! f_VERTICAL this 0)
     (set-field! f_HORIZONTAL this 1)
@@ -52,7 +51,10 @@
     (set-field! f_TOPCENTER this 5)
     (set-field! f_ABSOLUTE this 6)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BasicHudFactory.jnew_0)
+  (define this (new BasicHudFactory% [jclass "BasicHudFactory"]))
+  (BasicHudFactory.jinit_0 this)
   this)
 
 (define (BasicHudFactory.jm_getInstance_0)

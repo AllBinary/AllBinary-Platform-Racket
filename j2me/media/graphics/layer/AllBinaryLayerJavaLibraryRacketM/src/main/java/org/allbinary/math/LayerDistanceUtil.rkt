@@ -50,9 +50,12 @@
   LayerDistanceUtil.jcell_instance)
 (define (LayerDistanceUtil.jsetstatic_instance value) (set! LayerDistanceUtil.jcell_instance value))
 
+(define (LayerDistanceUtil.jinit_0 this)
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (void))
 (define (LayerDistanceUtil.jnew_0)
   (define this (new LayerDistanceUtil% [jclass "LayerDistanceUtil"]))
-    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (LayerDistanceUtil.jinit_0 this)
   this)
 
 (define (LayerDistanceUtil.jm_getInstance_0)

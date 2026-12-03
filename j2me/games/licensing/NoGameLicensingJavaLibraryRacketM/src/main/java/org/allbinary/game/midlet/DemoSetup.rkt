@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (DemoSetup.jclassValue) DemoSetup%)
 
+(define (DemoSetup.jinit_0 this)
+  (void))
 (define (DemoSetup.jnew_0)
   (define this (new DemoSetup% [jclass "DemoSetup"]))
+  (DemoSetup.jinit_0 this)
   this)
 
 

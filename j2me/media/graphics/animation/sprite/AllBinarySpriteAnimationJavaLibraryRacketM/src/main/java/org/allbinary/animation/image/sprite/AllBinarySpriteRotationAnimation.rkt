@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/math/AngleInfo.rkt" (AngleInfo.jm_getInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./HackRotationSpriteIndexedAnimation.rkt"))
 
 (define AllBinarySpriteRotationAnimation%
   (class HackRotationSpriteIndexedAnimation%
@@ -27,12 +28,12 @@
     (define/override (jm_nextRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_nextFrame_0)
+        (JR.className (get-field f_sprite this))
         (JR.className (get-field f_angleInfo this)))))
     (define/override (jm_previousRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_prevFrame_0)
+        (JR.className (get-field f_sprite this))
         (JR.className (get-field f_angleInfo this)))))
     (define/override (jm_setFrameByDirection_1 _direction)
     (let ([_angle JR.null])
@@ -46,7 +47,7 @@
     (define/override (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setFrame_1 _index)
+        (JR.className (get-field f_sprite this))
         (JR.className (get-field f_angleInfo this)))))
     (define/override (jm_adjustFrameToAngle_1 _angle)
     (let ()
@@ -58,12 +59,15 @@
         (send this jm_setFrame_1 (JR.className (get-field f_frameUtil this))))))))
 (define (AllBinarySpriteRotationAnimation.jclassValue) AllBinarySpriteRotationAnimation%)
 
-(define (AllBinarySpriteRotationAnimation.jnew_3 _sprite _image _animationBehavior)
-  (define this (new AllBinarySpriteRotationAnimation% [jclass "AllBinarySpriteRotationAnimation"]))
+(define (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
+  (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send _sprite jm_getRawFrameCount_0)))) _animationBehavior)
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_angleInfo this))))
+        (JR.className (get-field f_angleInfo this)))))
+(define (AllBinarySpriteRotationAnimation.jnew_3 _sprite _image _animationBehavior)
+  (define this (new AllBinarySpriteRotationAnimation% [jclass "AllBinarySpriteRotationAnimation"]))
+  (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
   this)
 
 

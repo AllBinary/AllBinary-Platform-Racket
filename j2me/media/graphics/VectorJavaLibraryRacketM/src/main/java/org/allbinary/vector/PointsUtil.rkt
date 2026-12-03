@@ -24,14 +24,14 @@
     (define/public (jm_adjustXY_3 _points _x _y)
     (let ([_size JR.null][_newPoints JR.null][_size2 JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length _points))
-        (set! _newPoints (JR.newArray 0 _size 0 0))
+        (set! _size (JR.length _points))
+        (set! _newPoints (JR.newTypedArray #\I 0 _size 0 0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _size2 (vector-length (vector-ref _points _index)))
-            (vector-set! _newPoints _index (JR.newArray 0 _size2 2))
+            (set! _size2 (JR.length (vector-ref _points _index)))
+            (vector-set! _newPoints _index (JR.newTypedArray #\I 0 _size2 2))
             (begin
                 (set! _index2 0)
                 (let/ec jbreak (let jloop () (when (< _index2 _size2)
@@ -53,10 +53,10 @@
     (define/public (jm_adjust_3 _points _x _y)
     (let ([_newPoints JR.null][_index2 JR.null])
       (let/ec jreturn
-        (set! _newPoints (JR.newArray 0 (vector-length _points) 2))
+        (set! _newPoints (JR.newTypedArray #\I 0 (JR.length _points) 2))
         (begin
             (set! _index2 0)
-            (let/ec jbreak (let jloop () (when (< _index2 (vector-length _points))
+            (let/ec jbreak (let jloop () (when (< _index2 (JR.length _points))
                 (let/ec jcontinue
             (if (not (eq? (vector-ref (vector-ref _points _index2) 0) 1000))
                 (begin
@@ -75,8 +75,11 @@
   PointsUtil.jcell_instance)
 (define (PointsUtil.jsetstatic_instance value) (set! PointsUtil.jcell_instance value))
 
+(define (PointsUtil.jinit_0 this)
+  (void))
 (define (PointsUtil.jnew_0)
   (define this (new PointsUtil% [jclass "PointsUtil"]))
+  (PointsUtil.jinit_0 this)
   this)
 
 (define (PointsUtil.jm_getInstance_0)

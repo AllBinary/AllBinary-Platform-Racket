@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define TouchButton%
   (class Paintable%
@@ -84,8 +85,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TouchButton.jclassValue) TouchButton%)
 
-(define (TouchButton.jnew_6 _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
-  (define this (new TouchButton% [jclass "TouchButton"]))
+(define (TouchButton.jinit_6 this _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (Paintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -106,7 +107,10 @@
         (set-field! f_xBorder this _xBorder)
         (set-field! f_yBorder this _yBorder)
         (send this jm_updateRectangle_0)
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Created: ") jm_append_1 (send this jm_toString_0)) jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Created: ") jm_append_1 (send this jm_toString_0)) jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
+(define (TouchButton.jnew_6 _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (define this (new TouchButton% [jclass "TouchButton"]))
+  (TouchButton.jinit_6 this _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   this)
 
 

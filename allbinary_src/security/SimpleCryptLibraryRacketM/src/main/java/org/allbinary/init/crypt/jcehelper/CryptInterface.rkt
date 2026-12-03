@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "decrypt")))))
 (define (CryptInterface.jclassValue) CryptInterface%)
 
+(define (CryptInterface.jinit_0 this)
+  (void))
 (define (CryptInterface.jnew_0)
   (define this (new CryptInterface% [jclass "CryptInterface"]))
+  (CryptInterface.jinit_0 this)
   this)
 
 

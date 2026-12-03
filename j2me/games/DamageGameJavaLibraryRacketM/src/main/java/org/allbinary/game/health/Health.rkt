@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["./NullHealthListener.rkt" (NullHealthListener.jstatic_NULL_HEALTH_LISTENER)])
 (provide (all-defined-out))
+(provide (all-from-out "./HealthInterface.rkt"))
 
 (define Health%
   (class JObject%
@@ -137,15 +138,17 @@
   Health.jcell_MAX_HEALTH_LABEL)
 (define (Health.jsetstatic_MAX_HEALTH_LABEL value) (set! Health.jcell_MAX_HEALTH_LABEL value))
 
-(define (Health.jnew_1 _maxHealth)
-  (define this (new Health% [jclass "Health"]))
+(define (Health.jinit_1 this _maxHealth)
     
     
     (set-field! f_healthListenerInterface this (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
     (let ()
       (let/ec jreturn
         (send this jm_setMaxHealth_1 _maxHealth)
-        (send this jm_setHealth_1 _maxHealth)))
+        (send this jm_setHealth_1 _maxHealth))))
+(define (Health.jnew_1 _maxHealth)
+  (define this (new Health% [jclass "Health"]))
+  (Health.jinit_1 this _maxHealth)
   this)
 
 

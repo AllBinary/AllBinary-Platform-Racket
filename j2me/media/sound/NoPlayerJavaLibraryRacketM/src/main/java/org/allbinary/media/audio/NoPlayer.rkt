@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./NullControl.rkt" (NullControl.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicPlayer.rkt"))
 
 (define NoPlayer%
   (class BasicPlayer%
@@ -47,10 +48,13 @@
   NoPlayer.jcell_NO_PLAYER)
 (define (NoPlayer.jsetstatic_NO_PLAYER value) (set! NoPlayer.jcell_NO_PLAYER value))
 
+(define (NoPlayer.jinit_0 this)
+  (BasicPlayer.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NoPlayer.jnew_0)
   (define this (new NoPlayer% [jclass "NoPlayer"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NoPlayer.jinit_0 this)
   this)
 
 

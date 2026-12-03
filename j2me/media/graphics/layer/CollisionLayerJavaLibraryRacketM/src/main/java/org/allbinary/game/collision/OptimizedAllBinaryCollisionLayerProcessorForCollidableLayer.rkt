@@ -19,6 +19,7 @@
   "../../../../org/allbinary/layer/LayerProcessor.rkt")
 (lazy-require ["./OptimizedAllBinaryCollisionLayerManager.rkt" (OptimizedAllBinaryCollisionLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%
   (class LayerProcessor%
@@ -55,11 +56,14 @@
             (jreturn #f))))))))
 (define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jclassValue) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%)
 
-(define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jnew_0)
-  (define this (new OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer% [jclass "OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer"]))
+(define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jinit_0 this)
+  (LayerProcessor.jinit_1 this (OptimizedAllBinaryCollisionLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jnew_0)
+  (define this (new OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer% [jclass "OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer"]))
+  (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jinit_0 this)
   this)
 
 

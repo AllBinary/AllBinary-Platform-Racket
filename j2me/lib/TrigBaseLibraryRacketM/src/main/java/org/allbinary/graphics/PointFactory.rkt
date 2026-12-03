@@ -42,11 +42,13 @@
   PointFactory.jcell_instance)
 (define (PointFactory.jsetstatic_instance value) (set! PointFactory.jcell_instance value))
 
-(define (PointFactory.jnew_0)
-  (define this (new PointFactory% [jclass "PointFactory"]))
+(define (PointFactory.jinit_0 this)
     (set-field! f_ZERO_ZERO this (send this jm_createXYZ_3 0 0 0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (PointFactory.jnew_0)
+  (define this (new PointFactory% [jclass "PointFactory"]))
+  (PointFactory.jinit_0 this)
   this)
 
 (define (PointFactory.jm_getInstance_0)

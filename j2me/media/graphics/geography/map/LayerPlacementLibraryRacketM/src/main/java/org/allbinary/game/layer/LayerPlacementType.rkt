@@ -32,12 +32,14 @@
         (set-field! f_type this _type))))))
 (define (LayerPlacementType.jclassValue) LayerPlacementType%)
 
-(define (LayerPlacementType.jnew_1 _type)
-  (define this (new LayerPlacementType% [jclass "LayerPlacementType"]))
+(define (LayerPlacementType.jinit_1 this _type)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_type this _type)))
+        (set-field! f_type this _type))))
+(define (LayerPlacementType.jnew_1 _type)
+  (define this (new LayerPlacementType% [jclass "LayerPlacementType"]))
+  (LayerPlacementType.jinit_1 this _type)
   this)
 
 

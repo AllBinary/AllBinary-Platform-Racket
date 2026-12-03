@@ -8,6 +8,7 @@
 (lazy-require ["../../../../org/allbinary/game/GameAdState.rkt" (GameAdState.jnew_1)])
 (lazy-require ["./AppNameLicensingAdConfiguration.rkt" (AppNameLicensingAdConfiguration.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameAdStateFactoryInterface.rkt"))
 
 (define GameAdStateFactory%
   (class JObject%
@@ -35,10 +36,13 @@
   GameAdStateFactory.jcell_instance)
 (define (GameAdStateFactory.jsetstatic_instance value) (set! GameAdStateFactory.jcell_instance value))
 
-(define (GameAdStateFactory.jnew_0)
-  (define this (new GameAdStateFactory% [jclass "GameAdStateFactory"]))
+(define (GameAdStateFactory.jinit_0 this)
     (set-field! f_gameAdStateArray this (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
     (set-field! f_gameAdState this (vector-ref (get-field f_gameAdStateArray this) 0))
+  (void))
+(define (GameAdStateFactory.jnew_0)
+  (define this (new GameAdStateFactory% [jclass "GameAdStateFactory"]))
+  (GameAdStateFactory.jinit_0 this)
   this)
 
 (define (GameAdStateFactory.jm_getInstance_0)

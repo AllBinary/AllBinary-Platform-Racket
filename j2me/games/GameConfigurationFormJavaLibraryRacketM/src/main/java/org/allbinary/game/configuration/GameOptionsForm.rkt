@@ -39,6 +39,7 @@
 (lazy-require ["./GameConfigurationUtil.rkt" (GameConfigurationUtil.jm_getInstance_0)])
 (lazy-require ["./GameConfigurationCentral.rkt" (GameConfigurationCentral.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/screen/CommandForm.rkt"))
 
 (define GameOptionsForm%
   (class CommandForm%
@@ -144,12 +145,12 @@
             (let/ec jbreak (let jloop () (when (< _index _size2)
                 (let/ec jcontinue
             (set! _integer (vector-ref (get-field f_objectArray _list) _index))
-            (send _keyValuePersistance jm_delete_2 _abeClientInformation (send _integer jm_intValue_0)))
+            (send _keyValuePersistance jm_delete_2 _abeClientInformation (JR.i32 (JR.toIntegral _integer))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (GameOptionsForm.jclassValue) GameOptionsForm%)
 
-(define (GameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-  (define this (new GameOptionsForm% [jclass "GameOptionsForm"]))
+(define (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     (let ([_gameFeatureFormUtil JR.null])
       (let/ec jreturn
@@ -161,7 +162,10 @@
         (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (GameFeatureChoiceGroups.jm_getMultipleInstance_0)) (Choice.jstatic_MULTIPLE))
         (send this jm_initCommands_1 _commandListener)
         (send this jm_setItemStateListener_1 (GameFeatureItemStateListener.jnew_1 this))
-        (send this jm_addTextFieldsIfSimulated_0)))
+        (send this jm_addTextFieldsIfSimulated_0))))
+(define (GameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (define this (new GameOptionsForm% [jclass "GameOptionsForm"]))
+  (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)
 
 

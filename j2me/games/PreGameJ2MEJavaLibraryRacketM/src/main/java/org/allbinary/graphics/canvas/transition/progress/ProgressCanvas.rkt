@@ -21,7 +21,7 @@
   "../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt")
 (lazy-require ["../../../../../../javax/microedition/lcdui/NullCanvas.rkt" (NullCanvas.jstatic_NULL_CANVAS)])
 (lazy-require ["../../../../../../javax/microedition/lcdui/NullCommandListener.rkt" (NullCommandListener.jstatic_NULL_COMMAND_LISTENER)])
-(lazy-require ["../../../../../../org/allbinary/canvas/Processor.rkt" (Processor.jnew_0 Processor.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/canvas/Processor.rkt" (Processor.jnew_0 Processor.jm_getInstance_0 Processor.jclassValue Processor.jinit_0)])
 (lazy-require ["../../../../../../org/allbinary/game/commands/GameCommandsFactory.rkt" (GameCommandsFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/graphics/displayable/CanvasStrings.rkt" (CanvasStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
@@ -37,6 +37,9 @@
 (lazy-require ["./ProgressPaintable.rkt" (ProgressPaintable.jnew_1)])
 (lazy-require ["./ProgressEndListener.rkt" (ProgressEndListener.jstatic_instance)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/canvas/RunnableCanvas.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define ProgressCanvas%
   (class RunnableCanvas%
@@ -200,8 +203,8 @@
         (jreturn (get-field f_background this)))))))
 (define (ProgressCanvas.jclassValue) ProgressCanvas%)
 
-(define (ProgressCanvas.jnew_3 _title _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ProgressCanvas% [jclass "ProgressCanvas"]))
+(define (ProgressCanvas.jinit_3 this _title _backgroundBasicColor _foregroundBasicColor)
+  (RunnableCanvas.jinit_3 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)) #f)
     
     
     (set-field! f_GAUGE_PAINTABLE this (ProgressPaintable.jnew_1 this))
@@ -216,7 +219,16 @@
     (set-field! f_background this #t)
     (set-field! f_paintable this (get-field f_GAUGE_PAINTABLE this))
     (set-field! f_inProgress this #f)
-    (set-field! f_IN_GAME_PROCESSOR this (Processor.jnew_0))
+    (set-field! f_IN_GAME_PROCESSOR this (let* (
+      [_pathFindingThreadPool (PathFindingThreadPool.jm_getInstance_0)]
+      [janon_m1 (lambda ()
+    (let ()
+      (let/ec jreturn
+            (JR.className (get-field f_pathFindingThreadPool this)))))]
+      [janon (new (class (Processor.jclassValue) (super-new)
+        (define/override (jm_process_0) (janon_m1))) [jclass "Processor"])])
+    (Processor.jinit_0 janon)
+    janon))
     (set-field! f_inGameProcessor this (Processor.jm_getInstance_0))
     (set-field! f_progressEndListener this (ProgressEndListener.jstatic_instance))
     (set-field! f_backgroundLabel this "Background AI Game Loading...")
@@ -227,7 +239,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (set-field! f_gauge this (ABCustomGaugeItem.jnew_5 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.d2i (get-field f_maxValue this)) 0 _backgroundBasicColor _foregroundBasicColor))))
+        (set-field! f_gauge this (ABCustomGaugeItem.jnew_5 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.d2i (get-field f_maxValue this)) 0 _backgroundBasicColor _foregroundBasicColor)))))
+(define (ProgressCanvas.jnew_3 _title _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ProgressCanvas% [jclass "ProgressCanvas"]))
+  (ProgressCanvas.jinit_3 this _title _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

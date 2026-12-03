@@ -43,7 +43,7 @@
         (set! _METHOD_NAME "setDefault")
         (set! _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (set! _SELECTED_SEP "] = ")
-        (set! _selectedArray_return (JR.newArray #f (send _choiceGroup jm_size_0)))
+        (set! _selectedArray_return (JR.newTypedArray #\Z #f (send _choiceGroup jm_size_0)))
         (set! _total (send _choiceGroup jm_getSelectedFlags_1 _selectedArray_return))
         (send _stringBuffer jm_append_1 "Multiple Total Choices: ")
         (send _stringBuffer jm_appendint_1 _total)
@@ -51,7 +51,7 @@
         (set! _features (Features.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _selectedArray_return))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
             (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
@@ -77,7 +77,7 @@
         (set! _METHOD_NAME "updateMultiple")
         (set! _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (set! _SELECTED_SEP "] = ")
-        (set! _selectedArray_return (JR.newArray #f (send _choiceGroup jm_size_0)))
+        (set! _selectedArray_return (JR.newTypedArray #\Z #f (send _choiceGroup jm_size_0)))
         (set! _total (send _choiceGroup jm_getSelectedFlags_1 _selectedArray_return))
         (send _stringBuffer jm_append_1 "Multiple Total Choices: ")
         (send _stringBuffer jm_appendint_1 _total)
@@ -85,7 +85,7 @@
         (set! _features (Features.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _selectedArray_return))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
             (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
@@ -110,14 +110,14 @@
         (set! _METHOD_NAME "updateExclusive")
         (set! _SELECTED_ARRAY_RETURN "selectedArray_return[")
         (set! _SELECTED_SEP "] = ")
-        (set! _selectedArray_return (JR.newArray #f (send _choiceGroup jm_size_0)))
+        (set! _selectedArray_return (JR.newTypedArray #\Z #f (send _choiceGroup jm_size_0)))
         (set! _total (send _choiceGroup jm_getSelectedFlags_1 _selectedArray_return))
         (send _stringBuffer jm_append_1 "Exclusive Total Choices: 1==")
         (send _stringBuffer jm_appendint_1 _total)
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this _METHOD_NAME)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _selectedArray_return))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
             (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
@@ -152,7 +152,7 @@
         (set! _objectArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
         (set! _basicArrayList JR.null)
         (set! _anyType JR.null)
-        (set! _size (vector-length _objectArray))
+        (set! _size (JR.length _objectArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -187,13 +187,16 @@
   GameFeatureUtil.jcell_instance)
 (define (GameFeatureUtil.jsetstatic_instance value) (set! GameFeatureUtil.jcell_instance value))
 
-(define (GameFeatureUtil.jnew_0)
-  (define this (new GameFeatureUtil% [jclass "GameFeatureUtil"]))
+(define (GameFeatureUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
     (set-field! f_ON_GAME_FEATURE_CHANGE this "onGameFeatureChange")
     (set-field! f_GAME_FEATURE_CHANGED this "Game Feature Changed: ")
+  (void))
+(define (GameFeatureUtil.jnew_0)
+  (define this (new GameFeatureUtil% [jclass "GameFeatureUtil"]))
+  (GameFeatureUtil.jinit_0 this)
   this)
 
 (define (GameFeatureUtil.jm_getInstance_0)

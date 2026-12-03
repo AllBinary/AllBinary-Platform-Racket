@@ -38,9 +38,12 @@
         (send (get-field f_list this) jm_add_1 _image))))))
 (define (AllBinaryRendererBase3.jclassValue) AllBinaryRendererBase3%)
 
+(define (AllBinaryRendererBase3.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (AllBinaryRendererBase3.jnew_0)
   (define this (new AllBinaryRendererBase3% [jclass "AllBinaryRendererBase3"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (AllBinaryRendererBase3.jinit_0 this)
   this)
 
 

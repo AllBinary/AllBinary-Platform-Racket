@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./ShakeAnimationListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ShakeAnimationListener.rkt"))
 
 (define NoShakeAnimationListener%
   (class ShakeAnimationListener%
@@ -30,8 +31,12 @@
   NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER)
 (define (NoShakeAnimationListener.jsetstatic_NO_SHAKE_ANIMATION_LISTENER value) (set! NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER value))
 
+(define (NoShakeAnimationListener.jinit_0 this)
+  (ShakeAnimationListener.jinit_0 this)
+  (void))
 (define (NoShakeAnimationListener.jnew_0)
   (define this (new NoShakeAnimationListener% [jclass "NoShakeAnimationListener"]))
+  (NoShakeAnimationListener.jinit_0 this)
   this)
 
 

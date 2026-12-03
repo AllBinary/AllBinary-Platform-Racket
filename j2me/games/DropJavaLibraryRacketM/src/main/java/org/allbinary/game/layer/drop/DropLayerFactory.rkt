@@ -53,12 +53,14 @@
   DropLayerFactory.jcell_DROP_LAYER_FACTORY)
 (define (DropLayerFactory.jsetstatic_DROP_LAYER_FACTORY value) (set! DropLayerFactory.jcell_DROP_LAYER_FACTORY value))
 
-(define (DropLayerFactory.jnew_0)
-  (define this (new DropLayerFactory% [jclass "DropLayerFactory"]))
+(define (DropLayerFactory.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DropLayerFactory.jnew_0)
+  (define this (new DropLayerFactory% [jclass "DropLayerFactory"]))
+  (DropLayerFactory.jinit_0 this)
   this)
 
 (define (DropLayerFactory.jm_getInstance_0)

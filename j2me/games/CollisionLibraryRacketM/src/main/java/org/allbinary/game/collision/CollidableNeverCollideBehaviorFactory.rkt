@@ -19,6 +19,7 @@
   "./CollidableBaseBehaviorFactory.rkt")
 (lazy-require ["./CollidableNeverCollideBehavior.rkt" (CollidableNeverCollideBehavior.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableBaseBehaviorFactory.rkt"))
 
 (define CollidableNeverCollideBehaviorFactory%
   (class CollidableBaseBehaviorFactory%
@@ -36,9 +37,13 @@
   CollidableNeverCollideBehaviorFactory.jcell_instanceC)
 (define (CollidableNeverCollideBehaviorFactory.jsetstatic_instanceC value) (set! CollidableNeverCollideBehaviorFactory.jcell_instanceC value))
 
+(define (CollidableNeverCollideBehaviorFactory.jinit_0 this)
+  (CollidableBaseBehaviorFactory.jinit_0 this)
+    (set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
+  (void))
 (define (CollidableNeverCollideBehaviorFactory.jnew_0)
   (define this (new CollidableNeverCollideBehaviorFactory% [jclass "CollidableNeverCollideBehaviorFactory"]))
-    (set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
+  (CollidableNeverCollideBehaviorFactory.jinit_0 this)
   this)
 
 (define (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)

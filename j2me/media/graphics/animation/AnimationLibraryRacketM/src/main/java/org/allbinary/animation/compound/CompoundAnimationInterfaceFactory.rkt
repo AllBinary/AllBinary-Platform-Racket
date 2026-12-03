@@ -19,6 +19,7 @@
   "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["../../../../org/allbinary/animation/NullAnimationFactory.rkt" (NullAnimationFactory.jm_getFactoryInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define CompoundAnimationInterfaceFactory%
   (class JObject%
@@ -28,7 +29,7 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ([_size JR.null][_animationInterfaceArray JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
+        (set! _size (JR.length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
         (set! _animationInterfaceArray (send this jm_createArray_1 _size))
         (begin
             (set! _index 0)
@@ -52,7 +53,7 @@
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
+        (set! _size (JR.length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -61,14 +62,16 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CompoundAnimationInterfaceFactory.jclassValue) CompoundAnimationInterfaceFactory%)
 
-(define (CompoundAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
-  (define this (new CompoundAnimationInterfaceFactory% [jclass "CompoundAnimationInterfaceFactory"]))
+(define (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_basicAnimationInterfaceFactoryInterfaceArrayP this _basicAnimationInterfaceFactoryInterfaceArray)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)))
+        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+(define (CompoundAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (define this (new CompoundAnimationInterfaceFactory% [jclass "CompoundAnimationInterfaceFactory"]))
+  (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)
 
 

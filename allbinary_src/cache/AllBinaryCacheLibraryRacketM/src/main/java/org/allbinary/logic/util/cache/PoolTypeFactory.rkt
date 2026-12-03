@@ -20,9 +20,12 @@
   PoolTypeFactory.jcell_instance)
 (define (PoolTypeFactory.jsetstatic_instance value) (set! PoolTypeFactory.jcell_instance value))
 
+(define (PoolTypeFactory.jinit_0 this)
+    (set-field! f_VECTOR_POOL this (PoolType.jnew_1 (get-field f_NO_CACHE (CacheTypeFactory.jm_getInstance_0))))
+  (void))
 (define (PoolTypeFactory.jnew_0)
   (define this (new PoolTypeFactory% [jclass "PoolTypeFactory"]))
-    (set-field! f_VECTOR_POOL this (PoolType.jnew_1 (get-field f_NO_CACHE (CacheTypeFactory.jm_getInstance_0))))
+  (PoolTypeFactory.jinit_0 this)
   this)
 
 (define (PoolTypeFactory.jm_getInstance_0)

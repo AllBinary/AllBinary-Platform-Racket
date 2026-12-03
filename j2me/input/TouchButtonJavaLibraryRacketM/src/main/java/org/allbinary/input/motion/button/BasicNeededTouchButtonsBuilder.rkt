@@ -27,6 +27,7 @@
 (lazy-require ["./TouchButton.rkt" (TouchButton.jnew_7)])
 (lazy-require ["./BasicTouchInputFactory.rkt" (BasicTouchInputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseTouchInput.rkt"))
 
 (define BasicNeededTouchButtonsBuilder%
   (class BaseTouchInput%
@@ -55,9 +56,13 @@
             (jreturn _list)))))))
 (define (BasicNeededTouchButtonsBuilder.jclassValue) BasicNeededTouchButtonsBuilder%)
 
+(define (BasicNeededTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (BasicNeededTouchButtonsBuilder.jnew_0)
   (define this (new BasicNeededTouchButtonsBuilder% [jclass "BasicNeededTouchButtonsBuilder"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (BasicNeededTouchButtonsBuilder.jinit_0 this)
   this)
 
 

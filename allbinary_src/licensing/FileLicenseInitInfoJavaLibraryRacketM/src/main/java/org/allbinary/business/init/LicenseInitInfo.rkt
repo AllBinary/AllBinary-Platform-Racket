@@ -67,12 +67,14 @@
             (set-field! f_serverVector this _servers))))))))
 (define (LicenseInitInfo.jclassValue) LicenseInitInfo%)
 
-(define (LicenseInitInfo.jnew_0)
-  (define this (new LicenseInitInfo% [jclass "LicenseInitInfo"]))
+(define (LicenseInitInfo.jinit_0 this)
     (set-field! f_id this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_serverVector this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LicenseInitInfo.jnew_0)
+  (define this (new LicenseInitInfo% [jclass "LicenseInitInfo"]))
+  (LicenseInitInfo.jinit_0 this)
   this)
 
 

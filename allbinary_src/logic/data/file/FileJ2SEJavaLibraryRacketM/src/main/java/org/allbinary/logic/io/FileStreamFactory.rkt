@@ -56,10 +56,12 @@
   FileStreamFactory.jcell_SINGLETON)
 (define (FileStreamFactory.jsetstatic_SINGLETON value) (set! FileStreamFactory.jcell_SINGLETON value))
 
+(define (FileStreamFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FileStreamFactory.jnew_0)
   (define this (new FileStreamFactory% [jclass "FileStreamFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FileStreamFactory.jinit_0 this)
   this)
 
 (define (FileStreamFactory.jm_getInstance_0)

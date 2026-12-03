@@ -37,12 +37,15 @@
   ShakeEventFactory.jcell_instance)
 (define (ShakeEventFactory.jsetstatic_instance value) (set! ShakeEventFactory.jcell_instance value))
 
-(define (ShakeEventFactory.jnew_0)
-  (define this (new ShakeEventFactory% [jclass "ShakeEventFactory"]))
+(define (ShakeEventFactory.jinit_0 this)
     (set-field! f_MICRO this (ShakeEvent.jnew_0))
     (set-field! f_SMALL this (ShakeEvent.jnew_0))
     (set-field! f_MEDIUM this (ShakeEvent.jnew_0))
     (set-field! f_LARGE this (ShakeEvent.jnew_0))
+  (void))
+(define (ShakeEventFactory.jnew_0)
+  (define this (new ShakeEventFactory% [jclass "ShakeEventFactory"]))
+  (ShakeEventFactory.jinit_0 this)
   this)
 
 (define (ShakeEventFactory.jm_getInstance_0)

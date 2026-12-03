@@ -19,6 +19,7 @@
   "./BasicConstantVelocityMovement.rkt")
 (lazy-require ["../../../../org/allbinary/game/physics/velocity/VelocityProperties.rkt" (VelocityProperties.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicConstantVelocityMovement.rkt"))
 
 (define OscillateVelocityMovement%
   (class BasicConstantVelocityMovement%
@@ -46,8 +47,8 @@
             (JR.className (JR.className (send this jm_getVelocityProperties_0))))))))))
 (define (OscillateVelocityMovement.jclassValue) OscillateVelocityMovement%)
 
-(define (OscillateVelocityMovement.jnew_3 _speedBasicDecimal _oscillateMin _oscillateMax)
-  (define this (new OscillateVelocityMovement% [jclass "OscillateVelocityMovement"]))
+(define (OscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     
     
     
@@ -56,7 +57,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_oscillateMin this _oscillateMin)
-        (set-field! f_oscillateMax this _oscillateMax)))
+        (set-field! f_oscillateMax this _oscillateMax))))
+(define (OscillateVelocityMovement.jnew_3 _speedBasicDecimal _oscillateMin _oscillateMax)
+  (define this (new OscillateVelocityMovement% [jclass "OscillateVelocityMovement"]))
+  (OscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
   this)
 
 

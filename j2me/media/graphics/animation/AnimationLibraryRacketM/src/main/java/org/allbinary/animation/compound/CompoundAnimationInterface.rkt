@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/animation/AnimationInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterface.rkt"))
 
 (define CompoundAnimationInterface%
   (class JObject%
@@ -32,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "getCurrentAnimation")))))
 (define (CompoundAnimationInterface.jclassValue) CompoundAnimationInterface%)
 
+(define (CompoundAnimationInterface.jinit_0 this)
+  (void))
 (define (CompoundAnimationInterface.jnew_0)
   (define this (new CompoundAnimationInterface% [jclass "CompoundAnimationInterface"]))
+  (CompoundAnimationInterface.jinit_0 this)
   this)
 
 

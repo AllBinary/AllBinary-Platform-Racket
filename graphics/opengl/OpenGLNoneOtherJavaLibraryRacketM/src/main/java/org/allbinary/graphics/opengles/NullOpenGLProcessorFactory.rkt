@@ -18,8 +18,11 @@
   NullOpenGLProcessorFactory.jcell_instance)
 (define (NullOpenGLProcessorFactory.jsetstatic_instance value) (set! NullOpenGLProcessorFactory.jcell_instance value))
 
+(define (NullOpenGLProcessorFactory.jinit_0 this)
+  (void))
 (define (NullOpenGLProcessorFactory.jnew_0)
   (define this (new NullOpenGLProcessorFactory% [jclass "NullOpenGLProcessorFactory"]))
+  (NullOpenGLProcessorFactory.jinit_0 this)
   this)
 
 (define (NullOpenGLProcessorFactory.jm_getInstance_0)

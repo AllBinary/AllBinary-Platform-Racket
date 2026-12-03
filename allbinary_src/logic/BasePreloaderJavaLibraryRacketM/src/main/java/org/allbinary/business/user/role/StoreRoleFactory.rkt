@@ -46,8 +46,7 @@
   StoreRoleFactory.jcell_instance)
 (define (StoreRoleFactory.jsetstatic_instance value) (set! StoreRoleFactory.jcell_instance value))
 
-(define (StoreRoleFactory.jnew_0)
-  (define this (new StoreRoleFactory% [jclass "StoreRoleFactory"]))
+(define (StoreRoleFactory.jinit_0 this)
     (set-field! f_roles this (BasicArrayListD.jnew_0))
     (set-field! f_subscriberRoles this (BasicArrayListD.jnew_0))
     (set-field! f_wholesaleRoles this (BasicArrayListD.jnew_0))
@@ -58,7 +57,10 @@
         (send (get-field f_roles this) jm_add_1 (get-field f_SUBSCRIBERCUSTOMER _basicUserRoleFactory))
         (send (get-field f_roles this) jm_add_1 (get-field f_WHOLESALECUSTOMER _basicUserRoleFactory))
         (send (get-field f_subscriberRoles this) jm_add_1 (get-field f_SUBSCRIBERCUSTOMER _basicUserRoleFactory))
-        (send (get-field f_wholesaleRoles this) jm_add_1 (get-field f_WHOLESALECUSTOMER _basicUserRoleFactory))))
+        (send (get-field f_wholesaleRoles this) jm_add_1 (get-field f_WHOLESALECUSTOMER _basicUserRoleFactory)))))
+(define (StoreRoleFactory.jnew_0)
+  (define this (new StoreRoleFactory% [jclass "StoreRoleFactory"]))
+  (StoreRoleFactory.jinit_0 this)
   this)
 
 (define (StoreRoleFactory.jm_getInstance_0)

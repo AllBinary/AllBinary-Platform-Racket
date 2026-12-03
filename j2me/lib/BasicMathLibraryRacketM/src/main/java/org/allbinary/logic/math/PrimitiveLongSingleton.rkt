@@ -30,7 +30,7 @@
     (define/public (jm_getNumberFromChar_1 _numberAsChar)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_NUMBER_CHAR_ARRAY this)))
+        (set! _size (JR.length (get-field f_NUMBER_CHAR_ARRAY this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -48,13 +48,16 @@
   PrimitiveLongSingleton.jcell_instance)
 (define (PrimitiveLongSingleton.jsetstatic_instance value) (set! PrimitiveLongSingleton.jcell_instance value))
 
+(define (PrimitiveLongSingleton.jinit_0 this)
+    (set-field! f_UNK this (JR.typedArray #\C (vector (char->integer #\U) (char->integer #\n) (char->integer #\k))))
+    (set-field! f_NUMBER_ARRAY this (JR.typedArray #\B (vector 0 1 2 3 4 5 6 7 8 9)))
+    (set-field! f_NUMBER_CHAR_ARRAY this (JR.typedArray #\C (vector (char->integer #\0) (char->integer #\1) (char->integer #\2) (char->integer #\3) (char->integer #\4) (char->integer #\5) (char->integer #\6) (char->integer #\7) (char->integer #\8) (char->integer #\9))))
+    (set-field! f_NUMBER_CHAR_ARRAYS this (vector (JR.typedArray #\C (vector (char->integer #\0))) (JR.typedArray #\C (vector (char->integer #\1))) (JR.typedArray #\C (vector (char->integer #\2))) (JR.typedArray #\C (vector (char->integer #\3))) (JR.typedArray #\C (vector (char->integer #\4))) (JR.typedArray #\C (vector (char->integer #\5))) (JR.typedArray #\C (vector (char->integer #\6))) (JR.typedArray #\C (vector (char->integer #\7))) (JR.typedArray #\C (vector (char->integer #\8))) (JR.typedArray #\C (vector (char->integer #\9)))))
+    (set-field! f_ZERO this (JR.typedArray #\C (vector (vector-ref (get-field f_NUMBER_CHAR_ARRAY this) 0))))
+  (void))
 (define (PrimitiveLongSingleton.jnew_0)
   (define this (new PrimitiveLongSingleton% [jclass "PrimitiveLongSingleton"]))
-    (set-field! f_UNK this (vector (char->integer #\U) (char->integer #\n) (char->integer #\k)))
-    (set-field! f_NUMBER_ARRAY this (vector 0 1 2 3 4 5 6 7 8 9))
-    (set-field! f_NUMBER_CHAR_ARRAY this (vector (char->integer #\0) (char->integer #\1) (char->integer #\2) (char->integer #\3) (char->integer #\4) (char->integer #\5) (char->integer #\6) (char->integer #\7) (char->integer #\8) (char->integer #\9)))
-    (set-field! f_NUMBER_CHAR_ARRAYS this (vector (vector (char->integer #\0)) (vector (char->integer #\1)) (vector (char->integer #\2)) (vector (char->integer #\3)) (vector (char->integer #\4)) (vector (char->integer #\5)) (vector (char->integer #\6)) (vector (char->integer #\7)) (vector (char->integer #\8)) (vector (char->integer #\9))))
-    (set-field! f_ZERO this (vector (vector-ref (get-field f_NUMBER_CHAR_ARRAY this) 0)))
+  (PrimitiveLongSingleton.jinit_0 this)
   this)
 
 (define (PrimitiveLongSingleton.jm_getInstance_0)

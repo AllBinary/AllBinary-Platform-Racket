@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ag/ai/ArrayAI.rkt"))
 
 (define SequenceAI%
   (class ArrayAI%
@@ -71,12 +72,15 @@
   SequenceAI.jcell_SEQUENCE_AI)
 (define (SequenceAI.jsetstatic_SEQUENCE_AI value) (set! SequenceAI.jcell_SEQUENCE_AI value))
 
-(define (SequenceAI.jnew_3 _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
-  (define this (new SequenceAI% [jclass "SequenceAI"]))
+(define (SequenceAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+  (ArrayAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SequenceAI.jnew_3 _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+  (define this (new SequenceAI% [jclass "SequenceAI"]))
+  (SequenceAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
   this)
 
 

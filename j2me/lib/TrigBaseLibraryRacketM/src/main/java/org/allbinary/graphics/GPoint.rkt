@@ -63,8 +63,7 @@
   GPoint.jcell_POINT_LABEL)
 (define (GPoint.jsetstatic_POINT_LABEL value) (set! GPoint.jcell_POINT_LABEL value))
 
-(define (GPoint.jnew_3 _x _y _z)
-  (define this (new GPoint% [jclass "GPoint"]))
+(define (GPoint.jinit_3 this _x _y _z)
     
     
     
@@ -72,7 +71,10 @@
       (let/ec jreturn
         (set-field! f_x this _x)
         (set-field! f_y this _y)
-        (set-field! f_z this _z)))
+        (set-field! f_z this _z))))
+(define (GPoint.jnew_3 _x _y _z)
+  (define this (new GPoint% [jclass "GPoint"]))
+  (GPoint.jinit_3 this _x _y _z)
   this)
 
 (define (GPoint.jm_getInstance_1 _point)

@@ -40,13 +40,15 @@
         (jreturn (get-field f_name this)))))))
 (define (ThirdPartyStore.jclassValue) ThirdPartyStore%)
 
-(define (ThirdPartyStore.jnew_1 _name)
-  (define this (new ThirdPartyStore% [jclass "ThirdPartyStore"]))
+(define (ThirdPartyStore.jinit_1 this _name)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (ThirdPartyStore.jnew_1 _name)
+  (define this (new ThirdPartyStore% [jclass "ThirdPartyStore"]))
+  (ThirdPartyStore.jinit_1 this _name)
   this)
 
 

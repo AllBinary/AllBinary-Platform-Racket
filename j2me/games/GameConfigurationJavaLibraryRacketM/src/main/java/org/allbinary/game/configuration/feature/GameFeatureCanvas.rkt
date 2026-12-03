@@ -27,10 +27,12 @@
       (let/ec jreturn (void))))))
 (define (GameFeatureCanvas.jclassValue) GameFeatureCanvas%)
 
+(define (GameFeatureCanvas.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GameFeatureCanvas.jnew_0)
   (define this (new GameFeatureCanvas% [jclass "GameFeatureCanvas"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GameFeatureCanvas.jinit_0 this)
   this)
 
 

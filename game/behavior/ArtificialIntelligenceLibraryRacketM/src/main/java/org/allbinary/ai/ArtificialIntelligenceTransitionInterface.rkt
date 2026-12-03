@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "transition")))))
 (define (ArtificialIntelligenceTransitionInterface.jclassValue) ArtificialIntelligenceTransitionInterface%)
 
+(define (ArtificialIntelligenceTransitionInterface.jinit_0 this)
+  (void))
 (define (ArtificialIntelligenceTransitionInterface.jnew_0)
   (define this (new ArtificialIntelligenceTransitionInterface% [jclass "ArtificialIntelligenceTransitionInterface"]))
+  (ArtificialIntelligenceTransitionInterface.jinit_0 this)
   this)
 
 

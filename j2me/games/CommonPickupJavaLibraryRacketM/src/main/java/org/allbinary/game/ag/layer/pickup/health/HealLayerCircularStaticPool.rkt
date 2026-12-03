@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define HealLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
@@ -31,11 +32,14 @@
         (send _healLayer jm_visit_1 _healthInterface))))))
 (define (HealLayerCircularStaticPool.jclassValue) HealLayerCircularStaticPool%)
 
-(define (HealLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
-  (define this (new HealLayerCircularStaticPool% [jclass "HealLayerCircularStaticPool"]))
+(define (HealLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
+  (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total)))
+        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
+(define (HealLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
+  (define this (new HealLayerCircularStaticPool% [jclass "HealLayerCircularStaticPool"]))
+  (HealLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   this)
 
 

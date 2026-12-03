@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define PickupLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
@@ -37,10 +38,13 @@
   PickupLayerCircularStaticPool.jcell_SINGLETON)
 (define (PickupLayerCircularStaticPool.jsetstatic_SINGLETON value) (set! PickupLayerCircularStaticPool.jcell_SINGLETON value))
 
+(define (PickupLayerCircularStaticPool.jinit_0 this)
+  (AllBinaryLayerCircularPool.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (PickupLayerCircularStaticPool.jnew_0)
   (define this (new PickupLayerCircularStaticPool% [jclass "PickupLayerCircularStaticPool"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (PickupLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (PickupLayerCircularStaticPool.jm_getInstance_0)

@@ -10,6 +10,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CustomScreen.rkt"))
 
 (define ABCustomForm%
   (class CustomScreen%
@@ -64,12 +65,15 @@
         (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (ABCustomForm.jclassValue) ABCustomForm%)
 
-(define (ABCustomForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ABCustomForm% [jclass "ABCustomForm"]))
+(define (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
+  (CustomScreen.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ABCustomForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ABCustomForm% [jclass "ABCustomForm"]))
+  (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

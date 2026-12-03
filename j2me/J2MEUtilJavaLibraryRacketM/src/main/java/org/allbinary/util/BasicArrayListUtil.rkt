@@ -85,11 +85,14 @@
   BasicArrayListUtil.jcell_instance)
 (define (BasicArrayListUtil.jsetstatic_instance value) (set! BasicArrayListUtil.jcell_instance value))
 
-(define (BasicArrayListUtil.jnew_0)
-  (define this (new BasicArrayListUtil% [jclass "BasicArrayListUtil"]))
+(define (BasicArrayListUtil.jinit_0 this)
     (set-field! f_NULL_ARRAY_OF_ARRAY this (JR.newArray JR.null 0 0))
     (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
     (set-field! f_immutableInstance this (ImmutableBasicArrayList.jnew_2 "Immutable" 0))
+  (void))
+(define (BasicArrayListUtil.jnew_0)
+  (define this (new BasicArrayListUtil% [jclass "BasicArrayListUtil"]))
+  (BasicArrayListUtil.jinit_0 this)
   this)
 
 (define (BasicArrayListUtil.jm_getInstance_0)

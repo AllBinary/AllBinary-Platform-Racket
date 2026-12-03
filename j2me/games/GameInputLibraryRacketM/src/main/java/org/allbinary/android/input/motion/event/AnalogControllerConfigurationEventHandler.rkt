@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define AnalogControllerConfigurationEventHandler%
   (class BasicEventHandler%
@@ -66,11 +67,14 @@
   AnalogControllerConfigurationEventHandler.jcell_instance)
 (define (AnalogControllerConfigurationEventHandler.jsetstatic_instance value) (set! AnalogControllerConfigurationEventHandler.jcell_instance value))
 
-(define (AnalogControllerConfigurationEventHandler.jnew_0)
-  (define this (new AnalogControllerConfigurationEventHandler% [jclass "AnalogControllerConfigurationEventHandler"]))
+(define (AnalogControllerConfigurationEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AnalogControllerConfigurationEventHandler.jnew_0)
+  (define this (new AnalogControllerConfigurationEventHandler% [jclass "AnalogControllerConfigurationEventHandler"]))
+  (AnalogControllerConfigurationEventHandler.jinit_0 this)
   this)
 
 (define (AnalogControllerConfigurationEventHandler.jm_getInstance_0)

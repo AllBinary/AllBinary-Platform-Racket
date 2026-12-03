@@ -39,12 +39,14 @@
   AllBinaryEventObject.jcell_NULL_EVENT)
 (define (AllBinaryEventObject.jsetstatic_NULL_EVENT value) (set! AllBinaryEventObject.jcell_NULL_EVENT value))
 
-(define (AllBinaryEventObject.jnew_1 _anyType)
-  (define this (new AllBinaryEventObject% [jclass "AllBinaryEventObject"]))
+(define (AllBinaryEventObject.jinit_1 this _anyType)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_source this _anyType)))
+        (set-field! f_source this _anyType))))
+(define (AllBinaryEventObject.jnew_1 _anyType)
+  (define this (new AllBinaryEventObject% [jclass "AllBinaryEventObject"]))
+  (AllBinaryEventObject.jinit_1 this _anyType)
   this)
 
 

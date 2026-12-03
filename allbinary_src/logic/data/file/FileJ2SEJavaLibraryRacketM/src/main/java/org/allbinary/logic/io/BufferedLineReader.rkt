@@ -46,12 +46,14 @@
         (jreturn 0))))))
 (define (BufferedLineReader.jclassValue) BufferedLineReader%)
 
-(define (BufferedLineReader.jnew_1 _file)
-  (define this (new BufferedLineReader% [jclass "BufferedLineReader"]))
+(define (BufferedLineReader.jinit_1 this _file)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_tmpIn this (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _file))))))
+        (set-field! f_tmpIn this (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _file)))))))
+(define (BufferedLineReader.jnew_1 _file)
+  (define this (new BufferedLineReader% [jclass "BufferedLineReader"]))
+  (BufferedLineReader.jinit_1 this _file)
   this)
 
 

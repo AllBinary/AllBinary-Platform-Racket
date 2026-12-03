@@ -30,9 +30,12 @@
   MidletStrings.jcell_instance)
 (define (MidletStrings.jsetstatic_instance value) (set! MidletStrings.jcell_instance value))
 
+(define (MidletStrings.jinit_0 this)
+    (set-field! f_COMMAND_ACTION this "commandAction")
+  (void))
 (define (MidletStrings.jnew_0)
   (define this (new MidletStrings% [jclass "MidletStrings"]))
-    (set-field! f_COMMAND_ACTION this "commandAction")
+  (MidletStrings.jinit_0 this)
   this)
 
 (define (MidletStrings.jm_getInstance_0)

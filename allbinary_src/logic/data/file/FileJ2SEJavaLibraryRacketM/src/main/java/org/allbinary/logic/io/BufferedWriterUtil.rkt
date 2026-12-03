@@ -51,12 +51,15 @@
   BufferedWriterUtil.jcell_instance)
 (define (BufferedWriterUtil.jsetstatic_instance value) (set! BufferedWriterUtil.jcell_instance value))
 
-(define (BufferedWriterUtil.jnew_0)
-  (define this (new BufferedWriterUtil% [jclass "BufferedWriterUtil"]))
+(define (BufferedWriterUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
     (set-field! f_REMOVING_OLD this "Remove old for overwriting: ")
+  (void))
+(define (BufferedWriterUtil.jnew_0)
+  (define this (new BufferedWriterUtil% [jclass "BufferedWriterUtil"]))
+  (BufferedWriterUtil.jinit_0 this)
   this)
 
 (define (BufferedWriterUtil.jm_getInstance_0)

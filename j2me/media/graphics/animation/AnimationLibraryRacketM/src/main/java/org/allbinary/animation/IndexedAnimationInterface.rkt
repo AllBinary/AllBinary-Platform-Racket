@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./SequentialAnimationInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SequentialAnimationInterface.rkt"))
 
 (define IndexedAnimationInterface%
   (class JObject%
@@ -30,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "getFrame")))))
 (define (IndexedAnimationInterface.jclassValue) IndexedAnimationInterface%)
 
+(define (IndexedAnimationInterface.jinit_0 this)
+  (void))
 (define (IndexedAnimationInterface.jnew_0)
   (define this (new IndexedAnimationInterface% [jclass "IndexedAnimationInterface"]))
+  (IndexedAnimationInterface.jinit_0 this)
   this)
 
 

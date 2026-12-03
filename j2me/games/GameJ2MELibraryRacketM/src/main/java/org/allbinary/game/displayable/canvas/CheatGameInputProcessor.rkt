@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/game/layer/special/SpecialGameInputFactory.rkt" (SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/PlayerGameInput.rkt"))
 
 (define CheatGameInputProcessor%
   (class PlayerGameInput%
@@ -86,15 +87,18 @@
   CheatGameInputProcessor.jcell_inputProcessor)
 (define (CheatGameInputProcessor.jsetstatic_inputProcessor value) (set! CheatGameInputProcessor.jcell_inputProcessor value))
 
-(define (CheatGameInputProcessor.jnew_1 _gameCanvas)
-  (define this (new CheatGameInputProcessor% [jclass "CheatGameInputProcessor"]))
+(define (CheatGameInputProcessor.jinit_1 this _gameCanvas)
+  (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     (set-field! f_PROCESS_GAME this "processGame")
     
     (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (CheatGameInputProcessor.jnew_1 _gameCanvas)
+  (define this (new CheatGameInputProcessor% [jclass "CheatGameInputProcessor"]))
+  (CheatGameInputProcessor.jinit_1 this _gameCanvas)
   this)
 
 

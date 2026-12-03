@@ -19,17 +19,21 @@
   "./LayerManager.rkt")
 (lazy-require ["./LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./LayerManager.rkt"))
 
 (define SingleLayerLayerManager%
   (class LayerManager%
     (super-new)))
 (define (SingleLayerLayerManager.jclassValue) SingleLayerLayerManager%)
 
-(define (SingleLayerLayerManager.jnew_0)
-  (define this (new SingleLayerLayerManager% [jclass "SingleLayerLayerManager"]))
+(define (SingleLayerLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SingleLayerLayerManager.jnew_0)
+  (define this (new SingleLayerLayerManager% [jclass "SingleLayerLayerManager"]))
+  (SingleLayerLayerManager.jinit_0 this)
   this)
 
 

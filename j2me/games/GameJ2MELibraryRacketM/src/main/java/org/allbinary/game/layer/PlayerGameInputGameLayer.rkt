@@ -26,6 +26,8 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["../../../../org/allbinary/view/StaticViewPosition.rkt" (StaticViewPosition.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryGameLayer.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/PlayerGameInputCompositeInterface.rkt"))
 
 (define PlayerGameInputGameLayer%
   (class AllBinaryGameLayer%
@@ -46,15 +48,18 @@
       (let/ec jreturn (void))))))
 (define (PlayerGameInputGameLayer.jclassValue) PlayerGameInputGameLayer%)
 
-(define (PlayerGameInputGameLayer.jnew_1 _playerInputId)
-  (define this (new PlayerGameInputGameLayer% [jclass "PlayerGameInputGameLayer"]))
+(define (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
+  (AllBinaryGameLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (StaticViewPosition.jnew_3 0 0 0))
     
     (let ([_canvasStrings JR.null])
       (let/ec jreturn
         (void)
         (set-field! f_playerGameInput this (PlayerGameInput.jnew_3 (send this jm_getGameKeyEventList_0) (BasicArrayListD.jnew_0) _playerInputId))
         (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
-        (JR.className (get-field f_logUtil this))))
+        (JR.className (get-field f_logUtil this)))))
+(define (PlayerGameInputGameLayer.jnew_1 _playerInputId)
+  (define this (new PlayerGameInputGameLayer% [jclass "PlayerGameInputGameLayer"]))
+  (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
   this)
 
 

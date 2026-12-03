@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define CompleteMotionGestureInputEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onCompleteMotionGestureInputEvent")))))
 (define (CompleteMotionGestureInputEventListenerInterface.jclassValue) CompleteMotionGestureInputEventListenerInterface%)
 
+(define (CompleteMotionGestureInputEventListenerInterface.jinit_0 this)
+  (void))
 (define (CompleteMotionGestureInputEventListenerInterface.jnew_0)
   (define this (new CompleteMotionGestureInputEventListenerInterface% [jclass "CompleteMotionGestureInputEventListenerInterface"]))
+  (CompleteMotionGestureInputEventListenerInterface.jinit_0 this)
   this)
 
 

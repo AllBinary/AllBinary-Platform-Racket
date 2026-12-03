@@ -19,6 +19,7 @@
   "../../../../org/allbinary/input/AllBinarySensor.rkt")
 (lazy-require ["../../../../org/allbinary/game/input/motion/action/NoCompleteMotionGestureInputEventListener.rkt" (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/input/AllBinarySensor.rkt"))
 
 (define AllBinaryOrientationSensor%
   (class AllBinarySensor%
@@ -40,11 +41,14 @@
   AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR)
 (define (AllBinaryOrientationSensor.jsetstatic_NULL_ALLBINARY_ORIENTATION_SENSOR value) (set! AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR value))
 
-(define (AllBinaryOrientationSensor.jnew_0)
-  (define this (new AllBinaryOrientationSensor% [jclass "AllBinaryOrientationSensor"]))
+(define (AllBinaryOrientationSensor.jinit_0 this)
+  (AllBinarySensor.jinit_0 this)
     (set-field! f_listener this (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AllBinaryOrientationSensor.jnew_0)
+  (define this (new AllBinaryOrientationSensor% [jclass "AllBinaryOrientationSensor"]))
+  (AllBinaryOrientationSensor.jinit_0 this)
   this)
 
 

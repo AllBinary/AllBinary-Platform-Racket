@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (lazy-require ["./VectorAnimation.rkt" (VectorAnimation.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
 
 (define VectorAnimationInterfaceFactory%
   (class JObject%
@@ -44,8 +45,7 @@
       (let/ec jreturn (void))))))
 (define (VectorAnimationInterfaceFactory.jclassValue) VectorAnimationInterfaceFactory%)
 
-(define (VectorAnimationInterfaceFactory.jnew_3 _currentPoints _basicColor _animationBehaviorFactory)
-  (define this (new VectorAnimationInterfaceFactory% [jclass "VectorAnimationInterfaceFactory"]))
+(define (VectorAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
     
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
@@ -53,7 +53,10 @@
       (let/ec jreturn
         (set-field! f_currentPoints this _currentPoints)
         (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)))
+        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+(define (VectorAnimationInterfaceFactory.jnew_3 _currentPoints _basicColor _animationBehaviorFactory)
+  (define this (new VectorAnimationInterfaceFactory% [jclass "VectorAnimationInterfaceFactory"]))
+  (VectorAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
   this)
 
 

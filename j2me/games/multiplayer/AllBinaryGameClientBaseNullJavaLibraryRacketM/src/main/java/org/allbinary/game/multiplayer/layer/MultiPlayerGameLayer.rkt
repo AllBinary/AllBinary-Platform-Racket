@@ -20,6 +20,8 @@
   "./MultiPlayerGameLayerInterface.rkt")
 (lazy-require ["./MultiplayerBehavior.rkt" (MultiplayerBehavior.jstatic_NULL_MULTIPLAYER_BEHAVIOR)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.rkt"))
+(provide (all-from-out "./MultiPlayerGameLayerInterface.rkt"))
 
 (define MultiPlayerGameLayer%
   (class CollidableDestroyableDamageableLayer%
@@ -40,11 +42,14 @@
         (jreturn 0))))))
 (define (MultiPlayerGameLayer.jclassValue) MultiPlayerGameLayer%)
 
-(define (MultiPlayerGameLayer.jnew_5 _remoteInfo _groupInterface _name _layerInfo _viewPosition)
-  (define this (new MultiPlayerGameLayer% [jclass "MultiPlayerGameLayer"]))
+(define (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
+  (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (MultiPlayerGameLayer.jnew_5 _remoteInfo _groupInterface _name _layerInfo _viewPosition)
+  (define this (new MultiPlayerGameLayer% [jclass "MultiPlayerGameLayer"]))
+  (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
   this)
 
 

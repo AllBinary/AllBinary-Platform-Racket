@@ -19,6 +19,7 @@
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (lazy-require ["./BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define ColorChangeEvent%
   (class AllBinaryEventObject%
@@ -34,12 +35,15 @@
         (jreturn (get-field f_basicColor this)))))))
 (define (ColorChangeEvent.jclassValue) ColorChangeEvent%)
 
-(define (ColorChangeEvent.jnew_1 _anyType)
-  (define this (new ColorChangeEvent% [jclass "ColorChangeEvent"]))
+(define (ColorChangeEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ColorChangeEvent.jnew_1 _anyType)
+  (define this (new ColorChangeEvent% [jclass "ColorChangeEvent"]))
+  (ColorChangeEvent.jinit_1 this _anyType)
   this)
 
 

@@ -27,6 +27,8 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define PressStartMenuPaintable%
   (class Paintable%
@@ -73,8 +75,8 @@
         (jreturn (get-field f_flash this)))))))
 (define (PressStartMenuPaintable.jclassValue) PressStartMenuPaintable%)
 
-(define (PressStartMenuPaintable.jnew_0)
-  (define this (new PressStartMenuPaintable% [jclass "PressStartMenuPaintable"]))
+(define (PressStartMenuPaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_PRESS_START this "Press Screen To Start")
     (set-field! f_KEY_START this "Press or Click F2 To Begin")
@@ -95,7 +97,10 @@
             (begin
             (set-field! f_startString this (get-field f_KEY_START this)))
             (begin
-            (set-field! f_startString this (get-field f_MENU_START this)))))))
+            (set-field! f_startString this (get-field f_MENU_START this))))))))
+(define (PressStartMenuPaintable.jnew_0)
+  (define this (new PressStartMenuPaintable% [jclass "PressStartMenuPaintable"]))
+  (PressStartMenuPaintable.jinit_0 this)
   this)
 
 

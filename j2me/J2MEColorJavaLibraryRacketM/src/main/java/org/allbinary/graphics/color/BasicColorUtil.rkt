@@ -58,12 +58,15 @@
   BasicColorUtil.jcell_instance)
 (define (BasicColorUtil.jsetstatic_instance value) (set! BasicColorUtil.jcell_instance value))
 
-(define (BasicColorUtil.jnew_0)
-  (define this (new BasicColorUtil% [jclass "BasicColorUtil"]))
+(define (BasicColorUtil.jinit_0 this)
     (set-field! f_ZERO_ARRAY this (JR.newArray JR.null 0))
     (set-field! f_ALPHA this #xFF000000)
     (set-field! f_isAlpha this #t)
     (set-field! f_ffOpaque this #t)
+  (void))
+(define (BasicColorUtil.jnew_0)
+  (define this (new BasicColorUtil% [jclass "BasicColorUtil"]))
+  (BasicColorUtil.jinit_0 this)
   this)
 
 (define (BasicColorUtil.jm_getInstance_0)

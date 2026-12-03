@@ -39,6 +39,7 @@
 (lazy-require ["./ScrollSelectionFormHorizontalPaintable.rkt" (ScrollSelectionFormHorizontalPaintable.jnew_1)])
 (lazy-require ["./ScrollSelectionFormHorizontalDx.rkt" (ScrollSelectionFormHorizontalDx.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./PaintableForm.rkt"))
 
 (define ScrollSelectionForm%
   (class PaintableForm%
@@ -146,7 +147,7 @@
         (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
         (send _stringBuffer jm_append_1 (get-field f_TOTAL_LABEL _commonLabels))
         (send _stringBuffer jm_appendint_1 _size)
-        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX))
+        (JR.className (get-field f_logUtil this))
         (set! _item JR.null)
         (set! _width 0)
         (set! _height 0)
@@ -167,18 +168,18 @@
                 (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
                 (send _stringBuffer jm_append_1 (get-field f_INDEX_LABEL _commonLabels))
                 (send _stringBuffer jm_appendint_1 _index)
-                (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX))
+                (JR.className (get-field f_logUtil this))
                 (jreturn _index)))
             (if (eq? (get-field f_formType this) (get-field f_HORIZONTAL_FORM _formTypeFactory))
                 (begin
                 (set! _dx (JR.i32 (+ (JR.i32 (+ _dx _width)) (get-field f_border this))))
-                (when (> _dx (send (get-field f_rectangle this) jm_getMaxX_0))
+                (when (> _dx (JR.className (get-field f_rectangle this)))
                     (begin
                     (jbreak (void)))))
                 (if (eq? (get-field f_formType this) (get-field f_VERTICAL_CENTER_FORM _formTypeFactory))
                 (begin
                 (set! _dy (JR.i32 (+ (JR.i32 (+ _dy _height)) (get-field f_border this))))
-                (when (> _dy (send (get-field f_rectangle this) jm_getMaxY_0))
+                (when (> _dy (JR.className (get-field f_rectangle this)))
                     (begin
                     (jbreak (void)))))
                 (if (eq? (get-field f_formType this) (get-field f_NULL_FORM_TYPE _formTypeFactory))
@@ -230,9 +231,9 @@
     (define/public (jm_isInForm_1 _point)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_rectangleCollisionUtil this) jm_isInside_6 (get-field f_x this) (JR.i32 (- (get-field f_y this) (get-field f_halfBorder this))) (JR.i32 (+ (send (get-field f_rectangle this) jm_getMaxX_0) (get-field f_border this))) (JR.i32 (+ (send (get-field f_rectangle this) jm_getMaxY_0) (get-field f_border this))) (send _point jm_getX_0) (send _point jm_getY_0))
+        (when (send (get-field f_rectangleCollisionUtil this) jm_isInside_6 (get-field f_x this) (JR.i32 (- (get-field f_y this) (get-field f_halfBorder this))) (JR.i32 (+ (JR.className (get-field f_rectangle this)) (get-field f_border this))) (JR.i32 (+ (JR.className (get-field f_rectangle this)) (get-field f_border this))) (send _point jm_getX_0) (send _point jm_getY_0))
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _point)) jm_append_1 (ScrollSelectionForm.jstatic_INSIDE_FORM)) jm_toString_0) this (ScrollSelectionForm.jstatic_IS_IN_FORM))
+            (JR.className (get-field f_logUtil this))
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_paintItem_5 _graphics _index _item _x _y)
@@ -303,8 +304,8 @@
   ScrollSelectionForm.jcell_GET_SELECTED_INDEX)
 (define (ScrollSelectionForm.jsetstatic_GET_SELECTED_INDEX value) (set! ScrollSelectionForm.jcell_GET_SELECTED_INDEX value))
 
-(define (ScrollSelectionForm.jnew_7 _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ScrollSelectionForm% [jclass "ScrollSelectionForm"]))
+(define (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
+  (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
     
     
@@ -320,7 +321,10 @@
         (set-field! f_buttonBasicColor this _foregroundBasicColor)
         (set-field! f_border this _border)
         (set-field! f_halfBorder this (arithmetic-shift _border (- (bitwise-and 1 31))))
-        (set-field! f_paintable this (send _formPaintableFactory jm_getInstanceItemPaintable_1 this))))
+        (set-field! f_paintable this (send _formPaintableFactory jm_getInstanceItemPaintable_1 this)))))
+(define (ScrollSelectionForm.jnew_7 _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ScrollSelectionForm% [jclass "ScrollSelectionForm"]))
+  (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (ScrollSelectionForm.jm_createForm_6 _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)

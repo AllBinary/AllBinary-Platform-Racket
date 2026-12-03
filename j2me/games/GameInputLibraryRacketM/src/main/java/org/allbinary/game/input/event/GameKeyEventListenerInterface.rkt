@@ -20,14 +20,20 @@
   "./UpGameKeyEventListenerInterface.rkt"
   "./PressGameKeyEventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./DownGameKeyEventListenerInterface.rkt"))
+(provide (all-from-out "./UpGameKeyEventListenerInterface.rkt"))
+(provide (all-from-out "./PressGameKeyEventListenerInterface.rkt"))
 
 (define GameKeyEventListenerInterface%
   (class JObject%
     (super-new)))
 (define (GameKeyEventListenerInterface.jclassValue) GameKeyEventListenerInterface%)
 
+(define (GameKeyEventListenerInterface.jinit_0 this)
+  (void))
 (define (GameKeyEventListenerInterface.jnew_0)
   (define this (new GameKeyEventListenerInterface% [jclass "GameKeyEventListenerInterface"]))
+  (GameKeyEventListenerInterface.jinit_0 this)
   this)
 
 

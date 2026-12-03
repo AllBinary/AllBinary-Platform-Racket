@@ -30,9 +30,12 @@
   LockedResources.jcell_instance)
 (define (LockedResources.jsetstatic_instance value) (set! LockedResources.jcell_instance value))
 
+(define (LockedResources.jinit_0 this)
+    (set-field! f_LOCKED_DEMO_GAME_FEATURE_RESOURCE this "/locked_demo_game_feature_64_by_64.png")
+  (void))
 (define (LockedResources.jnew_0)
   (define this (new LockedResources% [jclass "LockedResources"]))
-    (set-field! f_LOCKED_DEMO_GAME_FEATURE_RESOURCE this "/locked_demo_game_feature_64_by_64.png")
+  (LockedResources.jinit_0 this)
   this)
 
 (define (LockedResources.jm_getInstance_0)

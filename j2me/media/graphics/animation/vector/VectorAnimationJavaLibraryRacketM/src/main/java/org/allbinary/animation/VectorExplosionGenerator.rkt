@@ -37,7 +37,7 @@
       (let/ec jreturn
         (set! _point JR.null)
         (set! _size (send _list jm_size_0))
-        (set! _points (JR.newArray 0 _size 2))
+        (set! _points (JR.newTypedArray #\I 0 _size 2))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -80,14 +80,14 @@
         (set! _index 0)
         (set! _pointBasicArrayList (BasicArrayListD.jnew_0))
         (set! _sectionBasicArrayList JR.null)
-        (let/ec jbreak (let jloop () (when (< _index (vector-length _points))
+        (let/ec jbreak (let jloop () (when (< _index (JR.length _points))
                 (let/ec jcontinue
             (set! _sectionBasicArrayList (BasicArrayListD.jnew_0))
             (let/ec jbreak (let jloop () (when (not (eq? (vector-ref (vector-ref _points _index) 0) 1000))
                     (let/ec jcontinue
                 (send _sectionBasicArrayList jm_add_1 (vector-ref (get-field f_objectArray _tempBasicArrayList) _index))
                 (set! _index (JR.i32 (+ _index 1)))
-                (when (>= _index (vector-length _points))
+                (when (>= _index (JR.length _points))
                     (begin
                     (jbreak (void))))) (jloop))))
             (set! _sectionBasicArrayList (RandomTranslation.jm_getInstance_2 _sectionBasicArrayList _howMuch))
@@ -101,7 +101,7 @@
                     (let/ec jcontinue
                 (send _pointBasicArrayList jm_add_1 (vector-ref (get-field f_objectArray _sectionBasicArrayList) _index2)))
                     (set! _index2 (JR.i32 (+ _index2 1))) (jloop)))))
-            (if (>= _index (vector-length _points))
+            (if (>= _index (JR.length _points))
                 (begin
                 (jbreak (void)))
                 (when (eq? (vector-ref (vector-ref _points _index) 0) 1000)
@@ -112,14 +112,14 @@
     (define/public (jm_createPointsBasicArrayList_1 _points)
     (let ([_firstPointBasicArrayList JR.null][_pointFactory JR.null][_index JR.null])
       (let/ec jreturn
-        (when (= (vector-length _points) 0)
+        (when (= (JR.length _points) 0)
             (begin
             (raise (JR.newException "Exception" "Not Points Provided"))))
-        (set! _firstPointBasicArrayList (BasicArrayListS.jnew_1 (vector-length _points)))
+        (set! _firstPointBasicArrayList (BasicArrayListS.jnew_1 (JR.length _points)))
         (set! _pointFactory (PointFactory.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _points))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _points))
                 (let/ec jcontinue
             (send _firstPointBasicArrayList jm_add_1 (send _pointFactory jm_createXY_2 (vector-ref (vector-ref _points _index) 0) (vector-ref (vector-ref _points _index) 1))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -132,14 +132,16 @@
   VectorExplosionGenerator.jcell_instance)
 (define (VectorExplosionGenerator.jsetstatic_instance value) (set! VectorExplosionGenerator.jcell_instance value))
 
-(define (VectorExplosionGenerator.jnew_0)
-  (define this (new VectorExplosionGenerator% [jclass "VectorExplosionGenerator"]))
+(define (VectorExplosionGenerator.jinit_0 this)
     (set-field! f_RANDOM this (VectorExplosionType.jnew_0))
     (set-field! f_ROTATION this (VectorExplosionType.jnew_0))
     (set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
     (set-field! f_randomRotationFactory this (RandomRotationFactory.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (VectorExplosionGenerator.jnew_0)
+  (define this (new VectorExplosionGenerator% [jclass "VectorExplosionGenerator"]))
+  (VectorExplosionGenerator.jinit_0 this)
   this)
 
 (define (VectorExplosionGenerator.jm_getInstance_0)

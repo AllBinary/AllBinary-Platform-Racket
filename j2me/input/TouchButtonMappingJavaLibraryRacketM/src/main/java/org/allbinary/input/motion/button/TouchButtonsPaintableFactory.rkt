@@ -24,8 +24,11 @@
     (super-new)))
 (define (TouchButtonsPaintableFactory.jclassValue) TouchButtonsPaintableFactory%)
 
+(define (TouchButtonsPaintableFactory.jinit_0 this)
+  (void))
 (define (TouchButtonsPaintableFactory.jnew_0)
   (define this (new TouchButtonsPaintableFactory% [jclass "TouchButtonsPaintableFactory"]))
+  (TouchButtonsPaintableFactory.jinit_0 this)
   this)
 
 (define (TouchButtonsPaintableFactory.jm_getInstance_1 _basicColor)

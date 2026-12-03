@@ -33,8 +33,11 @@
   ItemIndexDx.jcell_instance)
 (define (ItemIndexDx.jsetstatic_instance value) (set! ItemIndexDx.jcell_instance value))
 
+(define (ItemIndexDx.jinit_0 this)
+  (void))
 (define (ItemIndexDx.jnew_0)
   (define this (new ItemIndexDx% [jclass "ItemIndexDx"]))
+  (ItemIndexDx.jinit_0 this)
   this)
 
 (define (ItemIndexDx.jm_getInstance_0)

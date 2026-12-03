@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onEvent")))))
 (define (EventListenerInterface.jclassValue) EventListenerInterface%)
 
+(define (EventListenerInterface.jinit_0 this)
+  (void))
 (define (EventListenerInterface.jnew_0)
   (define this (new EventListenerInterface% [jclass "EventListenerInterface"]))
+  (EventListenerInterface.jinit_0 this)
   this)
 
 

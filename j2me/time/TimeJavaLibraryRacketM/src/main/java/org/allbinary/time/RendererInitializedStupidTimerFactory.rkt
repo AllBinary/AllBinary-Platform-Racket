@@ -30,8 +30,11 @@
   RendererInitializedStupidTimerFactory.jcell_instance)
 (define (RendererInitializedStupidTimerFactory.jsetstatic_instance value) (set! RendererInitializedStupidTimerFactory.jcell_instance value))
 
+(define (RendererInitializedStupidTimerFactory.jinit_0 this)
+  (void))
 (define (RendererInitializedStupidTimerFactory.jnew_0)
   (define this (new RendererInitializedStupidTimerFactory% [jclass "RendererInitializedStupidTimerFactory"]))
+  (RendererInitializedStupidTimerFactory.jinit_0 this)
   this)
 
 (define (RendererInitializedStupidTimerFactory.jm_getInstance_0)

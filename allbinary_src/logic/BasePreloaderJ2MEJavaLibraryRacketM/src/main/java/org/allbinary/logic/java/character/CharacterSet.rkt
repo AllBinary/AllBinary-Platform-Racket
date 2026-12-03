@@ -28,10 +28,12 @@
         (jreturn "Default Character Set: Empty Implementation"))))))
 (define (CharacterSet.jclassValue) CharacterSet%)
 
+(define (CharacterSet.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (CharacterSet.jnew_0)
   (define this (new CharacterSet% [jclass "CharacterSet"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (CharacterSet.jinit_0 this)
   this)
 
 

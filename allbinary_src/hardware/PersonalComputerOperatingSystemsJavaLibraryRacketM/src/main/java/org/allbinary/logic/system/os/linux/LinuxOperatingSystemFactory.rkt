@@ -60,11 +60,13 @@
   LinuxOperatingSystemFactory.jcell_instance)
 (define (LinuxOperatingSystemFactory.jsetstatic_instance value) (set! LinuxOperatingSystemFactory.jcell_instance value))
 
-(define (LinuxOperatingSystemFactory.jnew_0)
-  (define this (new LinuxOperatingSystemFactory% [jclass "LinuxOperatingSystemFactory"]))
+(define (LinuxOperatingSystemFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LinuxOperatingSystemFactory.jnew_0)
+  (define this (new LinuxOperatingSystemFactory% [jclass "LinuxOperatingSystemFactory"]))
+  (LinuxOperatingSystemFactory.jinit_0 this)
   this)
 
 (define (LinuxOperatingSystemFactory.jm_getInstance_0)

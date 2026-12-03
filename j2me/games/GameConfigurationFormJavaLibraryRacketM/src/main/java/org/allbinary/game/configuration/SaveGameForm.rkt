@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/game/commands/GameCommandsFactory.rkt" (GameCommandsFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/ABSystemWrapper.rkt" (ABSystemWrapper.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/screen/CommandForm.rkt"))
 
 (define SaveGameForm%
   (class CommandForm%
@@ -44,8 +45,8 @@
   SaveGameForm.jcell_FORM)
 (define (SaveGameForm.jsetstatic_FORM value) (set! SaveGameForm.jcell_FORM value))
 
-(define (SaveGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-  (define this (new SaveGameForm% [jclass "SaveGameForm"]))
+(define (SaveGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     (let ([_timeString JR.null])
       (let/ec jreturn
@@ -53,7 +54,10 @@
         (JR.className (get-field f_logUtil this))
         (set! _timeString (JR.str (send (ABSystemWrapper.jm_getInstance_0) jm_currentTimeMillis_0)))
         (send (get-field f_meUtil this) jm_appendItem_2 this (TextField.jnew_4 "Name: " _timeString 30 (TextField.jstatic_ANY)))
-        (send this jm_initCommands_1 _commandListener)))
+        (send this jm_initCommands_1 _commandListener))))
+(define (SaveGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (define this (new SaveGameForm% [jclass "SaveGameForm"]))
+  (SaveGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)
 
 (define (SaveGameForm.jm_createForm_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)

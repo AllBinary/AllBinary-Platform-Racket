@@ -15,8 +15,11 @@
         (jreturn 0))))))
 (define (V.jclassValue) V%)
 
+(define (V.jinit_0 this)
+  (void))
 (define (V.jnew_0)
   (define this (new V% [jclass "V"]))
+  (V.jinit_0 this)
   this)
 
 

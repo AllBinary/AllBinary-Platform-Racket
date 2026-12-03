@@ -6,6 +6,7 @@
   "../../../allbinary_java.rkt"
   "./IndexedAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimation.rkt"))
 
 (define FillAnimation%
   (class IndexedAnimation%
@@ -61,8 +62,8 @@
         (send _g jm_drawRGB_8 (get-field f_pixelBuffer this) 0 (get-field f_width this) 0 0 (get-field f_width this) (get-field f_height this) #t))))))
 (define (FillAnimation.jclassValue) FillAnimation%)
 
-(define (FillAnimation.jnew_4 _pixelBuffer _width _height _animationBehavior)
-  (define this (new FillAnimation% [jclass "FillAnimation"]))
+(define (FillAnimation.jinit_4 this _pixelBuffer _width _height _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     
     
@@ -71,7 +72,10 @@
         (void)
         (set-field! f_width this 100)
         (set-field! f_height this 100)
-        (set-field! f_pixelBuffer this _pixelBuffer)))
+        (set-field! f_pixelBuffer this _pixelBuffer))))
+(define (FillAnimation.jnew_4 _pixelBuffer _width _height _animationBehavior)
+  (define this (new FillAnimation% [jclass "FillAnimation"]))
+  (FillAnimation.jinit_4 this _pixelBuffer _width _height _animationBehavior)
   this)
 
 

@@ -19,6 +19,8 @@
   "./Paintable.rkt"
   "./InitUpdatePaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
+(provide (all-from-out "./InitUpdatePaintableInterface.rkt"))
 
 (define InitUpdatePaintable%
   (class Paintable%
@@ -31,10 +33,13 @@
       (let/ec jreturn (void))))))
 (define (InitUpdatePaintable.jclassValue) InitUpdatePaintable%)
 
+(define (InitUpdatePaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (InitUpdatePaintable.jnew_0)
   (define this (new InitUpdatePaintable% [jclass "InitUpdatePaintable"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (InitUpdatePaintable.jinit_0 this)
   this)
 
 

@@ -19,6 +19,7 @@
   "./DestroyableBaseBehavior.rkt")
 (lazy-require ["./DestroyedLayerProcessor.rkt" (DestroyedLayerProcessor.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./DestroyableBaseBehavior.rkt"))
 
 (define DestroyableSimpleBehavior%
   (class DestroyableBaseBehavior%
@@ -38,13 +39,16 @@
             (send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 (get-field f_ownerLayer this)))))))))
 (define (DestroyableSimpleBehavior.jclassValue) DestroyableSimpleBehavior%)
 
-(define (DestroyableSimpleBehavior.jnew_1 _ownerLayer)
-  (define this (new DestroyableSimpleBehavior% [jclass "DestroyableSimpleBehavior"]))
+(define (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
+  (DestroyableBaseBehavior.jinit_0 this)
     
     (set-field! f_destroyed this #f)
     (let ()
       (let/ec jreturn
-        (set-field! f_ownerLayer this _ownerLayer)))
+        (set-field! f_ownerLayer this _ownerLayer))))
+(define (DestroyableSimpleBehavior.jnew_1 _ownerLayer)
+  (define this (new DestroyableSimpleBehavior% [jclass "DestroyableSimpleBehavior"]))
+  (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
   this)
 
 

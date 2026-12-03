@@ -24,8 +24,11 @@
     (super-new)))
 (define (DebugFactory.jclassValue) DebugFactory%)
 
+(define (DebugFactory.jinit_0 this)
+  (void))
 (define (DebugFactory.jnew_0)
   (define this (new DebugFactory% [jclass "DebugFactory"]))
+  (DebugFactory.jinit_0 this)
   this)
 
 (define (DebugFactory.jm_getInstance_0)

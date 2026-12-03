@@ -41,8 +41,11 @@
   NullWriter.jcell_NULL_WRITER)
 (define (NullWriter.jsetstatic_NULL_WRITER value) (set! NullWriter.jcell_NULL_WRITER value))
 
+(define (NullWriter.jinit_0 this)
+  (void))
 (define (NullWriter.jnew_0)
   (define this (new NullWriter% [jclass "NullWriter"]))
+  (NullWriter.jinit_0 this)
   this)
 
 

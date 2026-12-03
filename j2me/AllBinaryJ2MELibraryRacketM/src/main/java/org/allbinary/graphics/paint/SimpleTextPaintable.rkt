@@ -23,6 +23,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define SimpleTextPaintable%
   (class Paintable%
@@ -68,8 +70,8 @@
         (jreturn (get-field f_text this)))))))
 (define (SimpleTextPaintable.jclassValue) SimpleTextPaintable%)
 
-(define (SimpleTextPaintable.jnew_2 _text _basicColor)
-  (define this (new SimpleTextPaintable% [jclass "SimpleTextPaintable"]))
+(define (SimpleTextPaintable.jinit_2 this _text _basicColor)
+  (Paintable.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
@@ -81,7 +83,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_text this _text)
-        (set-field! f_basicColor this _basicColor)))
+        (set-field! f_basicColor this _basicColor))))
+(define (SimpleTextPaintable.jnew_2 _text _basicColor)
+  (define this (new SimpleTextPaintable% [jclass "SimpleTextPaintable"]))
+  (SimpleTextPaintable.jinit_2 this _text _basicColor)
   this)
 
 

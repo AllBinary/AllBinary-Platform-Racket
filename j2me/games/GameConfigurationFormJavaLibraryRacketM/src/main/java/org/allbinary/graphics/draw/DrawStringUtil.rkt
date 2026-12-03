@@ -40,7 +40,7 @@
         (set! _extraLines 0)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _stringArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _stringArray))
                 (let/ec jcontinue
             (set! _string (vector-ref _stringArray _index))
             (when (not (eq? _string (get-field f_EMPTY_STRING this)))
@@ -80,10 +80,13 @@
   DrawStringUtil.jcell_instance)
 (define (DrawStringUtil.jsetstatic_instance value) (set! DrawStringUtil.jcell_instance value))
 
-(define (DrawStringUtil.jnew_0)
-  (define this (new DrawStringUtil% [jclass "DrawStringUtil"]))
+(define (DrawStringUtil.jinit_0 this)
     (set-field! f_EMPTY_STRING this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+  (void))
+(define (DrawStringUtil.jnew_0)
+  (define this (new DrawStringUtil% [jclass "DrawStringUtil"]))
+  (DrawStringUtil.jinit_0 this)
   this)
 
 (define (DrawStringUtil.jm_getInstance_0)

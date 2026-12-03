@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define BoundBounceAI%
   (class BasicAI%
@@ -36,8 +37,8 @@
         (send (get-field f_layerBounds this) jm_visit_1 (get-field f_boundsVisitorInterface this)))))))
 (define (BoundBounceAI.jclassValue) BoundBounceAI%)
 
-(define (BoundBounceAI.jnew_4 _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
-  (define this (new BoundBounceAI% [jclass "BoundBounceAI"]))
+(define (BoundBounceAI.jinit_4 this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_currentRelativeAngle this 0)
     
     
@@ -45,7 +46,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_layerBounds this _layerBounds)
-        (set-field! f_boundsVisitorInterface this _boundsVisitorInterface)))
+        (set-field! f_boundsVisitorInterface this _boundsVisitorInterface))))
+(define (BoundBounceAI.jnew_4 _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
+  (define this (new BoundBounceAI% [jclass "BoundBounceAI"]))
+  (BoundBounceAI.jinit_4 this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
   this)
 
 

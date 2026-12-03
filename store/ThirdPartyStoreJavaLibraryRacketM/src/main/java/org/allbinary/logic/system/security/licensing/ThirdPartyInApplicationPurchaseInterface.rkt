@@ -47,8 +47,11 @@
       (raise (JR.newException "AbstractMethodError" "isEnabled")))))
 (define (ThirdPartyInApplicationPurchaseInterface.jclassValue) ThirdPartyInApplicationPurchaseInterface%)
 
+(define (ThirdPartyInApplicationPurchaseInterface.jinit_0 this)
+  (void))
 (define (ThirdPartyInApplicationPurchaseInterface.jnew_0)
   (define this (new ThirdPartyInApplicationPurchaseInterface% [jclass "ThirdPartyInApplicationPurchaseInterface"]))
+  (ThirdPartyInApplicationPurchaseInterface.jinit_0 this)
   this)
 
 

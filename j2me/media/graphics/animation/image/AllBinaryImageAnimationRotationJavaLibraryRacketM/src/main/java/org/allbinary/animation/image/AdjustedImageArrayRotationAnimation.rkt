@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ImageArrayRotationAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ImageArrayRotationAnimation.rkt"))
 
 ;TWB - Adjustments should be done in the resource creation and not at the animation level
 (define AdjustedImageArrayRotationAnimation%
@@ -52,14 +53,17 @@
         (jreturn (get-field f_dy this)))))))
 (define (AdjustedImageArrayRotationAnimation.jclassValue) AdjustedImageArrayRotationAnimation%)
 
-(define (AdjustedImageArrayRotationAnimation.jnew_6 _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
-  (define this (new AdjustedImageArrayRotationAnimation% [jclass "AdjustedImageArrayRotationAnimation"]))
+(define (AdjustedImageArrayRotationAnimation.jinit_6 this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy)))
+        (send this jm_init_2 _dx _dy))))
+(define (AdjustedImageArrayRotationAnimation.jnew_6 _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (define this (new AdjustedImageArrayRotationAnimation% [jclass "AdjustedImageArrayRotationAnimation"]))
+  (AdjustedImageArrayRotationAnimation.jinit_6 this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
   this)
 
 (define (AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo_2 _anyType _animationBehavior)

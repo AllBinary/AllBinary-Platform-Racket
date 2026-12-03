@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresInterface.rkt"))
 
 (define HighScores%
   (class JObject%
@@ -79,8 +80,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (HighScores.jclassValue) HighScores%)
 
-(define (HighScores.jnew_3 _name _heading _columnTwoHeading)
-  (define this (new HighScores% [jclass "HighScores"]))
+(define (HighScores.jinit_3 this _name _heading _columnTwoHeading)
     (set-field! f_orderedHighScoresList this (BasicArrayListD.jnew_0))
     
     
@@ -90,7 +90,10 @@
       (let/ec jreturn
         (set-field! f_name this _name)
         (set-field! f_heading this _heading)
-        (set-field! f_columnTwoHeading this _columnTwoHeading)))
+        (set-field! f_columnTwoHeading this _columnTwoHeading))))
+(define (HighScores.jnew_3 _name _heading _columnTwoHeading)
+  (define this (new HighScores% [jclass "HighScores"]))
+  (HighScores.jinit_3 this _name _heading _columnTwoHeading)
   this)
 
 

@@ -28,8 +28,11 @@
         (jreturn (AllBinaryMidlet.jm_getNullInstance_0)))))))
 (define (MidletFactoryInterface.jclassValue) MidletFactoryInterface%)
 
+(define (MidletFactoryInterface.jinit_0 this)
+  (void))
 (define (MidletFactoryInterface.jnew_0)
   (define this (new MidletFactoryInterface% [jclass "MidletFactoryInterface"]))
+  (MidletFactoryInterface.jinit_0 this)
   this)
 
 

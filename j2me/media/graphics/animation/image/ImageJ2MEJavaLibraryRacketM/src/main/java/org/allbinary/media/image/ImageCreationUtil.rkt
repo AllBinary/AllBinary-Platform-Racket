@@ -40,10 +40,12 @@
   ImageCreationUtil.jcell_instance)
 (define (ImageCreationUtil.jsetstatic_instance value) (set! ImageCreationUtil.jcell_instance value))
 
+(define (ImageCreationUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ImageCreationUtil.jnew_0)
   (define this (new ImageCreationUtil% [jclass "ImageCreationUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ImageCreationUtil.jinit_0 this)
   this)
 
 (define (ImageCreationUtil.jm_getInstance_0)

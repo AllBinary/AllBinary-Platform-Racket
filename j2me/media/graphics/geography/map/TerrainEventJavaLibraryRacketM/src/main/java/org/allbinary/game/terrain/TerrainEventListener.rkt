@@ -9,6 +9,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./TerrainEventListenerInterface.rkt"))
 
 (define TerrainEventListener%
   (class JObject%
@@ -29,9 +30,12 @@
         (jreturn (get-field f_list this)))))))
 (define (TerrainEventListener.jclassValue) TerrainEventListener%)
 
+(define (TerrainEventListener.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (TerrainEventListener.jnew_0)
   (define this (new TerrainEventListener% [jclass "TerrainEventListener"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (TerrainEventListener.jinit_0 this)
   this)
 
 

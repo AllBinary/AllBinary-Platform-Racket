@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define MovedMotionGesturesHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   MovedMotionGesturesHandler.jcell_SINGLETON)
 (define (MovedMotionGesturesHandler.jsetstatic_SINGLETON value) (set! MovedMotionGesturesHandler.jcell_SINGLETON value))
 
+(define (MovedMotionGesturesHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (MovedMotionGesturesHandler.jnew_0)
   (define this (new MovedMotionGesturesHandler% [jclass "MovedMotionGesturesHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (MovedMotionGesturesHandler.jinit_0 this)
   this)
 
 (define (MovedMotionGesturesHandler.jm_getInstance_0)

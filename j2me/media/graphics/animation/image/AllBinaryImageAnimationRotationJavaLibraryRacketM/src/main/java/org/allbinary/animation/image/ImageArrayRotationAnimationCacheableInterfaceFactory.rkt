@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/animation/AnimationBehavior.rkt" (AnimationBehavior.jm_getInstance_0)])
 (lazy-require ["./ImageArrayRotationAnimationCacheable.rkt" (ImageArrayRotationAnimationCacheable.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.rkt"))
 
 (define ImageArrayRotationAnimationCacheableInterfaceFactory%
   (class JObject%
@@ -30,8 +31,11 @@
         (jreturn (ImageArrayRotationAnimationCacheable.jnew_2 _key (AnimationBehavior.jm_getInstance_0))))))))
 (define (ImageArrayRotationAnimationCacheableInterfaceFactory.jclassValue) ImageArrayRotationAnimationCacheableInterfaceFactory%)
 
+(define (ImageArrayRotationAnimationCacheableInterfaceFactory.jinit_0 this)
+  (void))
 (define (ImageArrayRotationAnimationCacheableInterfaceFactory.jnew_0)
   (define this (new ImageArrayRotationAnimationCacheableInterfaceFactory% [jclass "ImageArrayRotationAnimationCacheableInterfaceFactory"]))
+  (ImageArrayRotationAnimationCacheableInterfaceFactory.jinit_0 this)
   this)
 
 

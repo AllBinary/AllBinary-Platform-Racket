@@ -59,8 +59,8 @@
         (send (get-field f_threadPool this) jm_threadStopped_0))))))
 (define (PooledThread.jclassValue) PooledThread%)
 
-(define (PooledThread.jnew_1 _threadPool)
-  (define this (new PooledThread% [jclass "PooledThread"]))
+(define (PooledThread.jinit_1 this _threadPool)
+  (JR.superInit this 'jsuper_1 (send _threadPool jm_createName_0))
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
@@ -68,9 +68,12 @@
     (set-field! f_INTERRUPT_EXCEPTION this "Exit InterruptedException")
     (let ()
       (let/ec jreturn
-        (JR.superInit this 'jsuper_1 (send _threadPool jm_createName_0))
+        (void)
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
-        (set-field! f_threadPool this _threadPool)))
+        (set-field! f_threadPool this _threadPool))))
+(define (PooledThread.jnew_1 _threadPool)
+  (define this (new PooledThread% [jclass "PooledThread"]))
+  (PooledThread.jinit_1 this _threadPool)
   this)
 
 

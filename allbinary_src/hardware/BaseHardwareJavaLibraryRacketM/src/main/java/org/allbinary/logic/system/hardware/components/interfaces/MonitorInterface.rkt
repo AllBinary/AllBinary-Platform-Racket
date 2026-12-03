@@ -23,8 +23,11 @@
     (super-new)))
 (define (MonitorInterface.jclassValue) MonitorInterface%)
 
+(define (MonitorInterface.jinit_0 this)
+  (void))
 (define (MonitorInterface.jnew_0)
   (define this (new MonitorInterface% [jclass "MonitorInterface"]))
+  (MonitorInterface.jinit_0 this)
   this)
 
 

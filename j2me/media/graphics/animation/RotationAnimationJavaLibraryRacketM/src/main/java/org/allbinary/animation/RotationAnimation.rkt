@@ -22,6 +22,8 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../org/allbinary/math/FrameUtil.rkt" (FrameUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimation.rkt"))
+(provide (all-from-out "./RotationAnimationInterface.rkt"))
 
 (define RotationAnimation%
   (class IndexedAnimation%
@@ -91,8 +93,8 @@
         (jreturn (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 "circularIndexUtil: ") jm_append_1 (send (get-field f_circularIndexUtil this) jm_toString_0)) jm_append_1 "angleInfo: ") jm_append_1 (send (get-field f_angleInfo this) jm_toString_0)) jm_toString_0)))))))
 (define (RotationAnimation.jclassValue) RotationAnimation%)
 
-(define (RotationAnimation.jnew_3 _angleInfo _circularIndexUtil _animationBehavior)
-  (define this (new RotationAnimation% [jclass "RotationAnimation"]))
+(define (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
     (set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
     
@@ -101,7 +103,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_angleInfo this _angleInfo)
-        (set-field! f_circularIndexUtil this _circularIndexUtil)))
+        (set-field! f_circularIndexUtil this _circularIndexUtil))))
+(define (RotationAnimation.jnew_3 _angleInfo _circularIndexUtil _animationBehavior)
+  (define this (new RotationAnimation% [jclass "RotationAnimation"]))
+  (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
   this)
 
 

@@ -38,8 +38,11 @@
   GameKeyUtil.jcell_instance)
 (define (GameKeyUtil.jsetstatic_instance value) (set! GameKeyUtil.jcell_instance value))
 
+(define (GameKeyUtil.jinit_0 this)
+  (void))
 (define (GameKeyUtil.jnew_0)
   (define this (new GameKeyUtil% [jclass "GameKeyUtil"]))
+  (GameKeyUtil.jinit_0 this)
   this)
 
 (define (GameKeyUtil.jm_getInstance_0)

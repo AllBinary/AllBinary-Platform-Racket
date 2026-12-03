@@ -22,18 +22,22 @@
 (lazy-require ["../../../../../org/allbinary/game/combat/damage/ExplosionResources.rkt" (ExplosionResources.jm_getInstance_0)])
 (lazy-require ["./CollidableWeaponBehavior.rkt" (CollidableWeaponBehavior.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./WeaponLayer.rkt"))
 
 (define SimpleWeaponLayer%
   (class WeaponLayer%
     (super-new)))
 (define (SimpleWeaponLayer.jclassValue) SimpleWeaponLayer%)
 
-(define (SimpleWeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
-  (define this (new SimpleWeaponLayer% [jclass "SimpleWeaponLayer"]))
+(define (SimpleWeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setCollidableInferface_1 (CollidableWeaponBehavior.jnew_1 #t))))
+        (send this jm_setCollidableInferface_1 (CollidableWeaponBehavior.jnew_1 #t)))))
+(define (SimpleWeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (define this (new SimpleWeaponLayer% [jclass "SimpleWeaponLayer"]))
+  (SimpleWeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   this)
 
 (define (SimpleWeaponLayer.jm_createDestroyed_0)

@@ -62,7 +62,7 @@
         (when (JR.null? _byteArray)
             (begin
             (jreturn _stringList)))
-        (set! _size (vector-length _byteArray))
+        (set! _size (JR.length _byteArray))
         (set! _index 0)
         (set! _startIndex 0)
         (set! _returnLine 0)
@@ -87,7 +87,7 @@
     (let ([_stringMaker JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _stringMaker (StringMaker.jnew_0))
-        (set! _size (vector-length _stringArray))
+        (set! _size (JR.length _stringArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -103,14 +103,17 @@
   SimpleFileUtil.jcell_instance)
 (define (SimpleFileUtil.jsetstatic_instance value) (set! SimpleFileUtil.jcell_instance value))
 
-(define (SimpleFileUtil.jnew_0)
-  (define this (new SimpleFileUtil% [jclass "SimpleFileUtil"]))
+(define (SimpleFileUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_NULL_WRITER this (SimpleFileUtil.jm_nullWriter_0))
     (set-field! f_NULL_READER this (SimpleFileUtil.jm_nullReader_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
     (set-field! f_streamUtil this (StreamUtil.jm_getInstance_0))
+  (void))
+(define (SimpleFileUtil.jnew_0)
+  (define this (new SimpleFileUtil% [jclass "SimpleFileUtil"]))
+  (SimpleFileUtil.jinit_0 this)
   this)
 
 (define (SimpleFileUtil.jm_getInstance_0)

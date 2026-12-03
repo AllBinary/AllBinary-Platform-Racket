@@ -56,12 +56,11 @@
 
 (define WeakCrypt.jcell_KEYMAX 'jnone)
 (define (WeakCrypt.jstatic_KEYMAX)
-  (when (eq? WeakCrypt.jcell_KEYMAX 'jnone) (set! WeakCrypt.jcell_KEYMAX (vector-length (WeakCrypt.jstatic_keys))))
+  (when (eq? WeakCrypt.jcell_KEYMAX 'jnone) (set! WeakCrypt.jcell_KEYMAX (JR.length (WeakCrypt.jstatic_keys))))
   WeakCrypt.jcell_KEYMAX)
 (define (WeakCrypt.jsetstatic_KEYMAX value) (set! WeakCrypt.jcell_KEYMAX value))
 
-(define (WeakCrypt.jnew_1 _key)
-  (define this (new WeakCrypt% [jclass "WeakCrypt"]))
+(define (WeakCrypt.jinit_1 this _key)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_abCrypt this (AbCrypt.jnew_1 (get-field f_DES (KeySpecFactory.jm_getInstance_0))))
     (let ([_commonStrings JR.null])
@@ -69,7 +68,10 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this "SuperCrypt(key)" _e))])
-            (send (get-field f_abCrypt this) jm_init_1 (vector-ref (WeakCrypt.jstatic_keys) _key)))))
+            (send (get-field f_abCrypt this) jm_init_1 (vector-ref (WeakCrypt.jstatic_keys) _key))))))
+(define (WeakCrypt.jnew_1 _key)
+  (define this (new WeakCrypt% [jclass "WeakCrypt"]))
+  (WeakCrypt.jinit_1 this _key)
   this)
 
 

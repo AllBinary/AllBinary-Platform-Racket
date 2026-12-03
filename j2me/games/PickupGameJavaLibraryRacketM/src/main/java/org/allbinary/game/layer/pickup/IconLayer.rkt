@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/view/ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/AllBinaryLayer.rkt"))
 
 (define IconLayer%
   (class AllBinaryLayer%
@@ -48,13 +49,16 @@
   IconLayer.jcell_NULL_ICON_LAYER)
 (define (IconLayer.jsetstatic_NULL_ICON_LAYER value) (set! IconLayer.jcell_NULL_ICON_LAYER value))
 
-(define (IconLayer.jnew_3 _animationInterface _width _height)
-  (define this (new IconLayer% [jclass "IconLayer"]))
+(define (IconLayer.jinit_3 this _animationInterface _width _height)
+  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) _width _height) (ViewPosition.jm_getInstanceD_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_animationInterface this _animationInterface)))
+        (set-field! f_animationInterface this _animationInterface))))
+(define (IconLayer.jnew_3 _animationInterface _width _height)
+  (define this (new IconLayer% [jclass "IconLayer"]))
+  (IconLayer.jinit_3 this _animationInterface _width _height)
   this)
 
 

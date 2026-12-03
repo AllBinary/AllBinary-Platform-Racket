@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameCanvasRunnableInterface.rkt"))
 
 (define NullGameCanvasRunnable%
   (class JObject%
@@ -114,9 +115,12 @@
   NullGameCanvasRunnable.jcell_NULL_GAME_CANVAS_RUNNABLE)
 (define (NullGameCanvasRunnable.jsetstatic_NULL_GAME_CANVAS_RUNNABLE value) (set! NullGameCanvasRunnable.jcell_NULL_GAME_CANVAS_RUNNABLE value))
 
+(define (NullGameCanvasRunnable.jinit_0 this)
+    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+  (void))
 (define (NullGameCanvasRunnable.jnew_0)
   (define this (new NullGameCanvasRunnable% [jclass "NullGameCanvasRunnable"]))
-    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+  (NullGameCanvasRunnable.jinit_0 this)
   this)
 
 

@@ -60,8 +60,11 @@
   AnalogInputBuilder.jcell_instance)
 (define (AnalogInputBuilder.jsetstatic_instance value) (set! AnalogInputBuilder.jcell_instance value))
 
+(define (AnalogInputBuilder.jinit_0 this)
+  (void))
 (define (AnalogInputBuilder.jnew_0)
   (define this (new AnalogInputBuilder% [jclass "AnalogInputBuilder"]))
+  (AnalogInputBuilder.jinit_0 this)
   this)
 
 (define (AnalogInputBuilder.jm_getInstance_0)

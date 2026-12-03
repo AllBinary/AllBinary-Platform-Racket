@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
 
 (define ImageAnimation%
   (class IndexedAnimation%
@@ -73,14 +74,17 @@
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (ImageAnimation.jclassValue) ImageAnimation%)
 
-(define (ImageAnimation.jnew_2 _image _animationBehavior)
-  (define this (new ImageAnimation% [jclass "ImageAnimation"]))
+(define (ImageAnimation.jinit_2 this _image _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_image this _image)))
+        (set-field! f_image this _image))))
+(define (ImageAnimation.jnew_2 _image _animationBehavior)
+  (define this (new ImageAnimation% [jclass "ImageAnimation"]))
+  (ImageAnimation.jinit_2 this _image _animationBehavior)
   this)
 
 

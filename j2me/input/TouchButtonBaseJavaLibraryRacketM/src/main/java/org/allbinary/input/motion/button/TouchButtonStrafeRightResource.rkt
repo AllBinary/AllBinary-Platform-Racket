@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./TouchButtonResource.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResource.rkt"))
 
 (define TouchButtonStrafeRightResource%
   (class TouchButtonResource%
@@ -30,11 +31,14 @@
   TouchButtonStrafeRightResource.jcell_instance)
 (define (TouchButtonStrafeRightResource.jsetstatic_instance value) (set! TouchButtonStrafeRightResource.jcell_instance value))
 
-(define (TouchButtonStrafeRightResource.jnew_0)
-  (define this (new TouchButtonStrafeRightResource% [jclass "TouchButtonStrafeRightResource"]))
+(define (TouchButtonStrafeRightResource.jinit_0 this)
+  (TouchButtonResource.jinit_2 this "/touch_button_strafe_right_arrow_64_by_64.png" "/touch_button_strafe_right_arrow_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonStrafeRightResource.jnew_0)
+  (define this (new TouchButtonStrafeRightResource% [jclass "TouchButtonStrafeRightResource"]))
+  (TouchButtonStrafeRightResource.jinit_0 this)
   this)
 
 (define (TouchButtonStrafeRightResource.jm_getInstance_0)

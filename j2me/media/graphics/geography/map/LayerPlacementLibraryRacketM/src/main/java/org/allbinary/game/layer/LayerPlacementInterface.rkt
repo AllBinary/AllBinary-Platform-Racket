@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (LayerPlacementInterface.jclassValue) LayerPlacementInterface%)
 
+(define (LayerPlacementInterface.jinit_0 this)
+  (void))
 (define (LayerPlacementInterface.jnew_0)
   (define this (new LayerPlacementInterface% [jclass "LayerPlacementInterface"]))
+  (LayerPlacementInterface.jinit_0 this)
   this)
 
 

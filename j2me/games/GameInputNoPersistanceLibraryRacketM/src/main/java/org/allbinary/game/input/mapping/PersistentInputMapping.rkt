@@ -136,8 +136,7 @@
   PersistentInputMapping.jcell_instance)
 (define (PersistentInputMapping.jsetstatic_instance value) (set! PersistentInputMapping.jcell_instance value))
 
-(define (PersistentInputMapping.jnew_1 _name)
-  (define this (new PersistentInputMapping% [jclass "PersistentInputMapping"]))
+(define (PersistentInputMapping.jinit_1 this _name)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
@@ -147,7 +146,10 @@
     (set-field! f_inputMappingEvent this (InputMappingEvent.jnew_1 this))
     (let ()
       (let/ec jreturn
-        (set-field! f_inputPersistance this (InputPersistance.jnew_1 _name))))
+        (set-field! f_inputPersistance this (InputPersistance.jnew_1 _name)))))
+(define (PersistentInputMapping.jnew_1 _name)
+  (define this (new PersistentInputMapping% [jclass "PersistentInputMapping"]))
+  (PersistentInputMapping.jinit_1 this _name)
   this)
 
 (define (PersistentInputMapping.jm_getNullInstance_0)

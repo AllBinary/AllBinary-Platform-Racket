@@ -74,8 +74,11 @@
       (raise (JR.newException "AbstractMethodError" "toURI")))))
 (define (AbFileInterface.jclassValue) AbFileInterface%)
 
+(define (AbFileInterface.jinit_0 this)
+  (void))
 (define (AbFileInterface.jnew_0)
   (define this (new AbFileInterface% [jclass "AbFileInterface"]))
+  (AbFileInterface.jinit_0 this)
   this)
 
 

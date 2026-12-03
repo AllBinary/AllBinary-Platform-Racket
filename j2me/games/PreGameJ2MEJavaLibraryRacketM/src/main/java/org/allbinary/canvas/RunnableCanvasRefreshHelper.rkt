@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Processor.rkt"))
 
 (define RunnableCanvasRefreshHelper%
   (class Processor%
@@ -29,12 +30,15 @@
         (send (get-field f_runnableCanvas this) jm_repaint_0))))))
 (define (RunnableCanvasRefreshHelper.jclassValue) RunnableCanvasRefreshHelper%)
 
-(define (RunnableCanvasRefreshHelper.jnew_1 _runnableCanvas)
-  (define this (new RunnableCanvasRefreshHelper% [jclass "RunnableCanvasRefreshHelper"]))
+(define (RunnableCanvasRefreshHelper.jinit_1 this _runnableCanvas)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_runnableCanvas this _runnableCanvas)))
+        (set-field! f_runnableCanvas this _runnableCanvas))))
+(define (RunnableCanvasRefreshHelper.jnew_1 _runnableCanvas)
+  (define this (new RunnableCanvasRefreshHelper% [jclass "RunnableCanvasRefreshHelper"]))
+  (RunnableCanvasRefreshHelper.jinit_1 this _runnableCanvas)
   this)
 
 

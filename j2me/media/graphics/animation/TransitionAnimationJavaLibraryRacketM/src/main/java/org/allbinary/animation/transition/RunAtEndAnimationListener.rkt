@@ -19,6 +19,7 @@
   "../../../../java/lang/Runnable.rkt"
   "./AnimationListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationListenerInterface.rkt"))
 
 (define RunAtEndAnimationListener%
   (class JObject%
@@ -35,12 +36,14 @@
       (let/ec jreturn (void))))))
 (define (RunAtEndAnimationListener.jclassValue) RunAtEndAnimationListener%)
 
-(define (RunAtEndAnimationListener.jnew_1 _runnable)
-  (define this (new RunAtEndAnimationListener% [jclass "RunAtEndAnimationListener"]))
+(define (RunAtEndAnimationListener.jinit_1 this _runnable)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_runnable this _runnable)))
+        (set-field! f_runnable this _runnable))))
+(define (RunAtEndAnimationListener.jnew_1 _runnable)
+  (define this (new RunAtEndAnimationListener% [jclass "RunAtEndAnimationListener"]))
+  (RunAtEndAnimationListener.jinit_1 this _runnable)
   this)
 
 

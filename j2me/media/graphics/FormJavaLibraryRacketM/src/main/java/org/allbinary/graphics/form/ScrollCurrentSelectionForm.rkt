@@ -30,6 +30,8 @@
 (lazy-require ["./TempHorizontalFormProcessor.rkt" (TempHorizontalFormProcessor.jnew_1)])
 (lazy-require ["./TempHorizontalItemIndexDx.rkt" (TempHorizontalItemIndexDx.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ScrollSelectionForm.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define ScrollCurrentSelectionForm%
   (class ScrollSelectionForm%
@@ -72,7 +74,7 @@
     (define/public (jm_processTempHorizontalForm_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this (JR.i32 (+ (JR.i32 (- (get-field f_x this) 30)) (arithmetic-shift (send (get-field f_rectangle this) jm_getWidth_0) (- (bitwise-and 1 31))))))
+        (set-field! f_dx this (JR.i32 (+ (JR.i32 (- (get-field f_x this) 30)) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))))
         (set-field! f_dy this (get-field f_y this)))))
     (define/public (jm_processHorizontalForm_0)
     (let ([_size JR.null][_totalWidth JR.null][_item JR.null][_index JR.null][_maxTitleHeight JR.null])
@@ -87,8 +89,8 @@
             (set! _item (send this jm_get_1 _index))
             (set! _totalWidth (JR.i32 (+ _totalWidth (JR.i32 (+ (send _item jm_getMinimumWidth_0) (get-field f_border this)))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_dx this (JR.i32 (- (JR.i32 (+ (get-field f_x this) (arithmetic-shift (send (get-field f_rectangle this) jm_getWidth_0) (- (bitwise-and 1 31))))) (arithmetic-shift _totalWidth (- (bitwise-and 1 31))))))
-        (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (arithmetic-shift (send (get-field f_rectangle this) jm_getHeight_0) (- (bitwise-and 1 31))))))
+        (set-field! f_dx this (JR.i32 (- (JR.i32 (+ (get-field f_x this) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))) (arithmetic-shift _totalWidth (- (bitwise-and 1 31))))))
+        (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))))
         (when (get-field f_moveForSmallScreen this)
             (begin
             (set! _maxTitleHeight 175)
@@ -111,10 +113,10 @@
                 (set-field! f_maxWidth this (send _item2 jm_getMinimumWidth_0))))
             (set! _totalHeight (JR.i32 (+ _totalHeight (JR.i32 (+ (send _item2 jm_getMinimumHeight_0) (get-field f_border this)))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_dx this (JR.idiv (JR.i32 (- (send (get-field f_rectangle this) jm_getWidth_0) (get-field f_maxWidth this))) 2))
+        (set-field! f_dx this (JR.idiv (JR.i32 (- (JR.className (get-field f_rectangle this)) (get-field f_maxWidth this))) 2))
         (if (> (send this jm_size_0) 0)
             (begin
-            (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (JR.idiv (JR.i32 (- (send (get-field f_rectangle this) jm_getHeight_0) _totalHeight)) 2))))
+            (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (JR.idiv (JR.i32 (- (JR.className (get-field f_rectangle this)) _totalHeight)) 2))))
             (when (get-field f_moveForSmallScreen this)
                 (begin
                 (set! _maxTitleHeight 175)
@@ -186,8 +188,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (ScrollCurrentSelectionForm.jclassValue) ScrollCurrentSelectionForm%)
 
-(define (ScrollCurrentSelectionForm.jnew_8 _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ScrollCurrentSelectionForm% [jclass "ScrollCurrentSelectionForm"]))
+(define (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
     
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
@@ -199,7 +201,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_moveForSmallScreen this _moveForSmallScreen)))
+        (set-field! f_moveForSmallScreen this _moveForSmallScreen))))
+(define (ScrollCurrentSelectionForm.jnew_8 _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ScrollCurrentSelectionForm% [jclass "ScrollCurrentSelectionForm"]))
+  (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

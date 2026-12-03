@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (RatioProcessor.jclassValue) RatioProcessor%)
 
+(define (RatioProcessor.jinit_0 this)
+  (void))
 (define (RatioProcessor.jnew_0)
   (define this (new RatioProcessor% [jclass "RatioProcessor"]))
+  (RatioProcessor.jinit_0 this)
   this)
 
 

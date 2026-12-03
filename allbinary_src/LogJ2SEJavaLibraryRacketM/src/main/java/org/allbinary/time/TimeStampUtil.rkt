@@ -40,11 +40,13 @@
   TimeStampUtil.jcell_instance)
 (define (TimeStampUtil.jsetstatic_instance value) (set! TimeStampUtil.jcell_instance value))
 
-(define (TimeStampUtil.jnew_0)
-  (define this (new TimeStampUtil% [jclass "TimeStampUtil"]))
+(define (TimeStampUtil.jinit_0 this)
     (set-field! f_simpleDataFormat this (SimpleDateFormat.jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (TimeStampUtil.jnew_0)
+  (define this (new TimeStampUtil% [jclass "TimeStampUtil"]))
+  (TimeStampUtil.jinit_0 this)
   this)
 
 (define (TimeStampUtil.jm_getInstance_0)

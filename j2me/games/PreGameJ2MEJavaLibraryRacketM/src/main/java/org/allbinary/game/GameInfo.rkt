@@ -141,8 +141,7 @@
   GameInfo.jcell_LEVEL_NAME)
 (define (GameInfo.jsetstatic_LEVEL_NAME value) (set! GameInfo.jcell_LEVEL_NAME value))
 
-(define (GameInfo.jnew_5 _gameType _gameMode _playerType _highestLevel _currentLevel)
-  (define this (new GameInfo% [jclass "GameInfo"]))
+(define (GameInfo.jinit_5 this _gameType _gameMode _playerType _highestLevel _currentLevel)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_gameInfoData this (GameInfoData.jm_getInstance_0))
     
@@ -159,7 +158,10 @@
         (set-field! f_gameMode this _gameMode)
         (send this jm_setHighestLevel_1 _highestLevel)
         (set-field! f_currentLevel this _currentLevel)
-        (set-field! f_playerType this _playerType)))
+        (set-field! f_playerType this _playerType))))
+(define (GameInfo.jnew_5 _gameType _gameMode _playerType _highestLevel _currentLevel)
+  (define this (new GameInfo% [jclass "GameInfo"]))
+  (GameInfo.jinit_5 this _gameType _gameMode _playerType _highestLevel _currentLevel)
   this)
 
 

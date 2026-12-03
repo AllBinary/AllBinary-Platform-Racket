@@ -34,12 +34,15 @@
   LicenseLoadingTypeFactory.jcell_instance)
 (define (LicenseLoadingTypeFactory.jsetstatic_instance value) (set! LicenseLoadingTypeFactory.jcell_instance value))
 
-(define (LicenseLoadingTypeFactory.jnew_0)
-  (define this (new LicenseLoadingTypeFactory% [jclass "LicenseLoadingTypeFactory"]))
+(define (LicenseLoadingTypeFactory.jinit_0 this)
     (set-field! f_INITIAL_LOADING this (LicenseLoadingType.jnew_1 "Initial Loading"))
     (set-field! f_GAME_START this (LicenseLoadingType.jnew_1 "Game Start"))
     (set-field! f_LOGIN this (LicenseLoadingType.jnew_1 "Login"))
     (set-field! f_OTHER this (LicenseLoadingType.jnew_1 "Other/Usually The First Non Demo Level"))
+  (void))
+(define (LicenseLoadingTypeFactory.jnew_0)
+  (define this (new LicenseLoadingTypeFactory% [jclass "LicenseLoadingTypeFactory"]))
+  (LicenseLoadingTypeFactory.jinit_0 this)
   this)
 
 (define (LicenseLoadingTypeFactory.jm_getIntance_0)

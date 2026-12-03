@@ -21,6 +21,7 @@
 (lazy-require ["../../../org/allbinary/layer/event/LayerManagerEventHandler.rkt" (LayerManagerEventHandler.jm_getInstance_0)])
 (lazy-require ["./LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./LayerManager.rkt"))
 
 (define AllBinaryLayerManager%
   (class LayerManager%
@@ -40,7 +41,7 @@
     (define/public (jm_log_0)
     (let ([_size JR.null][_layerProcessorInterface JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -68,7 +69,7 @@
         (send (get-field f_layerManagerEventHandler this) jm_fireEvent_1 (get-field f_createLayerManagerEvent this))
         (set! _layerProcessorInterface JR.null)
         (begin
-            (set! _index (vector-length (get-field f_basicLayerProcessorArray this)))
+            (set! _index (JR.length (get-field f_basicLayerProcessorArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
@@ -82,7 +83,7 @@
         (send (get-field f_layerManagerEventHandler this) jm_fireDeleteEvent_1 (get-field f_deleteLayerManagerEvent this))
         (set! _layerProcessorInterface JR.null)
         (begin
-            (set! _index (vector-length (get-field f_basicLayerProcessorArray this)))
+            (set! _index (JR.length (get-field f_basicLayerProcessorArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
@@ -92,7 +93,7 @@
     (let ([_layerProcessorInterface JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerProcessorInterface JR.null)
-        (set! _size (vector-length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -104,7 +105,7 @@
     (let ([_layerProcessorInterface JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerProcessorInterface JR.null)
-        (set! _size (vector-length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -115,15 +116,18 @@
         (super jm_cleanup_0))))))
 (define (AllBinaryLayerManager.jclassValue) AllBinaryLayerManager%)
 
-(define (AllBinaryLayerManager.jnew_0)
-  (define this (new AllBinaryLayerManager% [jclass "AllBinaryLayerManager"]))
+(define (AllBinaryLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
     (set-field! f_createLayerManagerEvent this (LayerManagerEvent.jnew_2 this (get-field f_CREATE (get-field f_layerManagerEventHandler this))))
     (set-field! f_deleteLayerManagerEvent this (LayerManagerEvent.jnew_2 this (get-field f_DELETE (get-field f_layerManagerEventHandler this))))
     (set-field! f_basicLayerProcessorArray this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AllBinaryLayerManager.jnew_0)
+  (define this (new AllBinaryLayerManager% [jclass "AllBinaryLayerManager"]))
+  (AllBinaryLayerManager.jinit_0 this)
   this)
 
 

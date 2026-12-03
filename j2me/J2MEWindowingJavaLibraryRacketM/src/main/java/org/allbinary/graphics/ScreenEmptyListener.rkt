@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ScreenListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ScreenListenerInterface.rkt"))
 
 (define ScreenEmptyListener%
   (class JObject%
@@ -30,8 +31,11 @@
       (let/ec jreturn (void))))))
 (define (ScreenEmptyListener.jclassValue) ScreenEmptyListener%)
 
+(define (ScreenEmptyListener.jinit_0 this)
+  (void))
 (define (ScreenEmptyListener.jnew_0)
   (define this (new ScreenEmptyListener% [jclass "ScreenEmptyListener"]))
+  (ScreenEmptyListener.jinit_0 this)
   this)
 
 

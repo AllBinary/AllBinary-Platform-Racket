@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./PriorityRunnable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PriorityRunnable.rkt"))
 
 (define NullPriorityRunnable%
   (class JObject%
@@ -38,8 +39,11 @@
       (let/ec jreturn (void))))))
 (define (NullPriorityRunnable.jclassValue) NullPriorityRunnable%)
 
+(define (NullPriorityRunnable.jinit_0 this)
+  (void))
 (define (NullPriorityRunnable.jnew_0)
   (define this (new NullPriorityRunnable% [jclass "NullPriorityRunnable"]))
+  (NullPriorityRunnable.jinit_0 this)
   this)
 
 

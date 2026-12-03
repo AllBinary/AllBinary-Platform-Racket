@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/init/Init.rkt"))
 
 (define KeyFactoryInitializer%
   (class Init%
@@ -32,9 +33,13 @@
         (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_initWithRange_2 #x2D0 6))))))
 (define (KeyFactoryInitializer.jclassValue) KeyFactoryInitializer%)
 
+(define (KeyFactoryInitializer.jinit_0 this)
+  (Init.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (KeyFactoryInitializer.jnew_0)
   (define this (new KeyFactoryInitializer% [jclass "KeyFactoryInitializer"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (KeyFactoryInitializer.jinit_0 this)
   this)
 
 

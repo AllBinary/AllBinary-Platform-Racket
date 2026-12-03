@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./LurchRotationAI.rkt" (LurchRotationAI.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define LurchRotationAIFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (LurchRotationAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (LurchRotationAIFactory.jclassValue) LurchRotationAIFactory%)
 
+(define (LurchRotationAIFactory.jinit_0 this)
+  (void))
 (define (LurchRotationAIFactory.jnew_0)
   (define this (new LurchRotationAIFactory% [jclass "LurchRotationAIFactory"]))
+  (LurchRotationAIFactory.jinit_0 this)
   this)
 
 

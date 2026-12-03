@@ -30,8 +30,11 @@
   URLGLOBALS.jcell_urlGlobalsInterface)
 (define (URLGLOBALS.jsetstatic_urlGlobalsInterface value) (set! URLGLOBALS.jcell_urlGlobalsInterface value))
 
+(define (URLGLOBALS.jinit_0 this)
+  (void))
 (define (URLGLOBALS.jnew_0)
   (define this (new URLGLOBALS% [jclass "URLGLOBALS"]))
+  (URLGLOBALS.jinit_0 this)
   this)
 
 (define (URLGLOBALS.jm_init_1 _urlGlobalsInterface)

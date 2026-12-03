@@ -18,8 +18,11 @@
   OpenGLESNullGraphicsFactory.jcell_instance)
 (define (OpenGLESNullGraphicsFactory.jsetstatic_instance value) (set! OpenGLESNullGraphicsFactory.jcell_instance value))
 
+(define (OpenGLESNullGraphicsFactory.jinit_0 this)
+  (void))
 (define (OpenGLESNullGraphicsFactory.jnew_0)
   (define this (new OpenGLESNullGraphicsFactory% [jclass "OpenGLESNullGraphicsFactory"]))
+  (OpenGLESNullGraphicsFactory.jinit_0 this)
   this)
 
 (define (OpenGLESNullGraphicsFactory.jm_getInstance_0)

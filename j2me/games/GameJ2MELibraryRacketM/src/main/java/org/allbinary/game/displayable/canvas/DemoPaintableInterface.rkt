@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "showGamePaintable")))))
 (define (DemoPaintableInterface.jclassValue) DemoPaintableInterface%)
 
+(define (DemoPaintableInterface.jinit_0 this)
+  (void))
 (define (DemoPaintableInterface.jnew_0)
   (define this (new DemoPaintableInterface% [jclass "DemoPaintableInterface"]))
+  (DemoPaintableInterface.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
 (define ErrorSound%
   (class CompositeSound%
@@ -30,11 +31,14 @@
   ErrorSound.jcell_soundInterface)
 (define (ErrorSound.jsetstatic_soundInterface value) (set! ErrorSound.jcell_soundInterface value))
 
-(define (ErrorSound.jnew_0)
-  (define this (new ErrorSound% [jclass "ErrorSound"]))
+(define (ErrorSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/error.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ErrorSound.jnew_0)
+  (define this (new ErrorSound% [jclass "ErrorSound"]))
+  (ErrorSound.jinit_0 this)
   this)
 
 (define (ErrorSound.jm_getInstance_0)

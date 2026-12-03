@@ -38,8 +38,11 @@
   BaseSecretComposite.jcell_NULL_SECRET_COMPOSITE)
 (define (BaseSecretComposite.jsetstatic_NULL_SECRET_COMPOSITE value) (set! BaseSecretComposite.jcell_NULL_SECRET_COMPOSITE value))
 
+(define (BaseSecretComposite.jinit_0 this)
+  (void))
 (define (BaseSecretComposite.jnew_0)
   (define this (new BaseSecretComposite% [jclass "BaseSecretComposite"]))
+  (BaseSecretComposite.jinit_0 this)
   this)
 
 

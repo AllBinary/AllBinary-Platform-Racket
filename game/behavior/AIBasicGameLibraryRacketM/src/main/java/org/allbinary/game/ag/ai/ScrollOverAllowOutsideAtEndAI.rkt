@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define ScrollOverAllowOutsideAtEndAI%
   (class BasicAI%
@@ -46,11 +47,14 @@
             (send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (+ (send _displayInfo jm_getLastHeight_0) _height)) (send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverAllowOutsideAtEndAI.jclassValue) ScrollOverAllowOutsideAtEndAI%)
 
-(define (ScrollOverAllowOutsideAtEndAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new ScrollOverAllowOutsideAtEndAI% [jclass "ScrollOverAllowOutsideAtEndAI"]))
+(define (ScrollOverAllowOutsideAtEndAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ScrollOverAllowOutsideAtEndAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new ScrollOverAllowOutsideAtEndAI% [jclass "ScrollOverAllowOutsideAtEndAI"]))
+  (ScrollOverAllowOutsideAtEndAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

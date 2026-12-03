@@ -41,8 +41,11 @@
   J2SEMath.jcell_instance)
 (define (J2SEMath.jsetstatic_instance value) (set! J2SEMath.jcell_instance value))
 
+(define (J2SEMath.jinit_0 this)
+  (void))
 (define (J2SEMath.jnew_0)
   (define this (new J2SEMath% [jclass "J2SEMath"]))
+  (J2SEMath.jinit_0 this)
   this)
 
 (define (J2SEMath.jm_getInstance_0)

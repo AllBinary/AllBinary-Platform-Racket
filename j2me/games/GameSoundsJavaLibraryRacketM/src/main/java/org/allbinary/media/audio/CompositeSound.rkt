@@ -20,6 +20,7 @@
 (lazy-require ["./PlayerComposite.rkt" (PlayerComposite.jnew_2)])
 (lazy-require ["./AllBinaryMediaManager.rkt" (AllBinaryMediaManager.jm_createPlayer_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./Sound.rkt"))
 
 (define CompositeSound%
   (class Sound%
@@ -30,11 +31,14 @@
         (send this jm_setPlayerP_1 (PlayerComposite.jnew_2 (AllBinaryMediaManager.jm_createPlayer_1 (send this jm_getResource_0)) 570)))))))
 (define (CompositeSound.jclassValue) CompositeSound%)
 
-(define (CompositeSound.jnew_1 _resource)
-  (define this (new CompositeSound% [jclass "CompositeSound"]))
+(define (CompositeSound.jinit_1 this _resource)
+  (Sound.jinit_1 this _resource)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CompositeSound.jnew_1 _resource)
+  (define this (new CompositeSound% [jclass "CompositeSound"]))
+  (CompositeSound.jinit_1 this _resource)
   this)
 
 

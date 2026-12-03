@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onInput")))))
 (define (GameInputProcessorInterface.jclassValue) GameInputProcessorInterface%)
 
+(define (GameInputProcessorInterface.jinit_0 this)
+  (void))
 (define (GameInputProcessorInterface.jnew_0)
   (define this (new GameInputProcessorInterface% [jclass "GameInputProcessorInterface"]))
+  (GameInputProcessorInterface.jinit_0 this)
   this)
 
 

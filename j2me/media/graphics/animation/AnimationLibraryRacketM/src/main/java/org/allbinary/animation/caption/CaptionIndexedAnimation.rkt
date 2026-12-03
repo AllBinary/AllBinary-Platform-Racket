@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
 
 (define CaptionIndexedAnimation%
   (class IndexedAnimation%
@@ -89,8 +90,8 @@
         (send (get-field f_movieIndexedAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (get-field f_captionDx this))) (get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (get-field f_captionDy this))) (get-field f_dy this))) _z))))))
 (define (CaptionIndexedAnimation.jclassValue) CaptionIndexedAnimation%)
 
-(define (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
-  (define this (new CaptionIndexedAnimation% [jclass "CaptionIndexedAnimation"]))
+(define (CaptionIndexedAnimation.jinit_9 this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     
     
@@ -115,7 +116,10 @@
         (set! _timePerFrame (JR.idiv (get-field f_time this) (send this jm_getSize_0)))
         (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 _timePerFrame))
         (set-field! f_player this _player)
-        (send (get-field f_player this) jm_start_0)))
+        (send (get-field f_player this) jm_start_0))))
+(define (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
+  (define this (new CaptionIndexedAnimation% [jclass "CaptionIndexedAnimation"]))
+  (CaptionIndexedAnimation.jinit_9 this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
   this)
 
 

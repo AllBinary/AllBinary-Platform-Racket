@@ -24,6 +24,7 @@
 (lazy-require ["./DemoRunnable.rkt" (DemoRunnable.jnew_1)])
 (lazy-require ["./CreateGameRunnable.rkt" (CreateGameRunnable.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameMidlet.rkt"))
 
 (define DemoGameMidlet%
   (class GameMidlet%
@@ -84,11 +85,14 @@
         (jreturn #t))))))
 (define (DemoGameMidlet.jclassValue) DemoGameMidlet%)
 
-(define (DemoGameMidlet.jnew_1 _clientInformationFactory)
-  (define this (new DemoGameMidlet% [jclass "DemoGameMidlet"]))
+(define (DemoGameMidlet.jinit_1 this _clientInformationFactory)
+  (GameMidlet.jinit_1 this _clientInformationFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DemoGameMidlet.jnew_1 _clientInformationFactory)
+  (define this (new DemoGameMidlet% [jclass "DemoGameMidlet"]))
+  (DemoGameMidlet.jinit_1 this _clientInformationFactory)
   this)
 
 

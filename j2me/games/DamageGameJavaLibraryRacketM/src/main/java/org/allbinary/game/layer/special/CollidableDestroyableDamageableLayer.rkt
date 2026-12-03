@@ -34,6 +34,11 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/view/ViewPositionBase.rkt" (ViewPositionBase.jstatic_NULL_VIEW_POSITION)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/CollidableCompositeLayer.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/combat/destroy/DestroyableInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/combat/damage/DamageableInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/pickup/PickupCompositeInterface.rkt"))
+(provide (all-from-out "./SpecialGameInputInterface.rkt"))
 
 (define CollidableDestroyableDamageableLayer%
   (class CollidableCompositeLayer%
@@ -200,7 +205,7 @@
         (super jm_toStringAppend_1 _stringBuffer)
         (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
         (set! _groupInterfaceArray (send this jm_getGroupInterface_0))
-        (set! _size (vector-length _groupInterfaceArray))
+        (set! _size (JR.length _groupInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -245,8 +250,8 @@
   CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION)
 (define (CollidableDestroyableDamageableLayer.jsetstatic_READYFOREXPLOSION value) (set! CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION value))
 
-(define (CollidableDestroyableDamageableLayer.jnew_4 _groupInterface _name _layerInfo _viewPosition)
-  (define this (new CollidableDestroyableDamageableLayer% [jclass "CollidableDestroyableDamageableLayer"]))
+(define (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
+  (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition (CollidableNeverCollideBehaviorFactory.jm_getInstance_0))
     
     
     
@@ -266,7 +271,10 @@
         (set-field! f_initWidth this (send _layerInfo jm_getWidth_0))
         (set-field! f_initHeight this (send _layerInfo jm_getHeight_0))
         (set-field! f_groupInterface this _groupInterface)
-        (set-field! f_pickupBehavior this (PickupBehavior.jm_getNullInstance_0))))
+        (set-field! f_pickupBehavior this (PickupBehavior.jm_getNullInstance_0)))))
+(define (CollidableDestroyableDamageableLayer.jnew_4 _groupInterface _name _layerInfo _viewPosition)
+  (define this (new CollidableDestroyableDamageableLayer% [jclass "CollidableDestroyableDamageableLayer"]))
+  (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
   this)
 
 (define (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)

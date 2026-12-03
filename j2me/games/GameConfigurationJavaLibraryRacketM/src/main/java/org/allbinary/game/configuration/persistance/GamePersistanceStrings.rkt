@@ -33,12 +33,15 @@
   GamePersistanceStrings.jcell_instance)
 (define (GamePersistanceStrings.jsetstatic_instance value) (set! GamePersistanceStrings.jcell_instance value))
 
-(define (GamePersistanceStrings.jnew_0)
-  (define this (new GamePersistanceStrings% [jclass "GamePersistanceStrings"]))
+(define (GamePersistanceStrings.jinit_0 this)
     (set-field! f_SAVED_GAME_RECORD_ID this "_SG")
     (set-field! f_SAVED_GAME_CONFIGURATION_RECORD_ID this "_SGC")
     (set-field! f_DEFAULT_INPUT_MAPPING_RECORD_ID this "_DIM")
     (set-field! f_SAVED_INPUT_CONFIGURATION_RECORD_ID this "_SIC")
+  (void))
+(define (GamePersistanceStrings.jnew_0)
+  (define this (new GamePersistanceStrings% [jclass "GamePersistanceStrings"]))
+  (GamePersistanceStrings.jinit_0 this)
   this)
 
 (define (GamePersistanceStrings.jm_getInstance_0)

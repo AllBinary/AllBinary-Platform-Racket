@@ -26,8 +26,11 @@
     (super-new)))
 (define (MotionGestureReceiveInterfaceFactory.jclassValue) MotionGestureReceiveInterfaceFactory%)
 
+(define (MotionGestureReceiveInterfaceFactory.jinit_0 this)
+  (void))
 (define (MotionGestureReceiveInterfaceFactory.jnew_0)
   (define this (new MotionGestureReceiveInterfaceFactory% [jclass "MotionGestureReceiveInterfaceFactory"]))
+  (MotionGestureReceiveInterfaceFactory.jinit_0 this)
   this)
 
 (define (MotionGestureReceiveInterfaceFactory.jm_getInstance_0)

@@ -24,6 +24,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["./SystemProperties.rkt" (SystemProperties.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./OperatingSystemInterface.rkt"))
 
 (define GenericOperatingSystem%
   (class JObject%
@@ -86,8 +87,7 @@
         (jreturn (send _osBuffer jm_toString_0)))))))
 (define (GenericOperatingSystem.jclassValue) GenericOperatingSystem%)
 
-(define (GenericOperatingSystem.jnew_0)
-  (define this (new GenericOperatingSystem% [jclass "GenericOperatingSystem"]))
+(define (GenericOperatingSystem.jinit_0 this)
     
     
     
@@ -112,7 +112,10 @@
             (begin
             (set-field! f_osVersion this _EMPTY_STRING))
             (begin
-            (set-field! f_osVersion this (send _systemProperties jm_getVersion_0))))))
+            (set-field! f_osVersion this (send _systemProperties jm_getVersion_0)))))))
+(define (GenericOperatingSystem.jnew_0)
+  (define this (new GenericOperatingSystem% [jclass "GenericOperatingSystem"]))
+  (GenericOperatingSystem.jinit_0 this)
   this)
 
 

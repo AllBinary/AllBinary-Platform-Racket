@@ -27,6 +27,7 @@
 (lazy-require ["../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["./NullAnimationFactory.rkt" (NullAnimationFactory.jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/game/resource/FeaturedResourceFactory.rkt"))
 
 (define FeaturedAnimationInterfaceFactoryInterfaceFactory%
   (class FeaturedResourceFactory%
@@ -142,10 +143,13 @@
   FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE)
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jsetstatic_INSTANCE value) (set! FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE value))
 
+(define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
+  (FeaturedResourceFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew_0)
   (define this (new FeaturedAnimationInterfaceFactoryInterfaceFactory% [jclass "FeaturedAnimationInterfaceFactoryInterfaceFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   this)
 
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0)

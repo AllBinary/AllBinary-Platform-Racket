@@ -21,6 +21,7 @@
 (lazy-require ["./VectorRotationGenerator.rkt" (VectorRotationGenerator.jm_getInstance_0)])
 (lazy-require ["./VectorExplosionGenerator.rkt" (VectorExplosionGenerator.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define IndependentVectorExplosionRotationAnimationFactory%
   (class JObject%
@@ -46,8 +47,7 @@
         (jreturn (send (get-field f_vectorAnimationFactoryInterface this) jm_getInstance_2 _points (get-field f_basicColor this))))))))
 (define (IndependentVectorExplosionRotationAnimationFactory.jclassValue) IndependentVectorExplosionRotationAnimationFactory%)
 
-(define (IndependentVectorExplosionRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _vectorAnimationFactoryInterface)
-  (define this (new IndependentVectorExplosionRotationAnimationFactory% [jclass "IndependentVectorExplosionRotationAnimationFactory"]))
+(define (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
     (set-field! f_framePoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     
     
@@ -58,7 +58,10 @@
         (set-field! f_vectorInfo this _vectorInfo)
         (set-field! f_basicColor this _basicColor)
         (set-field! f_vectorAnimationFactoryInterface this _vectorAnimationFactoryInterface)
-        (send this jm_init_0)))
+        (send this jm_init_0))))
+(define (IndependentVectorExplosionRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _vectorAnimationFactoryInterface)
+  (define this (new IndependentVectorExplosionRotationAnimationFactory% [jclass "IndependentVectorExplosionRotationAnimationFactory"]))
+  (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
   this)
 
 

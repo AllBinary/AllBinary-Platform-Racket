@@ -38,10 +38,12 @@
   TimeStampUtil.jcell_instance)
 (define (TimeStampUtil.jsetstatic_instance value) (set! TimeStampUtil.jcell_instance value))
 
+(define (TimeStampUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TimeStampUtil.jnew_0)
   (define this (new TimeStampUtil% [jclass "TimeStampUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TimeStampUtil.jinit_0 this)
   this)
 
 (define (TimeStampUtil.jm_getInstance_0)

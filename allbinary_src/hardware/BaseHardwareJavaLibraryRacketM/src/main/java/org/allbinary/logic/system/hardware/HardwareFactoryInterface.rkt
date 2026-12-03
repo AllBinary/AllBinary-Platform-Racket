@@ -23,8 +23,11 @@
     (super-new)))
 (define (HardwareFactoryInterface.jclassValue) HardwareFactoryInterface%)
 
+(define (HardwareFactoryInterface.jinit_0 this)
+  (void))
 (define (HardwareFactoryInterface.jnew_0)
   (define this (new HardwareFactoryInterface% [jclass "HardwareFactoryInterface"]))
+  (HardwareFactoryInterface.jinit_0 this)
   this)
 
 

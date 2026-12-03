@@ -18,14 +18,19 @@
   "../../../allbinary_java.rkt"
   "./CenterStaticViewPositionFactory.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CenterStaticViewPositionFactory.rkt"))
 
 (define CenterViewPositionFactory%
   (class CenterStaticViewPositionFactory%
     (super-new)))
 (define (CenterViewPositionFactory.jclassValue) CenterViewPositionFactory%)
 
+(define (CenterViewPositionFactory.jinit_0 this)
+  (CenterStaticViewPositionFactory.jinit_0 this)
+  (void))
 (define (CenterViewPositionFactory.jnew_0)
   (define this (new CenterViewPositionFactory% [jclass "CenterViewPositionFactory"]))
+  (CenterViewPositionFactory.jinit_0 this)
   this)
 
 

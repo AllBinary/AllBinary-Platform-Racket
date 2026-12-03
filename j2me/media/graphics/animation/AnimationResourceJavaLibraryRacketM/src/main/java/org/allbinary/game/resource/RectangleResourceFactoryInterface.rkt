@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getRectangleArrayOfArrays")))))
 (define (RectangleResourceFactoryInterface.jclassValue) RectangleResourceFactoryInterface%)
 
+(define (RectangleResourceFactoryInterface.jinit_0 this)
+  (void))
 (define (RectangleResourceFactoryInterface.jnew_0)
   (define this (new RectangleResourceFactoryInterface% [jclass "RectangleResourceFactoryInterface"]))
+  (RectangleResourceFactoryInterface.jinit_0 this)
   this)
 
 

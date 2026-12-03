@@ -46,8 +46,7 @@
         (jreturn #t))))))
 (define (AdConfiguration.jclassValue) AdConfiguration%)
 
-(define (AdConfiguration.jnew_1 _advertIdArray)
-  (define this (new AdConfiguration% [jclass "AdConfiguration"]))
+(define (AdConfiguration.jinit_1 this _advertIdArray)
     
     
     
@@ -55,7 +54,10 @@
       (let/ec jreturn
         (set-field! f_INNERACTIVE this (vector-ref _advertIdArray 0))
         (set-field! f_ADMOB this (vector-ref _advertIdArray 1))
-        (set-field! f_LEADBOLT this (vector-ref _advertIdArray 2))))
+        (set-field! f_LEADBOLT this (vector-ref _advertIdArray 2)))))
+(define (AdConfiguration.jnew_1 _advertIdArray)
+  (define this (new AdConfiguration% [jclass "AdConfiguration"]))
+  (AdConfiguration.jinit_1 this _advertIdArray)
   this)
 
 

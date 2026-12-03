@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define HorizontalFormProcessor%
   (class Processor%
@@ -30,12 +31,15 @@
         (set-field! f_processor (get-field f_scrollCurrentSelectionForm this) (Processor.jm_getInstance_0)))))))
 (define (HorizontalFormProcessor.jclassValue) HorizontalFormProcessor%)
 
-(define (HorizontalFormProcessor.jnew_1 _scrollCurrentSelectionForm)
-  (define this (new HorizontalFormProcessor% [jclass "HorizontalFormProcessor"]))
+(define (HorizontalFormProcessor.jinit_1 this _scrollCurrentSelectionForm)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm)))
+        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
+(define (HorizontalFormProcessor.jnew_1 _scrollCurrentSelectionForm)
+  (define this (new HorizontalFormProcessor% [jclass "HorizontalFormProcessor"]))
+  (HorizontalFormProcessor.jinit_1 this _scrollCurrentSelectionForm)
   this)
 
 

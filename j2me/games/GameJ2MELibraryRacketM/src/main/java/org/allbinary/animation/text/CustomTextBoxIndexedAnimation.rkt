@@ -24,6 +24,10 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./TextChangeListener.rkt" (TextChangeListener.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/event/RawKeyEventListener.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
+(provide (all-from-out "./TextInterface.rkt"))
 
 (define CustomTextBoxIndexedAnimation%
   (class IndexedAnimation%
@@ -84,8 +88,8 @@
         (jreturn (super jm_getWidth_0)))))))
 (define (CustomTextBoxIndexedAnimation.jclassValue) CustomTextBoxIndexedAnimation%)
 
-(define (CustomTextBoxIndexedAnimation.jnew_1 _customTextBox)
-  (define this (new CustomTextBoxIndexedAnimation% [jclass "CustomTextBoxIndexedAnimation"]))
+(define (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
+  (IndexedAnimation.jinit_1 this (AnimationBehavior.jm_getInstance_0))
     
     (set-field! f_lastText this (get-field f_INIT_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_hasChanged this #t)
@@ -93,7 +97,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_customTextBox this _customTextBox)))
+        (set-field! f_customTextBox this _customTextBox))))
+(define (CustomTextBoxIndexedAnimation.jnew_1 _customTextBox)
+  (define this (new CustomTextBoxIndexedAnimation% [jclass "CustomTextBoxIndexedAnimation"]))
+  (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
   this)
 
 

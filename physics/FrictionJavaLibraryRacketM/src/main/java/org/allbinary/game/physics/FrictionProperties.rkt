@@ -29,10 +29,12 @@
         (JR.className (DragVelocityBehavior.jstatic_instance)))))))
 (define (FrictionProperties.jclassValue) FrictionProperties%)
 
+(define (FrictionProperties.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FrictionProperties.jnew_0)
   (define this (new FrictionProperties% [jclass "FrictionProperties"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FrictionProperties.jinit_0 this)
   this)
 
 

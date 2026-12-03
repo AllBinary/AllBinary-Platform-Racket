@@ -121,8 +121,7 @@
   Features.jcell_SINGLETON)
 (define (Features.jsetstatic_SINGLETON value) (set! Features.jcell_SINGLETON value))
 
-(define (Features.jnew_0)
-  (define this (new Features% [jclass "Features"]))
+(define (Features.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -131,7 +130,10 @@
       (let/ec jreturn
         (set-field! f_list this (BasicArrayListD.jnew_0))
         (set-field! f_defaultList this (BasicArrayListD.jnew_0))
-        (send this jm_init_0)))
+        (send this jm_init_0))))
+(define (Features.jnew_0)
+  (define this (new Features% [jclass "Features"]))
+  (Features.jinit_0 this)
   this)
 
 (define (Features.jm_getInstance_0)

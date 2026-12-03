@@ -86,8 +86,7 @@
   BasicTouchInputFactory.jcell_instance)
 (define (BasicTouchInputFactory.jsetstatic_instance value) (set! BasicTouchInputFactory.jcell_instance value))
 
-(define (BasicTouchInputFactory.jnew_0)
-  (define this (new BasicTouchInputFactory% [jclass "BasicTouchInputFactory"]))
+(define (BasicTouchInputFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_SPECIAL_BUTTON_SIX this (TouchButtonInput.jnew_2 (JR.i32 (- (get-field f_MAX (InputFactory.jm_getInstance_0)) 30)) "Button 6"))
     (set-field! f_SPECIAL_BUTTON_FIVE this (TouchButtonInput.jnew_2 (JR.i32 (- (get-field f_MAX (InputFactory.jm_getInstance_0)) 31)) "Button 5"))
@@ -102,6 +101,10 @@
     (set-field! f_NONE this (TouchButtonInput.jnew_2 (JR.i32 (- (get-field f_MAX (InputFactory.jm_getInstance_0)) 40)) "No Button"))
     (set-field! f_initialized this #f)
     (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
+(define (BasicTouchInputFactory.jnew_0)
+  (define this (new BasicTouchInputFactory% [jclass "BasicTouchInputFactory"]))
+  (BasicTouchInputFactory.jinit_0 this)
   this)
 
 (define (BasicTouchInputFactory.jm_getInstance_0)

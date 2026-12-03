@@ -33,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "isRunning")))))
 (define (DebugInterface.jclassValue) DebugInterface%)
 
+(define (DebugInterface.jinit_0 this)
+  (void))
 (define (DebugInterface.jnew_0)
   (define this (new DebugInterface% [jclass "DebugInterface"]))
+  (DebugInterface.jinit_0 this)
   this)
 
 

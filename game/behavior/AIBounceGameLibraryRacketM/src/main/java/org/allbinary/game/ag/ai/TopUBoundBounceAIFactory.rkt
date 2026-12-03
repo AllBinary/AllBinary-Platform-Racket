@@ -24,6 +24,7 @@
 (lazy-require ["./BoundBounceAI.rkt" (BoundBounceAI.jnew_4)])
 (lazy-require ["./ReverseVelocityBoundsVisitor.rkt" (ReverseVelocityBoundsVisitor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define TopUBoundBounceAIFactory%
   (class JObject%
@@ -42,8 +43,11 @@
         (jreturn (BoundBounceAI.jnew_4 _ownerLayerInterface _gameInput (TopULayerBounds.jnew_1 _rectangle) (ReverseVelocityBoundsVisitor.jnew_1 _ownerLayerInterface))))))))
 (define (TopUBoundBounceAIFactory.jclassValue) TopUBoundBounceAIFactory%)
 
+(define (TopUBoundBounceAIFactory.jinit_0 this)
+  (void))
 (define (TopUBoundBounceAIFactory.jnew_0)
   (define this (new TopUBoundBounceAIFactory% [jclass "TopUBoundBounceAIFactory"]))
+  (TopUBoundBounceAIFactory.jinit_0 this)
   this)
 
 

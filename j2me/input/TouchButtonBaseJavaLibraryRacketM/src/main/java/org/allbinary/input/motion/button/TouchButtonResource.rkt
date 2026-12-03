@@ -17,14 +17,16 @@
     (field [f_HINT JR.null])))
 (define (TouchButtonResource.jclassValue) TouchButtonResource%)
 
-(define (TouchButtonResource.jnew_2 _resource _hint)
-  (define this (new TouchButtonResource% [jclass "TouchButtonResource"]))
+(define (TouchButtonResource.jinit_2 this _resource _hint)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_RESOURCE this _resource)
-        (set-field! f_HINT this _hint)))
+        (set-field! f_HINT this _hint))))
+(define (TouchButtonResource.jnew_2 _resource _hint)
+  (define this (new TouchButtonResource% [jclass "TouchButtonResource"]))
+  (TouchButtonResource.jinit_2 this _resource _hint)
   this)
 
 

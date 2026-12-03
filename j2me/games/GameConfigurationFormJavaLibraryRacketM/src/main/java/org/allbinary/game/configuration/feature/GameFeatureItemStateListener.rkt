@@ -61,8 +61,7 @@
   GameFeatureItemStateListener.jcell_toggleList)
 (define (GameFeatureItemStateListener.jsetstatic_toggleList value) (set! GameFeatureItemStateListener.jcell_toggleList value))
 
-(define (GameFeatureItemStateListener.jnew_1 _gameOptionsForm)
-  (define this (new GameFeatureItemStateListener% [jclass "GameFeatureItemStateListener"]))
+(define (GameFeatureItemStateListener.jinit_1 this _gameOptionsForm)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ([_gameFeatureFactory JR.null])
@@ -76,7 +75,10 @@
         (GameFeatureItemStateListener.jm_add_1 (get-field f_GAME_INPUT_LAYER_PROCESSOR _gameFeatureFactory))
         (GameFeatureItemStateListener.jm_add_1 (get-field f_HEALTH_BARS _gameFeatureFactory))
         (GameFeatureItemStateListener.jm_add_1 (get-field f_SOUND _gameFeatureFactory))
-        (GameFeatureItemStateListener.jm_add_1 (get-field f_TICKABLE_LAYER_PROCESSOR _gameFeatureFactory))))
+        (GameFeatureItemStateListener.jm_add_1 (get-field f_TICKABLE_LAYER_PROCESSOR _gameFeatureFactory)))))
+(define (GameFeatureItemStateListener.jnew_1 _gameOptionsForm)
+  (define this (new GameFeatureItemStateListener% [jclass "GameFeatureItemStateListener"]))
+  (GameFeatureItemStateListener.jinit_1 this _gameOptionsForm)
   this)
 
 (define (GameFeatureItemStateListener.jm_add_1 _gameFeature)

@@ -45,11 +45,13 @@
   InGameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsMultiple)
 (define (InGameFeatureChoiceGroups.jsetstatic_gameFeatureChoiceGroupsMultiple value) (set! InGameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsMultiple value))
 
-(define (InGameFeatureChoiceGroups.jnew_0)
-  (define this (new InGameFeatureChoiceGroups% [jclass "InGameFeatureChoiceGroups"]))
+(define (InGameFeatureChoiceGroups.jinit_0 this)
     (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (InGameFeatureChoiceGroups.jnew_0)
+  (define this (new InGameFeatureChoiceGroups% [jclass "InGameFeatureChoiceGroups"]))
+  (InGameFeatureChoiceGroups.jinit_0 this)
   this)
 
 (define (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0)

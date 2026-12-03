@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "onPlatformAnimationRepeat")))))
 (define (AnimationListenerInterface.jclassValue) AnimationListenerInterface%)
 
+(define (AnimationListenerInterface.jinit_0 this)
+  (void))
 (define (AnimationListenerInterface.jnew_0)
   (define this (new AnimationListenerInterface% [jclass "AnimationListenerInterface"]))
+  (AnimationListenerInterface.jinit_0 this)
   this)
 
 

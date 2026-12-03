@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define WeaponLayerCircularPool%
   (class AllBinaryLayerCircularPool%
@@ -32,10 +33,13 @@
         (jreturn _weaponLayer))))))
 (define (WeaponLayerCircularPool.jclassValue) WeaponLayerCircularPool%)
 
+(define (WeaponLayerCircularPool.jinit_0 this)
+  (AllBinaryLayerCircularPool.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (WeaponLayerCircularPool.jnew_0)
   (define this (new WeaponLayerCircularPool% [jclass "WeaponLayerCircularPool"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (WeaponLayerCircularPool.jinit_0 this)
   this)
 
 

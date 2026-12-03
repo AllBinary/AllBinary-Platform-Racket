@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/control/validate/ValidatorBase.rkt"))
 
 (define TextFieldItemValidator%
   (class ValidatorBase%
@@ -69,8 +70,8 @@
         (jreturn _list))))))
 (define (TextFieldItemValidator.jclassValue) TextFieldItemValidator%)
 
-(define (TextFieldItemValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
-  (define this (new TextFieldItemValidator% [jclass "TextFieldItemValidator"]))
+(define (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
+  (ValidatorBase.jinit_0 this)
     
     
     
@@ -80,7 +81,10 @@
         (set-field! f_textFieldItem this _textFieldItem)
         (set-field! f_min this _min)
         (set-field! f_max this _max)
-        (set-field! f_allowOnEmpty this _allowOnEmpty)))
+        (set-field! f_allowOnEmpty this _allowOnEmpty))))
+(define (TextFieldItemValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
+  (define this (new TextFieldItemValidator% [jclass "TextFieldItemValidator"]))
+  (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   this)
 
 

@@ -32,8 +32,11 @@
   AllBinaryMediaManagerShutdown.jcell_instance)
 (define (AllBinaryMediaManagerShutdown.jsetstatic_instance value) (set! AllBinaryMediaManagerShutdown.jcell_instance value))
 
+(define (AllBinaryMediaManagerShutdown.jinit_0 this)
+  (void))
 (define (AllBinaryMediaManagerShutdown.jnew_0)
   (define this (new AllBinaryMediaManagerShutdown% [jclass "AllBinaryMediaManagerShutdown"]))
+  (AllBinaryMediaManagerShutdown.jinit_0 this)
   this)
 
 (define (AllBinaryMediaManagerShutdown.jm_shutdown_1 _soundsFactoryInterface)

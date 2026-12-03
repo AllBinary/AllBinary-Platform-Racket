@@ -19,6 +19,7 @@
   "./HighScoresFactoryInterface.rkt")
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresFactoryInterface.rkt"))
 
 (define HighScoresBase%
   (class JObject%
@@ -38,11 +39,13 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (HighScoresBase.jclassValue) HighScoresBase%)
 
-(define (HighScoresBase.jnew_0)
-  (define this (new HighScoresBase% [jclass "HighScoresBase"]))
+(define (HighScoresBase.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (HighScoresBase.jnew_0)
+  (define this (new HighScoresBase% [jclass "HighScoresBase"]))
+  (HighScoresBase.jinit_0 this)
   this)
 
 

@@ -11,6 +11,7 @@
 (lazy-require ["./OpenGLBitmapConfig.rkt" (OpenGLBitmapConfig.jnew_1)])
 (lazy-require ["./OpenGLBitmap.rkt" (OpenGLBitmap.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/platform/graphics/PlatformBitmapBaseFactory.rkt"))
 
 (define OpenGLBitmapFactory%
   (class PlatformBitmapBaseFactory%
@@ -36,9 +37,13 @@
   OpenGLBitmapFactory.jcell_instance)
 (define (OpenGLBitmapFactory.jsetstatic_instance value) (set! OpenGLBitmapFactory.jcell_instance value))
 
+(define (OpenGLBitmapFactory.jinit_0 this)
+  (PlatformBitmapBaseFactory.jinit_0 this)
+    (set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (void))
 (define (OpenGLBitmapFactory.jnew_0)
   (define this (new OpenGLBitmapFactory% [jclass "OpenGLBitmapFactory"]))
-    (set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (OpenGLBitmapFactory.jinit_0 this)
   this)
 
 (define (OpenGLBitmapFactory.jm_getInstance_0)

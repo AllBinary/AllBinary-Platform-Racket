@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./OpenGLObject3dProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./OpenGLObject3dProcessor.rkt"))
 
 (define UniformLightPositionOpenGLProcessor%
   (class OpenGLObject3dProcessor%
@@ -27,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (UniformLightPositionOpenGLProcessor.jclassValue) UniformLightPositionOpenGLProcessor%)
 
+(define (UniformLightPositionOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
+  (OpenGLObject3dProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (UniformLightPositionOpenGLProcessor.jnew_2 _shaderComposite _handleIndex)
   (define this (new UniformLightPositionOpenGLProcessor% [jclass "UniformLightPositionOpenGLProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (UniformLightPositionOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   this)
 
 

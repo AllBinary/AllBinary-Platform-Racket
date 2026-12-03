@@ -19,6 +19,7 @@
   "./TrueTypeFontUtilBase.rkt")
 (lazy-require ["../../../../org/allbinary/image/opengles/OpenGLESImage.rkt" (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE)])
 (provide (all-defined-out))
+(provide (all-from-out "./TrueTypeFontUtilBase.rkt"))
 
 (define TrueTypeFontUtil%
   (class TrueTypeFontUtilBase%
@@ -55,12 +56,15 @@
   TrueTypeFontUtil.jcell_instance)
 (define (TrueTypeFontUtil.jsetstatic_instance value) (set! TrueTypeFontUtil.jcell_instance value))
 
-(define (TrueTypeFontUtil.jnew_0)
-  (define this (new TrueTypeFontUtil% [jclass "TrueTypeFontUtil"]))
+(define (TrueTypeFontUtil.jinit_0 this)
+  (TrueTypeFontUtilBase.jinit_1 this 1)
     (set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TrueTypeFontUtil.jnew_0)
+  (define this (new TrueTypeFontUtil% [jclass "TrueTypeFontUtil"]))
+  (TrueTypeFontUtil.jinit_0 this)
   this)
 
 (define (TrueTypeFontUtil.jm_getInstance_0)

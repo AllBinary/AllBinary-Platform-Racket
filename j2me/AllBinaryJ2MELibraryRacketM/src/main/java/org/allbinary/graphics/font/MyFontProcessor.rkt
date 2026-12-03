@@ -32,8 +32,11 @@
   MyFontProcessor.jcell_instance)
 (define (MyFontProcessor.jsetstatic_instance value) (set! MyFontProcessor.jcell_instance value))
 
+(define (MyFontProcessor.jinit_0 this)
+  (void))
 (define (MyFontProcessor.jnew_0)
   (define this (new MyFontProcessor% [jclass "MyFontProcessor"]))
+  (MyFontProcessor.jinit_0 this)
   this)
 
 (define (MyFontProcessor.jm_defaultCharWidth_1 _font)

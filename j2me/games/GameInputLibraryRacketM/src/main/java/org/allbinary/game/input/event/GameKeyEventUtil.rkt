@@ -23,10 +23,12 @@
     (super-new)))
 (define (GameKeyEventUtil.jclassValue) GameKeyEventUtil%)
 
+(define (GameKeyEventUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GameKeyEventUtil.jnew_0)
   (define this (new GameKeyEventUtil% [jclass "GameKeyEventUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GameKeyEventUtil.jinit_0 this)
   this)
 
 (define (GameKeyEventUtil.jm_getKey_1 _anyType)

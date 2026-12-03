@@ -27,6 +27,8 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["./ABTextFieldItem.rkt" (ABTextFieldItem.jnew_10)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/displayable/canvas/GameCommandCanvas.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/input/event/RawKeyEventListener.rkt"))
 
 (define CustomTextBox%
   (class GameCommandCanvas%
@@ -90,8 +92,8 @@
         (jreturn (get-field f_textFieldItem this)))))))
 (define (CustomTextBox.jclassValue) CustomTextBox%)
 
-(define (CustomTextBox.jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
-  (define this (new CustomTextBox% [jclass "CustomTextBox"]))
+(define (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (GameCommandCanvas.jinit_4 this _cmdListener _label _backgroundBasicColor _foregroundBasicColor)
     
     (set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
     (let ([_stringUtil JR.null][_textFieldItem JR.null])
@@ -101,7 +103,10 @@
         (set! _textFieldItem (ABTextFieldItem.jnew_10 this (TextItemVisitor.jnew_0) (get-field f_EMPTY_STRING _stringUtil) (get-field f_EMPTY_STRING _stringUtil) _maxSize 0 (get-field f_EMPTY_STRING _stringUtil) _font _backgroundBasicColor _foregroundBasicColor))
         (send _textFieldItem jm_setString_1 _text)
         (set-field! f_textFieldItem this _textFieldItem)
-        (send this jm_setTitle_1 _label)))
+        (send this jm_setTitle_1 _label))))
+(define (CustomTextBox.jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (define this (new CustomTextBox% [jclass "CustomTextBox"]))
+  (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

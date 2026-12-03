@@ -68,8 +68,11 @@
   PlatformKeyFactory.jcell_instance)
 (define (PlatformKeyFactory.jsetstatic_instance value) (set! PlatformKeyFactory.jcell_instance value))
 
+(define (PlatformKeyFactory.jinit_0 this)
+  (void))
 (define (PlatformKeyFactory.jnew_0)
   (define this (new PlatformKeyFactory% [jclass "PlatformKeyFactory"]))
+  (PlatformKeyFactory.jinit_0 this)
   this)
 
 (define (PlatformKeyFactory.jm_getInstance_0)

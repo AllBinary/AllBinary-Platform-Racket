@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define GameInitializedListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onGameInitialized")))))
 (define (GameInitializedListenerInterface.jclassValue) GameInitializedListenerInterface%)
 
+(define (GameInitializedListenerInterface.jinit_0 this)
+  (void))
 (define (GameInitializedListenerInterface.jnew_0)
   (define this (new GameInitializedListenerInterface% [jclass "GameInitializedListenerInterface"]))
+  (GameInitializedListenerInterface.jinit_0 this)
   this)
 
 

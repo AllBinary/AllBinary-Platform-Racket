@@ -65,8 +65,7 @@
         (jreturn (get-field f_dy this)))))))
 (define (ImageArrayRotationAnimationInfo.jclassValue) ImageArrayRotationAnimationInfo%)
 
-(define (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy)
-  (define this (new ImageArrayRotationAnimationInfo% [jclass "ImageArrayRotationAnimationInfo"]))
+(define (ImageArrayRotationAnimationInfo.jinit_5 this _imageArray _angleIncrement _totalAngle _dx _dy)
     
     
     
@@ -78,7 +77,10 @@
         (set-field! f_angleIncrement this _angleIncrement)
         (set-field! f_totalAngle this _totalAngle)
         (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy)))
+        (set-field! f_dy this _dy))))
+(define (ImageArrayRotationAnimationInfo.jnew_5 _imageArray _angleIncrement _totalAngle _dx _dy)
+  (define this (new ImageArrayRotationAnimationInfo% [jclass "ImageArrayRotationAnimationInfo"]))
+  (ImageArrayRotationAnimationInfo.jinit_5 this _imageArray _angleIncrement _totalAngle _dx _dy)
   this)
 
 

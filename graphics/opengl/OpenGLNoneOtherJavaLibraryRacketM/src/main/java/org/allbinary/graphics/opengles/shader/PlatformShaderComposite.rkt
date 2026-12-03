@@ -19,17 +19,21 @@
   "./ShaderComposite.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.rkt" (NullOpenGLProcessorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ShaderComposite.rkt"))
 
 (define PlatformShaderComposite%
   (class ShaderComposite%
     (super-new)))
 (define (PlatformShaderComposite.jclassValue) PlatformShaderComposite%)
 
-(define (PlatformShaderComposite.jnew_7 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
-  (define this (new PlatformShaderComposite% [jclass "PlatformShaderComposite"]))
+(define (PlatformShaderComposite.jinit_7 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
+  (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor (NullOpenGLProcessorFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PlatformShaderComposite.jnew_7 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
+  (define this (new PlatformShaderComposite% [jclass "PlatformShaderComposite"]))
+  (PlatformShaderComposite.jinit_7 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
   this)
 
 

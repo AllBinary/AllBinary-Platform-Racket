@@ -28,22 +28,19 @@
     (field [f_TWO_WEAPONLAYER_ARRAY JR.null])
     (field [f_THREE_WEAPONLAYER_ARRAY JR.null])
     (define/public (jm_init_0)
-    (let ([_WEAPONLAYER_ARRAY JR.null][_TWO_WEAPONLAYER_ARRAY JR.null][_THREE_WEAPONLAYER_ARRAY JR.null][_index JR.null])
+    (let ([_index JR.null])
       (let/ec jreturn
-        (set! _WEAPONLAYER_ARRAY (JR.newArray JR.null (JR.i32 (* (get-field f_MAX this) 2))))
-        (set! _TWO_WEAPONLAYER_ARRAY (JR.newArray JR.null (get-field f_MAX this)))
-        (set! _THREE_WEAPONLAYER_ARRAY (JR.newArray JR.null (get-field f_MAX this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (get-field f_MAX this))
                 (let/ec jcontinue
-            (vector-set! _WEAPONLAYER_ARRAY _index (JR.newArray JR.null 1))
-            (vector-set! _TWO_WEAPONLAYER_ARRAY _index (JR.newArray JR.null 2))
-            (vector-set! _THREE_WEAPONLAYER_ARRAY _index (JR.newArray JR.null 3)))
+            (vector-set! (get-field f_WEAPONLAYER_ARRAY this) _index (JR.newArray JR.null 1))
+            (vector-set! (get-field f_TWO_WEAPONLAYER_ARRAY this) _index (JR.newArray JR.null 2))
+            (vector-set! (get-field f_THREE_WEAPONLAYER_ARRAY this) _index (JR.newArray JR.null 3)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_WEAPONLAYER_ARRAY this _WEAPONLAYER_ARRAY)
-        (set-field! f_TWO_WEAPONLAYER_ARRAY this _TWO_WEAPONLAYER_ARRAY)
-        (set-field! f_THREE_WEAPONLAYER_ARRAY this _THREE_WEAPONLAYER_ARRAY))))
+        (set-field! f_WEAPONLAYER_ARRAY this (get-field f_WEAPONLAYER_ARRAY this))
+        (set-field! f_TWO_WEAPONLAYER_ARRAY this (get-field f_TWO_WEAPONLAYER_ARRAY this))
+        (set-field! f_THREE_WEAPONLAYER_ARRAY this (get-field f_THREE_WEAPONLAYER_ARRAY this)))))
     (define/public (jm_getWeaponLayerArrays_1 _size)
     (let ()
       (let/ec jreturn
@@ -71,13 +68,16 @@
   WeaponLayerArrayLayerCircularStaticPool.jcell_instance)
 (define (WeaponLayerArrayLayerCircularStaticPool.jsetstatic_instance value) (set! WeaponLayerArrayLayerCircularStaticPool.jcell_instance value))
 
-(define (WeaponLayerArrayLayerCircularStaticPool.jnew_0)
-  (define this (new WeaponLayerArrayLayerCircularStaticPool% [jclass "WeaponLayerArrayLayerCircularStaticPool"]))
+(define (WeaponLayerArrayLayerCircularStaticPool.jinit_0 this)
     (set-field! f_MAX this 5)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_MAX this)))
-    
-    
-    
+    (set-field! f_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.i32 (* (get-field f_MAX this) 2))))
+    (set-field! f_TWO_WEAPONLAYER_ARRAY this (JR.newArray JR.null (get-field f_MAX this)))
+    (set-field! f_THREE_WEAPONLAYER_ARRAY this (JR.newArray JR.null (get-field f_MAX this)))
+  (void))
+(define (WeaponLayerArrayLayerCircularStaticPool.jnew_0)
+  (define this (new WeaponLayerArrayLayerCircularStaticPool% [jclass "WeaponLayerArrayLayerCircularStaticPool"]))
+  (WeaponLayerArrayLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (WeaponLayerArrayLayerCircularStaticPool.jm_getInstance_0)

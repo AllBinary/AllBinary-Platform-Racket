@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABPriorityQueue.jclassValue) ABPriorityQueue%)
 
+(define (ABPriorityQueue.jinit_0 this)
+  (void))
 (define (ABPriorityQueue.jnew_0)
   (define this (new ABPriorityQueue% [jclass "ABPriorityQueue"]))
+  (ABPriorityQueue.jinit_0 this)
   this)
 
 

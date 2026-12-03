@@ -36,8 +36,11 @@
   AllBinaryRenderer.jcell_instance)
 (define (AllBinaryRenderer.jsetstatic_instance value) (set! AllBinaryRenderer.jcell_instance value))
 
+(define (AllBinaryRenderer.jinit_0 this)
+  (void))
 (define (AllBinaryRenderer.jnew_0)
   (define this (new AllBinaryRenderer% [jclass "AllBinaryRenderer"]))
+  (AllBinaryRenderer.jinit_0 this)
   this)
 
 (define (AllBinaryRenderer.jm_getInstance_0)

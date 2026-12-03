@@ -28,8 +28,11 @@
         (jreturn (NullPaintable.jm_getInstance_0)))))))
 (define (PaintableFactory.jclassValue) PaintableFactory%)
 
+(define (PaintableFactory.jinit_0 this)
+  (void))
 (define (PaintableFactory.jnew_0)
   (define this (new PaintableFactory% [jclass "PaintableFactory"]))
+  (PaintableFactory.jinit_0 this)
   this)
 
 

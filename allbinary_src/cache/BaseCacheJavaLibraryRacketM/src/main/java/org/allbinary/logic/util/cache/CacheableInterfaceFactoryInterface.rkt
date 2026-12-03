@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (CacheableInterfaceFactoryInterface.jclassValue) CacheableInterfaceFactoryInterface%)
 
+(define (CacheableInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (CacheableInterfaceFactoryInterface.jnew_0)
   (define this (new CacheableInterfaceFactoryInterface% [jclass "CacheableInterfaceFactoryInterface"]))
+  (CacheableInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

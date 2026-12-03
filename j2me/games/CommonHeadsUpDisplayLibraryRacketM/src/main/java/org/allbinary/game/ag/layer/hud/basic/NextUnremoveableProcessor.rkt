@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define NextUnremoveableProcessor%
   (class Processor%
@@ -29,12 +30,15 @@
         (send (get-field f_updateMeasurementProcessor this) jm_setNextUnremoveableProcess_0))))))
 (define (NextUnremoveableProcessor.jclassValue) NextUnremoveableProcessor%)
 
-(define (NextUnremoveableProcessor.jnew_1 _updateMeasurementProcessor)
-  (define this (new NextUnremoveableProcessor% [jclass "NextUnremoveableProcessor"]))
+(define (NextUnremoveableProcessor.jinit_1 this _updateMeasurementProcessor)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor)))
+        (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor))))
+(define (NextUnremoveableProcessor.jnew_1 _updateMeasurementProcessor)
+  (define this (new NextUnremoveableProcessor% [jclass "NextUnremoveableProcessor"]))
+  (NextUnremoveableProcessor.jinit_1 this _updateMeasurementProcessor)
   this)
 
 

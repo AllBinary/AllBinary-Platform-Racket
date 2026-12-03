@@ -20,6 +20,7 @@
 (lazy-require ["./TimedVectorAnimation.rkt" (TimedVectorAnimation.jnew_3)])
 (lazy-require ["./AnimationBehavior.rkt" (AnimationBehavior.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./VectorAnimationFactoryInterface.rkt"))
 
 (define TimedVectorAnimationFactory%
   (class JObject%
@@ -30,8 +31,11 @@
         (jreturn (TimedVectorAnimation.jnew_3 _points _basicColor (AnimationBehavior.jm_getInstance_0))))))))
 (define (TimedVectorAnimationFactory.jclassValue) TimedVectorAnimationFactory%)
 
+(define (TimedVectorAnimationFactory.jinit_0 this)
+  (void))
 (define (TimedVectorAnimationFactory.jnew_0)
   (define this (new TimedVectorAnimationFactory% [jclass "TimedVectorAnimationFactory"]))
+  (TimedVectorAnimationFactory.jinit_0 this)
   this)
 
 

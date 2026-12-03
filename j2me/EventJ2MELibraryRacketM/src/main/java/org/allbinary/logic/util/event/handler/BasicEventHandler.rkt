@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicEventHandlerInterface.rkt"))
 
 (define BasicEventHandler%
   (class JObject%
@@ -118,15 +119,17 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicEventHandler.jclassValue) BasicEventHandler%)
 
-(define (BasicEventHandler.jnew_0)
-  (define this (new BasicEventHandler% [jclass "BasicEventHandler"]))
+(define (BasicEventHandler.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_eventStrings this (EventStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0))))
+        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
+(define (BasicEventHandler.jnew_0)
+  (define this (new BasicEventHandler% [jclass "BasicEventHandler"]))
+  (BasicEventHandler.jinit_0 this)
   this)
 
 

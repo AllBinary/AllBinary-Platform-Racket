@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./TouchButtonResource.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResource.rkt"))
 
 (define TouchButtonDownResource%
   (class TouchButtonResource%
@@ -30,11 +31,14 @@
   TouchButtonDownResource.jcell_instance)
 (define (TouchButtonDownResource.jsetstatic_instance value) (set! TouchButtonDownResource.jcell_instance value))
 
-(define (TouchButtonDownResource.jnew_0)
-  (define this (new TouchButtonDownResource% [jclass "TouchButtonDownResource"]))
+(define (TouchButtonDownResource.jinit_0 this)
+  (TouchButtonResource.jinit_2 this "/touch_button_down_arrow_64_by_64.png" "/touch_button_down_arrow_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonDownResource.jnew_0)
+  (define this (new TouchButtonDownResource% [jclass "TouchButtonDownResource"]))
+  (TouchButtonDownResource.jinit_0 this)
   this)
 
 (define (TouchButtonDownResource.jm_getInstance_0)

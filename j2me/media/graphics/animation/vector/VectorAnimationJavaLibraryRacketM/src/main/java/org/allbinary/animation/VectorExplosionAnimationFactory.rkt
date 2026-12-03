@@ -21,6 +21,7 @@
 (lazy-require ["./VectorExplosionGenerator.rkt" (VectorExplosionGenerator.jm_getInstance_0)])
 (lazy-require ["./VectorRotationAnimation.rkt" (VectorRotationAnimation.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define VectorExplosionAnimationFactory%
   (class JObject%
@@ -46,15 +47,17 @@
         (jreturn (get-field f_basicColor this)))))))
 (define (VectorExplosionAnimationFactory.jclassValue) VectorExplosionAnimationFactory%)
 
-(define (VectorExplosionAnimationFactory.jnew_2 _basicColor _animationBehaviorFactory)
-  (define this (new VectorExplosionAnimationFactory% [jclass "VectorExplosionAnimationFactory"]))
+(define (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)
     (set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
         (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (VectorExplosionAnimationFactory.jnew_2 _basicColor _animationBehaviorFactory)
+  (define this (new VectorExplosionAnimationFactory% [jclass "VectorExplosionAnimationFactory"]))
+  (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./TimeDelayHelper.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TimeDelayHelper.rkt"))
 
 (define NoTimeDelayHelper%
   (class TimeDelayHelper%
@@ -46,11 +47,14 @@
   NoTimeDelayHelper.jcell_SINGLETON)
 (define (NoTimeDelayHelper.jsetstatic_SINGLETON value) (set! NoTimeDelayHelper.jcell_SINGLETON value))
 
-(define (NoTimeDelayHelper.jnew_0)
-  (define this (new NoTimeDelayHelper% [jclass "NoTimeDelayHelper"]))
+(define (NoTimeDelayHelper.jinit_0 this)
+  (TimeDelayHelper.jinit_1 this 0)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoTimeDelayHelper.jnew_0)
+  (define this (new NoTimeDelayHelper% [jclass "NoTimeDelayHelper"]))
+  (NoTimeDelayHelper.jinit_0 this)
   this)
 
 

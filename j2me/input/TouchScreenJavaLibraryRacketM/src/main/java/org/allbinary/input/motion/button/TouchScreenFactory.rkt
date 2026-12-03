@@ -84,8 +84,7 @@
   TouchScreenFactory.jcell_SINGLETON)
 (define (TouchScreenFactory.jsetstatic_SINGLETON value) (set! TouchScreenFactory.jcell_SINGLETON value))
 
-(define (TouchScreenFactory.jnew_0)
-  (define this (new TouchScreenFactory% [jclass "TouchScreenFactory"]))
+(define (TouchScreenFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -97,7 +96,10 @@
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) (TouchScreenFactory.jstatic_SINGLETON) (get-field f_GET_INSTANCE _commonStrings) _e))])
             (send this jm_setTouch_1 #t)
-            (send this jm_setMultiTouch_1 #f))))
+            (send this jm_setMultiTouch_1 #f)))))
+(define (TouchScreenFactory.jnew_0)
+  (define this (new TouchScreenFactory% [jclass "TouchScreenFactory"]))
+  (TouchScreenFactory.jinit_0 this)
   this)
 
 (define (TouchScreenFactory.jm_getInstance_0)

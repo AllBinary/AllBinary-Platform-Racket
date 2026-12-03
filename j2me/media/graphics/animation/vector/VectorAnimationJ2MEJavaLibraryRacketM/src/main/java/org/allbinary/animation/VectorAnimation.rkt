@@ -22,6 +22,8 @@
 (lazy-require ["../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimation.rkt"))
+(provide (all-from-out "./VectorAnimationInterface.rkt"))
 
 (define VectorAnimation%
   (class IndexedAnimation%
@@ -77,7 +79,7 @@
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-length (get-field f_currentPoints this))))))
+        (jreturn (JR.length (get-field f_currentPoints this))))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -103,7 +105,7 @@
             (set! _nextPoint JR.null)
             (set! _point JR.null)
             (set! _currentPointsFrame (vector-ref (get-field f_currentPoints this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)))
-            (set! _size (vector-length _currentPointsFrame))
+            (set! _size (JR.length _currentPointsFrame))
             (set! _index (JR.i32 (- _size 2)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                     (let/ec jcontinue
@@ -137,29 +139,32 @@
     (let ()
       (let/ec jreturn
         (set-field! f_currentPoints this _currentPoints)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (vector-length _currentPoints))))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length _currentPoints))))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
         (jreturn (super jm_getBasicColorP_0)))))))
 (define (VectorAnimation.jclassValue) VectorAnimation%)
 
-(define (VectorAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
-  (define this (new VectorAnimation% [jclass "VectorAnimation"]))
+(define (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 0))
     (let ()
       (let/ec jreturn
         (void)
         (send this jm_setPoints_1 _currentPoints)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (VectorAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
+  (define this (new VectorAnimation% [jclass "VectorAnimation"]))
+  (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   this)
 
 (define (VectorAnimation.jm_createVectorAnimation_3 _currentPoints2 _basicColor _animationBehavior)
     (let ([_currentPoints JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _currentPoints (JR.newArray 0 1 (vector-length _currentPoints2) 2))
-        (set! _size (vector-length _currentPoints2))
+        (set! _currentPoints (JR.newTypedArray #\I 0 1 (JR.length _currentPoints2) 2))
+        (set! _size (JR.length _currentPoints2))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)

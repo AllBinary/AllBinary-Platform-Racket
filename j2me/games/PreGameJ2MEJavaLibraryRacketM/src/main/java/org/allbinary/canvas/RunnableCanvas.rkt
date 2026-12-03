@@ -34,6 +34,8 @@
 (lazy-require ["./Processor.rkt" (Processor.jm_getInstance_0)])
 (lazy-require ["./RunnableCanvasRefreshHelper.rkt" (RunnableCanvasRefreshHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/graphics/displayable/MyCanvas.rkt"))
+(provide (all-from-out "../../../org/allbinary/thread/RunnableInterface.rkt"))
 
 (define RunnableCanvas%
   (class MyCanvas%
@@ -204,8 +206,8 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (RunnableCanvas.jclassValue) RunnableCanvas%)
 
-(define (RunnableCanvas.jnew_3 _commandListener _childNameList _hasParam)
-  (define this (new RunnableCanvas% [jclass "RunnableCanvas"]))
+(define (RunnableCanvas.jinit_3 this _commandListener _childNameList _hasParam)
+  (MyCanvas.jinit_2 this (get-field f_UNKNOWN (CommonStrings.jm_getInstance_0)) _childNameList)
     (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
     (set-field! f_stdUtil this (StdUtil.jm_getInstance_0))
     (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
@@ -237,7 +239,10 @@
             (send this jm_initCommands_1 _commandListener))
             (when _hasParam
             (begin
-            (JR.className (get-field f_logUtil this)))))))
+            (JR.className (get-field f_logUtil this))))))))
+(define (RunnableCanvas.jnew_3 _commandListener _childNameList _hasParam)
+  (define this (new RunnableCanvas% [jclass "RunnableCanvas"]))
+  (RunnableCanvas.jinit_3 this _commandListener _childNameList _hasParam)
   this)
 
 

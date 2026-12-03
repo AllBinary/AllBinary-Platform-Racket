@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define DamageFloaters%
   (class Paintable%
@@ -33,8 +34,12 @@
   DamageFloaters.jcell_SINGLETON)
 (define (DamageFloaters.jsetstatic_SINGLETON value) (set! DamageFloaters.jcell_SINGLETON value))
 
+(define (DamageFloaters.jinit_0 this)
+  (Paintable.jinit_0 this)
+  (void))
 (define (DamageFloaters.jnew_0)
   (define this (new DamageFloaters% [jclass "DamageFloaters"]))
+  (DamageFloaters.jinit_0 this)
   this)
 
 (define (DamageFloaters.jm_getInstance_0)

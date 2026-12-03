@@ -16,8 +16,11 @@
         (jreturn (OpenGLESNullGraphicsFactory.jm_getInstance_0)))))))
 (define (OpenGLESGraphicsFactory.jclassValue) OpenGLESGraphicsFactory%)
 
+(define (OpenGLESGraphicsFactory.jinit_0 this)
+  (void))
 (define (OpenGLESGraphicsFactory.jnew_0)
   (define this (new OpenGLESGraphicsFactory% [jclass "OpenGLESGraphicsFactory"]))
+  (OpenGLESGraphicsFactory.jinit_0 this)
   this)
 
 

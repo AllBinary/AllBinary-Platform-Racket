@@ -25,6 +25,8 @@
 (lazy-require ["../../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/part/PartInterface.rkt"))
+(provide (all-from-out "./SalvoInterface.rkt"))
 
 (define BasicWeaponPart%
   (class JObject%
@@ -91,8 +93,7 @@
   BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART)
 (define (BasicWeaponPart.jsetstatic_NULL_BASIC_WEAPON_PART value) (set! BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART value))
 
-(define (BasicWeaponPart.jnew_5 _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
-  (define this (new BasicWeaponPart% [jclass "BasicWeaponPart"]))
+(define (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
     (set-field! f_ownerLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
@@ -101,7 +102,10 @@
     (let ()
       (let/ec jreturn
         (send this jm_init_4 _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
-        (send this jm_setAnimationInterface_1 _animationInterface)))
+        (send this jm_setAnimationInterface_1 _animationInterface))))
+(define (BasicWeaponPart.jnew_5 _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
+  (define this (new BasicWeaponPart% [jclass "BasicWeaponPart"]))
+  (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 (define (BasicWeaponPart.jm_createBasicWeaponPart_1 _animationInterface)

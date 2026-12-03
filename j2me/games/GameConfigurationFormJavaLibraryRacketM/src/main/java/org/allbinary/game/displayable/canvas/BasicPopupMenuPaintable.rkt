@@ -33,6 +33,8 @@
 (lazy-require ["../../../../../org/allbinary/graphics/opengles/OpenGLFeatureUtil.rkt" (OpenGLFeatureUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/graphics/threed/SWTJOGLProcessor.rkt" (SWTJOGLProcessor.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define BasicPopupMenuPaintable%
   (class Paintable%
@@ -109,8 +111,8 @@
   BasicPopupMenuPaintable.jcell_NAME)
 (define (BasicPopupMenuPaintable.jsetstatic_NAME value) (set! BasicPopupMenuPaintable.jcell_NAME value))
 
-(define (BasicPopupMenuPaintable.jnew_3 _rectangle _backgroundBasicColor _foregroundBasicColor)
-  (define this (new BasicPopupMenuPaintable% [jclass "BasicPopupMenuPaintable"]))
+(define (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
+  (Paintable.jinit_0 this)
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     (set-field! f_drawStringUtil this (DrawVerticalStringUtil.jm_getInstance_0))
     
@@ -131,7 +133,10 @@
             (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0))))
             (begin
             (set-field! f_animationInterface this (RectangleFilledAnimation.jnew_3 (send (get-field f_rectangle this) jm_getWidth_0) (send (get-field f_rectangle this) jm_getHeight_0) (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))))
-        (send this jm_init_1 _rectangle)))
+        (send this jm_init_1 _rectangle))))
+(define (BasicPopupMenuPaintable.jnew_3 _rectangle _backgroundBasicColor _foregroundBasicColor)
+  (define this (new BasicPopupMenuPaintable% [jclass "BasicPopupMenuPaintable"]))
+  (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

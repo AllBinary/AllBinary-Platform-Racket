@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./LifeInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LifeInterface.rkt"))
 
 (define Life%
   (class JObject%
@@ -93,8 +94,7 @@
   Life.jcell_NO_LIFE)
 (define (Life.jsetstatic_NO_LIFE value) (set! Life.jcell_NO_LIFE value))
 
-(define (Life.jnew_2 _lives _maxlives)
-  (define this (new Life% [jclass "Life"]))
+(define (Life.jinit_2 this _lives _maxlives)
     
     
     
@@ -105,7 +105,10 @@
             (begin
             (raise (JR.newException "Exception" "To Many Lives"))))
         (set-field! f_lives this _lives)
-        (set-field! f_startLives this _lives)))
+        (set-field! f_startLives this _lives))))
+(define (Life.jnew_2 _lives _maxlives)
+  (define this (new Life% [jclass "Life"]))
+  (Life.jinit_2 this _lives _maxlives)
   this)
 
 (define (Life.jm_createLife_0)

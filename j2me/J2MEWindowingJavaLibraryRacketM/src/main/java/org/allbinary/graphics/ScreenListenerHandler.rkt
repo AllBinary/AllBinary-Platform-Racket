@@ -43,9 +43,12 @@
   ScreenListenerHandler.jcell_instance)
 (define (ScreenListenerHandler.jsetstatic_instance value) (set! ScreenListenerHandler.jcell_instance value))
 
+(define (ScreenListenerHandler.jinit_0 this)
+    (set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
+  (void))
 (define (ScreenListenerHandler.jnew_0)
   (define this (new ScreenListenerHandler% [jclass "ScreenListenerHandler"]))
-    (set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
+  (ScreenListenerHandler.jinit_0 this)
   this)
 
 (define (ScreenListenerHandler.jm_getInstance_0)

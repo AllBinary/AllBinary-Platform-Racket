@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/canvas/Processor.rkt")
 (lazy-require ["./ScreenRepaintUtil.rkt" (ScreenRepaintUtil.jm_repaint_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define ScreenRepaintProcessor%
   (class Processor%
@@ -30,12 +31,15 @@
         (ScreenRepaintUtil.jm_repaint_1 (get-field f_displayable this)))))))
 (define (ScreenRepaintProcessor.jclassValue) ScreenRepaintProcessor%)
 
-(define (ScreenRepaintProcessor.jnew_1 _displayable)
-  (define this (new ScreenRepaintProcessor% [jclass "ScreenRepaintProcessor"]))
+(define (ScreenRepaintProcessor.jinit_1 this _displayable)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_displayable this _displayable)))
+        (set-field! f_displayable this _displayable))))
+(define (ScreenRepaintProcessor.jnew_1 _displayable)
+  (define this (new ScreenRepaintProcessor% [jclass "ScreenRepaintProcessor"]))
+  (ScreenRepaintProcessor.jinit_1 this _displayable)
   this)
 
 

@@ -24,8 +24,11 @@
     (super-new)))
 (define (AbFileNativeUtil.jclassValue) AbFileNativeUtil%)
 
+(define (AbFileNativeUtil.jinit_0 this)
+  (void))
 (define (AbFileNativeUtil.jnew_0)
   (define this (new AbFileNativeUtil% [jclass "AbFileNativeUtil"]))
+  (AbFileNativeUtil.jinit_0 this)
   this)
 
 (define (AbFileNativeUtil.jm_get_1 _file)

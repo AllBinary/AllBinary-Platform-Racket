@@ -65,10 +65,12 @@
   ABCustomItem.jcell_NULL_CUSTOM_ITEM)
 (define (ABCustomItem.jsetstatic_NULL_CUSTOM_ITEM value) (set! ABCustomItem.jcell_NULL_CUSTOM_ITEM value))
 
+(define (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ABCustomItem.jnew_3 _label _backgroundBasicColor _foregroundBasicColor)
   (define this (new ABCustomItem% [jclass "ABCustomItem"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (ABCustomItem.jm_getNullInstance_0)

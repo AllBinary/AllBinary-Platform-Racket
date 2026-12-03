@@ -7,6 +7,7 @@
   "./ABCustomItem.rkt")
 (lazy-require ["../../../../../javax/microedition/lcdui/NullImage.rkt" (NullImage.jstatic_NULL_IMAGE)])
 (provide (all-defined-out))
+(provide (all-from-out "./ABCustomItem.rkt"))
 
 (define ABCustomImageItem%
   (class ABCustomItem%
@@ -18,12 +19,15 @@
         (jreturn (NullImage.jstatic_NULL_IMAGE)))))))
 (define (ABCustomImageItem.jclassValue) ABCustomImageItem%)
 
-(define (ABCustomImageItem.jnew_6 _label _image _layout _altText _basicColor _yOffset)
-  (define this (new ABCustomImageItem% [jclass "ABCustomImageItem"]))
+(define (ABCustomImageItem.jinit_6 this _label _image _layout _altText _basicColor _yOffset)
+  (ABCustomItem.jinit_3 this _label _basicColor _basicColor)
     (set-field! f_yOffset this 0)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ABCustomImageItem.jnew_6 _label _image _layout _altText _basicColor _yOffset)
+  (define this (new ABCustomImageItem% [jclass "ABCustomImageItem"]))
+  (ABCustomImageItem.jinit_6 this _label _image _layout _altText _basicColor _yOffset)
   this)
 
 

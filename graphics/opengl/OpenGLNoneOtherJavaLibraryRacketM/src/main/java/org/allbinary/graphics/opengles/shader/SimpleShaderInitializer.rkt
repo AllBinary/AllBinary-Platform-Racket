@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./ShaderInitializer.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ShaderInitializer.rkt"))
 
 (define SimpleShaderInitializer%
   (class ShaderInitializer%
@@ -30,8 +31,12 @@
   SimpleShaderInitializer.jcell_instanceC)
 (define (SimpleShaderInitializer.jsetstatic_instanceC value) (set! SimpleShaderInitializer.jcell_instanceC value))
 
+(define (SimpleShaderInitializer.jinit_0 this)
+  (ShaderInitializer.jinit_0 this)
+  (void))
 (define (SimpleShaderInitializer.jnew_0)
   (define this (new SimpleShaderInitializer% [jclass "SimpleShaderInitializer"]))
+  (SimpleShaderInitializer.jinit_0 this)
   this)
 
 (define (SimpleShaderInitializer.jm_getInstance_0)

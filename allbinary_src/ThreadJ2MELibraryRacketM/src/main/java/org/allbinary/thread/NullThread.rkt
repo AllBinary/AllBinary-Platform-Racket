@@ -30,8 +30,11 @@
   NullThread.jcell_NULL_THREAD)
 (define (NullThread.jsetstatic_NULL_THREAD value) (set! NullThread.jcell_NULL_THREAD value))
 
+(define (NullThread.jinit_0 this)
+  (void))
 (define (NullThread.jnew_0)
   (define this (new NullThread% [jclass "NullThread"]))
+  (NullThread.jinit_0 this)
   this)
 
 

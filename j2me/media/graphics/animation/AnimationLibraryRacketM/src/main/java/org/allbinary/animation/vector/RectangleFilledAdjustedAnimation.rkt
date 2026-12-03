@@ -19,6 +19,8 @@
   "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"
   "./RectangleFilledAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./RectangleFilledAnimation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define RectangleFilledAdjustedAnimation%
   (class RectangleFilledAnimation%
@@ -51,8 +53,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (RectangleFilledAdjustedAnimation.jclassValue) RectangleFilledAdjustedAnimation%)
 
-(define (RectangleFilledAdjustedAnimation.jnew_5 _width _height _offsetX _offsetY _basicColor)
-  (define this (new RectangleFilledAdjustedAnimation% [jclass "RectangleFilledAdjustedAnimation"]))
+(define (RectangleFilledAdjustedAnimation.jinit_5 this _width _height _offsetX _offsetY _basicColor)
+  (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
     
     
     (let ()
@@ -60,7 +62,10 @@
         (void)
         (set-field! f_offsetX this _offsetX)
         (set-field! f_offsetY this _offsetY)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (RectangleFilledAdjustedAnimation.jnew_5 _width _height _offsetX _offsetY _basicColor)
+  (define this (new RectangleFilledAdjustedAnimation% [jclass "RectangleFilledAdjustedAnimation"]))
+  (RectangleFilledAdjustedAnimation.jinit_5 this _width _height _offsetX _offsetY _basicColor)
   this)
 
 

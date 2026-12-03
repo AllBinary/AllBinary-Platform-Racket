@@ -28,8 +28,11 @@
     (super-new)))
 (define (CollidableHelperFactory.jclassValue) CollidableHelperFactory%)
 
+(define (CollidableHelperFactory.jinit_0 this)
+  (void))
 (define (CollidableHelperFactory.jnew_0)
   (define this (new CollidableHelperFactory% [jclass "CollidableHelperFactory"]))
+  (CollidableHelperFactory.jinit_0 this)
   this)
 
 (define (CollidableHelperFactory.jm_getInstance_0)

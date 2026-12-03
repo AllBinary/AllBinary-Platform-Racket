@@ -21,6 +21,7 @@
   "./BaseSecretComposite.rkt")
 (lazy-require ["../../../../../../../org/allbinary/logic/java/byteutil/ByteUtil.rkt" (ByteUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseSecretComposite.rkt"))
 
 (define SecretComposite%
   (class BaseSecretComposite%
@@ -45,7 +46,7 @@
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_key this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_key this)))
                 (let/ec jcontinue
             (set! _value (vector-ref (get-field f_key this) _index))
             (when (and (< _value 8) (> _value 0))
@@ -55,8 +56,8 @@
         (jreturn _array))))))
 (define (SecretComposite.jclassValue) SecretComposite%)
 
-(define (SecretComposite.jnew_3 _secretKey _cipher _key)
-  (define this (new SecretComposite% [jclass "SecretComposite"]))
+(define (SecretComposite.jinit_3 this _secretKey _cipher _key)
+  (BaseSecretComposite.jinit_0 this)
     (set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
     
     
@@ -65,7 +66,10 @@
       (let/ec jreturn
         (set-field! f_secretKey this _secretKey)
         (set-field! f_cipher this _cipher)
-        (set-field! f_key this _key)))
+        (set-field! f_key this _key))))
+(define (SecretComposite.jnew_3 _secretKey _cipher _key)
+  (define this (new SecretComposite% [jclass "SecretComposite"]))
+  (SecretComposite.jinit_3 this _secretKey _cipher _key)
   this)
 
 

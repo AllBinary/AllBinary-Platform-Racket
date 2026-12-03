@@ -58,8 +58,7 @@
   GameKeyFactory.jcell_instance)
 (define (GameKeyFactory.jsetstatic_instance value) (set! GameKeyFactory.jcell_instance value))
 
-(define (GameKeyFactory.jnew_0)
-  (define this (new GameKeyFactory% [jclass "GameKeyFactory"]))
+(define (GameKeyFactory.jinit_0 this)
     (set-field! f_NONE this (GameKey.jnew_2 (JR.i32 (- (get-field f_MAX (InputFactory.jm_getInstance_0)) 1)) "None"))
     (set-field! f_UP this (GameKey.jnew_2 (Canvas.jstatic_UP) (get-field f_UP (CommonPhoneStrings.jm_getInstance_0))))
     (set-field! f_DOWN this (GameKey.jnew_2 (Canvas.jstatic_DOWN) (get-field f_DOWN (CommonPhoneStrings.jm_getInstance_0))))
@@ -84,6 +83,10 @@
     (set-field! f_FIRE this (GameKey.jnew_2 (Canvas.jstatic_FIRE) (get-field f_FIRE (CommonPhoneStrings.jm_getInstance_0))))
     (set-field! f_LEVEL_DOWN this (GameKey.jnew_2 (JR.i32 (+ (Canvas.jstatic_KEY_NUM9) 1)) "Cheat Level Up"))
     (set-field! f_LEVEL_UP this (GameKey.jnew_2 (JR.i32 (+ (Canvas.jstatic_KEY_NUM9) 2)) "Cheat Level Down"))
+  (void))
+(define (GameKeyFactory.jnew_0)
+  (define this (new GameKeyFactory% [jclass "GameKeyFactory"]))
+  (GameKeyFactory.jinit_0 this)
   this)
 
 (define (GameKeyFactory.jm_getInstance_0)

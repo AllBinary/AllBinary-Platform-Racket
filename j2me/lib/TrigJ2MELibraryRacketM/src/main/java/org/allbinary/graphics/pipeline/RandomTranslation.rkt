@@ -25,8 +25,11 @@
     (super-new)))
 (define (RandomTranslation.jclassValue) RandomTranslation%)
 
+(define (RandomTranslation.jinit_0 this)
+  (void))
 (define (RandomTranslation.jnew_0)
   (define this (new RandomTranslation% [jclass "RandomTranslation"]))
+  (RandomTranslation.jinit_0 this)
   this)
 
 (define (RandomTranslation.jm_getInstance_2 _vector _howMuch)

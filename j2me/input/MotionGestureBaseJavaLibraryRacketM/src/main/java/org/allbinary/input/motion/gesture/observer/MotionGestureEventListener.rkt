@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "./BaseMotionGestureEventListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BaseMotionGestureEventListener.rkt"))
 
 (define MotionGestureEventListener%
   (class JObject%
@@ -44,8 +45,11 @@
       (raise (JR.newException "AbstractMethodError" "released")))))
 (define (MotionGestureEventListener.jclassValue) MotionGestureEventListener%)
 
+(define (MotionGestureEventListener.jinit_0 this)
+  (void))
 (define (MotionGestureEventListener.jnew_0)
   (define this (new MotionGestureEventListener% [jclass "MotionGestureEventListener"]))
+  (MotionGestureEventListener.jinit_0 this)
   this)
 
 

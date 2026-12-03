@@ -32,8 +32,11 @@
   ImageCompleteUtil.jcell_instance)
 (define (ImageCompleteUtil.jsetstatic_instance value) (set! ImageCompleteUtil.jcell_instance value))
 
+(define (ImageCompleteUtil.jinit_0 this)
+  (void))
 (define (ImageCompleteUtil.jnew_0)
   (define this (new ImageCompleteUtil% [jclass "ImageCompleteUtil"]))
+  (ImageCompleteUtil.jinit_0 this)
   this)
 
 (define (ImageCompleteUtil.jm_getInstance_0)

@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./HorizontalScreenPatrolAI.rkt" (HorizontalScreenPatrolAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define HorizontalScreenPatrolFiringAIFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (HorizontalScreenPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (HorizontalScreenPatrolFiringAIFactory.jclassValue) HorizontalScreenPatrolFiringAIFactory%)
 
+(define (HorizontalScreenPatrolFiringAIFactory.jinit_0 this)
+  (void))
 (define (HorizontalScreenPatrolFiringAIFactory.jnew_0)
   (define this (new HorizontalScreenPatrolFiringAIFactory% [jclass "HorizontalScreenPatrolFiringAIFactory"]))
+  (HorizontalScreenPatrolFiringAIFactory.jinit_0 this)
   this)
 
 

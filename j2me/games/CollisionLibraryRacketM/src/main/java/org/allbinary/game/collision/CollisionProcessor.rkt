@@ -15,8 +15,11 @@
         (jreturn #f))))))
 (define (CollisionProcessor.jclassValue) CollisionProcessor%)
 
+(define (CollisionProcessor.jinit_0 this)
+  (void))
 (define (CollisionProcessor.jnew_0)
   (define this (new CollisionProcessor% [jclass "CollisionProcessor"]))
+  (CollisionProcessor.jinit_0 this)
   this)
 
 

@@ -51,10 +51,12 @@
   AllBinaryCollisionManager.jcell_allBinaryCollisionManager)
 (define (AllBinaryCollisionManager.jsetstatic_allBinaryCollisionManager value) (set! AllBinaryCollisionManager.jcell_allBinaryCollisionManager value))
 
+(define (AllBinaryCollisionManager.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AllBinaryCollisionManager.jnew_0)
   (define this (new AllBinaryCollisionManager% [jclass "AllBinaryCollisionManager"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AllBinaryCollisionManager.jinit_0 this)
   this)
 
 (define (AllBinaryCollisionManager.jm_getInstance_0)

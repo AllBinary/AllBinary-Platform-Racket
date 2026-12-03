@@ -34,11 +34,14 @@
   GameGlobalsFactory.jcell_instance)
 (define (GameGlobalsFactory.jsetstatic_instance value) (set! GameGlobalsFactory.jcell_instance value))
 
-(define (GameGlobalsFactory.jnew_0)
-  (define this (new GameGlobalsFactory% [jclass "GameGlobalsFactory"]))
+(define (GameGlobalsFactory.jinit_0 this)
     (set-field! f_newCanvas this #t)
     (set-field! f_newDisplaybleTime this (Integer.jstatic_MIN_VALUE))
     (set-field! f_point this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+  (void))
+(define (GameGlobalsFactory.jnew_0)
+  (define this (new GameGlobalsFactory% [jclass "GameGlobalsFactory"]))
+  (GameGlobalsFactory.jinit_0 this)
   this)
 
 (define (GameGlobalsFactory.jm_getInstance_0)

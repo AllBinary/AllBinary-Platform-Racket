@@ -21,6 +21,8 @@
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
+(provide (all-from-out "./CompoundAnimationInterface.rkt"))
 
 (define CompoundIndexedAnimation%
   (class IndexedAnimation%
@@ -100,21 +102,24 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (vector-length (get-field f_animationInterfaceArray this)))
+            (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
 (define (CompoundIndexedAnimation.jclassValue) CompoundIndexedAnimation%)
 
-(define (CompoundIndexedAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
-  (define this (new CompoundIndexedAnimation% [jclass "CompoundIndexedAnimation"]))
+(define (CompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_animationInterfaceArray this _animationInterfaceArray)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (vector-length (get-field f_animationInterfaceArray this))))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_animationInterfaceArray this)))))))
+(define (CompoundIndexedAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (define this (new CompoundIndexedAnimation% [jclass "CompoundIndexedAnimation"]))
+  (CompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)
 
 

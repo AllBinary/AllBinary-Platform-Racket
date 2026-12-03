@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./OpenGLObject3dProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./OpenGLObject3dProcessor.rkt"))
 
 (define UniformTextureOpenGLProcessor%
   (class OpenGLObject3dProcessor%
@@ -27,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (UniformTextureOpenGLProcessor.jclassValue) UniformTextureOpenGLProcessor%)
 
+(define (UniformTextureOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
+  (OpenGLObject3dProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (UniformTextureOpenGLProcessor.jnew_2 _shaderComposite _handleIndex)
   (define this (new UniformTextureOpenGLProcessor% [jclass "UniformTextureOpenGLProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (UniformTextureOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   this)
 
 

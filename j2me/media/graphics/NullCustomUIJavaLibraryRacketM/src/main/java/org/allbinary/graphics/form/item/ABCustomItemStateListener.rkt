@@ -11,8 +11,11 @@
     (super-new)))
 (define (ABCustomItemStateListener.jclassValue) ABCustomItemStateListener%)
 
+(define (ABCustomItemStateListener.jinit_0 this)
+  (void))
 (define (ABCustomItemStateListener.jnew_0)
   (define this (new ABCustomItemStateListener% [jclass "ABCustomItemStateListener"]))
+  (ABCustomItemStateListener.jinit_0 this)
   this)
 
 

@@ -23,6 +23,8 @@
 (lazy-require ["../../../../../../../org/allbinary/logic/math/PrimitiveLongSingleton.rkt" (PrimitiveLongSingleton.jm_getInstance_0)])
 (lazy-require ["../../../../../../../org/allbinary/logic/math/PrimitiveLongUtil.rkt" (PrimitiveLongUtil.jm_createPowerOfTen_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
 (define NumberStringHud%
   (class BasicHud%
@@ -66,13 +68,13 @@
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintDX_8 _graphics (get-field f_PREPEND_STRING this) 0 (vector-length (get-field f_PREPEND_STRING this)) (get-field f_valueString this) 0 (get-field f_valueTotalDigits this) (get-field f_offset this)))))
+        (super jm_paintDX_8 _graphics (get-field f_PREPEND_STRING this) 0 (JR.length (get-field f_PREPEND_STRING this)) (get-field f_valueString this) 0 (get-field f_valueTotalDigits this) (get-field f_offset this)))))
     (define/public (jm_paintXY_3 _graphics _x _y)
     (let ([_charArray JR.null][_len JR.null][_charArray2 JR.null][_len2 JR.null])
       (let/ec jreturn
         (JR.className (get-field f_myFontProcessor this))
         (set! _charArray (get-field f_PREPEND_STRING this))
-        (set! _len (vector-length (get-field f_PREPEND_STRING this)))
+        (set! _len (JR.length (get-field f_PREPEND_STRING this)))
         (set! _charArray2 (get-field f_valueString this))
         (set! _len2 (get-field f_valueTotalDigits this))
         (JR.className (get-field f_basicSetColorUtil this))
@@ -83,8 +85,8 @@
       (let/ec jreturn (void))))))
 (define (NumberStringHud.jclassValue) NumberStringHud%)
 
-(define (NumberStringHud.jnew_6 _prependString _max _location _direction _bufferZone _basicColor)
-  (define this (new NumberStringHud% [jclass "NumberStringHud"]))
+(define (NumberStringHud.jinit_6 this _prependString _max _location _direction _bufferZone _basicColor)
+  (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
     
     
     
@@ -104,7 +106,10 @@
         (set-field! f_value this 0)
         (when (= _direction 0)
             (begin
-            (raise (JR.newException "RuntimeException" (get-field f_DIRECTION_EXCEPTION (BasicHudFactory.jm_getInstance_0))))))))
+            (raise (JR.newException "RuntimeException" (get-field f_DIRECTION_EXCEPTION (BasicHudFactory.jm_getInstance_0)))))))))
+(define (NumberStringHud.jnew_6 _prependString _max _location _direction _bufferZone _basicColor)
+  (define this (new NumberStringHud% [jclass "NumberStringHud"]))
+  (NumberStringHud.jinit_6 this _prependString _max _location _direction _bufferZone _basicColor)
   this)
 
 

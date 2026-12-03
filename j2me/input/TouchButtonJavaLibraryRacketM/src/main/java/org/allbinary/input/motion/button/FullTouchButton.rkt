@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/PointFactory.rkt" (PointFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/graphics/Rectangle.rkt" (Rectangle.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButton.rkt"))
 
 (define FullTouchButton%
   (class TouchButton%
@@ -31,20 +32,23 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (JR.className (get-field f_logUtil this)))])
             (set! _pointFactory (PointFactory.jm_getInstance_0))
-            (set! _x (JR.i32 (* (send (get-field f_rawRectangle this) jm_getWidth_0) (JR.className (get-field f_cellPositionP this)))))
-            (set! _y (JR.i32 (* (send (get-field f_rawRectangle this) jm_getHeight_0) (JR.className (get-field f_cellPositionP this)))))
-            (set-field! f_rectangleP this (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 _x _y) (JR.i32 (+ (send (get-field f_rawRectangle this) jm_getWidth_0) (JR.i32 (* 2 (get-field f_xBorder this))))) (JR.i32 (+ (send (get-field f_rawRectangle this) jm_getHeight_0) (JR.i32 (* 2 (get-field f_yBorder this)))))))
+            (set! _x (JR.i32 (* (JR.className (get-field f_rawRectangle this)) (JR.className (get-field f_cellPositionP this)))))
+            (set! _y (JR.i32 (* (JR.className (get-field f_rawRectangle this)) (JR.className (get-field f_cellPositionP this)))))
+            (set-field! f_rectangleP this (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 _x _y) (JR.i32 (+ (JR.className (get-field f_rawRectangle this)) (JR.i32 (* 2 (get-field f_xBorder this))))) (JR.i32 (+ (JR.className (get-field f_rawRectangle this)) (JR.i32 (* 2 (get-field f_yBorder this)))))))
             (set! _point (JR.className (get-field f_rectangleP this)))
             (set-field! f_animationX this (JR.i32 (+ (send _point jm_getX_0) (get-field f_xBorder this))))
             (set-field! f_animationY this (JR.i32 (+ (send _point jm_getY_0) (get-field f_yBorder this))))
             (set-field! f_hintAnimationY this (arithmetic-shift (JR.i32 (- (get-field f_animationY this) (JR.className (get-field f_rectangleP this)))) (- (bitwise-and 1 31))))))))))
 (define (FullTouchButton.jclassValue) FullTouchButton%)
 
-(define (FullTouchButton.jnew_7 _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
-  (define this (new FullTouchButton% [jclass "FullTouchButton"]))
+(define (FullTouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (TouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (FullTouchButton.jnew_7 _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (define this (new FullTouchButton% [jclass "FullTouchButton"]))
+  (FullTouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   this)
 
 (define (FullTouchButton.jm_createButton_6 _touchButtonInput _touchButtonResource _rawRectangle _cellPosition _xBorder _yBorder)

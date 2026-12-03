@@ -24,6 +24,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define MotionGestureEvent%
   (class AllBinaryEventObject%
@@ -88,8 +89,8 @@
   MotionGestureEvent.jcell_HASHCODE)
 (define (MotionGestureEvent.jsetstatic_HASHCODE value) (set! MotionGestureEvent.jcell_HASHCODE value))
 
-(define (MotionGestureEvent.jnew_3 _source _id _motionGesture)
-  (define this (new MotionGestureEvent% [jclass "MotionGestureEvent"]))
+(define (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
+  (AllBinaryEventObject.jinit_1 this _source)
     (set-field! f_motionGesture this (get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
     
     (set-field! f_previousPoint this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
@@ -99,7 +100,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_id this _id)
-        (send this jm_setMotionGesture_1 _motionGesture)))
+        (send this jm_setMotionGesture_1 _motionGesture))))
+(define (MotionGestureEvent.jnew_3 _source _id _motionGesture)
+  (define this (new MotionGestureEvent% [jclass "MotionGestureEvent"]))
+  (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
   this)
 
 

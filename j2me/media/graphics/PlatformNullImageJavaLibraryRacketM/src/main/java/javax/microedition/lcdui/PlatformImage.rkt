@@ -66,8 +66,11 @@
         (jreturn (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0))))))))
 (define (PlatformImage.jclassValue) PlatformImage%)
 
+(define (PlatformImage.jinit_0 this)
+  (void))
 (define (PlatformImage.jnew_0)
   (define this (new PlatformImage% [jclass "PlatformImage"]))
+  (PlatformImage.jinit_0 this)
   this)
 
 

@@ -127,7 +127,7 @@
     (define/public (jm_addAll_1 _newObjectArray)
     (let ([_numSize JR.null])
       (let/ec jreturn
-        (set! _numSize (vector-length _newObjectArray))
+        (set! _numSize (JR.length _newObjectArray))
         (send this jm_ensureCapacity_1 (JR.i32 (+ (get-field f_currentIndex this) _numSize)))
         (JR.arraycopy _newObjectArray 0 (get-field f_objectArray this) (get-field f_currentIndex this) _numSize)
         (set-field! f_currentIndex this (JR.i32 (+ (get-field f_currentIndex this) _numSize)))
@@ -135,7 +135,7 @@
     (define/public (jm_ensureCapacity_1 _minSize)
     (let ([_oldCapacity JR.null][_newCapacity JR.null])
       (let/ec jreturn
-        (set! _oldCapacity (vector-length (get-field f_objectArray this)))
+        (set! _oldCapacity (JR.length (get-field f_objectArray this)))
         (when (> _minSize _oldCapacity)
             (begin
             (set! _newCapacity (JR.i32 (+ (arithmetic-shift (JR.i32 (* _oldCapacity 3)) (- (bitwise-and 1 31))) 1)))
@@ -146,7 +146,7 @@
     (define/public (jm_trimToSize_0)
     (let ([_oldCapacity JR.null])
       (let/ec jreturn
-        (set! _oldCapacity (vector-length (get-field f_objectArray this)))
+        (set! _oldCapacity (JR.length (get-field f_objectArray this)))
         (when (< (get-field f_currentIndex this) _oldCapacity)
             (begin
             (set-field! f_objectArray this (send (get-field f_arrayUtil this) jm_copyOf_2 (get-field f_objectArray this) (get-field f_currentIndex this))))))))
@@ -251,11 +251,11 @@
     (define/public (jm_toArrayType_1 _objectArray)
     (let ()
       (let/ec jreturn
-        (when (< (vector-length _objectArray) (get-field f_currentIndex this))
+        (when (< (JR.length _objectArray) (get-field f_currentIndex this))
             (begin
             (jreturn (send (get-field f_arrayUtil this) jm_copyOfType_3 (get-field f_objectArray this) (get-field f_currentIndex this) (JR.className _objectArray)))))
         (JR.arraycopy (get-field f_objectArray this) 0 _objectArray 0 (get-field f_currentIndex this))
-        (when (> (vector-length _objectArray) (get-field f_currentIndex this))
+        (when (> (JR.length _objectArray) (get-field f_currentIndex this))
             (begin
             (vector-set! _objectArray (get-field f_currentIndex this) JR.null)))
         (jreturn _objectArray))))
@@ -294,14 +294,16 @@
   BasicArrayList.jcell_SIZE)
 (define (BasicArrayList.jsetstatic_SIZE value) (set! BasicArrayList.jcell_SIZE value))
 
-(define (BasicArrayList.jnew_1 _objectArray)
-  (define this (new BasicArrayList% [jclass "BasicArrayList"]))
+(define (BasicArrayList.jinit_1 this _objectArray)
     (set-field! f_arrayUtil this (ArrayUtil.jm_getInstance_0))
     
     (set-field! f_currentIndex this 0)
     (let ()
       (let/ec jreturn
-        (set-field! f_objectArray this _objectArray)))
+        (set-field! f_objectArray this _objectArray))))
+(define (BasicArrayList.jnew_1 _objectArray)
+  (define this (new BasicArrayList% [jclass "BasicArrayList"]))
+  (BasicArrayList.jinit_1 this _objectArray)
   this)
 
 

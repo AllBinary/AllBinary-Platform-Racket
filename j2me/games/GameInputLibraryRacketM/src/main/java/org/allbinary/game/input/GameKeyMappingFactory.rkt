@@ -41,8 +41,7 @@
   GameKeyMappingFactory.jcell_instance)
 (define (GameKeyMappingFactory.jsetstatic_instance value) (set! GameKeyMappingFactory.jcell_instance value))
 
-(define (GameKeyMappingFactory.jnew_0)
-  (define this (new GameKeyMappingFactory% [jclass "GameKeyMappingFactory"]))
+(define (GameKeyMappingFactory.jinit_0 this)
     (set-field! f_intKeyToGameKey this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ([_gameKeyFactory JR.null])
       (let/ec jreturn
@@ -70,7 +69,10 @@
         (send this jm_setGameKey_1 (get-field f_GAME_D _gameKeyFactory))
         (send this jm_setGameKey_1 (get-field f_FIRE _gameKeyFactory))
         (send this jm_setGameKey_1 (get-field f_LEVEL_DOWN _gameKeyFactory))
-        (send this jm_setGameKey_1 (get-field f_LEVEL_UP _gameKeyFactory))))
+        (send this jm_setGameKey_1 (get-field f_LEVEL_UP _gameKeyFactory)))))
+(define (GameKeyMappingFactory.jnew_0)
+  (define this (new GameKeyMappingFactory% [jclass "GameKeyMappingFactory"]))
+  (GameKeyMappingFactory.jinit_0 this)
   this)
 
 (define (GameKeyMappingFactory.jm_getInstance_0)

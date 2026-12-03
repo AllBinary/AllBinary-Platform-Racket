@@ -36,8 +36,7 @@
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE JR.null])))
 (define (NumberInSameGroupSequence.jclassValue) NumberInSameGroupSequence%)
 
-(define (NumberInSameGroupSequence.jnew_0)
-  (define this (new NumberInSameGroupSequence% [jclass "NumberInSameGroupSequence"]))
+(define (NumberInSameGroupSequence.jinit_0 this)
     
     
     
@@ -62,7 +61,10 @@
         (set-field! f_NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN this (send _smallIntegerSingletonFactory jm_getAt_1 107))
         (set-field! f_NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT this (send _smallIntegerSingletonFactory jm_getAt_1 108))
         (set-field! f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE this (send _smallIntegerSingletonFactory jm_getAt_1 109))
-        (set-field! f_NUMBER_ON_SAME_TEAM_SEQUENCE this (vector (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_ONE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_THREE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_SIX this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE this)))))
+        (set-field! f_NUMBER_ON_SAME_TEAM_SEQUENCE this (vector (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_ONE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_THREE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_FOUR this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_FIVE this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_SIX this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_SEVEN this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_EIGHT this) (get-field f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE this))))))
+(define (NumberInSameGroupSequence.jnew_0)
+  (define this (new NumberInSameGroupSequence% [jclass "NumberInSameGroupSequence"]))
+  (NumberInSameGroupSequence.jinit_0 this)
   this)
 
 (define (NumberInSameGroupSequence.jm_getInstance_0)

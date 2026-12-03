@@ -24,10 +24,12 @@
     (super-new)))
 (define (StringValidationJSEUtil.jclassValue) StringValidationJSEUtil%)
 
+(define (StringValidationJSEUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (StringValidationJSEUtil.jnew_0)
   (define this (new StringValidationJSEUtil% [jclass "StringValidationJSEUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (StringValidationJSEUtil.jinit_0 this)
   this)
 
 (define (StringValidationJSEUtil.jm_isBlank_1 _string)

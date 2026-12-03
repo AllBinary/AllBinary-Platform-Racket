@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/math/PrimitiveLongUtil.rkt" (PrimitiveLongUtil.jm_createPowerOfTen_1)])
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./DamageFloaters.rkt"))
 
 (define PtsDamageFloaters%
   (class DamageFloaters%
@@ -52,7 +53,7 @@
         (set! _x (send _viewPosition jm_getX_0))
         (set! _y (send _viewPosition jm_getY_0))
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_lastDamage this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_lastDamage this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (when (not (= (vector-ref (get-field f_lastDamage this) _index) 0))
@@ -71,13 +72,13 @@
   PtsDamageFloaters.jcell_basicColorArrayIndexer)
 (define (PtsDamageFloaters.jsetstatic_basicColorArrayIndexer value) (set! PtsDamageFloaters.jcell_basicColorArrayIndexer value))
 
-(define (PtsDamageFloaters.jnew_1 _layerInterface)
-  (define this (new PtsDamageFloaters% [jclass "PtsDamageFloaters"]))
+(define (PtsDamageFloaters.jinit_1 this _layerInterface)
+  (DamageFloaters.jinit_0 this)
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     
-    (set-field! f_lastDamage this (JR.newArray 0 5))
-    (set-field! f_lastDamageString this (JR.newArray 0 5 0))
-    (set-field! f_lastDamageStringSizeArray this (JR.newArray 0 5))
+    (set-field! f_lastDamage this (JR.newTypedArray #\I 0 5))
+    (set-field! f_lastDamageString this (JR.newTypedArray #\C 0 5 0))
+    (set-field! f_lastDamageStringSizeArray this (JR.newTypedArray #\I 0 5))
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 5))
     
     (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
@@ -87,11 +88,14 @@
         (set-field! f_layerInterface this _layerInterface)
         (set! _CHAR_ARRAY (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_lastDamageString this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_lastDamageString this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_lastDamageString this) _index _CHAR_ARRAY))
-                (set! _index (JR.i32 (- _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+(define (PtsDamageFloaters.jnew_1 _layerInterface)
+  (define this (new PtsDamageFloaters% [jclass "PtsDamageFloaters"]))
+  (PtsDamageFloaters.jinit_1 this _layerInterface)
   this)
 
 

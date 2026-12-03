@@ -56,10 +56,12 @@
   FrameUtil.jcell_instance)
 (define (FrameUtil.jsetstatic_instance value) (set! FrameUtil.jcell_instance value))
 
+(define (FrameUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FrameUtil.jnew_0)
   (define this (new FrameUtil% [jclass "FrameUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FrameUtil.jinit_0 this)
   this)
 
 (define (FrameUtil.jm_getInstance_0)

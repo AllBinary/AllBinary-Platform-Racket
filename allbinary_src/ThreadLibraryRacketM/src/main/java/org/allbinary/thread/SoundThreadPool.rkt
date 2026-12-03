@@ -30,8 +30,11 @@
   SoundThreadPool.jcell_instance)
 (define (SoundThreadPool.jsetstatic_instance value) (set! SoundThreadPool.jcell_instance value))
 
+(define (SoundThreadPool.jinit_0 this)
+  (void))
 (define (SoundThreadPool.jnew_0)
   (define this (new SoundThreadPool% [jclass "SoundThreadPool"]))
+  (SoundThreadPool.jinit_0 this)
   this)
 
 (define (SoundThreadPool.jm_getInstance_0)

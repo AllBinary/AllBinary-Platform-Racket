@@ -23,6 +23,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/IndexedAnimation.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define SpriteIndexedAnimation%
   (class IndexedAnimation%
@@ -39,7 +41,7 @@
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_basicColorArray this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_basicColorArray this)))
                 (let/ec jcontinue
             (when (eq? _basicColor (vector-ref (get-field f_basicColorArray this) _index))
                 (begin
@@ -49,7 +51,7 @@
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (if (< (vector-length (get-field f_basicColorArray this)) (send this jm_getFrame_0))
+        (if (< (JR.length (get-field f_basicColorArray this)) (send this jm_getFrame_0))
             (begin
             (jreturn (vector-ref (get-field f_basicColorArray this) (send this jm_getFrame_0))))
             (begin
@@ -116,8 +118,8 @@
       (let/ec jreturn (void))))))
 (define (SpriteIndexedAnimation.jclassValue) SpriteIndexedAnimation%)
 
-(define (SpriteIndexedAnimation.jnew_4 _sprite _image _basicColorArray _animationBehavior)
-  (define this (new SpriteIndexedAnimation% [jclass "SpriteIndexedAnimation"]))
+(define (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     
     
@@ -127,9 +129,12 @@
         (set-field! f_sprite this _sprite)
         (set-field! f_image this _image)
         (set-field! f_basicColorArray this _basicColorArray)
-        (when (and (not (= (vector-length (get-field f_basicColorArray this)) 0)) (not (= (send this jm_getSize_0) (vector-length (get-field f_basicColorArray this)))))
+        (when (and (not (= (JR.length (get-field f_basicColorArray this)) 0)) (not (= (send this jm_getSize_0) (JR.length (get-field f_basicColorArray this)))))
             (begin
-            (raise (JR.newException "Exception" (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (send this jm_getSize_0)) jm_append_1 "!=") jm_appendint_1 (vector-length (get-field f_basicColorArray this))) jm_toString_0)))))))
+            (raise (JR.newException "Exception" (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (send this jm_getSize_0)) jm_append_1 "!=") jm_appendint_1 (JR.length (get-field f_basicColorArray this))) jm_toString_0))))))))
+(define (SpriteIndexedAnimation.jnew_4 _sprite _image _basicColorArray _animationBehavior)
+  (define this (new SpriteIndexedAnimation% [jclass "SpriteIndexedAnimation"]))
+  (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
   this)
 
 

@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (lazy-require ["../../../../../org/allbinary/game/resource/ResourceLoadingLevelFactory.rkt" (ResourceLoadingLevelFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define GameInitializedEvent%
   (class AllBinaryEventObject%
@@ -45,13 +46,16 @@
         (jreturn (get-field f_resourceLoadingLevel this)))))))
 (define (GameInitializedEvent.jclassValue) GameInitializedEvent%)
 
-(define (GameInitializedEvent.jnew_1 _anyType)
-  (define this (new GameInitializedEvent% [jclass "GameInitializedEvent"]))
+(define (GameInitializedEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_resourceLoadingLevel this (get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameInitializedEvent.jnew_1 _anyType)
+  (define this (new GameInitializedEvent% [jclass "GameInitializedEvent"]))
+  (GameInitializedEvent.jinit_1 this _anyType)
   this)
 
 

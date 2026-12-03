@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_KEY_POUND Canvas.jstatic_KEY_NUM0)])
 (lazy-require ["../../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define HorizontalManeuverAI%
   (class BasicAI%
@@ -82,14 +83,17 @@
         (send _ownerLayerInterface jm_setPosition_3 (send _ownerLayerInterface jm_getXP_0) _y (send _ownerLayerInterface jm_getZP_0)))))))
 (define (HorizontalManeuverAI.jclassValue) HorizontalManeuverAI%)
 
-(define (HorizontalManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new HorizontalManeuverAI% [jclass "HorizontalManeuverAI"]))
+(define (HorizontalManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_currentRelativeAngle this 0)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_currentSpeed this 5)))
+        (set-field! f_currentSpeed this 5))))
+(define (HorizontalManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new HorizontalManeuverAI% [jclass "HorizontalManeuverAI"]))
+  (HorizontalManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

@@ -29,8 +29,11 @@
   TitleResource.jcell_RESOURCE_TITLE)
 (define (TitleResource.jsetstatic_RESOURCE_TITLE value) (set! TitleResource.jcell_RESOURCE_TITLE value))
 
+(define (TitleResource.jinit_0 this)
+  (void))
 (define (TitleResource.jnew_0)
   (define this (new TitleResource% [jclass "TitleResource"]))
+  (TitleResource.jinit_0 this)
   this)
 
 

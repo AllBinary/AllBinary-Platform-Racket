@@ -164,8 +164,7 @@
             (jreturn (get-field f_NOT this)))))))))
 (define (BaseGameStatistics.jclassValue) BaseGameStatistics%)
 
-(define (BaseGameStatistics.jnew_0)
-  (define this (new BaseGameStatistics% [jclass "BaseGameStatistics"]))
+(define (BaseGameStatistics.jinit_0 this)
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
     (set-field! f_updateDelayHelper this (TimeDelayHelper.jnew_1 2000))
     
@@ -178,10 +177,13 @@
     (set-field! f_SPACE_CHAR this 32)
     (set-field! f_PLUS_CHAR this (char->integer #\+))
     (set-field! f_X_CHAR this (char->integer #\X))
-    (set-field! f_CHAR_ARRAY this (vector (vector (char->integer #\F) (char->integer #\r) (char->integer #\a) (char->integer #\m) (char->integer #\e) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:)) (vector (char->integer #\X) (char->integer #\X)) (vector (char->integer #\P) (char->integer #\a) (char->integer #\i) (char->integer #\n) (char->integer #\t) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:)) (vector (char->integer #\X) (char->integer #\X))))
+    (set-field! f_CHAR_ARRAY this (vector (JR.typedArray #\C (vector (char->integer #\F) (char->integer #\r) (char->integer #\a) (char->integer #\m) (char->integer #\e) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X))) (JR.typedArray #\C (vector (char->integer #\P) (char->integer #\a) (char->integer #\i) (char->integer #\n) (char->integer #\t) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X)))))
     (set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BaseGameStatistics.jnew_0)
+  (define this (new BaseGameStatistics% [jclass "BaseGameStatistics"]))
+  (BaseGameStatistics.jinit_0 this)
   this)
 
 

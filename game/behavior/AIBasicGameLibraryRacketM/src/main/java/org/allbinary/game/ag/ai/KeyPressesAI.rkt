@@ -20,6 +20,7 @@
   "../../../../../java/lang/Integer.rkt")
 (lazy-require ["../../../../../org/allbinary/util/HashtableUtil.rkt" (HashtableUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define KeyPressesAI%
   (class BasicAI%
@@ -34,7 +35,7 @@
             (begin
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_keys this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_keys this)))
                     (let/ec jcontinue
                 (super jm_processKeyAI_1 (JR.className (vector-ref (get-field f_keys this) _index))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
@@ -64,8 +65,8 @@
         (jreturn (get-field f_on this)))))))
 (define (KeyPressesAI.jclassValue) KeyPressesAI%)
 
-(define (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new KeyPressesAI% [jclass "KeyPressesAI"]))
+(define (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_on this #t)
     
     (let ([_objectArray JR.null][_size JR.null][_index JR.null])
@@ -73,13 +74,16 @@
         (void)
         (set-field! f_keys this (JR.newArray JR.null (send _hashtable jm_size_0)))
         (set! _objectArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
-        (set! _size (vector-length _objectArray))
+        (set! _size (JR.length _objectArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (vector-set! (get-field f_keys this) _index (send _hashtable jm_get_1 (vector-ref _objectArray _index))))
-                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new KeyPressesAI% [jclass "KeyPressesAI"]))
+  (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

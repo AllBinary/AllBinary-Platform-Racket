@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PoolInterface.rkt"))
 
 (define AbstractArrayListPool%
   (class JObject%
@@ -44,20 +45,22 @@
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _cacheableInterfaces))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _cacheableInterfaces))
                 (let/ec jcontinue
             (send (get-field f_buffers this) jm_add_1 (vector-ref _cacheableInterfaces _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AbstractArrayListPool.jclassValue) AbstractArrayListPool%)
 
-(define (AbstractArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
-  (define this (new AbstractArrayListPool% [jclass "AbstractArrayListPool"]))
+(define (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_buffers this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_cacheableInterfaceFactoryInterface this _cacheableInterfaceFactoryInterface)))
+        (set-field! f_cacheableInterfaceFactoryInterface this _cacheableInterfaceFactoryInterface))))
+(define (AbstractArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (define this (new AbstractArrayListPool% [jclass "AbstractArrayListPool"]))
+  (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)
 
 

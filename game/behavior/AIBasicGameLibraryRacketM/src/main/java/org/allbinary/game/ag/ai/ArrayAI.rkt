@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define ArrayAI%
   (class BasicAI%
@@ -26,7 +27,7 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_artificialIntelligenceInterfaceArray this)))
+        (set! _size (JR.length (get-field f_artificialIntelligenceInterfaceArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -39,13 +40,16 @@
         (jreturn (get-field f_artificialIntelligenceInterfaceArray this)))))))
 (define (ArrayAI.jclassValue) ArrayAI%)
 
-(define (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
-  (define this (new ArrayAI% [jclass "ArrayAI"]))
+(define (ArrayAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_artificialIntelligenceInterfaceArray this _artificialIntelligenceInterface)))
+        (set-field! f_artificialIntelligenceInterfaceArray this _artificialIntelligenceInterface))))
+(define (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (define this (new ArrayAI% [jclass "ArrayAI"]))
+  (ArrayAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)
 
 

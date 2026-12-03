@@ -23,16 +23,18 @@
     (super-new)))
 (define (PrimitiveFloatUtil.jclassValue) PrimitiveFloatUtil%)
 
+(define (PrimitiveFloatUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (PrimitiveFloatUtil.jnew_0)
   (define this (new PrimitiveFloatUtil% [jclass "PrimitiveFloatUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (PrimitiveFloatUtil.jinit_0 this)
   this)
 
 (define (PrimitiveFloatUtil.jm_getArrayInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.newArray 0.0 0)))))
+        (jreturn (JR.newTypedArray #\F 0.0 0)))))
 
 
 

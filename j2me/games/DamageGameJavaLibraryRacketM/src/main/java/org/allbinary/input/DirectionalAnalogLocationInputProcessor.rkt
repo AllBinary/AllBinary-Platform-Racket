@@ -24,6 +24,8 @@
 (lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/android/input/motion/AnalogLocationInputProcessor.rkt"))
+(provide (all-from-out "../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
 
 (define DirectionalAnalogLocationInputProcessor%
   (class AnalogLocationInputProcessor%
@@ -73,8 +75,8 @@
         (jreturn 0))))))
 (define (DirectionalAnalogLocationInputProcessor.jclassValue) DirectionalAnalogLocationInputProcessor%)
 
-(define (DirectionalAnalogLocationInputProcessor.jnew_1 _inputProcessorArray)
-  (define this (new DirectionalAnalogLocationInputProcessor% [jclass "DirectionalAnalogLocationInputProcessor"]))
+(define (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
+  (AnalogLocationInputProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
@@ -95,7 +97,10 @@
             (set-field! f_upGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_UP (get-field f_gameKeyFactory this))))
             (set-field! f_downGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_DOWN (get-field f_gameKeyFactory this))))
             (set-field! f_leftTriggerGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_KEY_NUM0 (get-field f_gameKeyFactory this))))
-            (set-field! f_rightTriggerGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_KEY_NUM5 (get-field f_gameKeyFactory this)))))))
+            (set-field! f_rightTriggerGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_KEY_NUM5 (get-field f_gameKeyFactory this))))))))
+(define (DirectionalAnalogLocationInputProcessor.jnew_1 _inputProcessorArray)
+  (define this (new DirectionalAnalogLocationInputProcessor% [jclass "DirectionalAnalogLocationInputProcessor"]))
+  (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
   this)
 
 

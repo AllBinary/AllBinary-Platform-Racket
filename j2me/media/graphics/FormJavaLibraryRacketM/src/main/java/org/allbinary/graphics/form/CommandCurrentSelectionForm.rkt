@@ -25,6 +25,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (lazy-require ["./ItemPaintableFactory.rkt" (ItemPaintableFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ScrollCurrentSelectionForm.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define CommandCurrentSelectionForm%
   (class ScrollCurrentSelectionForm%
@@ -42,12 +44,12 @@
       (let/ec jreturn
         (set! _nullAnimation (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
         (begin
-            (set! _index (vector-length (get-field f_selectedAnimationArray this)))
+            (set! _index (JR.length (get-field f_selectedAnimationArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_selectedAnimationArray this) _index _nullAnimation)) (jloop)))))
         (begin
-            (set! _index (vector-length (get-field f_unSelectedAnimationArray this)))
+            (set! _index (JR.length (get-field f_unSelectedAnimationArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_unSelectedAnimationArray this) _index _nullAnimation)) (jloop))))))))
@@ -55,7 +57,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (vector-length _items))
+            (set! _index (JR.length _items))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (send this jm_addAt_2 _index (vector-ref _items _index))) (jloop))))))))
@@ -86,7 +88,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (vector-length _items))
+            (set! _index (JR.length _items))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (vector-ref _items _index))
@@ -180,15 +182,18 @@
         (jreturn (super jm_paintUnselectedItem_5 _graphics _index _item _x _y)))))))
 (define (CommandCurrentSelectionForm.jclassValue) CommandCurrentSelectionForm%)
 
-(define (CommandCurrentSelectionForm.jnew_6 _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
-  (define this (new CommandCurrentSelectionForm% [jclass "CommandCurrentSelectionForm"]))
+(define (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (ScrollCurrentSelectionForm.jinit_8 this _title _items (ItemPaintableFactory.jm_getInstance_0) _border (JR.i32 (- 3)) _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_selectedAnimationArray this (JR.newArray JR.null 16))
     (set-field! f_unSelectedAnimationArray this (JR.newArray JR.null 16))
     (let ()
       (let/ec jreturn
         (void)
         (send this jm_initAnimations_0)
-        (send this jm_addAll_1 _items)))
+        (send this jm_addAll_1 _items))))
+(define (CommandCurrentSelectionForm.jnew_6 _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (define this (new CommandCurrentSelectionForm% [jclass "CommandCurrentSelectionForm"]))
+  (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

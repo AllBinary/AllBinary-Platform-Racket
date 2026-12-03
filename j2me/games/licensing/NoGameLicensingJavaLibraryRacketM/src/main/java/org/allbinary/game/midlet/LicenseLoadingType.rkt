@@ -23,10 +23,12 @@
     (super-new)))
 (define (LicenseLoadingType.jclassValue) LicenseLoadingType%)
 
+(define (LicenseLoadingType.jinit_1 this _name)
+    (let ()
+      (let/ec jreturn (void))))
 (define (LicenseLoadingType.jnew_1 _name)
   (define this (new LicenseLoadingType% [jclass "LicenseLoadingType"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (LicenseLoadingType.jinit_1 this _name)
   this)
 
 

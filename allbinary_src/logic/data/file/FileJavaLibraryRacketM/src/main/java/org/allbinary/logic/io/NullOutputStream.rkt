@@ -40,8 +40,11 @@
   NullOutputStream.jcell_NULL_OUTPUT_STREAM)
 (define (NullOutputStream.jsetstatic_NULL_OUTPUT_STREAM value) (set! NullOutputStream.jcell_NULL_OUTPUT_STREAM value))
 
+(define (NullOutputStream.jinit_0 this)
+  (void))
 (define (NullOutputStream.jnew_0)
   (define this (new NullOutputStream% [jclass "NullOutputStream"]))
+  (NullOutputStream.jinit_0 this)
   this)
 
 

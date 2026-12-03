@@ -23,60 +23,60 @@
     (let ([_copy JR.null])
       (let/ec jreturn
         (set! _copy (JR.newArray JR.null _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfbyte_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\B 0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfshort_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\S 0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfint_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\I 0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOflong_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\J 0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfchar_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\C 0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOffloat_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0.0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\F 0.0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfdouble_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray 0.0 _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\D 0.0 _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_copyOfboolean_2 _original _newLength)
     (let ([_copy JR.null])
       (let/ec jreturn
-        (set! _copy (JR.newArray #f _newLength))
-        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (vector-length _original) _newLength))
+        (set! _copy (JR.newTypedArray #\Z #f _newLength))
+        (JR.arraycopy _original 0 _copy 0 (send (get-field f_mathUtil this) jm_min_2 (JR.length _original) _newLength))
         (jreturn _copy))))
     (define/public (jm_reverse_1 _intArray)
     (let ([_length JR.null][_temp JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _length (JR.i32 (- (vector-length _intArray) 1)))
+        (set! _length (JR.i32 (- (JR.length _intArray) 1)))
         (set! _temp 0)
         (set! _size (JR.idiv _length 2))
         (begin
@@ -114,8 +114,8 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (set! _endIndex (vector-length _twoDimensionalIntArray))
-        (set! _endIndex2 (vector-length (vector-ref _twoDimensionalIntArray 0)))
+        (set! _endIndex (JR.length _twoDimensionalIntArray))
+        (set! _endIndex2 (JR.length (vector-ref _twoDimensionalIntArray 0)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _endIndex)
@@ -139,7 +139,7 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _objectArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _objectArray))
                 (let/ec jcontinue
             (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (vector-ref _objectArray _index)))
             (send _stringBuffer jm_append_1 (get-field f_COMMA_SEP _commonSeps)))
@@ -152,7 +152,7 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _byteArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _byteArray))
                 (let/ec jcontinue
             (send _stringBuffer jm_appendbyte_1 (vector-ref _byteArray _index))
             (send _stringBuffer jm_append_1 (get-field f_COMMA_SEP _commonSeps)))
@@ -166,9 +166,12 @@
   ArrayUtil.jcell_instance)
 (define (ArrayUtil.jsetstatic_instance value) (set! ArrayUtil.jcell_instance value))
 
+(define (ArrayUtil.jinit_0 this)
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (void))
 (define (ArrayUtil.jnew_0)
   (define this (new ArrayUtil% [jclass "ArrayUtil"]))
-    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (ArrayUtil.jinit_0 this)
   this)
 
 (define (ArrayUtil.jm_getInstance_0)

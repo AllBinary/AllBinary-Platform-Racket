@@ -27,6 +27,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (lazy-require ["./AbeClientInformationData.rkt" (AbeClientInformationData.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AbeClientInformationInterface.rkt"))
 
 ; This is the information sent to the license server
 (define ClientInformation%
@@ -152,8 +153,7 @@
         (jreturn (get-field f_shortName this)))))))
 (define (ClientInformation.jclassValue) ClientInformation%)
 
-(define (ClientInformation.jnew_4 _name _version _specialName _shortName)
-  (define this (new ClientInformation% [jclass "ClientInformation"]))
+(define (ClientInformation.jinit_4 this _name _version _specialName _shortName)
     (set-field! f_operatingSystemInterface this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     
@@ -169,7 +169,10 @@
         (set-field! f_version this _version)
         (set-field! f_specialName this _specialName)
         (set-field! f_shortName this (send (send (send (send (StringMaker.jnew_0) jm_append_1 _shortName) jm_append_1 (get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 _version) jm_toString_0))
-        (send this jm_init_0)))
+        (send this jm_init_0))))
+(define (ClientInformation.jnew_4 _name _version _specialName _shortName)
+  (define this (new ClientInformation% [jclass "ClientInformation"]))
+  (ClientInformation.jinit_4 this _name _version _specialName _shortName)
   this)
 
 

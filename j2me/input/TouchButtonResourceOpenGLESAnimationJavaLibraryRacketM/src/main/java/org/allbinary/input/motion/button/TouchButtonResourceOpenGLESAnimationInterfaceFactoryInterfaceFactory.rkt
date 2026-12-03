@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/image/opengles/OpenGLImageCacheFactory.rkt" (OpenGLImageCacheFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.rkt"))
 
 (define TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%
   (class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%
@@ -40,11 +41,14 @@
             (jreturn #f))))))))
 (define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%)
 
-(define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jnew_0)
-  (define this (new TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory"]))
+(define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
+  (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this "OpenGL TouchButton Animations")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jnew_0)
+  (define this (new TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory"]))
+  (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   this)
 
 

@@ -42,8 +42,7 @@
       (let/ec jreturn (void))))))
 (define (OrientationToGameKeyEvent.jclassValue) OrientationToGameKeyEvent%)
 
-(define (OrientationToGameKeyEvent.jnew_0)
-  (define this (new OrientationToGameKeyEvent% [jclass "OrientationToGameKeyEvent"]))
+(define (OrientationToGameKeyEvent.jinit_0 this)
     
     (set-field! f_MIN this 15)
     (let ()
@@ -52,7 +51,10 @@
             (begin
             (set-field! f_allBinaryGyroSensor this (NoGyroSensor.jnew_0)))
             (begin
-            (raise (JR.newException "Exception" "Not Such Feature"))))))
+            (raise (JR.newException "Exception" "Not Such Feature")))))))
+(define (OrientationToGameKeyEvent.jnew_0)
+  (define this (new OrientationToGameKeyEvent% [jclass "OrientationToGameKeyEvent"]))
+  (OrientationToGameKeyEvent.jinit_0 this)
   this)
 
 

@@ -32,8 +32,11 @@
   AnimationBehavior.jcell_instance)
 (define (AnimationBehavior.jsetstatic_instance value) (set! AnimationBehavior.jcell_instance value))
 
+(define (AnimationBehavior.jinit_0 this)
+  (void))
 (define (AnimationBehavior.jnew_0)
   (define this (new AnimationBehavior% [jclass "AnimationBehavior"]))
+  (AnimationBehavior.jinit_0 this)
   this)
 
 (define (AnimationBehavior.jm_getInstance_0)

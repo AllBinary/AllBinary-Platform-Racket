@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define BoundsChangeEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   BoundsChangeEventHandler.jcell_SINGLETON)
 (define (BoundsChangeEventHandler.jsetstatic_SINGLETON value) (set! BoundsChangeEventHandler.jcell_SINGLETON value))
 
+(define (BoundsChangeEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (BoundsChangeEventHandler.jnew_0)
   (define this (new BoundsChangeEventHandler% [jclass "BoundsChangeEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (BoundsChangeEventHandler.jinit_0 this)
   this)
 
 (define (BoundsChangeEventHandler.jm_getInstance_0)

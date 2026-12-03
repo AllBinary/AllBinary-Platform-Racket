@@ -30,8 +30,11 @@
   NullOpenGLTextureProcessor.jcell_instance)
 (define (NullOpenGLTextureProcessor.jsetstatic_instance value) (set! NullOpenGLTextureProcessor.jcell_instance value))
 
+(define (NullOpenGLTextureProcessor.jinit_0 this)
+  (void))
 (define (NullOpenGLTextureProcessor.jnew_0)
   (define this (new NullOpenGLTextureProcessor% [jclass "NullOpenGLTextureProcessor"]))
+  (NullOpenGLTextureProcessor.jinit_0 this)
   this)
 
 (define (NullOpenGLTextureProcessor.jm_getInstance_0)

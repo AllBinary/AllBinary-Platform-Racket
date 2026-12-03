@@ -75,11 +75,13 @@
   WindowsOperatingSystemFactory.jcell_instance)
 (define (WindowsOperatingSystemFactory.jsetstatic_instance value) (set! WindowsOperatingSystemFactory.jcell_instance value))
 
-(define (WindowsOperatingSystemFactory.jnew_0)
-  (define this (new WindowsOperatingSystemFactory% [jclass "WindowsOperatingSystemFactory"]))
+(define (WindowsOperatingSystemFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (WindowsOperatingSystemFactory.jnew_0)
+  (define this (new WindowsOperatingSystemFactory% [jclass "WindowsOperatingSystemFactory"]))
+  (WindowsOperatingSystemFactory.jinit_0 this)
   this)
 
 (define (WindowsOperatingSystemFactory.jm_getInstance_0)

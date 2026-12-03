@@ -22,6 +22,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["./SpriteIndexedAnimation.rkt" (SpriteIndexedAnimation.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/image/BaseImageAnimationFactory.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define ColorCompositeSpriteIndexedAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -32,21 +34,24 @@
     (let ([_sprite JR.null])
       (let/ec jreturn
         (set! _sprite (send (get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (send this jm_getImage_0) (get-field f_width (get-field f_animationFactoryInitializationVisitor this)) (get-field f_height (get-field f_animationFactoryInitializationVisitor this)) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+        (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (JR.className (get-field f_animationBehaviorFactory this)))))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
         (jreturn (send this jm_getInstance_1 0)))))))
 (define (ColorCompositeSpriteIndexedAnimationFactory.jclassValue) ColorCompositeSpriteIndexedAnimationFactory%)
 
-(define (ColorCompositeSpriteIndexedAnimationFactory.jnew_5 _image _basicColorArray _width _height _animationBehaviorFactory)
-  (define this (new ColorCompositeSpriteIndexedAnimationFactory% [jclass "ColorCompositeSpriteIndexedAnimationFactory"]))
+(define (ColorCompositeSpriteIndexedAnimationFactory.jinit_5 this _image _basicColorArray _width _height _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_basicColorArray this _basicColorArray)))
+        (set-field! f_basicColorArray this _basicColorArray))))
+(define (ColorCompositeSpriteIndexedAnimationFactory.jnew_5 _image _basicColorArray _width _height _animationBehaviorFactory)
+  (define this (new ColorCompositeSpriteIndexedAnimationFactory% [jclass "ColorCompositeSpriteIndexedAnimationFactory"]))
+  (ColorCompositeSpriteIndexedAnimationFactory.jinit_5 this _image _basicColorArray _width _height _animationBehaviorFactory)
   this)
 
 

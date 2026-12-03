@@ -30,8 +30,11 @@
   PrimaryPlayerQueueFactory.jcell_SINGLETON)
 (define (PrimaryPlayerQueueFactory.jsetstatic_SINGLETON value) (set! PrimaryPlayerQueueFactory.jcell_SINGLETON value))
 
+(define (PrimaryPlayerQueueFactory.jinit_0 this)
+  (void))
 (define (PrimaryPlayerQueueFactory.jnew_0)
   (define this (new PrimaryPlayerQueueFactory% [jclass "PrimaryPlayerQueueFactory"]))
+  (PrimaryPlayerQueueFactory.jinit_0 this)
   this)
 
 (define (PrimaryPlayerQueueFactory.jm_getInstance_0)

@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1 CircularIndexUtil.jm_createInstanceAt_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/ProcessPaintable.rkt"))
 
 (define BufferedGameCanvasPaintHelper%
   (class ProcessPaintable%
@@ -52,8 +53,8 @@
   BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES)
 (define (BufferedGameCanvasPaintHelper.jsetstatic_MAX_IMAGES value) (set! BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES value))
 
-(define (BufferedGameCanvasPaintHelper.jnew_1 _gameCanvas)
-  (define this (new BufferedGameCanvasPaintHelper% [jclass "BufferedGameCanvasPaintHelper"]))
+(define (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
+  (ProcessPaintable.jinit_0 this)
     (set-field! f_gameCanvas this (NullCanvas.jstatic_NULL_CANVAS))
     (set-field! f_offScreenImage this (JR.newArray JR.null (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
     (set-field! f_previousImage this (NullImage.jstatic_NULL_IMAGE))
@@ -62,7 +63,10 @@
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" "No Longer Used"))))
+        (raise (JR.newException "Exception" "No Longer Used")))))
+(define (BufferedGameCanvasPaintHelper.jnew_1 _gameCanvas)
+  (define this (new BufferedGameCanvasPaintHelper% [jclass "BufferedGameCanvasPaintHelper"]))
+  (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
   this)
 
 

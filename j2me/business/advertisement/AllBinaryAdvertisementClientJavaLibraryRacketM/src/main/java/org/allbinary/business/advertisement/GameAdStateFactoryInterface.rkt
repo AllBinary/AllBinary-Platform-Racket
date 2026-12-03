@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstanceForApp")))))
 (define (GameAdStateFactoryInterface.jclassValue) GameAdStateFactoryInterface%)
 
+(define (GameAdStateFactoryInterface.jinit_0 this)
+  (void))
 (define (GameAdStateFactoryInterface.jnew_0)
   (define this (new GameAdStateFactoryInterface% [jclass "GameAdStateFactoryInterface"]))
+  (GameAdStateFactoryInterface.jinit_0 this)
   this)
 
 

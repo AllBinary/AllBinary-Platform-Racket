@@ -20,14 +20,15 @@
 (lazy-require ["../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (lazy-require ["./CustomGPoint.rkt" (CustomGPoint.jm_getInstance3_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/logic/util/cache/BaseCircularPool.rkt"))
 
 (define GPointCircularPool%
   (class BaseCircularPool%
     (super-new)))
 (define (GPointCircularPool.jclassValue) GPointCircularPool%)
 
-(define (GPointCircularPool.jnew_1 _size)
-  (define this (new GPointCircularPool% [jclass "GPointCircularPool"]))
+(define (GPointCircularPool.jinit_1 this _size)
+  (BaseCircularPool.jinit_0 this)
     (let ([_index JR.null])
       (let/ec jreturn
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _size))
@@ -37,7 +38,10 @@
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_OBJECT_ARRAY this) _index (CustomGPoint.jm_getInstance3_2 0 0)))
-                (set! _index (JR.i32 (- _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+(define (GPointCircularPool.jnew_1 _size)
+  (define this (new GPointCircularPool% [jclass "GPointCircularPool"]))
+  (GPointCircularPool.jinit_1 this _size)
   this)
 
 

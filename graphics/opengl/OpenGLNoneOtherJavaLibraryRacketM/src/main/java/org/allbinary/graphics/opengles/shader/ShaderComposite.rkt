@@ -53,8 +53,7 @@
         (set-field! f_programHandle this (send (get-field f_shaderInitializer this) jm_init_3 _gl (get-field f_shaderArray this) (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0))))))))
 (define (ShaderComposite.jclassValue) ShaderComposite%)
 
-(define (ShaderComposite.jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
-  (define this (new ShaderComposite% [jclass "ShaderComposite"]))
+(define (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
     
     
     
@@ -87,7 +86,10 @@
         (set-field! f_modelViewProjection this _modelViewProjection)
         (set-field! f_colorOpenGLProcessor this _colorOpenGLProcessor)
         (set-field! f_vertexOpenGLProcessor this _vertexOpenGLProcessor)
-        (set-field! f_disableProgramShaderOpenGLProcessor this _disableProgramShaderOpenGLProcessor)))
+        (set-field! f_disableProgramShaderOpenGLProcessor this _disableProgramShaderOpenGLProcessor))))
+(define (ShaderComposite.jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
+  (define this (new ShaderComposite% [jclass "ShaderComposite"]))
+  (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
   this)
 
 

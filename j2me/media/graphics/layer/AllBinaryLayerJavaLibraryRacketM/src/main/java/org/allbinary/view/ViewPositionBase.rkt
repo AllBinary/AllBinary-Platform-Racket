@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "../../../org/allbinary/graphics/GPoint.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/graphics/GPoint.rkt"))
 
 (define ViewPositionBase%
   (class GPoint%
@@ -45,11 +46,14 @@
   ViewPositionBase.jcell_NULL_VIEW_POSITION)
 (define (ViewPositionBase.jsetstatic_NULL_VIEW_POSITION value) (set! ViewPositionBase.jcell_NULL_VIEW_POSITION value))
 
-(define (ViewPositionBase.jnew_3 _x _y _z)
-  (define this (new ViewPositionBase% [jclass "ViewPositionBase"]))
+(define (ViewPositionBase.jinit_3 this _x _y _z)
+  (GPoint.jinit_3 this _x _y _z)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ViewPositionBase.jnew_3 _x _y _z)
+  (define this (new ViewPositionBase% [jclass "ViewPositionBase"]))
+  (ViewPositionBase.jinit_3 this _x _y _z)
   this)
 
 

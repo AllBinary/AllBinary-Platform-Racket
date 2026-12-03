@@ -8,6 +8,7 @@
 (lazy-require ["../../../../org/allbinary/logic/math/MathUtil.rkt" (MathUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/ScaleFactorFactory.rkt" (ScaleFactorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicConstantVelocityMovement.rkt"))
 
 (define PreciseConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
@@ -39,15 +40,18 @@
             (set-field! f_accumulatedZ this 0))))))))
 (define (PreciseConstantVelocityMovement.jclassValue) PreciseConstantVelocityMovement%)
 
-(define (PreciseConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
-  (define this (new PreciseConstantVelocityMovement% [jclass "PreciseConstantVelocityMovement"]))
+(define (PreciseConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
+  (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
     
     
     
     (set-field! f_factorValue this (get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PreciseConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (define this (new PreciseConstantVelocityMovement% [jclass "PreciseConstantVelocityMovement"]))
+  (PreciseConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)
 
 

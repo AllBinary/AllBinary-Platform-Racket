@@ -24,6 +24,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/Input.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
 
 (define TouchButtonInput%
   (class Input%
@@ -50,8 +52,8 @@
         (jreturn (get-field f_gameKeyEvent this)))))))
 (define (TouchButtonInput.jclassValue) TouchButtonInput%)
 
-(define (TouchButtonInput.jnew_2 _id _name)
-  (define this (new TouchButtonInput% [jclass "TouchButtonInput"]))
+(define (TouchButtonInput.jinit_2 this _id _name)
+  (Input.jinit_2 this _id _name)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     (set-field! f_TOUCH_BUTTON_SOURCE_ID this (get-field f_TOUCH_BUTTON_SOURCE_ID (get-field f_gameKeyEventFactory this)))
@@ -60,7 +62,10 @@
       (let/ec jreturn
         (void)
         (set! _inputFactory (InputFactory.jm_getInstance_0))
-        (send _inputFactory jm_add_2 (send this jm_getId_0) this)))
+        (send _inputFactory jm_add_2 (send this jm_getId_0) this))))
+(define (TouchButtonInput.jnew_2 _id _name)
+  (define this (new TouchButtonInput% [jclass "TouchButtonInput"]))
+  (TouchButtonInput.jinit_2 this _id _name)
   this)
 
 

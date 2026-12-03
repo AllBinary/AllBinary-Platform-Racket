@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setPosition")))))
 (define (PositionInterface.jclassValue) PositionInterface%)
 
+(define (PositionInterface.jinit_0 this)
+  (void))
 (define (PositionInterface.jnew_0)
   (define this (new PositionInterface% [jclass "PositionInterface"]))
+  (PositionInterface.jinit_0 this)
   this)
 
 

@@ -63,14 +63,16 @@
   AngleInfo.jcell_ANGLE)
 (define (AngleInfo.jsetstatic_ANGLE value) (set! AngleInfo.jcell_ANGLE value))
 
-(define (AngleInfo.jnew_1 _angleIncrementInfo)
-  (define this (new AngleInfo% [jclass "AngleInfo"]))
+(define (AngleInfo.jinit_1 this _angleIncrementInfo)
     
     (set-field! f_angle this 0)
     (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_angleIncrementInfo this _angleIncrementInfo)))
+        (set-field! f_angleIncrementInfo this _angleIncrementInfo))))
+(define (AngleInfo.jnew_1 _angleIncrementInfo)
+  (define this (new AngleInfo% [jclass "AngleInfo"]))
+  (AngleInfo.jinit_1 this _angleIncrementInfo)
   this)
 
 (define (AngleInfo.jm_getInstance_1 _angleIncrement)

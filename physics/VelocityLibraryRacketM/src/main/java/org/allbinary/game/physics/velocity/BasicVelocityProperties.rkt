@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../org/allbinary/math/PositionStrings.rkt" (PositionStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicVelocityInterface.rkt"))
 
 (define BasicVelocityProperties%
   (class JObject%
@@ -133,8 +134,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicVelocityProperties.jclassValue) BasicVelocityProperties%)
 
-(define (BasicVelocityProperties.jnew_0)
-  (define this (new BasicVelocityProperties% [jclass "BasicVelocityProperties"]))
+(define (BasicVelocityProperties.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -145,7 +145,10 @@
       (let/ec jreturn
         (set-field! f_velocityXBasicDecimal this (BasicDecimal.jnew_1 0))
         (set-field! f_velocityYBasicDecimal this (BasicDecimal.jnew_1 0))
-        (set-field! f_velocityZBasicDecimal this (BasicDecimal.jnew_1 0))))
+        (set-field! f_velocityZBasicDecimal this (BasicDecimal.jnew_1 0)))))
+(define (BasicVelocityProperties.jnew_0)
+  (define this (new BasicVelocityProperties% [jclass "BasicVelocityProperties"]))
+  (BasicVelocityProperties.jinit_0 this)
   this)
 
 

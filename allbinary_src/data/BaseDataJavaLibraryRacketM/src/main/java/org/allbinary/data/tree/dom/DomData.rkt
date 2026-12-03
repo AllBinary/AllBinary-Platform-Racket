@@ -53,10 +53,12 @@
   DomData.jcell_INDEX)
 (define (DomData.jsetstatic_INDEX value) (set! DomData.jcell_INDEX value))
 
+(define (DomData.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DomData.jnew_0)
   (define this (new DomData% [jclass "DomData"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DomData.jinit_0 this)
   this)
 
 

@@ -25,11 +25,14 @@
     (super-new)))
 (define (AbFileOutputStream.jclassValue) AbFileOutputStream%)
 
-(define (AbFileOutputStream.jnew_2 _name _append)
-  (define this (new AbFileOutputStream% [jclass "AbFileOutputStream"]))
+(define (AbFileOutputStream.jinit_2 this _name _append)
+  (JR.superInit this 'jsuper_2 _name _append)
     (let ()
       (let/ec jreturn
-        (JR.superInit this 'jsuper_2 _name _append)))
+        (void))))
+(define (AbFileOutputStream.jnew_2 _name _append)
+  (define this (new AbFileOutputStream% [jclass "AbFileOutputStream"]))
+  (AbFileOutputStream.jinit_2 this _name _append)
   this)
 
 (define (AbFileOutputStream.jm_createFromAbFile_1 _file)

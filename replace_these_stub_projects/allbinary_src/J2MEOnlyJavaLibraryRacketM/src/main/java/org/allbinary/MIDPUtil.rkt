@@ -54,8 +54,11 @@
   MIDPUtil.jcell_instance)
 (define (MIDPUtil.jsetstatic_instance value) (set! MIDPUtil.jcell_instance value))
 
+(define (MIDPUtil.jinit_0 this)
+  (void))
 (define (MIDPUtil.jnew_0)
   (define this (new MIDPUtil% [jclass "MIDPUtil"]))
+  (MIDPUtil.jinit_0 this)
   this)
 
 (define (MIDPUtil.jm_getInstance_0)

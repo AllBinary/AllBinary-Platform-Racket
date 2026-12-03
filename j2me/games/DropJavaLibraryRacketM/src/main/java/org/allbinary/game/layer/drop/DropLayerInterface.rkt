@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/LayerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/LayerInterface.rkt"))
 
 (define DropLayerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getDroppedLayer")))))
 (define (DropLayerInterface.jclassValue) DropLayerInterface%)
 
+(define (DropLayerInterface.jinit_0 this)
+  (void))
 (define (DropLayerInterface.jnew_0)
   (define this (new DropLayerInterface% [jclass "DropLayerInterface"]))
+  (DropLayerInterface.jinit_0 this)
   this)
 
 

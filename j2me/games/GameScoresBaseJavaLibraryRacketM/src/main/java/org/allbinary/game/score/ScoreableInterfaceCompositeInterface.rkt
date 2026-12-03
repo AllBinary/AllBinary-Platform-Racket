@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getScoreableInterface")))))
 (define (ScoreableInterfaceCompositeInterface.jclassValue) ScoreableInterfaceCompositeInterface%)
 
+(define (ScoreableInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (ScoreableInterfaceCompositeInterface.jnew_0)
   (define this (new ScoreableInterfaceCompositeInterface% [jclass "ScoreableInterfaceCompositeInterface"]))
+  (ScoreableInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

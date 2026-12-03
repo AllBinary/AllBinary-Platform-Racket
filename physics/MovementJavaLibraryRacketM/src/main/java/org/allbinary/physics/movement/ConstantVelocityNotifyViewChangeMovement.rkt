@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/logic/math/vector/AxisMathVectorUtil.rkt" (AxisMathVectorUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Movement.rkt"))
 
 (define ConstantVelocityNotifyViewChangeMovement%
   (class Movement%
@@ -59,15 +60,18 @@
         (send (get-field f_basicVelocityProperties this) jm_zero_0))))))
 (define (ConstantVelocityNotifyViewChangeMovement.jclassValue) ConstantVelocityNotifyViewChangeMovement%)
 
-(define (ConstantVelocityNotifyViewChangeMovement.jnew_0)
-  (define this (new ConstantVelocityNotifyViewChangeMovement% [jclass "ConstantVelocityNotifyViewChangeMovement"]))
+(define (ConstantVelocityNotifyViewChangeMovement.jinit_0 this)
+  (Movement.jinit_0 this)
     
     
     (set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (set-field! f_speedBasicDecimal this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
-        (set-field! f_basicVelocityProperties this (BasicVelocityProperties.jnew_0))))
+        (set-field! f_basicVelocityProperties this (BasicVelocityProperties.jnew_0)))))
+(define (ConstantVelocityNotifyViewChangeMovement.jnew_0)
+  (define this (new ConstantVelocityNotifyViewChangeMovement% [jclass "ConstantVelocityNotifyViewChangeMovement"]))
+  (ConstantVelocityNotifyViewChangeMovement.jinit_0 this)
   this)
 
 

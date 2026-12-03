@@ -20,14 +20,15 @@
 (lazy-require ["../../../../org/allbinary/game/configuration/persistance/GamePersistanceStrings.rkt" (GamePersistanceStrings.jm_getInstance_0)])
 (lazy-require ["./GameKeyFactory.rkt" (GameKeyFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/mapping/PersistentInputMapping.rkt"))
 
 (define NormalJ2MEDefaultGameInputMapping%
   (class PersistentInputMapping%
     (super-new)))
 (define (NormalJ2MEDefaultGameInputMapping.jclassValue) NormalJ2MEDefaultGameInputMapping%)
 
-(define (NormalJ2MEDefaultGameInputMapping.jnew_0)
-  (define this (new NormalJ2MEDefaultGameInputMapping% [jclass "NormalJ2MEDefaultGameInputMapping"]))
+(define (NormalJ2MEDefaultGameInputMapping.jinit_0 this)
+  (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_gameKeyFactory JR.null])
       (let/ec jreturn
         (void)
@@ -55,7 +56,10 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM7 _gameKeyFactory) (get-field f_KEY_NUM7 _gameKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM9 _gameKeyFactory) (get-field f_KEY_NUM9 _gameKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM0 _gameKeyFactory) (get-field f_KEY_NUM0 _gameKeyFactory))
-        (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM1 _gameKeyFactory) (get-field f_FIRE _gameKeyFactory))))
+        (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM1 _gameKeyFactory) (get-field f_FIRE _gameKeyFactory)))))
+(define (NormalJ2MEDefaultGameInputMapping.jnew_0)
+  (define this (new NormalJ2MEDefaultGameInputMapping% [jclass "NormalJ2MEDefaultGameInputMapping"]))
+  (NormalJ2MEDefaultGameInputMapping.jinit_0 this)
   this)
 
 

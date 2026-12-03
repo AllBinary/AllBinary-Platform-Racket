@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstanceAt_2)])
 (lazy-require ["./NullHighScoresSingletonFactory.rkt" (NullHighScoresSingletonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresHelperBase.rkt"))
 
 (define HighScoresHelper2%
   (class HighScoresHelperBase%
@@ -38,29 +39,33 @@
     (let ()
       (let/ec jreturn
         (super jm_setHighScoresArray_1 _highScoresArrayP)
-        (send (get-field f_circularIndexUtil this) jm_setSize_1 (vector-length (get-field f_highScoresArrayP this)))
+        (send (get-field f_circularIndexUtil this) jm_setSize_1 (JR.length (get-field f_highScoresArrayP this)))
         (send this jm_selectHighScores_0))))
     (define/override (jm_selectHighScores_0)
     (let ([_highScores JR.null][_index JR.null])
       (let/ec jreturn
-        (when (= (vector-length (get-field f_highScoresArrayP this)) 0)
+        (when (= (JR.length (get-field f_highScoresArrayP this)) 0)
             (begin
             (send this jm_setSelectedHighScores_1 (NullHighScoresSingletonFactory.jm_getInstance_0))
             (jreturn (void))))
         (send (get-field f_circularIndexUtil this) jm_next_0)
         (set! _highScores (vector-ref (get-field f_highScoresArrayP this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)))
         (set! _index 0)
-        (let/ec jbreak (let jloop () (when (and (< (send _highScores jm_getTotal_0) 1) (< _index (vector-length (get-field f_highScoresArrayP this))))
+        (let/ec jbreak (let jloop () (when (and (< (send _highScores jm_getTotal_0) 1) (< _index (JR.length (get-field f_highScoresArrayP this))))
                 (let/ec jcontinue
             (set! _highScores (vector-ref (get-field f_highScoresArrayP this) (send (get-field f_circularIndexUtil this) jm_next_0)))
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (send this jm_setSelectedHighScores_1 _highScores))))))
 (define (HighScoresHelper2.jclassValue) HighScoresHelper2%)
 
-(define (HighScoresHelper2.jnew_0)
-  (define this (new HighScoresHelper2% [jclass "HighScoresHelper2"]))
+(define (HighScoresHelper2.jinit_0 this)
+  (HighScoresHelperBase.jinit_0 this)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
     (set-field! f_selectedHighScores this (NullHighScoresSingletonFactory.jm_getInstance_0))
+  (void))
+(define (HighScoresHelper2.jnew_0)
+  (define this (new HighScoresHelper2% [jclass "HighScoresHelper2"]))
+  (HighScoresHelper2.jinit_0 this)
   this)
 
 

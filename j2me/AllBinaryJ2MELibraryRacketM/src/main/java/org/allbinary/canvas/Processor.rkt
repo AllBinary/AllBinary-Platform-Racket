@@ -35,8 +35,11 @@
   Processor.jcell_SINGLETON)
 (define (Processor.jsetstatic_SINGLETON value) (set! Processor.jcell_SINGLETON value))
 
+(define (Processor.jinit_0 this)
+  (void))
 (define (Processor.jnew_0)
   (define this (new Processor% [jclass "Processor"]))
+  (Processor.jinit_0 this)
   this)
 
 (define (Processor.jm_getInstance_0)

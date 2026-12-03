@@ -34,8 +34,11 @@
   TouchButtonsBuilderFactory.jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY)
 (define (TouchButtonsBuilderFactory.jsetstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY value) (set! TouchButtonsBuilderFactory.jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY value))
 
+(define (TouchButtonsBuilderFactory.jinit_0 this)
+  (void))
 (define (TouchButtonsBuilderFactory.jnew_0)
   (define this (new TouchButtonsBuilderFactory% [jclass "TouchButtonsBuilderFactory"]))
+  (TouchButtonsBuilderFactory.jinit_0 this)
   this)
 
 

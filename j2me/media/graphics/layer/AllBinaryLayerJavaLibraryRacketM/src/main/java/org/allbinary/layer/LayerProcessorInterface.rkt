@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./BasicLayerProcessorInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicLayerProcessorInterface.rkt"))
 
 (define LayerProcessorInterface%
   (class JObject%
@@ -30,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "isProcessorLayer")))))
 (define (LayerProcessorInterface.jclassValue) LayerProcessorInterface%)
 
+(define (LayerProcessorInterface.jinit_0 this)
+  (void))
 (define (LayerProcessorInterface.jnew_0)
   (define this (new LayerProcessorInterface% [jclass "LayerProcessorInterface"]))
+  (LayerProcessorInterface.jinit_0 this)
   this)
 
 

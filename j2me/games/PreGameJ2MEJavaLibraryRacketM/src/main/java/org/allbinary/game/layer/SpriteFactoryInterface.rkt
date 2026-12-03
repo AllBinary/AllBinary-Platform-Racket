@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "createSprite")))))
 (define (SpriteFactoryInterface.jclassValue) SpriteFactoryInterface%)
 
+(define (SpriteFactoryInterface.jinit_0 this)
+  (void))
 (define (SpriteFactoryInterface.jnew_0)
   (define this (new SpriteFactoryInterface% [jclass "SpriteFactoryInterface"]))
+  (SpriteFactoryInterface.jinit_0 this)
   this)
 
 

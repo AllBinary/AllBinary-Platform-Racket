@@ -49,14 +49,16 @@
   GameConfigurationSingleton.jcell_SINGLETON)
 (define (GameConfigurationSingleton.jsetstatic_SINGLETON value) (set! GameConfigurationSingleton.jcell_SINGLETON value))
 
-(define (GameConfigurationSingleton.jnew_0)
-  (define this (new GameConfigurationSingleton% [jclass "GameConfigurationSingleton"]))
+(define (GameConfigurationSingleton.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_list this (BasicArrayListD.jnew_0))
-        (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))))
+        (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
+(define (GameConfigurationSingleton.jnew_0)
+  (define this (new GameConfigurationSingleton% [jclass "GameConfigurationSingleton"]))
+  (GameConfigurationSingleton.jinit_0 this)
   this)
 
 (define (GameConfigurationSingleton.jm_getInstance_0)

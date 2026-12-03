@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.rkt"))
 
 (define NoCompleteMotionGestureInputEventListener%
   (class JObject%
@@ -39,10 +40,12 @@
   NoCompleteMotionGestureInputEventListener.jcell_instance)
 (define (NoCompleteMotionGestureInputEventListener.jsetstatic_instance value) (set! NoCompleteMotionGestureInputEventListener.jcell_instance value))
 
+(define (NoCompleteMotionGestureInputEventListener.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NoCompleteMotionGestureInputEventListener.jnew_0)
   (define this (new NoCompleteMotionGestureInputEventListener% [jclass "NoCompleteMotionGestureInputEventListener"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NoCompleteMotionGestureInputEventListener.jinit_0 this)
   this)
 
 (define (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)

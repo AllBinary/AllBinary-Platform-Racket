@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TrackballMotionGestureFactory.rkt" (TrackballMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define UpTrackballInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   UpTrackballInputToGameKeyEventAction.jcell_instance)
 (define (UpTrackballInputToGameKeyEventAction.jsetstatic_instance value) (set! UpTrackballInputToGameKeyEventAction.jcell_instance value))
 
-(define (UpTrackballInputToGameKeyEventAction.jnew_0)
-  (define this (new UpTrackballInputToGameKeyEventAction% [jclass "UpTrackballInputToGameKeyEventAction"]))
+(define (UpTrackballInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (TrackballMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (UpTrackballInputToGameKeyEventAction.jnew_0)
+  (define this (new UpTrackballInputToGameKeyEventAction% [jclass "UpTrackballInputToGameKeyEventAction"]))
+  (UpTrackballInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (UpTrackballInputToGameKeyEventAction.jm_getInstance_0)

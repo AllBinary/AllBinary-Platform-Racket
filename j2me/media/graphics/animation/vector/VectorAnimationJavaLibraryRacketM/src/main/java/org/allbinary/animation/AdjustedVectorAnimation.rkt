@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./VectorAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./VectorAnimation.rkt"))
 
 (define AdjustedVectorAnimation%
   (class VectorAnimation%
@@ -30,15 +31,18 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustedVectorAnimation.jclassValue) AdjustedVectorAnimation%)
 
-(define (AdjustedVectorAnimation.jnew_5 _currentPoints _basicColor _dx _dy _animationBehavior)
-  (define this (new AdjustedVectorAnimation% [jclass "AdjustedVectorAnimation"]))
+(define (AdjustedVectorAnimation.jinit_5 this _currentPoints _basicColor _dx _dy _animationBehavior)
+  (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy)))
+        (set-field! f_dy this _dy))))
+(define (AdjustedVectorAnimation.jnew_5 _currentPoints _basicColor _dx _dy _animationBehavior)
+  (define this (new AdjustedVectorAnimation% [jclass "AdjustedVectorAnimation"]))
+  (AdjustedVectorAnimation.jinit_5 this _currentPoints _basicColor _dx _dy _animationBehavior)
   this)
 
 

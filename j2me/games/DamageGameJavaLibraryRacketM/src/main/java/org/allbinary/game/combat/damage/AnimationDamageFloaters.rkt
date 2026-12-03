@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./DamageFloaters.rkt"))
 
 (define AnimationDamageFloaters%
   (class DamageFloaters%
@@ -50,7 +51,7 @@
             (set! _y (send _viewPosition jm_getY_0))
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_animationInterfaceArray this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_animationInterfaceArray this)))
                     (let/ec jcontinue
                 (set! _animationInterface (vector-ref (get-field f_animationInterfaceArray this) _index))
                 (when (< (send _animationInterface jm_getFrame_0) (JR.i32 (- (send _animationInterface jm_getAnimationSize_0) 1)))
@@ -61,8 +62,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (AnimationDamageFloaters.jclassValue) AnimationDamageFloaters%)
 
-(define (AnimationDamageFloaters.jnew_4 _layerInterface _animationInterfaceArray _dx _dy)
-  (define this (new AnimationDamageFloaters% [jclass "AnimationDamageFloaters"]))
+(define (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
+  (DamageFloaters.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -73,15 +74,18 @@
       (let/ec jreturn
         (set-field! f_animationInterfaceArray this _animationInterfaceArray)
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_animationInterfaceArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_animationInterfaceArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (set-field! f_layerInterface this _layerInterface)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (vector-length (get-field f_animationInterfaceArray this))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_animationInterfaceArray this))))
         (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy)))
+        (set-field! f_dy this _dy))))
+(define (AnimationDamageFloaters.jnew_4 _layerInterface _animationInterfaceArray _dx _dy)
+  (define this (new AnimationDamageFloaters% [jclass "AnimationDamageFloaters"]))
+  (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
   this)
 
 

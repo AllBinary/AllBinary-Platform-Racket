@@ -19,6 +19,7 @@
   "./ColorFillBasePaintable.rkt")
 (lazy-require ["../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ColorFillBasePaintable.rkt"))
 
 (define ColorFillPaintable%
   (class ColorFillBasePaintable%
@@ -31,12 +32,15 @@
         (send _graphics jm_fillRect_4 0 0 (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0) (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0)))))))
 (define (ColorFillPaintable.jclassValue) ColorFillPaintable%)
 
-(define (ColorFillPaintable.jnew_1 _basicColor)
-  (define this (new ColorFillPaintable% [jclass "ColorFillPaintable"]))
+(define (ColorFillPaintable.jinit_1 this _basicColor)
+  (ColorFillBasePaintable.jinit_1 this _basicColor)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ColorFillPaintable.jnew_1 _basicColor)
+  (define this (new ColorFillPaintable% [jclass "ColorFillPaintable"]))
+  (ColorFillPaintable.jinit_1 this _basicColor)
   this)
 
 

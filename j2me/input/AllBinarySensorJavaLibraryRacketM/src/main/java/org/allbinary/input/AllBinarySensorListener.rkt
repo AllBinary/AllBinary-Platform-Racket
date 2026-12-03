@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onSensorChange")))))
 (define (AllBinarySensorListener.jclassValue) AllBinarySensorListener%)
 
+(define (AllBinarySensorListener.jinit_0 this)
+  (void))
 (define (AllBinarySensorListener.jnew_0)
   (define this (new AllBinarySensorListener% [jclass "AllBinarySensorListener"]))
+  (AllBinarySensorListener.jinit_0 this)
   this)
 
 

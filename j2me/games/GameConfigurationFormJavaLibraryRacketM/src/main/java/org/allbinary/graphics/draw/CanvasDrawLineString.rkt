@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (lazy-require ["./DrawStringUtil.rkt" (DrawStringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define CanvasDrawLineString%
   (class JObject%
@@ -49,8 +50,7 @@
   CanvasDrawLineString.jcell_NULL_CANVAS_DRAW_LINE_STRING)
 (define (CanvasDrawLineString.jsetstatic_NULL_CANVAS_DRAW_LINE_STRING value) (set! CanvasDrawLineString.jcell_NULL_CANVAS_DRAW_LINE_STRING value))
 
-(define (CanvasDrawLineString.jnew_2 _x _y)
-  (define this (new CanvasDrawLineString% [jclass "CanvasDrawLineString"]))
+(define (CanvasDrawLineString.jinit_2 this _x _y)
     (set-field! f_drawStringUtil this (DrawStringUtil.jm_getInstance_0))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
@@ -59,7 +59,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_x this _x)
-        (set-field! f_y this _y)))
+        (set-field! f_y this _y))))
+(define (CanvasDrawLineString.jnew_2 _x _y)
+  (define this (new CanvasDrawLineString% [jclass "CanvasDrawLineString"]))
+  (CanvasDrawLineString.jinit_2 this _x _y)
   this)
 
 

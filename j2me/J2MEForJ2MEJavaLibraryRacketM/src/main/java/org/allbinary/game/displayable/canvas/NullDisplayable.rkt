@@ -25,11 +25,13 @@
   NullDisplayable.jcell_SINGLETON)
 (define (NullDisplayable.jsetstatic_SINGLETON value) (set! NullDisplayable.jcell_SINGLETON value))
 
-(define (NullDisplayable.jnew_0)
-  (define this (new NullDisplayable% [jclass "NullDisplayable"]))
+(define (NullDisplayable.jinit_0 this)
     (set-field! f_baseGameStatistics this (GameStatisticsFactory.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (NullDisplayable.jnew_0)
+  (define this (new NullDisplayable% [jclass "NullDisplayable"]))
+  (NullDisplayable.jinit_0 this)
   this)
 
 (define (NullDisplayable.jm_getInstance_0)

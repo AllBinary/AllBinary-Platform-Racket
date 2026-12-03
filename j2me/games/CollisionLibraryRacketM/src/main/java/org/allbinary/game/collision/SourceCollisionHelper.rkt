@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CollisionHelper.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CollisionHelper.rkt"))
 
 (define SourceCollisionHelper%
   (class CollisionHelper%
@@ -31,11 +32,14 @@
         (jreturn #f))))))
 (define (SourceCollisionHelper.jclassValue) SourceCollisionHelper%)
 
-(define (SourceCollisionHelper.jnew_1 _layerInterface)
-  (define this (new SourceCollisionHelper% [jclass "SourceCollisionHelper"]))
+(define (SourceCollisionHelper.jinit_1 this _layerInterface)
+  (CollisionHelper.jinit_1 this _layerInterface)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SourceCollisionHelper.jnew_1 _layerInterface)
+  (define this (new SourceCollisionHelper% [jclass "SourceCollisionHelper"]))
+  (SourceCollisionHelper.jinit_1 this _layerInterface)
   this)
 
 

@@ -21,6 +21,7 @@
 (lazy-require ["./RandomPatrolAI.rkt" (RandomPatrolAI.jnew_3)])
 (lazy-require ["./TimedFireAI.rkt" (TimedFireAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define RandomPatrolFlockingFiringAIFactory%
   (class JObject%
@@ -34,8 +35,11 @@
         (jreturn (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))))
 (define (RandomPatrolFlockingFiringAIFactory.jclassValue) RandomPatrolFlockingFiringAIFactory%)
 
+(define (RandomPatrolFlockingFiringAIFactory.jinit_0 this)
+  (void))
 (define (RandomPatrolFlockingFiringAIFactory.jnew_0)
   (define this (new RandomPatrolFlockingFiringAIFactory% [jclass "RandomPatrolFlockingFiringAIFactory"]))
+  (RandomPatrolFlockingFiringAIFactory.jinit_0 this)
   this)
 
 

@@ -32,8 +32,11 @@
   TextChangeListener.jcell_instance)
 (define (TextChangeListener.jsetstatic_instance value) (set! TextChangeListener.jcell_instance value))
 
+(define (TextChangeListener.jinit_0 this)
+  (void))
 (define (TextChangeListener.jnew_0)
   (define this (new TextChangeListener% [jclass "TextChangeListener"]))
+  (TextChangeListener.jinit_0 this)
   this)
 
 (define (TextChangeListener.jm_getInstance_0)

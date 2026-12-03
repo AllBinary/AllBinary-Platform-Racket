@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./BasicAnimationInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicAnimationInterfaceFactoryInterface.rkt"))
 
 (define AnimationInterfaceFactoryInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "setInitialScale")))))
 (define (AnimationInterfaceFactoryInterface.jclassValue) AnimationInterfaceFactoryInterface%)
 
+(define (AnimationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (AnimationInterfaceFactoryInterface.jnew_0)
   (define this (new AnimationInterfaceFactoryInterface% [jclass "AnimationInterfaceFactoryInterface"]))
+  (AnimationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

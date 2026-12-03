@@ -24,8 +24,11 @@
     (super-new)))
 (define (PrimitiveArrayToString.jclassValue) PrimitiveArrayToString%)
 
+(define (PrimitiveArrayToString.jinit_0 this)
+  (void))
 (define (PrimitiveArrayToString.jnew_0)
   (define this (new PrimitiveArrayToString% [jclass "PrimitiveArrayToString"]))
+  (PrimitiveArrayToString.jinit_0 this)
   this)
 
 (define (PrimitiveArrayToString.jm_toString_1 _floats)
@@ -34,7 +37,7 @@
         (set! _stringBuffer (StringMaker.jnew_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _floats))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _floats))
                 (let/ec jcontinue
             (send _stringBuffer jm_appendfloat_1 (vector-ref _floats _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))

@@ -30,9 +30,12 @@
   OpenGLImageSpecificFactory.jcell_instance)
 (define (OpenGLImageSpecificFactory.jsetstatic_instance value) (set! OpenGLImageSpecificFactory.jcell_instance value))
 
+(define (OpenGLImageSpecificFactory.jinit_0 this)
+    (set-field! f_updating this #f)
+  (void))
 (define (OpenGLImageSpecificFactory.jnew_0)
   (define this (new OpenGLImageSpecificFactory% [jclass "OpenGLImageSpecificFactory"]))
-    (set-field! f_updating this #f)
+  (OpenGLImageSpecificFactory.jinit_0 this)
   this)
 
 (define (OpenGLImageSpecificFactory.jm_getInstance_0)

@@ -24,6 +24,8 @@
 (lazy-require ["./IconLayer.rkt" (IconLayer.jstatic_NULL_ICON_LAYER)])
 (lazy-require ["./CountedPickedUpLayerInterfaceFactoryPool.rkt" (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PickedUpLayerInterfaceFactory.rkt"))
+(provide (all-from-out "./CountedPickedUpLayerInterfaceFactoryInterface.rkt"))
 
 (define CountedPickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
@@ -49,15 +51,18 @@
   CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY)
 (define (CountedPickedUpLayerInterfaceFactory.jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY value) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY value))
 
-(define (CountedPickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
-  (define this (new CountedPickedUpLayerInterfaceFactory% [jclass "CountedPickedUpLayerInterfaceFactory"]))
+(define (CountedPickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
+  (PickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
     
     (let ([_list JR.null])
       (let/ec jreturn
         (void)
         (set! _list (send (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0) jm_getList_0))
         (set-field! f_id this (send _list jm_size_0))
-        (send _list jm_add_1 this)))
+        (send _list jm_add_1 this))))
+(define (CountedPickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
+  (define this (new CountedPickedUpLayerInterfaceFactory% [jclass "CountedPickedUpLayerInterfaceFactory"]))
+  (CountedPickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
   this)
 
 

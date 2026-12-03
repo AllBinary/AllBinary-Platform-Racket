@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "../../../org/allbinary/graphics/IdentifierInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/graphics/IdentifierInterface.rkt"))
 
 (define ArtificialIntelligenceInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "processAI")))))
 (define (ArtificialIntelligenceInterface.jclassValue) ArtificialIntelligenceInterface%)
 
+(define (ArtificialIntelligenceInterface.jinit_0 this)
+  (void))
 (define (ArtificialIntelligenceInterface.jnew_0)
   (define this (new ArtificialIntelligenceInterface% [jclass "ArtificialIntelligenceInterface"]))
+  (ArtificialIntelligenceInterface.jinit_0 this)
   this)
 
 

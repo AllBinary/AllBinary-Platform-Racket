@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (VectorAnimationFactoryInterface.jclassValue) VectorAnimationFactoryInterface%)
 
+(define (VectorAnimationFactoryInterface.jinit_0 this)
+  (void))
 (define (VectorAnimationFactoryInterface.jnew_0)
   (define this (new VectorAnimationFactoryInterface% [jclass "VectorAnimationFactoryInterface"]))
+  (VectorAnimationFactoryInterface.jinit_0 this)
   this)
 
 

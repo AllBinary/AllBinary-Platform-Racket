@@ -60,14 +60,16 @@
         (jreturn (get-field f_groupInterface this)))))))
 (define (CompositeGroup.jclassValue) CompositeGroup%)
 
-(define (CompositeGroup.jnew_1 _groupInterface)
-  (define this (new CompositeGroup% [jclass "CompositeGroup"]))
+(define (CompositeGroup.jinit_1 this _groupInterface)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_groupInterface this _groupInterface)))
+        (set-field! f_groupInterface this _groupInterface))))
+(define (CompositeGroup.jnew_1 _groupInterface)
+  (define this (new CompositeGroup% [jclass "CompositeGroup"]))
+  (CompositeGroup.jinit_1 this _groupInterface)
   this)
 
 

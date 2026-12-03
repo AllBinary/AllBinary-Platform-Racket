@@ -19,6 +19,7 @@
   "./BasicWeaponPart.rkt")
 (lazy-require ["../../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicWeaponPart.rkt"))
 
 (define ArcedMultiBeamWeaponPart%
   (class BasicWeaponPart%
@@ -37,14 +38,14 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (get-field f_total this))
                 (let/ec jcontinue
-            (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (send (get-field f_relativeRelationship this) jm_getX_0) (send (get-field f_relativeRelationship this) jm_getY_0) 0 (JR.i32 (+ _minAngle _increment)) _otherAngle _weaponProperties _scoreableInterface))
+            (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) 0 (JR.i32 (+ _minAngle _increment)) _otherAngle _weaponProperties _scoreableInterface))
             (send _allbinaryLayerManager jm_append_1 _weaponLayer)
             (set! _next (JR.i32 (+ _next _increment))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ArcedMultiBeamWeaponPart.jclassValue) ArcedMultiBeamWeaponPart%)
 
-(define (ArcedMultiBeamWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
-  (define this (new ArcedMultiBeamWeaponPart% [jclass "ArcedMultiBeamWeaponPart"]))
+(define (ArcedMultiBeamWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
     
     (set-field! f_TOTAL_ANGLE this (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
@@ -52,7 +53,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_total this _total)
-        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool)))
+        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
+(define (ArcedMultiBeamWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (define this (new ArcedMultiBeamWeaponPart% [jclass "ArcedMultiBeamWeaponPart"]))
+  (ArcedMultiBeamWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./AbstractArrayListPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AbstractArrayListPool.rkt"))
 
 (define BasicArrayListPool%
   (class AbstractArrayListPool%
@@ -34,7 +35,7 @@
             (begin
             (jreturn (JR.className (get-field f_buffers this))))
             (begin
-            (jreturn (send (get-field f_cacheableInterfaceFactoryInterface this) jm_getInstance_1 _key)))))))
+            (jreturn (JR.className (get-field f_cacheableInterfaceFactoryInterface this))))))))
     (define/public (jm_addAll_1 _usedList)
     (let ([_anyType JR.null][_index JR.null])
       (let/ec jreturn
@@ -59,11 +60,14 @@
                 (send this jm_add_1 _list)))) (jloop))))))))))
 (define (BasicArrayListPool.jclassValue) BasicArrayListPool%)
 
-(define (BasicArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
-  (define this (new BasicArrayListPool% [jclass "BasicArrayListPool"]))
+(define (BasicArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
+  (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (BasicArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (define this (new BasicArrayListPool% [jclass "BasicArrayListPool"]))
+  (BasicArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)
 
 

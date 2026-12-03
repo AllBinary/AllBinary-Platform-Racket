@@ -19,6 +19,7 @@
   "./AnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["./NullAnimationFactory.rkt" (NullAnimationFactory.jm_getFactoryInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
 
 (define AnimationInterfaceFactoryInterfaceComposite%
   (class JObject%
@@ -37,12 +38,14 @@
       (let/ec jreturn (void))))))
 (define (AnimationInterfaceFactoryInterfaceComposite.jclassValue) AnimationInterfaceFactoryInterfaceComposite%)
 
-(define (AnimationInterfaceFactoryInterfaceComposite.jnew_1 _basicAnimationInterfaceFactoryInterfaceArray)
-  (define this (new AnimationInterfaceFactoryInterfaceComposite% [jclass "AnimationInterfaceFactoryInterfaceComposite"]))
+(define (AnimationInterfaceFactoryInterfaceComposite.jinit_1 this _basicAnimationInterfaceFactoryInterfaceArray)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterfaceFactoryInterfaceArray this _basicAnimationInterfaceFactoryInterfaceArray)))
+        (set-field! f_animationInterfaceFactoryInterfaceArray this _basicAnimationInterfaceFactoryInterfaceArray))))
+(define (AnimationInterfaceFactoryInterfaceComposite.jnew_1 _basicAnimationInterfaceFactoryInterfaceArray)
+  (define this (new AnimationInterfaceFactoryInterfaceComposite% [jclass "AnimationInterfaceFactoryInterfaceComposite"]))
+  (AnimationInterfaceFactoryInterfaceComposite.jinit_1 this _basicAnimationInterfaceFactoryInterfaceArray)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define GameProcessor%
   (class Processor%
@@ -29,12 +30,15 @@
         (send (get-field f_gameCanvas this) jm_processPlayingGame_0))))))
 (define (GameProcessor.jclassValue) GameProcessor%)
 
-(define (GameProcessor.jnew_1 _gameCanvas)
-  (define this (new GameProcessor% [jclass "GameProcessor"]))
+(define (GameProcessor.jinit_1 this _gameCanvas)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (GameProcessor.jnew_1 _gameCanvas)
+  (define this (new GameProcessor% [jclass "GameProcessor"]))
+  (GameProcessor.jinit_1 this _gameCanvas)
   this)
 
 

@@ -26,6 +26,7 @@
 (lazy-require ["./CustomTextBox2.rkt" (CustomTextBox2.jnew_8)])
 (lazy-require ["./CustomTextBoxIndexedAnimation.rkt" (CustomTextBoxIndexedAnimation.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define CustomTextBoxIndexedAnimationFactory%
   (class JObject%
@@ -51,8 +52,7 @@
             (set-field! f_scaleHeight (get-field f_scaleProperties this) _fontSize))))))))
 (define (CustomTextBoxIndexedAnimationFactory.jclassValue) CustomTextBoxIndexedAnimationFactory%)
 
-(define (CustomTextBoxIndexedAnimationFactory.jnew_2 _fontSize _maxLength)
-  (define this (new CustomTextBoxIndexedAnimationFactory% [jclass "CustomTextBoxIndexedAnimationFactory"]))
+(define (CustomTextBoxIndexedAnimationFactory.jinit_2 this _fontSize _maxLength)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -60,7 +60,10 @@
       (let/ec jreturn
         (set-field! f_scaleProperties this (ScaleProperties.jnew_0))
         (set-field! f_scaleHeight (get-field f_scaleProperties this) _fontSize)
-        (set-field! f_maxLength this _maxLength)))
+        (set-field! f_maxLength this _maxLength))))
+(define (CustomTextBoxIndexedAnimationFactory.jnew_2 _fontSize _maxLength)
+  (define this (new CustomTextBoxIndexedAnimationFactory% [jclass "CustomTextBoxIndexedAnimationFactory"]))
+  (CustomTextBoxIndexedAnimationFactory.jinit_2 this _fontSize _maxLength)
   this)
 
 

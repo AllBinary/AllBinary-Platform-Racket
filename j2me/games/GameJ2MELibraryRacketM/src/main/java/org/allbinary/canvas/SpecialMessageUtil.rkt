@@ -50,8 +50,11 @@
   SpecialMessageUtil.jcell_SINGLETON)
 (define (SpecialMessageUtil.jsetstatic_SINGLETON value) (set! SpecialMessageUtil.jcell_SINGLETON value))
 
+(define (SpecialMessageUtil.jinit_0 this)
+  (void))
 (define (SpecialMessageUtil.jnew_0)
   (define this (new SpecialMessageUtil% [jclass "SpecialMessageUtil"]))
+  (SpecialMessageUtil.jinit_0 this)
   this)
 
 (define (SpecialMessageUtil.jm_getInstance_0)

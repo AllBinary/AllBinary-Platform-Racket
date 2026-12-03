@@ -35,13 +35,16 @@
   MainFeatureFactory.jcell_instance)
 (define (MainFeatureFactory.jsetstatic_instance value) (set! MainFeatureFactory.jcell_instance value))
 
-(define (MainFeatureFactory.jnew_0)
-  (define this (new MainFeatureFactory% [jclass "MainFeatureFactory"]))
+(define (MainFeatureFactory.jinit_0 this)
     (set-field! f_FULL_SCREEN this (Feature.jnew_1 "Full Screen"))
     (set-field! f_TITLE_BAR this (Feature.jnew_1 "Title Bar"))
     (set-field! f_STATIC this (Feature.jnew_1 "Static Dependent Feature"))
     (set-field! f_LOAD_ONDEMAND this (Feature.jnew_1 "Load OnDemand"))
     (set-field! f_LOAD_ALL this (Feature.jnew_1 "Load All"))
+  (void))
+(define (MainFeatureFactory.jnew_0)
+  (define this (new MainFeatureFactory% [jclass "MainFeatureFactory"]))
+  (MainFeatureFactory.jinit_0 this)
   this)
 
 (define (MainFeatureFactory.jm_getInstance_0)

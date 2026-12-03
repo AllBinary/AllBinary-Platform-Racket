@@ -23,8 +23,11 @@
     (super-new)))
 (define (PickupableInterface.jclassValue) PickupableInterface%)
 
+(define (PickupableInterface.jinit_0 this)
+  (void))
 (define (PickupableInterface.jnew_0)
   (define this (new PickupableInterface% [jclass "PickupableInterface"]))
+  (PickupableInterface.jinit_0 this)
   this)
 
 

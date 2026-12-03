@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "doPickupLayer")))))
 (define (PickupBehaviorInterface.jclassValue) PickupBehaviorInterface%)
 
+(define (PickupBehaviorInterface.jinit_0 this)
+  (void))
 (define (PickupBehaviorInterface.jnew_0)
   (define this (new PickupBehaviorInterface% [jclass "PickupBehaviorInterface"]))
+  (PickupBehaviorInterface.jinit_0 this)
   this)
 
 

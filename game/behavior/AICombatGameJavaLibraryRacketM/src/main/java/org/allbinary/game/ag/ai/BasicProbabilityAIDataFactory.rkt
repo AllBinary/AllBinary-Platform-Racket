@@ -57,8 +57,11 @@
         (jreturn (send _inputProbability jm_toHashtable_0)))))))
 (define (BasicProbabilityAIDataFactory.jclassValue) BasicProbabilityAIDataFactory%)
 
+(define (BasicProbabilityAIDataFactory.jinit_0 this)
+  (void))
 (define (BasicProbabilityAIDataFactory.jnew_0)
   (define this (new BasicProbabilityAIDataFactory% [jclass "BasicProbabilityAIDataFactory"]))
+  (BasicProbabilityAIDataFactory.jinit_0 this)
   this)
 
 

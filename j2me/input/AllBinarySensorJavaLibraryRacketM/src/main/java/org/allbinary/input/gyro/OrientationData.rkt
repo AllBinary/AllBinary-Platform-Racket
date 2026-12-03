@@ -31,12 +31,14 @@
   OrientationData.jcell_SINGLETON)
 (define (OrientationData.jsetstatic_SINGLETON value) (set! OrientationData.jcell_SINGLETON value))
 
-(define (OrientationData.jnew_0)
-  (define this (new OrientationData% [jclass "OrientationData"]))
+(define (OrientationData.jinit_0 this)
     (set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
     (set-field! f_ORIENTATION_TYPE this "Orientation Type")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OrientationData.jnew_0)
+  (define this (new OrientationData% [jclass "OrientationData"]))
+  (OrientationData.jinit_0 this)
   this)
 
 (define (OrientationData.jm_getInstance_0)

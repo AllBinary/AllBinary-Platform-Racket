@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./TouchButtonResource.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TouchButtonResource.rkt"))
 
 (define TouchButtonReverseResource%
   (class TouchButtonResource%
@@ -30,11 +31,14 @@
   TouchButtonReverseResource.jcell_instance)
 (define (TouchButtonReverseResource.jsetstatic_instance value) (set! TouchButtonReverseResource.jcell_instance value))
 
-(define (TouchButtonReverseResource.jnew_0)
-  (define this (new TouchButtonReverseResource% [jclass "TouchButtonReverseResource"]))
+(define (TouchButtonReverseResource.jinit_0 this)
+  (TouchButtonResource.jinit_2 this "/touch_button_reverse_64_by_64.png" "/touch_button_reverse_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchButtonReverseResource.jnew_0)
+  (define this (new TouchButtonReverseResource% [jclass "TouchButtonReverseResource"]))
+  (TouchButtonReverseResource.jinit_0 this)
   this)
 
 (define (TouchButtonReverseResource.jm_getInstance_0)

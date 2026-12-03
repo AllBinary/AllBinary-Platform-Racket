@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorSetUtil.rkt" (BasicColorSetUtil.jm_getInstance_0)])
 (lazy-require ["./TouchButtonFactory.rkt" (TouchButtonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define TouchButtonsPaintable%
   (class Paintable%
@@ -48,8 +49,8 @@
             (send _touchButton jm_paintHint_1 _graphics)) (jloop))))))))))
 (define (TouchButtonsPaintable.jclassValue) TouchButtonsPaintable%)
 
-(define (TouchButtonsPaintable.jnew_1 _basicColor)
-  (define this (new TouchButtonsPaintable% [jclass "TouchButtonsPaintable"]))
+(define (TouchButtonsPaintable.jinit_1 this _basicColor)
+  (Paintable.jinit_0 this)
     
     
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
@@ -57,7 +58,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_foregroundBasicColor this _basicColor)
-        (set-field! f_foregroundColor this (send _basicColor jm_intValue_0))))
+        (set-field! f_foregroundColor this (send _basicColor jm_intValue_0)))))
+(define (TouchButtonsPaintable.jnew_1 _basicColor)
+  (define this (new TouchButtonsPaintable% [jclass "TouchButtonsPaintable"]))
+  (TouchButtonsPaintable.jinit_1 this _basicColor)
   this)
 
 

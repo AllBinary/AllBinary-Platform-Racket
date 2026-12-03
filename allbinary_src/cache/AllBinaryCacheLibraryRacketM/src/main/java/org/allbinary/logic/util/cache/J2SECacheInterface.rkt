@@ -19,6 +19,7 @@
   "../../../../../java/util/Set.rkt"
   "./AutomaticCacheInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AutomaticCacheInterface.rkt"))
 
 (define J2SECacheInterface%
   (class JObject%
@@ -27,8 +28,11 @@
       (raise (JR.newException "AbstractMethodError" "keySet")))))
 (define (J2SECacheInterface.jclassValue) J2SECacheInterface%)
 
+(define (J2SECacheInterface.jinit_0 this)
+  (void))
 (define (J2SECacheInterface.jnew_0)
   (define this (new J2SECacheInterface% [jclass "J2SECacheInterface"]))
+  (J2SECacheInterface.jinit_0 this)
   this)
 
 

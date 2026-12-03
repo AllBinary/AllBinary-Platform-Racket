@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "stop")))))
 (define (MovementInterface.jclassValue) MovementInterface%)
 
+(define (MovementInterface.jinit_0 this)
+  (void))
 (define (MovementInterface.jnew_0)
   (define this (new MovementInterface% [jclass "MovementInterface"]))
+  (MovementInterface.jinit_0 this)
   this)
 
 

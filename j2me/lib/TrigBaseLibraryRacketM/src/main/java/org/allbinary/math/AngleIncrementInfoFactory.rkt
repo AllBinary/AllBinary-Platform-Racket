@@ -46,9 +46,12 @@
   AngleIncrementInfoFactory.jcell_instance)
 (define (AngleIncrementInfoFactory.jsetstatic_instance value) (set! AngleIncrementInfoFactory.jcell_instance value))
 
+(define (AngleIncrementInfoFactory.jinit_0 this)
+    (set-field! f_angleIncrementInfo this (JR.newArray JR.null (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+  (void))
 (define (AngleIncrementInfoFactory.jnew_0)
   (define this (new AngleIncrementInfoFactory% [jclass "AngleIncrementInfoFactory"]))
-    (set-field! f_angleIncrementInfo this (JR.newArray JR.null (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+  (AngleIncrementInfoFactory.jinit_0 this)
   this)
 
 (define (AngleIncrementInfoFactory.jm_getInstance_0)

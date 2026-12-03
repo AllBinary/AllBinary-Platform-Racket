@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define DisplayChangeEventListener%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onDisplayChangeEvent")))))
 (define (DisplayChangeEventListener.jclassValue) DisplayChangeEventListener%)
 
+(define (DisplayChangeEventListener.jinit_0 this)
+  (void))
 (define (DisplayChangeEventListener.jnew_0)
   (define this (new DisplayChangeEventListener% [jclass "DisplayChangeEventListener"]))
+  (DisplayChangeEventListener.jinit_0 this)
   this)
 
 

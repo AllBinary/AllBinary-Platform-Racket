@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./IntermissionEnableListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IntermissionEnableListenerInterface.rkt"))
 
 (define NullIntermissionEnableListener%
   (class JObject%
@@ -33,10 +34,12 @@
   NullIntermissionEnableListener.jcell_SINGLETON)
 (define (NullIntermissionEnableListener.jsetstatic_SINGLETON value) (set! NullIntermissionEnableListener.jcell_SINGLETON value))
 
+(define (NullIntermissionEnableListener.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullIntermissionEnableListener.jnew_0)
   (define this (new NullIntermissionEnableListener% [jclass "NullIntermissionEnableListener"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullIntermissionEnableListener.jinit_0 this)
   this)
 
 (define (NullIntermissionEnableListener.jm_getInstance_0)

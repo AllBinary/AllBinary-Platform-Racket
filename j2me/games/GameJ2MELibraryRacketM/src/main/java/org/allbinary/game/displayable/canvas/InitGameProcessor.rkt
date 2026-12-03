@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/canvas/Processor.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.rkt" (ProgressCanvasFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define InitGameProcessor%
   (class Processor%
@@ -32,12 +33,15 @@
             (send (get-field f_gameCanvas this) jm_setProcessGameProcessorInit_0))))))))
 (define (InitGameProcessor.jclassValue) InitGameProcessor%)
 
-(define (InitGameProcessor.jnew_1 _gameCanvas)
-  (define this (new InitGameProcessor% [jclass "InitGameProcessor"]))
+(define (InitGameProcessor.jinit_1 this _gameCanvas)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (InitGameProcessor.jnew_1 _gameCanvas)
+  (define this (new InitGameProcessor% [jclass "InitGameProcessor"]))
+  (InitGameProcessor.jinit_1 this _gameCanvas)
   this)
 
 

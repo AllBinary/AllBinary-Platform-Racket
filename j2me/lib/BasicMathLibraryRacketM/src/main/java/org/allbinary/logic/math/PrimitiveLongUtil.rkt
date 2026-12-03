@@ -75,8 +75,7 @@
         (jreturn (get-field f_maxDigits this)))))))
 (define (PrimitiveLongUtil.jclassValue) PrimitiveLongUtil%)
 
-(define (PrimitiveLongUtil.jnew_2 _powerOfTen _unused)
-  (define this (new PrimitiveLongUtil% [jclass "PrimitiveLongUtil"]))
+(define (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -89,7 +88,10 @@
         (set-field! f_maxDigits this (send (MathUtil.jm_getInstance_0) jm_getTotalDigits_1 _powerOfTen))
         (set-field! f_powerOfTen this _powerOfTen)
         (set-field! f_maxValue this (JR.i32 (- (JR.i32 (* _powerOfTen 10)) 1)))
-        (set-field! f_charArray this (JR.newArray 0 (get-field f_maxDigits this)))))
+        (set-field! f_charArray this (JR.newTypedArray #\C 0 (get-field f_maxDigits this))))))
+(define (PrimitiveLongUtil.jnew_2 _powerOfTen _unused)
+  (define this (new PrimitiveLongUtil% [jclass "PrimitiveLongUtil"]))
+  (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
   this)
 
 (define (PrimitiveLongUtil.jm_createPowerOfTen_1 _powerOfTen)

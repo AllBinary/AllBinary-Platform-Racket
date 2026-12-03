@@ -87,7 +87,7 @@
             (if (and (< _dx 0) (> _dy 0))
             (begin
             (begin
-                (set! _index (JR.i32 (- (vector-length (get-field f_noDecimalTan this)) 1)))
+                (set! _index (JR.i32 (- (JR.length (get-field f_noDecimalTan this)) 1)))
                 (let/ec jbreak (let jloop () (when (> _index 270)
                     (let/ec jcontinue
                 (when (< _ratio (vector-ref (get-field f_noDecimalTan this) _index))
@@ -130,12 +130,12 @@
         (set! _targetY2 (JR.i32 (- _targetY)))
         (set! _screenX2 (JR.i32 (- _screenX)))
         (set! _screenY2 (JR.i32 (- _screenY)))
-        (set! _dx (JR.newArray 0 4))
+        (set! _dx (JR.newTypedArray #\I 0 4))
         (vector-set! _dx 0 (JR.i32 (- _screenX _targetX)))
         (vector-set! _dx 1 (JR.i32 (- _screenX _targetX2)))
         (vector-set! _dx 2 (JR.i32 (- _screenX2 _targetX)))
         (vector-set! _dx 3 (JR.i32 (- _screenX2 _targetX2)))
-        (set! _dy (JR.newArray 0 4))
+        (set! _dy (JR.newTypedArray #\I 0 4))
         (vector-set! _dy 0 (JR.i32 (- _screenY _targetY)))
         (vector-set! _dy 1 (JR.i32 (- _screenY _targetY2)))
         (vector-set! _dy 2 (JR.i32 (- _screenY2 _targetY)))
@@ -145,11 +145,11 @@
         (set! _angle JR.null)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _dx))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _dx))
                 (let/ec jcontinue
             (begin
                 (set! _index2 0)
-                (let/ec jbreak (let jloop () (when (< _index2 (vector-length _dy))
+                (let/ec jbreak (let jloop () (when (< _index2 (JR.length _dy))
                     (let/ec jcontinue
                 (set! _angleOfTarget (send this jm_antiTan_2 (vector-ref _dx _index) (vector-ref _dy _index2)))
                 (set! _angle (send _angleFactory jm_getAt_1 _angleOfTarget))
@@ -167,8 +167,7 @@
   NoDecimalTrigTable.jcell_instance)
 (define (NoDecimalTrigTable.jsetstatic_instance value) (set! NoDecimalTrigTable.jcell_instance value))
 
-(define (NoDecimalTrigTable.jnew_0)
-  (define this (new NoDecimalTrigTable% [jclass "NoDecimalTrigTable"]))
+(define (NoDecimalTrigTable.jinit_0 this)
     (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
     
     
@@ -178,9 +177,9 @@
       (let/ec jreturn
         (set! _TOTAL_ANGLE (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
         (set! _MAX_VALUE (Integer.jstatic_MAX_VALUE))
-        (set-field! f_noDecimalSin this (JR.newArray 0 _TOTAL_ANGLE))
-        (set-field! f_noDecimalCos this (JR.newArray 0 _TOTAL_ANGLE))
-        (set-field! f_noDecimalTan this (JR.newArray 0 (JR.i32 (+ _TOTAL_ANGLE 1))))
+        (set-field! f_noDecimalSin this (JR.newTypedArray #\J 0 _TOTAL_ANGLE))
+        (set-field! f_noDecimalCos this (JR.newTypedArray #\J 0 _TOTAL_ANGLE))
+        (set-field! f_noDecimalTan this (JR.newTypedArray #\J 0 (JR.i32 (+ _TOTAL_ANGLE 1))))
         (vector-set! (get-field f_noDecimalSin this) 0 0)
         (vector-set! (get-field f_noDecimalSin this) 1 174)
         (vector-set! (get-field f_noDecimalSin this) 2 348)
@@ -1261,7 +1260,10 @@
         (vector-set! (get-field f_noDecimalTan this) 357 (JR.i32 (- 524)))
         (vector-set! (get-field f_noDecimalTan this) 358 (JR.i32 (- 349)))
         (vector-set! (get-field f_noDecimalTan this) 359 (JR.i32 (- 174)))
-        (vector-set! (get-field f_noDecimalTan this) 0 (JR.i32 (- 174)))))
+        (vector-set! (get-field f_noDecimalTan this) 0 (JR.i32 (- 174))))))
+(define (NoDecimalTrigTable.jnew_0)
+  (define this (new NoDecimalTrigTable% [jclass "NoDecimalTrigTable"]))
+  (NoDecimalTrigTable.jinit_0 this)
   this)
 
 (define (NoDecimalTrigTable.jm_getInstance_0)

@@ -24,6 +24,8 @@
 (lazy-require ["./NullRotationAnimation.rkt" (NullRotationAnimation.jm_createTotalAngle_3)])
 (lazy-require ["./AnimationBehavior.rkt" (AnimationBehavior.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define RotationAnimationFactory%
   (class JObject%
@@ -43,14 +45,16 @@
       (let/ec jreturn (void))))))
 (define (RotationAnimationFactory.jclassValue) RotationAnimationFactory%)
 
-(define (RotationAnimationFactory.jnew_2 _totalAngle _angleIncrement)
-  (define this (new RotationAnimationFactory% [jclass "RotationAnimationFactory"]))
+(define (RotationAnimationFactory.jinit_2 this _totalAngle _angleIncrement)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_totalAngle this _totalAngle)
-        (set-field! f_angleIncrement this _angleIncrement)))
+        (set-field! f_angleIncrement this _angleIncrement))))
+(define (RotationAnimationFactory.jnew_2 _totalAngle _angleIncrement)
+  (define this (new RotationAnimationFactory% [jclass "RotationAnimationFactory"]))
+  (RotationAnimationFactory.jinit_2 this _totalAngle _angleIncrement)
   this)
 
 (define (RotationAnimationFactory.jm_createFactory_0)

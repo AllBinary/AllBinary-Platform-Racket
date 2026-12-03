@@ -37,8 +37,11 @@
   RectangleFactory.jcell_ARRAY_OF_ARRAYS)
 (define (RectangleFactory.jsetstatic_ARRAY_OF_ARRAYS value) (set! RectangleFactory.jcell_ARRAY_OF_ARRAYS value))
 
+(define (RectangleFactory.jinit_0 this)
+  (void))
 (define (RectangleFactory.jnew_0)
   (define this (new RectangleFactory% [jclass "RectangleFactory"]))
+  (RectangleFactory.jinit_0 this)
   this)
 
 

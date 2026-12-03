@@ -22,6 +22,8 @@
 (lazy-require ["../../../../org/allbinary/logic/math/vector/AxisMathVectorUtil.rkt" (AxisMathVectorUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Movement.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface.rkt"))
 
 (define BasicConstantVelocityMovement%
   (class Movement%
@@ -73,15 +75,18 @@
         (jreturn (get-field f_speedBasicDecimal this)))))))
 (define (BasicConstantVelocityMovement.jclassValue) BasicConstantVelocityMovement%)
 
-(define (BasicConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
-  (define this (new BasicConstantVelocityMovement% [jclass "BasicConstantVelocityMovement"]))
+(define (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
+  (Movement.jinit_0 this)
     
     (set-field! f_speedBasicDecimal this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
     (set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (send this jm_setSpeedBasicDecimal_1 _basicDecimal)
-        (set-field! f_velocityProperties this _velocityProperties)))
+        (set-field! f_velocityProperties this _velocityProperties))))
+(define (BasicConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (define this (new BasicConstantVelocityMovement% [jclass "BasicConstantVelocityMovement"]))
+  (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)
 
 

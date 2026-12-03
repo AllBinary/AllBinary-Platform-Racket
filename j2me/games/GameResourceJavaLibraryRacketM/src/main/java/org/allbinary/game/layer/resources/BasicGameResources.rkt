@@ -37,7 +37,7 @@
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_INIT _commonStrings) _e))])
             (set! _scale (JR.className (JR.className (get-field f_SCALE (GameConfigurationCentral.jm_getInstance_0)))))
-            (if (and (> _scale 1) (< (JR.i32 (- _scale 1)) (vector-length _SIZE)))
+            (if (and (> _scale 1) (< (JR.i32 (- _scale 1)) (JR.length _SIZE)))
                 (begin
                 (send this jm_append_2 _ROOT (vector-ref _SIZE (JR.i32 (- _scale 1)))))
                 (begin
@@ -70,13 +70,15 @@
   BasicGameResources.jcell_stringBuffer)
 (define (BasicGameResources.jsetstatic_stringBuffer value) (set! BasicGameResources.jcell_stringBuffer value))
 
-(define (BasicGameResources.jnew_0)
-  (define this (new BasicGameResources% [jclass "BasicGameResources"]))
+(define (BasicGameResources.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_RESOURCE this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_RESOURCE_DESTROY this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BasicGameResources.jnew_0)
+  (define this (new BasicGameResources% [jclass "BasicGameResources"]))
+  (BasicGameResources.jinit_0 this)
   this)
 
 

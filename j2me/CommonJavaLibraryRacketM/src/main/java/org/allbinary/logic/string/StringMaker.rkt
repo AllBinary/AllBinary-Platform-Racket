@@ -86,15 +86,15 @@
     (define/public (jm_ensureCapacity_1 _minSize)
     (let ([_oldCapacity JR.null][_newCapacity JR.null][_copy JR.null][_min JR.null])
       (let/ec jreturn
-        (set! _oldCapacity (vector-length (get-field f_charArray this)))
+        (set! _oldCapacity (JR.length (get-field f_charArray this)))
         (when (> _minSize _oldCapacity)
             (begin
             (set! _newCapacity (JR.i32 (* _oldCapacity 3)))
             (when (< _newCapacity _minSize)
                 (begin
                 (set! _newCapacity _minSize)))
-            (set! _copy (JR.newArray 0 _newCapacity))
-            (set! _min (send this jm_min_2 (vector-length (get-field f_charArray this)) _newCapacity))
+            (set! _copy (JR.newTypedArray #\C 0 _newCapacity))
+            (set! _min (send this jm_min_2 (JR.length (get-field f_charArray this)) _newCapacity))
             (JR.arraycopy (get-field f_charArray this) 0 _copy 0 _min)
             (set-field! f_charArray this _copy))))))
     (define/public (jm_min_2 _value _value2)
@@ -116,13 +116,15 @@
         (jreturn (JR.fromChars (get-field f_charArray this) 0 (get-field f_currentLength this))))))))
 (define (StringMaker.jclassValue) StringMaker%)
 
-(define (StringMaker.jnew_0)
-  (define this (new StringMaker% [jclass "StringMaker"]))
+(define (StringMaker.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_charArray this (JR.newArray 0 20))))
+        (set-field! f_charArray this (JR.newTypedArray #\C 0 20)))))
+(define (StringMaker.jnew_0)
+  (define this (new StringMaker% [jclass "StringMaker"]))
+  (StringMaker.jinit_0 this)
   this)
 
 

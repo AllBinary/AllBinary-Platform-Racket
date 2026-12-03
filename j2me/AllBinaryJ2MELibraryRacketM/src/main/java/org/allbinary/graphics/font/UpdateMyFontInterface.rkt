@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "updateMeasurement")))))
 (define (UpdateMyFontInterface.jclassValue) UpdateMyFontInterface%)
 
+(define (UpdateMyFontInterface.jinit_0 this)
+  (void))
 (define (UpdateMyFontInterface.jnew_0)
   (define this (new UpdateMyFontInterface% [jclass "UpdateMyFontInterface"]))
+  (UpdateMyFontInterface.jinit_0 this)
   this)
 
 

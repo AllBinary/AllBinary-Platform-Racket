@@ -32,9 +32,12 @@
   LastFetchHighScoresFactory.jcell_instance)
 (define (LastFetchHighScoresFactory.jsetstatic_instance value) (set! LastFetchHighScoresFactory.jcell_instance value))
 
+(define (LastFetchHighScoresFactory.jinit_0 this)
+    (set-field! f_highScoresArray this (get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0)))
+  (void))
 (define (LastFetchHighScoresFactory.jnew_0)
   (define this (new LastFetchHighScoresFactory% [jclass "LastFetchHighScoresFactory"]))
-    (set-field! f_highScoresArray this (get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0)))
+  (LastFetchHighScoresFactory.jinit_0 this)
   this)
 
 (define (LastFetchHighScoresFactory.jm_getInstance_0)

@@ -18,17 +18,21 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/game/configuration/feature/Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/feature/Feature.rkt"))
 
 (define OpenGLFeature%
   (class Feature%
     (super-new)))
 (define (OpenGLFeature.jclassValue) OpenGLFeature%)
 
-(define (OpenGLFeature.jnew_1 _name)
-  (define this (new OpenGLFeature% [jclass "OpenGLFeature"]))
+(define (OpenGLFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OpenGLFeature.jnew_1 _name)
+  (define this (new OpenGLFeature% [jclass "OpenGLFeature"]))
+  (OpenGLFeature.jinit_1 this _name)
   this)
 
 

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HelpPaintable.rkt"))
 
 (define BasicInputMappingHelpPaintable%
   (class HelpPaintable%
@@ -36,7 +37,7 @@
         (set! _gameKeyMapping (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0))
         (set! _EQUAL " = ")
         (set! _stringMaker (StringMaker.jnew_0))
-        (set! _size (vector-length (get-field f_gameInputMappingArray this)))
+        (set! _size (JR.length (get-field f_gameInputMappingArray this)))
         (set! _keyInfo (JR.newArray JR.null _size))
         (set! _gameInputMapping JR.null)
         (set! _gameKey JR.null)
@@ -82,15 +83,18 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicInputMappingHelpPaintable.jclassValue) BasicInputMappingHelpPaintable%)
 
-(define (BasicInputMappingHelpPaintable.jnew_2 _gameInputMappingArray _basicColor)
-  (define this (new BasicInputMappingHelpPaintable% [jclass "BasicInputMappingHelpPaintable"]))
+(define (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
+  (HelpPaintable.jinit_3 this "Help Screen" (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) _basicColor)
     
     (set-field! f_NONE this (get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_gameInputMappingArray this _gameInputMappingArray)
-        (send this jm_update_2 (get-field f_NONE this) (get-field f_NONE this))))
+        (send this jm_update_2 (get-field f_NONE this) (get-field f_NONE this)))))
+(define (BasicInputMappingHelpPaintable.jnew_2 _gameInputMappingArray _basicColor)
+  (define this (new BasicInputMappingHelpPaintable% [jclass "BasicInputMappingHelpPaintable"]))
+  (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
   this)
 
 

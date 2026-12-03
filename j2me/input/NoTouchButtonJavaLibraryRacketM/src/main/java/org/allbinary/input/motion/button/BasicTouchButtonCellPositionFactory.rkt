@@ -23,10 +23,12 @@
     (super-new)))
 (define (BasicTouchButtonCellPositionFactory.jclassValue) BasicTouchButtonCellPositionFactory%)
 
+(define (BasicTouchButtonCellPositionFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (BasicTouchButtonCellPositionFactory.jnew_0)
   (define this (new BasicTouchButtonCellPositionFactory% [jclass "BasicTouchButtonCellPositionFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (BasicTouchButtonCellPositionFactory.jinit_0 this)
   this)
 
 (define (BasicTouchButtonCellPositionFactory.jm_init_0)

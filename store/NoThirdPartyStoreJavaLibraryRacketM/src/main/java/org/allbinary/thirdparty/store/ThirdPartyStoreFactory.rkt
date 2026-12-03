@@ -30,10 +30,12 @@
   ThirdPartyStoreFactory.jcell_instance)
 (define (ThirdPartyStoreFactory.jsetstatic_instance value) (set! ThirdPartyStoreFactory.jcell_instance value))
 
+(define (ThirdPartyStoreFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ThirdPartyStoreFactory.jnew_0)
   (define this (new ThirdPartyStoreFactory% [jclass "ThirdPartyStoreFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ThirdPartyStoreFactory.jinit_0 this)
   this)
 
 (define (ThirdPartyStoreFactory.jm_getInstance_0)

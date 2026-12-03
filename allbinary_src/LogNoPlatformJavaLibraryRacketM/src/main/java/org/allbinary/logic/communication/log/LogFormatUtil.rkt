@@ -42,10 +42,12 @@
   LogFormatUtil.jcell_instance)
 (define (LogFormatUtil.jsetstatic_instance value) (set! LogFormatUtil.jcell_instance value))
 
+(define (LogFormatUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (LogFormatUtil.jnew_0)
   (define this (new LogFormatUtil% [jclass "LogFormatUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (LogFormatUtil.jinit_0 this)
   this)
 
 (define (LogFormatUtil.jm_getInstance_0)

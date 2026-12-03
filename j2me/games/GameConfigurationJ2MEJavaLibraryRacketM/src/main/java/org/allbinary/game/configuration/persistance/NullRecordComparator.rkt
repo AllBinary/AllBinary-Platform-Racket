@@ -34,8 +34,11 @@
   NullRecordComparator.jcell_NULL_RECORD_COMPARATOR)
 (define (NullRecordComparator.jsetstatic_NULL_RECORD_COMPARATOR value) (set! NullRecordComparator.jcell_NULL_RECORD_COMPARATOR value))
 
+(define (NullRecordComparator.jinit_0 this)
+  (void))
 (define (NullRecordComparator.jnew_0)
   (define this (new NullRecordComparator% [jclass "NullRecordComparator"]))
+  (NullRecordComparator.jinit_0 this)
   this)
 
 

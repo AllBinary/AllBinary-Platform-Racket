@@ -50,14 +50,17 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (AnimationFactoryInitializationVisitor.jclassValue) AnimationFactoryInitializationVisitor%)
 
+(define (AnimationFactoryInitializationVisitor.jinit_0 this)
+    
+    
+    
+    
+    
+    
+  (void))
 (define (AnimationFactoryInitializationVisitor.jnew_0)
   (define this (new AnimationFactoryInitializationVisitor% [jclass "AnimationFactoryInitializationVisitor"]))
-    
-    
-    
-    
-    
-    
+  (AnimationFactoryInitializationVisitor.jinit_0 this)
   this)
 
 

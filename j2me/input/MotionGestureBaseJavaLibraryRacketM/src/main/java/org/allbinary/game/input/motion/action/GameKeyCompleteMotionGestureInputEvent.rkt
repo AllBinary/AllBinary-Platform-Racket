@@ -24,6 +24,8 @@
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["./GameKeyCompleteMotionGestureInputEventFactory.rkt" (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEvent.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
 
 (define GameKeyCompleteMotionGestureInputEvent%
   (class CompleteMotionGestureInputEvent%
@@ -63,8 +65,8 @@
         (jreturn (get-field f_gameKey this)))))))
 (define (GameKeyCompleteMotionGestureInputEvent.jclassValue) GameKeyCompleteMotionGestureInputEvent%)
 
-(define (GameKeyCompleteMotionGestureInputEvent.jnew_3 _name _motionGestureInput _inputToGameKeyMapping)
-  (define this (new GameKeyCompleteMotionGestureInputEvent% [jclass "GameKeyCompleteMotionGestureInputEvent"]))
+(define (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
+  (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     (set-field! f_SOURCE_ID this (get-field f_MOTION_GESTURE_SOURCE_ID (get-field f_gameKeyEventFactory this)))
     (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
@@ -75,7 +77,10 @@
         (void)
         (set-field! f_inputToGameKeyMapping this _inputToGameKeyMapping)
         (send (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0) jm_add_1 this)
-        (send this jm_update_0)))
+        (send this jm_update_0))))
+(define (GameKeyCompleteMotionGestureInputEvent.jnew_3 _name _motionGestureInput _inputToGameKeyMapping)
+  (define this (new GameKeyCompleteMotionGestureInputEvent% [jclass "GameKeyCompleteMotionGestureInputEvent"]))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   this)
 
 

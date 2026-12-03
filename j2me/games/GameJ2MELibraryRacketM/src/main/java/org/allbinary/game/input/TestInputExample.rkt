@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./TestInputInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TestInputInterface.rkt"))
 
 (define TestInputExample%
   (class JObject%
@@ -51,9 +52,12 @@
       (let/ec jreturn (void))))))
 (define (TestInputExample.jclassValue) TestInputExample%)
 
+(define (TestInputExample.jinit_0 this)
+    
+  (void))
 (define (TestInputExample.jnew_0)
   (define this (new TestInputExample% [jclass "TestInputExample"]))
-    
+  (TestInputExample.jinit_0 this)
   this)
 
 

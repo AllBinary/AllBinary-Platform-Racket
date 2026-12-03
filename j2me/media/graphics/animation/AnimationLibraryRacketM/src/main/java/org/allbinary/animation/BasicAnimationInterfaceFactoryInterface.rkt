@@ -23,8 +23,11 @@
     (super-new)))
 (define (BasicAnimationInterfaceFactoryInterface.jclassValue) BasicAnimationInterfaceFactoryInterface%)
 
+(define (BasicAnimationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (BasicAnimationInterfaceFactoryInterface.jnew_0)
   (define this (new BasicAnimationInterfaceFactoryInterface% [jclass "BasicAnimationInterfaceFactoryInterface"]))
+  (BasicAnimationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

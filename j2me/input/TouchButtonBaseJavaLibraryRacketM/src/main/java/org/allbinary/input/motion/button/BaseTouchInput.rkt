@@ -35,12 +35,14 @@
         (jreturn (JR.className this)))))))
 (define (BaseTouchInput.jclassValue) BaseTouchInput%)
 
-(define (BaseTouchInput.jnew_0)
-  (define this (new BaseTouchInput% [jclass "BaseTouchInput"]))
+(define (BaseTouchInput.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BaseTouchInput.jnew_0)
+  (define this (new BaseTouchInput% [jclass "BaseTouchInput"]))
+  (BaseTouchInput.jinit_0 this)
   this)
 
 

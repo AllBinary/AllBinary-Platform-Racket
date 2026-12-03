@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/game/combat/destroy/event/DestroyedEventHandler.rkt" (DestroyedEventHandler.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/BasicLayerProcessor.rkt"))
 
 (define DestroyedLayerProcessor%
   (class BasicLayerProcessor%
@@ -57,10 +58,13 @@
   DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR)
 (define (DestroyedLayerProcessor.jsetstatic_DESTROYED_LAYER_PROCESSOR value) (set! DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR value))
 
+(define (DestroyedLayerProcessor.jinit_0 this)
+  (BasicLayerProcessor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DestroyedLayerProcessor.jnew_0)
   (define this (new DestroyedLayerProcessor% [jclass "DestroyedLayerProcessor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DestroyedLayerProcessor.jinit_0 this)
   this)
 
 (define (DestroyedLayerProcessor.jm_init_0)

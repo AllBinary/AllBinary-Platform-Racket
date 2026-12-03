@@ -30,8 +30,11 @@
   LicenseStupidTimerFactory.jcell_instance)
 (define (LicenseStupidTimerFactory.jsetstatic_instance value) (set! LicenseStupidTimerFactory.jcell_instance value))
 
+(define (LicenseStupidTimerFactory.jinit_0 this)
+  (void))
 (define (LicenseStupidTimerFactory.jnew_0)
   (define this (new LicenseStupidTimerFactory% [jclass "LicenseStupidTimerFactory"]))
+  (LicenseStupidTimerFactory.jinit_0 this)
   this)
 
 (define (LicenseStupidTimerFactory.jm_getInstance_0)

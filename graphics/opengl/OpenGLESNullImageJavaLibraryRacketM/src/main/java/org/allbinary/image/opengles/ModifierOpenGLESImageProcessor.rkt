@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./OpenGLESImageProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./OpenGLESImageProcessor.rkt"))
 
 (define ModifierOpenGLESImageProcessor%
   (class OpenGLESImageProcessor%
@@ -30,8 +31,12 @@
   ModifierOpenGLESImageProcessor.jcell_instanceC)
 (define (ModifierOpenGLESImageProcessor.jsetstatic_instanceC value) (set! ModifierOpenGLESImageProcessor.jcell_instanceC value))
 
+(define (ModifierOpenGLESImageProcessor.jinit_0 this)
+  (OpenGLESImageProcessor.jinit_0 this)
+  (void))
 (define (ModifierOpenGLESImageProcessor.jnew_0)
   (define this (new ModifierOpenGLESImageProcessor% [jclass "ModifierOpenGLESImageProcessor"]))
+  (ModifierOpenGLESImageProcessor.jinit_0 this)
   this)
 
 (define (ModifierOpenGLESImageProcessor.jm_getInstance_0)

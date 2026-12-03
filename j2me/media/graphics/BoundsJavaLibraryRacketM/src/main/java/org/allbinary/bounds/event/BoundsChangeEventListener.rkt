@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define BoundsChangeEventListener%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onBoundsChangeEvent")))))
 (define (BoundsChangeEventListener.jclassValue) BoundsChangeEventListener%)
 
+(define (BoundsChangeEventListener.jinit_0 this)
+  (void))
 (define (BoundsChangeEventListener.jnew_0)
   (define this (new BoundsChangeEventListener% [jclass "BoundsChangeEventListener"]))
+  (BoundsChangeEventListener.jinit_0 this)
   this)
 
 

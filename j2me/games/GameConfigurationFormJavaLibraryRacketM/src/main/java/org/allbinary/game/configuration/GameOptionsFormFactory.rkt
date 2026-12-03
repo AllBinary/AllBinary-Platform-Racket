@@ -42,11 +42,13 @@
   GameOptionsFormFactory.jcell_instance)
 (define (GameOptionsFormFactory.jsetstatic_instance value) (set! GameOptionsFormFactory.jcell_instance value))
 
-(define (GameOptionsFormFactory.jnew_0)
-  (define this (new GameOptionsFormFactory% [jclass "GameOptionsFormFactory"]))
+(define (GameOptionsFormFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameOptionsFormFactory.jnew_0)
+  (define this (new GameOptionsFormFactory% [jclass "GameOptionsFormFactory"]))
+  (GameOptionsFormFactory.jinit_0 this)
   this)
 
 (define (GameOptionsFormFactory.jm_getInstance_0)

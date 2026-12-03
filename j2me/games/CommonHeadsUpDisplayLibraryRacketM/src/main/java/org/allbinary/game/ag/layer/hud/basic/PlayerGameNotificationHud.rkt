@@ -36,6 +36,8 @@
 (lazy-require ["./SetAndRemoveProcessor.rkt" (SetAndRemoveProcessor.jnew_1)])
 (lazy-require ["./NextUnremoveableProcessor.rkt" (NextUnremoveableProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define PlayerGameNotificationHud%
   (class GameNotificationHud%
@@ -77,12 +79,12 @@
     (define/override (jm_add_4 _string _seconds _basicColor _permanent)
     (let ()
       (let/ec jreturn
-        (if (send _permanent jm_booleanValue_0)
+        (if _permanent
             (begin
             (when (not (eq? (get-field f_lastString this) _string))
                 (begin
                 (set-field! f_lastString this _string)
-                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_PERMANENT_GAME_NOTIFICATION this)) jm_append_1 _string) jm_toString_0) this (get-field f_ADD (get-field f_commonStrings this)))))
+                (JR.className (get-field f_logUtil this))))
             (send (get-field f_permanentGameNotification this) jm_add_3 _string _seconds _basicColor)
             (send (get-field f_circularIndexUtil this) jm_setSize_1 (send (get-field f_permanentGameNotification this) jm_getSize_0)))
             (begin
@@ -118,7 +120,7 @@
         (send (get-field f_point this) jm_setX_1 (send this jm_getX_0))
         (send (get-field f_point this) jm_setY_1 (send this jm_getY_0))
         (set! _time (JR.className (get-field f_timeList (get-field f_gameNotification this))))
-        (set! _iTime (JR.i32 (* (send _time jm_intValue_0) 1000)))
+        (set! _iTime (JR.i32 (* (JR.i32 (JR.toIntegral _time)) 1000)))
         (when (= _iTime 0)
             (begin
             (set! _iTime 500)))
@@ -138,7 +140,7 @@
         (send (get-field f_point this) jm_setX_1 (send this jm_getX_0))
         (send (get-field f_point this) jm_setY_1 (send this jm_getY_0))
         (set! _time (vector-ref (get-field f_objectArray (get-field f_timeList (get-field f_permanentGameNotification this))) _index))
-        (set-field! f_delay (get-field f_timeDelayHelper this) (JR.i32 (* (send _time jm_intValue_0) 1000)))
+        (set-field! f_delay (get-field f_timeDelayHelper this) (JR.i32 (* (JR.i32 (JR.toIntegral _time)) 1000)))
         (send this jm_setBasicColorP_1 (vector-ref (get-field f_objectArray (get-field f_colorList (get-field f_permanentGameNotification this))) _index))
         (send (get-field f_circularIndexUtil this) jm_next_0))))
     (define/override (jm_clear_0)
@@ -153,8 +155,8 @@
         (super jm_paintString_2 _graphics (get-field f_string this)))))))
 (define (PlayerGameNotificationHud.jclassValue) PlayerGameNotificationHud%)
 
-(define (PlayerGameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
-  (define this (new PlayerGameNotificationHud% [jclass "PlayerGameNotificationHud"]))
+(define (PlayerGameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
+  (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (set-field! f_EMPTY_STRING this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
@@ -176,7 +178,10 @@
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 0))
         (set! _gameNotificationEventHandler (GameNotificationEventHandler.jm_getInstance_0))
         (send _gameNotificationEventHandler jm_removeAllListeners_0)
-        (send _gameNotificationEventHandler jm_addListenerInterface_1 this)))
+        (send _gameNotificationEventHandler jm_addListenerInterface_1 this))))
+(define (PlayerGameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
+  (define this (new PlayerGameNotificationHud% [jclass "PlayerGameNotificationHud"]))
+  (PlayerGameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   this)
 
 

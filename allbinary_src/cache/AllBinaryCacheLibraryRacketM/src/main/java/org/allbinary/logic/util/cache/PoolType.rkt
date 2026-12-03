@@ -33,12 +33,14 @@
         (jreturn (JR.concat _POOL_TYPE (send (send this jm_getCacheType_0) jm_toString_0))))))))
 (define (PoolType.jclassValue) PoolType%)
 
-(define (PoolType.jnew_1 _cacheType)
-  (define this (new PoolType% [jclass "PoolType"]))
+(define (PoolType.jinit_1 this _cacheType)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_cacheType this _cacheType)))
+        (set-field! f_cacheType this _cacheType))))
+(define (PoolType.jnew_1 _cacheType)
+  (define this (new PoolType% [jclass "PoolType"]))
+  (PoolType.jinit_1 this _cacheType)
   this)
 
 

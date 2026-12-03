@@ -25,8 +25,11 @@
     (super-new)))
 (define (Memory.jclassValue) Memory%)
 
+(define (Memory.jinit_0 this)
+  (void))
 (define (Memory.jnew_0)
   (define this (new Memory% [jclass "Memory"]))
+  (Memory.jinit_0 this)
   this)
 
 (define (Memory.jm_getInfo_0)

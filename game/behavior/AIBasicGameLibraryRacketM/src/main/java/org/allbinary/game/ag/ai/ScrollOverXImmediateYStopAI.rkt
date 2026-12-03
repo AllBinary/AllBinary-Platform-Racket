@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define ScrollOverXImmediateYStopAI%
   (class BasicAI%
@@ -48,11 +49,14 @@
             (send _ownerLayerInterface jm_setPosition_3 _x 0 (send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverXImmediateYStopAI.jclassValue) ScrollOverXImmediateYStopAI%)
 
-(define (ScrollOverXImmediateYStopAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new ScrollOverXImmediateYStopAI% [jclass "ScrollOverXImmediateYStopAI"]))
+(define (ScrollOverXImmediateYStopAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ScrollOverXImmediateYStopAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new ScrollOverXImmediateYStopAI% [jclass "ScrollOverXImmediateYStopAI"]))
+  (ScrollOverXImmediateYStopAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

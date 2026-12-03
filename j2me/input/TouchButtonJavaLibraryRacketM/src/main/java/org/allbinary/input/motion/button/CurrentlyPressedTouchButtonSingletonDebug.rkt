@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CurrentlyPressedTouchButtonSingleton.rkt"))
 
 (define CurrentlyPressedTouchButtonSingletonDebug%
   (class CurrentlyPressedTouchButtonSingleton%
@@ -110,8 +111,8 @@
   CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC)
 (define (CurrentlyPressedTouchButtonSingletonDebug.jsetstatic_instanceC value) (set! CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC value))
 
-(define (CurrentlyPressedTouchButtonSingletonDebug.jnew_0)
-  (define this (new CurrentlyPressedTouchButtonSingletonDebug% [jclass "CurrentlyPressedTouchButtonSingletonDebug"]))
+(define (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
+  (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
     (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_listString this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_appendText this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
@@ -121,6 +122,10 @@
     (set-field! f_RELEASED_AND_FIRED this "rel & fired 1")
     (set-field! f_RELEASED_AND_FIRED_2 this "rel & fired 2")
     (set-field! f_RELEASED_AND_NOT_FIRED this "rel & not fired")
+  (void))
+(define (CurrentlyPressedTouchButtonSingletonDebug.jnew_0)
+  (define this (new CurrentlyPressedTouchButtonSingletonDebug% [jclass "CurrentlyPressedTouchButtonSingletonDebug"]))
+  (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
   this)
 
 (define (CurrentlyPressedTouchButtonSingletonDebug.jm_getInstance_0)

@@ -33,8 +33,11 @@
   LogFactory.jcell_LOG)
 (define (LogFactory.jsetstatic_LOG value) (set! LogFactory.jcell_LOG value))
 
+(define (LogFactory.jinit_0 this)
+  (void))
 (define (LogFactory.jnew_0)
   (define this (new LogFactory% [jclass "LogFactory"]))
+  (LogFactory.jinit_0 this)
   this)
 
 (define (LogFactory.jm_getInstanceD_0)

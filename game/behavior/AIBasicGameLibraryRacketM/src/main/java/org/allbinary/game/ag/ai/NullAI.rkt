@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/ai/ArtificialIntelligence.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/ai/ArtificialIntelligence.rkt"))
 
 (define NullAI%
   (class ArtificialIntelligence%
@@ -27,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (NullAI.jclassValue) NullAI%)
 
+(define (NullAI.jinit_0 this)
+  (ArtificialIntelligence.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullAI.jnew_0)
   (define this (new NullAI% [jclass "NullAI"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullAI.jinit_0 this)
   this)
 
 

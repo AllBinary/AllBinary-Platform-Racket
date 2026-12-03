@@ -63,8 +63,7 @@
         (send this jm_update_0))))))
 (define (Line.jclassValue) Line%)
 
-(define (Line.jnew_2 _p1 _p2)
-  (define this (new Line% [jclass "Line"]))
+(define (Line.jinit_2 this _p1 _p2)
     
     
     
@@ -74,7 +73,10 @@
         (set-field! f_p1 this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
         (set-field! f_p2 this (get-field f_p1 this))
         (send this jm_setP1_1 _p1)
-        (send this jm_setP2_1 _p2)))
+        (send this jm_setP2_1 _p2))))
+(define (Line.jnew_2 _p1 _p2)
+  (define this (new Line% [jclass "Line"]))
+  (Line.jinit_2 this _p1 _p2)
   this)
 
 

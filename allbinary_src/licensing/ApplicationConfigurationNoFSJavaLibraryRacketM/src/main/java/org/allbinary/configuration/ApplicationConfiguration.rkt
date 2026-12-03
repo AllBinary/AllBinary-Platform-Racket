@@ -89,8 +89,7 @@
   ApplicationConfiguration.jcell_instance)
 (define (ApplicationConfiguration.jsetstatic_instance value) (set! ApplicationConfiguration.jcell_instance value))
 
-(define (ApplicationConfiguration.jnew_0)
-  (define this (new ApplicationConfiguration% [jclass "ApplicationConfiguration"]))
+(define (ApplicationConfiguration.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_fullscreen this #t)
     (set-field! f_showTitleBar this #f)
@@ -100,7 +99,10 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e))])
-            (send this jm_read_0))))
+            (send this jm_read_0)))))
+(define (ApplicationConfiguration.jnew_0)
+  (define this (new ApplicationConfiguration% [jclass "ApplicationConfiguration"]))
+  (ApplicationConfiguration.jinit_0 this)
   this)
 
 (define (ApplicationConfiguration.jm_getInstance_0)

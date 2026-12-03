@@ -33,12 +33,14 @@
   GameMidletStateFactory.jcell_INSTANCE)
 (define (GameMidletStateFactory.jsetstatic_INSTANCE value) (set! GameMidletStateFactory.jcell_INSTANCE value))
 
-(define (GameMidletStateFactory.jnew_0)
-  (define this (new GameMidletStateFactory% [jclass "GameMidletStateFactory"]))
+(define (GameMidletStateFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_currentGameState this (get-field f_NO_GAME_STATE (GameStateFactory.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameMidletStateFactory.jnew_0)
+  (define this (new GameMidletStateFactory% [jclass "GameMidletStateFactory"]))
+  (GameMidletStateFactory.jinit_0 this)
   this)
 
 (define (GameMidletStateFactory.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define ViewPositionEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onChangeEvent")))))
 (define (ViewPositionEventListenerInterface.jclassValue) ViewPositionEventListenerInterface%)
 
+(define (ViewPositionEventListenerInterface.jinit_0 this)
+  (void))
 (define (ViewPositionEventListenerInterface.jnew_0)
   (define this (new ViewPositionEventListenerInterface% [jclass "ViewPositionEventListenerInterface"]))
+  (ViewPositionEventListenerInterface.jinit_0 this)
   this)
 
 

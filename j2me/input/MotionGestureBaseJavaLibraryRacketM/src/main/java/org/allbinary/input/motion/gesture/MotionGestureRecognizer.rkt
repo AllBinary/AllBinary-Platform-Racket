@@ -153,8 +153,7 @@
         (jreturn (get-field f_motionGesturesHandler this)))))))
 (define (MotionGestureRecognizer.jclassValue) MotionGestureRecognizer%)
 
-(define (MotionGestureRecognizer.jnew_1 _id)
-  (define this (new MotionGestureRecognizer% [jclass "MotionGestureRecognizer"]))
+(define (MotionGestureRecognizer.jinit_1 this _id)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
     (set-field! f_origin this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
@@ -179,7 +178,10 @@
             (set! _scrolledMotionGesturesHandler (ScrolledMotionGesturesHandler.jm_getInstance_0)))
         (set-field! f_motionGesturesHandler this _motionGesturesHandler)
         (set-field! f_movedMotionGesturesHandler this _movedMotionGesturesHandler)
-        (set-field! f_scrolledMotionGesturesHandler this _scrolledMotionGesturesHandler)))
+        (set-field! f_scrolledMotionGesturesHandler this _scrolledMotionGesturesHandler))))
+(define (MotionGestureRecognizer.jnew_1 _id)
+  (define this (new MotionGestureRecognizer% [jclass "MotionGestureRecognizer"]))
+  (MotionGestureRecognizer.jinit_1 this _id)
   this)
 
 

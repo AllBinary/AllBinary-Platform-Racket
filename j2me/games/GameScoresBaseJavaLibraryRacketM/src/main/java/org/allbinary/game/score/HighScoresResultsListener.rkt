@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setHighScoresArray")))))
 (define (HighScoresResultsListener.jclassValue) HighScoresResultsListener%)
 
+(define (HighScoresResultsListener.jinit_0 this)
+  (void))
 (define (HighScoresResultsListener.jnew_0)
   (define this (new HighScoresResultsListener% [jclass "HighScoresResultsListener"]))
+  (HighScoresResultsListener.jinit_0 this)
   this)
 
 

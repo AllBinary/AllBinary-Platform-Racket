@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable.rkt"))
 
 (define OverlayPaintable%
   (class InitUpdatePaintable%
@@ -37,11 +38,14 @@
       (let/ec jreturn (void))))))
 (define (OverlayPaintable.jclassValue) OverlayPaintable%)
 
-(define (OverlayPaintable.jnew_0)
-  (define this (new OverlayPaintable% [jclass "OverlayPaintable"]))
+(define (OverlayPaintable.jinit_0 this)
+  (InitUpdatePaintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OverlayPaintable.jnew_0)
+  (define this (new OverlayPaintable% [jclass "OverlayPaintable"]))
+  (OverlayPaintable.jinit_0 this)
   this)
 
 

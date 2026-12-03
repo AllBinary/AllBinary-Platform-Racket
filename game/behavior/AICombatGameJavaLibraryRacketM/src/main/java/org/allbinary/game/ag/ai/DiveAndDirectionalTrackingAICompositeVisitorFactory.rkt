@@ -28,8 +28,11 @@
         (jreturn (Visitor.jm_getInstance_0)))))))
 (define (DiveAndDirectionalTrackingAICompositeVisitorFactory.jclassValue) DiveAndDirectionalTrackingAICompositeVisitorFactory%)
 
+(define (DiveAndDirectionalTrackingAICompositeVisitorFactory.jinit_0 this)
+  (void))
 (define (DiveAndDirectionalTrackingAICompositeVisitorFactory.jnew_0)
   (define this (new DiveAndDirectionalTrackingAICompositeVisitorFactory% [jclass "DiveAndDirectionalTrackingAICompositeVisitorFactory"]))
+  (DiveAndDirectionalTrackingAICompositeVisitorFactory.jinit_0 this)
   this)
 
 

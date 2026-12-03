@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getHealthInterface")))))
 (define (HealthInterfaceCompositeInterface.jclassValue) HealthInterfaceCompositeInterface%)
 
+(define (HealthInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (HealthInterfaceCompositeInterface.jnew_0)
   (define this (new HealthInterfaceCompositeInterface% [jclass "HealthInterfaceCompositeInterface"]))
+  (HealthInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

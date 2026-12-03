@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getGameState")))))
 (define (GameStateCompositeInterface.jclassValue) GameStateCompositeInterface%)
 
+(define (GameStateCompositeInterface.jinit_0 this)
+  (void))
 (define (GameStateCompositeInterface.jnew_0)
   (define this (new GameStateCompositeInterface% [jclass "GameStateCompositeInterface"]))
+  (GameStateCompositeInterface.jinit_0 this)
   this)
 
 

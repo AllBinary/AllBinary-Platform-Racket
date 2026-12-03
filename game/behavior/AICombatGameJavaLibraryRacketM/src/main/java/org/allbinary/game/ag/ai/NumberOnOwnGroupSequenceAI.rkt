@@ -20,6 +20,7 @@
   "../../../../../java/lang/Integer.rkt")
 (lazy-require ["../../../../../org/allbinary/game/layer/identification/GroupLayerManagerListener.rkt" (GroupLayerManagerListener.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ag/ai/sequence/SequenceAI.rkt"))
 
 (define NumberOnOwnGroupSequenceAI%
   (class SequenceAI%
@@ -30,7 +31,7 @@
       (let/ec jreturn
         (set! _layerInterface (send this jm_getOwnerLayerInterface_0))
         (set! _index (send this jm_getIndex_0))
-        (when (> (vector-length (get-field f_numberOnSameTeam this)) _index)
+        (when (> (JR.length (get-field f_numberOnSameTeam this)) _index)
             (begin
             (set! _size (send (GroupLayerManagerListener.jm_getInstance_0) jm_getGroupSizeFromInterface_1 _layerInterface))
             (when (> (JR.className (vector-ref (get-field f_numberOnSameTeam this) _index)) _size)
@@ -39,13 +40,16 @@
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberOnOwnGroupSequenceAI.jclassValue) NumberOnOwnGroupSequenceAI%)
 
-(define (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
-  (define this (new NumberOnOwnGroupSequenceAI% [jclass "NumberOnOwnGroupSequenceAI"]))
+(define (NumberOnOwnGroupSequenceAI.jinit_4 this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (SequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_numberOnSameTeam this _numberOnSameTeam)))
+        (set-field! f_numberOnSameTeam this _numberOnSameTeam))))
+(define (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (define this (new NumberOnOwnGroupSequenceAI% [jclass "NumberOnOwnGroupSequenceAI"]))
+  (NumberOnOwnGroupSequenceAI.jinit_4 this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)
 
 

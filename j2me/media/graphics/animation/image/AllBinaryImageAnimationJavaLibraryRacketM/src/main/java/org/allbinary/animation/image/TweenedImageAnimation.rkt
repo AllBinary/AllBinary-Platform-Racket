@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
 
 (define TweenedImageAnimation%
   (class IndexedAnimation%
@@ -80,8 +81,8 @@
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (TweenedImageAnimation.jclassValue) TweenedImageAnimation%)
 
-(define (TweenedImageAnimation.jnew_5 _image _dx _dy _totalFrames _animationBehavior)
-  (define this (new TweenedImageAnimation% [jclass "TweenedImageAnimation"]))
+(define (TweenedImageAnimation.jinit_5 this _image _dx _dy _totalFrames _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     
     
@@ -95,7 +96,10 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy)
         (set-field! f_totalFrames this _totalFrames)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this)))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this))))))
+(define (TweenedImageAnimation.jnew_5 _image _dx _dy _totalFrames _animationBehavior)
+  (define this (new TweenedImageAnimation% [jclass "TweenedImageAnimation"]))
+  (TweenedImageAnimation.jinit_5 this _image _dx _dy _totalFrames _animationBehavior)
   this)
 
 

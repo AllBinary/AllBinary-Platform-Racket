@@ -27,10 +27,12 @@
     (super-new)))
 (define (FilePathUtil.jclassValue) FilePathUtil%)
 
+(define (FilePathUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (FilePathUtil.jnew_0)
   (define this (new FilePathUtil% [jclass "FilePathUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (FilePathUtil.jinit_0 this)
   this)
 
 (define (FilePathUtil.jm_adjust_1 _path)

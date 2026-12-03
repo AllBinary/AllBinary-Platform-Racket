@@ -31,9 +31,12 @@
   SWTProcessorUtil.jcell_instance)
 (define (SWTProcessorUtil.jsetstatic_instance value) (set! SWTProcessorUtil.jcell_instance value))
 
+(define (SWTProcessorUtil.jinit_0 this)
+    (set-field! f_swtProcessor this (SWTProcessor.jm_getInstance_0))
+  (void))
 (define (SWTProcessorUtil.jnew_0)
   (define this (new SWTProcessorUtil% [jclass "SWTProcessorUtil"]))
-    (set-field! f_swtProcessor this (SWTProcessor.jm_getInstance_0))
+  (SWTProcessorUtil.jinit_0 this)
   this)
 
 (define (SWTProcessorUtil.jm_getInstance_0)

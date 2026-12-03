@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./HorizontaRotationManeuverAI.rkt" (HorizontaRotationManeuverAI.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define HorizontalRotationManeuverAIFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (HorizontaRotationManeuverAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (HorizontalRotationManeuverAIFactory.jclassValue) HorizontalRotationManeuverAIFactory%)
 
+(define (HorizontalRotationManeuverAIFactory.jinit_0 this)
+  (void))
 (define (HorizontalRotationManeuverAIFactory.jnew_0)
   (define this (new HorizontalRotationManeuverAIFactory% [jclass "HorizontalRotationManeuverAIFactory"]))
+  (HorizontalRotationManeuverAIFactory.jinit_0 this)
   this)
 
 

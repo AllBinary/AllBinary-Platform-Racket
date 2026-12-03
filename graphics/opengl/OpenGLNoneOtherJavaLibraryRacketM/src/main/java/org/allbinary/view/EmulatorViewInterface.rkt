@@ -17,8 +17,11 @@
       (raise (JR.newException "AbstractMethodError" "onSetDisplayable")))))
 (define (EmulatorViewInterface.jclassValue) EmulatorViewInterface%)
 
+(define (EmulatorViewInterface.jinit_0 this)
+  (void))
 (define (EmulatorViewInterface.jnew_0)
   (define this (new EmulatorViewInterface% [jclass "EmulatorViewInterface"]))
+  (EmulatorViewInterface.jinit_0 this)
   this)
 
 

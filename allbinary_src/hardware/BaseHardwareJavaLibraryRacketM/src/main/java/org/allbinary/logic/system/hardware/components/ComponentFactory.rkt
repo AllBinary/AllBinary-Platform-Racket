@@ -44,8 +44,7 @@
   ComponentFactory.jcell_instance)
 (define (ComponentFactory.jsetstatic_instance value) (set! ComponentFactory.jcell_instance value))
 
-(define (ComponentFactory.jnew_0)
-  (define this (new ComponentFactory% [jclass "ComponentFactory"]))
+(define (ComponentFactory.jinit_0 this)
     (set-field! f_VGA this (Component.jnew_1 "VGA"))
     (set-field! f_IDE this (Component.jnew_1 "IDE"))
     (set-field! f_SCSI this (Component.jnew_1 "SCSI"))
@@ -59,6 +58,10 @@
     (set-field! f_PIC this (Component.jnew_1 "PIC"))
     (set-field! f_Class this (Component.jnew_1 "Class"))
     (set-field! f_UNKNOWN this (Component.jnew_1 (get-field f_UNKNOWN (CommonStrings.jm_getInstance_0))))
+  (void))
+(define (ComponentFactory.jnew_0)
+  (define this (new ComponentFactory% [jclass "ComponentFactory"]))
+  (ComponentFactory.jinit_0 this)
   this)
 
 (define (ComponentFactory.jm_getInstance_0)

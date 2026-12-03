@@ -41,8 +41,11 @@
   OpenGLESImageProcessor.jcell_instance)
 (define (OpenGLESImageProcessor.jsetstatic_instance value) (set! OpenGLESImageProcessor.jcell_instance value))
 
+(define (OpenGLESImageProcessor.jinit_0 this)
+  (void))
 (define (OpenGLESImageProcessor.jnew_0)
   (define this (new OpenGLESImageProcessor% [jclass "OpenGLESImageProcessor"]))
+  (OpenGLESImageProcessor.jinit_0 this)
   this)
 
 (define (OpenGLESImageProcessor.jm_getInstance_0)

@@ -37,8 +37,11 @@
   PlatformAssetManager.jcell_instance)
 (define (PlatformAssetManager.jsetstatic_instance value) (set! PlatformAssetManager.jcell_instance value))
 
+(define (PlatformAssetManager.jinit_0 this)
+  (void))
 (define (PlatformAssetManager.jnew_0)
   (define this (new PlatformAssetManager% [jclass "PlatformAssetManager"]))
+  (PlatformAssetManager.jinit_0 this)
   this)
 
 (define (PlatformAssetManager.jm_getInstance_0)

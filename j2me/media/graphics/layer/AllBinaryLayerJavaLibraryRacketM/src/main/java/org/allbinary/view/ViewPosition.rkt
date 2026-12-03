@@ -19,6 +19,7 @@
   "./ViewPositionBase.rkt")
 (lazy-require ["../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (provide (all-defined-out))
+(provide (all-from-out "./ViewPositionBase.rkt"))
 
 (define ViewPosition%
   (class ViewPositionBase%
@@ -54,12 +55,15 @@
         (set-field! f_allbinaryLayer this _allbinaryLayer))))))
 (define (ViewPosition.jclassValue) ViewPosition%)
 
-(define (ViewPosition.jnew_3 _x _y _z)
-  (define this (new ViewPosition% [jclass "ViewPosition"]))
+(define (ViewPosition.jinit_3 this _x _y _z)
+  (ViewPositionBase.jinit_3 this _x _y _z)
     (set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ViewPosition.jnew_3 _x _y _z)
+  (define this (new ViewPosition% [jclass "ViewPosition"]))
+  (ViewPosition.jinit_3 this _x _y _z)
   this)
 
 (define (ViewPosition.jm_getInstanceD_0)

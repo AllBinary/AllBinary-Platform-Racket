@@ -32,12 +32,14 @@
         (jreturn (send this jm_getName_0)))))))
 (define (TouchScreenType.jclassValue) TouchScreenType%)
 
-(define (TouchScreenType.jnew_1 _name)
-  (define this (new TouchScreenType% [jclass "TouchScreenType"]))
+(define (TouchScreenType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (TouchScreenType.jnew_1 _name)
+  (define this (new TouchScreenType% [jclass "TouchScreenType"]))
+  (TouchScreenType.jinit_1 this _name)
   this)
 
 

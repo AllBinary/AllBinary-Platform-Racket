@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/math/MathUtil.rkt" (MathUtil.jm_getInstance_0)])
 (lazy-require ["./BasePatrolAI.rkt" (BasePatrolAI.jstatic_MAX_DISTANCE)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define FlockingAI%
   (class BasicAI%
@@ -85,14 +86,17 @@
         (jreturn _totalDistance))))))
 (define (FlockingAI.jclassValue) FlockingAI%)
 
-(define (FlockingAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new FlockingAI% [jclass "FlockingAI"]))
+(define (FlockingAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
     (let ([_allowedDistance JR.null])
       (let/ec jreturn
         (void)
         (set! _allowedDistance (send _hashtable jm_get_1 (BasePatrolAI.jstatic_MAX_DISTANCE)))
-        (set-field! f_allowedDistance this (send _allowedDistance jm_intValue_0))))
+        (set-field! f_allowedDistance this (JR.i32 (JR.toIntegral _allowedDistance))))))
+(define (FlockingAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new FlockingAI% [jclass "FlockingAI"]))
+  (FlockingAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

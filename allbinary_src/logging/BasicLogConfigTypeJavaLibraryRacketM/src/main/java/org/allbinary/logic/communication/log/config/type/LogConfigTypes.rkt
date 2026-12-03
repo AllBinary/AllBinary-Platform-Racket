@@ -30,10 +30,12 @@
   LogConfigTypes.jcell_LOGGING)
 (define (LogConfigTypes.jsetstatic_LOGGING value) (set! LogConfigTypes.jcell_LOGGING value))
 
+(define (LogConfigTypes.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (LogConfigTypes.jnew_0)
   (define this (new LogConfigTypes% [jclass "LogConfigTypes"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (LogConfigTypes.jinit_0 this)
   this)
 
 

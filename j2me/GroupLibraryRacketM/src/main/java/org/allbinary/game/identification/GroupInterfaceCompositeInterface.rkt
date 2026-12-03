@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getGroupInterface")))))
 (define (GroupInterfaceCompositeInterface.jclassValue) GroupInterfaceCompositeInterface%)
 
+(define (GroupInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (GroupInterfaceCompositeInterface.jnew_0)
   (define this (new GroupInterfaceCompositeInterface% [jclass "GroupInterfaceCompositeInterface"]))
+  (GroupInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

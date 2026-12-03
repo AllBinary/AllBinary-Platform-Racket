@@ -9,6 +9,7 @@
   "../../../../java/nio/IntBuffer.rkt"
   "./GL.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GL.rkt"))
 
 (define GL10%
   (class JObject%
@@ -1625,8 +1626,11 @@
   GL10.jcell_GL_ZERO)
 (define (GL10.jsetstatic_GL_ZERO value) (set! GL10.jcell_GL_ZERO value))
 
+(define (GL10.jinit_0 this)
+  (void))
 (define (GL10.jnew_0)
   (define this (new GL10% [jclass "GL10"]))
+  (GL10.jinit_0 this)
   this)
 
 

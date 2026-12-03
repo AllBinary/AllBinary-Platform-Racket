@@ -41,14 +41,16 @@
         (set-field! f_description this _value))))))
 (define (LogConfigType.jclassValue) LogConfigType%)
 
-(define (LogConfigType.jnew_2 _name _description)
-  (define this (new LogConfigType% [jclass "LogConfigType"]))
+(define (LogConfigType.jinit_2 this _name _description)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_name this _name)
-        (set-field! f_description this _description)))
+        (set-field! f_description this _description))))
+(define (LogConfigType.jnew_2 _name _description)
+  (define this (new LogConfigType% [jclass "LogConfigType"]))
+  (LogConfigType.jinit_2 this _name _description)
   this)
 
 

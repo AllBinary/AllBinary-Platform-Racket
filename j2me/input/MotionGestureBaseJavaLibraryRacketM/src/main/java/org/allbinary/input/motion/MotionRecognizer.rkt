@@ -32,8 +32,11 @@
       (let/ec jreturn (void))))))
 (define (MotionRecognizer.jclassValue) MotionRecognizer%)
 
+(define (MotionRecognizer.jinit_0 this)
+  (void))
 (define (MotionRecognizer.jnew_0)
   (define this (new MotionRecognizer% [jclass "MotionRecognizer"]))
+  (MotionRecognizer.jinit_0 this)
   this)
 
 

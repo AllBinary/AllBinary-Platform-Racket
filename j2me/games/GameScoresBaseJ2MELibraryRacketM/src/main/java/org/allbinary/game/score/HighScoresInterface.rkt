@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "isBestScore")))))
 (define (HighScoresInterface.jclassValue) HighScoresInterface%)
 
+(define (HighScoresInterface.jinit_0 this)
+  (void))
 (define (HighScoresInterface.jnew_0)
   (define this (new HighScoresInterface% [jclass "HighScoresInterface"]))
+  (HighScoresInterface.jinit_0 this)
   this)
 
 

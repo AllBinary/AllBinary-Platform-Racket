@@ -35,9 +35,12 @@
   LockableFeatureFactory.jcell_instance)
 (define (LockableFeatureFactory.jsetstatic_instance value) (set! LockableFeatureFactory.jcell_instance value))
 
+(define (LockableFeatureFactory.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (LockableFeatureFactory.jnew_0)
   (define this (new LockableFeatureFactory% [jclass "LockableFeatureFactory"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (LockableFeatureFactory.jinit_0 this)
   this)
 
 (define (LockableFeatureFactory.jm_getInstance_0)

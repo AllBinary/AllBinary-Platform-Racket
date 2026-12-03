@@ -74,9 +74,12 @@
   MathUtil.jcell_instance)
 (define (MathUtil.jsetstatic_instance value) (set! MathUtil.jcell_instance value))
 
+(define (MathUtil.jinit_0 this)
+    (set-field! f_ACCURACY this 100)
+  (void))
 (define (MathUtil.jnew_0)
   (define this (new MathUtil% [jclass "MathUtil"]))
-    (set-field! f_ACCURACY this 100)
+  (MathUtil.jinit_0 this)
   this)
 
 (define (MathUtil.jm_getInstance_0)

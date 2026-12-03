@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "paintThreed")))))
 (define (PaintableInterface.jclassValue) PaintableInterface%)
 
+(define (PaintableInterface.jinit_0 this)
+  (void))
 (define (PaintableInterface.jnew_0)
   (define this (new PaintableInterface% [jclass "PaintableInterface"]))
+  (PaintableInterface.jinit_0 this)
   this)
 
 

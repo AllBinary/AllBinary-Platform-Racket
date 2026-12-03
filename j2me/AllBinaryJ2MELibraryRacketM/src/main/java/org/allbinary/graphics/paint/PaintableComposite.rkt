@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
 
 (define PaintableComposite%
   (class Paintable%
@@ -27,7 +28,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_paintableArray this) _index)))
@@ -36,19 +37,22 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_paintableArray this) _index)))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PaintableComposite.jclassValue) PaintableComposite%)
 
-(define (PaintableComposite.jnew_1 _paintableArray)
-  (define this (new PaintableComposite% [jclass "PaintableComposite"]))
+(define (PaintableComposite.jinit_1 this _paintableArray)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_paintableArray this _paintableArray)))
+        (set-field! f_paintableArray this _paintableArray))))
+(define (PaintableComposite.jnew_1 _paintableArray)
+  (define this (new PaintableComposite% [jclass "PaintableComposite"]))
+  (PaintableComposite.jinit_1 this _paintableArray)
   this)
 
 

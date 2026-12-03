@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "./SequenceAI.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SequenceAI.rkt"))
 
 (define ComboSequenceAI%
   (class SequenceAI%
@@ -26,7 +27,7 @@
     (let ([_artificialIntelligenceInterfaceArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _artificialIntelligenceInterfaceArray (send this jm_getArtificialIntelligenceInterface_0))
-        (set! _size (vector-length _artificialIntelligenceInterfaceArray))
+        (set! _size (JR.length _artificialIntelligenceInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -36,11 +37,14 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ComboSequenceAI.jclassValue) ComboSequenceAI%)
 
-(define (ComboSequenceAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
-  (define this (new ComboSequenceAI% [jclass "ComboSequenceAI"]))
+(define (ComboSequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (SequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ComboSequenceAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (define this (new ComboSequenceAI% [jclass "ComboSequenceAI"]))
+  (ComboSequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)
 
 

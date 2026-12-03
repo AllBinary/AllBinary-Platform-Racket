@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/animation/Animation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
 
 (define CaptionAnimationHelperBase%
   (class Animation%
@@ -43,8 +44,12 @@
   CaptionAnimationHelperBase.jcell_INSTANCE)
 (define (CaptionAnimationHelperBase.jsetstatic_INSTANCE value) (set! CaptionAnimationHelperBase.jcell_INSTANCE value))
 
+(define (CaptionAnimationHelperBase.jinit_0 this)
+  (Animation.jinit_0 this)
+  (void))
 (define (CaptionAnimationHelperBase.jnew_0)
   (define this (new CaptionAnimationHelperBase% [jclass "CaptionAnimationHelperBase"]))
+  (CaptionAnimationHelperBase.jinit_0 this)
   this)
 
 

@@ -49,9 +49,12 @@
   LockedFeatureNotificationUtil.jcell_instance)
 (define (LockedFeatureNotificationUtil.jsetstatic_instance value) (set! LockedFeatureNotificationUtil.jcell_instance value))
 
+(define (LockedFeatureNotificationUtil.jinit_0 this)
+    (set-field! f_gameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_LOCKED (LicenseStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3) (get-field f_RED (BasicColorFactory.jm_getInstance_0)) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+  (void))
 (define (LockedFeatureNotificationUtil.jnew_0)
   (define this (new LockedFeatureNotificationUtil% [jclass "LockedFeatureNotificationUtil"]))
-    (set-field! f_gameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_LOCKED (LicenseStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3) (get-field f_RED (BasicColorFactory.jm_getInstance_0)) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+  (LockedFeatureNotificationUtil.jinit_0 this)
   this)
 
 (define (LockedFeatureNotificationUtil.jm_getInstance_0)

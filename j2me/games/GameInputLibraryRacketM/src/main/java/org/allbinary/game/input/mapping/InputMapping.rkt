@@ -110,14 +110,16 @@
         (jreturn (get-field f_hashtable this)))))))
 (define (InputMapping.jclassValue) InputMapping%)
 
-(define (InputMapping.jnew_0)
-  (define this (new InputMapping% [jclass "InputMapping"]))
+(define (InputMapping.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (set-field! f_mappedList this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (InputMapping.jnew_0)
+  (define this (new InputMapping% [jclass "InputMapping"]))
+  (InputMapping.jinit_0 this)
   this)
 
 

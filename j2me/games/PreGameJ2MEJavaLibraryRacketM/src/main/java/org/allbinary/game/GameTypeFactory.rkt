@@ -36,13 +36,16 @@
   GameTypeFactory.jcell_instance)
 (define (GameTypeFactory.jsetstatic_instance value) (set! GameTypeFactory.jcell_instance value))
 
-(define (GameTypeFactory.jnew_0)
-  (define this (new GameTypeFactory% [jclass "GameTypeFactory"]))
+(define (GameTypeFactory.jinit_0 this)
     (set-field! f_NULL_GAME_TYPE_ARRAY this (JR.newArray JR.null 0))
     (set-field! f_NONE this (GameType.jnew_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
     (set-field! f_SINGLE_PLAYER this (GameType.jnew_1 "Single Player"))
     (set-field! f_MULTI_PLAYER this (GameType.jnew_1 "Multi Player"))
     (set-field! f_BOT this (GameType.jnew_1 "Artificial Player"))
+  (void))
+(define (GameTypeFactory.jnew_0)
+  (define this (new GameTypeFactory% [jclass "GameTypeFactory"]))
+  (GameTypeFactory.jinit_0 this)
   this)
 
 (define (GameTypeFactory.jm_getInstance_0)

@@ -50,10 +50,13 @@
   GameKeyCompleteMotionGestureInputEventFactory.jcell_SINGLETON)
 (define (GameKeyCompleteMotionGestureInputEventFactory.jsetstatic_SINGLETON value) (set! GameKeyCompleteMotionGestureInputEventFactory.jcell_SINGLETON value))
 
-(define (GameKeyCompleteMotionGestureInputEventFactory.jnew_0)
-  (define this (new GameKeyCompleteMotionGestureInputEventFactory% [jclass "GameKeyCompleteMotionGestureInputEventFactory"]))
+(define (GameKeyCompleteMotionGestureInputEventFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_eventList this (BasicArrayListD.jnew_0))
+  (void))
+(define (GameKeyCompleteMotionGestureInputEventFactory.jnew_0)
+  (define this (new GameKeyCompleteMotionGestureInputEventFactory% [jclass "GameKeyCompleteMotionGestureInputEventFactory"]))
+  (GameKeyCompleteMotionGestureInputEventFactory.jinit_0 this)
   this)
 
 (define (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0)

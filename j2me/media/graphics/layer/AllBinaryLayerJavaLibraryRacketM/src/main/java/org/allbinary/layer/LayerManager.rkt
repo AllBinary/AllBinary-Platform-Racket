@@ -109,8 +109,7 @@
                     (send _comp jm_paint_1 _g)))) (jloop)))))))))))
 (define (LayerManager.jclassValue) LayerManager%)
 
-(define (LayerManager.jnew_1 _layerManagerLogging)
-  (define this (new LayerManager% [jclass "LayerManager"]))
+(define (LayerManager.jinit_1 this _layerManagerLogging)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
@@ -121,7 +120,10 @@
     (let ()
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
-        (set-field! f_layerManagerLogging this _layerManagerLogging)))
+        (set-field! f_layerManagerLogging this _layerManagerLogging))))
+(define (LayerManager.jnew_1 _layerManagerLogging)
+  (define this (new LayerManager% [jclass "LayerManager"]))
+  (LayerManager.jinit_1 this _layerManagerLogging)
   this)
 
 

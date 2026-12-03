@@ -20,6 +20,8 @@
   "../../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (lazy-require ["../../../../../org/allbinary/game/health/HealthBarTwodAnimation.rkt" (HealthBarTwodAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/health/HealthListenerInterface.rkt"))
 
 (define HealthIncludingLifeBar%
   (class Paintable%
@@ -42,8 +44,8 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthIncludingLifeBar.jclassValue) HealthIncludingLifeBar%)
 
-(define (HealthIncludingLifeBar.jnew_5 _layerInterface _life _healthInterface _animationInterface _direction)
-  (define this (new HealthIncludingLifeBar% [jclass "HealthIncludingLifeBar"]))
+(define (HealthIncludingLifeBar.jinit_5 this _layerInterface _life _healthInterface _animationInterface _direction)
+  (Paintable.jinit_0 this)
     
     
     
@@ -55,7 +57,10 @@
         (set-field! f_life this _life)
         (set-field! f_healthInterface this _healthInterface)
         (send (get-field f_healthInterface this) jm_addListener_1 this)
-        (send this jm_onHealthChange_0)))
+        (send this jm_onHealthChange_0))))
+(define (HealthIncludingLifeBar.jnew_5 _layerInterface _life _healthInterface _animationInterface _direction)
+  (define this (new HealthIncludingLifeBar% [jclass "HealthIncludingLifeBar"]))
+  (HealthIncludingLifeBar.jinit_5 this _layerInterface _life _healthInterface _animationInterface _direction)
   this)
 
 (define (HealthIncludingLifeBar.jm_createHealthIncludingLifeBar_5 _layerInterface _life _healthInterface _location _direction)

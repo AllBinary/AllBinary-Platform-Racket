@@ -17,8 +17,11 @@
       (raise (JR.newException "AbstractMethodError" "setWinner")))))
 (define (ChallengerInterface.jclassValue) ChallengerInterface%)
 
+(define (ChallengerInterface.jinit_0 this)
+  (void))
 (define (ChallengerInterface.jnew_0)
   (define this (new ChallengerInterface% [jclass "ChallengerInterface"]))
+  (ChallengerInterface.jinit_0 this)
   this)
 
 

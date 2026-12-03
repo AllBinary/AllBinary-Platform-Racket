@@ -19,6 +19,7 @@
   "../../../org/allbinary/layer/LayerProcessor.rkt")
 (lazy-require ["./ArtificialIntelligenceLayerManager.rkt" (ArtificialIntelligenceLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define ArtificialIntelligenceLayerProcessor%
   (class LayerProcessor%
@@ -38,11 +39,14 @@
             (jreturn #f))))))))
 (define (ArtificialIntelligenceLayerProcessor.jclassValue) ArtificialIntelligenceLayerProcessor%)
 
-(define (ArtificialIntelligenceLayerProcessor.jnew_0)
-  (define this (new ArtificialIntelligenceLayerProcessor% [jclass "ArtificialIntelligenceLayerProcessor"]))
+(define (ArtificialIntelligenceLayerProcessor.jinit_0 this)
+  (LayerProcessor.jinit_1 this (ArtificialIntelligenceLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ArtificialIntelligenceLayerProcessor.jnew_0)
+  (define this (new ArtificialIntelligenceLayerProcessor% [jclass "ArtificialIntelligenceLayerProcessor"]))
+  (ArtificialIntelligenceLayerProcessor.jinit_0 this)
   this)
 
 

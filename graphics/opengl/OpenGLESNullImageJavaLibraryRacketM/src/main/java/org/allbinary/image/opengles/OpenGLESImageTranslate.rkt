@@ -36,8 +36,11 @@
   OpenGLESImageTranslate.jcell_instance)
 (define (OpenGLESImageTranslate.jsetstatic_instance value) (set! OpenGLESImageTranslate.jcell_instance value))
 
+(define (OpenGLESImageTranslate.jinit_0 this)
+  (void))
 (define (OpenGLESImageTranslate.jnew_0)
   (define this (new OpenGLESImageTranslate% [jclass "OpenGLESImageTranslate"]))
+  (OpenGLESImageTranslate.jinit_0 this)
   this)
 
 (define (OpenGLESImageTranslate.jm_getInstance_0)

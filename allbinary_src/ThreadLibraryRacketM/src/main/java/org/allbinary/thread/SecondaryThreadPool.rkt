@@ -22,6 +22,7 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ThreadPool.rkt"))
 
 ;This is mainly for network communications.
 (define SecondaryThreadPool%
@@ -48,11 +49,14 @@
   SecondaryThreadPool.jcell_instance)
 (define (SecondaryThreadPool.jsetstatic_instance value) (set! SecondaryThreadPool.jcell_instance value))
 
-(define (SecondaryThreadPool.jnew_3 _poolName _numThreads _priority)
-  (define this (new SecondaryThreadPool% [jclass "SecondaryThreadPool"]))
+(define (SecondaryThreadPool.jinit_3 this _poolName _numThreads _priority)
+  (ThreadPool.jinit_3 this _poolName _numThreads _priority)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SecondaryThreadPool.jnew_3 _poolName _numThreads _priority)
+  (define this (new SecondaryThreadPool% [jclass "SecondaryThreadPool"]))
+  (SecondaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (SecondaryThreadPool.jm_getInstance_0)

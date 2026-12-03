@@ -65,8 +65,7 @@
   StringUtil.jcell_instance)
 (define (StringUtil.jsetstatic_instance value) (set! StringUtil.jcell_instance value))
 
-(define (StringUtil.jnew_0)
-  (define this (new StringUtil% [jclass "StringUtil"]))
+(define (StringUtil.jinit_0 this)
     (set-field! f_INIT_STRING this "")
     (set-field! f_NULL_STRING this "null")
     (set-field! f_EMPTY_STRING this "")
@@ -74,7 +73,10 @@
     (set-field! f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS this (JR.newArray JR.null 0 0))
     (set-field! f_stringArray this (JR.newArray JR.null 0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (StringUtil.jnew_0)
+  (define this (new StringUtil% [jclass "StringUtil"]))
+  (StringUtil.jinit_0 this)
   this)
 
 (define (StringUtil.jm_getInstance_0)

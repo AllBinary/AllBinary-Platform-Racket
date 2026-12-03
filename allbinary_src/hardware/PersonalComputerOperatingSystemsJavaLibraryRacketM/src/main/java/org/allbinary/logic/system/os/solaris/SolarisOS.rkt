@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/system/os/GenericOperatingSystem.rkt"))
 
 (define SolarisOS%
   (class GenericOperatingSystem%
@@ -28,11 +29,14 @@
         (jreturn #t))))))
 (define (SolarisOS.jclassValue) SolarisOS%)
 
-(define (SolarisOS.jnew_0)
-  (define this (new SolarisOS% [jclass "SolarisOS"]))
+(define (SolarisOS.jinit_0 this)
+  (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (set-field! f_scalable this #t)))
+        (set-field! f_scalable this #t))))
+(define (SolarisOS.jnew_0)
+  (define this (new SolarisOS% [jclass "SolarisOS"]))
+  (SolarisOS.jinit_0 this)
   this)
 
 

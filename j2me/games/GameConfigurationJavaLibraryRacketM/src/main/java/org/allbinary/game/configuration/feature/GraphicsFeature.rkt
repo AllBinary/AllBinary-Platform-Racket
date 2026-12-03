@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Feature.rkt"))
 
 (define GraphicsFeature%
   (class Feature%
     (super-new)))
 (define (GraphicsFeature.jclassValue) GraphicsFeature%)
 
-(define (GraphicsFeature.jnew_1 _name)
-  (define this (new GraphicsFeature% [jclass "GraphicsFeature"]))
+(define (GraphicsFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GraphicsFeature.jnew_1 _name)
+  (define this (new GraphicsFeature% [jclass "GraphicsFeature"]))
+  (GraphicsFeature.jinit_1 this _name)
   this)
 
 

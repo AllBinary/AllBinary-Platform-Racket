@@ -185,8 +185,7 @@
   ThreadPool.jcell_NORMAL_PRIORITY)
 (define (ThreadPool.jsetstatic_NORMAL_PRIORITY value) (set! ThreadPool.jcell_NORMAL_PRIORITY value))
 
-(define (ThreadPool.jnew_3 _poolName _numThreads _priority)
-  (define this (new ThreadPool% [jclass "ThreadPool"]))
+(define (ThreadPool.jinit_3 this _poolName _numThreads _priority)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_NULL_RUNNABLE this (NullRunnable.jm_getInstance_0))
@@ -203,7 +202,10 @@
       (let/ec jreturn
         (set-field! f_poolName this _poolName)
         (set-field! f_priority this _priority)
-        (set-field! f_numThreads this _numThreads)))
+        (set-field! f_numThreads this _numThreads))))
+(define (ThreadPool.jnew_3 _poolName _numThreads _priority)
+  (define this (new ThreadPool% [jclass "ThreadPool"]))
+  (ThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 

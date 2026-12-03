@@ -20,6 +20,8 @@
   "./AllBinaryOrientationSensor.rkt")
 (lazy-require ["../../../../org/allbinary/logic/math/Orientation.rkt" (Orientation.jstatic_NONE)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryOrientationSensor.rkt"))
+(provide (all-from-out "../../../../org/allbinary/input/AllBinarySensorListener.rkt"))
 
 (define NoGyroSensor%
   (class AllBinaryOrientationSensor%
@@ -33,11 +35,14 @@
       (let/ec jreturn (void))))))
 (define (NoGyroSensor.jclassValue) NoGyroSensor%)
 
-(define (NoGyroSensor.jnew_0)
-  (define this (new NoGyroSensor% [jclass "NoGyroSensor"]))
+(define (NoGyroSensor.jinit_0 this)
+  (AllBinaryOrientationSensor.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))))
+        (JR.className (get-field f_logUtil this)))))
+(define (NoGyroSensor.jnew_0)
+  (define this (new NoGyroSensor% [jclass "NoGyroSensor"]))
+  (NoGyroSensor.jinit_0 this)
   this)
 
 

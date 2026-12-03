@@ -30,8 +30,11 @@
   ImageCacheFactory.jcell_IMAGE_CACHE)
 (define (ImageCacheFactory.jsetstatic_IMAGE_CACHE value) (set! ImageCacheFactory.jcell_IMAGE_CACHE value))
 
+(define (ImageCacheFactory.jinit_0 this)
+  (void))
 (define (ImageCacheFactory.jnew_0)
   (define this (new ImageCacheFactory% [jclass "ImageCacheFactory"]))
+  (ImageCacheFactory.jinit_0 this)
   this)
 
 (define (ImageCacheFactory.jm_getInstance_0)

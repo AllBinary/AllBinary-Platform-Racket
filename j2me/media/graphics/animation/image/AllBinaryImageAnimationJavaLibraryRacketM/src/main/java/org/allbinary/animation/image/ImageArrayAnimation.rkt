@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1 CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
 
 (define ImageArrayAnimation%
   (class IndexedAnimation%
@@ -73,7 +74,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_imageArray this _imageArray)
-        (set-field! f_totalFrames this (vector-length _imageArray))
+        (set-field! f_totalFrames this (JR.length _imageArray))
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
@@ -81,8 +82,8 @@
         (send _graphics jm_drawImage_4 (vector-ref (get-field f_imageArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) _x _y (get-field f_anchor this)))))))
 (define (ImageArrayAnimation.jclassValue) ImageArrayAnimation%)
 
-(define (ImageArrayAnimation.jnew_2 _imageArray _animationBehavior)
-  (define this (new ImageArrayAnimation% [jclass "ImageArrayAnimation"]))
+(define (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
@@ -90,7 +91,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setImageArray_1 _imageArray)))
+        (send this jm_setImageArray_1 _imageArray))))
+(define (ImageArrayAnimation.jnew_2 _imageArray _animationBehavior)
+  (define this (new ImageArrayAnimation% [jclass "ImageArrayAnimation"]))
+  (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
   this)
 
 

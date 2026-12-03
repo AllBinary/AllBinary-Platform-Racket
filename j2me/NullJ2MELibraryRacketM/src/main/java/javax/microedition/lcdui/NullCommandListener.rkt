@@ -6,6 +6,7 @@
   "../../../allbinary_java.rkt"
   "./CommandListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CommandListener.rkt"))
 
 (define NullCommandListener%
   (class JObject%
@@ -21,8 +22,11 @@
   NullCommandListener.jcell_NULL_COMMAND_LISTENER)
 (define (NullCommandListener.jsetstatic_NULL_COMMAND_LISTENER value) (set! NullCommandListener.jcell_NULL_COMMAND_LISTENER value))
 
+(define (NullCommandListener.jinit_0 this)
+  (void))
 (define (NullCommandListener.jnew_0)
   (define this (new NullCommandListener% [jclass "NullCommandListener"]))
+  (NullCommandListener.jinit_0 this)
   this)
 
 

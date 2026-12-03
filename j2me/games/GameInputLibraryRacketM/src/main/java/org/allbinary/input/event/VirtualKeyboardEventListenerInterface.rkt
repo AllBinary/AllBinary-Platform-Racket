@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define VirtualKeyboardEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onVirtualKeyboardEvent")))))
 (define (VirtualKeyboardEventListenerInterface.jclassValue) VirtualKeyboardEventListenerInterface%)
 
+(define (VirtualKeyboardEventListenerInterface.jinit_0 this)
+  (void))
 (define (VirtualKeyboardEventListenerInterface.jnew_0)
   (define this (new VirtualKeyboardEventListenerInterface% [jclass "VirtualKeyboardEventListenerInterface"]))
+  (VirtualKeyboardEventListenerInterface.jinit_0 this)
   this)
 
 

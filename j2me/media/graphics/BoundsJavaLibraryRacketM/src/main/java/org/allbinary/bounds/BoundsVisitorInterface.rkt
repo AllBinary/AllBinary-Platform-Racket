@@ -35,8 +35,11 @@
       (raise (JR.newException "AbstractMethodError" "minY")))))
 (define (BoundsVisitorInterface.jclassValue) BoundsVisitorInterface%)
 
+(define (BoundsVisitorInterface.jinit_0 this)
+  (void))
 (define (BoundsVisitorInterface.jnew_0)
   (define this (new BoundsVisitorInterface% [jclass "BoundsVisitorInterface"]))
+  (BoundsVisitorInterface.jinit_0 this)
   this)
 
 

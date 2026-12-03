@@ -29,12 +29,15 @@
     (field [f_shaderHandle 0])))
 (define (Shader.jclassValue) Shader%)
 
-(define (Shader.jnew_0)
-  (define this (new Shader% [jclass "Shader"]))
+(define (Shader.jinit_0 this)
     (set-field! f_shaderName this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_shaderStringList this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
     (set-field! f_shaderAsString this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
+  (void))
+(define (Shader.jnew_0)
+  (define this (new Shader% [jclass "Shader"]))
+  (Shader.jinit_0 this)
   this)
 
 

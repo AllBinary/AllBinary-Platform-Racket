@@ -27,8 +27,11 @@
       (let/ec jreturn (void))))))
 (define (ARunnable.jclassValue) ARunnable%)
 
+(define (ARunnable.jinit_0 this)
+  (void))
 (define (ARunnable.jnew_0)
   (define this (new ARunnable% [jclass "ARunnable"]))
+  (ARunnable.jinit_0 this)
   this)
 
 

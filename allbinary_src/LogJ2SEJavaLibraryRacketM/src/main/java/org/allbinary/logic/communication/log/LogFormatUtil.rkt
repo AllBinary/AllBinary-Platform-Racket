@@ -96,8 +96,7 @@
   LogFormatUtil.jcell_instance)
 (define (LogFormatUtil.jsetstatic_instance value) (set! LogFormatUtil.jcell_instance value))
 
-(define (LogFormatUtil.jnew_0)
-  (define this (new LogFormatUtil% [jclass "LogFormatUtil"]))
+(define (LogFormatUtil.jinit_0 this)
     (set-field! f_timeStampUtil this (TimeStampUtil.jm_getInstance_0))
     (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
     (set-field! f_NONE this "None")
@@ -112,7 +111,10 @@
     (set-field! f_exceptionUtil this (ExceptionUtil.jm_getInstance_0))
     (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LogFormatUtil.jnew_0)
+  (define this (new LogFormatUtil% [jclass "LogFormatUtil"]))
+  (LogFormatUtil.jinit_0 this)
   this)
 
 (define (LogFormatUtil.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/init/Init.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/init/Init.rkt"))
 
 (define TouchButtonAndroidResources%
   (class Init%
@@ -27,8 +28,12 @@
       (let/ec jreturn (void))))))
 (define (TouchButtonAndroidResources.jclassValue) TouchButtonAndroidResources%)
 
+(define (TouchButtonAndroidResources.jinit_0 this)
+  (Init.jinit_0 this)
+  (void))
 (define (TouchButtonAndroidResources.jnew_0)
   (define this (new TouchButtonAndroidResources% [jclass "TouchButtonAndroidResources"]))
+  (TouchButtonAndroidResources.jinit_0 this)
   this)
 
 

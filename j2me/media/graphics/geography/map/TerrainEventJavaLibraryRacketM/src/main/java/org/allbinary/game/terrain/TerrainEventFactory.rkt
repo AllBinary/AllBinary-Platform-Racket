@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["./TerrainEvent.rkt" (TerrainEvent.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.rkt"))
 
 (define TerrainEventFactory%
   (class JObject%
@@ -30,10 +31,12 @@
         (jreturn (TerrainEvent.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
 (define (TerrainEventFactory.jclassValue) TerrainEventFactory%)
 
+(define (TerrainEventFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TerrainEventFactory.jnew_0)
   (define this (new TerrainEventFactory% [jclass "TerrainEventFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TerrainEventFactory.jinit_0 this)
   this)
 
 

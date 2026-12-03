@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/game/combat/damage/DamageUtil.rkt" (DamageUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/collision/CollidableBaseBehavior.rkt"))
 
 (define CollidableDestroyableDamageableBehavior%
   (class CollidableBaseBehavior%
@@ -49,12 +50,15 @@
         (ForcedLogUtil.jm_log_2 "No Longer Used" this))))))
 (define (CollidableDestroyableDamageableBehavior.jclassValue) CollidableDestroyableDamageableBehavior%)
 
-(define (CollidableDestroyableDamageableBehavior.jnew_1 _collidable)
-  (define this (new CollidableDestroyableDamageableBehavior% [jclass "CollidableDestroyableDamageableBehavior"]))
+(define (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
+  (CollidableBaseBehavior.jinit_1 this _collidable)
     (set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CollidableDestroyableDamageableBehavior.jnew_1 _collidable)
+  (define this (new CollidableDestroyableDamageableBehavior% [jclass "CollidableDestroyableDamageableBehavior"]))
+  (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
   this)
 
 

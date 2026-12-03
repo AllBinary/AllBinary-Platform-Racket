@@ -46,8 +46,7 @@
   CommonPhoneStrings.jcell_instance)
 (define (CommonPhoneStrings.jsetstatic_instance value) (set! CommonPhoneStrings.jcell_instance value))
 
-(define (CommonPhoneStrings.jnew_0)
-  (define this (new CommonPhoneStrings% [jclass "CommonPhoneStrings"]))
+(define (CommonPhoneStrings.jinit_0 this)
     (set-field! f_UP this "UP")
     (set-field! f_DOWN this "DOWN")
     (set-field! f_LEFT this "LEFT")
@@ -65,6 +64,10 @@
     (set-field! f_POUND this "#")
     (set-field! f_STAR this "*")
     (set-field! f_FIRE this "FIRE")
+  (void))
+(define (CommonPhoneStrings.jnew_0)
+  (define this (new CommonPhoneStrings% [jclass "CommonPhoneStrings"]))
+  (CommonPhoneStrings.jinit_0 this)
   this)
 
 (define (CommonPhoneStrings.jm_getInstance_0)

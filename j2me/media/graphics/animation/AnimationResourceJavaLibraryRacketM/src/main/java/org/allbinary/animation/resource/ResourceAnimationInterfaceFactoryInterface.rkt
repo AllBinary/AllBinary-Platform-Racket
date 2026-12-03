@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getBasicAnimationInterfaceFactoryInstance")))))
 (define (ResourceAnimationInterfaceFactoryInterface.jclassValue) ResourceAnimationInterfaceFactoryInterface%)
 
+(define (ResourceAnimationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (ResourceAnimationInterfaceFactoryInterface.jnew_0)
   (define this (new ResourceAnimationInterfaceFactoryInterface% [jclass "ResourceAnimationInterfaceFactoryInterface"]))
+  (ResourceAnimationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

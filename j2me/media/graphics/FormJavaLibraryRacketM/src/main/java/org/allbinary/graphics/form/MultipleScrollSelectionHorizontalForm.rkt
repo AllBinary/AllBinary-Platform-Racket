@@ -20,6 +20,8 @@
 (lazy-require ["./MultipleScrollSelectionFormVerticalPaintable.rkt" (MultipleScrollSelectionFormVerticalPaintable.jnew_1)])
 (lazy-require ["./MultipleScrollSelectionFormHorizontalPaintable.rkt" (MultipleScrollSelectionFormHorizontalPaintable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ScrollSelectionForm.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define MultipleScrollSelectionHorizontalForm%
   (class ScrollSelectionForm%
@@ -34,7 +36,7 @@
     (let ()
       (let/ec jreturn
         (send _graphics jm_setColor_1 (get-field f_backgroundColor this))
-        (send _graphics jm_fillRect_4 (get-field f_x this) (get-field f_y this) (send (get-field f_rectangle this) jm_getWidth_0) (send (get-field f_rectangle this) jm_getHeight_0)))))
+        (send _graphics jm_fillRect_4 (get-field f_x this) (get-field f_y this) (JR.className (get-field f_rectangle this)) (JR.className (get-field f_rectangle this))))))
     (define/override (jm_init_2 _rectangle _formType)
     (let ([_formTypeFactory JR.null])
       (let/ec jreturn
@@ -92,20 +94,20 @@
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
                 (set! _item (send this jm_get_1 _index))
-                (when (>= _dx (send (get-field f_rectangle this) jm_getMaxX_0))
+                (when (>= _dx (JR.className (get-field f_rectangle this)))
                     (begin
                     (if (get-field f_logged this)
                         (begin
                         (void))
                         (begin
                         (set-field! f_logged this #t)
-                        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "painting beyond maxx: ") jm_appendint_1 (send (get-field f_rectangle this) jm_getMaxX_0)) jm_toString_0) this (get-field f_PAINT (get-field f_canvasStrings this)))))))
+                        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "painting beyond maxx: ") jm_appendint_1 (JR.className (get-field f_rectangle this))) jm_toString_0) this (get-field f_PAINT (get-field f_canvasStrings this)))))))
                 (set! _dx (send (get-field f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this) jm_paint_5 _graphics _index _item _dx _dy)))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (MultipleScrollSelectionHorizontalForm.jclassValue) MultipleScrollSelectionHorizontalForm%)
 
-(define (MultipleScrollSelectionHorizontalForm.jnew_6 _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
-  (define this (new MultipleScrollSelectionHorizontalForm% [jclass "MultipleScrollSelectionHorizontalForm"]))
+(define (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+  (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border 3 _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_rectPaintable this (NullPaintable.jm_getInstance_0))
     (set-field! f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
     (set-field! f_backgroundColor this (JR.className (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))
@@ -119,7 +121,10 @@
             (begin
             (void))
             (begin
-            (set-field! f_rectPaintable this (MultipleScrollSelectionFormRectPaintable.jnew_1 this))))))
+            (set-field! f_rectPaintable this (MultipleScrollSelectionFormRectPaintable.jnew_1 this)))))))
+(define (MultipleScrollSelectionHorizontalForm.jnew_6 _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+  (define this (new MultipleScrollSelectionHorizontalForm% [jclass "MultipleScrollSelectionHorizontalForm"]))
+  (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (MultipleScrollSelectionHorizontalForm.jm_createForm_7 _title _items _rectangle _formType _border _backgroundBasicColor _foregroundBasicColor)

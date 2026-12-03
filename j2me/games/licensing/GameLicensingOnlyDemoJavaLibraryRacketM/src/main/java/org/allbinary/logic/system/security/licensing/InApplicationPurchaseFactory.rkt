@@ -61,10 +61,12 @@
   InApplicationPurchaseFactory.jcell_instance)
 (define (InApplicationPurchaseFactory.jsetstatic_instance value) (set! InApplicationPurchaseFactory.jcell_instance value))
 
+(define (InApplicationPurchaseFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (InApplicationPurchaseFactory.jnew_0)
   (define this (new InApplicationPurchaseFactory% [jclass "InApplicationPurchaseFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (InApplicationPurchaseFactory.jinit_0 this)
   this)
 
 (define (InApplicationPurchaseFactory.jm_getInstance_0)

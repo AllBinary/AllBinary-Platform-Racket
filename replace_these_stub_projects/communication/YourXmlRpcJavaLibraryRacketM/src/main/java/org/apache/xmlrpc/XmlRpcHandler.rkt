@@ -13,8 +13,11 @@
       (raise (JR.newException "AbstractMethodError" "execute")))))
 (define (XmlRpcHandler.jclassValue) XmlRpcHandler%)
 
+(define (XmlRpcHandler.jinit_0 this)
+  (void))
 (define (XmlRpcHandler.jnew_0)
   (define this (new XmlRpcHandler% [jclass "XmlRpcHandler"]))
+  (XmlRpcHandler.jinit_0 this)
   this)
 
 

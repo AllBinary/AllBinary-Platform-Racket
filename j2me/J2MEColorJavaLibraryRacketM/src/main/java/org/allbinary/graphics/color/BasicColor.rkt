@@ -79,8 +79,7 @@
         (jreturn (get-field f_alphaComponent this)))))))
 (define (BasicColor.jclassValue) BasicColor%)
 
-(define (BasicColor.jnew_3 _alphaValue _value _name)
-  (define this (new BasicColor% [jclass "BasicColor"]))
+(define (BasicColor.jinit_3 this _alphaValue _value _name)
     
     
     
@@ -117,7 +116,10 @@
         (set! _blueInt (bitwise-and _tempValue 255))
         (set-field! f_blue this (JR.i16 _blueInt))
         (set-field! f_blueComponent this (/ (JR.toDouble _blueInt) 255.0))
-        (set-field! f_value this _tempValue)))
+        (set-field! f_value this _tempValue))))
+(define (BasicColor.jnew_3 _alphaValue _value _name)
+  (define this (new BasicColor% [jclass "BasicColor"]))
+  (BasicColor.jinit_3 this _alphaValue _value _name)
   this)
 
 

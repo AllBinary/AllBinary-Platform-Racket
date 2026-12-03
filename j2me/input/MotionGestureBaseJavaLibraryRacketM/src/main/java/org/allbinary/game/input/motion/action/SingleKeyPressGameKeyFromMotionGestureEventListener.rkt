@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListener.rkt"))
 
 (define SingleKeyPressGameKeyFromMotionGestureEventListener%
   (class CompleteMotionGestureInputEventListener%
@@ -43,9 +44,13 @@
             (send (PressGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jclassValue) SingleKeyPressGameKeyFromMotionGestureEventListener%)
 
+(define (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
+  (CompleteMotionGestureInputEventListener.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)
   (define this (new SingleKeyPressGameKeyFromMotionGestureEventListener% [jclass "SingleKeyPressGameKeyFromMotionGestureEventListener"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
   this)
 
 

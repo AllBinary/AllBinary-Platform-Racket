@@ -41,11 +41,13 @@
   OnDemandResources.jcell_NULL_ON_DEMAND_RESOURCES)
 (define (OnDemandResources.jsetstatic_NULL_ON_DEMAND_RESOURCES value) (set! OnDemandResources.jcell_NULL_ON_DEMAND_RESOURCES value))
 
-(define (OnDemandResources.jnew_0)
-  (define this (new OnDemandResources% [jclass "OnDemandResources"]))
+(define (OnDemandResources.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OnDemandResources.jnew_0)
+  (define this (new OnDemandResources% [jclass "OnDemandResources"]))
+  (OnDemandResources.jinit_0 this)
   this)
 
 

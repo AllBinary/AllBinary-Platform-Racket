@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt"))
 
 (define NoCrypt%
   (class JObject%
@@ -32,8 +33,11 @@
         (jreturn _array))))))
 (define (NoCrypt.jclassValue) NoCrypt%)
 
+(define (NoCrypt.jinit_0 this)
+  (void))
 (define (NoCrypt.jnew_0)
   (define this (new NoCrypt% [jclass "NoCrypt"]))
+  (NoCrypt.jinit_0 this)
   this)
 
 

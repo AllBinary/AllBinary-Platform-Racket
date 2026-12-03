@@ -55,7 +55,7 @@
         (let/ec jbreak (let jloop () (when (< _size _groups)
                 (let/ec jcontinue
             (set! _name (get-field f_EMPTY_STRING _stringUtil))
-            (if (< _size (vector-length _nameArray))
+            (if (< _size (JR.length _nameArray))
                 (begin
                 (set! _name (vector-ref _nameArray _size)))
                 (begin
@@ -71,12 +71,15 @@
   GroupFactory.jcell_instance)
 (define (GroupFactory.jsetstatic_instance value) (set! GroupFactory.jcell_instance value))
 
-(define (GroupFactory.jnew_0)
-  (define this (new GroupFactory% [jclass "GroupFactory"]))
+(define (GroupFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_NULL_GROUP_ARRAY this (JR.newArray JR.null 0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_index this 0)
+  (void))
+(define (GroupFactory.jnew_0)
+  (define this (new GroupFactory% [jclass "GroupFactory"]))
+  (GroupFactory.jinit_0 this)
   this)
 
 (define (GroupFactory.jm_getInstance_0)

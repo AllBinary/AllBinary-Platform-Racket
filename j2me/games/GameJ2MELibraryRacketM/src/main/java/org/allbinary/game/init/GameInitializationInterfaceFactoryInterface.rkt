@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (GameInitializationInterfaceFactoryInterface.jclassValue) GameInitializationInterfaceFactoryInterface%)
 
+(define (GameInitializationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (GameInitializationInterfaceFactoryInterface.jnew_0)
   (define this (new GameInitializationInterfaceFactoryInterface% [jclass "GameInitializationInterfaceFactoryInterface"]))
+  (GameInitializationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

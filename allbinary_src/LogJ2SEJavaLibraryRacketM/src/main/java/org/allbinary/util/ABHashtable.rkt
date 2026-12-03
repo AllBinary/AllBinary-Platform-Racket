@@ -24,18 +24,24 @@
     (super-new)))
 (define (ABHashtable.jclassValue) ABHashtable%)
 
+(define (ABHashtable.jinit_1 this _initialCapacity)
+  (JR.superInit this 'jsuper_1 _initialCapacity)
+    (let ()
+      (let/ec jreturn
+        (void))))
 (define (ABHashtable.jnew_1 _initialCapacity)
   (define this (new ABHashtable% [jclass "ABHashtable"]))
-    (let ()
-      (let/ec jreturn
-        (JR.superInit this 'jsuper_1 _initialCapacity)))
+  (ABHashtable.jinit_1 this _initialCapacity)
   this)
 
-(define (ABHashtable.jnew_0)
-  (define this (new ABHashtable% [jclass "ABHashtable"]))
+(define (ABHashtable.jinit_0 this)
+  (JR.superInit this 'jsuper_0)
     (let ()
       (let/ec jreturn
-        (JR.superInit this 'jsuper_0)))
+        (void))))
+(define (ABHashtable.jnew_0)
+  (define this (new ABHashtable% [jclass "ABHashtable"]))
+  (ABHashtable.jinit_0 this)
   this)
 
 

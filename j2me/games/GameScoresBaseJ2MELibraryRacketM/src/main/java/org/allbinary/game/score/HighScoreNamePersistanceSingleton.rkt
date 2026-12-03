@@ -60,7 +60,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _integer (vector-ref (get-field f_objectArray (get-field f_nameBasicArrayList this)) _index))
-            (send this jm_delete_3 _abeClientInformation _gameInfo (send _integer jm_intValue_0)))
+            (send this jm_delete_3 _abeClientInformation _gameInfo (JR.i32 (JR.toIntegral _integer))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (send this jm_clear_0))))
     (define/public (jm_getRecordId_1 _abeClientInformation)
@@ -132,7 +132,7 @@
             (set! _outputStream (DataOutputStream.jnew_1 _byteArrayOutputStream))
             (send _outputStream jm_writeUTF_1 _name)
             (set! _savedGameBytes (send _byteArrayOutputStream jm_toByteArray_0))
-            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (vector-length _savedGameBytes))
+            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (JR.length _savedGameBytes))
             (set-field! f_name this _name)))
             (lambda ()
             (with-handlers ([(lambda (jerror) #t) (lambda (_e)
@@ -149,8 +149,7 @@
   HighScoreNamePersistanceSingleton.jcell_SINGLETON)
 (define (HighScoreNamePersistanceSingleton.jsetstatic_SINGLETON value) (set! HighScoreNamePersistanceSingleton.jcell_SINGLETON value))
 
-(define (HighScoreNamePersistanceSingleton.jnew_0)
-  (define this (new HighScoreNamePersistanceSingleton% [jclass "HighScoreNamePersistanceSingleton"]))
+(define (HighScoreNamePersistanceSingleton.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -158,6 +157,10 @@
     (set-field! f_RECORD_ID this "_SN")
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_nameBasicArrayList this (BasicArrayListD.jnew_0))
+  (void))
+(define (HighScoreNamePersistanceSingleton.jnew_0)
+  (define this (new HighScoreNamePersistanceSingleton% [jclass "HighScoreNamePersistanceSingleton"]))
+  (HighScoreNamePersistanceSingleton.jinit_0 this)
   this)
 
 (define (HighScoreNamePersistanceSingleton.jm_getInstance_0)

@@ -6,6 +6,7 @@
   "../../../allbinary_java.rkt"
   "./IndexedAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimation.rkt"))
 
 (define NullIndexedAnimation%
   (class IndexedAnimation%
@@ -16,11 +17,14 @@
         (jreturn 0))))))
 (define (NullIndexedAnimation.jclassValue) NullIndexedAnimation%)
 
-(define (NullIndexedAnimation.jnew_1 _animationBehavior)
-  (define this (new NullIndexedAnimation% [jclass "NullIndexedAnimation"]))
+(define (NullIndexedAnimation.jinit_1 this _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NullIndexedAnimation.jnew_1 _animationBehavior)
+  (define this (new NullIndexedAnimation% [jclass "NullIndexedAnimation"]))
+  (NullIndexedAnimation.jinit_1 this _animationBehavior)
   this)
 
 

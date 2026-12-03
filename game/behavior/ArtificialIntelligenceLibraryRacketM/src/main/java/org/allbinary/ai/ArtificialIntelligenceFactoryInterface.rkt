@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (ArtificialIntelligenceFactoryInterface.jclassValue) ArtificialIntelligenceFactoryInterface%)
 
+(define (ArtificialIntelligenceFactoryInterface.jinit_0 this)
+  (void))
 (define (ArtificialIntelligenceFactoryInterface.jnew_0)
   (define this (new ArtificialIntelligenceFactoryInterface% [jclass "ArtificialIntelligenceFactoryInterface"]))
+  (ArtificialIntelligenceFactoryInterface.jinit_0 this)
   this)
 
 

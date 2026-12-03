@@ -19,6 +19,8 @@
   "./BasicVelocityProperties.rkt"
   "./VelocityInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicVelocityProperties.rkt"))
+(provide (all-from-out "./VelocityInterface.rkt"))
 
 (define VelocityProperties%
   (class BasicVelocityProperties%
@@ -143,14 +145,17 @@
   VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES)
 (define (VelocityProperties.jsetstatic_NULL_VELOCITY_PROPERTIES value) (set! VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES value))
 
-(define (VelocityProperties.jnew_2 _maxForwardVelocity _maxReverseVelocity)
-  (define this (new VelocityProperties% [jclass "VelocityProperties"]))
+(define (VelocityProperties.jinit_2 this _maxForwardVelocity _maxReverseVelocity)
+  (BasicVelocityProperties.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (send this jm_setMaxForwardVelocity_1 _maxForwardVelocity)
-        (send this jm_setMaxReverseVelocity_1 _maxReverseVelocity)))
+        (send this jm_setMaxReverseVelocity_1 _maxReverseVelocity))))
+(define (VelocityProperties.jnew_2 _maxForwardVelocity _maxReverseVelocity)
+  (define this (new VelocityProperties% [jclass "VelocityProperties"]))
+  (VelocityProperties.jinit_2 this _maxForwardVelocity _maxReverseVelocity)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define DestroyedEventHandler%
   (class BasicEventHandler%
@@ -66,11 +67,14 @@
   DestroyedEventHandler.jcell_instance)
 (define (DestroyedEventHandler.jsetstatic_instance value) (set! DestroyedEventHandler.jcell_instance value))
 
-(define (DestroyedEventHandler.jnew_0)
-  (define this (new DestroyedEventHandler% [jclass "DestroyedEventHandler"]))
+(define (DestroyedEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DestroyedEventHandler.jnew_0)
+  (define this (new DestroyedEventHandler% [jclass "DestroyedEventHandler"]))
+  (DestroyedEventHandler.jinit_0 this)
   this)
 
 (define (DestroyedEventHandler.jm_getInstance_0)

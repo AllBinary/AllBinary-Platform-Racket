@@ -19,6 +19,7 @@
   "./CircleAnimation.rkt")
 (lazy-require ["../../../../org/allbinary/AndroidUtil.rkt" (AndroidUtil.jm_isAndroid_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CircleAnimation.rkt"))
 
 (define AdjustedCircleAnimation%
   (class CircleAnimation%
@@ -48,13 +49,16 @@
         (send _graphics jm_drawArc_6 (JR.i32 (+ _x (get-field f_xAdjustment this))) (JR.i32 (+ _y (get-field f_yAdjustment this))) (get-field f_width this) (get-field f_height this) 0 (get-field f_TOTAL_ANGLE this)))))))
 (define (AdjustedCircleAnimation.jclassValue) AdjustedCircleAnimation%)
 
-(define (AdjustedCircleAnimation.jnew_3 _width _height _basicColor)
-  (define this (new AdjustedCircleAnimation% [jclass "AdjustedCircleAnimation"]))
+(define (AdjustedCircleAnimation.jinit_3 this _width _height _basicColor)
+  (CircleAnimation.jinit_3 this _width _height _basicColor)
     
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AdjustedCircleAnimation.jnew_3 _width _height _basicColor)
+  (define this (new AdjustedCircleAnimation% [jclass "AdjustedCircleAnimation"]))
+  (AdjustedCircleAnimation.jinit_3 this _width _height _basicColor)
   this)
 
 (define (AdjustedCircleAnimation.jm_createAnimation_5 _width _height _xAdjustment _yAdjustment _basicColor)

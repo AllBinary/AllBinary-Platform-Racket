@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/gyro/OrientationMotionGestureFactory.rkt" (OrientationMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define RollLeftOrientationInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   RollLeftOrientationInputToGameKeyEventAction.jcell_instance)
 (define (RollLeftOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! RollLeftOrientationInputToGameKeyEventAction.jcell_instance value))
 
-(define (RollLeftOrientationInputToGameKeyEventAction.jnew_0)
-  (define this (new RollLeftOrientationInputToGameKeyEventAction% [jclass "RollLeftOrientationInputToGameKeyEventAction"]))
+(define (RollLeftOrientationInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Roll Left Action" (get-field f_ROLL_LEFT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (RollLeftOrientationInputToGameKeyEventAction.jnew_0)
+  (define this (new RollLeftOrientationInputToGameKeyEventAction% [jclass "RollLeftOrientationInputToGameKeyEventAction"]))
+  (RollLeftOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (RollLeftOrientationInputToGameKeyEventAction.jm_getInstance_0)

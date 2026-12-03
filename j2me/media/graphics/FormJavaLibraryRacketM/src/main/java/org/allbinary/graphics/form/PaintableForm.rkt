@@ -12,6 +12,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./FormTypeFactory.rkt" (FormTypeFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ABCustomForm.rkt"))
 
 (define PaintableForm%
   (class ABCustomForm%
@@ -41,8 +42,8 @@
   PaintableForm.jcell_NULL_PAINTABLE_FORM)
 (define (PaintableForm.jsetstatic_NULL_PAINTABLE_FORM value) (set! PaintableForm.jcell_NULL_PAINTABLE_FORM value))
 
-(define (PaintableForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
-  (define this (new PaintableForm% [jclass "PaintableForm"]))
+(define (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
+  (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
     (set-field! f_rectangle this (RectangleFactory.jstatic_SINGLETON))
     
@@ -51,7 +52,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setSelectedIndex_1 0)))
+        (send this jm_setSelectedIndex_1 0))))
+(define (PaintableForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
+  (define this (new PaintableForm% [jclass "PaintableForm"]))
+  (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (PaintableForm.jm_getNullPaintableForm_0)

@@ -26,6 +26,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/event/GameInitializedListenerInterface.rkt"))
 
 (define DefaultGameInitializationListener%
   (class JObject%
@@ -57,8 +58,7 @@
                 (send (get-field f_swtJOGLProcessor this) jm_onSurfaceChanged_0)))))))))
 (define (DefaultGameInitializationListener.jclassValue) DefaultGameInitializationListener%)
 
-(define (DefaultGameInitializationListener.jnew_0)
-  (define this (new DefaultGameInitializationListener% [jclass "DefaultGameInitializationListener"]))
+(define (DefaultGameInitializationListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_swtJOGLProcessor this (SWTJOGLProcessor.jm_getInstance_0))
     (set-field! f_firstTime this #t)
@@ -66,7 +66,10 @@
       (let/ec jreturn
         (set! _gameInitializedEventHandler (GameInitializedEventHandler.jm_getInstance_0))
         (send _gameInitializedEventHandler jm_removeAllListeners_0)
-        (send _gameInitializedEventHandler jm_addListenerInterface_1 this)))
+        (send _gameInitializedEventHandler jm_addListenerInterface_1 this))))
+(define (DefaultGameInitializationListener.jnew_0)
+  (define this (new DefaultGameInitializationListener% [jclass "DefaultGameInitializationListener"]))
+  (DefaultGameInitializationListener.jinit_0 this)
   this)
 
 

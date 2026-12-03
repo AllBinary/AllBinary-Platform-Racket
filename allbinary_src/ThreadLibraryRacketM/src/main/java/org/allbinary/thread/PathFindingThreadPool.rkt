@@ -19,6 +19,7 @@
   "../../../java/lang/Runnable.rkt"
   "./ThreadPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ThreadPool.rkt"))
 
 ;This is mainly for network communications.
 (define PathFindingThreadPool%
@@ -46,11 +47,14 @@
   PathFindingThreadPool.jcell_instance)
 (define (PathFindingThreadPool.jsetstatic_instance value) (set! PathFindingThreadPool.jcell_instance value))
 
-(define (PathFindingThreadPool.jnew_3 _poolName _numThreads _priority)
-  (define this (new PathFindingThreadPool% [jclass "PathFindingThreadPool"]))
+(define (PathFindingThreadPool.jinit_3 this _poolName _numThreads _priority)
+  (ThreadPool.jinit_3 this _poolName _numThreads (ThreadPool.jstatic_NORMAL_PRIORITY))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PathFindingThreadPool.jnew_3 _poolName _numThreads _priority)
+  (define this (new PathFindingThreadPool% [jclass "PathFindingThreadPool"]))
+  (PathFindingThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (PathFindingThreadPool.jm_getInstance_0)

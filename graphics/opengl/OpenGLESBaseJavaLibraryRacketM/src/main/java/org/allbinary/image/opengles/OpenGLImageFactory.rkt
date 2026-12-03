@@ -33,8 +33,11 @@
   OpenGLImageFactory.jcell_NULL_OPENGL_IMAGE_FACTORY)
 (define (OpenGLImageFactory.jsetstatic_NULL_OPENGL_IMAGE_FACTORY value) (set! OpenGLImageFactory.jcell_NULL_OPENGL_IMAGE_FACTORY value))
 
+(define (OpenGLImageFactory.jinit_0 this)
+  (void))
 (define (OpenGLImageFactory.jnew_0)
   (define this (new OpenGLImageFactory% [jclass "OpenGLImageFactory"]))
+  (OpenGLImageFactory.jinit_0 this)
   this)
 
 

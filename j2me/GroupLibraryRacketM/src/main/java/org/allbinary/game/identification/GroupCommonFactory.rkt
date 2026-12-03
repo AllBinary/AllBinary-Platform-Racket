@@ -37,13 +37,16 @@
   GroupCommonFactory.jcell_instance)
 (define (GroupCommonFactory.jsetstatic_instance value) (set! GroupCommonFactory.jcell_instance value))
 
-(define (GroupCommonFactory.jnew_0)
-  (define this (new GroupCommonFactory% [jclass "GroupCommonFactory"]))
+(define (GroupCommonFactory.jinit_0 this)
     (set-field! f_ID this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 10))
     (set-field! f_GROUP_NAME_LABEL this "Group Name: ")
     (set-field! f_ID_LABEL this " Id: ")
     (set-field! f_ADDING_LABEL this "Adding: ")
     (set-field! f_TO_LABEL this " to: ")
+  (void))
+(define (GroupCommonFactory.jnew_0)
+  (define this (new GroupCommonFactory% [jclass "GroupCommonFactory"]))
+  (GroupCommonFactory.jinit_0 this)
   this)
 
 (define (GroupCommonFactory.jm_getInstance_0)

@@ -22,6 +22,7 @@
 (lazy-require ["../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (lazy-require ["./IndexedAnimationBehavior.rkt" (IndexedAnimationBehavior.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./NullRotationAnimation.rkt"))
 
 (define NullRotationAnimation2%
   (class NullRotationAnimation%
@@ -31,11 +32,14 @@
       (let/ec jreturn (void))))))
 (define (NullRotationAnimation2.jclassValue) NullRotationAnimation2%)
 
-(define (NullRotationAnimation2.jnew_0)
-  (define this (new NullRotationAnimation2% [jclass "NullRotationAnimation2"]))
+(define (NullRotationAnimation2.jinit_0 this)
+  (NullRotationAnimation.jinit_3 this (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) (IndexedAnimationBehavior.jnew_2 1 250))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NullRotationAnimation2.jnew_0)
+  (define this (new NullRotationAnimation2% [jclass "NullRotationAnimation2"]))
+  (NullRotationAnimation2.jinit_0 this)
   this)
 
 

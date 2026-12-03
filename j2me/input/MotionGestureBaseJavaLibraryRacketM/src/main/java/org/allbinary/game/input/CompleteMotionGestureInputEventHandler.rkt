@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define CompleteMotionGestureInputEventHandler%
   (class BasicEventHandler%
@@ -66,11 +67,14 @@
   CompleteMotionGestureInputEventHandler.jcell_SINGLETON)
 (define (CompleteMotionGestureInputEventHandler.jsetstatic_SINGLETON value) (set! CompleteMotionGestureInputEventHandler.jcell_SINGLETON value))
 
-(define (CompleteMotionGestureInputEventHandler.jnew_0)
-  (define this (new CompleteMotionGestureInputEventHandler% [jclass "CompleteMotionGestureInputEventHandler"]))
+(define (CompleteMotionGestureInputEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (CompleteMotionGestureInputEventHandler.jnew_0)
+  (define this (new CompleteMotionGestureInputEventHandler% [jclass "CompleteMotionGestureInputEventHandler"]))
+  (CompleteMotionGestureInputEventHandler.jinit_0 this)
   this)
 
 (define (CompleteMotionGestureInputEventHandler.jm_getInstance_0)

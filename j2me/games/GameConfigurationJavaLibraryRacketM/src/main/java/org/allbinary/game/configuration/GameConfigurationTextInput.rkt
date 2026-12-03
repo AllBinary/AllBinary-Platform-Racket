@@ -61,15 +61,17 @@
   GameConfigurationTextInput.jcell_SIMULATOR_PORT)
 (define (GameConfigurationTextInput.jsetstatic_SIMULATOR_PORT value) (set! GameConfigurationTextInput.jcell_SIMULATOR_PORT value))
 
-(define (GameConfigurationTextInput.jnew_2 _label _text)
-  (define this (new GameConfigurationTextInput% [jclass "GameConfigurationTextInput"]))
+(define (GameConfigurationTextInput.jinit_2 this _label _text)
     (set-field! f_label this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_text this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (send this jm_setText_1 _text)
         (send this jm_setLabel_1 _label)
-        (JR.className (GameConfigurationTextInput.jstatic_hashtable))))
+        (JR.className (GameConfigurationTextInput.jstatic_hashtable)))))
+(define (GameConfigurationTextInput.jnew_2 _label _text)
+  (define this (new GameConfigurationTextInput% [jclass "GameConfigurationTextInput"]))
+  (GameConfigurationTextInput.jinit_2 this _label _text)
   this)
 
 (define (GameConfigurationTextInput.jm_update_1 _textField)

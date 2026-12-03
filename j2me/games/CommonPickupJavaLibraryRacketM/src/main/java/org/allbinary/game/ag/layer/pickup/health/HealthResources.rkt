@@ -30,11 +30,13 @@
   HealthResources.jcell_SINGLETON)
 (define (HealthResources.jsetstatic_SINGLETON value) (set! HealthResources.jcell_SINGLETON value))
 
-(define (HealthResources.jnew_0)
-  (define this (new HealthResources% [jclass "HealthResources"]))
+(define (HealthResources.jinit_0 this)
     (set-field! f_RESOURCE this "health_drop_20_by_20.png")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (HealthResources.jnew_0)
+  (define this (new HealthResources% [jclass "HealthResources"]))
+  (HealthResources.jinit_0 this)
   this)
 
 (define (HealthResources.jm_getInstance_0)

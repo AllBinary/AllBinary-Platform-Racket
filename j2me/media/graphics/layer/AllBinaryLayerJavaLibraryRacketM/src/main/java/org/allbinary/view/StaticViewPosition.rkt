@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ViewPosition.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ViewPosition.rkt"))
 
 (define StaticViewPosition%
   (class ViewPosition%
@@ -36,11 +37,14 @@
         (jreturn (send this jm_getRawZ_0)))))))
 (define (StaticViewPosition.jclassValue) StaticViewPosition%)
 
-(define (StaticViewPosition.jnew_3 _x _y _z)
-  (define this (new StaticViewPosition% [jclass "StaticViewPosition"]))
+(define (StaticViewPosition.jinit_3 this _x _y _z)
+  (ViewPosition.jinit_3 this _x _y _z)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (StaticViewPosition.jnew_3 _x _y _z)
+  (define this (new StaticViewPosition% [jclass "StaticViewPosition"]))
+  (StaticViewPosition.jinit_3 this _x _y _z)
   this)
 
 

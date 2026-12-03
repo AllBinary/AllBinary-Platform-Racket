@@ -24,6 +24,8 @@
 (lazy-require ["../../../../../../org/allbinary/graphics/Rectangle.rkt" (Rectangle.jnew_3)])
 (lazy-require ["../../../../../../org/allbinary/view/ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/layer/pickup/PickupLayer.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/game/tick/TickableInterface.rkt"))
 
 (define FallingPickupLayer%
   (class PickupLayer%
@@ -44,11 +46,14 @@
   FallingPickupLayer.jcell_NAME)
 (define (FallingPickupLayer.jsetstatic_NAME value) (set! FallingPickupLayer.jcell_NAME value))
 
-(define (FallingPickupLayer.jnew_1 _remoteInfo)
-  (define this (new FallingPickupLayer% [jclass "FallingPickupLayer"]))
+(define (FallingPickupLayer.jinit_1 this _remoteInfo)
+  (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (FallingPickupLayer.jnew_1 _remoteInfo)
+  (define this (new FallingPickupLayer% [jclass "FallingPickupLayer"]))
+  (FallingPickupLayer.jinit_1 this _remoteInfo)
   this)
 
 

@@ -27,8 +27,11 @@
     (super-new)))
 (define (CommandCurrentSelectionFormFactory.jclassValue) CommandCurrentSelectionFormFactory%)
 
+(define (CommandCurrentSelectionFormFactory.jinit_0 this)
+  (void))
 (define (CommandCurrentSelectionFormFactory.jnew_0)
   (define this (new CommandCurrentSelectionFormFactory% [jclass "CommandCurrentSelectionFormFactory"]))
+  (CommandCurrentSelectionFormFactory.jinit_0 this)
   this)
 
 (define (CommandCurrentSelectionFormFactory.jm_getInstance_8 _title _items _rectangle _formType _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)

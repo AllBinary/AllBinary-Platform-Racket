@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "process")))))
 (define (PickupProcessorInterface.jclassValue) PickupProcessorInterface%)
 
+(define (PickupProcessorInterface.jinit_0 this)
+  (void))
 (define (PickupProcessorInterface.jnew_0)
   (define this (new PickupProcessorInterface% [jclass "PickupProcessorInterface"]))
+  (PickupProcessorInterface.jinit_0 this)
   this)
 
 

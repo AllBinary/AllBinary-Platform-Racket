@@ -61,11 +61,14 @@
   MyFormUtil.jcell_instance)
 (define (MyFormUtil.jsetstatic_instance value) (set! MyFormUtil.jcell_instance value))
 
-(define (MyFormUtil.jnew_0)
-  (define this (new MyFormUtil% [jclass "MyFormUtil"]))
+(define (MyFormUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_popupMenuRectangle this (RectangleFactory.jstatic_SINGLETON))
+  (void))
+(define (MyFormUtil.jnew_0)
+  (define this (new MyFormUtil% [jclass "MyFormUtil"]))
+  (MyFormUtil.jinit_0 this)
   this)
 
 (define (MyFormUtil.jm_getInstance_0)

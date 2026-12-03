@@ -19,6 +19,7 @@
   "./ThirdPartyInApplicationPurchaseInterface.rkt")
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ThirdPartyInApplicationPurchaseInterface.rkt"))
 
 (define ThirdPartyInApplicationPurchase%
   (class JObject%
@@ -67,8 +68,11 @@
       (let/ec jreturn (void))))))
 (define (ThirdPartyInApplicationPurchase.jclassValue) ThirdPartyInApplicationPurchase%)
 
+(define (ThirdPartyInApplicationPurchase.jinit_0 this)
+  (void))
 (define (ThirdPartyInApplicationPurchase.jnew_0)
   (define this (new ThirdPartyInApplicationPurchase% [jclass "ThirdPartyInApplicationPurchase"]))
+  (ThirdPartyInApplicationPurchase.jinit_0 this)
   this)
 
 

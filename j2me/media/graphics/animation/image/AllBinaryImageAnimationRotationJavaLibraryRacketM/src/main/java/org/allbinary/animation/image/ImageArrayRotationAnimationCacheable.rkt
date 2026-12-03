@@ -21,6 +21,8 @@
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AdjustedImageArrayRotationAnimation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/logic/util/cache/CacheableInterface.rkt"))
 
 (define ImageArrayRotationAnimationCacheable%
   (class AdjustedImageArrayRotationAnimation%
@@ -35,11 +37,14 @@
         (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (ImageArrayRotationAnimationCacheable.jclassValue) ImageArrayRotationAnimationCacheable%)
 
-(define (ImageArrayRotationAnimationCacheable.jnew_2 _anyType _animationBehavior)
-  (define this (new ImageArrayRotationAnimationCacheable% [jclass "ImageArrayRotationAnimationCacheable"]))
+(define (ImageArrayRotationAnimationCacheable.jinit_2 this _anyType _animationBehavior)
+  (AdjustedImageArrayRotationAnimation.jinit_6 this (send _anyType jm_getImageArray_0) (send _anyType jm_getAngleInfoP_0) (send _anyType jm_getTotalAngle_0) (send _anyType jm_getDx_0) (send _anyType jm_getDy_0) _animationBehavior)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ImageArrayRotationAnimationCacheable.jnew_2 _anyType _animationBehavior)
+  (define this (new ImageArrayRotationAnimationCacheable% [jclass "ImageArrayRotationAnimationCacheable"]))
+  (ImageArrayRotationAnimationCacheable.jinit_2 this _anyType _animationBehavior)
   this)
 
 

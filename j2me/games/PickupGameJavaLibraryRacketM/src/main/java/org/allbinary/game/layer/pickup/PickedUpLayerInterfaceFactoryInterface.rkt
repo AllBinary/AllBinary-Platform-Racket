@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "getAnimationInterface")))))
 (define (PickedUpLayerInterfaceFactoryInterface.jclassValue) PickedUpLayerInterfaceFactoryInterface%)
 
+(define (PickedUpLayerInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (PickedUpLayerInterfaceFactoryInterface.jnew_0)
   (define this (new PickedUpLayerInterfaceFactoryInterface% [jclass "PickedUpLayerInterfaceFactoryInterface"]))
+  (PickedUpLayerInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryGameCanvas.rkt"))
 
 (define NullGameCanvas%
   (class AllBinaryGameCanvas%
@@ -92,13 +93,16 @@
   NullGameCanvas.jcell_TYPE)
 (define (NullGameCanvas.jsetstatic_TYPE value) (set! NullGameCanvas.jcell_TYPE value))
 
-(define (NullGameCanvas.jnew_1 _gameLayerManager)
-  (define this (new NullGameCanvas% [jclass "NullGameCanvas"]))
+(define (NullGameCanvas.jinit_1 this _gameLayerManager)
+  (AllBinaryGameCanvas.jinit_5 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) _gameLayerManager (NoHighScoresFactory.jm_getInstance_0) (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) #f)
     (set-field! f_runningNull this #t)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setWait_1 1200)))
+        (send this jm_setWait_1 1200))))
+(define (NullGameCanvas.jnew_1 _gameLayerManager)
+  (define this (new NullGameCanvas% [jclass "NullGameCanvas"]))
+  (NullGameCanvas.jinit_1 this _gameLayerManager)
   this)
 
 (define (NullGameCanvas.jm_createNull_0)

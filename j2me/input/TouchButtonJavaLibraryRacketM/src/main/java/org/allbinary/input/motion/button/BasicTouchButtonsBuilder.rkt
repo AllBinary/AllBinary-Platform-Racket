@@ -30,6 +30,7 @@
 (lazy-require ["./TouchButtonTurnLeftResource.rkt" (TouchButtonTurnLeftResource.jm_getInstance_0)])
 (lazy-require ["./TouchButtonTurnRightResource.rkt" (TouchButtonTurnRightResource.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseTouchInput.rkt"))
 
 (define BasicTouchButtonsBuilder%
   (class BaseTouchInput%
@@ -57,9 +58,13 @@
             (jreturn _list)))))))
 (define (BasicTouchButtonsBuilder.jclassValue) BasicTouchButtonsBuilder%)
 
+(define (BasicTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (BasicTouchButtonsBuilder.jnew_0)
   (define this (new BasicTouchButtonsBuilder% [jclass "BasicTouchButtonsBuilder"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (BasicTouchButtonsBuilder.jinit_0 this)
   this)
 
 

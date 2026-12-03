@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define TerrainEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onTerrainEvent")))))
 (define (TerrainEventListenerInterface.jclassValue) TerrainEventListenerInterface%)
 
+(define (TerrainEventListenerInterface.jinit_0 this)
+  (void))
 (define (TerrainEventListenerInterface.jnew_0)
   (define this (new TerrainEventListenerInterface% [jclass "TerrainEventListenerInterface"]))
+  (TerrainEventListenerInterface.jinit_0 this)
   this)
 
 

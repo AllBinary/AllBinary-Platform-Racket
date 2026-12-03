@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./CommandFormInputProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CommandFormInputProcessor.rkt"))
 
 (define PopupCommandFormInputProcessor%
   (class CommandFormInputProcessor%
@@ -32,11 +33,14 @@
         (super jm_processMotionInput_1 _motionGestureEvent))))))
 (define (PopupCommandFormInputProcessor.jclassValue) PopupCommandFormInputProcessor%)
 
-(define (PopupCommandFormInputProcessor.jnew_5 _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
-  (define this (new PopupCommandFormInputProcessor% [jclass "PopupCommandFormInputProcessor"]))
+(define (PopupCommandFormInputProcessor.jinit_5 this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
+  (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PopupCommandFormInputProcessor.jnew_5 _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
+  (define this (new PopupCommandFormInputProcessor% [jclass "PopupCommandFormInputProcessor"]))
+  (PopupCommandFormInputProcessor.jinit_5 this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
   this)
 
 

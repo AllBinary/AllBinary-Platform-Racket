@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./CacheInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CacheInterface.rkt"))
 
 (define PoolInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "remove")))))
 (define (PoolInterface.jclassValue) PoolInterface%)
 
+(define (PoolInterface.jinit_0 this)
+  (void))
 (define (PoolInterface.jnew_0)
   (define this (new PoolInterface% [jclass "PoolInterface"]))
+  (PoolInterface.jinit_0 this)
   this)
 
 

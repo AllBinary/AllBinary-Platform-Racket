@@ -20,6 +20,7 @@
 (lazy-require ["./SelectSound.rkt" (SelectSound.jm_getInstance_0)])
 (lazy-require ["./ErrorSound.rkt" (ErrorSound.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseSoundsFactory.rkt"))
 
 (define EarlySoundsFactory%
   (class BaseSoundsFactory%
@@ -40,8 +41,12 @@
   EarlySoundsFactory.jcell_instance)
 (define (EarlySoundsFactory.jsetstatic_instance value) (set! EarlySoundsFactory.jcell_instance value))
 
+(define (EarlySoundsFactory.jinit_0 this)
+  (BaseSoundsFactory.jinit_0 this)
+  (void))
 (define (EarlySoundsFactory.jnew_0)
   (define this (new EarlySoundsFactory% [jclass "EarlySoundsFactory"]))
+  (EarlySoundsFactory.jinit_0 this)
   this)
 
 (define (EarlySoundsFactory.jm_getInstance_0)

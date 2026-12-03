@@ -19,6 +19,7 @@
   "./PCGameInputMapping.rkt")
 (lazy-require ["./MotionLaptopDefaultGameInputMapping.rkt" (MotionLaptopDefaultGameInputMapping.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PCGameInputMapping.rkt"))
 
 (define MotionLaptopGameInputMapping%
   (class PCGameInputMapping%
@@ -29,8 +30,12 @@
         (jreturn (send (MotionLaptopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (MotionLaptopGameInputMapping.jclassValue) MotionLaptopGameInputMapping%)
 
+(define (MotionLaptopGameInputMapping.jinit_0 this)
+  (PCGameInputMapping.jinit_0 this)
+  (void))
 (define (MotionLaptopGameInputMapping.jnew_0)
   (define this (new MotionLaptopGameInputMapping% [jclass "MotionLaptopGameInputMapping"]))
+  (MotionLaptopGameInputMapping.jinit_0 this)
   this)
 
 

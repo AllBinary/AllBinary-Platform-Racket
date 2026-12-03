@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define DamageableInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "getDamage")))))
 (define (DamageableInterface.jclassValue) DamageableInterface%)
 
+(define (DamageableInterface.jinit_0 this)
+  (void))
 (define (DamageableInterface.jnew_0)
   (define this (new DamageableInterface% [jclass "DamageableInterface"]))
+  (DamageableInterface.jinit_0 this)
   this)
 
 

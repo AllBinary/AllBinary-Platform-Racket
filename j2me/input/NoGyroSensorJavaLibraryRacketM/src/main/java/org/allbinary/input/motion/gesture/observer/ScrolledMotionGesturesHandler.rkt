@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define ScrolledMotionGesturesHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   ScrolledMotionGesturesHandler.jcell_SINGLETON)
 (define (ScrolledMotionGesturesHandler.jsetstatic_SINGLETON value) (set! ScrolledMotionGesturesHandler.jcell_SINGLETON value))
 
+(define (ScrolledMotionGesturesHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ScrolledMotionGesturesHandler.jnew_0)
   (define this (new ScrolledMotionGesturesHandler% [jclass "ScrolledMotionGesturesHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ScrolledMotionGesturesHandler.jinit_0 this)
   this)
 
 (define (ScrolledMotionGesturesHandler.jm_getInstance_0)

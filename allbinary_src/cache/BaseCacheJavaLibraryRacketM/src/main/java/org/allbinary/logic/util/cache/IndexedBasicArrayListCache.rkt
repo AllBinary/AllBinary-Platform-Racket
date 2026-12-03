@@ -20,6 +20,8 @@
   "./CacheInterface.rkt")
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseBasicArrayListCache.rkt"))
+(provide (all-from-out "./CacheInterface.rkt"))
 
 (define IndexedBasicArrayListCache%
   (class BaseBasicArrayListCache%
@@ -65,13 +67,16 @@
         (set-field! f_index this 0))))))
 (define (IndexedBasicArrayListCache.jclassValue) IndexedBasicArrayListCache%)
 
-(define (IndexedBasicArrayListCache.jnew_0)
-  (define this (new IndexedBasicArrayListCache% [jclass "IndexedBasicArrayListCache"]))
+(define (IndexedBasicArrayListCache.jinit_0 this)
+  (BaseBasicArrayListCache.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_size this 0)
     (set-field! f_index this 0)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (IndexedBasicArrayListCache.jnew_0)
+  (define this (new IndexedBasicArrayListCache% [jclass "IndexedBasicArrayListCache"]))
+  (IndexedBasicArrayListCache.jinit_0 this)
   this)
 
 (define (IndexedBasicArrayListCache.jm_createCache_1 _size)

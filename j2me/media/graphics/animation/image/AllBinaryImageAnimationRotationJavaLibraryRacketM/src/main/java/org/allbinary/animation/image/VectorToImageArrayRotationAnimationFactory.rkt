@@ -27,6 +27,7 @@
 (lazy-require ["../../../../org/allbinary/media/image/ImageToRotationImageArrayUtil.rkt" (ImageToRotationImageArrayUtil.jm_getInstance_0)])
 (lazy-require ["./AdjustedImageArrayRotationAnimation.rkt" (AdjustedImageArrayRotationAnimation.jnew_6 AdjustedImageArrayRotationAnimation.jm_createAnimation_4)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define VectorToImageArrayRotationAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -44,9 +45,9 @@
       (let/ec jreturn
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
-            (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 (get-field f_imageArray this) (AngleInfo.jm_getInstance_1 (JR.i16 (send this jm_getAngleIncrement_0))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 (get-field f_imageArray this) (AngleInfo.jm_getInstance_1 (JR.i16 (send this jm_getAngleIncrement_0))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (AdjustedImageArrayRotationAnimation.jm_createAnimation_4 (get-field f_imageArray this) (AngleInfo.jm_getInstance_1 (JR.i16 (get-field f_angleIncrement this))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+            (jreturn (AdjustedImageArrayRotationAnimation.jm_createAnimation_4 (get-field f_imageArray this) (AngleInfo.jm_getInstance_1 (JR.i16 (get-field f_angleIncrement this))) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.className (get-field f_animationBehaviorFactory this)))))))))
     (define/public (jm_getAngleIncrement_0)
     (let ()
       (let/ec jreturn
@@ -56,14 +57,17 @@
       (let/ec jreturn (void))))))
 (define (VectorToImageArrayRotationAnimationFactory.jclassValue) VectorToImageArrayRotationAnimationFactory%)
 
-(define (VectorToImageArrayRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _animationBehaviorFactory)
-  (define this (new VectorToImageArrayRotationAnimationFactory% [jclass "VectorToImageArrayRotationAnimationFactory"]))
+(define (VectorToImageArrayRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this (send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceTranslate_3 (send _vectorInfo jm_getWidth_0) (send _vectorInfo jm_getHeight_0) (VectorAnimation.jm_createVectorAnimation_3 (send _vectorInfo jm_getPoints_0) _basicColor (send _animationBehaviorFactory jm_getOrCreateInstance_0))) (PrimitiveIntUtil.jm_getArrayInstance_0) 0 0 0 0 _animationBehaviorFactory)
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_0)))
+        (send this jm_init_0))))
+(define (VectorToImageArrayRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _animationBehaviorFactory)
+  (define this (new VectorToImageArrayRotationAnimationFactory% [jclass "VectorToImageArrayRotationAnimationFactory"]))
+  (VectorToImageArrayRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _animationBehaviorFactory)
   this)
 
 

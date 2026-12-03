@@ -19,6 +19,8 @@
   "../../../../../org/allbinary/layer/LayerInterfaceFactoryInterface.rkt"
   "./PickedUpLayerInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PickedUpLayerInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/layer/LayerInterfaceFactoryInterface.rkt"))
 
 (define CountedPickedUpLayerInterfaceFactoryInterface%
   (class JObject%
@@ -29,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "getTotal")))))
 (define (CountedPickedUpLayerInterfaceFactoryInterface.jclassValue) CountedPickedUpLayerInterfaceFactoryInterface%)
 
+(define (CountedPickedUpLayerInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (CountedPickedUpLayerInterfaceFactoryInterface.jnew_0)
   (define this (new CountedPickedUpLayerInterfaceFactoryInterface% [jclass "CountedPickedUpLayerInterfaceFactoryInterface"]))
+  (CountedPickedUpLayerInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

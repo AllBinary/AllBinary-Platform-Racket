@@ -21,14 +21,15 @@
 (lazy-require ["./AbPathData.rkt" (AbPathData.jm_getInstance_0)])
 (lazy-require ["./PathUtil.rkt" (PathUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AbPath.rkt"))
 
 (define AbFilePath%
   (class AbPath%
     (super-new)))
 (define (AbFilePath.jclassValue) AbFilePath%)
 
-(define (AbFilePath.jnew_1 _aPath)
-  (define this (new AbFilePath% [jclass "AbFilePath"]))
+(define (AbFilePath.jinit_1 this _aPath)
+  (AbPath.jinit_2 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ([_pathData JR.null][_abPathUtil JR.null])
       (let/ec jreturn
         (void)
@@ -36,7 +37,10 @@
         (set! _abPathUtil (PathUtil.jm_getInstance_0))
         (set-field! f_schema this (send this jm_getSchema_1 _aPath))
         (send this jm_setName_1 (send _pathData jm_getNameFromPath_1 _aPath))
-        (send this jm_setPath_1 (send _abPathUtil jm_adjust_1 (send this jm_getPathFromPath_1 (JR.toString (send _abPathUtil jm_removeNameFromPath_1 _aPath)))))))
+        (send this jm_setPath_1 (send _abPathUtil jm_adjust_1 (send this jm_getPathFromPath_1 (JR.toString (send _abPathUtil jm_removeNameFromPath_1 _aPath))))))))
+(define (AbFilePath.jnew_1 _aPath)
+  (define this (new AbFilePath% [jclass "AbFilePath"]))
+  (AbFilePath.jinit_1 this _aPath)
   this)
 
 

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/input/motion/gesture/TrackballMotionGestureFactory.rkt" (TrackballMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["./PCKeyFactory.rkt" (PCKeyFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/mapping/PersistentInputMapping.rkt"))
 
 (define PCGameInputMapping%
   (class PersistentInputMapping%
@@ -54,11 +55,14 @@
         (jreturn #f))))))
 (define (PCGameInputMapping.jclassValue) PCGameInputMapping%)
 
-(define (PCGameInputMapping.jnew_0)
-  (define this (new PCGameInputMapping% [jclass "PCGameInputMapping"]))
+(define (PCGameInputMapping.jinit_0 this)
+  (PersistentInputMapping.jinit_1 this (get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PCGameInputMapping.jnew_0)
+  (define this (new PCGameInputMapping% [jclass "PCGameInputMapping"]))
+  (PCGameInputMapping.jinit_0 this)
   this)
 
 

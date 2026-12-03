@@ -15,7 +15,8 @@
 ;; package org.allbinary.logic.math.permutations
 
 (require racket/class racket/lazy-require
-  "../../../../../allbinary_java.rkt")
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Comparable.rkt")
 (lazy-require ["../../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
 (provide (all-defined-out))
 
@@ -34,8 +35,11 @@
         (jreturn 0))))))
 (define (ComparableObject.jclassValue) ComparableObject%)
 
+(define (ComparableObject.jinit_0 this)
+  (void))
 (define (ComparableObject.jnew_0)
   (define this (new ComparableObject% [jclass "ComparableObject"]))
+  (ComparableObject.jinit_0 this)
   this)
 
 

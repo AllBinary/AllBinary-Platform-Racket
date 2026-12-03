@@ -22,6 +22,7 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ThreadPool.rkt"))
 
 (define PrimaryThreadPool%
   (class ThreadPool%
@@ -47,11 +48,14 @@
   PrimaryThreadPool.jcell_THREAD_POOL)
 (define (PrimaryThreadPool.jsetstatic_THREAD_POOL value) (set! PrimaryThreadPool.jcell_THREAD_POOL value))
 
-(define (PrimaryThreadPool.jnew_3 _poolName _numThreads _priority)
-  (define this (new PrimaryThreadPool% [jclass "PrimaryThreadPool"]))
+(define (PrimaryThreadPool.jinit_3 this _poolName _numThreads _priority)
+  (ThreadPool.jinit_3 this _poolName _numThreads _priority)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (PrimaryThreadPool.jnew_3 _poolName _numThreads _priority)
+  (define this (new PrimaryThreadPool% [jclass "PrimaryThreadPool"]))
+  (PrimaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (PrimaryThreadPool.jm_getInstance_0)

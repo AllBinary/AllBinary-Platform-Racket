@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onEventRaw")))))
 (define (RawKeyEventListener.jclassValue) RawKeyEventListener%)
 
+(define (RawKeyEventListener.jinit_0 this)
+  (void))
 (define (RawKeyEventListener.jnew_0)
   (define this (new RawKeyEventListener% [jclass "RawKeyEventListener"]))
+  (RawKeyEventListener.jinit_0 this)
   this)
 
 

@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["./PickedUpLayerTypeFactory.rkt" (PickedUpLayerTypeFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./PickupBehaviorInterface.rkt"))
 
 (define PickupBehavior%
   (class JObject%
@@ -81,7 +82,7 @@
       (let/ec jreturn
         (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
         (set! _partInterfaceArray (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
-        (set! _size (vector-length _partInterfaceArray))
+        (set! _size (JR.length _partInterfaceArray))
         (set! _nextCountedLayerInterfaceFactory JR.null)
         (set! _countedPickedUpLayerInterfaceFactory JR.null)
         (begin
@@ -91,7 +92,7 @@
             (set! _nextCountedLayerInterfaceFactory (vector-ref (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _index))
             (set! _countedPickedUpLayerInterfaceFactory (send _nextCountedLayerInterfaceFactory jm_getCountedPickedUpLayerInterfaceFactory_0))
             (begin
-                (set! _index2 (vector-length _pickedUpLayerTypeArray))
+                (set! _index2 (JR.length _pickedUpLayerTypeArray))
                 (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index2 1))]) (set! _index2 jvalue) jvalue) 0)
                     (let/ec jcontinue
                 (when (eq? (send _countedPickedUpLayerInterfaceFactory jm_getPickedUpLayerType_0) (vector-ref _pickedUpLayerTypeArray _index2))
@@ -107,7 +108,7 @@
         (set! _currentSlot 0)
         (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
         (set! _partInterfaceArray (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
-        (set! _size (vector-length _partInterfaceArray))
+        (set! _size (JR.length _partInterfaceArray))
         (set! _nextCountedLayerInterfaceFactory JR.null)
         (begin
             (set! _index (get-field f_countedIndex this))
@@ -135,15 +136,17 @@
   PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR)
 (define (PickupBehavior.jsetstatic_NULL_PICKUP_BEHAVIOR value) (set! PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR value))
 
-(define (PickupBehavior.jnew_2 _ownerLayerInterface _countedIndex)
-  (define this (new PickupBehavior% [jclass "PickupBehavior"]))
+(define (PickupBehavior.jinit_2 this _ownerLayerInterface _countedIndex)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_ownerLayerInterface this _ownerLayerInterface)
-        (set-field! f_countedIndex this _countedIndex)))
+        (set-field! f_countedIndex this _countedIndex))))
+(define (PickupBehavior.jnew_2 _ownerLayerInterface _countedIndex)
+  (define this (new PickupBehavior% [jclass "PickupBehavior"]))
+  (PickupBehavior.jinit_2 this _ownerLayerInterface _countedIndex)
   this)
 
 (define (PickupBehavior.jm_getNullInstance_0)

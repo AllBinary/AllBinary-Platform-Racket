@@ -30,8 +30,11 @@
   LastKeyAIVisitorFactory.jcell_instance)
 (define (LastKeyAIVisitorFactory.jsetstatic_instance value) (set! LastKeyAIVisitorFactory.jcell_instance value))
 
+(define (LastKeyAIVisitorFactory.jinit_0 this)
+  (void))
 (define (LastKeyAIVisitorFactory.jnew_0)
   (define this (new LastKeyAIVisitorFactory% [jclass "LastKeyAIVisitorFactory"]))
+  (LastKeyAIVisitorFactory.jinit_0 this)
   this)
 
 (define (LastKeyAIVisitorFactory.jm_getInstance_0)

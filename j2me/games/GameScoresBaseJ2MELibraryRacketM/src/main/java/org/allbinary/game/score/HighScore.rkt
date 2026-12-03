@@ -70,8 +70,7 @@
         (jreturn (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_name this)) jm_append_1 (get-field f_COLON _commonSeps)) jm_appendlong_1 (get-field f_score this)) jm_append_1 (get-field f_FORWARD_SLASH _commonSeps)) jm_append_1 (get-field f_scoreString this)) jm_toString_0)))))))
 (define (HighScore.jclassValue) HighScore%)
 
-(define (HighScore.jnew_4 _id _name _gameInfo _score)
-  (define this (new HighScore% [jclass "HighScore"]))
+(define (HighScore.jinit_4 this _id _name _gameInfo _score)
     
     
     
@@ -83,7 +82,10 @@
         (set-field! f_name this _name)
         (set-field! f_gameInfo this _gameInfo)
         (set-field! f_score this _score)
-        (set-field! f_scoreString this (JR.str (get-field f_score this)))))
+        (set-field! f_scoreString this (JR.str (get-field f_score this))))))
+(define (HighScore.jnew_4 _id _name _gameInfo _score)
+  (define this (new HighScore% [jclass "HighScore"]))
+  (HighScore.jinit_4 this _id _name _gameInfo _score)
   this)
 
 

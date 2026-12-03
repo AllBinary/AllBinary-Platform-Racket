@@ -45,8 +45,11 @@
   DataOutputStreamFactory.jcell_instance)
 (define (DataOutputStreamFactory.jsetstatic_instance value) (set! DataOutputStreamFactory.jcell_instance value))
 
+(define (DataOutputStreamFactory.jinit_0 this)
+  (void))
 (define (DataOutputStreamFactory.jnew_0)
   (define this (new DataOutputStreamFactory% [jclass "DataOutputStreamFactory"]))
+  (DataOutputStreamFactory.jinit_0 this)
   this)
 
 (define (DataOutputStreamFactory.jm_getInstance_0)

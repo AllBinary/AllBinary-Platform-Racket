@@ -26,8 +26,11 @@
     (super-new)))
 (define (CustomGameMenuUtil.jclassValue) CustomGameMenuUtil%)
 
+(define (CustomGameMenuUtil.jinit_0 this)
+  (void))
 (define (CustomGameMenuUtil.jnew_0)
   (define this (new CustomGameMenuUtil% [jclass "CustomGameMenuUtil"]))
+  (CustomGameMenuUtil.jinit_0 this)
   this)
 
 (define (CustomGameMenuUtil.jm_add_1 _canvas)

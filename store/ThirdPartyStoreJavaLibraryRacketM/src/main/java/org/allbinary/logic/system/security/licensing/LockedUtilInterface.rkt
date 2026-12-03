@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "isLockedFeature")))))
 (define (LockedUtilInterface.jclassValue) LockedUtilInterface%)
 
+(define (LockedUtilInterface.jinit_0 this)
+  (void))
 (define (LockedUtilInterface.jnew_0)
   (define this (new LockedUtilInterface% [jclass "LockedUtilInterface"]))
+  (LockedUtilInterface.jinit_0 this)
   this)
 
 

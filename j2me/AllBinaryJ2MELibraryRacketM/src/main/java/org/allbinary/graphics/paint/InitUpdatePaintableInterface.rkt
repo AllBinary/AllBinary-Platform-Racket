@@ -20,14 +20,20 @@
   "../../../../org/allbinary/init/UpdateInterface.rkt"
   "./PaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/init/InitInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/init/UpdateInterface.rkt"))
+(provide (all-from-out "./PaintableInterface.rkt"))
 
 (define InitUpdatePaintableInterface%
   (class JObject%
     (super-new)))
 (define (InitUpdatePaintableInterface.jclassValue) InitUpdatePaintableInterface%)
 
+(define (InitUpdatePaintableInterface.jinit_0 this)
+  (void))
 (define (InitUpdatePaintableInterface.jnew_0)
   (define this (new InitUpdatePaintableInterface% [jclass "InitUpdatePaintableInterface"]))
+  (InitUpdatePaintableInterface.jinit_0 this)
   this)
 
 

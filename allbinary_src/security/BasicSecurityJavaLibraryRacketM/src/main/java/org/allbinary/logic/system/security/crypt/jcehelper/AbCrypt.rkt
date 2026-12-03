@@ -31,6 +31,7 @@
 (lazy-require ["./KeySpecFactory.rkt" (KeySpecFactory.jm_getInstance_0)])
 (lazy-require ["./SecretComposite.rkt" (SecretComposite.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/init/crypt/jcehelper/CryptInterface.rkt"))
 
 (define AbCrypt%
   (class JObject%
@@ -69,14 +70,16 @@
             (jreturn (send (get-field f_secretComposite this) jm_decrypt_1 _array))))))))
 (define (AbCrypt.jclassValue) AbCrypt%)
 
-(define (AbCrypt.jnew_1 _algorithm)
-  (define this (new AbCrypt% [jclass "AbCrypt"]))
+(define (AbCrypt.jinit_1 this _algorithm)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_secretComposite this (BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_algorithm this _algorithm)))
+        (set-field! f_algorithm this _algorithm))))
+(define (AbCrypt.jnew_1 _algorithm)
+  (define this (new AbCrypt% [jclass "AbCrypt"]))
+  (AbCrypt.jinit_1 this _algorithm)
   this)
 
 

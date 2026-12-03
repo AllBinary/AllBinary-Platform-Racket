@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define ColorChangeEventHandler%
   (class BasicEventHandler%
@@ -30,10 +31,13 @@
   ColorChangeEventHandler.jcell_eventHandler)
 (define (ColorChangeEventHandler.jsetstatic_eventHandler value) (set! ColorChangeEventHandler.jcell_eventHandler value))
 
+(define (ColorChangeEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ColorChangeEventHandler.jnew_0)
   (define this (new ColorChangeEventHandler% [jclass "ColorChangeEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ColorChangeEventHandler.jinit_0 this)
   this)
 
 (define (ColorChangeEventHandler.jm_getInstance_0)

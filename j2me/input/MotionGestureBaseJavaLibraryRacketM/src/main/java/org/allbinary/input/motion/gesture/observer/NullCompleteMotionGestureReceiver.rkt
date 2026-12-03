@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CompleteMotionGestureListenerInterface.rkt"))
 
 (define NullCompleteMotionGestureReceiver%
   (class JObject%
@@ -30,13 +31,15 @@
       (let/ec jreturn (void))))))
 (define (NullCompleteMotionGestureReceiver.jclassValue) NullCompleteMotionGestureReceiver%)
 
-(define (NullCompleteMotionGestureReceiver.jnew_0)
-  (define this (new NullCompleteMotionGestureReceiver% [jclass "NullCompleteMotionGestureReceiver"]))
+(define (NullCompleteMotionGestureReceiver.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 "Null Gesture Reciever" this (get-field f_CONSTRUCTOR _commonStrings))))
+        (send (get-field f_logUtil this) jm_putF_3 "Null Gesture Reciever" this (get-field f_CONSTRUCTOR _commonStrings)))))
+(define (NullCompleteMotionGestureReceiver.jnew_0)
+  (define this (new NullCompleteMotionGestureReceiver% [jclass "NullCompleteMotionGestureReceiver"]))
+  (NullCompleteMotionGestureReceiver.jinit_0 this)
   this)
 
 

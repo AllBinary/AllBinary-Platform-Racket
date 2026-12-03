@@ -23,8 +23,11 @@
     (super-new)))
 (define (FullScreenInterface.jclassValue) FullScreenInterface%)
 
+(define (FullScreenInterface.jinit_0 this)
+  (void))
 (define (FullScreenInterface.jnew_0)
   (define this (new FullScreenInterface% [jclass "FullScreenInterface"]))
+  (FullScreenInterface.jinit_0 this)
   this)
 
 

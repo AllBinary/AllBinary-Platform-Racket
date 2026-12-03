@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ARunnable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ARunnable.rkt"))
 
 (define NullRunnable%
   (class ARunnable%
@@ -30,10 +31,13 @@
   NullRunnable.jcell_instance)
 (define (NullRunnable.jsetstatic_instance value) (set! NullRunnable.jcell_instance value))
 
+(define (NullRunnable.jinit_0 this)
+  (ARunnable.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullRunnable.jnew_0)
   (define this (new NullRunnable% [jclass "NullRunnable"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullRunnable.jinit_0 this)
   this)
 
 (define (NullRunnable.jm_getInstance_0)

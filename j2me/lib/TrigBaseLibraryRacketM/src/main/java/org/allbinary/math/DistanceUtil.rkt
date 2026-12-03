@@ -37,9 +37,12 @@
   DistanceUtil.jcell_instance)
 (define (DistanceUtil.jsetstatic_instance value) (set! DistanceUtil.jcell_instance value))
 
+(define (DistanceUtil.jinit_0 this)
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (void))
 (define (DistanceUtil.jnew_0)
   (define this (new DistanceUtil% [jclass "DistanceUtil"]))
-    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+  (DistanceUtil.jinit_0 this)
   this)
 
 (define (DistanceUtil.jm_getInstance_0)

@@ -41,7 +41,7 @@
                 (let/ec jcontinue
             (set! _layerHashtableCanBeNull (send _hashtable jm_get_1 (send (get-field f_enumerationUtil this) jm_nextElement_1 _enumeration)))
             (set! _integerCanBeNull (send _layerHashtableCanBeNull jm_get_1 (Layer.jstatic_ID)))
-            (set! _cachedIntegerCanBeNull (send _smallIntegerSingletonFactory jm_getAt_1 (send _integerCanBeNull jm_intValue_0)))
+            (set! _cachedIntegerCanBeNull (send _smallIntegerSingletonFactory jm_getAt_1 (JR.i32 (JR.toIntegral _integerCanBeNull))))
             (when (not (send _list jm_contains_1 _cachedIntegerCanBeNull))
                 (begin
                 (send _list jm_add_1 _cachedIntegerCanBeNull)))) (jloop))))
@@ -54,9 +54,12 @@
   LevelLayersFinder.jcell_instance)
 (define (LevelLayersFinder.jsetstatic_instance value) (set! LevelLayersFinder.jcell_instance value))
 
+(define (LevelLayersFinder.jinit_0 this)
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+  (void))
 (define (LevelLayersFinder.jnew_0)
   (define this (new LevelLayersFinder% [jclass "LevelLayersFinder"]))
-    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+  (LevelLayersFinder.jinit_0 this)
   this)
 
 (define (LevelLayersFinder.jm_getInstance_0)

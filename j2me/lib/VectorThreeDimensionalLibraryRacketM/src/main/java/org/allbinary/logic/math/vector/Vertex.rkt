@@ -44,13 +44,15 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (Vertex.jclassValue) Vertex%)
 
-(define (Vertex.jnew_0)
-  (define this (new Vertex% [jclass "Vertex"]))
+(define (Vertex.jinit_0 this)
     (set-field! f_x this (BasicDecimal.jnew_1 0))
     (set-field! f_y this (BasicDecimal.jnew_1 0))
     (set-field! f_z this (BasicDecimal.jnew_1 0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (Vertex.jnew_0)
+  (define this (new Vertex% [jclass "Vertex"]))
+  (Vertex.jinit_0 this)
   this)
 
 

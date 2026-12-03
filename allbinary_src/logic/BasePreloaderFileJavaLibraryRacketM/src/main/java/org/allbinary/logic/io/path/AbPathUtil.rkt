@@ -31,9 +31,12 @@
   AbPathUtil.jcell_instance)
 (define (AbPathUtil.jsetstatic_instance value) (set! AbPathUtil.jcell_instance value))
 
+(define (AbPathUtil.jinit_0 this)
+    (set-field! f_NO_ABPATH this (AbPath.jm_createAbPath_0))
+  (void))
 (define (AbPathUtil.jnew_0)
   (define this (new AbPathUtil% [jclass "AbPathUtil"]))
-    (set-field! f_NO_ABPATH this (AbPath.jm_createAbPath_0))
+  (AbPathUtil.jinit_0 this)
   this)
 
 (define (AbPathUtil.jm_getInstance_0)

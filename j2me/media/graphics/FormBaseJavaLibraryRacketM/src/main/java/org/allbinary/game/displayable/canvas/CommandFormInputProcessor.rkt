@@ -32,6 +32,7 @@
 (lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (lazy-require ["./CommandRunnable.rkt" (CommandRunnable.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicMenuInputProcessor.rkt"))
 
 ;In general allow scrolling of the menu and selection the center item
 (define CommandFormInputProcessor%
@@ -159,8 +160,8 @@
         (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (send (get-field f_form this) jm_toString_0)) jm_toString_0)))))))
 (define (CommandFormInputProcessor.jclassValue) CommandFormInputProcessor%)
 
-(define (CommandFormInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _form)
-  (define this (new CommandFormInputProcessor% [jclass "CommandFormInputProcessor"]))
+(define (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
+  (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
     (set-field! f_MOTION_GESTURE_SOURCE_ID this (get-field f_MOTION_GESTURE_SOURCE_ID (GameKeyEventFactory.jm_getInstance_0)))
     (set-field! f_CLICK_DELAY this 150)
     (set-field! f_clickTimeHelper this (TimeDelayHelper.jnew_1 (get-field f_CLICK_DELAY this)))
@@ -174,7 +175,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_form this _form)))
+        (set-field! f_form this _form))))
+(define (CommandFormInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _form)
+  (define this (new CommandFormInputProcessor% [jclass "CommandFormInputProcessor"]))
+  (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
   this)
 
 

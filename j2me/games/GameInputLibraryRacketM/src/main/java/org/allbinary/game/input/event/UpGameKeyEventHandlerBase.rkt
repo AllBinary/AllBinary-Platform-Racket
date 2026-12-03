@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define UpGameKeyEventHandlerBase%
   (class BasicEventHandler%
@@ -97,11 +98,14 @@
   UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL)
 (define (UpGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value) (set! UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL value))
 
-(define (UpGameKeyEventHandlerBase.jnew_0)
-  (define this (new UpGameKeyEventHandlerBase% [jclass "UpGameKeyEventHandlerBase"]))
+(define (UpGameKeyEventHandlerBase.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (UpGameKeyEventHandlerBase.jnew_0)
+  (define this (new UpGameKeyEventHandlerBase% [jclass "UpGameKeyEventHandlerBase"]))
+  (UpGameKeyEventHandlerBase.jinit_0 this)
   this)
 
 

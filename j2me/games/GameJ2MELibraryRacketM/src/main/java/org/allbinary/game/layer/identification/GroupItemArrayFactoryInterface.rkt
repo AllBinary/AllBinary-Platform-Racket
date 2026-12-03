@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (GroupItemArrayFactoryInterface.jclassValue) GroupItemArrayFactoryInterface%)
 
+(define (GroupItemArrayFactoryInterface.jinit_0 this)
+  (void))
 (define (GroupItemArrayFactoryInterface.jnew_0)
   (define this (new GroupItemArrayFactoryInterface% [jclass "GroupItemArrayFactoryInterface"]))
+  (GroupItemArrayFactoryInterface.jinit_0 this)
   this)
 
 

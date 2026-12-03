@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
 (lazy-require ["./RepaintRunnable.rkt" (RepaintRunnable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./RepaintBehavior.rkt"))
 
 (define AlwaysRepaintBehavior%
   (class RepaintBehavior%
@@ -49,9 +50,13 @@
   AlwaysRepaintBehavior.jcell_instanceC)
 (define (AlwaysRepaintBehavior.jsetstatic_instanceC value) (set! AlwaysRepaintBehavior.jcell_instanceC value))
 
+(define (AlwaysRepaintBehavior.jinit_0 this)
+  (RepaintBehavior.jinit_0 this)
+    (set-field! f_NAME this "AlwaysRepaintBehavior")
+  (void))
 (define (AlwaysRepaintBehavior.jnew_0)
   (define this (new AlwaysRepaintBehavior% [jclass "AlwaysRepaintBehavior"]))
-    (set-field! f_NAME this "AlwaysRepaintBehavior")
+  (AlwaysRepaintBehavior.jinit_0 this)
   this)
 
 (define (AlwaysRepaintBehavior.jm_getInstance_0)

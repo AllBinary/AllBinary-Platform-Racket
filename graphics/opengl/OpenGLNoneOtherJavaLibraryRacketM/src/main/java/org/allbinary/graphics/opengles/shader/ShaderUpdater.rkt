@@ -36,10 +36,13 @@
   ShaderUpdater.jcell_instance)
 (define (ShaderUpdater.jsetstatic_instance value) (set! ShaderUpdater.jcell_instance value))
 
-(define (ShaderUpdater.jnew_0)
-  (define this (new ShaderUpdater% [jclass "ShaderUpdater"]))
+(define (ShaderUpdater.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_rendererStrings this (RendererStrings.jm_getInstance_0))
+  (void))
+(define (ShaderUpdater.jnew_0)
+  (define this (new ShaderUpdater% [jclass "ShaderUpdater"]))
+  (ShaderUpdater.jinit_0 this)
   this)
 
 (define (ShaderUpdater.jm_getInstance_0)

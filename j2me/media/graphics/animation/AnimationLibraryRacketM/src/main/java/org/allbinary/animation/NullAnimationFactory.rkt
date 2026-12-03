@@ -18,8 +18,10 @@
   "../../../allbinary_java.rkt"
   "./AnimationInterfaceFactoryInterface.rkt"
   "./ProceduralAnimationInterfaceFactoryInterface.rkt")
-(lazy-require ["./Animation.rkt" (Animation.jnew_0)])
+(lazy-require ["./Animation.rkt" (Animation.jnew_0 Animation.jclassValue Animation.jinit_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define NullAnimationFactory%
   (class JObject%
@@ -51,12 +53,21 @@
   NullAnimationFactory.jcell_NULL_ANIMATION_FACTORY)
 (define (NullAnimationFactory.jsetstatic_NULL_ANIMATION_FACTORY value) (set! NullAnimationFactory.jcell_NULL_ANIMATION_FACTORY value))
 
-(define (NullAnimationFactory.jnew_0)
-  (define this (new NullAnimationFactory% [jclass "NullAnimationFactory"]))
-    (set-field! f_NULL_ANIMATION this (Animation.jnew_0))
+(define (NullAnimationFactory.jinit_0 this)
+    (set-field! f_NULL_ANIMATION this (let* (
+      [janon_m1 (lambda (_graphics _x _y)
+    (let ()
+      (let/ec jreturn (void))))]
+      [janon (new (class (Animation.jclassValue) (super-new)
+        (define/override (jm_paintXY_3 _graphics _x _y) (janon_m1 _graphics _x _y))) [jclass "Animation"])])
+    (Animation.jinit_0 janon)
+    janon))
     (set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (NullAnimationFactory.jnew_0)
+  (define this (new NullAnimationFactory% [jclass "NullAnimationFactory"]))
+  (NullAnimationFactory.jinit_0 this)
   this)
 
 (define (NullAnimationFactory.jm_getFactoryInstance_0)

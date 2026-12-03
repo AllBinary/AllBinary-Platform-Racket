@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./MotionGestureEventListener.rkt"))
 
 (define GameMotionGestureListener%
   (class JObject%
@@ -110,8 +111,7 @@
                 (send (get-field f_touchGestureCollection this) jm_clear_0))))))))))
 (define (GameMotionGestureListener.jclassValue) GameMotionGestureListener%)
 
-(define (GameMotionGestureListener.jnew_1 _signed)
-  (define this (new GameMotionGestureListener% [jclass "GameMotionGestureListener"]))
+(define (GameMotionGestureListener.jinit_1 this _signed)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_motionGestureCollection this (BasicArrayListD.jnew_0))
@@ -120,7 +120,10 @@
     (let ()
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
-        (set-field! f_signed this _signed)))
+        (set-field! f_signed this _signed))))
+(define (GameMotionGestureListener.jnew_1 _signed)
+  (define this (new GameMotionGestureListener% [jclass "GameMotionGestureListener"]))
+  (GameMotionGestureListener.jinit_1 this _signed)
   this)
 
 

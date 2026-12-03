@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/math/RectangleCollisionUtil.rkt" (RectangleCollisionUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicMenuInputProcessor.rkt"))
 
 (define PopupMenuInputProcessor%
   (class BasicMenuInputProcessor%
@@ -104,8 +105,8 @@
                     (send _gameCanvas jm_toggleMenu_0))))))))))))
 (define (PopupMenuInputProcessor.jclassValue) PopupMenuInputProcessor%)
 
-(define (PopupMenuInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _rectangle)
-  (define this (new PopupMenuInputProcessor% [jclass "PopupMenuInputProcessor"]))
+(define (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
+  (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
     (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
     (set-field! f_CLICK_DELAY this 120)
     (set-field! f_clickTimeHelper this (TimeDelayHelper.jnew_1 (get-field f_CLICK_DELAY this)))
@@ -113,7 +114,10 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_rectangle this _rectangle)))
+        (set-field! f_rectangle this _rectangle))))
+(define (PopupMenuInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _rectangle)
+  (define this (new PopupMenuInputProcessor% [jclass "PopupMenuInputProcessor"]))
+  (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
   this)
 
 

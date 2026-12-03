@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./UpDownVectorAI.rkt" (UpDownVectorAI.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define UpDownVectorAIFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (UpDownVectorAIFactory.jclassValue) UpDownVectorAIFactory%)
 
+(define (UpDownVectorAIFactory.jinit_0 this)
+  (void))
 (define (UpDownVectorAIFactory.jnew_0)
   (define this (new UpDownVectorAIFactory% [jclass "UpDownVectorAIFactory"]))
+  (UpDownVectorAIFactory.jinit_0 this)
   this)
 
 

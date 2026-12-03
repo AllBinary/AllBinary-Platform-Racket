@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/layer/LayerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/LayerInterface.rkt"))
 
 (define PickedUpLayerInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "setPickedUp")))))
 (define (PickedUpLayerInterface.jclassValue) PickedUpLayerInterface%)
 
+(define (PickedUpLayerInterface.jinit_0 this)
+  (void))
 (define (PickedUpLayerInterface.jnew_0)
   (define this (new PickedUpLayerInterface% [jclass "PickedUpLayerInterface"]))
+  (PickedUpLayerInterface.jinit_0 this)
   this)
 
 

@@ -18,14 +18,18 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define ColorChangeListener%
   (class JObject%
     (super-new)))
 (define (ColorChangeListener.jclassValue) ColorChangeListener%)
 
+(define (ColorChangeListener.jinit_0 this)
+  (void))
 (define (ColorChangeListener.jnew_0)
   (define this (new ColorChangeListener% [jclass "ColorChangeListener"]))
+  (ColorChangeListener.jinit_0 this)
   this)
 
 

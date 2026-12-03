@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (lazy-require ["../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.rkt"))
 
 (define MotionInputMappingEventListener%
   (class JObject%
@@ -33,8 +34,11 @@
       (let/ec jreturn (void))))))
 (define (MotionInputMappingEventListener.jclassValue) MotionInputMappingEventListener%)
 
+(define (MotionInputMappingEventListener.jinit_0 this)
+  (void))
 (define (MotionInputMappingEventListener.jnew_0)
   (define this (new MotionInputMappingEventListener% [jclass "MotionInputMappingEventListener"]))
+  (MotionInputMappingEventListener.jinit_0 this)
   this)
 
 

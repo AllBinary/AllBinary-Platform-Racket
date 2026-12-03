@@ -24,6 +24,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/score/HighScoresResultsListener.rkt"))
 
 (define HighScoreUtil%
   (class JObject%
@@ -52,7 +53,7 @@
     (let ([_size JR.null][_highScores JR.null][_highScoresAsString JR.null][_index JR.null])
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (get-field f_highScore this))) jm_toString_0) this "saveHighScore")
-        (set! _size (vector-length (get-field f_highScoresArray this)))
+        (set! _size (JR.length (get-field f_highScoresArray this)))
         (when (and (get-field f_firstTime this) (= _size 0))
             (begin
             (send (get-field f_logUtil this) jm_putF_3 "Games canvas did not give us any HighScores" this "saveHighScore")
@@ -83,8 +84,7 @@
   HighScoreUtil.jcell_SUBMIT_TEXTBOX_COMMAND)
 (define (HighScoreUtil.jsetstatic_SUBMIT_TEXTBOX_COMMAND value) (set! HighScoreUtil.jcell_SUBMIT_TEXTBOX_COMMAND value))
 
-(define (HighScoreUtil.jnew_7 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
-  (define this (new HighScoreUtil% [jclass "HighScoreUtil"]))
+(define (HighScoreUtil.jinit_7 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -101,7 +101,10 @@
         (set-field! f_highScoresArray this (send (get-field f_highScoresHelper this) jm_getHighScoresArray_0))
         (set-field! f_highScore this _highScore)
         (set-field! f_abeClientInformation this _abeClientInformation)
-        (set-field! f_gameInfo this _gameInfo)))
+        (set-field! f_gameInfo this _gameInfo))))
+(define (HighScoreUtil.jnew_7 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
+  (define this (new HighScoreUtil% [jclass "HighScoreUtil"]))
+  (HighScoreUtil.jinit_7 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
   this)
 
 

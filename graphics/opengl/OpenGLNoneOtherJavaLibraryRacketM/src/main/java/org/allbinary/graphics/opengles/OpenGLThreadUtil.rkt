@@ -26,8 +26,11 @@
   OpenGLThreadUtil.jcell_instance)
 (define (OpenGLThreadUtil.jsetstatic_instance value) (set! OpenGLThreadUtil.jcell_instance value))
 
+(define (OpenGLThreadUtil.jinit_0 this)
+  (void))
 (define (OpenGLThreadUtil.jnew_0)
   (define this (new OpenGLThreadUtil% [jclass "OpenGLThreadUtil"]))
+  (OpenGLThreadUtil.jinit_0 this)
   this)
 
 (define (OpenGLThreadUtil.jm_getInstance_0)

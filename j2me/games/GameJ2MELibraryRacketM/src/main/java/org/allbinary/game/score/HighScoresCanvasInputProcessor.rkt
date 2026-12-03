@@ -19,6 +19,7 @@
   "../../../../org/allbinary/game/input/PlayerGameInput.rkt")
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/PlayerGameInput.rkt"))
 
 (define HighScoresCanvasInputProcessor%
   (class PlayerGameInput%
@@ -54,13 +55,16 @@
         (jreturn (get-field f_highScoresCanvas this)))))))
 (define (HighScoresCanvasInputProcessor.jclassValue) HighScoresCanvasInputProcessor%)
 
-(define (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)
-  (define this (new HighScoresCanvasInputProcessor% [jclass "HighScoresCanvasInputProcessor"]))
+(define (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
+  (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_highScoresCanvas this _highScoresCanvas)))
+        (set-field! f_highScoresCanvas this _highScoresCanvas))))
+(define (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)
+  (define this (new HighScoresCanvasInputProcessor% [jclass "HighScoresCanvasInputProcessor"]))
+  (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
   this)
 
 

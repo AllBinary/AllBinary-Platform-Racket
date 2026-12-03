@@ -20,17 +20,21 @@
   "./AbFileInputStream.rkt")
 (lazy-require ["../../../../org/allbinary/logic/io/file/AbFileNativeUtil.rkt" (AbFileNativeUtil.jm_get_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./AbFileInputStream.rkt"))
 
 (define AbFileLocalInputStream%
   (class AbFileInputStream%
     (super-new)))
 (define (AbFileLocalInputStream.jclassValue) AbFileLocalInputStream%)
 
-(define (AbFileLocalInputStream.jnew_1 _file)
-  (define this (new AbFileLocalInputStream% [jclass "AbFileLocalInputStream"]))
+(define (AbFileLocalInputStream.jinit_1 this _file)
+  (AbFileInputStream.jinit_1 this (JR.className (AbFileNativeUtil.jm_get_1 _file)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AbFileLocalInputStream.jnew_1 _file)
+  (define this (new AbFileLocalInputStream% [jclass "AbFileLocalInputStream"]))
+  (AbFileLocalInputStream.jinit_1 this _file)
   this)
 
 

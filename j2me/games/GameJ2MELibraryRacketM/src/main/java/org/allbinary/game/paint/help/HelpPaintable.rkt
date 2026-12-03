@@ -25,6 +25,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define HelpPaintable%
   (class Paintable%
@@ -45,7 +47,7 @@
         (set! _font (send _graphics jm_getFont_0))
         (set-field! f_titleBeginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_title this)) (- (bitwise-and 1 31))))
         (set-field! f_charHeight this (send _font jm_getHeight_0))
-        (set! _size (vector-length (get-field f_inputInfo this)))
+        (set! _size (JR.length (get-field f_inputInfo this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -57,7 +59,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_inputInfo this _inputInfo)
-        (set-field! f_beginWidthArray this (JR.newArray 0 (vector-length (get-field f_inputInfo this))))
+        (set-field! f_beginWidthArray this (JR.newTypedArray #\I 0 (JR.length (get-field f_inputInfo this))))
         (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_size JR.null][_index JR.null])
@@ -66,7 +68,7 @@
         (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
         (send _graphics jm_setColor_1 (send (get-field f_basicColor this) jm_intValue_0))
         (send _graphics jm_drawString_4 (get-field f_title this) (JR.i32 (- _halfWidth (get-field f_titleBeginWidth this))) (get-field f_charHeight this) (get-field f_anchor this))
-        (set! _size (vector-length (get-field f_inputInfo this)))
+        (set! _size (JR.length (get-field f_inputInfo this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -75,8 +77,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (HelpPaintable.jclassValue) HelpPaintable%)
 
-(define (HelpPaintable.jnew_3 _title _backgroundBasicColor _basicColor)
-  (define this (new HelpPaintable% [jclass "HelpPaintable"]))
+(define (HelpPaintable.jinit_3 this _title _backgroundBasicColor _basicColor)
+  (Paintable.jinit_0 this)
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
@@ -90,7 +92,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_title this _title)
-        (set-field! f_basicColor this _basicColor)))
+        (set-field! f_basicColor this _basicColor))))
+(define (HelpPaintable.jnew_3 _title _backgroundBasicColor _basicColor)
+  (define this (new HelpPaintable% [jclass "HelpPaintable"]))
+  (HelpPaintable.jinit_3 this _title _backgroundBasicColor _basicColor)
   this)
 
 

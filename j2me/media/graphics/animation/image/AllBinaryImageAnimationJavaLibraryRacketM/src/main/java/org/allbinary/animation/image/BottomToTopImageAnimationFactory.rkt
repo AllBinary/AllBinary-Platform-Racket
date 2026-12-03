@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["./BottomToTopImageAnimation.rkt" (BottomToTopImageAnimation.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define BottomToTopImageAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -28,14 +29,17 @@
     (let ([_scaledImage JR.null])
       (let/ec jreturn
         (set! _scaledImage (JR.className (get-field f_animationFactoryImageScaleUtil this)))
-        (jreturn (BottomToTopImageAnimation.jnew_2 _scaledImage (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (BottomToTopImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (BottomToTopImageAnimationFactory.jclassValue) BottomToTopImageAnimationFactory%)
 
-(define (BottomToTopImageAnimationFactory.jnew_2 _image _animationBehaviorFactory)
-  (define this (new BottomToTopImageAnimationFactory% [jclass "BottomToTopImageAnimationFactory"]))
+(define (BottomToTopImageAnimationFactory.jinit_2 this _image _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getWidth_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (BottomToTopImageAnimationFactory.jnew_2 _image _animationBehaviorFactory)
+  (define this (new BottomToTopImageAnimationFactory% [jclass "BottomToTopImageAnimationFactory"]))
+  (BottomToTopImageAnimationFactory.jinit_2 this _image _animationBehaviorFactory)
   this)
 
 

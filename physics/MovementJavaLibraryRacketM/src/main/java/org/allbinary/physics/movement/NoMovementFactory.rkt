@@ -35,9 +35,12 @@
   NoMovementFactory.jcell_instance)
 (define (NoMovementFactory.jsetstatic_instance value) (set! NoMovementFactory.jcell_instance value))
 
+(define (NoMovementFactory.jinit_0 this)
+    (set-field! f_movement this (Movement.jnew_0))
+  (void))
 (define (NoMovementFactory.jnew_0)
   (define this (new NoMovementFactory% [jclass "NoMovementFactory"]))
-    (set-field! f_movement this (Movement.jnew_0))
+  (NoMovementFactory.jinit_0 this)
   this)
 
 (define (NoMovementFactory.jm_getInstance_0)

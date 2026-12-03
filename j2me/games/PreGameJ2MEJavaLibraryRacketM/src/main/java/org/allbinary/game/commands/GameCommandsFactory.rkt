@@ -61,8 +61,7 @@
   GameCommandsFactory.jcell_instance)
 (define (GameCommandsFactory.jsetstatic_instance value) (set! GameCommandsFactory.jcell_instance value))
 
-(define (GameCommandsFactory.jnew_0)
-  (define this (new GameCommandsFactory% [jclass "GameCommandsFactory"]))
+(define (GameCommandsFactory.jinit_0 this)
     (set-field! f_TOGGLE_FULLSCREEN this (Command.jnew_4 "Toggle FullScreen" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (set-field! f_TOGGLE_KEYBOARD this (Command.jnew_4 "Keyboard" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (set-field! f_SET_MENU_DISPLAYABLE this (Command.jnew_4 "Set Menu Displayable" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
@@ -91,7 +90,10 @@
     (set-field! f_FEATURE_UPDATE this (Command.jnew_4 "Feature Update" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (set-field! f_BUY_COMMAND this (Command.jnew_4 "BUY" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameCommandsFactory.jnew_0)
+  (define this (new GameCommandsFactory% [jclass "GameCommandsFactory"]))
+  (GameCommandsFactory.jinit_0 this)
   this)
 
 (define (GameCommandsFactory.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./SoundsFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SoundsFactoryInterface.rkt"))
 
 (define BaseSoundsFactory%
   (class JObject%
@@ -40,9 +41,12 @@
         (jreturn (get-field f_initialized this)))))))
 (define (BaseSoundsFactory.jclassValue) BaseSoundsFactory%)
 
+(define (BaseSoundsFactory.jinit_0 this)
+    
+  (void))
 (define (BaseSoundsFactory.jnew_0)
   (define this (new BaseSoundsFactory% [jclass "BaseSoundsFactory"]))
-    
+  (BaseSoundsFactory.jinit_0 this)
   this)
 
 

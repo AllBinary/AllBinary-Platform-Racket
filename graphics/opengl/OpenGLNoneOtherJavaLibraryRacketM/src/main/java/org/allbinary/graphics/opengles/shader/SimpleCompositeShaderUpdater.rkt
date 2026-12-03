@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./CompositeShaderUpdater.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeShaderUpdater.rkt"))
 
 (define SimpleCompositeShaderUpdater%
   (class CompositeShaderUpdater%
     (super-new)))
 (define (SimpleCompositeShaderUpdater.jclassValue) SimpleCompositeShaderUpdater%)
 
-(define (SimpleCompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
-  (define this (new SimpleCompositeShaderUpdater% [jclass "SimpleCompositeShaderUpdater"]))
+(define (SimpleCompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SimpleCompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (define this (new SimpleCompositeShaderUpdater% [jclass "SimpleCompositeShaderUpdater"]))
+  (SimpleCompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   this)
 
 

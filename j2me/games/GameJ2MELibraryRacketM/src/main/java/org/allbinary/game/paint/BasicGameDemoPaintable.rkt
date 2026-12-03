@@ -19,6 +19,7 @@
   "../../../../org/allbinary/graphics/paint/StatePaintable.rkt")
 (lazy-require ["../../../../org/allbinary/graphics/paint/NullPaintable.rkt" (NullPaintable.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/StatePaintable.rkt"))
 
 (define BasicGameDemoPaintable%
   (class StatePaintable%
@@ -60,8 +61,8 @@
         (jreturn (get-field f_mainDemoStatePaintable this)))))))
 (define (BasicGameDemoPaintable.jclassValue) BasicGameDemoPaintable%)
 
-(define (BasicGameDemoPaintable.jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
-  (define this (new BasicGameDemoPaintable% [jclass "BasicGameDemoPaintable"]))
+(define (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+  (StatePaintable.jinit_0 this)
     
     
     
@@ -71,7 +72,10 @@
         (set-field! f_mainDemoStatePaintable this _mainDemoStatePaintable)
         (send this jm_setCurrentStatePaintable_1 (NullPaintable.jm_getInstance_0))
         (set-field! f_ownershipPaintable this _ownershipPaintable)
-        (set-field! f_helpPaintableInterface this _helpPaintableInterface)))
+        (set-field! f_helpPaintableInterface this _helpPaintableInterface))))
+(define (BasicGameDemoPaintable.jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+  (define this (new BasicGameDemoPaintable% [jclass "BasicGameDemoPaintable"]))
+  (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
   this)
 
 

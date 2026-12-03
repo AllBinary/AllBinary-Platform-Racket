@@ -29,6 +29,8 @@
 (lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (lazy-require ["./TouchButtonsMappingPaintable.rkt" (TouchButtonsMappingPaintable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/ProcessPaintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.rkt"))
 
 (define TouchButtonsPaintableComposite%
   (class ProcessPaintable%
@@ -79,8 +81,8 @@
         (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
 (define (TouchButtonsPaintableComposite.jclassValue) TouchButtonsPaintableComposite%)
 
-(define (TouchButtonsPaintableComposite.jnew_2 _inputMappingInterface _basicColor)
-  (define this (new TouchButtonsPaintableComposite% [jclass "TouchButtonsPaintableComposite"]))
+(define (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
+  (ProcessPaintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -95,7 +97,10 @@
       (let/ec jreturn
         (set-field! f_inputMappingInterface this _inputMappingInterface)
         (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)
-        (set-field! f_touchButtonsPaintable this (TouchButtonsMappingPaintable.jnew_1 _basicColor))))
+        (set-field! f_touchButtonsPaintable this (TouchButtonsMappingPaintable.jnew_1 _basicColor)))))
+(define (TouchButtonsPaintableComposite.jnew_2 _inputMappingInterface _basicColor)
+  (define this (new TouchButtonsPaintableComposite% [jclass "TouchButtonsPaintableComposite"]))
+  (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
   this)
 
 

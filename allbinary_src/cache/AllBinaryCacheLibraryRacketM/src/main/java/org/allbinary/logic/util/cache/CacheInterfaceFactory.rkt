@@ -23,10 +23,12 @@
     (super-new)))
 (define (CacheInterfaceFactory.jclassValue) CacheInterfaceFactory%)
 
+(define (CacheInterfaceFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (CacheInterfaceFactory.jnew_0)
   (define this (new CacheInterfaceFactory% [jclass "CacheInterfaceFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (CacheInterfaceFactory.jinit_0 this)
   this)
 
 (define (CacheInterfaceFactory.jm_getInstance_2 _cacheType _cachePolicy)

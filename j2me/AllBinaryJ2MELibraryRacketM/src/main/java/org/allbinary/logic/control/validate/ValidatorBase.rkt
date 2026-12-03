@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ValidatorBaseInterface.rkt"))
 
 (define ValidatorBase%
   (class JObject%
@@ -51,10 +52,12 @@
   ValidatorBase.jcell_instance)
 (define (ValidatorBase.jsetstatic_instance value) (set! ValidatorBase.jcell_instance value))
 
+(define (ValidatorBase.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ValidatorBase.jnew_0)
   (define this (new ValidatorBase% [jclass "ValidatorBase"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ValidatorBase.jinit_0 this)
   this)
 
 (define (ValidatorBase.jm_getInstance_0)

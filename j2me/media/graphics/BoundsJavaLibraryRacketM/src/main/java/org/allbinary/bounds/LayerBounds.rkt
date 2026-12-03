@@ -21,6 +21,7 @@
 (lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/bounds/event/BoundsChangeEventListener.rkt"))
 
 (define LayerBounds%
   (class JObject%
@@ -44,13 +45,15 @@
         (set-field! f_rectangle this (send _boundsChangeEvent jm_getRectangle_0)))))))
 (define (LayerBounds.jclassValue) LayerBounds%)
 
-(define (LayerBounds.jnew_1 _rectangle)
-  (define this (new LayerBounds% [jclass "LayerBounds"]))
+(define (LayerBounds.jinit_1 this _rectangle)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_rectangle this _rectangle)))
+        (set-field! f_rectangle this _rectangle))))
+(define (LayerBounds.jnew_1 _rectangle)
+  (define this (new LayerBounds% [jclass "LayerBounds"]))
+  (LayerBounds.jinit_1 this _rectangle)
   this)
 
 

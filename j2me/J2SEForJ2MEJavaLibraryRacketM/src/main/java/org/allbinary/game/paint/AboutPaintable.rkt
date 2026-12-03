@@ -24,6 +24,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 ;J2SEForJ2ME
 (define AboutPaintable%
@@ -46,14 +48,14 @@
         (set! _font (send _graphics jm_getFont_0))
         (set-field! f_charHeight this (send _font jm_getHeight_0))
         (set-field! f_aboutBeginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_ABOUT this)) (- (bitwise-and 1 31))))
-        (set! _infoSize (vector-length (get-field f_info this)))
+        (set! _infoSize (JR.length (get-field f_info this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _infoSize)
                 (let/ec jcontinue
             (vector-set! (get-field f_infoBeginWidth this) _index (arithmetic-shift (send _font jm_stringWidth_1 (vector-ref (get-field f_info this) _index)) (- (bitwise-and 1 31)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (vector-length (get-field f_developers this)))
+        (set! _size (JR.length (get-field f_developers this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -71,14 +73,14 @@
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _halfWidth (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
         (send _graphics jm_drawString_4 (get-field f_ABOUT this) (JR.i32 (- _halfWidth (get-field f_aboutBeginWidth this))) (JR.i32 (* 2 (get-field f_charHeight this))) (get-field f_anchor this))
-        (set! _infoSize (vector-length (get-field f_info this)))
+        (set! _infoSize (JR.length (get-field f_info this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _infoSize)
                 (let/ec jcontinue
             (send _graphics jm_drawString_4 (vector-ref (get-field f_info this) _index) (JR.i32 (- _halfWidth (vector-ref (get-field f_infoBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ 4 _index)) (get-field f_charHeight this))) (get-field f_anchor this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (vector-length (get-field f_developers this)))
+        (set! _size (JR.length (get-field f_developers this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -87,8 +89,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AboutPaintable.jclassValue) AboutPaintable%)
 
-(define (AboutPaintable.jnew_2 _info _developers)
-  (define this (new AboutPaintable% [jclass "AboutPaintable"]))
+(define (AboutPaintable.jinit_2 this _info _developers)
+  (Paintable.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_ABOUT this (get-field f_ABOUT (CanvasStrings.jm_getInstance_0)))
     
@@ -103,9 +105,12 @@
     (let ()
       (let/ec jreturn
         (set-field! f_info this _info)
-        (set-field! f_infoBeginWidth this (JR.newArray 0 (vector-length (get-field f_info this))))
+        (set-field! f_infoBeginWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_info this))))
         (set-field! f_developers this _developers)
-        (set-field! f_developersBeginWidth this (JR.newArray 0 (vector-length (get-field f_developers this))))))
+        (set-field! f_developersBeginWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_developers this)))))))
+(define (AboutPaintable.jnew_2 _info _developers)
+  (define this (new AboutPaintable% [jclass "AboutPaintable"]))
+  (AboutPaintable.jinit_2 this _info _developers)
   this)
 
 (define (AboutPaintable.jm_getInstance_2 _info _developers)

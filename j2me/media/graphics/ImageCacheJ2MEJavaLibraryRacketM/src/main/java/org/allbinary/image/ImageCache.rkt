@@ -29,6 +29,7 @@
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/system/Memory.rkt" (Memory.jm_getInfo_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageCacheBase.rkt"))
 
 (define ImageCache%
   (class ImageCacheBase%
@@ -43,7 +44,7 @@
       (let/ec jreturn
         (set! _gdResources (GDResources.jm_getInstance_0))
         (set! _resourceStringArray (get-field f_resourceStringArray _gdResources))
-        (set! _size (vector-length _resourceStringArray))
+        (set! _size (JR.length _resourceStringArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -68,7 +69,7 @@
                 (set-field! f_volume this 0)))
             (set! _image (send this jm_createImage_3 _caller _width _height))
             (set! _widths (get-field f_widths this))
-            (when (> (get-field f_nextIndex this) (JR.i32 (- (vector-length _widths) 1)))
+            (when (> (get-field f_nextIndex this) (JR.i32 (- (JR.length _widths) 1)))
                 (begin
                 (when (= _foundIndex (JR.i32 (- 1)))
                     (begin
@@ -126,12 +127,15 @@
   ImageCache.jcell_NULL_IMAGE_CACHE)
 (define (ImageCache.jsetstatic_NULL_IMAGE_CACHE value) (set! ImageCache.jcell_NULL_IMAGE_CACHE value))
 
-(define (ImageCache.jnew_0)
-  (define this (new ImageCache% [jclass "ImageCache"]))
+(define (ImageCache.jinit_0 this)
+  (ImageCacheBase.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ImageCache.jnew_0)
+  (define this (new ImageCache% [jclass "ImageCache"]))
+  (ImageCache.jinit_0 this)
   this)
 
 

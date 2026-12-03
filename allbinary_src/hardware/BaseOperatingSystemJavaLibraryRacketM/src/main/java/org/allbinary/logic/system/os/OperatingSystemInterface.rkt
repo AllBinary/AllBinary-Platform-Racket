@@ -43,8 +43,11 @@
       (raise (JR.newException "AbstractMethodError" "toString")))))
 (define (OperatingSystemInterface.jclassValue) OperatingSystemInterface%)
 
+(define (OperatingSystemInterface.jinit_0 this)
+  (void))
 (define (OperatingSystemInterface.jnew_0)
   (define this (new OperatingSystemInterface% [jclass "OperatingSystemInterface"]))
+  (OperatingSystemInterface.jinit_0 this)
   this)
 
 

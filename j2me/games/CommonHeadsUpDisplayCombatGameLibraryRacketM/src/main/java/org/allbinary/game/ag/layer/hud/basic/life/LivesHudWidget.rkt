@@ -20,6 +20,8 @@
   "../../../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt")
 (lazy-require ["../../../../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
 (define LivesHudWidget%
   (class BasicHud%
@@ -66,8 +68,8 @@
         (jreturn (get-field f_lifeInterface this)))))))
 (define (LivesHudWidget.jclassValue) LivesHudWidget%)
 
-(define (LivesHudWidget.jnew_4 _animationInterface _lifeInterface _location _direction)
-  (define this (new LivesHudWidget% [jclass "LivesHudWidget"]))
+(define (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
+  (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     
     
@@ -76,10 +78,13 @@
         (void)
         (set-field! f_lifeInterface this _lifeInterface)
         (set! _size (send (send this jm_getLifeInterface_0) jm_getMaxlives_0))
-        (set-field! f_xArray this (JR.newArray 0 _size))
+        (set-field! f_xArray this (JR.newTypedArray #\I 0 _size))
         (set-field! f_animationInterface this _animationInterface)
         (set-field! f_updateMaxWidth this (JR.i32 (* (send (get-field f_lifeInterface this) jm_getMaxlives_0) 16)))
-        (set-field! f_updateMaxHeight this 16)))
+        (set-field! f_updateMaxHeight this 16))))
+(define (LivesHudWidget.jnew_4 _animationInterface _lifeInterface _location _direction)
+  (define this (new LivesHudWidget% [jclass "LivesHudWidget"]))
+  (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
   this)
 
 

@@ -78,8 +78,7 @@
   BasicColorFactory.jcell_instance)
 (define (BasicColorFactory.jsetstatic_instance value) (set! BasicColorFactory.jcell_instance value))
 
-(define (BasicColorFactory.jnew_0)
-  (define this (new BasicColorFactory% [jclass "BasicColorFactory"]))
+(define (BasicColorFactory.jinit_0 this)
     (set-field! f_NULL_COLOR this (send this jm_createInstanceARGB_5 255 255 255 255 "null color"))
     (set-field! f_TAN this (send this jm_createInstance_1 #xE9D8B5))
     (set-field! f_SKIN_PINK this (send this jm_createInstance_1 #xFDCECE))
@@ -109,6 +108,10 @@
     (set-field! f_TRANSPARENT_RED this (send this jm_createInstanceAN_3 #x52000000 #xFF0000 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
     (set-field! f_CLEAR_COLOR this (get-field f_BLACK this))
     (set-field! f_BORDER_COLOR this (get-field f_WHITE this))
+  (void))
+(define (BasicColorFactory.jnew_0)
+  (define this (new BasicColorFactory% [jclass "BasicColorFactory"]))
+  (BasicColorFactory.jinit_0 this)
   this)
 
 (define (BasicColorFactory.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define MultipleScrollSelectionFormRectPaintable%
   (class Paintable%
@@ -29,12 +30,15 @@
         (send (get-field f_multipleScrollSelectionForm this) jm_fillRect_1 _graphics))))))
 (define (MultipleScrollSelectionFormRectPaintable.jclassValue) MultipleScrollSelectionFormRectPaintable%)
 
-(define (MultipleScrollSelectionFormRectPaintable.jnew_1 _multipleScrollSelectionForm)
-  (define this (new MultipleScrollSelectionFormRectPaintable% [jclass "MultipleScrollSelectionFormRectPaintable"]))
+(define (MultipleScrollSelectionFormRectPaintable.jinit_1 this _multipleScrollSelectionForm)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm)))
+        (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
+(define (MultipleScrollSelectionFormRectPaintable.jnew_1 _multipleScrollSelectionForm)
+  (define this (new MultipleScrollSelectionFormRectPaintable% [jclass "MultipleScrollSelectionFormRectPaintable"]))
+  (MultipleScrollSelectionFormRectPaintable.jinit_1 this _multipleScrollSelectionForm)
   this)
 
 

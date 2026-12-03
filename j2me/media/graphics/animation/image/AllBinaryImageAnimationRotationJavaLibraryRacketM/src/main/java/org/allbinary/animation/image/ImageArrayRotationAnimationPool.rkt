@@ -19,6 +19,7 @@
   "../../../../org/allbinary/logic/util/cache/BasicArrayListResetablePool.rkt")
 (lazy-require ["./ImageArrayRotationAnimationCacheableInterfaceFactory.rkt" (ImageArrayRotationAnimationCacheableInterfaceFactory.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/cache/BasicArrayListResetablePool.rkt"))
 
 (define ImageArrayRotationAnimationPool%
   (class BasicArrayListResetablePool%
@@ -39,11 +40,14 @@
   ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL)
 (define (ImageArrayRotationAnimationPool.jsetstatic_IMAGE_ROTATION_ANIMATION_POOL value) (set! ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL value))
 
-(define (ImageArrayRotationAnimationPool.jnew_1 _cacheableInterfaceFactoryInterface)
-  (define this (new ImageArrayRotationAnimationPool% [jclass "ImageArrayRotationAnimationPool"]))
+(define (ImageArrayRotationAnimationPool.jinit_1 this _cacheableInterfaceFactoryInterface)
+  (BasicArrayListResetablePool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ImageArrayRotationAnimationPool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (define this (new ImageArrayRotationAnimationPool% [jclass "ImageArrayRotationAnimationPool"]))
+  (ImageArrayRotationAnimationPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)
 
 (define (ImageArrayRotationAnimationPool.jm_getInstance_0)

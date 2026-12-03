@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
 (define TestInputInterface%
   (class JObject%
@@ -36,8 +37,11 @@
       (raise (JR.newException "AbstractMethodError" "strafeRight")))))
 (define (TestInputInterface.jclassValue) TestInputInterface%)
 
+(define (TestInputInterface.jinit_0 this)
+  (void))
 (define (TestInputInterface.jnew_0)
   (define this (new TestInputInterface% [jclass "TestInputInterface"]))
+  (TestInputInterface.jinit_0 this)
   this)
 
 

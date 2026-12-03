@@ -25,14 +25,16 @@
 
 (define MineVectorData.jcell_points 'jnone)
 (define (MineVectorData.jstatic_points)
-  (when (eq? MineVectorData.jcell_points 'jnone) (set! MineVectorData.jcell_points (vector (vector (vector 10 5) (vector 2 6) (vector 1000 1000) (vector 2 2) (vector 10 9) (vector 1000 1000) (vector 10 2) (vector 2 9) (vector 1000 1000) (vector 2 5) (vector 10 6) (vector 1000 1000) (vector 7 9) (vector 5 2) (vector 1000 1000) (vector 7 2) (vector 5 9) (vector 1000 1000)))))
+  (when (eq? MineVectorData.jcell_points 'jnone) (set! MineVectorData.jcell_points (vector (vector (JR.typedArray #\I (vector 10 5)) (JR.typedArray #\I (vector 2 6)) (JR.typedArray #\I (vector 1000 1000)) (JR.typedArray #\I (vector 2 2)) (JR.typedArray #\I (vector 10 9)) (JR.typedArray #\I (vector 1000 1000)) (JR.typedArray #\I (vector 10 2)) (JR.typedArray #\I (vector 2 9)) (JR.typedArray #\I (vector 1000 1000)) (JR.typedArray #\I (vector 2 5)) (JR.typedArray #\I (vector 10 6)) (JR.typedArray #\I (vector 1000 1000)) (JR.typedArray #\I (vector 7 9)) (JR.typedArray #\I (vector 5 2)) (JR.typedArray #\I (vector 1000 1000)) (JR.typedArray #\I (vector 7 2)) (JR.typedArray #\I (vector 5 9)) (JR.typedArray #\I (vector 1000 1000))))))
   MineVectorData.jcell_points)
 (define (MineVectorData.jsetstatic_points value) (set! MineVectorData.jcell_points value))
 
+(define (MineVectorData.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (MineVectorData.jnew_0)
   (define this (new MineVectorData% [jclass "MineVectorData"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (MineVectorData.jinit_0 this)
   this)
 
 

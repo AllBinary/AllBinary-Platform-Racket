@@ -23,10 +23,12 @@
     (super-new)))
 (define (ShakeEvent.jclassValue) ShakeEvent%)
 
+(define (ShakeEvent.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ShakeEvent.jnew_0)
   (define this (new ShakeEvent% [jclass "ShakeEvent"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ShakeEvent.jinit_0 this)
   this)
 
 

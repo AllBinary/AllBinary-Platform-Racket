@@ -45,8 +45,7 @@
   GameInputStrings.jcell_instance)
 (define (GameInputStrings.jsetstatic_instance value) (set! GameInputStrings.jcell_instance value))
 
-(define (GameInputStrings.jnew_0)
-  (define this (new GameInputStrings% [jclass "GameInputStrings"]))
+(define (GameInputStrings.jinit_0 this)
     (set-field! f_PROCESS_INPUT this "processInput")
     (set-field! f_KEY_PRESSED this "keyPressed")
     (set-field! f_KEY_RELEASED this "keyReleased")
@@ -63,6 +62,10 @@
     (set-field! f_UDPATE_CURRENT_TOUCH_INPUT_FACTORY this "updateCurrentTouchInputFactory")
     (set-field! f_ENABLE_PLAYER_GAME_INPUTS this "Enabling PlayerGameInputs: ")
     (set-field! f_ENABLE_PLAYER_GAME_INPUT this "Enabling PlayerGameInput: ")
+  (void))
+(define (GameInputStrings.jnew_0)
+  (define this (new GameInputStrings% [jclass "GameInputStrings"]))
+  (GameInputStrings.jinit_0 this)
   this)
 
 (define (GameInputStrings.jm_getInstance_0)

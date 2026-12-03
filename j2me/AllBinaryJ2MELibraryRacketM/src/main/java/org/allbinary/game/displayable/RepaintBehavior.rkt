@@ -51,10 +51,13 @@
   RepaintBehavior.jcell_instance)
 (define (RepaintBehavior.jsetstatic_instance value) (set! RepaintBehavior.jcell_instance value))
 
-(define (RepaintBehavior.jnew_0)
-  (define this (new RepaintBehavior% [jclass "RepaintBehavior"]))
+(define (RepaintBehavior.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_NAME this "RepaintBehavior")
+  (void))
+(define (RepaintBehavior.jnew_0)
+  (define this (new RepaintBehavior% [jclass "RepaintBehavior"]))
+  (RepaintBehavior.jinit_0 this)
   this)
 
 (define (RepaintBehavior.jm_getInstance_0)

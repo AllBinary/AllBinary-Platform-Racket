@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
 ;Use 8hz16bitmono for most J2ME
 (define FireworksSound%
@@ -31,11 +32,14 @@
   FireworksSound.jcell_soundInterface)
 (define (FireworksSound.jsetstatic_soundInterface value) (set! FireworksSound.jcell_soundInterface value))
 
-(define (FireworksSound.jnew_0)
-  (define this (new FireworksSound% [jclass "FireworksSound"]))
+(define (FireworksSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/fireworks.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (FireworksSound.jnew_0)
+  (define this (new FireworksSound% [jclass "FireworksSound"]))
+  (FireworksSound.jinit_0 this)
   this)
 
 (define (FireworksSound.jm_getInstance_0)

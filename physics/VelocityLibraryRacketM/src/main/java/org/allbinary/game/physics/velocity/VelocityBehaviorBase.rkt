@@ -32,8 +32,11 @@
       (let/ec jreturn (void))))))
 (define (VelocityBehaviorBase.jclassValue) VelocityBehaviorBase%)
 
+(define (VelocityBehaviorBase.jinit_0 this)
+  (void))
 (define (VelocityBehaviorBase.jnew_0)
   (define this (new VelocityBehaviorBase% [jclass "VelocityBehaviorBase"]))
+  (VelocityBehaviorBase.jinit_0 this)
   this)
 
 

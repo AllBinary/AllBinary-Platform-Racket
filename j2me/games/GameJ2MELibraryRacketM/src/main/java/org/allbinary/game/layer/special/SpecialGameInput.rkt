@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./SpecialGameInputInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SpecialGameInputInterface.rkt"))
 
 (define SpecialGameInput%
   (class JObject%
@@ -66,8 +67,11 @@
       (let/ec jreturn (void))))))
 (define (SpecialGameInput.jclassValue) SpecialGameInput%)
 
+(define (SpecialGameInput.jinit_0 this)
+  (void))
 (define (SpecialGameInput.jnew_0)
   (define this (new SpecialGameInput% [jclass "SpecialGameInput"]))
+  (SpecialGameInput.jinit_0 this)
   this)
 
 

@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "getDisplayable")))))
 (define (MidletCompositeInterface.jclassValue) MidletCompositeInterface%)
 
+(define (MidletCompositeInterface.jinit_0 this)
+  (void))
 (define (MidletCompositeInterface.jnew_0)
   (define this (new MidletCompositeInterface% [jclass "MidletCompositeInterface"]))
+  (MidletCompositeInterface.jinit_0 this)
   this)
 
 

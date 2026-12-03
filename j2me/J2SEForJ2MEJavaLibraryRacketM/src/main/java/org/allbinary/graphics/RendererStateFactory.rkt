@@ -47,10 +47,13 @@
   RendererStateFactory.jcell_instance)
 (define (RendererStateFactory.jsetstatic_instance value) (set! RendererStateFactory.jcell_instance value))
 
-(define (RendererStateFactory.jnew_0)
-  (define this (new RendererStateFactory% [jclass "RendererStateFactory"]))
+(define (RendererStateFactory.jinit_0 this)
     (set-field! f_loaded this #f)
     (set-field! f_surfaceChanged this #f)
+  (void))
+(define (RendererStateFactory.jnew_0)
+  (define this (new RendererStateFactory% [jclass "RendererStateFactory"]))
+  (RendererStateFactory.jinit_0 this)
   this)
 
 (define (RendererStateFactory.jm_getInstance_0)

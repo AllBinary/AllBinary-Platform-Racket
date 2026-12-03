@@ -53,8 +53,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (SoftwareInformation.jclassValue) SoftwareInformation%)
 
-(define (SoftwareInformation.jnew_3 _name _version _shortName)
-  (define this (new SoftwareInformation% [jclass "SoftwareInformation"]))
+(define (SoftwareInformation.jinit_3 this _name _version _shortName)
     
     
     
@@ -62,7 +61,10 @@
       (let/ec jreturn
         (set-field! f_name this _name)
         (set-field! f_version this _version)
-        (set-field! f_shortName this (send (send (send (StringMaker.jnew_0) jm_append_1 _shortName) jm_append_1 (KotlinUtil.jm_getShortName_0)) jm_toString_0))))
+        (set-field! f_shortName this (send (send (send (StringMaker.jnew_0) jm_append_1 _shortName) jm_append_1 (KotlinUtil.jm_getShortName_0)) jm_toString_0)))))
+(define (SoftwareInformation.jnew_3 _name _version _shortName)
+  (define this (new SoftwareInformation% [jclass "SoftwareInformation"]))
+  (SoftwareInformation.jinit_3 this _name _version _shortName)
   this)
 
 

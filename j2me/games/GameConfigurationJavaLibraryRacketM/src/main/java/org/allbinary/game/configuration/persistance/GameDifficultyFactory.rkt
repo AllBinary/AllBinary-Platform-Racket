@@ -38,9 +38,12 @@
   GameDifficultyFactory.jcell_instance)
 (define (GameDifficultyFactory.jsetstatic_instance value) (set! GameDifficultyFactory.jcell_instance value))
 
+(define (GameDifficultyFactory.jinit_0 this)
+    (set-field! f_level this 0)
+  (void))
 (define (GameDifficultyFactory.jnew_0)
   (define this (new GameDifficultyFactory% [jclass "GameDifficultyFactory"]))
-    (set-field! f_level this 0)
+  (GameDifficultyFactory.jinit_0 this)
   this)
 
 (define (GameDifficultyFactory.jm_getInstance_0)

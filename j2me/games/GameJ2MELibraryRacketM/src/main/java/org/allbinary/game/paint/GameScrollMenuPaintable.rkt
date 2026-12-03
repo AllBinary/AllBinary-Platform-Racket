@@ -20,6 +20,8 @@
   "./BasicGameDemoPaintable.rkt")
 (lazy-require ["../../../../org/allbinary/graphics/color/ColorChangeEventHandler.rkt" (ColorChangeEventHandler.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicGameDemoPaintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorChangeListener.rkt"))
 
 (define GameScrollMenuPaintable%
   (class BasicGameDemoPaintable%
@@ -53,13 +55,16 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (GameScrollMenuPaintable.jclassValue) GameScrollMenuPaintable%)
 
-(define (GameScrollMenuPaintable.jnew_4 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
-  (define this (new GameScrollMenuPaintable% [jclass "GameScrollMenuPaintable"]))
+(define (GameScrollMenuPaintable.jinit_4 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
+  (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
     (let ()
       (let/ec jreturn
         (void)
         (send this jm_setColor_1 _basicColor)
-        (send (ColorChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)))
+        (send (ColorChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
+(define (GameScrollMenuPaintable.jnew_4 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
+  (define this (new GameScrollMenuPaintable% [jclass "GameScrollMenuPaintable"]))
+  (GameScrollMenuPaintable.jinit_4 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
   this)
 
 

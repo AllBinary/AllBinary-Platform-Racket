@@ -26,11 +26,14 @@
     (field [f_iteration2 0])))
 (define (MultipassState.jclassValue) MultipassState%)
 
+(define (MultipassState.jinit_0 this)
+    
+    
+    
+  (void))
 (define (MultipassState.jnew_0)
   (define this (new MultipassState% [jclass "MultipassState"]))
-    
-    
-    
+  (MultipassState.jinit_0 this)
   this)
 
 

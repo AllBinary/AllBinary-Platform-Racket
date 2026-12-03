@@ -81,8 +81,7 @@
   CommonStrings.jcell_instance)
 (define (CommonStrings.jsetstatic_instance value) (set! CommonStrings.jcell_instance value))
 
-(define (CommonStrings.jnew_0)
-  (define this (new CommonStrings% [jclass "CommonStrings"]))
+(define (CommonStrings.jinit_0 this)
     (set-field! f_EMPTY this "Empty")
     (set-field! f_CREATE_IMAGE this "createImage")
     (set-field! f_PLEASE_WAIT this "Please Wait")
@@ -135,6 +134,10 @@
     (set-field! f_ADD_LISTENER this "addListener")
     (set-field! f_REMOVE_LISTENER this "removeListener")
     (set-field! f_SIZE this "size")
+  (void))
+(define (CommonStrings.jnew_0)
+  (define this (new CommonStrings% [jclass "CommonStrings"]))
+  (CommonStrings.jinit_0 this)
   this)
 
 (define (CommonStrings.jm_getInstance_0)

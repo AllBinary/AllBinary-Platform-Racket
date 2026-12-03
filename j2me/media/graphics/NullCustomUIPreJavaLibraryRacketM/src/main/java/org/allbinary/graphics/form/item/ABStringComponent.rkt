@@ -29,10 +29,12 @@
   ABStringComponent.jcell_NULL_STRING_COMPONENT)
 (define (ABStringComponent.jsetstatic_NULL_STRING_COMPONENT value) (set! ABStringComponent.jcell_NULL_STRING_COMPONENT value))
 
+(define (ABStringComponent.jinit_2 this _backgroundBasicColor _foregroundBasicColor)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ABStringComponent.jnew_2 _backgroundBasicColor _foregroundBasicColor)
   (define this (new ABStringComponent% [jclass "ABStringComponent"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ABStringComponent.jinit_2 this _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

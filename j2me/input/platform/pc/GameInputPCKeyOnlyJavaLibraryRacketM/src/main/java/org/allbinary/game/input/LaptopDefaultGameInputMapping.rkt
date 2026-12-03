@@ -21,14 +21,15 @@
 (lazy-require ["./PCKeyFactory.rkt" (PCKeyFactory.jm_getInstance_0)])
 (lazy-require ["./GameKeyFactory.rkt" (GameKeyFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/input/mapping/PersistentInputMapping.rkt"))
 
 (define LaptopDefaultGameInputMapping%
   (class PersistentInputMapping%
     (super-new)))
 (define (LaptopDefaultGameInputMapping.jclassValue) LaptopDefaultGameInputMapping%)
 
-(define (LaptopDefaultGameInputMapping.jnew_0)
-  (define this (new LaptopDefaultGameInputMapping% [jclass "LaptopDefaultGameInputMapping"]))
+(define (LaptopDefaultGameInputMapping.jinit_0 this)
+  (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_pcKeyFactory JR.null][_gameKeyFactory JR.null])
       (let/ec jreturn
         (void)
@@ -81,7 +82,10 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_STAR _gameKeyFactory) (get-field f_ESCAPE _pcKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_STAR _gameKeyFactory) (get-field f_STAR _pcKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_LEVEL_DOWN _gameKeyFactory) (get-field f_COMMA _pcKeyFactory))
-        (send _inputToGameKeyMapping jm_add_2 (get-field f_LEVEL_UP _gameKeyFactory) (get-field f_PERIOD _pcKeyFactory))))
+        (send _inputToGameKeyMapping jm_add_2 (get-field f_LEVEL_UP _gameKeyFactory) (get-field f_PERIOD _pcKeyFactory)))))
+(define (LaptopDefaultGameInputMapping.jnew_0)
+  (define this (new LaptopDefaultGameInputMapping% [jclass "LaptopDefaultGameInputMapping"]))
+  (LaptopDefaultGameInputMapping.jinit_0 this)
   this)
 
 

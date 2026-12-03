@@ -139,6 +139,15 @@
 (lazy-require ["./FormInputProcessor.rkt" (FormInputProcessor.jnew_1)])
 (lazy-require ["./SaveHighScoreRunnable.rkt" (SaveHighScoreRunnable.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/RunnableCanvas.rkt"))
+(provide (all-from-out "./AllBinaryGameCanvasInterface.rkt"))
+(provide (all-from-out "./GameCanvasRunnableInterface.rkt"))
+(provide (all-from-out "./MenuListener.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/IntermissionCompositeInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/IntermissionEnableListenerInterface.rkt"))
+(provide (all-from-out "./PopupMenuInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventListener.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define AllBinaryGameCanvas%
   (class RunnableCanvas%
@@ -343,7 +352,7 @@
         (set! _gameLimitedCommandTextItemArrayFactory (GameLimitedCommandTextItemArrayFactory.jm_getInstance_0))
         (set! _commandTextItemArrayFactory (send _gameLimitedCommandTextItemArrayFactory jm_getCommandTextItemArrayFactory_0))
         (set! _items (send _commandTextItemArrayFactory jm_getInstance_3 (send this jm_getCommandStack_0) (send (get-field f_gameLayerManager this) jm_getBackgroundBasicColor_0) (send (get-field f_gameLayerManager this) jm_getForegroundBasicColor_0)))
-        (set! _size (vector-length _items))
+        (set! _size (JR.length _items))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -1356,8 +1365,8 @@
   AllBinaryGameCanvas.jcell_TYPE)
 (define (AllBinaryGameCanvas.jsetstatic_TYPE value) (set! AllBinaryGameCanvas.jcell_TYPE value))
 
-(define (AllBinaryGameCanvas.jnew_5 _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
-  (define this (new AllBinaryGameCanvas% [jclass "AllBinaryGameCanvas"]))
+(define (AllBinaryGameCanvas.jinit_5 this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (RunnableCanvas.jinit_3 this _commandListener (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)) #t)
     (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     (set-field! f_touchFeatureFactory this (TouchFeatureFactory.jm_getInstance_0))
@@ -1454,7 +1463,10 @@
         (send this jm_initPopupMenu_0)
         (send this jm_initMenu_0)
         (send this jm_initSpecialPaint_0)
-        (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)))
+        (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
+(define (AllBinaryGameCanvas.jnew_5 _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (define this (new AllBinaryGameCanvas% [jclass "AllBinaryGameCanvas"]))
+  (AllBinaryGameCanvas.jinit_5 this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   this)
 
 

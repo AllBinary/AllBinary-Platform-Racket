@@ -20,6 +20,7 @@
 (lazy-require ["./CollidableInterfaceLayerManager.rkt" (CollidableInterfaceLayerManager.jnew_0)])
 (lazy-require ["./AllBinaryCollisionManager.rkt" (AllBinaryCollisionManager.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/LayerProcessor.rkt"))
 
 (define CollidableInterfaceLayerProcessor%
   (class LayerProcessor%
@@ -41,11 +42,14 @@
             (jreturn #f))))))))
 (define (CollidableInterfaceLayerProcessor.jclassValue) CollidableInterfaceLayerProcessor%)
 
-(define (CollidableInterfaceLayerProcessor.jnew_0)
-  (define this (new CollidableInterfaceLayerProcessor% [jclass "CollidableInterfaceLayerProcessor"]))
+(define (CollidableInterfaceLayerProcessor.jinit_0 this)
+  (LayerProcessor.jinit_1 this (CollidableInterfaceLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CollidableInterfaceLayerProcessor.jnew_0)
+  (define this (new CollidableInterfaceLayerProcessor% [jclass "CollidableInterfaceLayerProcessor"]))
+  (CollidableInterfaceLayerProcessor.jinit_0 this)
   this)
 
 

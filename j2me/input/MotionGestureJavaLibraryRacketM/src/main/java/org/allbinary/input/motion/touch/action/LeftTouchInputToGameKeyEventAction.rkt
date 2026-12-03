@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define LeftTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   LeftTouchInputToGameKeyEventAction.jcell_instance)
 (define (LeftTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! LeftTouchInputToGameKeyEventAction.jcell_instance value))
 
-(define (LeftTouchInputToGameKeyEventAction.jnew_0)
-  (define this (new LeftTouchInputToGameKeyEventAction% [jclass "LeftTouchInputToGameKeyEventAction"]))
+(define (LeftTouchInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (LeftTouchInputToGameKeyEventAction.jnew_0)
+  (define this (new LeftTouchInputToGameKeyEventAction% [jclass "LeftTouchInputToGameKeyEventAction"]))
+  (LeftTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (LeftTouchInputToGameKeyEventAction.jm_getInstance_0)

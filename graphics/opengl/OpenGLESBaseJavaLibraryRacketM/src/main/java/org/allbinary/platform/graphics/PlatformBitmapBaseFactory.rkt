@@ -34,8 +34,11 @@
   PlatformBitmapBaseFactory.jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY)
 (define (PlatformBitmapBaseFactory.jsetstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY value) (set! PlatformBitmapBaseFactory.jcell_NULL_PLATFORM_BITMAP_BASE_FACTORY value))
 
+(define (PlatformBitmapBaseFactory.jinit_0 this)
+  (void))
 (define (PlatformBitmapBaseFactory.jnew_0)
   (define this (new PlatformBitmapBaseFactory% [jclass "PlatformBitmapBaseFactory"]))
+  (PlatformBitmapBaseFactory.jinit_0 this)
   this)
 
 

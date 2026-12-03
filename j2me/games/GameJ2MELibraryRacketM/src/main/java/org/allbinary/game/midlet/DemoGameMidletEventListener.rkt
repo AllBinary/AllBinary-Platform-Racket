@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define DemoGameMidletEventListener%
   (class JObject%
@@ -30,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "onDemoGameMidletEvent")))))
 (define (DemoGameMidletEventListener.jclassValue) DemoGameMidletEventListener%)
 
+(define (DemoGameMidletEventListener.jinit_0 this)
+  (void))
 (define (DemoGameMidletEventListener.jnew_0)
   (define this (new DemoGameMidletEventListener% [jclass "DemoGameMidletEventListener"]))
+  (DemoGameMidletEventListener.jinit_0 this)
   this)
 
 

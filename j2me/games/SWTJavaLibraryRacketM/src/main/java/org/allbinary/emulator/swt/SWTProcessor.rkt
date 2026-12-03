@@ -36,11 +36,13 @@
   SWTProcessor.jcell_instance)
 (define (SWTProcessor.jsetstatic_instance value) (set! SWTProcessor.jcell_instance value))
 
-(define (SWTProcessor.jnew_0)
-  (define this (new SWTProcessor% [jclass "SWTProcessor"]))
+(define (SWTProcessor.jinit_0 this)
     (set-field! f_runnable this (NullRunnable.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (SWTProcessor.jnew_0)
+  (define this (new SWTProcessor% [jclass "SWTProcessor"]))
+  (SWTProcessor.jinit_0 this)
   this)
 
 (define (SWTProcessor.jm_getInstance_0)

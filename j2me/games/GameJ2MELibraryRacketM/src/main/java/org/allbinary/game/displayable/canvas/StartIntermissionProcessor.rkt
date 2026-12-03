@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define StartIntermissionProcessor%
   (class Processor%
@@ -37,15 +38,18 @@
             (JR.className (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0)))))))))
 (define (StartIntermissionProcessor.jclassValue) StartIntermissionProcessor%)
 
-(define (StartIntermissionProcessor.jnew_1 _gameCanvas)
-  (define this (new StartIntermissionProcessor% [jclass "StartIntermissionProcessor"]))
+(define (StartIntermissionProcessor.jinit_1 this _gameCanvas)
+  (Processor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (set-field! f_WAIT this 5000)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (StartIntermissionProcessor.jnew_1 _gameCanvas)
+  (define this (new StartIntermissionProcessor% [jclass "StartIntermissionProcessor"]))
+  (StartIntermissionProcessor.jinit_1 this _gameCanvas)
   this)
 
 

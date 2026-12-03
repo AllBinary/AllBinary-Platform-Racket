@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (lazy-require ["./NullIntermissionEnableListener.rkt" (NullIntermissionEnableListener.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./IntermissionInterface.rkt"))
 
 (define Intermission%
   (class JObject%
@@ -49,13 +50,15 @@
         (jreturn (get-field f_enabled this)))))))
 (define (Intermission.jclassValue) Intermission%)
 
-(define (Intermission.jnew_0)
-  (define this (new Intermission% [jclass "Intermission"]))
+(define (Intermission.jinit_0 this)
     
     (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 0))
     (set-field! f_intermissionEnableListener this (NullIntermissionEnableListener.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (Intermission.jnew_0)
+  (define this (new Intermission% [jclass "Intermission"]))
+  (Intermission.jinit_0 this)
   this)
 
 

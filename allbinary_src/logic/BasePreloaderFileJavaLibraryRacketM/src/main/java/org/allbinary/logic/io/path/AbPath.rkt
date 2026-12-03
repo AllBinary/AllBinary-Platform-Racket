@@ -130,8 +130,7 @@
   AbPath.jcell_NETWORK_SEP)
 (define (AbPath.jsetstatic_NETWORK_SEP value) (set! AbPath.jcell_NETWORK_SEP value))
 
-(define (AbPath.jnew_2 _aPath _name)
-  (define this (new AbPath% [jclass "AbPath"]))
+(define (AbPath.jinit_2 this _aPath _name)
     (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
     (set-field! f_abPathData this (AbPathData.jm_getInstance_0))
     (set-field! f_abPathUtil this (PathUtil.jm_getInstance_0))
@@ -153,7 +152,10 @@
             (send this jm_init_0)
             (when (not (send _stringValidationUtil jm_isEmpty_1 _name))
                 (begin
-                (set-field! f_nameP this _name)))))))
+                (set-field! f_nameP this _name))))))))
+(define (AbPath.jnew_2 _aPath _name)
+  (define this (new AbPath% [jclass "AbPath"]))
+  (AbPath.jinit_2 this _aPath _name)
   this)
 
 (define (AbPath.jm_createAbPath_0)

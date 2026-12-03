@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./EventListenerInterface.rkt"))
 
 (define NullEventListener%
   (class JObject%
@@ -33,8 +34,11 @@
   NullEventListener.jcell_NULL_EVENT_LISTENER)
 (define (NullEventListener.jsetstatic_NULL_EVENT_LISTENER value) (set! NullEventListener.jcell_NULL_EVENT_LISTENER value))
 
+(define (NullEventListener.jinit_0 this)
+  (void))
 (define (NullEventListener.jnew_0)
   (define this (new NullEventListener% [jclass "NullEventListener"]))
+  (NullEventListener.jinit_0 this)
   this)
 
 

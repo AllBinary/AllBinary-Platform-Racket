@@ -19,6 +19,7 @@
   "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt")
 (lazy-require ["./PointsLayer.rkt" (PointsLayer.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt"))
 
 (define PointsLayerFactory%
   (class JObject%
@@ -30,12 +31,14 @@
         (jreturn (PointsLayer.jnew_1 (get-field f_points this))))))))
 (define (PointsLayerFactory.jclassValue) PointsLayerFactory%)
 
-(define (PointsLayerFactory.jnew_1 _points)
-  (define this (new PointsLayerFactory% [jclass "PointsLayerFactory"]))
+(define (PointsLayerFactory.jinit_1 this _points)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points)))
+        (set-field! f_points this _points))))
+(define (PointsLayerFactory.jnew_1 _points)
+  (define this (new PointsLayerFactory% [jclass "PointsLayerFactory"]))
+  (PointsLayerFactory.jinit_1 this _points)
   this)
 
 

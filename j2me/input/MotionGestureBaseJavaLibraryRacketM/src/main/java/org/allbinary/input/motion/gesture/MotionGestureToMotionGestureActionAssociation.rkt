@@ -57,14 +57,16 @@
         (jreturn #t))))))
 (define (MotionGestureToMotionGestureActionAssociation.jclassValue) MotionGestureToMotionGestureActionAssociation%)
 
-(define (MotionGestureToMotionGestureActionAssociation.jnew_2 _list _commandAction)
-  (define this (new MotionGestureToMotionGestureActionAssociation% [jclass "MotionGestureToMotionGestureActionAssociation"]))
+(define (MotionGestureToMotionGestureActionAssociation.jinit_2 this _list _commandAction)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_list this _list)
-        (set-field! f_motionGestureAction this _commandAction)))
+        (set-field! f_motionGestureAction this _commandAction))))
+(define (MotionGestureToMotionGestureActionAssociation.jnew_2 _list _commandAction)
+  (define this (new MotionGestureToMotionGestureActionAssociation% [jclass "MotionGestureToMotionGestureActionAssociation"]))
+  (MotionGestureToMotionGestureActionAssociation.jinit_2 this _list _commandAction)
   this)
 
 

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./FeaturedResourceFactory.rkt"))
 
 (define FeaturedResourceRelativeRelationshipFactory%
   (class FeaturedResourceFactory%
@@ -68,11 +69,14 @@
   FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE)
 (define (FeaturedResourceRelativeRelationshipFactory.jsetstatic_INSTANCE value) (set! FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE value))
 
-(define (FeaturedResourceRelativeRelationshipFactory.jnew_0)
-  (define this (new FeaturedResourceRelativeRelationshipFactory% [jclass "FeaturedResourceRelativeRelationshipFactory"]))
+(define (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
+  (FeaturedResourceFactory.jinit_0 this)
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (FeaturedResourceRelativeRelationshipFactory.jnew_0)
+  (define this (new FeaturedResourceRelativeRelationshipFactory% [jclass "FeaturedResourceRelativeRelationshipFactory"]))
+  (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
   this)
 
 (define (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0)

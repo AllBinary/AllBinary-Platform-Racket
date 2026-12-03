@@ -25,10 +25,12 @@
     (super-new)))
 (define (PreLogUtil.jclassValue) PreLogUtil%)
 
+(define (PreLogUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (PreLogUtil.jnew_0)
   (define this (new PreLogUtil% [jclass "PreLogUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (PreLogUtil.jinit_0 this)
   this)
 
 (define (PreLogUtil.jm_put_3 _specialMessage _anyType _functionName)

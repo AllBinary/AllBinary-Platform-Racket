@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./CacheableInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CacheableInterfaceFactoryInterface.rkt"))
 
 (define NoCacheableFactory%
   (class JObject%
@@ -28,10 +29,12 @@
         (raise (JR.newException "Exception" "This Factory Does Not")))))))
 (define (NoCacheableFactory.jclassValue) NoCacheableFactory%)
 
+(define (NoCacheableFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NoCacheableFactory.jnew_0)
   (define this (new NoCacheableFactory% [jclass "NoCacheableFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NoCacheableFactory.jinit_0 this)
   this)
 
 

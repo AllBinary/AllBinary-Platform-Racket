@@ -18,17 +18,21 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define AnalogControllerConfigurationEvent%
   (class AllBinaryEventObject%
     (super-new)))
 (define (AnalogControllerConfigurationEvent.jclassValue) AnalogControllerConfigurationEvent%)
 
-(define (AnalogControllerConfigurationEvent.jnew_1 _anyType)
-  (define this (new AnalogControllerConfigurationEvent% [jclass "AnalogControllerConfigurationEvent"]))
+(define (AnalogControllerConfigurationEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AnalogControllerConfigurationEvent.jnew_1 _anyType)
+  (define this (new AnalogControllerConfigurationEvent% [jclass "AnalogControllerConfigurationEvent"]))
+  (AnalogControllerConfigurationEvent.jinit_1 this _anyType)
   this)
 
 

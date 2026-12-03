@@ -55,12 +55,14 @@
   MirrorMotionGestureEventUtil.jcell_instance)
 (define (MirrorMotionGestureEventUtil.jsetstatic_instance value) (set! MirrorMotionGestureEventUtil.jcell_instance value))
 
-(define (MirrorMotionGestureEventUtil.jnew_0)
-  (define this (new MirrorMotionGestureEventUtil% [jclass "MirrorMotionGestureEventUtil"]))
+(define (MirrorMotionGestureEventUtil.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_motionEventCircularPool this (MotionEventCircularPool.jm_createPool_1 (Integer.jstatic_MAX_VALUE)))))
+        (set-field! f_motionEventCircularPool this (MotionEventCircularPool.jm_createPool_1 (Integer.jstatic_MAX_VALUE))))))
+(define (MirrorMotionGestureEventUtil.jnew_0)
+  (define this (new MirrorMotionGestureEventUtil% [jclass "MirrorMotionGestureEventUtil"]))
+  (MirrorMotionGestureEventUtil.jinit_0 this)
   this)
 
 (define (MirrorMotionGestureEventUtil.jm_getInstance_0)

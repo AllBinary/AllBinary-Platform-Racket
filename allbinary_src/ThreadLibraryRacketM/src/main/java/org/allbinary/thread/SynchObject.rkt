@@ -23,8 +23,11 @@
     (super-new)))
 (define (SynchObject.jclassValue) SynchObject%)
 
+(define (SynchObject.jinit_0 this)
+  (void))
 (define (SynchObject.jnew_0)
   (define this (new SynchObject% [jclass "SynchObject"]))
+  (SynchObject.jinit_0 this)
   this)
 
 

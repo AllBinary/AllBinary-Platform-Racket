@@ -21,8 +21,11 @@
       (raise (JR.newException "AbstractMethodError" "paintUnselected")))))
 (define (ABCustomItemInterface.jclassValue) ABCustomItemInterface%)
 
+(define (ABCustomItemInterface.jinit_0 this)
+  (void))
 (define (ABCustomItemInterface.jnew_0)
   (define this (new ABCustomItemInterface% [jclass "ABCustomItemInterface"]))
+  (ABCustomItemInterface.jinit_0 this)
   this)
 
 

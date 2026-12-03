@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define DisplayChangeEvent%
   (class AllBinaryEventObject%
     (super-new)))
 (define (DisplayChangeEvent.jclassValue) DisplayChangeEvent%)
 
-(define (DisplayChangeEvent.jnew_1 _anyType)
-  (define this (new DisplayChangeEvent% [jclass "DisplayChangeEvent"]))
+(define (DisplayChangeEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DisplayChangeEvent.jnew_1 _anyType)
+  (define this (new DisplayChangeEvent% [jclass "DisplayChangeEvent"]))
+  (DisplayChangeEvent.jinit_1 this _anyType)
   this)
 
 

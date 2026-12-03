@@ -40,8 +40,7 @@
   NoGameNotificationHudSingleton.jcell_instance)
 (define (NoGameNotificationHudSingleton.jsetstatic_instance value) (set! NoGameNotificationHudSingleton.jcell_instance value))
 
-(define (NoGameNotificationHudSingleton.jnew_0)
-  (define this (new NoGameNotificationHudSingleton% [jclass "NoGameNotificationHudSingleton"]))
+(define (NoGameNotificationHudSingleton.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_gameNotificationHud this (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION))
     (let ([_basicHudFactory JR.null][_commonStrings JR.null])
@@ -50,7 +49,10 @@
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e))])
             (set! _basicHudFactory (BasicHudFactory.jm_getInstance_0))
-            (set-field! f_gameNotificationHud this (NoGameGameNotificationHud.jnew_0)))))
+            (set-field! f_gameNotificationHud this (NoGameGameNotificationHud.jnew_0))))))
+(define (NoGameNotificationHudSingleton.jnew_0)
+  (define this (new NoGameNotificationHudSingleton% [jclass "NoGameNotificationHudSingleton"]))
+  (NoGameNotificationHudSingleton.jinit_0 this)
   this)
 
 (define (NoGameNotificationHudSingleton.jm_getInstance_0)

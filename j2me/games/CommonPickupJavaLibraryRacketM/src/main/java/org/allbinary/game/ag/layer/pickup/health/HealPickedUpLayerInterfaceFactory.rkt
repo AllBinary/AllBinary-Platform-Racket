@@ -26,6 +26,8 @@
 (lazy-require ["./HealLayerFactory.rkt" (HealLayerFactory.jnew_0)])
 (lazy-require ["./HealthResources.rkt" (HealthResources.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.rkt"))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/pickup/PickupProcessorInterface.rkt"))
 
 (define HealPickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
@@ -47,12 +49,15 @@
   HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
 (define (HealPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
-(define (HealPickedUpLayerInterfaceFactory.jnew_0)
-  (define this (new HealPickedUpLayerInterfaceFactory% [jclass "HealPickedUpLayerInterfaceFactory"]))
+(define (HealPickedUpLayerInterfaceFactory.jinit_0 this)
+  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_HEAL (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (HealthResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (HealthResources.jm_getInstance_0)))))
     (set-field! f_pool this (HealLayerCircularStaticPool.jnew_2 (HealLayerFactory.jnew_0) 1))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (HealPickedUpLayerInterfaceFactory.jnew_0)
+  (define this (new HealPickedUpLayerInterfaceFactory% [jclass "HealPickedUpLayerInterfaceFactory"]))
+  (HealPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (HealPickedUpLayerInterfaceFactory.jm_init_0)

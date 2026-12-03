@@ -22,6 +22,7 @@
 (lazy-require ["./MidletExitProcessorFactory.rkt" (MidletExitProcessorFactory.jm_getInstance_0)])
 (lazy-require ["./ExitRunnable.rkt" (ExitRunnable.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryMidlet.rkt"))
 
 ;J2MEForJ2ME
 (define ProgressMidlet%
@@ -45,13 +46,16 @@
             (send _primaryThreadPool jm_runTask_1 _runnable)))))))
 (define (ProgressMidlet.jclassValue) ProgressMidlet%)
 
-(define (ProgressMidlet.jnew_1 _clientInformationFactory)
-  (define this (new ProgressMidlet% [jclass "ProgressMidlet"]))
+(define (ProgressMidlet.jinit_1 this _clientInformationFactory)
+  (AllBinaryMidlet.jinit_0 this)
     
     (let ()
       (let/ec jreturn
         (send this jm_preInit_0)
-        (set-field! f_abeClientInformation this (send _clientInformationFactory jm_getInstance_0))))
+        (set-field! f_abeClientInformation this (send _clientInformationFactory jm_getInstance_0)))))
+(define (ProgressMidlet.jnew_1 _clientInformationFactory)
+  (define this (new ProgressMidlet% [jclass "ProgressMidlet"]))
+  (ProgressMidlet.jinit_1 this _clientInformationFactory)
   this)
 
 

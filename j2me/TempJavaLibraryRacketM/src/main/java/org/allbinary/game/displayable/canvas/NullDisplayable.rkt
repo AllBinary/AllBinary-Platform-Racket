@@ -22,10 +22,12 @@
   NullDisplayable.jcell_SINGLETON)
 (define (NullDisplayable.jsetstatic_SINGLETON value) (set! NullDisplayable.jcell_SINGLETON value))
 
+(define (NullDisplayable.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullDisplayable.jnew_0)
   (define this (new NullDisplayable% [jclass "NullDisplayable"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullDisplayable.jinit_0 this)
   this)
 
 (define (NullDisplayable.jm_getInstance_0)

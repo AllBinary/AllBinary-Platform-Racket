@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (HighScoresCanvasInputProcessorFactoryInterface.jclassValue) HighScoresCanvasInputProcessorFactoryInterface%)
 
+(define (HighScoresCanvasInputProcessorFactoryInterface.jinit_0 this)
+  (void))
 (define (HighScoresCanvasInputProcessorFactoryInterface.jnew_0)
   (define this (new HighScoresCanvasInputProcessorFactoryInterface% [jclass "HighScoresCanvasInputProcessorFactoryInterface"]))
+  (HighScoresCanvasInputProcessorFactoryInterface.jinit_0 this)
   this)
 
 

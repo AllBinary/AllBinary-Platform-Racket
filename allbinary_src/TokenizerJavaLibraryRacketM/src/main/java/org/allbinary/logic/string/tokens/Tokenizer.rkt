@@ -92,8 +92,7 @@
         (jreturn _tokenHashtable))))))
 (define (Tokenizer.jclassValue) Tokenizer%)
 
-(define (Tokenizer.jnew_1 _sep)
-  (define this (new Tokenizer% [jclass "Tokenizer"]))
+(define (Tokenizer.jinit_1 this _sep)
     
     (set-field! f_endSep this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
@@ -101,7 +100,10 @@
         (when (= (send (TsUtil.jm_getInstance_0) jm_compareTo_2 _sep (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) 0)
             (begin
             (raise (JR.newException "Exception" "Sep provided is not valid"))))
-        (set-field! f_sep this _sep)))
+        (set-field! f_sep this _sep))))
+(define (Tokenizer.jnew_1 _sep)
+  (define this (new Tokenizer% [jclass "Tokenizer"]))
+  (Tokenizer.jinit_1 this _sep)
   this)
 
 

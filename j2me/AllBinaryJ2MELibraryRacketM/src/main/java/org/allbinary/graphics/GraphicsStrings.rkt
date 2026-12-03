@@ -37,8 +37,7 @@
   GraphicsStrings.jcell_instance)
 (define (GraphicsStrings.jsetstatic_instance value) (set! GraphicsStrings.jcell_instance value))
 
-(define (GraphicsStrings.jnew_0)
-  (define this (new GraphicsStrings% [jclass "GraphicsStrings"]))
+(define (GraphicsStrings.jinit_0 this)
     (set-field! f_ANIMATION this "animation")
     (set-field! f_ANGLE this "angle")
     (set-field! f_MOVEMENT_ANGLE this "movement_angle")
@@ -47,6 +46,10 @@
     (set-field! f_HTML this "HTML")
     (set-field! f_WIDTH this "width")
     (set-field! f_HEIGHT this "height")
+  (void))
+(define (GraphicsStrings.jnew_0)
+  (define this (new GraphicsStrings% [jclass "GraphicsStrings"]))
+  (GraphicsStrings.jinit_0 this)
   this)
 
 (define (GraphicsStrings.jm_getInstance_0)

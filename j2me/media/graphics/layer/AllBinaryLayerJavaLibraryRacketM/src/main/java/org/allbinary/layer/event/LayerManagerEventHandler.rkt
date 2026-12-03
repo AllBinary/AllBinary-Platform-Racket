@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define LayerManagerEventHandler%
   (class BasicEventHandler%
@@ -91,13 +92,16 @@
   LayerManagerEventHandler.jcell_instance)
 (define (LayerManagerEventHandler.jsetstatic_instance value) (set! LayerManagerEventHandler.jcell_instance value))
 
-(define (LayerManagerEventHandler.jnew_0)
-  (define this (new LayerManagerEventHandler% [jclass "LayerManagerEventHandler"]))
+(define (LayerManagerEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_CREATE this "Create")
     (set-field! f_DELETE this "Delete")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (LayerManagerEventHandler.jnew_0)
+  (define this (new LayerManagerEventHandler% [jclass "LayerManagerEventHandler"]))
+  (LayerManagerEventHandler.jinit_0 this)
   this)
 
 (define (LayerManagerEventHandler.jm_getInstance_0)

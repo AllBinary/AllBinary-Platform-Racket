@@ -29,8 +29,11 @@
       (let/ec jreturn (void))))))
 (define (LicenseServerInitFileUtil.jclassValue) LicenseServerInitFileUtil%)
 
+(define (LicenseServerInitFileUtil.jinit_0 this)
+  (void))
 (define (LicenseServerInitFileUtil.jnew_0)
   (define this (new LicenseServerInitFileUtil% [jclass "LicenseServerInitFileUtil"]))
+  (LicenseServerInitFileUtil.jinit_0 this)
   this)
 
 

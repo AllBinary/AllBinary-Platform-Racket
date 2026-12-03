@@ -33,6 +33,7 @@
 (lazy-require ["./HudGraphicsPosition.rkt" (HudGraphicsPosition.jnew_2 HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION)])
 (lazy-require ["./BasicHudFactory.rkt" (BasicHudFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define BasicHud_1%
   (class JObject%
@@ -222,8 +223,7 @@
         (send _graphics jm_drawString_4 _string (get-field f_x this) _y (send (get-field f_hudGraphicsPosition this) jm_getAnchor_0)))))))
 (define (BasicHud_1.jclassValue) BasicHud_1%)
 
-(define (BasicHud_1.jnew_4 _location _direction _bufferZone _basicColor)
-  (define this (new BasicHud_1% [jclass "BasicHud_1"]))
+(define (BasicHud_1.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
@@ -249,7 +249,10 @@
         (send this jm_setBufferZone_1 _bufferZone)
         (send this jm_onDisplayChangeEvent_1 (get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
         (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_color this (send _basicColor jm_intValue_0))))
+        (set-field! f_color this (send _basicColor jm_intValue_0)))))
+(define (BasicHud_1.jnew_4 _location _direction _bufferZone _basicColor)
+  (define this (new BasicHud_1% [jclass "BasicHud_1"]))
+  (BasicHud_1.jinit_4 this _location _direction _bufferZone _basicColor)
   this)
 
 

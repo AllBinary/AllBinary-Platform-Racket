@@ -38,8 +38,11 @@
       (let/ec jreturn (void))))))
 (define (LayerManagerLoggingBase.jclassValue) LayerManagerLoggingBase%)
 
+(define (LayerManagerLoggingBase.jinit_0 this)
+  (void))
 (define (LayerManagerLoggingBase.jnew_0)
   (define this (new LayerManagerLoggingBase% [jclass "LayerManagerLoggingBase"]))
+  (LayerManagerLoggingBase.jinit_0 this)
   this)
 
 

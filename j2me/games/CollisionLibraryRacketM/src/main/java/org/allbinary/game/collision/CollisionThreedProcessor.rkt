@@ -6,6 +6,7 @@
   "../../../../allbinary_java.rkt"
   "./CollisionProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CollisionProcessor.rkt"))
 
 (define CollisionThreedProcessor%
   (class CollisionProcessor%
@@ -20,8 +21,12 @@
             (jreturn #t))))))))
 (define (CollisionThreedProcessor.jclassValue) CollisionThreedProcessor%)
 
+(define (CollisionThreedProcessor.jinit_0 this)
+  (CollisionProcessor.jinit_0 this)
+  (void))
 (define (CollisionThreedProcessor.jnew_0)
   (define this (new CollisionThreedProcessor% [jclass "CollisionThreedProcessor"]))
+  (CollisionThreedProcessor.jinit_0 this)
   this)
 
 

@@ -24,6 +24,7 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["./OpenGLESImageProperties.rkt" (OpenGLESImageProperties.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./OpenGLSurfaceChangedInterface.rkt"))
 
 ;OpenGLESNullImageJ2MEJavaLibrary
 (define OpenGLESImage%
@@ -71,8 +72,7 @@
   OpenGLESImage.jcell_TYPE)
 (define (OpenGLESImage.jsetstatic_TYPE value) (set! OpenGLESImage.jcell_TYPE value))
 
-(define (OpenGLESImage.jnew_3 _image _bitmapFactory _textureFactory)
-  (define this (new OpenGLESImage% [jclass "OpenGLESImage"]))
+(define (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
@@ -80,7 +80,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_openGLBitmap this (send _bitmapFactory jm_createBitmap_1 _image))
-        (set-field! f_textureFactory this _textureFactory)))
+        (set-field! f_textureFactory this _textureFactory))))
+(define (OpenGLESImage.jnew_3 _image _bitmapFactory _textureFactory)
+  (define this (new OpenGLESImage% [jclass "OpenGLESImage"]))
+  (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
   this)
 
 

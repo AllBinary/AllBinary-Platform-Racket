@@ -28,8 +28,11 @@
   OpenGLUtil.jcell_instance)
 (define (OpenGLUtil.jsetstatic_instance value) (set! OpenGLUtil.jcell_instance value))
 
+(define (OpenGLUtil.jinit_0 this)
+  (void))
 (define (OpenGLUtil.jnew_0)
   (define this (new OpenGLUtil% [jclass "OpenGLUtil"]))
+  (OpenGLUtil.jinit_0 this)
   this)
 
 (define (OpenGLUtil.jm_getInstance_0)

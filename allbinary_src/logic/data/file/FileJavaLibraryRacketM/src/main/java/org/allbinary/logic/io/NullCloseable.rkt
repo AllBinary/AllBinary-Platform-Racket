@@ -34,8 +34,11 @@
   NullCloseable.jcell_NULL_CLOSEABLE)
 (define (NullCloseable.jsetstatic_NULL_CLOSEABLE value) (set! NullCloseable.jcell_NULL_CLOSEABLE value))
 
+(define (NullCloseable.jinit_0 this)
+  (void))
 (define (NullCloseable.jnew_0)
   (define this (new NullCloseable% [jclass "NullCloseable"]))
+  (NullCloseable.jinit_0 this)
   this)
 
 

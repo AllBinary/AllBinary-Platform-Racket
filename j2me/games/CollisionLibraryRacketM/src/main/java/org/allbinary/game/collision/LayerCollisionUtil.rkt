@@ -39,8 +39,7 @@
   LayerCollisionUtil.jcell_instance)
 (define (LayerCollisionUtil.jsetstatic_instance value) (set! LayerCollisionUtil.jcell_instance value))
 
-(define (LayerCollisionUtil.jnew_0)
-  (define this (new LayerCollisionUtil% [jclass "LayerCollisionUtil"]))
+(define (LayerCollisionUtil.jinit_0 this)
     
     (let ([_features JR.null][_gameFeatureFactory JR.null])
       (let/ec jreturn
@@ -50,7 +49,10 @@
             (begin
             (set-field! f_collisionProcessor this (CollisionThreedProcessor.jnew_0)))
             (begin
-            (set-field! f_collisionProcessor this (Collision2DProcessor.jnew_0))))))
+            (set-field! f_collisionProcessor this (Collision2DProcessor.jnew_0)))))))
+(define (LayerCollisionUtil.jnew_0)
+  (define this (new LayerCollisionUtil% [jclass "LayerCollisionUtil"]))
+  (LayerCollisionUtil.jinit_0 this)
   this)
 
 (define (LayerCollisionUtil.jm_getInstance_0)

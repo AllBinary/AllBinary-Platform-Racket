@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/RelativeRelationship.rkt" (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP)])
 (lazy-require ["../../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicWeaponPart.rkt"))
 
 (define BasicProjectileWeaponPart%
   (class BasicWeaponPart%
@@ -30,17 +31,20 @@
     (define/override (jm_processScore_5 _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface)
     (let ([_weaponLayer JR.null])
       (let/ec jreturn
-        (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (send (get-field f_relativeRelationship this) jm_getX_0) (send (get-field f_relativeRelationship this) jm_getY_0) (send (get-field f_relativeRelationship this) jm_getZ_0) _angle _otherAngle _weaponProperties _scoreableInterface))
+        (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) _angle _otherAngle _weaponProperties _scoreableInterface))
         (send _allbinaryLayerManager jm_append_1 _weaponLayer))))))
 (define (BasicProjectileWeaponPart.jclassValue) BasicProjectileWeaponPart%)
 
-(define (BasicProjectileWeaponPart.jnew_6 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
-  (define this (new BasicProjectileWeaponPart% [jclass "BasicProjectileWeaponPart"]))
+(define (BasicProjectileWeaponPart.jinit_6 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
+  (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool)))
+        (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
+(define (BasicProjectileWeaponPart.jnew_6 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
+  (define this (new BasicProjectileWeaponPart% [jclass "BasicProjectileWeaponPart"]))
+  (BasicProjectileWeaponPart.jinit_6 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 (define (BasicProjectileWeaponPart.jm_createBasicProjectileWeaponPart_2 _animationInterface _weaponLayerCircularStaticPool)

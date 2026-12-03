@@ -28,12 +28,14 @@
         (jreturn (get-field f_value this)))))))
 (define (Angle.jclassValue) Angle%)
 
-(define (Angle.jnew_1 _angle)
-  (define this (new Angle% [jclass "Angle"]))
+(define (Angle.jinit_1 this _angle)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_value this _angle)))
+        (set-field! f_value this _angle))))
+(define (Angle.jnew_1 _angle)
+  (define this (new Angle% [jclass "Angle"]))
+  (Angle.jinit_1 this _angle)
   this)
 
 

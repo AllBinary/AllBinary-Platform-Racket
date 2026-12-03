@@ -53,15 +53,17 @@
             (send (get-field f_motionRecognizer this) jm_processEndMotionEvent_4 _x _y (get-field f_DEVICE_ID this) 0)))))))
 (define (TouchJ2ME.jclassValue) TouchJ2ME%)
 
-(define (TouchJ2ME.jnew_0)
-  (define this (new TouchJ2ME% [jclass "TouchJ2ME"]))
+(define (TouchJ2ME.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_DEVICE_ID this 0)
     (set-field! f_motionRecognizer this (AllMotionRecognizer.jnew_0))
     (let ([_motionGesturesHandler JR.null])
       (let/ec jreturn
         (set! _motionGesturesHandler (JR.className (send (get-field f_motionRecognizer this) jm_getMotionGestureRecognizer_0)))
-        (send _motionGesturesHandler jm_addListenerInterface_1 (GameMotionGestureListener.jnew_1 (MotionGestureReceiveInterfaceFactory.jm_getInstance_0)))))
+        (send _motionGesturesHandler jm_addListenerInterface_1 (GameMotionGestureListener.jnew_1 (MotionGestureReceiveInterfaceFactory.jm_getInstance_0))))))
+(define (TouchJ2ME.jnew_0)
+  (define this (new TouchJ2ME% [jclass "TouchJ2ME"]))
+  (TouchJ2ME.jinit_0 this)
   this)
 
 

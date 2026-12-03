@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define GameFeatureEvent%
   (class AllBinaryEventObject%
@@ -33,13 +34,16 @@
         (jreturn (send this jm_getSource_0)))))))
 (define (GameFeatureEvent.jclassValue) GameFeatureEvent%)
 
-(define (GameFeatureEvent.jnew_2 _anyType _whatChanged)
-  (define this (new GameFeatureEvent% [jclass "GameFeatureEvent"]))
+(define (GameFeatureEvent.jinit_2 this _anyType _whatChanged)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_whatChanged this _whatChanged)))
+        (set-field! f_whatChanged this _whatChanged))))
+(define (GameFeatureEvent.jnew_2 _anyType _whatChanged)
+  (define this (new GameFeatureEvent% [jclass "GameFeatureEvent"]))
+  (GameFeatureEvent.jinit_2 this _anyType _whatChanged)
   this)
 
 

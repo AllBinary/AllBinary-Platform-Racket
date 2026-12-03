@@ -219,8 +219,7 @@
   ABKeyEventWrapper.jcell_instance)
 (define (ABKeyEventWrapper.jsetstatic_instance value) (set! ABKeyEventWrapper.jcell_instance value))
 
-(define (ABKeyEventWrapper.jnew_0)
-  (define this (new ABKeyEventWrapper% [jclass "ABKeyEventWrapper"]))
+(define (ABKeyEventWrapper.jinit_0 this)
     (set-field! f_VK_ENTER this (KeyEvent.jstatic_VK_ENTER))
     (set-field! f_VK_BACK_SPACE this (KeyEvent.jstatic_VK_BACK_SPACE))
     (set-field! f_VK_TAB this (KeyEvent.jstatic_VK_TAB))
@@ -410,6 +409,10 @@
     (set-field! f_VK_ALT_GRAPH this (KeyEvent.jstatic_VK_ALT_GRAPH))
     (set-field! f_VK_BEGIN this (KeyEvent.jstatic_VK_BEGIN))
     (set-field! f_VK_UNDEFINED this (KeyEvent.jstatic_VK_UNDEFINED))
+  (void))
+(define (ABKeyEventWrapper.jnew_0)
+  (define this (new ABKeyEventWrapper% [jclass "ABKeyEventWrapper"]))
+  (ABKeyEventWrapper.jinit_0 this)
   this)
 
 (define (ABKeyEventWrapper.jm_getInstance_0)

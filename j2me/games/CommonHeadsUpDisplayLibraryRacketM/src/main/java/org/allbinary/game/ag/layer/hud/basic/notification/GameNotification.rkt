@@ -57,11 +57,14 @@
   GameNotification.jcell_NULL_GAME_NOTIFICATION_EVENT)
 (define (GameNotification.jsetstatic_NULL_GAME_NOTIFICATION_EVENT value) (set! GameNotification.jcell_NULL_GAME_NOTIFICATION_EVENT value))
 
-(define (GameNotification.jnew_0)
-  (define this (new GameNotification% [jclass "GameNotification"]))
+(define (GameNotification.jinit_0 this)
     (set-field! f_stringList this (BasicArrayListD.jnew_0))
     (set-field! f_timeList this (BasicArrayListD.jnew_0))
     (set-field! f_colorList this (BasicArrayListD.jnew_0))
+  (void))
+(define (GameNotification.jnew_0)
+  (define this (new GameNotification% [jclass "GameNotification"]))
+  (GameNotification.jinit_0 this)
   this)
 
 

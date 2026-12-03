@@ -58,6 +58,10 @@
 (lazy-require ["./NoMenuInputProcessor.rkt" (NoMenuInputProcessor.jm_getInstance_0)])
 (lazy-require ["./ImmediateCommandFormInputProcessor.rkt" (ImmediateCommandFormInputProcessor.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/MyCanvas.rkt"))
+(provide (all-from-out "./MenuListener.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventListener.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define GameCommandCanvas%
   (class MyCanvas%
@@ -122,7 +126,7 @@
     (let ([_items JR.null][_rectangle JR.null])
       (let/ec jreturn
         (set! _items (send (CommandTextItemArrayFactory.jnew_1 (AllCommandsVisitor.jnew_0)) jm_getInstance_3 (send this jm_getCommandStack_0) (get-field f_backgroundBasicColor this) (get-field f_foregroundBasicColor this)))
-        (set! _rectangle (send this jm_createRectangle_1 (vector-length _items)))
+        (set! _rectangle (send this jm_createRectangle_1 (JR.length _items)))
         (jreturn (CommandCurrentSelectionFormFactory.jm_getInstance_8 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _items _rectangle (get-field f_VERTICAL_CENTER_FORM (FormTypeFactory.jm_getInstance_0)) 15 #f (get-field f_backgroundBasicColor this) (get-field f_foregroundBasicColor this))))))
     (define/public (jm_createRectangle_1 _size)
     (let ([_height JR.null][_startY JR.null][_pointFactory JR.null][_rectangle JR.null])
@@ -229,8 +233,8 @@
   GameCommandCanvas.jcell_id)
 (define (GameCommandCanvas.jsetstatic_id value) (set! GameCommandCanvas.jcell_id value))
 
-(define (GameCommandCanvas.jnew_4 _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
-  (define this (new GameCommandCanvas% [jclass "GameCommandCanvas"]))
+(define (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
+  (MyCanvas.jinit_2 this _name (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)))
     (set-field! f_repaintProcessor this (send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
     (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
@@ -264,7 +268,10 @@
             (with-handlers ([(lambda (jerror) #t) (lambda (_e)
                 (raise (JR.newException "RuntimeException")))])
                 (send this jm_initMenu_0)
-                (send (get-field f_repaintProcessor this) jm_process_0))))))
+                (send (get-field f_repaintProcessor this) jm_process_0)))))))
+(define (GameCommandCanvas.jnew_4 _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
+  (define this (new GameCommandCanvas% [jclass "GameCommandCanvas"]))
+  (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "difference")))))
 (define (HardwareInterface.jclassValue) HardwareInterface%)
 
+(define (HardwareInterface.jinit_0 this)
+  (void))
 (define (HardwareInterface.jnew_0)
   (define this (new HardwareInterface% [jclass "HardwareInterface"]))
+  (HardwareInterface.jinit_0 this)
   this)
 
 

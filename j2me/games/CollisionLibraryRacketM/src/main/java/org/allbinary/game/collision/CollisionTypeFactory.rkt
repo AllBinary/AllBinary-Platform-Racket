@@ -34,12 +34,15 @@
   CollisionTypeFactory.jcell_SINGLETON)
 (define (CollisionTypeFactory.jsetstatic_SINGLETON value) (set! CollisionTypeFactory.jcell_SINGLETON value))
 
-(define (CollisionTypeFactory.jnew_0)
-  (define this (new CollisionTypeFactory% [jclass "CollisionTypeFactory"]))
+(define (CollisionTypeFactory.jinit_0 this)
     (set-field! f_NONE this (CollisionType.jnew_1 "None"))
     (set-field! f_DAMAGE this (CollisionType.jnew_1 "Damage"))
     (set-field! f_PICKUP this (CollisionType.jnew_1 "Pickup"))
     (set-field! f_COLLISION this (CollisionType.jnew_1 "Collision"))
+  (void))
+(define (CollisionTypeFactory.jnew_0)
+  (define this (new CollisionTypeFactory% [jclass "CollisionTypeFactory"]))
+  (CollisionTypeFactory.jinit_0 this)
   this)
 
 (define (CollisionTypeFactory.jm_getInstance_0)

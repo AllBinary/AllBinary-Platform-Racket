@@ -7,6 +7,7 @@
   "./RectangleFilledAnimation.rkt")
 (lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./RectangleFilledAnimation.rkt"))
 
 (define ARectangleFilledAnimation%
   (class RectangleFilledAnimation%
@@ -22,13 +23,16 @@
         (super jm_paintXY_3 _graphics (get-field f_x this) (get-field f_y this)))))))
 (define (ARectangleFilledAnimation.jclassValue) ARectangleFilledAnimation%)
 
-(define (ARectangleFilledAnimation.jnew_0)
-  (define this (new ARectangleFilledAnimation% [jclass "ARectangleFilledAnimation"]))
+(define (ARectangleFilledAnimation.jinit_0 this)
+  (RectangleFilledAnimation.jinit_3 this 0 0 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ARectangleFilledAnimation.jnew_0)
+  (define this (new ARectangleFilledAnimation% [jclass "ARectangleFilledAnimation"]))
+  (ARectangleFilledAnimation.jinit_0 this)
   this)
 
 

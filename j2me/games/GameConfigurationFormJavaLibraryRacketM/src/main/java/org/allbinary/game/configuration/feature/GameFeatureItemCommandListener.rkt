@@ -44,13 +44,15 @@
                 (send (GameConfigurationUtil.jm_getInstance_0) jm_change_2 (get-field f_gameOptionsForm this) _item)))))))))
 (define (GameFeatureItemCommandListener.jclassValue) GameFeatureItemCommandListener%)
 
-(define (GameFeatureItemCommandListener.jnew_1 _gameOptionsForm)
-  (define this (new GameFeatureItemCommandListener% [jclass "GameFeatureItemCommandListener"]))
+(define (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameOptionsForm this _gameOptionsForm)))
+        (set-field! f_gameOptionsForm this _gameOptionsForm))))
+(define (GameFeatureItemCommandListener.jnew_1 _gameOptionsForm)
+  (define this (new GameFeatureItemCommandListener% [jclass "GameFeatureItemCommandListener"]))
+  (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)
   this)
 
 

@@ -28,8 +28,11 @@
         (jreturn (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))))
 (define (NumberLayersSequenceAIFactory.jclassValue) NumberLayersSequenceAIFactory%)
 
+(define (NumberLayersSequenceAIFactory.jinit_0 this)
+  (void))
 (define (NumberLayersSequenceAIFactory.jnew_0)
   (define this (new NumberLayersSequenceAIFactory% [jclass "NumberLayersSequenceAIFactory"]))
+  (NumberLayersSequenceAIFactory.jinit_0 this)
   this)
 
 

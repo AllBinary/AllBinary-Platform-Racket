@@ -47,8 +47,7 @@
   DirectionFactory.jcell_instance)
 (define (DirectionFactory.jsetstatic_instance value) (set! DirectionFactory.jcell_instance value))
 
-(define (DirectionFactory.jnew_0)
-  (define this (new DirectionFactory% [jclass "DirectionFactory"]))
+(define (DirectionFactory.jinit_0 this)
     (set-field! f_NAME this "DIRECTION")
     (set-field! f_LEFT this (Direction.jnew_4 (get-field f_LEFT (CommonPhoneStrings.jm_getInstance_0)) "WEST" 0 1))
     (set-field! f_RIGHT this (Direction.jnew_4 (get-field f_RIGHT (CommonPhoneStrings.jm_getInstance_0)) "EAST" 1 0))
@@ -73,7 +72,10 @@
         (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
         (set-field! f_DOWN_LEFT this (Direction.jnew_4 "DOWN LEFT" (send (send (send (send _stringBuffer jm_append_1 (send (get-field f_DOWN this) jm_getOtherName_0)) jm_append_1 (get-field f_SPACE _commonSeps)) jm_append_1 (send (get-field f_LEFT this) jm_getOtherName_0)) jm_toString_0) 6 0))
         (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
-        (set-field! f_DOWN_RIGHT this (Direction.jnew_4 "DOWN RIGHT" (send (send (send (send _stringBuffer jm_append_1 (send (get-field f_DOWN this) jm_getOtherName_0)) jm_append_1 (get-field f_SPACE _commonSeps)) jm_append_1 (send (get-field f_RIGHT this) jm_getOtherName_0)) jm_toString_0) 7 0))))
+        (set-field! f_DOWN_RIGHT this (Direction.jnew_4 "DOWN RIGHT" (send (send (send (send _stringBuffer jm_append_1 (send (get-field f_DOWN this) jm_getOtherName_0)) jm_append_1 (get-field f_SPACE _commonSeps)) jm_append_1 (send (get-field f_RIGHT this) jm_getOtherName_0)) jm_toString_0) 7 0)))))
+(define (DirectionFactory.jnew_0)
+  (define this (new DirectionFactory% [jclass "DirectionFactory"]))
+  (DirectionFactory.jinit_0 this)
   this)
 
 (define (DirectionFactory.jm_getInstance_0)

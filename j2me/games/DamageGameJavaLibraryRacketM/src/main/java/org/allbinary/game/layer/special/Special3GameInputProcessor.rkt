@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./SpecialGameInputProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./SpecialGameInputProcessor.rkt"))
 
 (define Special3GameInputProcessor%
   (class SpecialGameInputProcessor%
@@ -25,14 +26,17 @@
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send (get-field f_collidableDestroyableDamageableLayer this) jm_special3_2 _allbinaryLayerManager _gameKeyEvent))))))
+        (JR.className (get-field f_collidableDestroyableDamageableLayer this)))))))
 (define (Special3GameInputProcessor.jclassValue) Special3GameInputProcessor%)
 
-(define (Special3GameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)
-  (define this (new Special3GameInputProcessor% [jclass "Special3GameInputProcessor"]))
+(define (Special3GameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+  (SpecialGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (Special3GameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)
+  (define this (new Special3GameInputProcessor% [jclass "Special3GameInputProcessor"]))
+  (Special3GameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   this)
 
 

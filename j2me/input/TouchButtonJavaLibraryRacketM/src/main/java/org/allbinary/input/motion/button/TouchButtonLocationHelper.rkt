@@ -73,8 +73,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TouchButtonLocationHelper.jclassValue) TouchButtonLocationHelper%)
 
-(define (TouchButtonLocationHelper.jnew_0)
-  (define this (new TouchButtonLocationHelper% [jclass "TouchButtonLocationHelper"]))
+(define (TouchButtonLocationHelper.jinit_0 this)
     
     
     
@@ -90,7 +89,10 @@
         (set-field! f_columnsRemainder this (remainder (send _displayInfo jm_getLastWidth_0) _buttonSize))
         (set-field! f_columnsRemainderHalf this (arithmetic-shift (get-field f_columnsRemainder this) (- (bitwise-and 1 31))))
         (set-field! f_rowsRemainder this (remainder (send _displayInfo jm_getLastHeight_0) _buttonSize))
-        (set-field! f_rowsRemainderHalf this (arithmetic-shift (get-field f_rowsRemainder this) (- (bitwise-and 1 31))))))
+        (set-field! f_rowsRemainderHalf this (arithmetic-shift (get-field f_rowsRemainder this) (- (bitwise-and 1 31)))))))
+(define (TouchButtonLocationHelper.jnew_0)
+  (define this (new TouchButtonLocationHelper% [jclass "TouchButtonLocationHelper"]))
+  (TouchButtonLocationHelper.jinit_0 this)
   this)
 
 

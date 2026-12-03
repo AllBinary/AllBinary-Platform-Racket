@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getMultiplayerBehavior")))))
 (define (MultiPlayerGameLayerInterface.jclassValue) MultiPlayerGameLayerInterface%)
 
+(define (MultiPlayerGameLayerInterface.jinit_0 this)
+  (void))
 (define (MultiPlayerGameLayerInterface.jnew_0)
   (define this (new MultiPlayerGameLayerInterface% [jclass "MultiPlayerGameLayerInterface"]))
+  (MultiPlayerGameLayerInterface.jinit_0 this)
   this)
 
 

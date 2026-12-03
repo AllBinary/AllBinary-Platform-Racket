@@ -73,8 +73,7 @@
   AngleFactory.jcell_instance)
 (define (AngleFactory.jsetstatic_instance value) (set! AngleFactory.jcell_instance value))
 
-(define (AngleFactory.jnew_0)
-  (define this (new AngleFactory% [jclass "AngleFactory"]))
+(define (AngleFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_TOTAL_ANGLE this 360)
     (set-field! f_QUARTER_TOTAL_ANGLE this 90)
@@ -89,7 +88,7 @@
     (let ([_commonPhoneStrings JR.null][_total JR.null][_index JR.null])
       (let/ec jreturn
         (set! _commonPhoneStrings (CommonPhoneStrings.jm_getInstance_0))
-        (set! _total (JR.i16 (vector-length (get-field f_angleArray this))))
+        (set! _total (JR.i16 (JR.length (get-field f_angleArray this))))
         (set-field! f_UP this (NamedAngle.jnew_2 (JR.i16 0) (get-field f_UP _commonPhoneStrings)))
         (vector-set! (get-field f_angleArray this) 0 (get-field f_UP this))
         (begin
@@ -121,7 +120,10 @@
             (let/ec jbreak (let jloop () (when (< _index _total)
                 (let/ec jcontinue
             (vector-set! (get-field f_angleArray this) _index (Angle.jnew_1 (JR.i16 _index))))
-                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (AngleFactory.jnew_0)
+  (define this (new AngleFactory% [jclass "AngleFactory"]))
+  (AngleFactory.jinit_0 this)
   this)
 
 (define (AngleFactory.jm_getInstance_0)

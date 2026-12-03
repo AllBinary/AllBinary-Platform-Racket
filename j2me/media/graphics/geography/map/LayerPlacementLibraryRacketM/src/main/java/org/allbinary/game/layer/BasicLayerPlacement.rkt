@@ -42,8 +42,7 @@
         (set-field! f_layerType this _layerType))))))
 (define (BasicLayerPlacement.jclassValue) BasicLayerPlacement%)
 
-(define (BasicLayerPlacement.jnew_3 _layerType _width _height)
-  (define this (new BasicLayerPlacement% [jclass "BasicLayerPlacement"]))
+(define (BasicLayerPlacement.jinit_3 this _layerType _width _height)
     
     
     
@@ -51,7 +50,10 @@
       (let/ec jreturn
         (set-field! f_layerType this _layerType)
         (set-field! f_width this _width)
-        (set-field! f_height this _height)))
+        (set-field! f_height this _height))))
+(define (BasicLayerPlacement.jnew_3 _layerType _width _height)
+  (define this (new BasicLayerPlacement% [jclass "BasicLayerPlacement"]))
+  (BasicLayerPlacement.jinit_3 this _layerType _width _height)
   this)
 
 

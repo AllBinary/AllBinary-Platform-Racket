@@ -88,14 +88,14 @@
       (let/ec jreturn
         (when (not (send this jm_isValidStart_1 _path))
             (begin
-            (set! _path (JR.concat (JR.str (get-field f_SEPARATOR (get-field f_abPathData this))) _path))))
+            (set! _path (JR.concat (get-field f_SEPARATOR (get-field f_abPathData this)) _path))))
         (jreturn _path))))
     (define/public (jm_adjustEnd_1 _path)
     (let ()
       (let/ec jreturn
         (when (not (send this jm_isValidEnd_1 _path))
             (begin
-            (set! _path (JR.concat _path (JR.str (get-field f_SEPARATOR (get-field f_abPathData this)))))))
+            (set! _path (JR.concat _path (get-field f_SEPARATOR (get-field f_abPathData this))))))
         (jreturn _path))))
     (define/public (jm_adjust_1 _path)
     (let ([_stringValidationUtil JR.null])
@@ -132,12 +132,14 @@
   PathUtil.jcell_instance)
 (define (PathUtil.jsetstatic_instance value) (set! PathUtil.jcell_instance value))
 
-(define (PathUtil.jnew_0)
-  (define this (new PathUtil% [jclass "PathUtil"]))
+(define (PathUtil.jinit_0 this)
     (set-field! f_abPathData this (AbPathData.jm_getInstance_0))
     (set-field! f_filePathData this (FilePathData.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (PathUtil.jnew_0)
+  (define this (new PathUtil% [jclass "PathUtil"]))
+  (PathUtil.jinit_0 this)
   this)
 
 (define (PathUtil.jm_getInstance_0)

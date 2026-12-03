@@ -11,11 +11,13 @@
     (super-new)))
 (define (EGLConfig.jclassValue) EGLConfig%)
 
-(define (EGLConfig.jnew_0)
-  (define this (new EGLConfig% [jclass "EGLConfig"]))
+(define (EGLConfig.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "RuntimeException"))))
+        (raise (JR.newException "RuntimeException")))))
+(define (EGLConfig.jnew_0)
+  (define this (new EGLConfig% [jclass "EGLConfig"]))
+  (EGLConfig.jinit_0 this)
   this)
 
 

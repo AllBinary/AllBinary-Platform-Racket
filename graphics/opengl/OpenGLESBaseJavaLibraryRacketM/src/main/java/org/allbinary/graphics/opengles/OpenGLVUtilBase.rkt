@@ -32,8 +32,11 @@
       (let/ec jreturn (void))))))
 (define (OpenGLVUtilBase.jclassValue) OpenGLVUtilBase%)
 
+(define (OpenGLVUtilBase.jinit_0 this)
+  (void))
 (define (OpenGLVUtilBase.jnew_0)
   (define this (new OpenGLVUtilBase% [jclass "OpenGLVUtilBase"]))
+  (OpenGLVUtilBase.jinit_0 this)
   this)
 
 

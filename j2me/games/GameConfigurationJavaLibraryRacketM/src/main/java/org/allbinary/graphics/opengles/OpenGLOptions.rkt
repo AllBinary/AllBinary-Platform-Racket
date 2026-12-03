@@ -44,8 +44,11 @@
             (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0)))))))))
 (define (OpenGLOptions.jclassValue) OpenGLOptions%)
 
+(define (OpenGLOptions.jinit_0 this)
+  (void))
 (define (OpenGLOptions.jnew_0)
   (define this (new OpenGLOptions% [jclass "OpenGLOptions"]))
+  (OpenGLOptions.jinit_0 this)
   this)
 
 

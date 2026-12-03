@@ -12,8 +12,11 @@
     (super-new)))
 (define (Deprecated.jclassValue) Deprecated%)
 
+(define (Deprecated.jinit_0 this)
+  (void))
 (define (Deprecated.jnew_0)
   (define this (new Deprecated% [jclass "Deprecated"]))
+  (Deprecated.jinit_0 this)
   this)
 
 

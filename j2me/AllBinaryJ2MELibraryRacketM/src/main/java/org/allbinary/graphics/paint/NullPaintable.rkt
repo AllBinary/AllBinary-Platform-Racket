@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
 
 (define NullPaintable%
   (class Paintable%
@@ -30,10 +31,13 @@
   NullPaintable.jcell_SINGLETON)
 (define (NullPaintable.jsetstatic_SINGLETON value) (set! NullPaintable.jcell_SINGLETON value))
 
+(define (NullPaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullPaintable.jnew_0)
   (define this (new NullPaintable% [jclass "NullPaintable"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullPaintable.jinit_0 this)
   this)
 
 (define (NullPaintable.jm_getInstance_0)

@@ -28,8 +28,11 @@
         (jreturn (DemoSetup.jnew_0)))))))
 (define (LicensedDemoSetupFactory.jclassValue) LicensedDemoSetupFactory%)
 
+(define (LicensedDemoSetupFactory.jinit_0 this)
+  (void))
 (define (LicensedDemoSetupFactory.jnew_0)
   (define this (new LicensedDemoSetupFactory% [jclass "LicensedDemoSetupFactory"]))
+  (LicensedDemoSetupFactory.jinit_0 this)
   this)
 
 

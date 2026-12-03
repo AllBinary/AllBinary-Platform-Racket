@@ -38,8 +38,11 @@
   ResizableListenerHandler.jcell_instance)
 (define (ResizableListenerHandler.jsetstatic_instance value) (set! ResizableListenerHandler.jcell_instance value))
 
+(define (ResizableListenerHandler.jinit_0 this)
+  (void))
 (define (ResizableListenerHandler.jnew_0)
   (define this (new ResizableListenerHandler% [jclass "ResizableListenerHandler"]))
+  (ResizableListenerHandler.jinit_0 this)
   this)
 
 (define (ResizableListenerHandler.jm_getInstance_0)

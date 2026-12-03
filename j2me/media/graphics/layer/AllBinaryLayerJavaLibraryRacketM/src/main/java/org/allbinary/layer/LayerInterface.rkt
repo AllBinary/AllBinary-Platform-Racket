@@ -21,6 +21,10 @@
   "./NamedInterface.rkt"
   "./PositionInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./NamedInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/game/identification/GroupInterfaceCompositeInterface.rkt"))
+(provide (all-from-out "./PositionInterface.rkt"))
 
 (define LayerInterface%
   (class JObject%
@@ -63,8 +67,11 @@
       (raise (JR.newException "AbstractMethodError" "getType")))))
 (define (LayerInterface.jclassValue) LayerInterface%)
 
+(define (LayerInterface.jinit_0 this)
+  (void))
 (define (LayerInterface.jnew_0)
   (define this (new LayerInterface% [jclass "LayerInterface"]))
+  (LayerInterface.jinit_0 this)
   this)
 
 

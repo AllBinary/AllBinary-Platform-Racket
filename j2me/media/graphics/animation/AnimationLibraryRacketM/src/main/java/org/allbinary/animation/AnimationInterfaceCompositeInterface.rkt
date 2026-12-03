@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getAnimationInterface")))))
 (define (AnimationInterfaceCompositeInterface.jclassValue) AnimationInterfaceCompositeInterface%)
 
+(define (AnimationInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (AnimationInterfaceCompositeInterface.jnew_0)
   (define this (new AnimationInterfaceCompositeInterface% [jclass "AnimationInterfaceCompositeInterface"]))
+  (AnimationInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

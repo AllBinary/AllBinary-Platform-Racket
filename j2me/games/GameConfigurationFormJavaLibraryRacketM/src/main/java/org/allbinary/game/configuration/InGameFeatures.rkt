@@ -25,6 +25,7 @@
 (lazy-require ["../../../../org/allbinary/input/gyro/OrientationData.rkt" (OrientationData.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/init/Init.rkt"))
 
 (define InGameFeatures%
   (class Init%
@@ -79,8 +80,12 @@
         (jreturn #f))))))
 (define (InGameFeatures.jclassValue) InGameFeatures%)
 
+(define (InGameFeatures.jinit_0 this)
+  (Init.jinit_0 this)
+  (void))
 (define (InGameFeatures.jnew_0)
   (define this (new InGameFeatures% [jclass "InGameFeatures"]))
+  (InGameFeatures.jinit_0 this)
   this)
 
 

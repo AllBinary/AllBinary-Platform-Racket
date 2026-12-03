@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Feature.rkt"))
 
 (define TouchFeature%
   (class Feature%
     (super-new)))
 (define (TouchFeature.jclassValue) TouchFeature%)
 
-(define (TouchFeature.jnew_1 _name)
-  (define this (new TouchFeature% [jclass "TouchFeature"]))
+(define (TouchFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TouchFeature.jnew_1 _name)
+  (define this (new TouchFeature% [jclass "TouchFeature"]))
+  (TouchFeature.jinit_1 this _name)
   this)
 
 

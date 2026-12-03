@@ -87,8 +87,7 @@
   ImageCopyUtil.jcell_instance)
 (define (ImageCopyUtil.jsetstatic_instance value) (set! ImageCopyUtil.jcell_instance value))
 
-(define (ImageCopyUtil.jnew_0)
-  (define this (new ImageCopyUtil% [jclass "ImageCopyUtil"]))
+(define (ImageCopyUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
@@ -97,7 +96,10 @@
     (set-field! f_features this (Features.jm_getInstance_0))
     (set-field! f_NO_COPY this "J2ME does not need to copy images after initial loading")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ImageCopyUtil.jnew_0)
+  (define this (new ImageCopyUtil% [jclass "ImageCopyUtil"]))
+  (ImageCopyUtil.jinit_0 this)
   this)
 
 (define (ImageCopyUtil.jm_getInstance_0)

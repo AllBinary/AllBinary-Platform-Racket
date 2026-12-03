@@ -23,8 +23,11 @@
     (super-new)))
 (define (GameLayerBehavior.jclassValue) GameLayerBehavior%)
 
+(define (GameLayerBehavior.jinit_0 this)
+  (void))
 (define (GameLayerBehavior.jnew_0)
   (define this (new GameLayerBehavior% [jclass "GameLayerBehavior"]))
+  (GameLayerBehavior.jinit_0 this)
   this)
 
 

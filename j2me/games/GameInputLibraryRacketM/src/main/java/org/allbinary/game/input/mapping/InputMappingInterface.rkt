@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "processInputMapping")))))
 (define (InputMappingInterface.jclassValue) InputMappingInterface%)
 
+(define (InputMappingInterface.jinit_0 this)
+  (void))
 (define (InputMappingInterface.jnew_0)
   (define this (new InputMappingInterface% [jclass "InputMappingInterface"]))
+  (InputMappingInterface.jinit_0 this)
   this)
 
 

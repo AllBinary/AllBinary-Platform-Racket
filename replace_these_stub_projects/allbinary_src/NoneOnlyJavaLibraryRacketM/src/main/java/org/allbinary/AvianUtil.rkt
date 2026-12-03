@@ -23,8 +23,11 @@
     (super-new)))
 (define (AvianUtil.jclassValue) AvianUtil%)
 
+(define (AvianUtil.jinit_0 this)
+  (void))
 (define (AvianUtil.jnew_0)
   (define this (new AvianUtil% [jclass "AvianUtil"]))
+  (AvianUtil.jinit_0 this)
   this)
 
 (define (AvianUtil.jm_isAvian_0)

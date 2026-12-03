@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/opengles/CurrentDisplayableFactory.rkt" (CurrentDisplayableFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/graphics/opengles/OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./DemoGameBehavior.rkt"))
 
 (define BaseGameBehavior%
   (class DemoGameBehavior%
@@ -87,8 +88,12 @@
   BaseGameBehavior.jcell_instanceC)
 (define (BaseGameBehavior.jsetstatic_instanceC value) (set! BaseGameBehavior.jcell_instanceC value))
 
+(define (BaseGameBehavior.jinit_0 this)
+  (DemoGameBehavior.jinit_0 this)
+  (void))
 (define (BaseGameBehavior.jnew_0)
   (define this (new BaseGameBehavior% [jclass "BaseGameBehavior"]))
+  (BaseGameBehavior.jinit_0 this)
   this)
 
 (define (BaseGameBehavior.jm_getInstance_0)

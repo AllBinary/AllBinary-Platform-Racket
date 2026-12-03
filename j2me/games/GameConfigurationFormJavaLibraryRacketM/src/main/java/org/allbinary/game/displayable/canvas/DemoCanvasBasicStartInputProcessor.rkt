@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicMenuInputProcessor.rkt"))
 
 (define DemoCanvasBasicStartInputProcessor%
   (class BasicMenuInputProcessor%
@@ -44,11 +45,14 @@
         (jreturn _size))))))
 (define (DemoCanvasBasicStartInputProcessor.jclassValue) DemoCanvasBasicStartInputProcessor%)
 
-(define (DemoCanvasBasicStartInputProcessor.jnew_2 _gameKeyEventList _gameCanvas)
-  (define this (new DemoCanvasBasicStartInputProcessor% [jclass "DemoCanvasBasicStartInputProcessor"]))
+(define (DemoCanvasBasicStartInputProcessor.jinit_2 this _gameKeyEventList _gameCanvas)
+  (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList (JR.i32 (- 1)) _gameCanvas)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DemoCanvasBasicStartInputProcessor.jnew_2 _gameKeyEventList _gameCanvas)
+  (define this (new DemoCanvasBasicStartInputProcessor% [jclass "DemoCanvasBasicStartInputProcessor"]))
+  (DemoCanvasBasicStartInputProcessor.jinit_2 this _gameKeyEventList _gameCanvas)
   this)
 
 

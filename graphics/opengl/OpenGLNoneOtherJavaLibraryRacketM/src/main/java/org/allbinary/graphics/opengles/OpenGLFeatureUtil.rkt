@@ -33,10 +33,12 @@
   OpenGLFeatureUtil.jcell_instance)
 (define (OpenGLFeatureUtil.jsetstatic_instance value) (set! OpenGLFeatureUtil.jcell_instance value))
 
+(define (OpenGLFeatureUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (OpenGLFeatureUtil.jnew_0)
   (define this (new OpenGLFeatureUtil% [jclass "OpenGLFeatureUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (OpenGLFeatureUtil.jinit_0 this)
   this)
 
 (define (OpenGLFeatureUtil.jm_getInstance_0)

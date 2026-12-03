@@ -18,17 +18,21 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define ViewPositionEvent%
   (class AllBinaryEventObject%
     (super-new)))
 (define (ViewPositionEvent.jclassValue) ViewPositionEvent%)
 
-(define (ViewPositionEvent.jnew_1 _anyType)
-  (define this (new ViewPositionEvent% [jclass "ViewPositionEvent"]))
+(define (ViewPositionEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ViewPositionEvent.jnew_1 _anyType)
+  (define this (new ViewPositionEvent% [jclass "ViewPositionEvent"]))
+  (ViewPositionEvent.jinit_1 this _anyType)
   this)
 
 

@@ -30,8 +30,11 @@
   Anchor.jcell_TOP_LEFT)
 (define (Anchor.jsetstatic_TOP_LEFT value) (set! Anchor.jcell_TOP_LEFT value))
 
+(define (Anchor.jinit_0 this)
+  (void))
 (define (Anchor.jnew_0)
   (define this (new Anchor% [jclass "Anchor"]))
+  (Anchor.jinit_0 this)
   this)
 
 

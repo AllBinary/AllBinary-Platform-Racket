@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define AnimationEventHandler%
   (class BasicEventHandler%
@@ -30,10 +31,13 @@
   AnimationEventHandler.jcell_eventHandler)
 (define (AnimationEventHandler.jsetstatic_eventHandler value) (set! AnimationEventHandler.jcell_eventHandler value))
 
+(define (AnimationEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AnimationEventHandler.jnew_0)
   (define this (new AnimationEventHandler% [jclass "AnimationEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AnimationEventHandler.jinit_0 this)
   this)
 
 (define (AnimationEventHandler.jm_getInstance_0)

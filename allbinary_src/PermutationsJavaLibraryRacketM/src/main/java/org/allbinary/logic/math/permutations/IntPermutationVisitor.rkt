@@ -10,6 +10,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
 (define IntPermutationVisitor%
   (class Visitor%
@@ -31,7 +32,7 @@
     (let ([_commonSeps JR.null][_size JR.null][_i JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (set! _size (vector-length _data))
+        (set! _size (JR.length _data))
         (begin
             (set! _i 0)
             (let/ec jbreak (let jloop () (when (< _i _size)
@@ -42,13 +43,16 @@
         (JR.println (send _stringBuilder jm_toString_0)))))))
 (define (IntPermutationVisitor.jclassValue) IntPermutationVisitor%)
 
-(define (IntPermutationVisitor.jnew_1 _data)
-  (define this (new IntPermutationVisitor% [jclass "IntPermutationVisitor"]))
+(define (IntPermutationVisitor.jinit_1 this _data)
+  (Visitor.jinit_0 this)
     
     (set-field! f_stringBuilder this (StringMaker.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_data this _data)))
+        (set-field! f_data this _data))))
+(define (IntPermutationVisitor.jnew_1 _data)
+  (define this (new IntPermutationVisitor% [jclass "IntPermutationVisitor"]))
+  (IntPermutationVisitor.jinit_1 this _data)
   this)
 
 

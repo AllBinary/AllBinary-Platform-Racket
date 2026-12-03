@@ -104,23 +104,25 @@
   LocalPlayerInputIdFactory.jcell_instance)
 (define (LocalPlayerInputIdFactory.jsetstatic_instance value) (set! LocalPlayerInputIdFactory.jcell_instance value))
 
-(define (LocalPlayerInputIdFactory.jnew_0)
-  (define this (new LocalPlayerInputIdFactory% [jclass "LocalPlayerInputIdFactory"]))
+(define (LocalPlayerInputIdFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_MAX_NUMBER_OF_PLAYERS this 6)
     (set-field! f_MAX_FAST_DEVICEID this 65)
-    (set-field! f_deviceIdToplayerId this (JR.newArray 0 (get-field f_MAX_FAST_DEVICEID this)))
-    (set-field! f_playerIdToDeviceId this (JR.newArray 0 (get-field f_MAX_NUMBER_OF_PLAYERS this)))
-    (set-field! f_playersInPlay this (JR.newArray #f (get-field f_MAX_NUMBER_OF_PLAYERS this)))
+    (set-field! f_deviceIdToplayerId this (JR.newTypedArray #\I 0 (get-field f_MAX_FAST_DEVICEID this)))
+    (set-field! f_playerIdToDeviceId this (JR.newTypedArray #\I 0 (get-field f_MAX_NUMBER_OF_PLAYERS this)))
+    (set-field! f_playersInPlay this (JR.newTypedArray #\Z #f (get-field f_MAX_NUMBER_OF_PLAYERS this)))
     (set-field! f_totalDevicesMapped this 0)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_deviceIdToplayerId this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_deviceIdToplayerId this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_deviceIdToplayerId this) _index (JR.i32 (- 1))))
-                (set! _index (JR.i32 (- _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+(define (LocalPlayerInputIdFactory.jnew_0)
+  (define this (new LocalPlayerInputIdFactory% [jclass "LocalPlayerInputIdFactory"]))
+  (LocalPlayerInputIdFactory.jinit_0 this)
   this)
 
 (define (LocalPlayerInputIdFactory.jm_getInstance_0)

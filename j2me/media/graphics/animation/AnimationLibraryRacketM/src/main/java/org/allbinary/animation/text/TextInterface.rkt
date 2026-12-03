@@ -33,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "getWidth")))))
 (define (TextInterface.jclassValue) TextInterface%)
 
+(define (TextInterface.jinit_0 this)
+  (void))
 (define (TextInterface.jnew_0)
   (define this (new TextInterface% [jclass "TextInterface"]))
+  (TextInterface.jinit_0 this)
   this)
 
 

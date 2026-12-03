@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/gyro/OrientationMotionGestureFactory.rkt" (OrientationMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define DownOrientationInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   DownOrientationInputToGameKeyEventAction.jcell_instance)
 (define (DownOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! DownOrientationInputToGameKeyEventAction.jcell_instance value))
 
-(define (DownOrientationInputToGameKeyEventAction.jnew_0)
-  (define this (new DownOrientationInputToGameKeyEventAction% [jclass "DownOrientationInputToGameKeyEventAction"]))
+(define (DownOrientationInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (get-field f_DOWN (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (DownOrientationInputToGameKeyEventAction.jnew_0)
+  (define this (new DownOrientationInputToGameKeyEventAction% [jclass "DownOrientationInputToGameKeyEventAction"]))
+  (DownOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DownOrientationInputToGameKeyEventAction.jm_getInstance_0)

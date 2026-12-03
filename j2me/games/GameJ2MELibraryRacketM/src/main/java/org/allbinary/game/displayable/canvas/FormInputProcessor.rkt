@@ -29,6 +29,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/InputProcessor.rkt"))
 
 (define FormInputProcessor%
   (class InputProcessor%
@@ -66,8 +67,8 @@
                 (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))))))))))
 (define (FormInputProcessor.jclassValue) FormInputProcessor%)
 
-(define (FormInputProcessor.jnew_1 _allBinaryGameCanvas)
-  (define this (new FormInputProcessor% [jclass "FormInputProcessor"]))
+(define (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
+  (InputProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
@@ -78,7 +79,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas)))
+        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
+(define (FormInputProcessor.jnew_1 _allBinaryGameCanvas)
+  (define this (new FormInputProcessor% [jclass "FormInputProcessor"]))
+  (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
   this)
 
 

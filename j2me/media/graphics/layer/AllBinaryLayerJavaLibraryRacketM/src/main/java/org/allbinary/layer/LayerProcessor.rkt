@@ -19,6 +19,7 @@
   "./LayerProcessorInterface.rkt")
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./LayerProcessorInterface.rkt"))
 
 (define LayerProcessor%
   (class JObject%
@@ -50,13 +51,15 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (LayerProcessor.jclassValue) LayerProcessor%)
 
-(define (LayerProcessor.jnew_1 _layerManager)
-  (define this (new LayerProcessor% [jclass "LayerProcessor"]))
+(define (LayerProcessor.jinit_1 this _layerManager)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_layerManager this _layerManager)))
+        (set-field! f_layerManager this _layerManager))))
+(define (LayerProcessor.jnew_1 _layerManager)
+  (define this (new LayerProcessor% [jclass "LayerProcessor"]))
+  (LayerProcessor.jinit_1 this _layerManager)
   this)
 
 

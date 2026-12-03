@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define DemoGameMidletEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   DemoGameMidletEventHandler.jcell_gameKeyEventHandler)
 (define (DemoGameMidletEventHandler.jsetstatic_gameKeyEventHandler value) (set! DemoGameMidletEventHandler.jcell_gameKeyEventHandler value))
 
+(define (DemoGameMidletEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DemoGameMidletEventHandler.jnew_0)
   (define this (new DemoGameMidletEventHandler% [jclass "DemoGameMidletEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DemoGameMidletEventHandler.jinit_0 this)
   this)
 
 (define (DemoGameMidletEventHandler.jm_getInstance_0)

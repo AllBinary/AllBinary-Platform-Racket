@@ -19,6 +19,7 @@
   "./NullIndexedAnimation.rkt")
 (lazy-require ["./IndexedAnimationBehavior.rkt" (IndexedAnimationBehavior.jnew_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./NullIndexedAnimation.rkt"))
 
 (define NullIndexedAnimationInner%
   (class NullIndexedAnimation%
@@ -28,11 +29,14 @@
       (let/ec jreturn (void))))))
 (define (NullIndexedAnimationInner.jclassValue) NullIndexedAnimationInner%)
 
-(define (NullIndexedAnimationInner.jnew_0)
-  (define this (new NullIndexedAnimationInner% [jclass "NullIndexedAnimationInner"]))
+(define (NullIndexedAnimationInner.jinit_0 this)
+  (NullIndexedAnimation.jinit_1 this (IndexedAnimationBehavior.jnew_2 1 250))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NullIndexedAnimationInner.jnew_0)
+  (define this (new NullIndexedAnimationInner% [jclass "NullIndexedAnimationInner"]))
+  (NullIndexedAnimationInner.jinit_0 this)
   this)
 
 

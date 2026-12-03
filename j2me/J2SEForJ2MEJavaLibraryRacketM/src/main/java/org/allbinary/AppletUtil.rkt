@@ -30,10 +30,12 @@
   AppletUtil.jcell_applet)
 (define (AppletUtil.jsetstatic_applet value) (set! AppletUtil.jcell_applet value))
 
+(define (AppletUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AppletUtil.jnew_0)
   (define this (new AppletUtil% [jclass "AppletUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AppletUtil.jinit_0 this)
   this)
 
 (define (AppletUtil.jm_setApplet_0)

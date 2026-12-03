@@ -48,8 +48,11 @@
   J2SEUtil.jcell_instance)
 (define (J2SEUtil.jsetstatic_instance value) (set! J2SEUtil.jcell_instance value))
 
+(define (J2SEUtil.jinit_0 this)
+  (void))
 (define (J2SEUtil.jnew_0)
   (define this (new J2SEUtil% [jclass "J2SEUtil"]))
+  (J2SEUtil.jinit_0 this)
   this)
 
 (define (J2SEUtil.jm_getInstance_0)

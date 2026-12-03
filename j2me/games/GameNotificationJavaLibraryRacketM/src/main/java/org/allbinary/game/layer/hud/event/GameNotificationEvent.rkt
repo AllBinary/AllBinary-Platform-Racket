@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define GameNotificationEvent%
   (class AllBinaryEventObject%
@@ -56,8 +57,8 @@
         (set-field! f_basicColor this _basicColor))))))
 (define (GameNotificationEvent.jclassValue) GameNotificationEvent%)
 
-(define (GameNotificationEvent.jnew_5 _anyType _string _seconds _basicColor _permanent)
-  (define this (new GameNotificationEvent% [jclass "GameNotificationEvent"]))
+(define (GameNotificationEvent.jinit_5 this _anyType _string _seconds _basicColor _permanent)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
     (set-field! f_basicColor this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
@@ -68,7 +69,10 @@
         (send this jm_setString_1 _string)
         (set-field! f_seconds this _seconds)
         (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_removeable this _permanent)))
+        (set-field! f_removeable this _permanent))))
+(define (GameNotificationEvent.jnew_5 _anyType _string _seconds _basicColor _permanent)
+  (define this (new GameNotificationEvent% [jclass "GameNotificationEvent"]))
+  (GameNotificationEvent.jinit_5 this _anyType _string _seconds _basicColor _permanent)
   this)
 
 

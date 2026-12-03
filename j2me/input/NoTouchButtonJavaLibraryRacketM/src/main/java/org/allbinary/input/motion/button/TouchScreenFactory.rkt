@@ -48,13 +48,15 @@
   TouchScreenFactory.jcell_SINGLETON)
 (define (TouchScreenFactory.jsetstatic_SINGLETON value) (set! TouchScreenFactory.jcell_SINGLETON value))
 
-(define (TouchScreenFactory.jnew_0)
-  (define this (new TouchScreenFactory% [jclass "TouchScreenFactory"]))
+(define (TouchScreenFactory.jinit_0 this)
     
     
     (set-field! f_touchScreenType this (get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (TouchScreenFactory.jnew_0)
+  (define this (new TouchScreenFactory% [jclass "TouchScreenFactory"]))
+  (TouchScreenFactory.jinit_0 this)
   this)
 
 (define (TouchScreenFactory.jm_getInstance_0)

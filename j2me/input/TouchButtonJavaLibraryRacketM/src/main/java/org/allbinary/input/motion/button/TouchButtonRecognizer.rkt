@@ -106,8 +106,7 @@
         (jreturn #f))))))
 (define (TouchButtonRecognizer.jclassValue) TouchButtonRecognizer%)
 
-(define (TouchButtonRecognizer.jnew_0)
-  (define this (new TouchButtonRecognizer% [jclass "TouchButtonRecognizer"]))
+(define (TouchButtonRecognizer.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
     (set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
@@ -121,7 +120,10 @@
             (begin
             (set-field! f_releaseHelper this (MultitouchReleaseHelper.jnew_1 this)))
             (begin
-            (set-field! f_releaseHelper this (ReleaseHelper.jnew_1 this))))))
+            (set-field! f_releaseHelper this (ReleaseHelper.jnew_1 this)))))))
+(define (TouchButtonRecognizer.jnew_0)
+  (define this (new TouchButtonRecognizer% [jclass "TouchButtonRecognizer"]))
+  (TouchButtonRecognizer.jinit_0 this)
   this)
 
 

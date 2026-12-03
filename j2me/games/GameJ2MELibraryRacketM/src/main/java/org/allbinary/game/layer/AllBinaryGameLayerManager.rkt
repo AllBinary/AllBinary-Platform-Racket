@@ -25,6 +25,7 @@
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/AllBinaryLayerManager.rkt"))
 
 (define AllBinaryGameLayerManager%
   (class AllBinaryLayerManager%
@@ -70,7 +71,7 @@
     (let ([_layerProcessorInterfaceArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerProcessorInterfaceArray (JR.newArray JR.null (send _list jm_size_0)))
-        (set! _size (vector-length _layerProcessorInterfaceArray))
+        (set! _size (JR.length _layerProcessorInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -100,8 +101,8 @@
   AllBinaryGameLayerManager.jcell_ID)
 (define (AllBinaryGameLayerManager.jsetstatic_ID value) (set! AllBinaryGameLayerManager.jcell_ID value))
 
-(define (AllBinaryGameLayerManager.jnew_3 _backgroundBasicColor _foregroundBasicColor _gameInfo)
-  (define this (new AllBinaryGameLayerManager% [jclass "AllBinaryGameLayerManager"]))
+(define (AllBinaryGameLayerManager.jinit_3 this _backgroundBasicColor _foregroundBasicColor _gameInfo)
+  (AllBinaryLayerManager.jinit_0 this)
     
     
     
@@ -113,7 +114,10 @@
         (set! _itemColorFactory (ItemColorFactory.jm_getInstance_0))
         (set-field! f_INVERT_PAINT _itemColorFactory (send (get-field f_backgroundBasicColor this) jm_intValue_0))
         (set-field! f_PAINT _itemColorFactory (send (get-field f_foregroundBasicColor this) jm_intValue_0))
-        (set-field! f_gameInfo this _gameInfo)))
+        (set-field! f_gameInfo this _gameInfo))))
+(define (AllBinaryGameLayerManager.jnew_3 _backgroundBasicColor _foregroundBasicColor _gameInfo)
+  (define this (new AllBinaryGameLayerManager% [jclass "AllBinaryGameLayerManager"]))
+  (AllBinaryGameLayerManager.jinit_3 this _backgroundBasicColor _foregroundBasicColor _gameInfo)
   this)
 
 (define (AllBinaryGameLayerManager.jm_getNullInstance_0)

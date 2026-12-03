@@ -22,6 +22,8 @@
 (lazy-require ["../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Animation.rkt"))
+(provide (all-from-out "./IndexedAnimationInterface.rkt"))
 
 (define IndexedAnimation%
   (class Animation%
@@ -87,14 +89,17 @@
         (jreturn 0))))))
 (define (IndexedAnimation.jclassValue) IndexedAnimation%)
 
-(define (IndexedAnimation.jnew_1 _animationBehavior)
-  (define this (new IndexedAnimation% [jclass "IndexedAnimation"]))
+(define (IndexedAnimation.jinit_1 this _animationBehavior)
+  (Animation.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationBehaviorP this _animationBehavior)))
+        (set-field! f_animationBehaviorP this _animationBehavior))))
+(define (IndexedAnimation.jnew_1 _animationBehavior)
+  (define this (new IndexedAnimation% [jclass "IndexedAnimation"]))
+  (IndexedAnimation.jinit_1 this _animationBehavior)
   this)
 
 

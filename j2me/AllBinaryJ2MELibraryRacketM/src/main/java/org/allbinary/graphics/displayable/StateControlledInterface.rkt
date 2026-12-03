@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setState")))))
 (define (StateControlledInterface.jclassValue) StateControlledInterface%)
 
+(define (StateControlledInterface.jinit_0 this)
+  (void))
 (define (StateControlledInterface.jnew_0)
   (define this (new StateControlledInterface% [jclass "StateControlledInterface"]))
+  (StateControlledInterface.jinit_0 this)
   this)
 
 

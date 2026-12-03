@@ -67,11 +67,13 @@
   Globals.jcell_instance)
 (define (Globals.jsetstatic_instance value) (set! Globals.jcell_instance value))
 
-(define (Globals.jnew_0)
-  (define this (new Globals% [jclass "Globals"]))
+(define (Globals.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (Globals.jnew_0)
+  (define this (new Globals% [jclass "Globals"]))
+  (Globals.jinit_0 this)
   this)
 
 (define (Globals.jm_getInstance_0)

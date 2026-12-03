@@ -8,6 +8,8 @@
   "./ABCustomItemInterface.rkt")
 (lazy-require ["./ABStringComponent.rkt" (ABStringComponent.jstatic_NULL_STRING_COMPONENT)])
 (provide (all-defined-out))
+(provide (all-from-out "./CustomCustomItem.rkt"))
+(provide (all-from-out "./ABCustomItemInterface.rkt"))
 
 (define ABTextItem%
   (class CustomCustomItem%
@@ -40,11 +42,14 @@
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ABTextItem.jclassValue) ABTextItem%)
 
-(define (ABTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ABTextItem% [jclass "ABTextItem"]))
+(define (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ABTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ABTextItem% [jclass "ABTextItem"]))
+  (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

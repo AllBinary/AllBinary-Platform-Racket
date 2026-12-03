@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./AllBinaryGameCanvasInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryGameCanvasInterface.rkt"))
 
 (define NullAllBinaryGameCanvas%
   (class JObject%
@@ -54,8 +55,11 @@
   NullAllBinaryGameCanvas.jcell_NULL_ALLBINARY_GAME_CANVAS)
 (define (NullAllBinaryGameCanvas.jsetstatic_NULL_ALLBINARY_GAME_CANVAS value) (set! NullAllBinaryGameCanvas.jcell_NULL_ALLBINARY_GAME_CANVAS value))
 
+(define (NullAllBinaryGameCanvas.jinit_0 this)
+  (void))
 (define (NullAllBinaryGameCanvas.jnew_0)
   (define this (new NullAllBinaryGameCanvas% [jclass "NullAllBinaryGameCanvas"]))
+  (NullAllBinaryGameCanvas.jinit_0 this)
   this)
 
 

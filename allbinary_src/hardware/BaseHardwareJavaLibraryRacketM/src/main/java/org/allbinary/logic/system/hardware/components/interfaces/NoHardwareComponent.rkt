@@ -19,6 +19,7 @@
   "./HardwareComponentInterface.rkt")
 (lazy-require ["../../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HardwareComponentInterface.rkt"))
 
 (define NoHardwareComponent%
   (class JObject%
@@ -42,8 +43,11 @@
   NoHardwareComponent.jcell_instance)
 (define (NoHardwareComponent.jsetstatic_instance value) (set! NoHardwareComponent.jcell_instance value))
 
+(define (NoHardwareComponent.jinit_0 this)
+  (void))
 (define (NoHardwareComponent.jnew_0)
   (define this (new NoHardwareComponent% [jclass "NoHardwareComponent"]))
+  (NoHardwareComponent.jinit_0 this)
   this)
 
 (define (NoHardwareComponent.jm_getInstance_0)

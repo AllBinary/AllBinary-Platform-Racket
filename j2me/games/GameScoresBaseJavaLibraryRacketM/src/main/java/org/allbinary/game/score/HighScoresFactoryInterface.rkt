@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "createHighScoresHelper")))))
 (define (HighScoresFactoryInterface.jclassValue) HighScoresFactoryInterface%)
 
+(define (HighScoresFactoryInterface.jinit_0 this)
+  (void))
 (define (HighScoresFactoryInterface.jnew_0)
   (define this (new HighScoresFactoryInterface% [jclass "HighScoresFactoryInterface"]))
+  (HighScoresFactoryInterface.jinit_0 this)
   this)
 
 

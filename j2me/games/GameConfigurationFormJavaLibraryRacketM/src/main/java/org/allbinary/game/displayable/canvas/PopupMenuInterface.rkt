@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "toggleMenu")))))
 (define (PopupMenuInterface.jclassValue) PopupMenuInterface%)
 
+(define (PopupMenuInterface.jinit_0 this)
+  (void))
 (define (PopupMenuInterface.jnew_0)
   (define this (new PopupMenuInterface% [jclass "PopupMenuInterface"]))
+  (PopupMenuInterface.jinit_0 this)
   this)
 
 

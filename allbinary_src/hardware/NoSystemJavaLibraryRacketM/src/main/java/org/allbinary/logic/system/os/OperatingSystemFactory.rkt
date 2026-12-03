@@ -46,12 +46,14 @@
   OperatingSystemFactory.jcell_instance)
 (define (OperatingSystemFactory.jsetstatic_instance value) (set! OperatingSystemFactory.jcell_instance value))
 
-(define (OperatingSystemFactory.jnew_0)
-  (define this (new OperatingSystemFactory% [jclass "OperatingSystemFactory"]))
+(define (OperatingSystemFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_genericOperatingSystem this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OperatingSystemFactory.jnew_0)
+  (define this (new OperatingSystemFactory% [jclass "OperatingSystemFactory"]))
+  (OperatingSystemFactory.jinit_0 this)
   this)
 
 (define (OperatingSystemFactory.jm_getInstance_0)

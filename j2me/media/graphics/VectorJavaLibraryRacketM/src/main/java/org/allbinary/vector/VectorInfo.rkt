@@ -59,8 +59,7 @@
         (set-field! f_totalFrames this _totalFrames))))))
 (define (VectorInfo.jclassValue) VectorInfo%)
 
-(define (VectorInfo.jnew_4 _width _height _points _totalFrames)
-  (define this (new VectorInfo% [jclass "VectorInfo"]))
+(define (VectorInfo.jinit_4 this _width _height _points _totalFrames)
     
     
     
@@ -70,7 +69,10 @@
         (set-field! f_width this _width)
         (set-field! f_height this _height)
         (set-field! f_points this _points)
-        (set-field! f_totalFrames this _totalFrames)))
+        (set-field! f_totalFrames this _totalFrames))))
+(define (VectorInfo.jnew_4 _width _height _points _totalFrames)
+  (define this (new VectorInfo% [jclass "VectorInfo"]))
+  (VectorInfo.jinit_4 this _width _height _points _totalFrames)
   this)
 
 

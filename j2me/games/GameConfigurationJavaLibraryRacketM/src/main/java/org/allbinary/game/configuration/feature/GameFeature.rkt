@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Feature.rkt"))
 
 (define GameFeature%
   (class Feature%
     (super-new)))
 (define (GameFeature.jclassValue) GameFeature%)
 
-(define (GameFeature.jnew_1 _name)
-  (define this (new GameFeature% [jclass "GameFeature"]))
+(define (GameFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameFeature.jnew_1 _name)
+  (define this (new GameFeature% [jclass "GameFeature"]))
+  (GameFeature.jinit_1 this _name)
   this)
 
 

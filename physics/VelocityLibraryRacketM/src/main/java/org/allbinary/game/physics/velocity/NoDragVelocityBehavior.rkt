@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./VelocityBehaviorBase.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./VelocityBehaviorBase.rkt"))
 
 (define NoDragVelocityBehavior%
   (class VelocityBehaviorBase%
@@ -30,8 +31,12 @@
   NoDragVelocityBehavior.jcell_instance)
 (define (NoDragVelocityBehavior.jsetstatic_instance value) (set! NoDragVelocityBehavior.jcell_instance value))
 
+(define (NoDragVelocityBehavior.jinit_0 this)
+  (VelocityBehaviorBase.jinit_0 this)
+  (void))
 (define (NoDragVelocityBehavior.jnew_0)
   (define this (new NoDragVelocityBehavior% [jclass "NoDragVelocityBehavior"]))
+  (NoDragVelocityBehavior.jinit_0 this)
   this)
 
 

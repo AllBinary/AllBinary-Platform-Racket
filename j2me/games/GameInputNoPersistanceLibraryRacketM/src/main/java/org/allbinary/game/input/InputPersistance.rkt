@@ -27,6 +27,7 @@
 (lazy-require ["../../../../org/allbinary/util/HashtableUtil.rkt" (HashtableUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/persistance/BasicPersitance.rkt"))
 
 ;GameInputNoPersistanceLibrary
 (define InputPersistance%
@@ -60,7 +61,7 @@
         (set! _list JR.null)
         (set! _input JR.null)
         (set! _inputObjectArray (send (get-field f_hashtableUtil this) jm_getKeysAsArray_1 _hashtable))
-        (set! _size (vector-length _inputObjectArray))
+        (set! _size (JR.length _inputObjectArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -77,12 +78,15 @@
         (send _recordStore jm_closeRecordStore_0))))))
 (define (InputPersistance.jclassValue) InputPersistance%)
 
-(define (InputPersistance.jnew_1 _name)
-  (define this (new InputPersistance% [jclass "InputPersistance"]))
+(define (InputPersistance.jinit_1 this _name)
+  (BasicPersitance.jinit_1 this _name)
     (set-field! f_hashtableUtil this (HashtableUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (InputPersistance.jnew_1 _name)
+  (define this (new InputPersistance% [jclass "InputPersistance"]))
+  (InputPersistance.jinit_1 this _name)
   this)
 
 

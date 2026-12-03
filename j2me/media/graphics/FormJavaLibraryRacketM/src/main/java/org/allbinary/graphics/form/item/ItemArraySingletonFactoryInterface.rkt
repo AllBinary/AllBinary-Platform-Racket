@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getItems")))))
 (define (ItemArraySingletonFactoryInterface.jclassValue) ItemArraySingletonFactoryInterface%)
 
+(define (ItemArraySingletonFactoryInterface.jinit_0 this)
+  (void))
 (define (ItemArraySingletonFactoryInterface.jnew_0)
   (define this (new ItemArraySingletonFactoryInterface% [jclass "ItemArraySingletonFactoryInterface"]))
+  (ItemArraySingletonFactoryInterface.jinit_0 this)
   this)
 
 

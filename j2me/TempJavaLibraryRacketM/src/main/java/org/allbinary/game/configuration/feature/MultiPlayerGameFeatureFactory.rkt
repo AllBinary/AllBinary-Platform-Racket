@@ -20,10 +20,12 @@
   MultiPlayerGameFeatureFactory.jcell_instance)
 (define (MultiPlayerGameFeatureFactory.jsetstatic_instance value) (set! MultiPlayerGameFeatureFactory.jcell_instance value))
 
+(define (MultiPlayerGameFeatureFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (MultiPlayerGameFeatureFactory.jnew_0)
   (define this (new MultiPlayerGameFeatureFactory% [jclass "MultiPlayerGameFeatureFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (MultiPlayerGameFeatureFactory.jinit_0 this)
   this)
 
 (define (MultiPlayerGameFeatureFactory.jm_getInstance_0)

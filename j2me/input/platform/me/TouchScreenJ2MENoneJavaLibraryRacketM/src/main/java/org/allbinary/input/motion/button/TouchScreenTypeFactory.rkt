@@ -21,12 +21,7 @@
 
 (define TouchScreenTypeFactory%
   (class JObject%
-    (super-new)
-    (define/public (jm_TouchScreenTypeFactory_0)
-    (let ([_touchScreenFactory JR.null])
-      (let/ec jreturn
-        (set! _touchScreenFactory (TouchScreenFactory.jm_getInstance_0))
-        (send _touchScreenFactory jm_setTouch_1 #f))))))
+    (super-new)))
 (define (TouchScreenTypeFactory.jclassValue) TouchScreenTypeFactory%)
 
 (define TouchScreenTypeFactory.jcell_instance 'jnone)
@@ -35,8 +30,14 @@
   TouchScreenTypeFactory.jcell_instance)
 (define (TouchScreenTypeFactory.jsetstatic_instance value) (set! TouchScreenTypeFactory.jcell_instance value))
 
+(define (TouchScreenTypeFactory.jinit_0 this)
+    (let ([_touchScreenFactory JR.null])
+      (let/ec jreturn
+        (set! _touchScreenFactory (TouchScreenFactory.jm_getInstance_0))
+        (send _touchScreenFactory jm_setTouch_1 #f))))
 (define (TouchScreenTypeFactory.jnew_0)
   (define this (new TouchScreenTypeFactory% [jclass "TouchScreenTypeFactory"]))
+  (TouchScreenTypeFactory.jinit_0 this)
   this)
 
 (define (TouchScreenTypeFactory.jm_getInstance_0)

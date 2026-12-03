@@ -49,9 +49,12 @@
   GameLevelDisplayChangeEventListenersFactory.jcell_instance)
 (define (GameLevelDisplayChangeEventListenersFactory.jsetstatic_instance value) (set! GameLevelDisplayChangeEventListenersFactory.jcell_instance value))
 
+(define (GameLevelDisplayChangeEventListenersFactory.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (GameLevelDisplayChangeEventListenersFactory.jnew_0)
   (define this (new GameLevelDisplayChangeEventListenersFactory% [jclass "GameLevelDisplayChangeEventListenersFactory"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (GameLevelDisplayChangeEventListenersFactory.jinit_0 this)
   this)
 
 (define (GameLevelDisplayChangeEventListenersFactory.jm_getInstance_0)

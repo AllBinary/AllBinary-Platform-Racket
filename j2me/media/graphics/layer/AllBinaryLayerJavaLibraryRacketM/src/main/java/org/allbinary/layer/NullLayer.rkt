@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./Layer.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Layer.rkt"))
 
 (define NullLayer%
   (class Layer%
@@ -33,11 +34,14 @@
   NullLayer.jcell_instance)
 (define (NullLayer.jsetstatic_instance value) (set! NullLayer.jcell_instance value))
 
-(define (NullLayer.jnew_0)
-  (define this (new NullLayer% [jclass "NullLayer"]))
+(define (NullLayer.jinit_0 this)
+  (Layer.jinit_2 this 0 0)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NullLayer.jnew_0)
+  (define this (new NullLayer% [jclass "NullLayer"]))
+  (NullLayer.jinit_0 this)
   this)
 
 (define (NullLayer.jm_getInstance_0)

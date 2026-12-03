@@ -19,6 +19,7 @@
   "./ViewPositionFactoryInterface.rkt")
 (lazy-require ["./ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ViewPositionFactoryInterface.rkt"))
 
 (define ViewPositionFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (ViewPosition.jm_getInstanceD_0)))))))
 (define (ViewPositionFactory.jclassValue) ViewPositionFactory%)
 
+(define (ViewPositionFactory.jinit_0 this)
+  (void))
 (define (ViewPositionFactory.jnew_0)
   (define this (new ViewPositionFactory% [jclass "ViewPositionFactory"]))
+  (ViewPositionFactory.jinit_0 this)
   this)
 
 

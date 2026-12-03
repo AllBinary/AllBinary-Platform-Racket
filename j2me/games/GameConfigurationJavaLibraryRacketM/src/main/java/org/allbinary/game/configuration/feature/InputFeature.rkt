@@ -18,17 +18,21 @@
   "../../../../../allbinary_java.rkt"
   "./Feature.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Feature.rkt"))
 
 (define InputFeature%
   (class Feature%
     (super-new)))
 (define (InputFeature.jclassValue) InputFeature%)
 
-(define (InputFeature.jnew_1 _name)
-  (define this (new InputFeature% [jclass "InputFeature"]))
+(define (InputFeature.jinit_1 this _name)
+  (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (InputFeature.jnew_1 _name)
+  (define this (new InputFeature% [jclass "InputFeature"]))
+  (InputFeature.jinit_1 this _name)
   this)
 
 

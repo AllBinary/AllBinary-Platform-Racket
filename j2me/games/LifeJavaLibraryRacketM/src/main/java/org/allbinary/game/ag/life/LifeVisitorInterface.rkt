@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (LifeVisitorInterface.jclassValue) LifeVisitorInterface%)
 
+(define (LifeVisitorInterface.jinit_0 this)
+  (void))
 (define (LifeVisitorInterface.jnew_0)
   (define this (new LifeVisitorInterface% [jclass "LifeVisitorInterface"]))
+  (LifeVisitorInterface.jinit_0 this)
   this)
 
 

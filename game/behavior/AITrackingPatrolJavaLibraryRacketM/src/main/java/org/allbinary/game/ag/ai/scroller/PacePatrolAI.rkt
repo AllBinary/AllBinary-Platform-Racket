@@ -25,6 +25,8 @@
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasePatrolAI.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/game/tracking/TrackingEventListenerInterface.rkt"))
 
 (define PacePatrolAI%
   (class BasePatrolAI%
@@ -116,8 +118,8 @@
         (set-field! f_firingDistance this _firingDistance))))))
 (define (PacePatrolAI.jclassValue) PacePatrolAI%)
 
-(define (PacePatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new PacePatrolAI% [jclass "PacePatrolAI"]))
+(define (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (BasePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     
     
     (set-field! f_isFollowLimitedByTerrain this #f)
@@ -125,7 +127,10 @@
       (let/ec jreturn
         (void)
         (send (TrackingEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)
-        (set-field! f_trackingList this (BasicArrayListD.jnew_0))))
+        (set-field! f_trackingList this (BasicArrayListD.jnew_0)))))
+(define (PacePatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new PacePatrolAI% [jclass "PacePatrolAI"]))
+  (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

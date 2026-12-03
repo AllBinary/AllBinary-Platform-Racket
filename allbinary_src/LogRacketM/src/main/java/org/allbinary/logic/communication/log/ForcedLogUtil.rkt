@@ -25,8 +25,11 @@
     (super-new)))
 (define (ForcedLogUtil.jclassValue) ForcedLogUtil%)
 
+(define (ForcedLogUtil.jinit_0 this)
+  (void))
 (define (ForcedLogUtil.jnew_0)
   (define this (new ForcedLogUtil% [jclass "ForcedLogUtil"]))
+  (ForcedLogUtil.jinit_0 this)
   this)
 
 (define (ForcedLogUtil.jm_log_2 _message _anyType)

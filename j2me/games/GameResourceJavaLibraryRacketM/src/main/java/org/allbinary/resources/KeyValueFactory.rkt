@@ -38,9 +38,12 @@
   KeyValueFactory.jcell_instance)
 (define (KeyValueFactory.jsetstatic_instance value) (set! KeyValueFactory.jcell_instance value))
 
+(define (KeyValueFactory.jinit_0 this)
+    (set-field! f_MAP this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+  (void))
 (define (KeyValueFactory.jnew_0)
   (define this (new KeyValueFactory% [jclass "KeyValueFactory"]))
-    (set-field! f_MAP this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+  (KeyValueFactory.jinit_0 this)
   this)
 
 (define (KeyValueFactory.jm_getInstance_0)

@@ -35,9 +35,12 @@
   InputProcessorFactory.jcell_instance)
 (define (InputProcessorFactory.jsetstatic_instance value) (set! InputProcessorFactory.jcell_instance value))
 
+(define (InputProcessorFactory.jinit_0 this)
+    (set-field! f_inputProcessor this (InputProcessor.jnew_0))
+  (void))
 (define (InputProcessorFactory.jnew_0)
   (define this (new InputProcessorFactory% [jclass "InputProcessorFactory"]))
-    (set-field! f_inputProcessor this (InputProcessor.jnew_0))
+  (InputProcessorFactory.jinit_0 this)
   this)
 
 (define (InputProcessorFactory.jm_getInstance_0)

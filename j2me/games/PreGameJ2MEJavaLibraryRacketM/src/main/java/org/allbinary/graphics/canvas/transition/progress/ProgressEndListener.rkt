@@ -32,8 +32,11 @@
   ProgressEndListener.jcell_instance)
 (define (ProgressEndListener.jsetstatic_instance value) (set! ProgressEndListener.jcell_instance value))
 
+(define (ProgressEndListener.jinit_0 this)
+  (void))
 (define (ProgressEndListener.jnew_0)
   (define this (new ProgressEndListener% [jclass "ProgressEndListener"]))
+  (ProgressEndListener.jinit_0 this)
   this)
 
 

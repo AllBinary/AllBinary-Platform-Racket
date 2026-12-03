@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseTouchInput.rkt"))
 
 (define NoButtonsBuilder%
   (class BaseTouchInput%
@@ -36,9 +37,13 @@
             (jreturn _list)))))))
 (define (NoButtonsBuilder.jclassValue) NoButtonsBuilder%)
 
+(define (NoButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (NoButtonsBuilder.jnew_0)
   (define this (new NoButtonsBuilder% [jclass "NoButtonsBuilder"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (NoButtonsBuilder.jinit_0 this)
   this)
 
 

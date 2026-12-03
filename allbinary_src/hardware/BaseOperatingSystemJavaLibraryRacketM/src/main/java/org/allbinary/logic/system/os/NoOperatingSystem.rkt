@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./GenericOperatingSystem.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GenericOperatingSystem.rkt"))
 
 (define NoOperatingSystem%
   (class GenericOperatingSystem%
@@ -30,10 +31,13 @@
   NoOperatingSystem.jcell_NO_OPERATING_SYSTEM)
 (define (NoOperatingSystem.jsetstatic_NO_OPERATING_SYSTEM value) (set! NoOperatingSystem.jcell_NO_OPERATING_SYSTEM value))
 
+(define (NoOperatingSystem.jinit_0 this)
+  (GenericOperatingSystem.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NoOperatingSystem.jnew_0)
   (define this (new NoOperatingSystem% [jclass "NoOperatingSystem"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NoOperatingSystem.jinit_0 this)
   this)
 
 

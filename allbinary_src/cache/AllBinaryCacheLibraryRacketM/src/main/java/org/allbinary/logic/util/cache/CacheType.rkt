@@ -43,14 +43,16 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (CacheType.jclassValue) CacheType%)
 
-(define (CacheType.jnew_2 _vendor _type)
-  (define this (new CacheType% [jclass "CacheType"]))
+(define (CacheType.jinit_2 this _vendor _type)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_vendor this _vendor)
-        (set-field! f_type this _type)))
+        (set-field! f_type this _type))))
+(define (CacheType.jnew_2 _vendor _type)
+  (define this (new CacheType% [jclass "CacheType"]))
+  (CacheType.jinit_2 this _vendor _type)
   this)
 
 

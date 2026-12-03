@@ -19,6 +19,7 @@
   "./GameInitializationInterfaceFactoryInterface.rkt")
 (lazy-require ["./BaseGameInitialization.rkt" (BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameInitializationInterfaceFactoryInterface.rkt"))
 
 (define BasicBuildGameInitializerFactory%
   (class JObject%
@@ -35,8 +36,11 @@
   BasicBuildGameInitializerFactory.jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY)
 (define (BasicBuildGameInitializerFactory.jsetstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY value) (set! BasicBuildGameInitializerFactory.jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY value))
 
+(define (BasicBuildGameInitializerFactory.jinit_0 this)
+  (void))
 (define (BasicBuildGameInitializerFactory.jnew_0)
   (define this (new BasicBuildGameInitializerFactory% [jclass "BasicBuildGameInitializerFactory"]))
+  (BasicBuildGameInitializerFactory.jinit_0 this)
   this)
 
 

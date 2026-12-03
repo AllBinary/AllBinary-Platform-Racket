@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ItemIndexDx.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ItemIndexDx.rkt"))
 
 (define TempHorizontalItemIndexDx%
   (class ItemIndexDx%
@@ -29,12 +30,15 @@
         (jreturn (send (get-field f_scrollCurrentSelectionForm this) jm_getXTempHorizontalForm_4 _index _item _dx _dy)))))))
 (define (TempHorizontalItemIndexDx.jclassValue) TempHorizontalItemIndexDx%)
 
-(define (TempHorizontalItemIndexDx.jnew_1 _scrollCurrentSelectionForm)
-  (define this (new TempHorizontalItemIndexDx% [jclass "TempHorizontalItemIndexDx"]))
+(define (TempHorizontalItemIndexDx.jinit_1 this _scrollCurrentSelectionForm)
+  (ItemIndexDx.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm)))
+        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
+(define (TempHorizontalItemIndexDx.jnew_1 _scrollCurrentSelectionForm)
+  (define this (new TempHorizontalItemIndexDx% [jclass "TempHorizontalItemIndexDx"]))
+  (TempHorizontalItemIndexDx.jinit_1 this _scrollCurrentSelectionForm)
   this)
 
 

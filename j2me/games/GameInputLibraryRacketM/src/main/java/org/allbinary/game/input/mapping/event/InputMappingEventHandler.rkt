@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define InputMappingEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   InputMappingEventHandler.jcell_gameKeyEventHandler)
 (define (InputMappingEventHandler.jsetstatic_gameKeyEventHandler value) (set! InputMappingEventHandler.jcell_gameKeyEventHandler value))
 
+(define (InputMappingEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (InputMappingEventHandler.jnew_0)
   (define this (new InputMappingEventHandler% [jclass "InputMappingEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (InputMappingEventHandler.jinit_0 this)
   this)
 
 (define (InputMappingEventHandler.jm_getInstance_0)

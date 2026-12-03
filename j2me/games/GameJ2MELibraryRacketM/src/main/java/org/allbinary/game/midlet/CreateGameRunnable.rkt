@@ -50,8 +50,7 @@
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))))
 (define (CreateGameRunnable.jclassValue) CreateGameRunnable%)
 
-(define (CreateGameRunnable.jnew_2 _demoGameMidlet _hashtable)
-  (define this (new CreateGameRunnable% [jclass "CreateGameRunnable"]))
+(define (CreateGameRunnable.jinit_2 this _demoGameMidlet _hashtable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -61,7 +60,10 @@
       (let/ec jreturn
         (set-field! f_demoGameMidlet this _demoGameMidlet)
         (set-field! f_hashtable this _hashtable)
-        (set-field! f_startGameMidletEvent this (DemoGameMidletEvent.jnew_2 this (get-field f_START_GAME (DemoGameMidletStateFactory.jm_getInstance_0))))))
+        (set-field! f_startGameMidletEvent this (DemoGameMidletEvent.jnew_2 this (get-field f_START_GAME (DemoGameMidletStateFactory.jm_getInstance_0)))))))
+(define (CreateGameRunnable.jnew_2 _demoGameMidlet _hashtable)
+  (define this (new CreateGameRunnable% [jclass "CreateGameRunnable"]))
+  (CreateGameRunnable.jinit_2 this _demoGameMidlet _hashtable)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./ABTextItem.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ABTextItem.rkt"))
 
 (define CommandTextItem%
   (class ABTextItem%
@@ -33,13 +34,16 @@
         (jreturn (get-field f_command this)))))))
 (define (CommandTextItem.jclassValue) CommandTextItem%)
 
-(define (CommandTextItem.jnew_5 _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
-  (define this (new CommandTextItem% [jclass "CommandTextItem"]))
+(define (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (ABTextItem.jinit_5 this (send _command jm_getLabel_0) _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_command this _command)))
+        (set-field! f_command this _command))))
+(define (CommandTextItem.jnew_5 _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (define this (new CommandTextItem% [jclass "CommandTextItem"]))
+  (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

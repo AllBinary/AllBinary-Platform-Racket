@@ -48,8 +48,7 @@
   CanvasStrings.jcell_instance)
 (define (CanvasStrings.jsetstatic_instance value) (set! CanvasStrings.jcell_instance value))
 
-(define (CanvasStrings.jnew_0)
-  (define this (new CanvasStrings% [jclass "CanvasStrings"]))
+(define (CanvasStrings.jinit_0 this)
     (set-field! f_CONSTRUCTOR this "MyCanvas::MyCanvas")
     (set-field! f_PAUSE this "MyCanvas::pause")
     (set-field! f_UN_PAUSE this "MyCanvas::unPause")
@@ -68,6 +67,10 @@
     (set-field! f_OBJ_MODEL this "_obj")
     (set-field! f_MD2_MODEL this "_md2")
     (set-field! f__PNG this ".png")
+  (void))
+(define (CanvasStrings.jnew_0)
+  (define this (new CanvasStrings% [jclass "CanvasStrings"]))
+  (CanvasStrings.jinit_0 this)
   this)
 
 (define (CanvasStrings.jm_getInstance_0)

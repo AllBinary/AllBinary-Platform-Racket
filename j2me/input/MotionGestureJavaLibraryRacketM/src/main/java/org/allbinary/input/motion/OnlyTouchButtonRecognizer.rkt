@@ -19,6 +19,7 @@
   "./MotionRecognizer.rkt")
 (lazy-require ["../../../../org/allbinary/input/motion/button/TouchButtonRecognizer.rkt" (TouchButtonRecognizer.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./MotionRecognizer.rkt"))
 
 (define OnlyTouchButtonRecognizer%
   (class MotionRecognizer%
@@ -48,13 +49,16 @@
             (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId))))))))
 (define (OnlyTouchButtonRecognizer.jclassValue) OnlyTouchButtonRecognizer%)
 
-(define (OnlyTouchButtonRecognizer.jnew_0)
-  (define this (new OnlyTouchButtonRecognizer% [jclass "OnlyTouchButtonRecognizer"]))
+(define (OnlyTouchButtonRecognizer.jinit_0 this)
+  (MotionRecognizer.jinit_0 this)
     
     (set-field! f_touchButtonProcessing this #f)
     (let ()
       (let/ec jreturn
-        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0))))
+        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
+(define (OnlyTouchButtonRecognizer.jnew_0)
+  (define this (new OnlyTouchButtonRecognizer% [jclass "OnlyTouchButtonRecognizer"]))
+  (OnlyTouchButtonRecognizer.jinit_0 this)
   this)
 
 

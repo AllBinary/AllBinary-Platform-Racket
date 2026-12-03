@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onResizable")))))
 (define (ResizableListenerInterface.jclassValue) ResizableListenerInterface%)
 
+(define (ResizableListenerInterface.jinit_0 this)
+  (void))
 (define (ResizableListenerInterface.jnew_0)
   (define this (new ResizableListenerInterface% [jclass "ResizableListenerInterface"]))
+  (ResizableListenerInterface.jinit_0 this)
   this)
 
 

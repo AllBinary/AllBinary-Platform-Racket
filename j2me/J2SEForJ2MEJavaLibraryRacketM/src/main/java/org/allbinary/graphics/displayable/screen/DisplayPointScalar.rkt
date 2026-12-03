@@ -41,10 +41,12 @@
   DisplayPointScalar.jcell_instance)
 (define (DisplayPointScalar.jsetstatic_instance value) (set! DisplayPointScalar.jcell_instance value))
 
+(define (DisplayPointScalar.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DisplayPointScalar.jnew_0)
   (define this (new DisplayPointScalar% [jclass "DisplayPointScalar"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DisplayPointScalar.jinit_0 this)
   this)
 
 (define (DisplayPointScalar.jm_getInstance_0)

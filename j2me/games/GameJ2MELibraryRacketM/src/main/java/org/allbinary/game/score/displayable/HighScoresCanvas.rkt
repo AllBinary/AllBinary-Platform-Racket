@@ -31,6 +31,8 @@
 (lazy-require ["../../../../../org/allbinary/thread/SecondaryThreadPool.rkt" (SecondaryThreadPool.jm_getInstance_0)])
 (lazy-require ["./HighScoreRunnable.rkt" (HighScoreRunnable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/displayable/canvas/GameCommandCanvas.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/score/HighScoresResultsListener.rkt"))
 
 (define HighScoresCanvas%
   (class GameCommandCanvas%
@@ -106,10 +108,10 @@
             (set! _index (send (get-field f_highScoreCommandsFactory this) jm_getIndex_1 _command))
             (set! _nextIndex (JR.i32 (+ _index 1)))
             (set! _highScoresArray (send (get-field f_highScoresHelper this) jm_getHighScoresArray_0))
-            (when (>= _nextIndex (vector-length _highScoresArray))
+            (when (>= _nextIndex (JR.length _highScoresArray))
                 (begin
                 (set! _nextIndex 0)))
-            (if (> (vector-length _highScoresArray) 0)
+            (if (> (JR.length _highScoresArray) 0)
                 (begin
                 (send (send this jm_getHighScoresPaintable_0) jm_setHighScores_1 (vector-ref _highScoresArray _index)))
                 (begin
@@ -141,8 +143,8 @@
   HighScoresCanvas.jcell_NAME)
 (define (HighScoresCanvas.jsetstatic_NAME value) (set! HighScoresCanvas.jcell_NAME value))
 
-(define (HighScoresCanvas.jnew_6 _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
-  (define this (new HighScoresCanvas% [jclass "HighScoresCanvas"]))
+(define (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
+  (GameCommandCanvas.jinit_4 this _commandListener (HighScoresCanvas.jstatic_NAME) (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
     (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
     (set-field! f_highScoreCommandsFactory this (HighScoreCommandsFactory.jm_getInstance_0))
     (set-field! f_waitPaintable this (SimpleTextPaintable.jnew_2 (get-field f_PLEASE_WAIT_FOR_SERVER (get-field f_commonStrings this)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
@@ -165,14 +167,17 @@
         (send (get-field f_waitPaintable this) jm_setBasicColorP_1 (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
         (send (send this jm_getHighScoresPaintable_0) jm_setBasicColorP_1 (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
         (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f))
-        (if (= (vector-length (send (get-field f_highScoresHelper this) jm_getHighScoresArray_0)) (vector-length (get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0))))
+        (if (= (JR.length (send (get-field f_highScoresHelper this) jm_getHighScoresArray_0)) (JR.length (get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0))))
             (begin
             (send this jm_setPaintable_1 (get-field f_waitPaintable this)))
             (begin
             (JR.className (get-field f_logUtil this))
             (send this jm_updateCommand_1 (get-field f_currentCommand this))
             (send this jm_setPaintable_1 (send this jm_getHighScoresPaintable_0))))
-        (send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (HighScoreRunnable.jnew_1 this))))
+        (send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (HighScoreRunnable.jnew_1 this)))))
+(define (HighScoresCanvas.jnew_6 _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
+  (define this (new HighScoresCanvas% [jclass "HighScoresCanvas"]))
+  (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
   this)
 
 

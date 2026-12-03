@@ -41,8 +41,7 @@
   DirectionUtil.jcell_instance)
 (define (DirectionUtil.jsetstatic_instance value) (set! DirectionUtil.jcell_instance value))
 
-(define (DirectionUtil.jnew_0)
-  (define this (new DirectionUtil% [jclass "DirectionUtil"]))
+(define (DirectionUtil.jinit_0 this)
     (set-field! f_directionArray this (JR.newArray JR.null 10))
     (set-field! f_directionArray2 this (JR.newArray JR.null 10))
     (let ([_angleFactory JR.null][_directionFactory JR.null])
@@ -56,7 +55,10 @@
         (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_LEFT _directionFactory)) (get-field f_LEFT _angleFactory))
         (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_RIGHT _directionFactory)) (get-field f_RIGHT _angleFactory))
         (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_UP _directionFactory)) (get-field f_UP _angleFactory))
-        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_DOWN _directionFactory)) (get-field f_DOWN _angleFactory))))
+        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_DOWN _directionFactory)) (get-field f_DOWN _angleFactory)))))
+(define (DirectionUtil.jnew_0)
+  (define this (new DirectionUtil% [jclass "DirectionUtil"]))
+  (DirectionUtil.jinit_0 this)
   this)
 
 (define (DirectionUtil.jm_getInstance_0)

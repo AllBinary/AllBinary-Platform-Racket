@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define GyroSensorUpdateProcessor%
   (class Processor%
@@ -27,8 +28,12 @@
       (let/ec jreturn (void))))))
 (define (GyroSensorUpdateProcessor.jclassValue) GyroSensorUpdateProcessor%)
 
+(define (GyroSensorUpdateProcessor.jinit_0 this)
+  (Processor.jinit_0 this)
+  (void))
 (define (GyroSensorUpdateProcessor.jnew_0)
   (define this (new GyroSensorUpdateProcessor% [jclass "GyroSensorUpdateProcessor"]))
+  (GyroSensorUpdateProcessor.jinit_0 this)
   this)
 
 

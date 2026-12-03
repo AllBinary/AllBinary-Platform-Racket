@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "update")))))
 (define (UpdateInterface.jclassValue) UpdateInterface%)
 
+(define (UpdateInterface.jinit_0 this)
+  (void))
 (define (UpdateInterface.jnew_0)
   (define this (new UpdateInterface% [jclass "UpdateInterface"]))
+  (UpdateInterface.jinit_0 this)
   this)
 
 

@@ -19,6 +19,7 @@
   "./DownGameKeyEventHandlerBase.rkt")
 (lazy-require ["../../../../../org/allbinary/game/input/LocalPlayerInputIdFactory.rkt" (LocalPlayerInputIdFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./DownGameKeyEventHandlerBase.rkt"))
 
 (define DownGameKeyEventHandler%
   (class DownGameKeyEventHandlerBase%
@@ -38,7 +39,7 @@
       (let/ec jreturn
         (super jm_removeAllListeners_0)
         (begin
-            (set! _index (JR.i32 (- (vector-length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index)))
@@ -48,7 +49,7 @@
       (let/ec jreturn
         (super jm_removeListenerSingleThreaded_1 _eventListenerInterface)
         (begin
-            (set! _index (JR.i32 (- (vector-length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index)))
@@ -58,7 +59,7 @@
       (let/ec jreturn
         (super jm_removeListener_1 _eventListenerInterface)
         (begin
-            (set! _index (JR.i32 (- (vector-length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index)))
@@ -77,11 +78,14 @@
   DownGameKeyEventHandler.jcell_instanceArray)
 (define (DownGameKeyEventHandler.jsetstatic_instanceArray value) (set! DownGameKeyEventHandler.jcell_instanceArray value))
 
-(define (DownGameKeyEventHandler.jnew_0)
-  (define this (new DownGameKeyEventHandler% [jclass "DownGameKeyEventHandler"]))
+(define (DownGameKeyEventHandler.jinit_0 this)
+  (DownGameKeyEventHandlerBase.jinit_0 this)
     (set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DownGameKeyEventHandler.jnew_0)
+  (define this (new DownGameKeyEventHandler% [jclass "DownGameKeyEventHandler"]))
+  (DownGameKeyEventHandler.jinit_0 this)
   this)
 
 (define (DownGameKeyEventHandler.jm_getInstance_0)

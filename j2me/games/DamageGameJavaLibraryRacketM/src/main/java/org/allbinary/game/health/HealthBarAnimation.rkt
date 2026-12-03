@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/game/graphics/hud/BasicHudFactory.rkt" (BasicHudFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
 
 (define HealthBarAnimation%
   (class Animation%
@@ -62,8 +63,8 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (HealthBarAnimation.jclassValue) HealthBarAnimation%)
 
-(define (HealthBarAnimation.jnew_2 _layerInterface _location)
-  (define this (new HealthBarAnimation% [jclass "HealthBarAnimation"]))
+(define (HealthBarAnimation.jinit_2 this _layerInterface _location)
+  (Animation.jinit_0 this)
     (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
     
     
@@ -84,7 +85,10 @@
             (begin
             (set-field! f_thickness this 2))
             (begin
-            (set-field! f_thickness this 1))))))
+            (set-field! f_thickness this 1)))))))
+(define (HealthBarAnimation.jnew_2 _layerInterface _location)
+  (define this (new HealthBarAnimation% [jclass "HealthBarAnimation"]))
+  (HealthBarAnimation.jinit_2 this _layerInterface _location)
   this)
 
 

@@ -19,6 +19,7 @@
   "./J2MEGameInputMapping.rkt")
 (lazy-require ["./NormalJ2MEDefaultGameInputMapping.rkt" (NormalJ2MEDefaultGameInputMapping.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./J2MEGameInputMapping.rkt"))
 
 (define NormalJ2MEGameInputMapping%
   (class J2MEGameInputMapping%
@@ -29,8 +30,12 @@
         (jreturn (send (NormalJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (NormalJ2MEGameInputMapping.jclassValue) NormalJ2MEGameInputMapping%)
 
+(define (NormalJ2MEGameInputMapping.jinit_0 this)
+  (J2MEGameInputMapping.jinit_0 this)
+  (void))
 (define (NormalJ2MEGameInputMapping.jnew_0)
   (define this (new NormalJ2MEGameInputMapping% [jclass "NormalJ2MEGameInputMapping"]))
+  (NormalJ2MEGameInputMapping.jinit_0 this)
   this)
 
 

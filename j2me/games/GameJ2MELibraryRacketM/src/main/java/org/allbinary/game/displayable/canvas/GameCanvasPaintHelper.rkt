@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/paint/ProcessPaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/ProcessPaintable.rkt"))
 
 (define GameCanvasPaintHelper%
   (class ProcessPaintable%
@@ -32,12 +33,15 @@
         (send (get-field f_gameCanvas this) jm_draw_1 _graphics))))))
 (define (GameCanvasPaintHelper.jclassValue) GameCanvasPaintHelper%)
 
-(define (GameCanvasPaintHelper.jnew_1 _gameCanvas)
-  (define this (new GameCanvasPaintHelper% [jclass "GameCanvasPaintHelper"]))
+(define (GameCanvasPaintHelper.jinit_1 this _gameCanvas)
+  (ProcessPaintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (GameCanvasPaintHelper.jnew_1 _gameCanvas)
+  (define this (new GameCanvasPaintHelper% [jclass "GameCanvasPaintHelper"]))
+  (GameCanvasPaintHelper.jinit_1 this _gameCanvas)
   this)
 
 

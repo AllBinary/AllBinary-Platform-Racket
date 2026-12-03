@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define TickableInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "processTick")))))
 (define (TickableInterface.jclassValue) TickableInterface%)
 
+(define (TickableInterface.jinit_0 this)
+  (void))
 (define (TickableInterface.jnew_0)
   (define this (new TickableInterface% [jclass "TickableInterface"]))
+  (TickableInterface.jinit_0 this)
   this)
 
 

@@ -28,12 +28,14 @@
         (jreturn (get-field f_name this)))))))
 (define (GameState.jclassValue) GameState%)
 
-(define (GameState.jnew_2 _name _state)
-  (define this (new GameState% [jclass "GameState"]))
+(define (GameState.jinit_2 this _name _state)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (GameState.jnew_2 _name _state)
+  (define this (new GameState% [jclass "GameState"]))
+  (GameState.jinit_2 this _name _state)
   this)
 
 

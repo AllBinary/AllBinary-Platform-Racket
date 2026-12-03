@@ -103,8 +103,7 @@
         (set-field! f_mouseButtonMask this _mouseButtonMask))))))
 (define (MotionGestureConfiguration.jclassValue) MotionGestureConfiguration%)
 
-(define (MotionGestureConfiguration.jnew_0)
-  (define this (new MotionGestureConfiguration% [jclass "MotionGestureConfiguration"]))
+(define (MotionGestureConfiguration.jinit_0 this)
     (set-field! f_diagonalMotionGestureAllowed this #t)
     (set-field! f_diagonalTolerance this 7)
     (set-field! f_minimumMotionGesture this 9)
@@ -114,7 +113,10 @@
     (set-field! f_mouseButtonMask this 0)
     (set-field! f_activeCommands this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (MotionGestureConfiguration.jnew_0)
+  (define this (new MotionGestureConfiguration% [jclass "MotionGestureConfiguration"]))
+  (MotionGestureConfiguration.jinit_0 this)
   this)
 
 

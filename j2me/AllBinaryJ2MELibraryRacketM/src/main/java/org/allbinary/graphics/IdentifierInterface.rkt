@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getId")))))
 (define (IdentifierInterface.jclassValue) IdentifierInterface%)
 
+(define (IdentifierInterface.jinit_0 this)
+  (void))
 (define (IdentifierInterface.jnew_0)
   (define this (new IdentifierInterface% [jclass "IdentifierInterface"]))
+  (IdentifierInterface.jinit_0 this)
   this)
 
 

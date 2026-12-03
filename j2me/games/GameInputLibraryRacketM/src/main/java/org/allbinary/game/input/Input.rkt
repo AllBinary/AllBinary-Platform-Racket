@@ -52,14 +52,16 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (Input.jclassValue) Input%)
 
-(define (Input.jnew_2 _id _name)
-  (define this (new Input% [jclass "Input"]))
+(define (Input.jinit_2 this _id _name)
     
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (send this jm_setId_1 _id)
-        (send this jm_setName_1 _name)))
+        (send this jm_setName_1 _name))))
+(define (Input.jnew_2 _id _name)
+  (define this (new Input% [jclass "Input"]))
+  (Input.jinit_2 this _id _name)
   this)
 
 

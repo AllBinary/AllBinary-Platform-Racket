@@ -66,9 +66,12 @@
   GameInitializationUtil.jcell_instance)
 (define (GameInitializationUtil.jsetstatic_instance value) (set! GameInitializationUtil.jcell_instance value))
 
+(define (GameInitializationUtil.jinit_0 this)
+    (set-field! f_EVENT this (GameInitializedEvent.jnew_1 this))
+  (void))
 (define (GameInitializationUtil.jnew_0)
   (define this (new GameInitializationUtil% [jclass "GameInitializationUtil"]))
-    (set-field! f_EVENT this (GameInitializedEvent.jnew_1 this))
+  (GameInitializationUtil.jinit_0 this)
   this)
 
 (define (GameInitializationUtil.jm_getInstance_0)

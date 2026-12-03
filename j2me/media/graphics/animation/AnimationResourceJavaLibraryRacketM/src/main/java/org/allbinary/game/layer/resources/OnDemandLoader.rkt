@@ -66,10 +66,10 @@
         (set! _portion 120)
         (set! _index 0)
         (set! _onDemandArray (send _layerPlacementInterfaceBasicArrayListFactoryInterface jm_getOnDemandResources_0))
-        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START _commonStrings)) jm_appendint_1 (vector-length _onDemandArray)) jm_toString_0) this "initLevel")
+        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START _commonStrings)) jm_appendint_1 (JR.length _onDemandArray)) jm_toString_0) this "initLevel")
         (set! _onDemandResources JR.null)
         (begin
-            (set! _onDemandIndex (vector-length _onDemandArray))
+            (set! _onDemandIndex (JR.length _onDemandArray))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _onDemandIndex 1))]) (set! _onDemandIndex jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _onDemandResources (send (get-field f_onDemandResourcesFactory this) jm_remove_1 (vector-ref _onDemandArray _onDemandIndex)))
@@ -78,8 +78,7 @@
                 (set! _index (send _onDemandResources jm_initAt_5 _imageCache (get-field f_resourceAnimationInterfaceFactoryInterfaceFactory this) _portion _loadingString _index))))) (jloop))))))))))
 (define (OnDemandLoader.jclassValue) OnDemandLoader%)
 
-(define (OnDemandLoader.jnew_3 _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
-  (define this (new OnDemandLoader% [jclass "OnDemandLoader"]))
+(define (OnDemandLoader.jinit_3 this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
     
     
     
@@ -87,7 +86,10 @@
       (let/ec jreturn
         (set-field! f_onDemandResourcesFactory this _onDemandResourcesFactory)
         (set-field! f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory this _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
-        (set-field! f_resourceAnimationInterfaceFactoryInterfaceFactory this _resourceAnimationInterfaceFactoryInterfaceFactory)))
+        (set-field! f_resourceAnimationInterfaceFactoryInterfaceFactory this _resourceAnimationInterfaceFactoryInterfaceFactory))))
+(define (OnDemandLoader.jnew_3 _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
+  (define this (new OnDemandLoader% [jclass "OnDemandLoader"]))
+  (OnDemandLoader.jinit_3 this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
   this)
 
 

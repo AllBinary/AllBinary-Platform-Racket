@@ -39,11 +39,13 @@
   AnalogLocationInputFactory.jcell_instance)
 (define (AnalogLocationInputFactory.jsetstatic_instance value) (set! AnalogLocationInputFactory.jcell_instance value))
 
-(define (AnalogLocationInputFactory.jnew_0)
-  (define this (new AnalogLocationInputFactory% [jclass "AnalogLocationInputFactory"]))
+(define (AnalogLocationInputFactory.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AnalogLocationInputFactory.jnew_0)
+  (define this (new AnalogLocationInputFactory% [jclass "AnalogLocationInputFactory"]))
+  (AnalogLocationInputFactory.jinit_0 this)
   this)
 
 (define (AnalogLocationInputFactory.jm_getInstance_0)

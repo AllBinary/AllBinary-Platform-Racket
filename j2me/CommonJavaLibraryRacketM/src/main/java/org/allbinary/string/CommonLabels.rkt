@@ -44,8 +44,7 @@
   CommonLabels.jcell_instance)
 (define (CommonLabels.jsetstatic_instance value) (set! CommonLabels.jcell_instance value))
 
-(define (CommonLabels.jnew_0)
-  (define this (new CommonLabels% [jclass "CommonLabels"]))
+(define (CommonLabels.jinit_0 this)
     (set-field! f_WIDTH_LABEL this " Width: ")
     (set-field! f_HEIGHT_LABEL this " Height: ")
     (set-field! f_END_LABEL this "End: ")
@@ -61,6 +60,10 @@
     (set-field! f_ITEM_LABEL this "Item: ")
     (set-field! f_RESULT_ this "Result: ")
     (set-field! f_COLON_SEP this ": ")
+  (void))
+(define (CommonLabels.jnew_0)
+  (define this (new CommonLabels% [jclass "CommonLabels"]))
+  (CommonLabels.jinit_0 this)
   this)
 
 (define (CommonLabels.jm_getInstance_0)

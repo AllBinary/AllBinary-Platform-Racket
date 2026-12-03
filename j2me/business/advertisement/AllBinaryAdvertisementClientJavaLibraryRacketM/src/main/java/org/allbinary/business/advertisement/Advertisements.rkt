@@ -98,11 +98,14 @@
         (send this jm_stopAllPage_0))))))
 (define (Advertisements.jclassValue) Advertisements%)
 
-(define (Advertisements.jnew_0)
-  (define this (new Advertisements% [jclass "Advertisements"]))
+(define (Advertisements.jinit_0 this)
     (set-field! f_bannerList this (BasicArrayListD.jnew_0))
     (set-field! f_pageList this (BasicArrayListD.jnew_0))
     (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+  (void))
+(define (Advertisements.jnew_0)
+  (define this (new Advertisements% [jclass "Advertisements"]))
+  (Advertisements.jinit_0 this)
   this)
 
 

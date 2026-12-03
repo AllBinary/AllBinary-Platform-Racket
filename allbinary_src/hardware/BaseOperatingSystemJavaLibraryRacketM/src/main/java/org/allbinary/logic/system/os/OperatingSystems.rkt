@@ -49,8 +49,7 @@
   OperatingSystems.jcell_instance)
 (define (OperatingSystems.jsetstatic_instance value) (set! OperatingSystems.jcell_instance value))
 
-(define (OperatingSystems.jnew_0)
-  (define this (new OperatingSystems% [jclass "OperatingSystems"]))
+(define (OperatingSystems.jinit_0 this)
     (set-field! f_LINUX this "Linux")
     (set-field! f_WINDOWS this "Windows")
     (set-field! f_SOLARIS this "Solaris")
@@ -64,7 +63,10 @@
     (set-field! f_HARMONY this "HarmonyOS")
     (set-field! f_unknownSpecificOSAllowed this #t)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OperatingSystems.jnew_0)
+  (define this (new OperatingSystems% [jclass "OperatingSystems"]))
+  (OperatingSystems.jinit_0 this)
   this)
 
 (define (OperatingSystems.jm_getInstance_0)

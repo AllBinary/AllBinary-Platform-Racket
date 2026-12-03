@@ -19,6 +19,7 @@
   "./XmlRpcHandler.rkt")
 (lazy-require ["../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./XmlRpcHandler.rkt"))
 
 (define NullXmlRpcHandler%
   (class JObject%
@@ -35,8 +36,11 @@
   NullXmlRpcHandler.jcell_NULL_XML_RPC_HANDLER)
 (define (NullXmlRpcHandler.jsetstatic_NULL_XML_RPC_HANDLER value) (set! NullXmlRpcHandler.jcell_NULL_XML_RPC_HANDLER value))
 
+(define (NullXmlRpcHandler.jinit_0 this)
+  (void))
 (define (NullXmlRpcHandler.jnew_0)
   (define this (new NullXmlRpcHandler% [jclass "NullXmlRpcHandler"]))
+  (NullXmlRpcHandler.jinit_0 this)
   this)
 
 

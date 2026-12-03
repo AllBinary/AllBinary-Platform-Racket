@@ -36,8 +36,7 @@
   TrackballMotionGestureFactory.jcell_instance)
 (define (TrackballMotionGestureFactory.jsetstatic_instance value) (set! TrackballMotionGestureFactory.jcell_instance value))
 
-(define (TrackballMotionGestureFactory.jnew_0)
-  (define this (new TrackballMotionGestureFactory% [jclass "TrackballMotionGestureFactory"]))
+(define (TrackballMotionGestureFactory.jinit_0 this)
     
     
     
@@ -48,7 +47,10 @@
         (set-field! f_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 26)) "L Trackball"))
         (set-field! f_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 27)) "R Trackball"))
         (set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 28)) "Up Trackball"))
-        (set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 29)) "D Trackball"))))
+        (set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 29)) "D Trackball")))))
+(define (TrackballMotionGestureFactory.jnew_0)
+  (define this (new TrackballMotionGestureFactory% [jclass "TrackballMotionGestureFactory"]))
+  (TrackballMotionGestureFactory.jinit_0 this)
   this)
 
 (define (TrackballMotionGestureFactory.jm_getInstance_0)

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (LayerInterfaceVisitor.jclassValue) LayerInterfaceVisitor%)
 
+(define (LayerInterfaceVisitor.jinit_0 this)
+  (void))
 (define (LayerInterfaceVisitor.jnew_0)
   (define this (new LayerInterfaceVisitor% [jclass "LayerInterfaceVisitor"]))
+  (LayerInterfaceVisitor.jinit_0 this)
   this)
 
 

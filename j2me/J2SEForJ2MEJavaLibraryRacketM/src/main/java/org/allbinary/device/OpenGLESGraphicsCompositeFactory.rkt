@@ -39,9 +39,12 @@
   OpenGLESGraphicsCompositeFactory.jcell_instance)
 (define (OpenGLESGraphicsCompositeFactory.jsetstatic_instance value) (set! OpenGLESGraphicsCompositeFactory.jcell_instance value))
 
+(define (OpenGLESGraphicsCompositeFactory.jinit_0 this)
+    (set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
+  (void))
 (define (OpenGLESGraphicsCompositeFactory.jnew_0)
   (define this (new OpenGLESGraphicsCompositeFactory% [jclass "OpenGLESGraphicsCompositeFactory"]))
-    (set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
+  (OpenGLESGraphicsCompositeFactory.jinit_0 this)
   this)
 
 (define (OpenGLESGraphicsCompositeFactory.jm_getInstance_0)

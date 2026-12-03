@@ -80,13 +80,15 @@
             (jreturn (RecordComparator.jstatic_EQUIVALENT))))))))))
 (define (ScoreComparator.jclassValue) ScoreComparator%)
 
-(define (ScoreComparator.jnew_1 _isHighestBest)
-  (define this (new ScoreComparator% [jclass "ScoreComparator"]))
+(define (ScoreComparator.jinit_1 this _isHighestBest)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_isHighestBest this _isHighestBest)))
+        (set-field! f_isHighestBest this _isHighestBest))))
+(define (ScoreComparator.jnew_1 _isHighestBest)
+  (define this (new ScoreComparator% [jclass "ScoreComparator"]))
+  (ScoreComparator.jinit_1 this _isHighestBest)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./TickableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TickableInterface.rkt"))
 
 (define NullTickable%
   (class JObject%
@@ -38,9 +39,12 @@
   NullTickable.jcell_SINGLETON)
 (define (NullTickable.jsetstatic_SINGLETON value) (set! NullTickable.jcell_SINGLETON value))
 
+(define (NullTickable.jinit_0 this)
+    (set-field! f_NAME this "NulLTickable")
+  (void))
 (define (NullTickable.jnew_0)
   (define this (new NullTickable% [jclass "NullTickable"]))
-    (set-field! f_NAME this "NulLTickable")
+  (NullTickable.jinit_0 this)
   this)
 
 (define (NullTickable.jm_getInstance_0)

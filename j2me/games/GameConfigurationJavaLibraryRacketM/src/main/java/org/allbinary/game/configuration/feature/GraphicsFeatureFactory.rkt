@@ -40,8 +40,7 @@
   GraphicsFeatureFactory.jcell_instance)
 (define (GraphicsFeatureFactory.jsetstatic_instance value) (set! GraphicsFeatureFactory.jcell_instance value))
 
-(define (GraphicsFeatureFactory.jnew_0)
-  (define this (new GraphicsFeatureFactory% [jclass "GraphicsFeatureFactory"]))
+(define (GraphicsFeatureFactory.jinit_0 this)
     (set-field! f_NONE this (GraphicsFeature.jnew_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
     (set-field! f_TRANSPARENT_IMAGE_CREATION this (GraphicsFeature.jnew_1 "Transparent Image Creation"))
     (set-field! f_IMAGE_GRAPHICS this (GraphicsFeature.jnew_1 "Image Graphics"))
@@ -52,7 +51,10 @@
     (set-field! f_VECTOR_GRAPHICS this (GraphicsFeature.jnew_1 "BasicArrayList Graphics"))
     (set-field! f_VECTOR_TO_IMAGE_GRAPHICS this (GraphicsFeature.jnew_1 "BasicArrayList To Image Graphics"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GraphicsFeatureFactory.jnew_0)
+  (define this (new GraphicsFeatureFactory% [jclass "GraphicsFeatureFactory"]))
+  (GraphicsFeatureFactory.jinit_0 this)
   this)
 
 (define (GraphicsFeatureFactory.jm_getInstance_0)

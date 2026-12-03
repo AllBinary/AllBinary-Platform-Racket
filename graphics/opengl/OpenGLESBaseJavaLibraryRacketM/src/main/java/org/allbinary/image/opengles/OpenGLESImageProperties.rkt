@@ -33,8 +33,7 @@
     (field [f_alphaf 0.0])))
 (define (OpenGLESImageProperties.jclassValue) OpenGLESImageProperties%)
 
-(define (OpenGLESImageProperties.jnew_0)
-  (define this (new OpenGLESImageProperties% [jclass "OpenGLESImageProperties"]))
+(define (OpenGLESImageProperties.jinit_0 this)
     (set-field! f_textureID this (JR.i32 (- 1)))
     (set-field! f_scaleX this 1.0)
     (set-field! f_scaleY this 1.0)
@@ -45,6 +44,10 @@
     (set-field! f_greenf this 1.0)
     (set-field! f_bluef this 1.0)
     (set-field! f_alphaf this 1.0)
+  (void))
+(define (OpenGLESImageProperties.jnew_0)
+  (define this (new OpenGLESImageProperties% [jclass "OpenGLESImageProperties"]))
+  (OpenGLESImageProperties.jinit_0 this)
   this)
 
 

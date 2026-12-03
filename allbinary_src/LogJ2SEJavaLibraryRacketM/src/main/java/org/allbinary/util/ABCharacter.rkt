@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABCharacter.jclassValue) ABCharacter%)
 
+(define (ABCharacter.jinit_0 this)
+  (void))
 (define (ABCharacter.jnew_0)
   (define this (new ABCharacter% [jclass "ABCharacter"]))
+  (ABCharacter.jinit_0 this)
   this)
 
 (define (ABCharacter.jm_toString_1 _ch)

@@ -50,8 +50,11 @@
   ImageFactory.jcell_instance)
 (define (ImageFactory.jsetstatic_instance value) (set! ImageFactory.jcell_instance value))
 
+(define (ImageFactory.jinit_0 this)
+  (void))
 (define (ImageFactory.jnew_0)
   (define this (new ImageFactory% [jclass "ImageFactory"]))
+  (ImageFactory.jinit_0 this)
   this)
 
 (define (ImageFactory.jm_getInstance_0)

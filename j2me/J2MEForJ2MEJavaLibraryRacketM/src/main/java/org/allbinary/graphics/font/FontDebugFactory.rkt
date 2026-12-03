@@ -33,8 +33,11 @@
   FontDebugFactory.jcell_instance)
 (define (FontDebugFactory.jsetstatic_instance value) (set! FontDebugFactory.jcell_instance value))
 
+(define (FontDebugFactory.jinit_0 this)
+  (void))
 (define (FontDebugFactory.jnew_0)
   (define this (new FontDebugFactory% [jclass "FontDebugFactory"]))
+  (FontDebugFactory.jinit_0 this)
   this)
 
 (define (FontDebugFactory.jm_getInstance_0)

@@ -51,7 +51,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _integer (vector-ref (get-field f_objectArray (get-field f_idList this)) _index))
-            (send this jm_delete_2 _abeClientInformation (send _integer jm_intValue_0)))
+            (send this jm_delete_2 _abeClientInformation (JR.i32 (JR.toIntegral _integer))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (send this jm_clear_0))))
     (define/public (jm_delete_2 _abeClientInformation _deleteId)
@@ -87,8 +87,7 @@
         (send (get-field f_idList this) jm_clear_0))))))
 (define (BasicPersitance.jclassValue) BasicPersitance%)
 
-(define (BasicPersitance.jnew_1 _recordId)
-  (define this (new BasicPersitance% [jclass "BasicPersitance"]))
+(define (BasicPersitance.jinit_1 this _recordId)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_persistanceStrings this (PersistanceStrings.jm_getInstance_0))
@@ -98,7 +97,10 @@
     (set-field! f_idList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_recordId this _recordId)))
+        (set-field! f_recordId this _recordId))))
+(define (BasicPersitance.jnew_1 _recordId)
+  (define this (new BasicPersitance% [jclass "BasicPersitance"]))
+  (BasicPersitance.jinit_1 this _recordId)
   this)
 
 

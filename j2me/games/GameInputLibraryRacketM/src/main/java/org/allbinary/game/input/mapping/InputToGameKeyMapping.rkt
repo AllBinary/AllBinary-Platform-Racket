@@ -27,6 +27,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./InputMapping.rkt"))
 
 (define InputToGameKeyMapping%
   (class InputMapping%
@@ -39,7 +40,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_platformToGameKeyMapping this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_platformToGameKeyMapping this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (vector-set! (get-field f_platformToGameKeyMapping this) _index (get-field f_NONE (get-field f_gameKeyFactory this))))
@@ -86,13 +87,13 @@
     (let ([_id JR.null])
       (let/ec jreturn
         (set! _id (send _mappedToInput jm_getId_0))
-        (when (and (>= _id 0) (< _id (vector-length (get-field f_platformToGameKeyMapping this))))
+        (when (and (>= _id 0) (< _id (JR.length (get-field f_platformToGameKeyMapping this))))
             (begin
             (vector-set! (get-field f_platformToGameKeyMapping this) _id _input))))))
     (define/public (jm_getMaxMappable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-length (get-field f_platformToGameKeyMapping this))))))
+        (jreturn (JR.length (get-field f_platformToGameKeyMapping this))))))
     (define/public (jm_getReverseInstance_1 _id)
     (let ([_list JR.null][_inputFactory JR.null][_input JR.null][_index JR.null])
       (let/ec jreturn
@@ -100,7 +101,7 @@
         (set! _inputFactory (InputFactory.jm_getInstance_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_platformToGameKeyMapping this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_platformToGameKeyMapping this)))
                 (let/ec jcontinue
             (when (= (JR.className (vector-ref (get-field f_platformToGameKeyMapping this) _index)) _id)
                 (begin
@@ -114,7 +115,7 @@
     (let ([_key JR.null])
       (let/ec jreturn
         (set! _key (send _canvas jm_getKeyCode_1 (send _gameKey jm_getId_0)))
-        (if (and (< _key 0) (< (JR.i32 (- _key)) (vector-length (get-field f_negativePlatformToGameKeyMapping this))))
+        (if (and (< _key 0) (< (JR.i32 (- _key)) (JR.length (get-field f_negativePlatformToGameKeyMapping this))))
             (begin
             (vector-set! (get-field f_negativePlatformToGameKeyMapping this) (JR.i32 (- _key)) _gameKey))
             (if (> _key 0)
@@ -130,7 +131,7 @@
         (set! _nextKey 0)
         (set! _smallestKey 0)
         (begin
-            (set! _index (vector-length (get-field f_mappedGameKeys this)))
+            (set! _index (JR.length (get-field f_mappedGameKeys this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _nextKey (send _canvas jm_getKeyCode_1 (JR.className (vector-ref (get-field f_mappedGameKeys this) _index))))
@@ -153,23 +154,23 @@
                     (set! _smallestKey (JR.i32 (- 256)))))
                 (set! _negativePlatformToGameKeyMapping (JR.newArray JR.null (JR.i32 (- _smallestKey))))
                 (begin
-                    (set! _index (vector-length _negativePlatformToGameKeyMapping))
+                    (set! _index (JR.length _negativePlatformToGameKeyMapping))
                     (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                         (let/ec jcontinue
                     (vector-set! _negativePlatformToGameKeyMapping _index (get-field f_NONE (get-field f_gameKeyFactory this)))) (jloop)))))
                 (set-field! f_negativePlatformToGameKeyMapping this _negativePlatformToGameKeyMapping)))
             (begin
-                (set! _index (vector-length (get-field f_mappedGameKeys this)))
+                (set! _index (JR.length (get-field f_mappedGameKeys this)))
                 (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                     (let/ec jcontinue
                 (send this jm_initGameKey_2 _canvas (vector-ref (get-field f_mappedGameKeys this) _index))) (jloop)))))))))
     (define/public (jm_getInstanceForCanvas_2 _canvas _id)
     (let ()
       (let/ec jreturn
-        (if (and (>= _id 0) (< _id (vector-length (get-field f_platformToGameKeyMapping this))))
+        (if (and (>= _id 0) (< _id (JR.length (get-field f_platformToGameKeyMapping this))))
             (begin
             (jreturn (vector-ref (get-field f_platformToGameKeyMapping this) _id)))
-            (if (and (< _id 0) (< (JR.i32 (- _id)) (vector-length (get-field f_negativePlatformToGameKeyMapping this))))
+            (if (and (< _id 0) (< (JR.i32 (- _id)) (JR.length (get-field f_negativePlatformToGameKeyMapping this))))
             (begin
             (jreturn (vector-ref (get-field f_negativePlatformToGameKeyMapping this) (JR.i32 (- _id)))))
             (begin
@@ -177,10 +178,10 @@
     (define/public (jm_getInstance_1 _id)
     (let ()
       (let/ec jreturn
-        (if (and (>= _id 0) (< _id (vector-length (get-field f_platformToGameKeyMapping this))))
+        (if (and (>= _id 0) (< _id (JR.length (get-field f_platformToGameKeyMapping this))))
             (begin
             (jreturn (vector-ref (get-field f_platformToGameKeyMapping this) _id)))
-            (if (and (< _id 0) (< (JR.i32 (- _id)) (vector-length (get-field f_negativePlatformToGameKeyMapping this))))
+            (if (and (< _id 0) (< (JR.i32 (- _id)) (JR.length (get-field f_negativePlatformToGameKeyMapping this))))
             (begin
             (jreturn (vector-ref (get-field f_negativePlatformToGameKeyMapping this) (JR.i32 (- _id)))))
             (begin
@@ -193,8 +194,8 @@
   InputToGameKeyMapping.jcell_instance)
 (define (InputToGameKeyMapping.jsetstatic_instance value) (set! InputToGameKeyMapping.jcell_instance value))
 
-(define (InputToGameKeyMapping.jnew_0)
-  (define this (new InputToGameKeyMapping% [jclass "InputToGameKeyMapping"]))
+(define (InputToGameKeyMapping.jinit_0 this)
+  (InputMapping.jinit_0 this)
     (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (set-field! f_mappedGameKeys this (vector (get-field f_UP (get-field f_gameKeyFactory this)) (get-field f_DOWN (get-field f_gameKeyFactory this)) (get-field f_LEFT (get-field f_gameKeyFactory this)) (get-field f_RIGHT (get-field f_gameKeyFactory this))))
     (set-field! f_platformToGameKeyMapping this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
@@ -202,7 +203,10 @@
     (let ()
       (let/ec jreturn
         (JR.className (get-field f_logUtil this))
-        (send this jm_clear_0)))
+        (send this jm_clear_0))))
+(define (InputToGameKeyMapping.jnew_0)
+  (define this (new InputToGameKeyMapping% [jclass "InputToGameKeyMapping"]))
+  (InputToGameKeyMapping.jinit_0 this)
   this)
 
 (define (InputToGameKeyMapping.jm_getNullInstance_0)

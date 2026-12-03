@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./HighScoresResultsListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresResultsListener.rkt"))
 
 (define HighScoresHelperBaseInterface%
   (class JObject%
@@ -30,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "getSelectedHighScores")))))
 (define (HighScoresHelperBaseInterface.jclassValue) HighScoresHelperBaseInterface%)
 
+(define (HighScoresHelperBaseInterface.jinit_0 this)
+  (void))
 (define (HighScoresHelperBaseInterface.jnew_0)
   (define this (new HighScoresHelperBaseInterface% [jclass "HighScoresHelperBaseInterface"]))
+  (HighScoresHelperBaseInterface.jinit_0 this)
   this)
 
 

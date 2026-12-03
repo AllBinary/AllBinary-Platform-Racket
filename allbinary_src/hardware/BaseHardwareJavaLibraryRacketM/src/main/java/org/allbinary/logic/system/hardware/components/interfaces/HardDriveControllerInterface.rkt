@@ -23,8 +23,11 @@
     (super-new)))
 (define (HardDriveControllerInterface.jclassValue) HardDriveControllerInterface%)
 
+(define (HardDriveControllerInterface.jinit_0 this)
+  (void))
 (define (HardDriveControllerInterface.jnew_0)
   (define this (new HardDriveControllerInterface% [jclass "HardDriveControllerInterface"]))
+  (HardDriveControllerInterface.jinit_0 this)
   this)
 
 

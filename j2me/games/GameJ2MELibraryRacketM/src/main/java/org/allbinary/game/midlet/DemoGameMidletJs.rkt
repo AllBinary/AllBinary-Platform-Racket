@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "createDemoGameCanvasRunnableInterface")))))
 (define (DemoGameMidletJs.jclassValue) DemoGameMidletJs%)
 
+(define (DemoGameMidletJs.jinit_0 this)
+  (void))
 (define (DemoGameMidletJs.jnew_0)
   (define this (new DemoGameMidletJs% [jclass "DemoGameMidletJs"]))
+  (DemoGameMidletJs.jinit_0 this)
   this)
 
 

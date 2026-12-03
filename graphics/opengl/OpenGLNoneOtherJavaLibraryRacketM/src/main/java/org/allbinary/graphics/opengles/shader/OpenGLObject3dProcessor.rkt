@@ -19,9 +19,12 @@
       (let/ec jreturn (void))))))
 (define (OpenGLObject3dProcessor.jclassValue) OpenGLObject3dProcessor%)
 
+(define (OpenGLObject3dProcessor.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
 (define (OpenGLObject3dProcessor.jnew_0)
   (define this (new OpenGLObject3dProcessor% [jclass "OpenGLObject3dProcessor"]))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (OpenGLObject3dProcessor.jinit_0 this)
   this)
 
 

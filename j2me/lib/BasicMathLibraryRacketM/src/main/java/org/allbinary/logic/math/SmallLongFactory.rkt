@@ -75,7 +75,7 @@
     (define/public (jm_getInstanceNoThrow_1 _index)
     (let ()
       (let/ec jreturn
-        (when (> (JR.i64 (+ _index (get-field f_NEGATIVE_MAX this))) (JR.i32 (- (vector-length (get-field f_INTEGER_ARRAY this)) 1)))
+        (when (> (JR.i64 (+ _index (get-field f_NEGATIVE_MAX this))) (JR.i32 (- (JR.length (get-field f_INTEGER_ARRAY this)) 1)))
             (begin
             (jreturn (vector-ref (get-field f_INTEGER_ARRAY this) (JR.i32 (+ (JR.i32 (- 1)) (get-field f_NEGATIVE_MAX this)))))))
         (jreturn (vector-ref (get-field f_INTEGER_ARRAY this) (JR.i32 (+ (JR.i32 _index) (get-field f_NEGATIVE_MAX this))))))))
@@ -95,8 +95,7 @@
   SmallLongFactory.jcell_instance)
 (define (SmallLongFactory.jsetstatic_instance value) (set! SmallLongFactory.jcell_instance value))
 
-(define (SmallLongFactory.jnew_0)
-  (define this (new SmallLongFactory% [jclass "SmallLongFactory"]))
+(define (SmallLongFactory.jinit_0 this)
     (set-field! f_NEGATIVE_MAX this 500)
     (set-field! f_POSITIVE_MAX this #x2D1)
     (set-field! f_INTEGER_ARRAY this (JR.newArray JR.null (JR.i32 (+ (get-field f_NEGATIVE_MAX this) (get-field f_POSITIVE_MAX this)))))
@@ -105,7 +104,10 @@
     (set-field! f_lastMin this 0)
     (set-field! f_lastNegativeMin this 0)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (SmallLongFactory.jnew_0)
+  (define this (new SmallLongFactory% [jclass "SmallLongFactory"]))
+  (SmallLongFactory.jinit_0 this)
   this)
 
 (define (SmallLongFactory.jm_getInstance_0)

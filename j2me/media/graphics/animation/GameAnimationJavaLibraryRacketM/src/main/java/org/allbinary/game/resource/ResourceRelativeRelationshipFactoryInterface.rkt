@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/game/configuration/feature/GameFeatureControlledInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/feature/GameFeatureControlledInterface.rkt"))
 
 (define ResourceRelativeRelationshipFactoryInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "addResourceRelativeRelationship")))))
 (define (ResourceRelativeRelationshipFactoryInterface.jclassValue) ResourceRelativeRelationshipFactoryInterface%)
 
+(define (ResourceRelativeRelationshipFactoryInterface.jinit_0 this)
+  (void))
 (define (ResourceRelativeRelationshipFactoryInterface.jnew_0)
   (define this (new ResourceRelativeRelationshipFactoryInterface% [jclass "ResourceRelativeRelationshipFactoryInterface"]))
+  (ResourceRelativeRelationshipFactoryInterface.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define ScrollMapEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onMoveEvent")))))
 (define (ScrollMapEventListenerInterface.jclassValue) ScrollMapEventListenerInterface%)
 
+(define (ScrollMapEventListenerInterface.jinit_0 this)
+  (void))
 (define (ScrollMapEventListenerInterface.jnew_0)
   (define this (new ScrollMapEventListenerInterface% [jclass "ScrollMapEventListenerInterface"]))
+  (ScrollMapEventListenerInterface.jinit_0 this)
   this)
 
 

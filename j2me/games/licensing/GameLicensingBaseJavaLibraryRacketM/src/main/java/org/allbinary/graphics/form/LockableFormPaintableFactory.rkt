@@ -19,6 +19,7 @@
   "./ItemPaintableFactory.rkt")
 (lazy-require ["./LockablePaintable.rkt" (LockablePaintable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ItemPaintableFactory.rkt"))
 
 (define LockableFormPaintableFactory%
   (class ItemPaintableFactory%
@@ -30,12 +31,15 @@
         (jreturn (LockablePaintable.jnew_1 (get-field f_lockedIndex this))))))))
 (define (LockableFormPaintableFactory.jclassValue) LockableFormPaintableFactory%)
 
-(define (LockableFormPaintableFactory.jnew_1 _lockedIndex)
-  (define this (new LockableFormPaintableFactory% [jclass "LockableFormPaintableFactory"]))
+(define (LockableFormPaintableFactory.jinit_1 this _lockedIndex)
+  (ItemPaintableFactory.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_lockedIndex this _lockedIndex)))
+        (set-field! f_lockedIndex this _lockedIndex))))
+(define (LockableFormPaintableFactory.jnew_1 _lockedIndex)
+  (define this (new LockableFormPaintableFactory% [jclass "LockableFormPaintableFactory"]))
+  (LockableFormPaintableFactory.jinit_1 this _lockedIndex)
   this)
 
 

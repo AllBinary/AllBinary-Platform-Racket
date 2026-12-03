@@ -50,15 +50,17 @@
   CombatBaseBehavior.jcell_NULL_COMBAT_BEHAVIOR)
 (define (CombatBaseBehavior.jsetstatic_NULL_COMBAT_BEHAVIOR value) (set! CombatBaseBehavior.jcell_NULL_COMBAT_BEHAVIOR value))
 
-(define (CombatBaseBehavior.jnew_2 _damageableBaseBehavior _destroyableBaseBehavior)
-  (define this (new CombatBaseBehavior% [jclass "CombatBaseBehavior"]))
+(define (CombatBaseBehavior.jinit_2 this _damageableBaseBehavior _destroyableBaseBehavior)
     
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_damageableBaseBehavior this _damageableBaseBehavior)
-        (set-field! f_destroyableBaseBehavior this _destroyableBaseBehavior)))
+        (set-field! f_destroyableBaseBehavior this _destroyableBaseBehavior))))
+(define (CombatBaseBehavior.jnew_2 _damageableBaseBehavior _destroyableBaseBehavior)
+  (define this (new CombatBaseBehavior% [jclass "CombatBaseBehavior"]))
+  (CombatBaseBehavior.jinit_2 this _damageableBaseBehavior _destroyableBaseBehavior)
   this)
 
 

@@ -38,10 +38,12 @@
   AllBinaryMediaManager.jcell_THIS)
 (define (AllBinaryMediaManager.jsetstatic_THIS value) (set! AllBinaryMediaManager.jcell_THIS value))
 
+(define (AllBinaryMediaManager.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AllBinaryMediaManager.jnew_0)
   (define this (new AllBinaryMediaManager% [jclass "AllBinaryMediaManager"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AllBinaryMediaManager.jinit_0 this)
   this)
 
 (define (AllBinaryMediaManager.jm_isMuted_0)

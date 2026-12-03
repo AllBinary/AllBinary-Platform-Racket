@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define GameKeyEvent%
   (class AllBinaryEventObject%
@@ -80,8 +81,8 @@
   GameKeyEvent.jcell_NONE)
 (define (GameKeyEvent.jsetstatic_NONE value) (set! GameKeyEvent.jcell_NONE value))
 
-(define (GameKeyEvent.jnew_6 _anyType _sourceId _originalKey _gameActionKey _key _repeated)
-  (define this (new GameKeyEvent% [jclass "GameKeyEvent"]))
+(define (GameKeyEvent.jinit_6 this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     
     
     
@@ -94,7 +95,10 @@
         (send this jm_setOriginalKey_1 _originalKey)
         (set-field! f_key this _key)
         (send this jm_setGameActionKey_1 _gameActionKey)
-        (send this jm_setRepeatEvents_1 _repeated)))
+        (send this jm_setRepeatEvents_1 _repeated))))
+(define (GameKeyEvent.jnew_6 _anyType _sourceId _originalKey _gameActionKey _key _repeated)
+  (define this (new GameKeyEvent% [jclass "GameKeyEvent"]))
+  (GameKeyEvent.jinit_6 this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
   this)
 
 (define (GameKeyEvent.jm_createEvent_3 _anyType _sourceId _key)

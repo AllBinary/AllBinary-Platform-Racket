@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getDirectionalInterface")))))
 (define (DirectionalCompositeInterface.jclassValue) DirectionalCompositeInterface%)
 
+(define (DirectionalCompositeInterface.jinit_0 this)
+  (void))
 (define (DirectionalCompositeInterface.jnew_0)
   (define this (new DirectionalCompositeInterface% [jclass "DirectionalCompositeInterface"]))
+  (DirectionalCompositeInterface.jinit_0 this)
   this)
 
 

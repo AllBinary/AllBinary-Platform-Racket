@@ -96,8 +96,7 @@
         (jreturn (get-field f_gameKeyEventList this)))))))
 (define (GameInput.jclassValue) GameInput%)
 
-(define (GameInput.jnew_2 _gameKeyEventList _removalGameKeyEventList)
-  (define this (new GameInput% [jclass "GameInput"]))
+(define (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -107,7 +106,10 @@
       (let/ec jreturn
         (set-field! f_gameKeyEventList this _gameKeyEventList)
         (set-field! f_removalGameKeyEventList this _removalGameKeyEventList)
-        (set-field! f_isRemoveDuplicateKeyPresses this (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_REMOVE_DUPLICATE_KEY_PRESSES (InputFeatureFactory.jm_getInstance_0))))))
+        (set-field! f_isRemoveDuplicateKeyPresses this (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_REMOVE_DUPLICATE_KEY_PRESSES (InputFeatureFactory.jm_getInstance_0)))))))
+(define (GameInput.jnew_2 _gameKeyEventList _removalGameKeyEventList)
+  (define this (new GameInput% [jclass "GameInput"]))
+  (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
   this)
 
 

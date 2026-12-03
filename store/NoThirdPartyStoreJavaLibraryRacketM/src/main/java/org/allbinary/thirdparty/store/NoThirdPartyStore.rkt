@@ -19,6 +19,7 @@
   "./ThirdPartyStore.rkt")
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ThirdPartyStore.rkt"))
 
 (define NoThirdPartyStore%
   (class ThirdPartyStore%
@@ -29,11 +30,14 @@
         (send this jm_setAuthorized_1 #t))))))
 (define (NoThirdPartyStore.jclassValue) NoThirdPartyStore%)
 
-(define (NoThirdPartyStore.jnew_0)
-  (define this (new NoThirdPartyStore% [jclass "NoThirdPartyStore"]))
+(define (NoThirdPartyStore.jinit_0 this)
+  (ThirdPartyStore.jinit_1 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoThirdPartyStore.jnew_0)
+  (define this (new NoThirdPartyStore% [jclass "NoThirdPartyStore"]))
+  (NoThirdPartyStore.jinit_0 this)
   this)
 
 

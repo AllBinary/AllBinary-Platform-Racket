@@ -30,6 +30,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./GameInputMappingInstructionsCanvas.rkt" (GameInputMappingInstructionsCanvas.jstatic_DISPLAY)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameCommandCanvas.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/input/mapping/InputMappingInterface.rkt"))
 
 (define GameInputMappingCanvas%
   (class GameCommandCanvas%
@@ -211,8 +213,8 @@
   GameInputMappingCanvas.jcell_DEFAULT)
 (define (GameInputMappingCanvas.jsetstatic_DEFAULT value) (set! GameInputMappingCanvas.jcell_DEFAULT value))
 
-(define (GameInputMappingCanvas.jnew_4 _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
-  (define this (new GameInputMappingCanvas% [jclass "GameInputMappingCanvas"]))
+(define (GameInputMappingCanvas.jinit_4 this _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
+  (GameCommandCanvas.jinit_4 this _commandListener (GameInputMappingCanvas.jstatic_NAME) (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
     
     
     
@@ -233,7 +235,10 @@
         (set-field! f_helpPaintable this _helpPaintable)
         (set-field! f_inputMapping this (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0))
         (set-field! f_paintable this (ProcessPaintable.jnew_0))
-        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f))))
+        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
+(define (GameInputMappingCanvas.jnew_4 _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
+  (define this (new GameInputMappingCanvas% [jclass "GameInputMappingCanvas"]))
+  (GameInputMappingCanvas.jinit_4 this _abeClientInformation _commandListener _allBinaryGameLayerManager _helpPaintable)
   this)
 
 

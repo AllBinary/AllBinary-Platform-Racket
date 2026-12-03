@@ -38,9 +38,12 @@
   InitEmulatorFactory.jcell_instance)
 (define (InitEmulatorFactory.jsetstatic_instance value) (set! InitEmulatorFactory.jcell_instance value))
 
+(define (InitEmulatorFactory.jinit_0 this)
+    (set-field! f_initEmulator this #f)
+  (void))
 (define (InitEmulatorFactory.jnew_0)
   (define this (new InitEmulatorFactory% [jclass "InitEmulatorFactory"]))
-    (set-field! f_initEmulator this #f)
+  (InitEmulatorFactory.jinit_0 this)
   this)
 
 (define (InitEmulatorFactory.jm_getInstance_0)

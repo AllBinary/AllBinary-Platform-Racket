@@ -44,7 +44,7 @@
         (when (< _id 0)
             (begin
             (set! _id (JR.i32 (- _id)))))
-        (when (> _id (vector-length (get-field f_inputIntegerArray this)))
+        (when (> _id (JR.length (get-field f_inputIntegerArray this)))
             (begin
             (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Warning id: ") jm_appendint_1 _id) jm_toString_0) this (get-field f_GET_INSTANCE (get-field f_commonStrings this)))
             (jreturn (get-field f_NO_INPUT this))))
@@ -57,8 +57,7 @@
   InputFactory.jcell_instance)
 (define (InputFactory.jsetstatic_instance value) (set! InputFactory.jcell_instance value))
 
-(define (InputFactory.jnew_0)
-  (define this (new InputFactory% [jclass "InputFactory"]))
+(define (InputFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_KEY_CODE_LABEL this "KeyCode: ")
@@ -68,13 +67,16 @@
     (set-field! f_NO_INPUT this (Input.jnew_2 0 (get-field f_UNKNOWN (get-field f_commonStrings this))))
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_inputIntegerArray this)))
+        (set! _size (JR.length (get-field f_inputIntegerArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (vector-set! (get-field f_inputIntegerArray this) _index (get-field f_NO_INPUT this)))
-                (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+(define (InputFactory.jnew_0)
+  (define this (new InputFactory% [jclass "InputFactory"]))
+  (InputFactory.jinit_0 this)
   this)
 
 (define (InputFactory.jm_getInstance_0)

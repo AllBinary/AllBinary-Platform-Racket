@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./EmulatorViewInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./EmulatorViewInterface.rkt"))
 
 (define NullEmulatorView%
   (class JObject%
@@ -39,8 +40,11 @@
   NullEmulatorView.jcell_NULL_EMULATOR_VIEW)
 (define (NullEmulatorView.jsetstatic_NULL_EMULATOR_VIEW value) (set! NullEmulatorView.jcell_NULL_EMULATOR_VIEW value))
 
+(define (NullEmulatorView.jinit_0 this)
+  (void))
 (define (NullEmulatorView.jnew_0)
   (define this (new NullEmulatorView% [jclass "NullEmulatorView"]))
+  (NullEmulatorView.jinit_0 this)
   this)
 
 

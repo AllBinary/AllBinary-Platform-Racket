@@ -26,8 +26,11 @@
     (super-new)))
 (define (FileWrapperUtil.jclassValue) FileWrapperUtil%)
 
+(define (FileWrapperUtil.jinit_0 this)
+  (void))
 (define (FileWrapperUtil.jnew_0)
   (define this (new FileWrapperUtil% [jclass "FileWrapperUtil"]))
+  (FileWrapperUtil.jinit_0 this)
   this)
 
 (define (FileWrapperUtil.jm_wrapFiles_1 _files)
@@ -36,9 +39,9 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (PreLogUtil.jm_putSE_4 "Exception Wrapping Files" "FileWrapperUtil" "wrapFiles" _e)
             (jreturn (JR.newArray JR.null 0)))])
-            (set! _abFileArray (JR.newArray JR.null (vector-length _files)))
+            (set! _abFileArray (JR.newArray JR.null (JR.length _files)))
             (begin
-                (set! _index (JR.i32 (- (vector-length _files) 1)))
+                (set! _index (JR.i32 (- (JR.length _files) 1)))
                 (let/ec jbreak (let jloop () (when (>= _index 0)
                     (let/ec jcontinue
                 (vector-set! _abFileArray _index (AbFile.jnew_1 (vector-ref _files _index))))

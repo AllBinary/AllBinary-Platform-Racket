@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ImageArrayAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ImageArrayAnimation.rkt"))
 
 (define AdjustedImageArrayAnimation%
   (class ImageArrayAnimation%
@@ -51,14 +52,17 @@
         (jreturn (get-field f_dy this)))))))
 (define (AdjustedImageArrayAnimation.jclassValue) AdjustedImageArrayAnimation%)
 
-(define (AdjustedImageArrayAnimation.jnew_4 _imageArray _dx _dy _animationBehavior)
-  (define this (new AdjustedImageArrayAnimation% [jclass "AdjustedImageArrayAnimation"]))
+(define (AdjustedImageArrayAnimation.jinit_4 this _imageArray _dx _dy _animationBehavior)
+  (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy)))
+        (send this jm_init_2 _dx _dy))))
+(define (AdjustedImageArrayAnimation.jnew_4 _imageArray _dx _dy _animationBehavior)
+  (define this (new AdjustedImageArrayAnimation% [jclass "AdjustedImageArrayAnimation"]))
+  (AdjustedImageArrayAnimation.jinit_4 this _imageArray _dx _dy _animationBehavior)
   this)
 
 

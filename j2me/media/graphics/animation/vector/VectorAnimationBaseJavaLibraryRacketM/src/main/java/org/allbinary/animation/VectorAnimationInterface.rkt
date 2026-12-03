@@ -19,6 +19,8 @@
   "../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"
   "./IndexedAnimationInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimationInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define VectorAnimationInterface%
   (class JObject%
@@ -27,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "getPoints")))))
 (define (VectorAnimationInterface.jclassValue) VectorAnimationInterface%)
 
+(define (VectorAnimationInterface.jinit_0 this)
+  (void))
 (define (VectorAnimationInterface.jnew_0)
   (define this (new VectorAnimationInterface% [jclass "VectorAnimationInterface"]))
+  (VectorAnimationInterface.jinit_0 this)
   this)
 
 

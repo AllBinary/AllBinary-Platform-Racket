@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./MovementInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./MovementInterface.rkt"))
 
 (define Movement%
   (class JObject%
@@ -33,10 +34,12 @@
       (let/ec jreturn (void))))))
 (define (Movement.jclassValue) Movement%)
 
+(define (Movement.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (Movement.jnew_0)
   (define this (new Movement% [jclass "Movement"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (Movement.jinit_0 this)
   this)
 
 

@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./NullAI.rkt" (NullAI.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define NullAIFactory%
   (class JObject%
@@ -35,8 +36,11 @@
   NullAIFactory.jcell_NULL_AI)
 (define (NullAIFactory.jsetstatic_NULL_AI value) (set! NullAIFactory.jcell_NULL_AI value))
 
+(define (NullAIFactory.jinit_0 this)
+  (void))
 (define (NullAIFactory.jnew_0)
   (define this (new NullAIFactory% [jclass "NullAIFactory"]))
+  (NullAIFactory.jinit_0 this)
   this)
 
 (define (NullAIFactory.jm_getInstance_0)

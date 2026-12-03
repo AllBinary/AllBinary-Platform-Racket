@@ -21,6 +21,7 @@
 (lazy-require ["./RightToLeftImageAnimation.rkt" (RightToLeftImageAnimation.jnew_2)])
 (lazy-require ["./AdjustedRightToLeftImageAnimation.rkt" (AdjustedRightToLeftImageAnimation.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define RightToLeftImageAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -32,16 +33,19 @@
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
             (JR.className (get-field f_animationFactoryImageScaleUtil this))
-            (jreturn (AdjustedRightToLeftImageAnimation.jnew_4 _scaledImage (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedRightToLeftImageAnimation.jnew_4 _scaledImage (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (RightToLeftImageAnimation.jnew_2 _scaledImage (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))))
+            (jreturn (RightToLeftImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (RightToLeftImageAnimationFactory.jclassValue) RightToLeftImageAnimationFactory%)
 
-(define (RightToLeftImageAnimationFactory.jnew_4 _image _dx _dy _animationBehaviorFactory)
-  (define this (new RightToLeftImageAnimationFactory% [jclass "RightToLeftImageAnimationFactory"]))
+(define (RightToLeftImageAnimationFactory.jinit_4 this _image _dx _dy _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getWidth_0) (send _image jm_getHeight_0) _dx _dy _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (RightToLeftImageAnimationFactory.jnew_4 _image _dx _dy _animationBehaviorFactory)
+  (define this (new RightToLeftImageAnimationFactory% [jclass "RightToLeftImageAnimationFactory"]))
+  (RightToLeftImageAnimationFactory.jinit_4 this _image _dx _dy _animationBehaviorFactory)
   this)
 
 

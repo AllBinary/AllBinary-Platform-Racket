@@ -35,8 +35,7 @@
   CommonButtons.jcell_instance)
 (define (CommonButtons.jsetstatic_instance value) (set! CommonButtons.jcell_instance value))
 
-(define (CommonButtons.jnew_0)
-  (define this (new CommonButtons% [jclass "CommonButtons"]))
+(define (CommonButtons.jinit_0 this)
     
     
     
@@ -58,7 +57,10 @@
             (set! _commonButtonSize (arithmetic-shift _commonButtonSize (- (bitwise-and 1 31))))) (jloop))))
         (set-field! f_STANDARD_BUTTON_SIZE this _commonButtonSize)
         (set-field! f_NORMAL_BUTTON this (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) (get-field f_STANDARD_BUTTON_SIZE this) (get-field f_STANDARD_BUTTON_SIZE this)))
-        (set-field! f_LARGE_BUTTON this (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) (JR.i32 (arithmetic-shift (get-field f_STANDARD_BUTTON_SIZE this) (bitwise-and 1 31))) (JR.i32 (arithmetic-shift (get-field f_STANDARD_BUTTON_SIZE this) (bitwise-and 1 31)))))))
+        (set-field! f_LARGE_BUTTON this (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) (JR.i32 (arithmetic-shift (get-field f_STANDARD_BUTTON_SIZE this) (bitwise-and 1 31))) (JR.i32 (arithmetic-shift (get-field f_STANDARD_BUTTON_SIZE this) (bitwise-and 1 31))))))))
+(define (CommonButtons.jnew_0)
+  (define this (new CommonButtons% [jclass "CommonButtons"]))
+  (CommonButtons.jinit_0 this)
   this)
 
 (define (CommonButtons.jm_getInstance_0)

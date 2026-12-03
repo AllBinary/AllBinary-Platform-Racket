@@ -43,9 +43,12 @@
   AxisMathVectorUtil.jcell_instance)
 (define (AxisMathVectorUtil.jsetstatic_instance value) (set! AxisMathVectorUtil.jcell_instance value))
 
+(define (AxisMathVectorUtil.jinit_0 this)
+    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+  (void))
 (define (AxisMathVectorUtil.jnew_0)
   (define this (new AxisMathVectorUtil% [jclass "AxisMathVectorUtil"]))
-    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+  (AxisMathVectorUtil.jinit_0 this)
   this)
 
 (define (AxisMathVectorUtil.jm_getInstance_0)

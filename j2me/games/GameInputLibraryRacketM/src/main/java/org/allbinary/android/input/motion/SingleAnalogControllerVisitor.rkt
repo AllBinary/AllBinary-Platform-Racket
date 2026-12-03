@@ -19,6 +19,7 @@
   "./AnalogControllerVisitor.rkt")
 (lazy-require ["../../../../../org/allbinary/game/input/analog/AnalogLocationInputFactory.rkt" (AnalogLocationInputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnalogControllerVisitor.rkt"))
 
 (define SingleAnalogControllerVisitor%
   (class AnalogControllerVisitor%
@@ -31,12 +32,15 @@
         (send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))))))
 (define (SingleAnalogControllerVisitor.jclassValue) SingleAnalogControllerVisitor%)
 
-(define (SingleAnalogControllerVisitor.jnew_1 _playerInputId)
-  (define this (new SingleAnalogControllerVisitor% [jclass "SingleAnalogControllerVisitor"]))
+(define (SingleAnalogControllerVisitor.jinit_1 this _playerInputId)
+  (AnalogControllerVisitor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_playerInputId this _playerInputId)))
+        (set-field! f_playerInputId this _playerInputId))))
+(define (SingleAnalogControllerVisitor.jnew_1 _playerInputId)
+  (define this (new SingleAnalogControllerVisitor% [jclass "SingleAnalogControllerVisitor"]))
+  (SingleAnalogControllerVisitor.jinit_1 this _playerInputId)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define ScrollMapEvent%
   (class AllBinaryEventObject%
@@ -47,13 +48,16 @@
         (set-field! f_dy this _dy))))))
 (define (ScrollMapEvent.jclassValue) ScrollMapEvent%)
 
-(define (ScrollMapEvent.jnew_1 _anyType)
-  (define this (new ScrollMapEvent% [jclass "ScrollMapEvent"]))
+(define (ScrollMapEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     
     
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ScrollMapEvent.jnew_1 _anyType)
+  (define this (new ScrollMapEvent% [jclass "ScrollMapEvent"]))
+  (ScrollMapEvent.jinit_1 this _anyType)
   this)
 
 

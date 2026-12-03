@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/io/path/AbPath.rkt" (AbPath.jnew_2)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AbFileInterface.rkt"))
 
 (define AbFile%
   (class JObject%
@@ -223,12 +224,14 @@
   AbFile.jcell_NULL_FILE)
 (define (AbFile.jsetstatic_NULL_FILE value) (set! AbFile.jcell_NULL_FILE value))
 
-(define (AbFile.jnew_1 _file)
-  (define this (new AbFile% [jclass "AbFile"]))
+(define (AbFile.jinit_1 this _file)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_file this _file)))
+        (set-field! f_file this _file))))
+(define (AbFile.jnew_1 _file)
+  (define this (new AbFile% [jclass "AbFile"]))
+  (AbFile.jinit_1 this _file)
   this)
 
 (define (AbFile.jm_createAbFileWithChild_2 _file _childPathName)

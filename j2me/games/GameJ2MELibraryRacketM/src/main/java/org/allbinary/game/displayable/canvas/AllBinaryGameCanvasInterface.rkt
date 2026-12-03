@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/displayable/DisplayableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/DisplayableInterface.rkt"))
 
 (define AllBinaryGameCanvasInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getLayerManager")))))
 (define (AllBinaryGameCanvasInterface.jclassValue) AllBinaryGameCanvasInterface%)
 
+(define (AllBinaryGameCanvasInterface.jinit_0 this)
+  (void))
 (define (AllBinaryGameCanvasInterface.jnew_0)
   (define this (new AllBinaryGameCanvasInterface% [jclass "AllBinaryGameCanvasInterface"]))
+  (AllBinaryGameCanvasInterface.jinit_0 this)
   this)
 
 

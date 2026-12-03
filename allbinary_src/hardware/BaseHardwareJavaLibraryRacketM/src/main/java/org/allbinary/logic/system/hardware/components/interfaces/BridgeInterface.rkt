@@ -23,8 +23,11 @@
     (super-new)))
 (define (BridgeInterface.jclassValue) BridgeInterface%)
 
+(define (BridgeInterface.jinit_0 this)
+  (void))
 (define (BridgeInterface.jnew_0)
   (define this (new BridgeInterface% [jclass "BridgeInterface"]))
+  (BridgeInterface.jinit_0 this)
   this)
 
 

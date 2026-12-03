@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./GameRunnable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GameRunnable.rkt"))
 
 (define NullWaitGameRunnable%
   (class GameRunnable%
@@ -30,8 +31,12 @@
   NullWaitGameRunnable.jcell_instance)
 (define (NullWaitGameRunnable.jsetstatic_instance value) (set! NullWaitGameRunnable.jcell_instance value))
 
+(define (NullWaitGameRunnable.jinit_0 this)
+  (GameRunnable.jinit_0 this)
+  (void))
 (define (NullWaitGameRunnable.jnew_0)
   (define this (new NullWaitGameRunnable% [jclass "NullWaitGameRunnable"]))
+  (NullWaitGameRunnable.jinit_0 this)
   this)
 
 (define (NullWaitGameRunnable.jm_getInstance_0)

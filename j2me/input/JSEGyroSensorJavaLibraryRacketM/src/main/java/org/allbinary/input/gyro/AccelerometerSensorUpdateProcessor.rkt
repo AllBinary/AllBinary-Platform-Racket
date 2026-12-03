@@ -23,6 +23,7 @@
 (lazy-require ["../../../../org/allbinary/game/input/motion/action/SingleKeyPressGameKeyFromMotionGestureEventListener.rkt" (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)])
 (lazy-require ["../../../../org/allbinary/input/accelerometer/AccelerometerSensorFactory.rkt" (AccelerometerSensorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define AccelerometerSensorUpdateProcessor%
   (class Processor%
@@ -44,8 +45,12 @@
             (raise (JR.newException "Exception" "Sensor Feature Not Set")))))))))))
 (define (AccelerometerSensorUpdateProcessor.jclassValue) AccelerometerSensorUpdateProcessor%)
 
+(define (AccelerometerSensorUpdateProcessor.jinit_0 this)
+  (Processor.jinit_0 this)
+  (void))
 (define (AccelerometerSensorUpdateProcessor.jnew_0)
   (define this (new AccelerometerSensorUpdateProcessor% [jclass "AccelerometerSensorUpdateProcessor"]))
+  (AccelerometerSensorUpdateProcessor.jinit_0 this)
   this)
 
 

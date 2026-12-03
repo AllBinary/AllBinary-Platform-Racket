@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./OpenGLESImageTranslate.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./OpenGLESImageTranslate.rkt"))
 
 (define OpenGLESDeviceImageTranslate%
   (class OpenGLESImageTranslate%
@@ -36,12 +37,16 @@
         (JR.className (get-field f_imageProcessor _openGLESImage)))))))
 (define (OpenGLESDeviceImageTranslate.jclassValue) OpenGLESDeviceImageTranslate%)
 
-(define (OpenGLESDeviceImageTranslate.jnew_0)
-  (define this (new OpenGLESDeviceImageTranslate% [jclass "OpenGLESDeviceImageTranslate"]))
+(define (OpenGLESDeviceImageTranslate.jinit_0 this)
+  (OpenGLESImageTranslate.jinit_0 this)
     (set-field! f_translateX this 0.0)
     (set-field! f_translateY this 0.0)
     (set-field! f_translateX2 this 0.0)
     (set-field! f_translateY2 this 0.0)
+  (void))
+(define (OpenGLESDeviceImageTranslate.jnew_0)
+  (define this (new OpenGLESDeviceImageTranslate% [jclass "OpenGLESDeviceImageTranslate"]))
+  (OpenGLESDeviceImageTranslate.jinit_0 this)
   this)
 
 

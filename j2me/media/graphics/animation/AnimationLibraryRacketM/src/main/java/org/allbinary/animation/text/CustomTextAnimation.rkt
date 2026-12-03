@@ -22,6 +22,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/FontDebugFactory.rkt" (FontDebugFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./TextAnimation.rkt"))
+(provide (all-from-out "./TextInterface.rkt"))
 
 (define CustomTextAnimation%
   (class TextAnimation%
@@ -79,8 +81,8 @@
         (jreturn (send (get-field f_font this) jm_getHeight_0)))))))
 (define (CustomTextAnimation.jclassValue) CustomTextAnimation%)
 
-(define (CustomTextAnimation.jnew_3 _text _fontSize _animationBehavior)
-  (define this (new CustomTextAnimation% [jclass "CustomTextAnimation"]))
+(define (CustomTextAnimation.jinit_3 this _text _fontSize _animationBehavior)
+  (TextAnimation.jinit_2 this _text _animationBehavior)
     (set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
     
     
@@ -91,7 +93,10 @@
       (let/ec jreturn
         (void)
         (set-field! f_fontSize this _fontSize)
-        (set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) _fontSize))))
+        (set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) _fontSize)))))
+(define (CustomTextAnimation.jnew_3 _text _fontSize _animationBehavior)
+  (define this (new CustomTextAnimation% [jclass "CustomTextAnimation"]))
+  (CustomTextAnimation.jinit_3 this _text _fontSize _animationBehavior)
   this)
 
 

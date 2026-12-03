@@ -19,17 +19,21 @@
   "../../../../org/allbinary/layer/LayerManager.rkt")
 (lazy-require ["../../../../org/allbinary/layer/LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerManager.rkt"))
 
 (define OptimizedGameInputLayerManager%
   (class LayerManager%
     (super-new)))
 (define (OptimizedGameInputLayerManager.jclassValue) OptimizedGameInputLayerManager%)
 
-(define (OptimizedGameInputLayerManager.jnew_0)
-  (define this (new OptimizedGameInputLayerManager% [jclass "OptimizedGameInputLayerManager"]))
+(define (OptimizedGameInputLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OptimizedGameInputLayerManager.jnew_0)
+  (define this (new OptimizedGameInputLayerManager% [jclass "OptimizedGameInputLayerManager"]))
+  (OptimizedGameInputLayerManager.jinit_0 this)
   this)
 
 

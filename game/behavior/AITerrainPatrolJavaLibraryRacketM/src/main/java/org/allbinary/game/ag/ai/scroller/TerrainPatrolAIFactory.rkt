@@ -21,6 +21,7 @@
 (lazy-require ["./BasePatrolAI.rkt" (BasePatrolAI.jstatic_MAX_DISTANCE)])
 (lazy-require ["./TerrainPatrolAI.rkt" (TerrainPatrolAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define TerrainPatrolAIFactory%
   (class JObject%
@@ -32,8 +33,11 @@
         (jreturn (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (TerrainPatrolAIFactory.jclassValue) TerrainPatrolAIFactory%)
 
+(define (TerrainPatrolAIFactory.jinit_0 this)
+  (void))
 (define (TerrainPatrolAIFactory.jnew_0)
   (define this (new TerrainPatrolAIFactory% [jclass "TerrainPatrolAIFactory"]))
+  (TerrainPatrolAIFactory.jinit_0 this)
   this)
 
 

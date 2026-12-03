@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "./LockedUtilInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LockedUtilInterface.rkt"))
 
 (define LockedUtil%
   (class JObject%
@@ -38,8 +39,11 @@
   LockedUtil.jcell_instance)
 (define (LockedUtil.jsetstatic_instance value) (set! LockedUtil.jcell_instance value))
 
+(define (LockedUtil.jinit_0 this)
+  (void))
 (define (LockedUtil.jnew_0)
   (define this (new LockedUtil% [jclass "LockedUtil"]))
+  (LockedUtil.jinit_0 this)
   this)
 
 (define (LockedUtil.jm_getInstance_0)

@@ -40,8 +40,7 @@
   PersistanceStrings.jcell_instance)
 (define (PersistanceStrings.jsetstatic_instance value) (set! PersistanceStrings.jcell_instance value))
 
-(define (PersistanceStrings.jnew_0)
-  (define this (new PersistanceStrings% [jclass "PersistanceStrings"]))
+(define (PersistanceStrings.jinit_0 this)
     (set-field! f_SAVING this "Saving: ")
     (set-field! f_NUMBER_OF_RECORDS this "Number of records: ")
     (set-field! f_LOADING_ID this "Loading data with id: ")
@@ -53,6 +52,10 @@
     (set-field! f_ERROR_LOADING_ID this "Error Loading id: ")
     (set-field! f_ID this " id: ")
     (set-field! f_GAME_ACTION_INPUT this " GameActionInput: ")
+  (void))
+(define (PersistanceStrings.jnew_0)
+  (define this (new PersistanceStrings% [jclass "PersistanceStrings"]))
+  (PersistanceStrings.jinit_0 this)
   this)
 
 (define (PersistanceStrings.jm_getInstance_0)

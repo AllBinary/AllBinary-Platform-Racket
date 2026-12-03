@@ -40,8 +40,11 @@
   GameSpeed.jcell_instance)
 (define (GameSpeed.jsetstatic_instance value) (set! GameSpeed.jcell_instance value))
 
+(define (GameSpeed.jinit_0 this)
+  (void))
 (define (GameSpeed.jnew_0)
   (define this (new GameSpeed% [jclass "GameSpeed"]))
+  (GameSpeed.jinit_0 this)
   this)
 
 (define (GameSpeed.jm_getInstance_0)

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define BoundsChangeEvent%
   (class AllBinaryEventObject%
@@ -28,11 +29,14 @@
         (jreturn (send this jm_getSource_0)))))))
 (define (BoundsChangeEvent.jclassValue) BoundsChangeEvent%)
 
-(define (BoundsChangeEvent.jnew_1 _rectangle)
-  (define this (new BoundsChangeEvent% [jclass "BoundsChangeEvent"]))
+(define (BoundsChangeEvent.jinit_1 this _rectangle)
+  (AllBinaryEventObject.jinit_1 this _rectangle)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (BoundsChangeEvent.jnew_1 _rectangle)
+  (define this (new BoundsChangeEvent% [jclass "BoundsChangeEvent"]))
+  (BoundsChangeEvent.jinit_1 this _rectangle)
   this)
 
 

@@ -20,6 +20,8 @@
   "./ProceduralAnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["./NullRotationAnimation2.rkt" (NullRotationAnimation2.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define NullRotationAnimationFactory%
   (class JObject%
@@ -45,12 +47,14 @@
   NullRotationAnimationFactory.jcell_NULL_ROTATION_ANIMATION_FACTORY)
 (define (NullRotationAnimationFactory.jsetstatic_NULL_ROTATION_ANIMATION_FACTORY value) (set! NullRotationAnimationFactory.jcell_NULL_ROTATION_ANIMATION_FACTORY value))
 
-(define (NullRotationAnimationFactory.jnew_0)
-  (define this (new NullRotationAnimationFactory% [jclass "NullRotationAnimationFactory"]))
+(define (NullRotationAnimationFactory.jinit_0 this)
     (set-field! f_NULL_ROTATION_ANIMATION_ARRAY this (JR.newArray JR.null 0))
     (set-field! f_NULL_ANIMATION this (NullRotationAnimation2.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (NullRotationAnimationFactory.jnew_0)
+  (define this (new NullRotationAnimationFactory% [jclass "NullRotationAnimationFactory"]))
+  (NullRotationAnimationFactory.jinit_0 this)
   this)
 
 (define (NullRotationAnimationFactory.jm_getFactoryInstance_0)

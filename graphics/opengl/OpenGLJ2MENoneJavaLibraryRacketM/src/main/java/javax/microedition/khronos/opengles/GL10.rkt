@@ -6,14 +6,18 @@
   "../../../../allbinary_java.rkt"
   "./GL.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GL.rkt"))
 
 (define GL10%
   (class JObject%
     (super-new)))
 (define (GL10.jclassValue) GL10%)
 
+(define (GL10.jinit_0 this)
+  (void))
 (define (GL10.jnew_0)
   (define this (new GL10% [jclass "GL10"]))
+  (GL10.jinit_0 this)
   this)
 
 

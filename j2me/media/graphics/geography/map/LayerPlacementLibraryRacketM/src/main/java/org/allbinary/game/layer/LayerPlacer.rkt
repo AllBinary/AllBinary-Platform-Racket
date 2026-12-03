@@ -86,15 +86,17 @@
             (raise (JR.newException "Exception" "PlacementType Not Recognized"))))))))))
 (define (LayerPlacer.jclassValue) LayerPlacer%)
 
-(define (LayerPlacer.jnew_2 _layerInterfaceVisitor _dimension)
-  (define this (new LayerPlacer% [jclass "LayerPlacer"]))
+(define (LayerPlacer.jinit_2 this _layerInterfaceVisitor _dimension)
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_layerInterfaceVisitor this _layerInterfaceVisitor)
-        (set-field! f_dimension this _dimension)))
+        (set-field! f_dimension this _dimension))))
+(define (LayerPlacer.jnew_2 _layerInterfaceVisitor _dimension)
+  (define this (new LayerPlacer% [jclass "LayerPlacer"]))
+  (LayerPlacer.jinit_2 this _layerInterfaceVisitor _dimension)
   this)
 
 

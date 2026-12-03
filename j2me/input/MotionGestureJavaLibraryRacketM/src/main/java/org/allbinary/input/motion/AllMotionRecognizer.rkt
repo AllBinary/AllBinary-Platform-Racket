@@ -22,6 +22,7 @@
 (lazy-require ["../../../../org/allbinary/input/motion/gesture/MotionGestureRecognizer.rkt" (MotionGestureRecognizer.jnew_1)])
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./MotionRecognizer.rkt"))
 
 (define AllMotionRecognizer%
   (class MotionRecognizer%
@@ -108,8 +109,8 @@
   AllMotionRecognizer.jcell_pointCircularPool)
 (define (AllMotionRecognizer.jsetstatic_pointCircularPool value) (set! AllMotionRecognizer.jcell_pointCircularPool value))
 
-(define (AllMotionRecognizer.jnew_0)
-  (define this (new AllMotionRecognizer% [jclass "AllMotionRecognizer"]))
+(define (AllMotionRecognizer.jinit_0 this)
+  (MotionRecognizer.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_touchButtonProcessing this #f)
@@ -121,7 +122,10 @@
       (let/ec jreturn
         (set-field! f_id this (let ([jvalue (AllMotionRecognizer.jstatic_index)]) (set! AllMotionRecognizer.jcell_index (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1))) jvalue))
         (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this)))
-        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0))))
+        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
+(define (AllMotionRecognizer.jnew_0)
+  (define this (new AllMotionRecognizer% [jclass "AllMotionRecognizer"]))
+  (AllMotionRecognizer.jinit_0 this)
   this)
 
 

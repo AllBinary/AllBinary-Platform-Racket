@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ItemPaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ItemPaintable.rkt"))
 
 (define ItemPaintableFactory%
   (class ItemPaintable%
@@ -34,8 +35,12 @@
   ItemPaintableFactory.jcell_instance)
 (define (ItemPaintableFactory.jsetstatic_instance value) (set! ItemPaintableFactory.jcell_instance value))
 
+(define (ItemPaintableFactory.jinit_0 this)
+  (ItemPaintable.jinit_0 this)
+  (void))
 (define (ItemPaintableFactory.jnew_0)
   (define this (new ItemPaintableFactory% [jclass "ItemPaintableFactory"]))
+  (ItemPaintableFactory.jinit_0 this)
   this)
 
 (define (ItemPaintableFactory.jm_getInstance_0)

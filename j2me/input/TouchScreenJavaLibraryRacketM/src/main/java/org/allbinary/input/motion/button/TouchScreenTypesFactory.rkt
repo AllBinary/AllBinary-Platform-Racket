@@ -34,12 +34,15 @@
   TouchScreenTypesFactory.jcell_instance)
 (define (TouchScreenTypesFactory.jsetstatic_instance value) (set! TouchScreenTypesFactory.jcell_instance value))
 
-(define (TouchScreenTypesFactory.jnew_0)
-  (define this (new TouchScreenTypesFactory% [jclass "TouchScreenTypesFactory"]))
+(define (TouchScreenTypesFactory.jinit_0 this)
     (set-field! f_FINGER this (TouchScreenType.jnew_1 "Finger"))
     (set-field! f_NOTOUCH this (TouchScreenType.jnew_1 "No Touch"))
     (set-field! f_STYLUS this (TouchScreenType.jnew_1 "Stylus"))
     (set-field! f_UNDEFINED this (TouchScreenType.jnew_1 "Undefined"))
+  (void))
+(define (TouchScreenTypesFactory.jnew_0)
+  (define this (new TouchScreenTypesFactory% [jclass "TouchScreenTypesFactory"]))
+  (TouchScreenTypesFactory.jinit_0 this)
   this)
 
 (define (TouchScreenTypesFactory.jm_getInstance_0)

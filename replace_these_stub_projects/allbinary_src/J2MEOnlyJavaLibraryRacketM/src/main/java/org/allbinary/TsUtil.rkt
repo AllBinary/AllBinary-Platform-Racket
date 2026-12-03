@@ -40,9 +40,9 @@
         (set! _recordStore _anyType)
         (set! _data JR.null)
         (begin
-            (set! _data (JR.newArray 0 (send _recordStore jm_getRecordSize_1 _recordId)))
+            (set! _data (JR.newTypedArray #\B 0 (send _recordStore jm_getRecordSize_1 _recordId)))
             (send _recordStore jm_getRecord_3 _recordId _data 0))
-        (jreturn (if (< (vector-length _data) 1) (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
+        (jreturn (if (< (JR.length _data) 1) (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
       (let/ec jreturn
@@ -90,8 +90,11 @@
   TsUtil.jcell_instance)
 (define (TsUtil.jsetstatic_instance value) (set! TsUtil.jcell_instance value))
 
+(define (TsUtil.jinit_0 this)
+  (void))
 (define (TsUtil.jnew_0)
   (define this (new TsUtil% [jclass "TsUtil"]))
+  (TsUtil.jinit_0 this)
   this)
 
 (define (TsUtil.jm_getInstance_0)

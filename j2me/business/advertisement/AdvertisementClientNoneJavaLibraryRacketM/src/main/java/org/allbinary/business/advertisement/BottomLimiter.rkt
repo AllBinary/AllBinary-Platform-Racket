@@ -59,14 +59,16 @@
   BottomLimiter.jcell_instance)
 (define (BottomLimiter.jsetstatic_instance value) (set! BottomLimiter.jcell_instance value))
 
-(define (BottomLimiter.jnew_0)
-  (define this (new BottomLimiter% [jclass "BottomLimiter"]))
+(define (BottomLimiter.jinit_0 this)
     
     
     
     
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BottomLimiter.jnew_0)
+  (define this (new BottomLimiter% [jclass "BottomLimiter"]))
+  (BottomLimiter.jinit_0 this)
   this)
 
 (define (BottomLimiter.jm_getInstance_0)

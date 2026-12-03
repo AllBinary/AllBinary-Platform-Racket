@@ -24,6 +24,7 @@
 (lazy-require ["./CustomTextAnimation.rkt" (CustomTextAnimation.jnew_3)])
 (lazy-require ["./AdjustCustomTextAnimation.rkt" (AdjustCustomTextAnimation.jnew_5)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define CustomTextAnimationFactory%
   (class JObject%
@@ -61,8 +62,7 @@
         (jreturn (send (get-field f_font this) jm_getHeight_0)))))))
 (define (CustomTextAnimationFactory.jclassValue) CustomTextAnimationFactory%)
 
-(define (CustomTextAnimationFactory.jnew_3 _text _fontSize _animationBehaviorFactory)
-  (define this (new CustomTextAnimationFactory% [jclass "CustomTextAnimationFactory"]))
+(define (CustomTextAnimationFactory.jinit_3 this _text _fontSize _animationBehaviorFactory)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_basicColor this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
@@ -79,7 +79,10 @@
         (set-field! f_scaleHeight (get-field f_scaleProperties this) (JR.i32 (- _fontSize (JR.idiv _fontSize 4))))
         (set-field! f_initScaleHeight this (get-field f_scaleHeight (get-field f_scaleProperties this)))
         (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (get-field f_initScaleHeight this)))))
+        (set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (get-field f_initScaleHeight this))))))
+(define (CustomTextAnimationFactory.jnew_3 _text _fontSize _animationBehaviorFactory)
+  (define this (new CustomTextAnimationFactory% [jclass "CustomTextAnimationFactory"]))
+  (CustomTextAnimationFactory.jinit_3 this _text _fontSize _animationBehaviorFactory)
   this)
 
 (define (CustomTextAnimationFactory.jm_createDXY_5 _text _fontSize _dx _dy _animationBehaviorFactory)

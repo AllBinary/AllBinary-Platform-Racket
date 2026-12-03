@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/bounds/BoundsVisitorInterface.rkt")
 (lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/bounds/BoundsVisitorInterface.rkt"))
 
 (define ReverseVelocityBoundsVisitor%
   (class JObject%
@@ -60,8 +61,7 @@
             (JR.className (send (get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0)))))))))
 (define (ReverseVelocityBoundsVisitor.jclassValue) ReverseVelocityBoundsVisitor%)
 
-(define (ReverseVelocityBoundsVisitor.jnew_1 _layerInterface)
-  (define this (new ReverseVelocityBoundsVisitor% [jclass "ReverseVelocityBoundsVisitor"]))
+(define (ReverseVelocityBoundsVisitor.jinit_1 this _layerInterface)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -69,7 +69,10 @@
       (let/ec jreturn
         (set-field! f_layerInterface this _layerInterface)
         (set! _velocityInterfaceCompositeInterface _layerInterface)
-        (set-field! f_velocityInterface this (send _velocityInterfaceCompositeInterface jm_getVelocityProperties_0))))
+        (set-field! f_velocityInterface this (send _velocityInterfaceCompositeInterface jm_getVelocityProperties_0)))))
+(define (ReverseVelocityBoundsVisitor.jnew_1 _layerInterface)
+  (define this (new ReverseVelocityBoundsVisitor% [jclass "ReverseVelocityBoundsVisitor"]))
+  (ReverseVelocityBoundsVisitor.jinit_1 this _layerInterface)
   this)
 
 

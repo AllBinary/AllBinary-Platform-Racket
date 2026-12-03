@@ -45,14 +45,16 @@
   AnalogControllerConfigurationFactory.jcell_instance)
 (define (AnalogControllerConfigurationFactory.jsetstatic_instance value) (set! AnalogControllerConfigurationFactory.jcell_instance value))
 
-(define (AnalogControllerConfigurationFactory.jnew_0)
-  (define this (new AnalogControllerConfigurationFactory% [jclass "AnalogControllerConfigurationFactory"]))
+(define (AnalogControllerConfigurationFactory.jinit_0 this)
     (set-field! f_SCALE_FACTOR this (get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
     (set-field! f_SCALE_VALUE this (get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
     
     (set-field! f_analogControllerConfigurationEvent this (AnalogControllerConfigurationEvent.jnew_1 this))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AnalogControllerConfigurationFactory.jnew_0)
+  (define this (new AnalogControllerConfigurationFactory% [jclass "AnalogControllerConfigurationFactory"]))
+  (AnalogControllerConfigurationFactory.jinit_0 this)
   this)
 
 (define (AnalogControllerConfigurationFactory.jm_getInstance_0)

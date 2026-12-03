@@ -38,8 +38,7 @@
   SensorFeatureFactory.jcell_instance)
 (define (SensorFeatureFactory.jsetstatic_instance value) (set! SensorFeatureFactory.jcell_instance value))
 
-(define (SensorFeatureFactory.jnew_0)
-  (define this (new SensorFeatureFactory% [jclass "SensorFeatureFactory"]))
+(define (SensorFeatureFactory.jinit_0 this)
     (set-field! f_NO_ORIENTATION this (SensorFeature.jnew_1 "No Orientation"))
     (set-field! f_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Orientation Sensors"))
     (set-field! f_SIMULATED_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Simulated Orientation Sensors"))
@@ -49,7 +48,10 @@
     (set-field! f_PITCH this (SensorFeature.jnew_1 "Pitch"))
     (set-field! f_ROLL this (SensorFeature.jnew_1 "Roll"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (SensorFeatureFactory.jnew_0)
+  (define this (new SensorFeatureFactory% [jclass "SensorFeatureFactory"]))
+  (SensorFeatureFactory.jinit_0 this)
   this)
 
 (define (SensorFeatureFactory.jm_getInstance_0)

@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameFeatureListenerInterface.rkt"))
 
 (define BaseChangedGameFeatureListener%
   (class JObject%
@@ -78,12 +79,15 @@
         (jreturn (get-field f_changed this)))))))
 (define (BaseChangedGameFeatureListener.jclassValue) BaseChangedGameFeatureListener%)
 
-(define (BaseChangedGameFeatureListener.jnew_0)
-  (define this (new BaseChangedGameFeatureListener% [jclass "BaseChangedGameFeatureListener"]))
+(define (BaseChangedGameFeatureListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_gameFeatureUtil this (GameFeatureUtil.jm_getInstance_0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_changed this #t)
+  (void))
+(define (BaseChangedGameFeatureListener.jnew_0)
+  (define this (new BaseChangedGameFeatureListener% [jclass "BaseChangedGameFeatureListener"]))
+  (BaseChangedGameFeatureListener.jinit_0 this)
   this)
 
 

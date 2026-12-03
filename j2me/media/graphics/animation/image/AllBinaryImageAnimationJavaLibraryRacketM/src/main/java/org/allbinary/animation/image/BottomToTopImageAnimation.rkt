@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ImageSegmentAnimation.rkt"))
 
 (define BottomToTopImageAnimation%
   (class ImageSegmentAnimation%
@@ -53,15 +54,18 @@
         (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (send this jm_getStartX_0) (get-field f_startHeight this) (send this jm_getDrawWidth_0) (get-field f_currentHeight this) (Sprite.jstatic_TRANS_NONE) _x (JR.i32 (+ _y (get-field f_startHeight this))) (get-field f_anchor this)))))))
 (define (BottomToTopImageAnimation.jclassValue) BottomToTopImageAnimation%)
 
-(define (BottomToTopImageAnimation.jnew_2 _image _animationBehavior)
-  (define this (new BottomToTopImageAnimation% [jclass "BottomToTopImageAnimation"]))
+(define (BottomToTopImageAnimation.jinit_2 this _image _animationBehavior)
+  (ImageSegmentAnimation.jinit_3 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _animationBehavior)
     
     
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1)))))
+        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))
+(define (BottomToTopImageAnimation.jnew_2 _image _animationBehavior)
+  (define this (new BottomToTopImageAnimation% [jclass "BottomToTopImageAnimation"]))
+  (BottomToTopImageAnimation.jinit_2 this _image _animationBehavior)
   this)
 
 

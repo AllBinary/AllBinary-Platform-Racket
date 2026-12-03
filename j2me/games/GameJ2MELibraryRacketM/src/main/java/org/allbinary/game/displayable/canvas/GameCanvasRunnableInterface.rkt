@@ -21,6 +21,9 @@
   "../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"
   "../../../../../org/allbinary/thread/RunnableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/thread/RunnableInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/state/GameStateCompositeInterface.rkt"))
 
 (define GameCanvasRunnableInterface%
   (class JObject%
@@ -55,8 +58,11 @@
       (raise (JR.newException "AbstractMethodError" "getType")))))
 (define (GameCanvasRunnableInterface.jclassValue) GameCanvasRunnableInterface%)
 
+(define (GameCanvasRunnableInterface.jinit_0 this)
+  (void))
 (define (GameCanvasRunnableInterface.jnew_0)
   (define this (new GameCanvasRunnableInterface% [jclass "GameCanvasRunnableInterface"]))
+  (GameCanvasRunnableInterface.jinit_0 this)
   this)
 
 

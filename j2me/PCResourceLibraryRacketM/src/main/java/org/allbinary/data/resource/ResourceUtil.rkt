@@ -59,7 +59,7 @@
         (set! _inputStream (FileInputStream.jnew_1 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_path this)) jm_append_1 _resource) jm_append_1 (get-field f_ext this)) jm_toString_0)))
         (when (not (JR.null? _inputStream))
             (begin
-            (set! _byteArray (JR.newArray 0 (send _inputStream jm_available_0)))
+            (set! _byteArray (JR.newTypedArray #\B 0 (send _inputStream jm_available_0)))
             (send (StreamUtil.jm_getInstance_0) jm_getByteArray_3 _inputStream (ByteArrayOutputStream.jnew_0) _byteArray)
             (jreturn (ByteArrayInputStream.jnew_1 _byteArray))))
         (jreturn _inputStream))))
@@ -74,13 +74,15 @@
   ResourceUtil.jcell_instance)
 (define (ResourceUtil.jsetstatic_instance value) (set! ResourceUtil.jcell_instance value))
 
-(define (ResourceUtil.jnew_0)
-  (define this (new ResourceUtil% [jclass "ResourceUtil"]))
+(define (ResourceUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_path this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_ext this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (ResourceUtil.jnew_0)
+  (define this (new ResourceUtil% [jclass "ResourceUtil"]))
+  (ResourceUtil.jinit_0 this)
   this)
 
 (define (ResourceUtil.jm_getInstance_0)

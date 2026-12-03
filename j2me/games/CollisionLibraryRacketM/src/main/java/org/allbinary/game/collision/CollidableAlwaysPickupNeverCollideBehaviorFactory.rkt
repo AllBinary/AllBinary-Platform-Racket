@@ -19,6 +19,7 @@
   "./CollidableBaseBehaviorFactory.rkt")
 (lazy-require ["./CollidableAlwaysPickupNeverCollideBehavior.rkt" (CollidableAlwaysPickupNeverCollideBehavior.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableBaseBehaviorFactory.rkt"))
 
 (define CollidableAlwaysPickupNeverCollideBehaviorFactory%
   (class CollidableBaseBehaviorFactory%
@@ -36,9 +37,13 @@
   CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC)
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jsetstatic_instanceC value) (set! CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC value))
 
+(define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
+  (CollidableBaseBehaviorFactory.jinit_0 this)
+    (set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
+  (void))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew_0)
   (define this (new CollidableAlwaysPickupNeverCollideBehaviorFactory% [jclass "CollidableAlwaysPickupNeverCollideBehaviorFactory"]))
-    (set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
+  (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
   this)
 
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jm_getInstance_0)

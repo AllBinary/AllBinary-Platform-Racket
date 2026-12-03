@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./ABTextItem.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ABTextItem.rkt"))
 
 (define SelectableTextItem%
   (class ABTextItem%
@@ -37,11 +38,14 @@
         (send _graphics jm_drawString_4 (send this jm_getLabel_0) (JR.i32 (+ _x 2)) _y 0))))))
 (define (SelectableTextItem.jclassValue) SelectableTextItem%)
 
-(define (SelectableTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
-  (define this (new SelectableTextItem% [jclass "SelectableTextItem"]))
+(define (SelectableTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SelectableTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (define this (new SelectableTextItem% [jclass "SelectableTextItem"]))
+  (SelectableTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

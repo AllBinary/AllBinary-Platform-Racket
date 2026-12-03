@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (lazy-require ["../../../../../../org/allbinary/game/input/mapping/InputToGameKeyMapping.rkt" (InputToGameKeyMapping.jm_getNullInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define InputMappingEvent%
   (class AllBinaryEventObject%
@@ -34,12 +35,15 @@
         (jreturn (get-field f_inputToGameKeyMapping this)))))))
 (define (InputMappingEvent.jclassValue) InputMappingEvent%)
 
-(define (InputMappingEvent.jnew_1 _anyType)
-  (define this (new InputMappingEvent% [jclass "InputMappingEvent"]))
+(define (InputMappingEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (InputMappingEvent.jnew_1 _anyType)
+  (define this (new InputMappingEvent% [jclass "InputMappingEvent"]))
+  (InputMappingEvent.jinit_1 this _anyType)
   this)
 
 

@@ -19,6 +19,7 @@
   "./LayerProcessor.rkt")
 (lazy-require ["./SingleLayerLayerManager.rkt" (SingleLayerLayerManager.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./LayerProcessor.rkt"))
 
 (define SingleLayerLayerProcessor%
   (class LayerProcessor%
@@ -30,11 +31,14 @@
         (send this jm_processAt_3 _allBinaryLayerManager (send _layerManager jm_getLayerAt_1 0) 0))))))
 (define (SingleLayerLayerProcessor.jclassValue) SingleLayerLayerProcessor%)
 
-(define (SingleLayerLayerProcessor.jnew_0)
-  (define this (new SingleLayerLayerProcessor% [jclass "SingleLayerLayerProcessor"]))
+(define (SingleLayerLayerProcessor.jinit_0 this)
+  (LayerProcessor.jinit_1 this (SingleLayerLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SingleLayerLayerProcessor.jnew_0)
+  (define this (new SingleLayerLayerProcessor% [jclass "SingleLayerLayerProcessor"]))
+  (SingleLayerLayerProcessor.jinit_0 this)
   this)
 
 

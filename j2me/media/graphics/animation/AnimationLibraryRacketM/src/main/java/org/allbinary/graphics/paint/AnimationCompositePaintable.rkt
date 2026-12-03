@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./InitUpdatePaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./InitUpdatePaintable.rkt"))
 
 (define AnimationCompositePaintable%
   (class InitUpdatePaintable%
@@ -33,12 +34,15 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (AnimationCompositePaintable.jclassValue) AnimationCompositePaintable%)
 
-(define (AnimationCompositePaintable.jnew_1 _animationInterface)
-  (define this (new AnimationCompositePaintable% [jclass "AnimationCompositePaintable"]))
+(define (AnimationCompositePaintable.jinit_1 this _animationInterface)
+  (InitUpdatePaintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface)))
+        (set-field! f_animationInterface this _animationInterface))))
+(define (AnimationCompositePaintable.jnew_1 _animationInterface)
+  (define this (new AnimationCompositePaintable% [jclass "AnimationCompositePaintable"]))
+  (AnimationCompositePaintable.jinit_1 this _animationInterface)
   this)
 
 

@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/logic/util/visitor/Visitor.rkt")
 (lazy-require ["../../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
 (define AllCommandsVisitor%
   (class Visitor%
@@ -29,10 +30,13 @@
         (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))))
 (define (AllCommandsVisitor.jclassValue) AllCommandsVisitor%)
 
+(define (AllCommandsVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AllCommandsVisitor.jnew_0)
   (define this (new AllCommandsVisitor% [jclass "AllCommandsVisitor"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AllCommandsVisitor.jinit_0 this)
   this)
 
 

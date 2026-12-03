@@ -18,17 +18,21 @@
   "../../../../../../allbinary_java.rkt"
   "./TextFieldItemValidator.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./TextFieldItemValidator.rkt"))
 
 (define UsernameValidator%
   (class TextFieldItemValidator%
     (super-new)))
 (define (UsernameValidator.jclassValue) UsernameValidator%)
 
-(define (UsernameValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
-  (define this (new UsernameValidator% [jclass "UsernameValidator"]))
+(define (UsernameValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
+  (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (UsernameValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
+  (define this (new UsernameValidator% [jclass "UsernameValidator"]))
+  (UsernameValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   this)
 
 

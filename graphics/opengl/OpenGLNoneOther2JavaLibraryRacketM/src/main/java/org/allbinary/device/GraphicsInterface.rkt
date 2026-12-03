@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setFontDebug")))))
 (define (GraphicsInterface.jclassValue) GraphicsInterface%)
 
+(define (GraphicsInterface.jinit_0 this)
+  (void))
 (define (GraphicsInterface.jnew_0)
   (define this (new GraphicsInterface% [jclass "GraphicsInterface"]))
+  (GraphicsInterface.jinit_0 this)
   this)
 
 

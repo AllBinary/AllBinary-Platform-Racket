@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/logic/util/cache/BaseCircularPool.rkt")
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/cache/BaseCircularPool.rkt"))
 
 (define AllBinaryEventCircularPool%
   (class BaseCircularPool%
@@ -36,12 +37,15 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllBinaryEventCircularPool.jclassValue) AllBinaryEventCircularPool%)
 
-(define (AllBinaryEventCircularPool.jnew_1 _max)
-  (define this (new AllBinaryEventCircularPool% [jclass "AllBinaryEventCircularPool"]))
+(define (AllBinaryEventCircularPool.jinit_1 this _max)
+  (BaseCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
         (set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _max))
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _max))))
+        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _max)))))
+(define (AllBinaryEventCircularPool.jnew_1 _max)
+  (define this (new AllBinaryEventCircularPool% [jclass "AllBinaryEventCircularPool"]))
+  (AllBinaryEventCircularPool.jinit_1 this _max)
   this)
 
 

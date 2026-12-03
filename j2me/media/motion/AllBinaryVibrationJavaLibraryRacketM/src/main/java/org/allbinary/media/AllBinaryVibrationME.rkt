@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (AllBinaryVibrationME.jclassValue) AllBinaryVibrationME%)
 
+(define (AllBinaryVibrationME.jinit_0 this)
+  (void))
 (define (AllBinaryVibrationME.jnew_0)
   (define this (new AllBinaryVibrationME% [jclass "AllBinaryVibrationME"]))
+  (AllBinaryVibrationME.jinit_0 this)
   this)
 
 

@@ -19,6 +19,7 @@
   "./BasicArrayListS.rkt")
 (lazy-require ["../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicArrayListS.rkt"))
 
 (define ImmutableBasicArrayList%
   (class BasicArrayListS%
@@ -39,13 +40,16 @@
         (jreturn (get-field f_name this)))))))
 (define (ImmutableBasicArrayList.jclassValue) ImmutableBasicArrayList%)
 
-(define (ImmutableBasicArrayList.jnew_2 _name _size)
-  (define this (new ImmutableBasicArrayList% [jclass "ImmutableBasicArrayList"]))
+(define (ImmutableBasicArrayList.jinit_2 this _name _size)
+  (BasicArrayListS.jinit_1 this _size)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (ImmutableBasicArrayList.jnew_2 _name _size)
+  (define this (new ImmutableBasicArrayList% [jclass "ImmutableBasicArrayList"]))
+  (ImmutableBasicArrayList.jinit_2 this _name _size)
   this)
 
 

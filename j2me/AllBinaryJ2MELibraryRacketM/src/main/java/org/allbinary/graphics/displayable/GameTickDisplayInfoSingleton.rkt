@@ -58,13 +58,16 @@
   GameTickDisplayInfoSingleton.jcell_instance)
 (define (GameTickDisplayInfoSingleton.jsetstatic_instance value) (set! GameTickDisplayInfoSingleton.jcell_instance value))
 
-(define (GameTickDisplayInfoSingleton.jnew_0)
-  (define this (new GameTickDisplayInfoSingleton% [jclass "GameTickDisplayInfoSingleton"]))
+(define (GameTickDisplayInfoSingleton.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_lastWidth this (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0))
     (set-field! f_lastHeight this (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0))
     (set-field! f_lastHalfWidth this (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
     (set-field! f_lastHalfHeight this (send (get-field f_displayInfoSingleton this) jm_getLastHalfHeight_0))
+  (void))
+(define (GameTickDisplayInfoSingleton.jnew_0)
+  (define this (new GameTickDisplayInfoSingleton% [jclass "GameTickDisplayInfoSingleton"]))
+  (GameTickDisplayInfoSingleton.jinit_0 this)
   this)
 
 (define (GameTickDisplayInfoSingleton.jm_getInstance_0)

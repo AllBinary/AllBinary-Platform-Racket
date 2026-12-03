@@ -26,6 +26,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/layer/event/LayerManagerEventListener.rkt"))
 
 (define GroupLayerManagerListener%
   (class LayerManagerEventListener%
@@ -100,7 +101,7 @@
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (set! _groupInterfaceArray (vector-ref (get-field f_objectArray _excludeGroupList) _index))
-            (set! _size2 (vector-length _groupInterfaceArray))
+            (set! _size2 (JR.length _groupInterfaceArray))
             (begin
                 (set! _index2 0)
                 (let/ec jbreak (let jloop () (when (< _index2 _size2)
@@ -144,7 +145,7 @@
       (let/ec jreturn
         (set! _layerInterface (send _layerManagerEvent jm_getLayerInterface_0))
         (set! _groupInterfaceArray (send _layerInterface jm_getGroupInterface_0))
-        (set! _size (vector-length _groupInterfaceArray))
+        (set! _size (JR.length _groupInterfaceArray))
         (set! _id 0)
         (set! _groupList JR.null)
         (begin
@@ -167,7 +168,7 @@
       (let/ec jreturn
         (set! _layerInterface (send _layerManagerEvent jm_getLayerInterface_0))
         (set! _groupInterfaceArray (send _layerInterface jm_getGroupInterface_0))
-        (set! _size (vector-length _groupInterfaceArray))
+        (set! _size (JR.length _groupInterfaceArray))
         (set! _id 0)
         (set! _groupList JR.null)
         (begin
@@ -207,13 +208,16 @@
   GroupLayerManagerListener.jcell_SINGLETON)
 (define (GroupLayerManagerListener.jsetstatic_SINGLETON value) (set! GroupLayerManagerListener.jcell_SINGLETON value))
 
-(define (GroupLayerManagerListener.jnew_0)
-  (define this (new GroupLayerManagerListener% [jclass "GroupLayerManagerListener"]))
+(define (GroupLayerManagerListener.jinit_0 this)
+  (LayerManagerEventListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (send (LayerManagerEventHandler.jm_getInstance_0) jm_addListener_1 this)))
+        (send (LayerManagerEventHandler.jm_getInstance_0) jm_addListener_1 this))))
+(define (GroupLayerManagerListener.jnew_0)
+  (define this (new GroupLayerManagerListener% [jclass "GroupLayerManagerListener"]))
+  (GroupLayerManagerListener.jinit_0 this)
   this)
 
 (define (GroupLayerManagerListener.jm_getInstance_0)

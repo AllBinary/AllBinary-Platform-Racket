@@ -25,12 +25,15 @@
 
 (define HealthVectorData.jcell_points 'jnone)
 (define (HealthVectorData.jstatic_points)
-  (when (eq? HealthVectorData.jcell_points 'jnone) (set! HealthVectorData.jcell_points (vector (vector (vector 2 1) (vector 3 2) (vector 3 2) (vector 4 1) (vector 4 1) (vector 5 1) (vector 5 1) (vector 6 2) (vector 6 2) (vector 6 3) (vector 6 3) (vector 3 6) (vector 3 6) (vector 0 3) (vector 0 3) (vector 0 2) (vector 0 2) (vector 1 1) (vector 1 1) (vector 2 1) (vector 1000 1000)))))
+  (when (eq? HealthVectorData.jcell_points 'jnone) (set! HealthVectorData.jcell_points (vector (vector (JR.typedArray #\I (vector 2 1)) (JR.typedArray #\I (vector 3 2)) (JR.typedArray #\I (vector 3 2)) (JR.typedArray #\I (vector 4 1)) (JR.typedArray #\I (vector 4 1)) (JR.typedArray #\I (vector 5 1)) (JR.typedArray #\I (vector 5 1)) (JR.typedArray #\I (vector 6 2)) (JR.typedArray #\I (vector 6 2)) (JR.typedArray #\I (vector 6 3)) (JR.typedArray #\I (vector 6 3)) (JR.typedArray #\I (vector 3 6)) (JR.typedArray #\I (vector 3 6)) (JR.typedArray #\I (vector 0 3)) (JR.typedArray #\I (vector 0 3)) (JR.typedArray #\I (vector 0 2)) (JR.typedArray #\I (vector 0 2)) (JR.typedArray #\I (vector 1 1)) (JR.typedArray #\I (vector 1 1)) (JR.typedArray #\I (vector 2 1)) (JR.typedArray #\I (vector 1000 1000))))))
   HealthVectorData.jcell_points)
 (define (HealthVectorData.jsetstatic_points value) (set! HealthVectorData.jcell_points value))
 
+(define (HealthVectorData.jinit_0 this)
+  (void))
 (define (HealthVectorData.jnew_0)
   (define this (new HealthVectorData% [jclass "HealthVectorData"]))
+  (HealthVectorData.jinit_0 this)
   this)
 
 

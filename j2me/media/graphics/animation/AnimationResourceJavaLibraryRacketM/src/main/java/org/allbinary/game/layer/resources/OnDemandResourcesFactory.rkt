@@ -32,8 +32,11 @@
         (jreturn (OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES)))))))
 (define (OnDemandResourcesFactory.jclassValue) OnDemandResourcesFactory%)
 
+(define (OnDemandResourcesFactory.jinit_0 this)
+  (void))
 (define (OnDemandResourcesFactory.jnew_0)
   (define this (new OnDemandResourcesFactory% [jclass "OnDemandResourcesFactory"]))
+  (OnDemandResourcesFactory.jinit_0 this)
   this)
 
 

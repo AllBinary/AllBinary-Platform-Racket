@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../../org/allbinary/input/motion/gesture/TouchMotionGestureFactory.rkt" (TouchMotionGestureFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.rkt"))
 
 (define UpTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
@@ -33,11 +34,14 @@
   UpTouchInputToGameKeyEventAction.jcell_instance)
 (define (UpTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! UpTouchInputToGameKeyEventAction.jcell_instance value))
 
-(define (UpTouchInputToGameKeyEventAction.jnew_0)
-  (define this (new UpTouchInputToGameKeyEventAction% [jclass "UpTouchInputToGameKeyEventAction"]))
+(define (UpTouchInputToGameKeyEventAction.jinit_0 this)
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (UpTouchInputToGameKeyEventAction.jnew_0)
+  (define this (new UpTouchInputToGameKeyEventAction% [jclass "UpTouchInputToGameKeyEventAction"]))
+  (UpTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (UpTouchInputToGameKeyEventAction.jm_getInstance_0)

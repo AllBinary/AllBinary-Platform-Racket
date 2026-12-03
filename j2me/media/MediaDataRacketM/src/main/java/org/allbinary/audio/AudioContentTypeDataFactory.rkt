@@ -36,8 +36,7 @@
   AudioContentTypeDataFactory.jcell_instance)
 (define (AudioContentTypeDataFactory.jsetstatic_instance value) (set! AudioContentTypeDataFactory.jcell_instance value))
 
-(define (AudioContentTypeDataFactory.jnew_0)
-  (define this (new AudioContentTypeDataFactory% [jclass "AudioContentTypeDataFactory"]))
+(define (AudioContentTypeDataFactory.jinit_0 this)
     (set-field! f_MIME_AUDIO_TONE this (AudioContentTypeData.jnew_1 "audio/x-tone-seq"))
     (set-field! f_MIME_AUDIO_AMR this (AudioContentTypeData.jnew_1 "audio/amr"))
     (set-field! f_MIME_AUDIO_AMR_WB this (AudioContentTypeData.jnew_1 "audio/amr-wb"))
@@ -45,7 +44,10 @@
     (set-field! f_MIME_AUDIO_MIDI this (AudioContentTypeData.jnew_1 "audio/midi"))
     (set-field! f_MIME_AUDIO_SP_MIDI this (AudioContentTypeData.jnew_1 "audio/sp-midi"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AudioContentTypeDataFactory.jnew_0)
+  (define this (new AudioContentTypeDataFactory% [jclass "AudioContentTypeDataFactory"]))
+  (AudioContentTypeDataFactory.jinit_0 this)
   this)
 
 (define (AudioContentTypeDataFactory.jm_getInstance_0)

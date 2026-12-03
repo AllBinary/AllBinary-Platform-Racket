@@ -33,8 +33,11 @@
   AboutCommandProcessor.jcell_instance)
 (define (AboutCommandProcessor.jsetstatic_instance value) (set! AboutCommandProcessor.jcell_instance value))
 
+(define (AboutCommandProcessor.jinit_0 this)
+  (void))
 (define (AboutCommandProcessor.jnew_0)
   (define this (new AboutCommandProcessor% [jclass "AboutCommandProcessor"]))
+  (AboutCommandProcessor.jinit_0 this)
   this)
 
 (define (AboutCommandProcessor.jm_getInstance_0)

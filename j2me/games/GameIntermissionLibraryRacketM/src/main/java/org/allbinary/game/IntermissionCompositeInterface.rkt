@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getEndLevelIntermissionInterface")))))
 (define (IntermissionCompositeInterface.jclassValue) IntermissionCompositeInterface%)
 
+(define (IntermissionCompositeInterface.jinit_0 this)
+  (void))
 (define (IntermissionCompositeInterface.jnew_0)
   (define this (new IntermissionCompositeInterface% [jclass "IntermissionCompositeInterface"]))
+  (IntermissionCompositeInterface.jinit_0 this)
   this)
 
 

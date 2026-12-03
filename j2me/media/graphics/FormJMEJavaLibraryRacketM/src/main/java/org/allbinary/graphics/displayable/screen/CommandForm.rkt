@@ -28,6 +28,8 @@
 (lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
 (lazy-require ["./ScreenRepaintProcessorFactory.rkt" (ScreenRepaintProcessorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/command/MyCommandInterface.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/displayable/canvas/MenuListener.rkt"))
 
 (define CommandForm%
   (class Form%
@@ -79,8 +81,8 @@
   CommandForm.jcell_NULL_COMMAND_FORM)
 (define (CommandForm.jsetstatic_NULL_COMMAND_FORM value) (set! CommandForm.jcell_NULL_COMMAND_FORM value))
 
-(define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
-  (define this (new CommandForm% [jclass "CommandForm"]))
+(define (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
+  (Form.jinit_1 this _formTitle)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_repaintProcessor this (send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
@@ -91,7 +93,10 @@
         (set-field! f_commandStack this (send (StdUtil.jm_getInstance_0) jm_createStack_0))
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
-            (send (get-field f_repaintProcessor this) jm_process_0))))
+            (send (get-field f_repaintProcessor this) jm_process_0)))))
+(define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
+  (define this (new CommandForm% [jclass "CommandForm"]))
+  (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   this)
 
 (define (CommandForm.jm_getNullCommandForm_0)

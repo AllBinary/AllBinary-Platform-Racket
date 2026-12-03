@@ -19,6 +19,8 @@
   "../../../../org/allbinary/animation/Animation.rkt"
   "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define RectangleFilledAnimation%
   (class Animation%
@@ -51,15 +53,18 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (RectangleFilledAnimation.jclassValue) RectangleFilledAnimation%)
 
-(define (RectangleFilledAnimation.jnew_3 _width _height _basicColor)
-  (define this (new RectangleFilledAnimation% [jclass "RectangleFilledAnimation"]))
+(define (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
+  (Animation.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_widthP this _width)
         (set-field! f_heightP this _height)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (RectangleFilledAnimation.jnew_3 _width _height _basicColor)
+  (define this (new RectangleFilledAnimation% [jclass "RectangleFilledAnimation"]))
+  (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
   this)
 
 

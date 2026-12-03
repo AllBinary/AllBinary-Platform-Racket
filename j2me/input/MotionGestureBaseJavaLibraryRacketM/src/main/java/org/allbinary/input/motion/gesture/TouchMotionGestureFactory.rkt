@@ -46,8 +46,7 @@
   TouchMotionGestureFactory.jcell_instance)
 (define (TouchMotionGestureFactory.jsetstatic_instance value) (set! TouchMotionGestureFactory.jcell_instance value))
 
-(define (TouchMotionGestureFactory.jnew_0)
-  (define this (new TouchMotionGestureFactory% [jclass "TouchMotionGestureFactory"]))
+(define (TouchMotionGestureFactory.jinit_0 this)
     
     
     
@@ -78,7 +77,10 @@
         (set-field! f_SCROLL_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 13)) "Scroll Up"))
         (set-field! f_SCROLL_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 14)) "Scroll Down"))
         (set-field! f_NO_MOTION this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 2)) "No Motion"))
-        (set-field! f_LAST_MOTION this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 19)) "Last Motion"))))
+        (set-field! f_LAST_MOTION this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 19)) "Last Motion")))))
+(define (TouchMotionGestureFactory.jnew_0)
+  (define this (new TouchMotionGestureFactory% [jclass "TouchMotionGestureFactory"]))
+  (TouchMotionGestureFactory.jinit_0 this)
   this)
 
 (define (TouchMotionGestureFactory.jm_getInstance_0)

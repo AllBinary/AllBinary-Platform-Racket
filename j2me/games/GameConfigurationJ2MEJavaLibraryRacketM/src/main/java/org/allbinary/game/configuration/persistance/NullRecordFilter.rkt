@@ -34,8 +34,11 @@
   NullRecordFilter.jcell_NULL_RECORD_FILTER)
 (define (NullRecordFilter.jsetstatic_NULL_RECORD_FILTER value) (set! NullRecordFilter.jcell_NULL_RECORD_FILTER value))
 
+(define (NullRecordFilter.jinit_0 this)
+  (void))
 (define (NullRecordFilter.jnew_0)
   (define this (new NullRecordFilter% [jclass "NullRecordFilter"]))
+  (NullRecordFilter.jinit_0 this)
   this)
 
 

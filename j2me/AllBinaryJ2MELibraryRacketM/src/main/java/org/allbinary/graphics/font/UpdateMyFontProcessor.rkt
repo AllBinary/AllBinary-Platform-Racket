@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./MyFontProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./MyFontProcessor.rkt"))
 
 (define UpdateMyFontProcessor%
   (class MyFontProcessor%
@@ -29,12 +30,15 @@
         (send (get-field f_updateMeasurementProcessor this) jm_updateMeasurement_1 _graphics))))))
 (define (UpdateMyFontProcessor.jclassValue) UpdateMyFontProcessor%)
 
-(define (UpdateMyFontProcessor.jnew_1 _keyValueDrawCharArray)
-  (define this (new UpdateMyFontProcessor% [jclass "UpdateMyFontProcessor"]))
+(define (UpdateMyFontProcessor.jinit_1 this _keyValueDrawCharArray)
+  (MyFontProcessor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_updateMeasurementProcessor this _keyValueDrawCharArray)))
+        (set-field! f_updateMeasurementProcessor this _keyValueDrawCharArray))))
+(define (UpdateMyFontProcessor.jnew_1 _keyValueDrawCharArray)
+  (define this (new UpdateMyFontProcessor% [jclass "UpdateMyFontProcessor"]))
+  (UpdateMyFontProcessor.jinit_1 this _keyValueDrawCharArray)
   this)
 
 

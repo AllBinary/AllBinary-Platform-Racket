@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CollidableBaseBehaviorFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableBaseBehaviorFactoryInterface.rkt"))
 
 (define CollidableBaseBehaviorFactory%
   (class JObject%
@@ -28,8 +29,11 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (CollidableBaseBehaviorFactory.jclassValue) CollidableBaseBehaviorFactory%)
 
+(define (CollidableBaseBehaviorFactory.jinit_0 this)
+  (void))
 (define (CollidableBaseBehaviorFactory.jnew_0)
   (define this (new CollidableBaseBehaviorFactory% [jclass "CollidableBaseBehaviorFactory"]))
+  (CollidableBaseBehaviorFactory.jinit_0 this)
   this)
 
 

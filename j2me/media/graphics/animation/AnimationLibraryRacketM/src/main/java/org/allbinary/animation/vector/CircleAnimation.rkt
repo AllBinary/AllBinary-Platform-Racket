@@ -20,6 +20,8 @@
   "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt")
 (lazy-require ["../../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define CircleAnimation%
   (class Animation%
@@ -45,8 +47,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (CircleAnimation.jclassValue) CircleAnimation%)
 
-(define (CircleAnimation.jnew_3 _width _height _basicColor)
-  (define this (new CircleAnimation% [jclass "CircleAnimation"]))
+(define (CircleAnimation.jinit_3 this _width _height _basicColor)
+  (Animation.jinit_0 this)
     (set-field! f_TOTAL_ANGLE this (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
     
     
@@ -54,7 +56,10 @@
       (let/ec jreturn
         (set-field! f_width this _width)
         (set-field! f_height this _height)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (CircleAnimation.jnew_3 _width _height _basicColor)
+  (define this (new CircleAnimation% [jclass "CircleAnimation"]))
+  (CircleAnimation.jinit_3 this _width _height _basicColor)
   this)
 
 

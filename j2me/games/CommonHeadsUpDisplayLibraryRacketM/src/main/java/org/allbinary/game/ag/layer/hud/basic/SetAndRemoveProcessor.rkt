@@ -18,6 +18,7 @@
   "../../../../../../../allbinary_java.rkt"
   "../../../../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define SetAndRemoveProcessor%
   (class Processor%
@@ -29,12 +30,15 @@
         (send (get-field f_updateMeasurementProcessor this) jm_setAndRemoveProcess_0))))))
 (define (SetAndRemoveProcessor.jclassValue) SetAndRemoveProcessor%)
 
-(define (SetAndRemoveProcessor.jnew_1 _updateMeasurementProcessor)
-  (define this (new SetAndRemoveProcessor% [jclass "SetAndRemoveProcessor"]))
+(define (SetAndRemoveProcessor.jinit_1 this _updateMeasurementProcessor)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor)))
+        (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor))))
+(define (SetAndRemoveProcessor.jnew_1 _updateMeasurementProcessor)
+  (define this (new SetAndRemoveProcessor% [jclass "SetAndRemoveProcessor"]))
+  (SetAndRemoveProcessor.jinit_1 this _updateMeasurementProcessor)
   this)
 
 

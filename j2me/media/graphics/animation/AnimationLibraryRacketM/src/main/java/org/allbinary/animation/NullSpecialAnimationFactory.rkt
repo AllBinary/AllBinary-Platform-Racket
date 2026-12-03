@@ -20,6 +20,8 @@
   "./ProceduralAnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["../../../org/allbinary/animation/special/SpecialAnimation.rkt" (SpecialAnimation.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define NullSpecialAnimationFactory%
   (class JObject%
@@ -43,10 +45,12 @@
   NullSpecialAnimationFactory.jcell_NULL_SPECIAL_ANIMATION_FACTORY)
 (define (NullSpecialAnimationFactory.jsetstatic_NULL_SPECIAL_ANIMATION_FACTORY value) (set! NullSpecialAnimationFactory.jcell_NULL_SPECIAL_ANIMATION_FACTORY value))
 
+(define (NullSpecialAnimationFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullSpecialAnimationFactory.jnew_0)
   (define this (new NullSpecialAnimationFactory% [jclass "NullSpecialAnimationFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullSpecialAnimationFactory.jinit_0 this)
   this)
 
 (define (NullSpecialAnimationFactory.jm_getFactoryInstance_0)

@@ -27,6 +27,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/displayable/screen/CommandForm.rkt"))
 
 (define GameDifficultyOptions%
   (class CommandForm%
@@ -103,8 +104,8 @@
         (jreturn _value))))))
 (define (GameDifficultyOptions.jclassValue) GameDifficultyOptions%)
 
-(define (GameDifficultyOptions.jnew_5 _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
-  (define this (new GameDifficultyOptions% [jclass "GameDifficultyOptions"]))
+(define (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
+  (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     
     (let ([_gameDifficultyFactory JR.null])
@@ -115,7 +116,10 @@
         (send this jm_update_0)
         (send this jm_initCommands_1 _commandListener)
         (set! _gameDifficultyFactory (GameDifficultyFactory.jm_getInstance_0))
-        (send this jm_setSelectedId_1 (send _gameDifficultyFactory jm_getLevel_0))))
+        (send this jm_setSelectedId_1 (send _gameDifficultyFactory jm_getLevel_0)))))
+(define (GameDifficultyOptions.jnew_5 _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
+  (define this (new GameDifficultyOptions% [jclass "GameDifficultyOptions"]))
+  (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
   this)
 
 

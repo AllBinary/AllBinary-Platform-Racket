@@ -46,8 +46,7 @@
             (send (get-field f_processor this) jm_process_0)))))))
 (define (ExitRunnable.jclassValue) ExitRunnable%)
 
-(define (ExitRunnable.jnew_3 _midlet _processor _isProgress)
-  (define this (new ExitRunnable% [jclass "ExitRunnable"]))
+(define (ExitRunnable.jinit_3 this _midlet _processor _isProgress)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -57,7 +56,10 @@
       (let/ec jreturn
         (set-field! f_midlet this _midlet)
         (set-field! f_isProgress this _isProgress)
-        (set-field! f_processor this _processor)))
+        (set-field! f_processor this _processor))))
+(define (ExitRunnable.jnew_3 _midlet _processor _isProgress)
+  (define this (new ExitRunnable% [jclass "ExitRunnable"]))
+  (ExitRunnable.jinit_3 this _midlet _processor _isProgress)
   this)
 
 

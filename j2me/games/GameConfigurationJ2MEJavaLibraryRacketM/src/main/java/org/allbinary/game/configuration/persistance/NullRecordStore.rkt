@@ -30,8 +30,12 @@
   NullRecordStore.jcell_NULL_RECORD_STORE)
 (define (NullRecordStore.jsetstatic_NULL_RECORD_STORE value) (set! NullRecordStore.jcell_NULL_RECORD_STORE value))
 
+(define (NullRecordStore.jinit_0 this)
+  (RecordStore.jinit_0 this)
+  (void))
 (define (NullRecordStore.jnew_0)
   (define this (new NullRecordStore% [jclass "NullRecordStore"]))
+  (NullRecordStore.jinit_0 this)
   this)
 
 

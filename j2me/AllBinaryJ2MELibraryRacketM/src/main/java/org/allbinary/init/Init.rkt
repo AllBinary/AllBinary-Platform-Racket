@@ -19,6 +19,7 @@
   "./InitInterface.rkt")
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./InitInterface.rkt"))
 
 (define Init%
   (class JObject%
@@ -29,9 +30,12 @@
       (let/ec jreturn (void))))))
 (define (Init.jclassValue) Init%)
 
+(define (Init.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
 (define (Init.jnew_0)
   (define this (new Init% [jclass "Init"]))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (Init.jinit_0 this)
   this)
 
 

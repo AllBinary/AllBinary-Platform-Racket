@@ -19,17 +19,21 @@
   "../../../../org/allbinary/layer/LayerManager.rkt")
 (lazy-require ["../../../../org/allbinary/layer/LayerManagerNoDebug.rkt" (LayerManagerNoDebug.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerManager.rkt"))
 
 (define TickableLayerManager%
   (class LayerManager%
     (super-new)))
 (define (TickableLayerManager.jclassValue) TickableLayerManager%)
 
-(define (TickableLayerManager.jnew_0)
-  (define this (new TickableLayerManager% [jclass "TickableLayerManager"]))
+(define (TickableLayerManager.jinit_0 this)
+  (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (TickableLayerManager.jnew_0)
+  (define this (new TickableLayerManager% [jclass "TickableLayerManager"]))
+  (TickableLayerManager.jinit_0 this)
   this)
 
 

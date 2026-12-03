@@ -27,6 +27,7 @@
 (lazy-require ["../../../../../org/allbinary/media/ScaleProperties.rkt" (ScaleProperties.jstatic_instance)])
 (lazy-require ["./SpriteIndexedAnimation.rkt" (SpriteIndexedAnimation.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define ImageCaptionIndexedAnimationFactory%
   (class JObject%
@@ -63,8 +64,7 @@
         (set-field! f_scaleProperties this _scaleProperties))))))
 (define (ImageCaptionIndexedAnimationFactory.jclassValue) ImageCaptionIndexedAnimationFactory%)
 
-(define (ImageCaptionIndexedAnimationFactory.jnew_11 _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
-  (define this (new ImageCaptionIndexedAnimationFactory% [jclass "ImageCaptionIndexedAnimationFactory"]))
+(define (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
     (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     
@@ -94,7 +94,10 @@
         (set-field! f_dy this _dy)
         (set-field! f_time this _time)
         (set-field! f_soundInterface this _soundInterface)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)))
+        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+(define (ImageCaptionIndexedAnimationFactory.jnew_11 _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
+  (define this (new ImageCaptionIndexedAnimationFactory% [jclass "ImageCaptionIndexedAnimationFactory"]))
+  (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
   this)
 
 

@@ -25,6 +25,9 @@
 (lazy-require ["../../../../../org/allbinary/game/identification/BasicGroupFactory.rkt" (BasicGroupFactory.jm_getInstance_0)])
 (lazy-require ["./CountedPickedUpLayerInterfaceFactory.rkt" (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.rkt"))
+(provide (all-from-out "./PickedUpLayerInterface.rkt"))
+(provide (all-from-out "./PickupableInterface.rkt"))
 
 (define PickupLayer%
   (class MultiPlayerGameLayer%
@@ -89,8 +92,8 @@
         (send _openGLSurfaceChangedInterface jm_set_1 _gl))))))
 (define (PickupLayer.jclassValue) PickupLayer%)
 
-(define (PickupLayer.jnew_7 _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
-  (define this (new PickupLayer% [jclass "PickupLayer"]))
+(define (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
+  (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
     (set-field! f_pickedUpLayerInterfaceFactoryInterface this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
     (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
@@ -100,7 +103,10 @@
         (send this jm_setCollidableInferface_1 (send (CollidableAlwaysPickupNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
         (send this jm_setLayerWidth_1 10)
         (send this jm_setLayerHeight_1 10)
-        (send this jm_init_2 _pickedUpLayerInterfaceFactoryInterface _animationInterface)))
+        (send this jm_init_2 _pickedUpLayerInterfaceFactoryInterface _animationInterface))))
+(define (PickupLayer.jnew_7 _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
+  (define this (new PickupLayer% [jclass "PickupLayer"]))
+  (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
   this)
 
 

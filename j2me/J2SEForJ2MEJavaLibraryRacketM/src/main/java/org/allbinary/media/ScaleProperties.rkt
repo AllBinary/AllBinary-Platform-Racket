@@ -40,13 +40,16 @@
   ScaleProperties.jcell_instance)
 (define (ScaleProperties.jsetstatic_instance value) (set! ScaleProperties.jcell_instance value))
 
+(define (ScaleProperties.jinit_0 this)
+    
+    
+    
+    
+    
+  (void))
 (define (ScaleProperties.jnew_0)
   (define this (new ScaleProperties% [jclass "ScaleProperties"]))
-    
-    
-    
-    
-    
+  (ScaleProperties.jinit_0 this)
   this)
 
 

@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/input/CompleteMotionGestureInputEventListener.rkt"))
 
 (define GameKeyFromMotionGestureEventListener%
   (class CompleteMotionGestureInputEventListener%
@@ -54,10 +55,14 @@
                     (send (DownGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))))))
 (define (GameKeyFromMotionGestureEventListener.jclassValue) GameKeyFromMotionGestureEventListener%)
 
-(define (GameKeyFromMotionGestureEventListener.jnew_0)
-  (define this (new GameKeyFromMotionGestureEventListener% [jclass "GameKeyFromMotionGestureEventListener"]))
+(define (GameKeyFromMotionGestureEventListener.jinit_0 this)
+  (CompleteMotionGestureInputEventListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_previousGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+  (void))
+(define (GameKeyFromMotionGestureEventListener.jnew_0)
+  (define this (new GameKeyFromMotionGestureEventListener% [jclass "GameKeyFromMotionGestureEventListener"]))
+  (GameKeyFromMotionGestureEventListener.jinit_0 this)
   this)
 
 

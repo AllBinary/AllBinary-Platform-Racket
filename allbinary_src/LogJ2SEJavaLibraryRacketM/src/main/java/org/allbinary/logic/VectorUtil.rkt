@@ -40,8 +40,11 @@
   VectorUtil.jcell_instance)
 (define (VectorUtil.jsetstatic_instance value) (set! VectorUtil.jcell_instance value))
 
+(define (VectorUtil.jinit_0 this)
+  (void))
 (define (VectorUtil.jnew_0)
   (define this (new VectorUtil% [jclass "VectorUtil"]))
+  (VectorUtil.jinit_0 this)
   this)
 
 (define (VectorUtil.jm_getInstance_0)

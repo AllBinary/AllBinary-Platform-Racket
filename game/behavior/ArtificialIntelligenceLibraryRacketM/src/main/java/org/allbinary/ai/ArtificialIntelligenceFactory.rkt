@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ArtificialIntelligenceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ArtificialIntelligenceFactoryInterface.rkt"))
 
 (define ArtificialIntelligenceFactory%
   (class JObject%
@@ -28,8 +29,11 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (ArtificialIntelligenceFactory.jclassValue) ArtificialIntelligenceFactory%)
 
+(define (ArtificialIntelligenceFactory.jinit_0 this)
+  (void))
 (define (ArtificialIntelligenceFactory.jnew_0)
   (define this (new ArtificialIntelligenceFactory% [jclass "ArtificialIntelligenceFactory"]))
+  (ArtificialIntelligenceFactory.jinit_0 this)
   this)
 
 

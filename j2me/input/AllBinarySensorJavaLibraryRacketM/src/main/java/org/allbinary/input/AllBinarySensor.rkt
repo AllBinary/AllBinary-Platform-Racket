@@ -21,6 +21,7 @@
 (lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinarySensorListener.rkt"))
 
 (define AllBinarySensor%
   (class JObject%
@@ -59,12 +60,14 @@
   AllBinarySensor.jcell_max)
 (define (AllBinarySensor.jsetstatic_max value) (set! AllBinarySensor.jcell_max value))
 
-(define (AllBinarySensor.jnew_0)
-  (define this (new AllBinarySensor% [jclass "AllBinarySensor"]))
+(define (AllBinarySensor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AllBinarySensor.jnew_0)
+  (define this (new AllBinarySensor% [jclass "AllBinarySensor"]))
+  (AllBinarySensor.jinit_0 this)
   this)
 
 (define (AllBinarySensor.jm_setMax_1 _max)

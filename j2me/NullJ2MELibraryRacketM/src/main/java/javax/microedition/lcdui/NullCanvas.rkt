@@ -7,6 +7,7 @@
   "../../../java/util/Stack.rkt"
   "./Canvas.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Canvas.rkt"))
 
 (define NullCanvas%
   (class Canvas%
@@ -84,10 +85,12 @@
   NullCanvas.jcell_NULL_CANVAS)
 (define (NullCanvas.jsetstatic_NULL_CANVAS value) (set! NullCanvas.jcell_NULL_CANVAS value))
 
+(define (NullCanvas.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (NullCanvas.jnew_0)
   (define this (new NullCanvas% [jclass "NullCanvas"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (NullCanvas.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define AnalogControllerConfigurationEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onAnalogControllerConfigurationEvent")))))
 (define (AnalogControllerConfigurationEventListenerInterface.jclassValue) AnalogControllerConfigurationEventListenerInterface%)
 
+(define (AnalogControllerConfigurationEventListenerInterface.jinit_0 this)
+  (void))
 (define (AnalogControllerConfigurationEventListenerInterface.jnew_0)
   (define this (new AnalogControllerConfigurationEventListenerInterface% [jclass "AnalogControllerConfigurationEventListenerInterface"]))
+  (AnalogControllerConfigurationEventListenerInterface.jinit_0 this)
   this)
 
 

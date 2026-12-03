@@ -22,6 +22,8 @@
 (lazy-require ["../../../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../../../org/allbinary/logic/math/PrimitiveLongUtil.rkt" (PrimitiveLongUtil.jm_createPowerOfTen_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
 (define LevelHudWidget%
   (class BasicHud%
@@ -39,7 +41,7 @@
       (let/ec jreturn
         (set! _font (send _graphics jm_getFont_0))
         (set-field! f_updateMaxWidth this (JR.i32 (* (send _font jm_getSize_0) 4)))
-        (set-field! f_offset this (JR.i32 (+ (send _font jm_charsWidth_3 (get-field f_levelString this) 0 (vector-length (get-field f_levelString this))) (send _font jm_getSize_0))))
+        (set-field! f_offset this (JR.i32 (+ (send _font jm_charsWidth_3 (get-field f_levelString this) 0 (JR.length (get-field f_levelString this))) (send _font jm_getSize_0))))
         (super jm_updateMeasurement_1 _graphics))))
     (define/public (jm_update_0)
     (let ()
@@ -75,14 +77,14 @@
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintDX_8 _graphics (get-field f_levelString this) 0 (vector-length (get-field f_levelString this)) (get-field f_levelNumberCharArray this) 0 (get-field f_levelNumberTotalDigits this) (get-field f_offset this)))))
+        (super jm_paintDX_8 _graphics (get-field f_levelString this) 0 (JR.length (get-field f_levelString this)) (get-field f_levelNumberCharArray this) 0 (get-field f_levelNumberTotalDigits this) (get-field f_offset this)))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (LevelHudWidget.jclassValue) LevelHudWidget%)
 
-(define (LevelHudWidget.jnew_3 _maxlevel _location _direction)
-  (define this (new LevelHudWidget% [jclass "LevelHudWidget"]))
+(define (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
+  (BasicHud.jinit_4 this _location _direction 2 (get-field f_GREY (BasicColorFactory.jm_getInstance_0)))
     
     
     
@@ -99,7 +101,10 @@
         (set-field! f_maxlevel this _maxlevel)
         (set-field! f_level this _maxlevel)
         (send this jm_update_0)
-        (set-field! f_updateMaxHeight this 14)))
+        (set-field! f_updateMaxHeight this 14))))
+(define (LevelHudWidget.jnew_3 _maxlevel _location _direction)
+  (define this (new LevelHudWidget% [jclass "LevelHudWidget"]))
+  (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
   this)
 
 (define (LevelHudWidget.jm_createHud_3 _maxlevel _location _direction)

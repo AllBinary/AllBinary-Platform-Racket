@@ -25,7 +25,7 @@
     (let ([_result JR.null][_result2 JR.null])
       (let/ec jreturn
         (set! _result (send _visitorInterface jm_visit_1 (get-field f_NULL_OBJECT (get-field f_nullUtil this))))
-        (set! _result2 (send _result jm_booleanValue_0))
+        (set! _result2 _result)
         (jreturn _result2))))
     (define/public (jm_visit_2 _visitorInterface _timeDelayHelper)
     (let ([_tookTooLong JR.null][_WAITING_FOR JR.null][_index JR.null])
@@ -58,12 +58,15 @@
             (send (get-field f_threadObjectUtil this) jm_notifyObject_1 this)))))))
 (define (StupidTimer.jclassValue) StupidTimer%)
 
-(define (StupidTimer.jnew_0)
-  (define this (new StupidTimer% [jclass "StupidTimer"]))
+(define (StupidTimer.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
     (set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
+  (void))
+(define (StupidTimer.jnew_0)
+  (define this (new StupidTimer% [jclass "StupidTimer"]))
+  (StupidTimer.jinit_0 this)
   this)
 
 

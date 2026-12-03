@@ -20,6 +20,7 @@
 (lazy-require ["./LeftToRightImageAnimation.rkt" (LeftToRightImageAnimation.jnew_3)])
 (lazy-require ["./AdjustedLeftToRightImageAnimation.rkt" (AdjustedLeftToRightImageAnimation.jnew_5)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define LeftToRightImageAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -31,16 +32,19 @@
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
             (JR.className (get-field f_animationFactoryImageScaleUtil this))
-            (jreturn (AdjustedLeftToRightImageAnimation.jnew_5 _scaledImage (send this jm_getSequenceArray_0) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedLeftToRightImageAnimation.jnew_5 _scaledImage (send this jm_getSequenceArray_0) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (LeftToRightImageAnimation.jnew_3 _scaledImage (send this jm_getSequenceArray_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))))
+            (jreturn (LeftToRightImageAnimation.jnew_3 _scaledImage (send this jm_getSequenceArray_0) (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (LeftToRightImageAnimationFactory.jclassValue) LeftToRightImageAnimationFactory%)
 
-(define (LeftToRightImageAnimationFactory.jnew_5 _image _sequenceArray _dx _dy _animationBehaviorFactory)
-  (define this (new LeftToRightImageAnimationFactory% [jclass "LeftToRightImageAnimationFactory"]))
+(define (LeftToRightImageAnimationFactory.jinit_5 this _image _sequenceArray _dx _dy _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray (send _image jm_getWidth_0) (send _image jm_getHeight_0) _dx _dy _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (LeftToRightImageAnimationFactory.jnew_5 _image _sequenceArray _dx _dy _animationBehaviorFactory)
+  (define this (new LeftToRightImageAnimationFactory% [jclass "LeftToRightImageAnimationFactory"]))
+  (LeftToRightImageAnimationFactory.jinit_5 this _image _sequenceArray _dx _dy _animationBehaviorFactory)
   this)
 
 

@@ -39,8 +39,11 @@
   FormUtil.jcell_instance)
 (define (FormUtil.jsetstatic_instance value) (set! FormUtil.jcell_instance value))
 
+(define (FormUtil.jinit_0 this)
+  (void))
 (define (FormUtil.jnew_0)
   (define this (new FormUtil% [jclass "FormUtil"]))
+  (FormUtil.jinit_0 this)
   this)
 
 (define (FormUtil.jm_getInstance_0)

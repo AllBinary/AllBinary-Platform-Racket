@@ -48,12 +48,14 @@
   BasicLayerProcessor.jcell_NULL_LAYER_PROCESSOR)
 (define (BasicLayerProcessor.jsetstatic_NULL_LAYER_PROCESSOR value) (set! BasicLayerProcessor.jcell_NULL_LAYER_PROCESSOR value))
 
-(define (BasicLayerProcessor.jnew_0)
-  (define this (new BasicLayerProcessor% [jclass "BasicLayerProcessor"]))
+(define (BasicLayerProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BasicLayerProcessor.jnew_0)
+  (define this (new BasicLayerProcessor% [jclass "BasicLayerProcessor"]))
+  (BasicLayerProcessor.jinit_0 this)
   this)
 
 

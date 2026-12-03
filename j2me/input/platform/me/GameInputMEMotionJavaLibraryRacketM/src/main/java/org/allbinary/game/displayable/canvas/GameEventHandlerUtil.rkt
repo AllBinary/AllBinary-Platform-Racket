@@ -25,8 +25,11 @@
     (super-new)))
 (define (GameEventHandlerUtil.jclassValue) GameEventHandlerUtil%)
 
+(define (GameEventHandlerUtil.jinit_0 this)
+  (void))
 (define (GameEventHandlerUtil.jnew_0)
   (define this (new GameEventHandlerUtil% [jclass "GameEventHandlerUtil"]))
+  (GameEventHandlerUtil.jinit_0 this)
   this)
 
 (define (GameEventHandlerUtil.jm_removeAllListeners_0)

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_KEY_NUM1)])
 (lazy-require ["../../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasePatrolAI.rkt"))
 
 (define RandomPatrolAI%
   (class BasePatrolAI%
@@ -47,13 +48,16 @@
         (set-field! f_changedDirection this #t))))))
 (define (RandomPatrolAI.jclassValue) RandomPatrolAI%)
 
-(define (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new RandomPatrolAI% [jclass "RandomPatrolAI"]))
+(define (RandomPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (BasePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_changedDirection this #t)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_updateRandomDistance_0)))
+        (send this jm_updateRandomDistance_0))))
+(define (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new RandomPatrolAI% [jclass "RandomPatrolAI"]))
+  (RandomPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

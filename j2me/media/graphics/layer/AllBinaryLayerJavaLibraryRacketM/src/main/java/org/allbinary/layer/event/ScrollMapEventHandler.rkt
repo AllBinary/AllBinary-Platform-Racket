@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define ScrollMapEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   ScrollMapEventHandler.jcell_SINGLETON)
 (define (ScrollMapEventHandler.jsetstatic_SINGLETON value) (set! ScrollMapEventHandler.jcell_SINGLETON value))
 
+(define (ScrollMapEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ScrollMapEventHandler.jnew_0)
   (define this (new ScrollMapEventHandler% [jclass "ScrollMapEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ScrollMapEventHandler.jinit_0 this)
   this)
 
 (define (ScrollMapEventHandler.jm_getInstance_0)

@@ -33,8 +33,11 @@
   LicenseLevelUtil.jcell_instance)
 (define (LicenseLevelUtil.jsetstatic_instance value) (set! LicenseLevelUtil.jcell_instance value))
 
+(define (LicenseLevelUtil.jinit_0 this)
+  (void))
 (define (LicenseLevelUtil.jnew_0)
   (define this (new LicenseLevelUtil% [jclass "LicenseLevelUtil"]))
+  (LicenseLevelUtil.jinit_0 this)
   this)
 
 (define (LicenseLevelUtil.jm_getInstance_0)

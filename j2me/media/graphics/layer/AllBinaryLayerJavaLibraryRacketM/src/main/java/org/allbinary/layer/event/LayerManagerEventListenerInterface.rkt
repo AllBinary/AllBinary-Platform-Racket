@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define LayerManagerEventListenerInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "onDeleteLayerManagerEvent")))))
 (define (LayerManagerEventListenerInterface.jclassValue) LayerManagerEventListenerInterface%)
 
+(define (LayerManagerEventListenerInterface.jinit_0 this)
+  (void))
 (define (LayerManagerEventListenerInterface.jnew_0)
   (define this (new LayerManagerEventListenerInterface% [jclass "LayerManagerEventListenerInterface"]))
+  (LayerManagerEventListenerInterface.jinit_0 this)
   this)
 
 

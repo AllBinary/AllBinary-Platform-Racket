@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getCollidableInferface")))))
 (define (CollidableInterfaceCompositeInterface.jclassValue) CollidableInterfaceCompositeInterface%)
 
+(define (CollidableInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (CollidableInterfaceCompositeInterface.jnew_0)
   (define this (new CollidableInterfaceCompositeInterface% [jclass "CollidableInterfaceCompositeInterface"]))
+  (CollidableInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

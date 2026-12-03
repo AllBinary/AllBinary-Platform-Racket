@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getGroupId")))))
 (define (GroupInterface.jclassValue) GroupInterface%)
 
+(define (GroupInterface.jinit_0 this)
+  (void))
 (define (GroupInterface.jnew_0)
   (define this (new GroupInterface% [jclass "GroupInterface"]))
+  (GroupInterface.jinit_0 this)
   this)
 
 

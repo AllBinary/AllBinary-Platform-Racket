@@ -36,8 +36,11 @@
   NullImage.jcell_NULL_IMAGE)
 (define (NullImage.jsetstatic_NULL_IMAGE value) (set! NullImage.jcell_NULL_IMAGE value))
 
+(define (NullImage.jinit_0 this)
+  (void))
 (define (NullImage.jnew_0)
   (define this (new NullImage% [jclass "NullImage"]))
+  (NullImage.jinit_0 this)
   this)
 
 

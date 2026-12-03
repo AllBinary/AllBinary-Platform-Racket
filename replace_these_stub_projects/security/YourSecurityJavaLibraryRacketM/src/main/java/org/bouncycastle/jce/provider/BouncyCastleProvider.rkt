@@ -27,11 +27,14 @@
   BouncyCastleProvider.jcell_PROVIDER_NAME)
 (define (BouncyCastleProvider.jsetstatic_PROVIDER_NAME value) (set! BouncyCastleProvider.jcell_PROVIDER_NAME value))
 
-(define (BouncyCastleProvider.jnew_0)
-  (define this (new BouncyCastleProvider% [jclass "BouncyCastleProvider"]))
+(define (BouncyCastleProvider.jinit_0 this)
+  (JR.superInit this 'jsuper_3 (BouncyCastleProvider.jstatic_PROVIDER_NAME) 1.41 (BouncyCastleProvider.jstatic_info))
     (let ()
       (let/ec jreturn
-        (JR.superInit this 'jsuper_3 (BouncyCastleProvider.jstatic_PROVIDER_NAME) 1.41 (BouncyCastleProvider.jstatic_info))))
+        (void))))
+(define (BouncyCastleProvider.jnew_0)
+  (define this (new BouncyCastleProvider% [jclass "BouncyCastleProvider"]))
+  (BouncyCastleProvider.jinit_0 this)
   this)
 
 

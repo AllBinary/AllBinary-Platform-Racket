@@ -19,6 +19,7 @@
   "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt")
 (lazy-require ["./MineLayer.rkt" (MineLayer.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt"))
 
 (define MineLayerFactory%
   (class JObject%
@@ -30,12 +31,14 @@
         (jreturn (MineLayer.jnew_1 (send (get-field f_viewPositionFactoryInterface this) jm_getInstance_0))))))))
 (define (MineLayerFactory.jclassValue) MineLayerFactory%)
 
-(define (MineLayerFactory.jnew_1 _viewPositionFactoryInterface)
-  (define this (new MineLayerFactory% [jclass "MineLayerFactory"]))
+(define (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_viewPositionFactoryInterface this _viewPositionFactoryInterface)))
+        (set-field! f_viewPositionFactoryInterface this _viewPositionFactoryInterface))))
+(define (MineLayerFactory.jnew_1 _viewPositionFactoryInterface)
+  (define this (new MineLayerFactory% [jclass "MineLayerFactory"]))
+  (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)
   this)
 
 

@@ -9,6 +9,10 @@
   "../../../org/allbinary/midlet/MidletCompositeInterface.rkt"
   "./EmulatorViewInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/midlet/MidletCompositeInterface.rkt"))
+(provide (all-from-out "./EmulatorViewInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/game/midlet/DemoGameMidletEventListener.rkt"))
+(provide (all-from-out "../../../org/allbinary/game/configuration/event/GameInitializedListenerInterface.rkt"))
 
 (define AllBinaryMidletViewInterface%
   (class JObject%
@@ -21,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onDestroy")))))
 (define (AllBinaryMidletViewInterface.jclassValue) AllBinaryMidletViewInterface%)
 
+(define (AllBinaryMidletViewInterface.jinit_0 this)
+  (void))
 (define (AllBinaryMidletViewInterface.jnew_0)
   (define this (new AllBinaryMidletViewInterface% [jclass "AllBinaryMidletViewInterface"]))
+  (AllBinaryMidletViewInterface.jinit_0 this)
   this)
 
 

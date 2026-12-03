@@ -24,6 +24,7 @@
 (lazy-require ["../../../../org/allbinary/logic/ABSystemWrapper.rkt" (ABSystemWrapper.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./SpecialAnimation.rkt"))
 
 (define TitleAnimation%
   (class SpecialAnimation%
@@ -134,8 +135,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TitleAnimation.jclassValue) TitleAnimation%)
 
-(define (TitleAnimation.jnew_7 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
-  (define this (new TitleAnimation% [jclass "TitleAnimation"]))
+(define (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
+  (SpecialAnimation.jinit_1 this _animationBehavior)
     (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
     
     
@@ -155,13 +156,16 @@
         (void)
         (set-field! f_lastFrameStartTime this (send (get-field f_systemWrapper this) jm_currentTimeMillis_0))
         (set-field! f_animationInterfaceArray this _animationInterfaceArray)
-        (set-field! f_sizeP this (vector-length (get-field f_animationInterfaceArray this)))
+        (set-field! f_sizeP this (JR.length (get-field f_animationInterfaceArray this)))
         (set-field! f_basicColorArray this _basicColorArray)
         (set-field! f_dxArray this _dxArray)
         (set-field! f_dyArray this _dyArray)
         (set-field! f_y this _y)
         (set-field! f_widthP this _width)
-        (send this jm_reset_0)))
+        (send this jm_reset_0))))
+(define (TitleAnimation.jnew_7 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
+  (define this (new TitleAnimation% [jclass "TitleAnimation"]))
+  (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   this)
 
 (define (TitleAnimation.jm_createAnimation_6 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width)

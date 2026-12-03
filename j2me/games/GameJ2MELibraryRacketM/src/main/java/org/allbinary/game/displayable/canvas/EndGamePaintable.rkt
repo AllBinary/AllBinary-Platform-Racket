@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define EndGamePaintable%
   (class Paintable%
@@ -29,12 +30,15 @@
         (send (get-field f_gameCanvas this) jm_paintGameOver_1 _graphics))))))
 (define (EndGamePaintable.jclassValue) EndGamePaintable%)
 
-(define (EndGamePaintable.jnew_1 _gameCanvas)
-  (define this (new EndGamePaintable% [jclass "EndGamePaintable"]))
+(define (EndGamePaintable.jinit_1 this _gameCanvas)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (EndGamePaintable.jnew_1 _gameCanvas)
+  (define this (new EndGamePaintable% [jclass "EndGamePaintable"]))
+  (EndGamePaintable.jinit_1 this _gameCanvas)
   this)
 
 

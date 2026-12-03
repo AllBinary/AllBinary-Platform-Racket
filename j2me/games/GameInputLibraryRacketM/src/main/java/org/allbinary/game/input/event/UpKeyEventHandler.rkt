@@ -19,6 +19,7 @@
   "./UpKeyEventHandlerBase.rkt")
 (lazy-require ["../../../../../org/allbinary/game/input/LocalPlayerInputIdFactory.rkt" (LocalPlayerInputIdFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./UpKeyEventHandlerBase.rkt"))
 
 (define UpKeyEventHandler%
   (class UpKeyEventHandlerBase%
@@ -38,7 +39,7 @@
       (let/ec jreturn
         (super jm_removeAllListeners_0)
         (begin
-            (set! _index (JR.i32 (- (vector-length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (UpKeyEventHandler.jstatic_instanceArray) _index)))
@@ -48,7 +49,7 @@
       (let/ec jreturn
         (super jm_removeListenerSingleThreaded_1 _eventListenerInterface)
         (begin
-            (set! _index (JR.i32 (- (vector-length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (UpKeyEventHandler.jstatic_instanceArray) _index)))
@@ -58,7 +59,7 @@
       (let/ec jreturn
         (super jm_removeListener_1 _eventListenerInterface)
         (begin
-            (set! _index (JR.i32 (- (vector-length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
+            (set! _index (JR.i32 (- (JR.length (UpKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (UpKeyEventHandler.jstatic_instanceArray) _index)))
@@ -77,11 +78,14 @@
   UpKeyEventHandler.jcell_instanceArray)
 (define (UpKeyEventHandler.jsetstatic_instanceArray value) (set! UpKeyEventHandler.jcell_instanceArray value))
 
-(define (UpKeyEventHandler.jnew_0)
-  (define this (new UpKeyEventHandler% [jclass "UpKeyEventHandler"]))
+(define (UpKeyEventHandler.jinit_0 this)
+  (UpKeyEventHandlerBase.jinit_0 this)
     (set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (UpKeyEventHandler.jnew_0)
+  (define this (new UpKeyEventHandler% [jclass "UpKeyEventHandler"]))
+  (UpKeyEventHandler.jinit_0 this)
   this)
 
 (define (UpKeyEventHandler.jm_getInstance_0)

@@ -17,7 +17,7 @@
 (require racket/class racket/lazy-require
   "../../../../allbinary_java.rkt"
   "../../../../java/lang/Runnable.rkt")
-(lazy-require ["./GLHolder.rkt" (GLHolder.jnew_0)])
+(lazy-require ["./GLHolder.rkt" (GLHolder.jnew_0 GLHolder.jclassValue GLHolder.jinit_0)])
 (provide (all-defined-out))
 
 ;SWTWithoutJOGL
@@ -96,9 +96,19 @@
   SWTJOGLProcessor.jcell_instance)
 (define (SWTJOGLProcessor.jsetstatic_instance value) (set! SWTJOGLProcessor.jcell_instance value))
 
+(define (SWTJOGLProcessor.jinit_0 this)
+    (set-field! f_glHolder this (let* (
+      [janon_m1 (lambda (_renderer)
+    (let ()
+      (let/ec jreturn (void))))]
+      [janon (new (class (GLHolder.jclassValue) (super-new)
+        (define/override (jm_run_1 _renderer) (janon_m1 _renderer))) [jclass "GLHolder"])])
+    (GLHolder.jinit_0 janon)
+    janon))
+  (void))
 (define (SWTJOGLProcessor.jnew_0)
   (define this (new SWTJOGLProcessor% [jclass "SWTJOGLProcessor"]))
-    (set-field! f_glHolder this (GLHolder.jnew_0))
+  (SWTJOGLProcessor.jinit_0 this)
   this)
 
 (define (SWTJOGLProcessor.jm_getInstance_0)

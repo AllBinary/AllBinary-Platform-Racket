@@ -36,9 +36,12 @@
   GameLimitedCommandTextItemArrayFactory.jcell_instance)
 (define (GameLimitedCommandTextItemArrayFactory.jsetstatic_instance value) (set! GameLimitedCommandTextItemArrayFactory.jcell_instance value))
 
+(define (GameLimitedCommandTextItemArrayFactory.jinit_0 this)
+    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+  (void))
 (define (GameLimitedCommandTextItemArrayFactory.jnew_0)
   (define this (new GameLimitedCommandTextItemArrayFactory% [jclass "GameLimitedCommandTextItemArrayFactory"]))
-    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+  (GameLimitedCommandTextItemArrayFactory.jinit_0 this)
   this)
 
 (define (GameLimitedCommandTextItemArrayFactory.jm_getInstance_0)

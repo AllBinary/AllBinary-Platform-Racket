@@ -41,8 +41,7 @@
   PickedUpLayerTypeFactory.jcell_instance)
 (define (PickedUpLayerTypeFactory.jsetstatic_instance value) (set! PickedUpLayerTypeFactory.jcell_instance value))
 
-(define (PickedUpLayerTypeFactory.jnew_0)
-  (define this (new PickedUpLayerTypeFactory% [jclass "PickedUpLayerTypeFactory"]))
+(define (PickedUpLayerTypeFactory.jinit_0 this)
     (set-field! f_NONE this (PickedUpLayerType.jnew_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
     (set-field! f_BEAM this (PickedUpLayerType.jnew_1 "BEAM"))
     (set-field! f_MINE this (PickedUpLayerType.jnew_1 "MINE"))
@@ -53,6 +52,10 @@
     (set-field! f_HEAL this (PickedUpLayerType.jnew_1 "Heal"))
     (set-field! f_LIFE this (PickedUpLayerType.jnew_1 "Life"))
     (set-field! f_POINTS this (PickedUpLayerType.jnew_1 "Points"))
+  (void))
+(define (PickedUpLayerTypeFactory.jnew_0)
+  (define this (new PickedUpLayerTypeFactory% [jclass "PickedUpLayerTypeFactory"]))
+  (PickedUpLayerTypeFactory.jinit_0 this)
   this)
 
 (define (PickedUpLayerTypeFactory.jm_getInstance_0)

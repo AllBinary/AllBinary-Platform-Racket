@@ -32,8 +32,11 @@
   MineLayerCircularStaticPool.jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL)
 (define (MineLayerCircularStaticPool.jsetstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL value) (set! MineLayerCircularStaticPool.jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL value))
 
+(define (MineLayerCircularStaticPool.jinit_0 this)
+  (void))
 (define (MineLayerCircularStaticPool.jnew_0)
   (define this (new MineLayerCircularStaticPool% [jclass "MineLayerCircularStaticPool"]))
+  (MineLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (MineLayerCircularStaticPool.jm_init_1 _viewPositionFactoryInterface)

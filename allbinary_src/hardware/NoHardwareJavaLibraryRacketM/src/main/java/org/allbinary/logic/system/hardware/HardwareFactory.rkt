@@ -37,11 +37,13 @@
   HardwareFactory.jcell_instance)
 (define (HardwareFactory.jsetstatic_instance value) (set! HardwareFactory.jcell_instance value))
 
-(define (HardwareFactory.jnew_0)
-  (define this (new HardwareFactory% [jclass "HardwareFactory"]))
+(define (HardwareFactory.jinit_0 this)
     (set-field! f_SINGLETON this (NoHardware.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (HardwareFactory.jnew_0)
+  (define this (new HardwareFactory% [jclass "HardwareFactory"]))
+  (HardwareFactory.jinit_0 this)
   this)
 
 (define (HardwareFactory.jm_getInstance_0)

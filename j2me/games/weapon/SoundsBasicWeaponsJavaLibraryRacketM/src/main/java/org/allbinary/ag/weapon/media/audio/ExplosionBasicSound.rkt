@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/media/audio/CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/audio/CompositeSound.rkt"))
 
 (define ExplosionBasicSound%
   (class CompositeSound%
@@ -30,11 +31,14 @@
   ExplosionBasicSound.jcell_soundInterface)
 (define (ExplosionBasicSound.jsetstatic_soundInterface value) (set! ExplosionBasicSound.jcell_soundInterface value))
 
-(define (ExplosionBasicSound.jnew_0)
-  (define this (new ExplosionBasicSound% [jclass "ExplosionBasicSound"]))
+(define (ExplosionBasicSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/explosion.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ExplosionBasicSound.jnew_0)
+  (define this (new ExplosionBasicSound% [jclass "ExplosionBasicSound"]))
+  (ExplosionBasicSound.jinit_0 this)
   this)
 
 (define (ExplosionBasicSound.jm_getInstance_0)

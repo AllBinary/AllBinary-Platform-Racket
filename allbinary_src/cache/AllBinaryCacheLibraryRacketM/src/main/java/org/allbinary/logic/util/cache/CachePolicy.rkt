@@ -46,8 +46,7 @@
         (jreturn (get-field f_name this)))))))
 (define (CachePolicy.jclassValue) CachePolicy%)
 
-(define (CachePolicy.jnew_3 _name _maxTime _maxSize)
-  (define this (new CachePolicy% [jclass "CachePolicy"]))
+(define (CachePolicy.jinit_3 this _name _maxTime _maxSize)
     
     
     
@@ -55,7 +54,10 @@
       (let/ec jreturn
         (set-field! f_name this _name)
         (send this jm_setMaxTime_1 _maxTime)
-        (send this jm_setMaxSize_1 _maxSize)))
+        (send this jm_setMaxSize_1 _maxSize))))
+(define (CachePolicy.jnew_3 _name _maxTime _maxSize)
+  (define this (new CachePolicy% [jclass "CachePolicy"]))
+  (CachePolicy.jinit_3 this _name _maxTime _maxSize)
   this)
 
 

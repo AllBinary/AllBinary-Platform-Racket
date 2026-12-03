@@ -19,6 +19,7 @@
   "../../../org/allbinary/logic/util/cache/BaseCircularPool.rkt")
 (lazy-require ["../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/logic/util/cache/BaseCircularPool.rkt"))
 
 (define AllBinaryLayerCircularPool%
   (class BaseCircularPool%
@@ -36,10 +37,13 @@
                 (set! _localIndex (JR.i32 (+ _localIndex 1))) (jloop))))))))))
 (define (AllBinaryLayerCircularPool.jclassValue) AllBinaryLayerCircularPool%)
 
+(define (AllBinaryLayerCircularPool.jinit_0 this)
+  (BaseCircularPool.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AllBinaryLayerCircularPool.jnew_0)
   (define this (new AllBinaryLayerCircularPool% [jclass "AllBinaryLayerCircularPool"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AllBinaryLayerCircularPool.jinit_0 this)
   this)
 
 

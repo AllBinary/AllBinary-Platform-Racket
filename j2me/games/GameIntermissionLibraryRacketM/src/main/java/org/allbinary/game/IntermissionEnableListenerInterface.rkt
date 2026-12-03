@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "notifyIntermission")))))
 (define (IntermissionEnableListenerInterface.jclassValue) IntermissionEnableListenerInterface%)
 
+(define (IntermissionEnableListenerInterface.jinit_0 this)
+  (void))
 (define (IntermissionEnableListenerInterface.jnew_0)
   (define this (new IntermissionEnableListenerInterface% [jclass "IntermissionEnableListenerInterface"]))
+  (IntermissionEnableListenerInterface.jinit_0 this)
   this)
 
 

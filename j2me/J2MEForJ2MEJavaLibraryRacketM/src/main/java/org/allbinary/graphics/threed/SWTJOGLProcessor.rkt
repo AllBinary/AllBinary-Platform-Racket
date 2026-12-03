@@ -98,8 +98,11 @@
   SWTJOGLProcessor.jcell_instance)
 (define (SWTJOGLProcessor.jsetstatic_instance value) (set! SWTJOGLProcessor.jcell_instance value))
 
+(define (SWTJOGLProcessor.jinit_0 this)
+  (void))
 (define (SWTJOGLProcessor.jnew_0)
   (define this (new SWTJOGLProcessor% [jclass "SWTJOGLProcessor"]))
+  (SWTJOGLProcessor.jinit_0 this)
   this)
 
 (define (SWTJOGLProcessor.jm_getInstance_0)

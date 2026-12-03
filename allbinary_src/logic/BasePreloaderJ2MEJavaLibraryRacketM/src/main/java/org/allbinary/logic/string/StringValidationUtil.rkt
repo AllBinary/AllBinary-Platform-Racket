@@ -113,12 +113,14 @@
   StringValidationUtil.jcell_instance)
 (define (StringValidationUtil.jsetstatic_instance value) (set! StringValidationUtil.jcell_instance value))
 
-(define (StringValidationUtil.jnew_0)
-  (define this (new StringValidationUtil% [jclass "StringValidationUtil"]))
+(define (StringValidationUtil.jinit_0 this)
     (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (StringValidationUtil.jnew_0)
+  (define this (new StringValidationUtil% [jclass "StringValidationUtil"]))
+  (StringValidationUtil.jinit_0 this)
   this)
 
 (define (StringValidationUtil.jm_getInstance_0)

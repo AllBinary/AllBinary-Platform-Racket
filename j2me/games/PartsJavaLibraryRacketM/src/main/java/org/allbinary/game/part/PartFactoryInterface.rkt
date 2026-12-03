@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (PartFactoryInterface.jclassValue) PartFactoryInterface%)
 
+(define (PartFactoryInterface.jinit_0 this)
+  (void))
 (define (PartFactoryInterface.jnew_0)
   (define this (new PartFactoryInterface% [jclass "PartFactoryInterface"]))
+  (PartFactoryInterface.jinit_0 this)
   this)
 
 

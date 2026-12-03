@@ -19,6 +19,7 @@
   "./CacheableInterfaceFactoryInterface.rkt")
 (lazy-require ["./BasicArrayListCacheable.rkt" (BasicArrayListCacheable.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CacheableInterfaceFactoryInterface.rkt"))
 
 (define BasicArrayListCacheableInterfaceFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (BasicArrayListCacheable.jnew_0)))))))
 (define (BasicArrayListCacheableInterfaceFactory.jclassValue) BasicArrayListCacheableInterfaceFactory%)
 
+(define (BasicArrayListCacheableInterfaceFactory.jinit_0 this)
+  (void))
 (define (BasicArrayListCacheableInterfaceFactory.jnew_0)
   (define this (new BasicArrayListCacheableInterfaceFactory% [jclass "BasicArrayListCacheableInterfaceFactory"]))
+  (BasicArrayListCacheableInterfaceFactory.jinit_0 this)
   this)
 
 

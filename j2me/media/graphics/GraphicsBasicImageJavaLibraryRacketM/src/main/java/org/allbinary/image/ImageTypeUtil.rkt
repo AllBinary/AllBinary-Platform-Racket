@@ -48,8 +48,7 @@
   ImageTypeUtil.jcell_SINGLETON)
 (define (ImageTypeUtil.jsetstatic_SINGLETON value) (set! ImageTypeUtil.jcell_SINGLETON value))
 
-(define (ImageTypeUtil.jnew_0)
-  (define this (new ImageTypeUtil% [jclass "ImageTypeUtil"]))
+(define (ImageTypeUtil.jinit_0 this)
     (set-field! f_PNG this "png")
     (set-field! f_JPG this "jpg")
     (set-field! f_GIF this "gif")
@@ -58,7 +57,10 @@
       (let/ec jreturn
         (send (get-field f_list this) jm_add_1 (get-field f_JPG this))
         (send (get-field f_list this) jm_add_1 (get-field f_GIF this))
-        (send (get-field f_list this) jm_add_1 (get-field f_PNG this))))
+        (send (get-field f_list this) jm_add_1 (get-field f_PNG this)))))
+(define (ImageTypeUtil.jnew_0)
+  (define this (new ImageTypeUtil% [jclass "ImageTypeUtil"]))
+  (ImageTypeUtil.jinit_0 this)
   this)
 
 (define (ImageTypeUtil.jm_getInstance_0)

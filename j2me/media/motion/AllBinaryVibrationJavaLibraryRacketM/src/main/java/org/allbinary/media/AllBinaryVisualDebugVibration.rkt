@@ -25,6 +25,8 @@
 (lazy-require ["../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (lazy-require ["../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryVibrationME.rkt"))
+(provide (all-from-out "../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define AllBinaryVisualDebugVibration%
   (class AllBinaryVibrationME%
@@ -55,14 +57,18 @@
             (send _graphics jm_drawString_4 (get-field f_VIBRATING this) (JR.i32 (- (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0) (arithmetic-shift (get-field f_width this) (- (bitwise-and 1 31))))) 0 (get-field f_anchor this)))))))))
 (define (AllBinaryVisualDebugVibration.jclassValue) AllBinaryVisualDebugVibration%)
 
-(define (AllBinaryVisualDebugVibration.jnew_0)
-  (define this (new AllBinaryVisualDebugVibration% [jclass "AllBinaryVisualDebugVibration"]))
+(define (AllBinaryVisualDebugVibration.jinit_0 this)
+  (AllBinaryVibrationME.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
     (set-field! f_VIBRATING this "Vibrating")
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
+  (void))
+(define (AllBinaryVisualDebugVibration.jnew_0)
+  (define this (new AllBinaryVisualDebugVibration% [jclass "AllBinaryVisualDebugVibration"]))
+  (AllBinaryVisualDebugVibration.jinit_0 this)
   this)
 
 

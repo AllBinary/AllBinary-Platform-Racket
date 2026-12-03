@@ -24,8 +24,11 @@
     (super-new)))
 (define (ScrollSelectionFormNoneFactory.jclassValue) ScrollSelectionFormNoneFactory%)
 
+(define (ScrollSelectionFormNoneFactory.jinit_0 this)
+  (void))
 (define (ScrollSelectionFormNoneFactory.jnew_0)
   (define this (new ScrollSelectionFormNoneFactory% [jclass "ScrollSelectionFormNoneFactory"]))
+  (ScrollSelectionFormNoneFactory.jinit_0 this)
   this)
 
 (define (ScrollSelectionFormNoneFactory.jm_getInstance_0)

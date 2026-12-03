@@ -19,6 +19,7 @@
   "./UrlGlobalsInterface.rkt")
 (lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./UrlGlobalsInterface.rkt"))
 
 ;implements
 (define AppUrlGlobals%
@@ -56,9 +57,13 @@
   AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS)
 (define (AppUrlGlobals.jsetstatic_NULL_APP_URL_GLOBALS value) (set! AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS value))
 
+(define (AppUrlGlobals.jinit_0 this)
+  (UrlGlobalsInterface.jinit_0 this)
+    (set-field! f_path this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+  (void))
 (define (AppUrlGlobals.jnew_0)
   (define this (new AppUrlGlobals% [jclass "AppUrlGlobals"]))
-    (set-field! f_path this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+  (AppUrlGlobals.jinit_0 this)
   this)
 
 

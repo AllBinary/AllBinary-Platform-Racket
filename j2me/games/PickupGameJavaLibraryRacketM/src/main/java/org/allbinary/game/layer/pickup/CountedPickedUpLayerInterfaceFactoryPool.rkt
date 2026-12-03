@@ -35,12 +35,14 @@
   CountedPickedUpLayerInterfaceFactoryPool.jcell_SINGLETON)
 (define (CountedPickedUpLayerInterfaceFactoryPool.jsetstatic_SINGLETON value) (set! CountedPickedUpLayerInterfaceFactoryPool.jcell_SINGLETON value))
 
-(define (CountedPickedUpLayerInterfaceFactoryPool.jnew_0)
-  (define this (new CountedPickedUpLayerInterfaceFactoryPool% [jclass "CountedPickedUpLayerInterfaceFactoryPool"]))
+(define (CountedPickedUpLayerInterfaceFactoryPool.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_list this (BasicArrayListD.jnew_0))))
+        (set-field! f_list this (BasicArrayListD.jnew_0)))))
+(define (CountedPickedUpLayerInterfaceFactoryPool.jnew_0)
+  (define this (new CountedPickedUpLayerInterfaceFactoryPool% [jclass "CountedPickedUpLayerInterfaceFactoryPool"]))
+  (CountedPickedUpLayerInterfaceFactoryPool.jinit_0 this)
   this)
 
 (define (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0)

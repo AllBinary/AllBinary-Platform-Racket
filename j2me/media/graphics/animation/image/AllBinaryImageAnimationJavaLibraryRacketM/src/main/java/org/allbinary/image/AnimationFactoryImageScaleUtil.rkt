@@ -66,9 +66,12 @@
   AnimationFactoryImageScaleUtil.jcell_instance)
 (define (AnimationFactoryImageScaleUtil.jsetstatic_instance value) (set! AnimationFactoryImageScaleUtil.jcell_instance value))
 
+(define (AnimationFactoryImageScaleUtil.jinit_0 this)
+    (set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
+  (void))
 (define (AnimationFactoryImageScaleUtil.jnew_0)
   (define this (new AnimationFactoryImageScaleUtil% [jclass "AnimationFactoryImageScaleUtil"]))
-    (set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
+  (AnimationFactoryImageScaleUtil.jinit_0 this)
   this)
 
 (define (AnimationFactoryImageScaleUtil.jm_getInstance_0)

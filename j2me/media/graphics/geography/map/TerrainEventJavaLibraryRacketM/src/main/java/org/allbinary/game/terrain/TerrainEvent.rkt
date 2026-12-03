@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["./BasicTerrainInfo.rkt" (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define TerrainEvent%
   (class AllBinaryEventObject%
@@ -47,13 +48,16 @@
         (set-field! f_basicTerrainInfo this _basicTerrainInfo))))))
 (define (TerrainEvent.jclassValue) TerrainEvent%)
 
-(define (TerrainEvent.jnew_1 _basicTerrainInfo)
-  (define this (new TerrainEvent% [jclass "TerrainEvent"]))
+(define (TerrainEvent.jinit_1 this _basicTerrainInfo)
+  (AllBinaryEventObject.jinit_1 this _basicTerrainInfo)
     (set-field! f_basicTerrainInfo this (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setBasicTerrainInfo_1 (get-field f_basicTerrainInfo this))))
+        (send this jm_setBasicTerrainInfo_1 (get-field f_basicTerrainInfo this)))))
+(define (TerrainEvent.jnew_1 _basicTerrainInfo)
+  (define this (new TerrainEvent% [jclass "TerrainEvent"]))
+  (TerrainEvent.jinit_1 this _basicTerrainInfo)
   this)
 
 

@@ -55,8 +55,7 @@
         (jreturn (send (get-field f_logFormatUtil this) jm_get_4 _className (get-field f_functionName this) (get-field f_specialMessage this) (get-field f_exception this))))))))
 (define (Log.jclassValue) Log%)
 
-(define (Log.jnew_4 _specialMessage _anyType _functionName _exception)
-  (define this (new Log% [jclass "Log"]))
+(define (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
     (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
     
     
@@ -67,7 +66,10 @@
         (set-field! f_specialMessage this _specialMessage)
         (set-field! f_anyType this _anyType)
         (set-field! f_functionName this _functionName)
-        (set-field! f_exception this _exception)))
+        (set-field! f_exception this _exception))))
+(define (Log.jnew_4 _specialMessage _anyType _functionName _exception)
+  (define this (new Log% [jclass "Log"]))
+  (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
   this)
 
 

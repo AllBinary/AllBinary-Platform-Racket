@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define LayerManagerEvent%
   (class AllBinaryEventObject%
@@ -46,14 +47,17 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (LayerManagerEvent.jclassValue) LayerManagerEvent%)
 
-(define (LayerManagerEvent.jnew_2 _layerManager _crud)
-  (define this (new LayerManagerEvent% [jclass "LayerManagerEvent"]))
+(define (LayerManagerEvent.jinit_2 this _layerManager _crud)
+  (AllBinaryEventObject.jinit_1 this _layerManager)
     (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_crud this _crud)))
+        (set-field! f_crud this _crud))))
+(define (LayerManagerEvent.jnew_2 _layerManager _crud)
+  (define this (new LayerManagerEvent% [jclass "LayerManagerEvent"]))
+  (LayerManagerEvent.jinit_2 this _layerManager _crud)
   this)
 
 

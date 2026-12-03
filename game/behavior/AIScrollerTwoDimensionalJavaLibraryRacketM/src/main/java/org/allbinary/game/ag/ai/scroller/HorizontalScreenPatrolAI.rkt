@@ -25,6 +25,7 @@
 (lazy-require ["../../../../../../org/allbinary/media/audio/SecondaryPlayerQueueFactory.rkt" (SecondaryPlayerQueueFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define HorizontalScreenPatrolAI%
   (class BasicAI%
@@ -77,8 +78,8 @@
   HorizontalScreenPatrolAI.jcell_SOUND)
 (define (HorizontalScreenPatrolAI.jsetstatic_SOUND value) (set! HorizontalScreenPatrolAI.jcell_SOUND value))
 
-(define (HorizontalScreenPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new HorizontalScreenPatrolAI% [jclass "HorizontalScreenPatrolAI"]))
+(define (HorizontalScreenPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_keyDirection this (Canvas.jstatic_LEFT))
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_firingX this (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
@@ -93,7 +94,10 @@
         (set-field! f_sound this (send _hashtable jm_get_1 (HorizontalScreenPatrolAI.jstatic_SOUND)))
         (when (JR.null? (get-field f_sound this))
             (begin
-            (raise (JR.newException "Exception" "No Sound Provided!!"))))))
+            (raise (JR.newException "Exception" "No Sound Provided!!")))))))
+(define (HorizontalScreenPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new HorizontalScreenPatrolAI% [jclass "HorizontalScreenPatrolAI"]))
+  (HorizontalScreenPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

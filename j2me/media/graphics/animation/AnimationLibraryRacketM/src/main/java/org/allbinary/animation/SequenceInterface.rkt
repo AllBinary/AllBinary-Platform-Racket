@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getSequence")))))
 (define (SequenceInterface.jclassValue) SequenceInterface%)
 
+(define (SequenceInterface.jinit_0 this)
+  (void))
 (define (SequenceInterface.jnew_0)
   (define this (new SequenceInterface% [jclass "SequenceInterface"]))
+  (SequenceInterface.jinit_0 this)
   this)
 
 

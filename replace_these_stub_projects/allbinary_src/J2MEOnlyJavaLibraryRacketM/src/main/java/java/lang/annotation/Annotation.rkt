@@ -13,8 +13,11 @@
       (raise (JR.newException "AbstractMethodError" "annotationType")))))
 (define (Annotation.jclassValue) Annotation%)
 
+(define (Annotation.jinit_0 this)
+  (void))
 (define (Annotation.jnew_0)
   (define this (new Annotation% [jclass "Annotation"]))
+  (Annotation.jinit_0 this)
   this)
 
 

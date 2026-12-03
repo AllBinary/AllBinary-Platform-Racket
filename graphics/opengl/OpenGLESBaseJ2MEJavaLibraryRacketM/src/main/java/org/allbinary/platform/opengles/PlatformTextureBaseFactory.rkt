@@ -34,9 +34,12 @@
   PlatformTextureBaseFactory.jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY)
 (define (PlatformTextureBaseFactory.jsetstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY value) (set! PlatformTextureBaseFactory.jcell_NULL_PLATFORM_TEXTURE_BASE_FACTORY value))
 
+(define (PlatformTextureBaseFactory.jinit_0 this)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (void))
 (define (PlatformTextureBaseFactory.jnew_0)
   (define this (new PlatformTextureBaseFactory% [jclass "PlatformTextureBaseFactory"]))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+  (PlatformTextureBaseFactory.jinit_0 this)
   this)
 
 

@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/RotationAnimation.rkt"))
 
 (define HackRotationSpriteIndexedAnimation%
   (class RotationAnimation%
@@ -73,15 +74,18 @@
         (jreturn (PrimitiveIntUtil.jm_getArrayInstance_0)))))))
 (define (HackRotationSpriteIndexedAnimation.jclassValue) HackRotationSpriteIndexedAnimation%)
 
-(define (HackRotationSpriteIndexedAnimation.jnew_4 _sprite _image _angleInfo _animationBehavior)
-  (define this (new HackRotationSpriteIndexedAnimation% [jclass "HackRotationSpriteIndexedAnimation"]))
+(define (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_sprite this _sprite)
-        (set-field! f_image this _image)))
+        (set-field! f_image this _image))))
+(define (HackRotationSpriteIndexedAnimation.jnew_4 _sprite _image _angleInfo _animationBehavior)
+  (define this (new HackRotationSpriteIndexedAnimation% [jclass "HackRotationSpriteIndexedAnimation"]))
+  (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
   this)
 
 

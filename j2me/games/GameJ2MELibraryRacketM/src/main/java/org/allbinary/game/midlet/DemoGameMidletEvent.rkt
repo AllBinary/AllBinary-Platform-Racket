@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define DemoGameMidletEvent%
   (class AllBinaryEventObject%
@@ -37,13 +38,16 @@
         (jreturn (get-field f_demoGameMidletState this)))))))
 (define (DemoGameMidletEvent.jclassValue) DemoGameMidletEvent%)
 
-(define (DemoGameMidletEvent.jnew_2 _anyType _demoGameMidletState)
-  (define this (new DemoGameMidletEvent% [jclass "DemoGameMidletEvent"]))
+(define (DemoGameMidletEvent.jinit_2 this _anyType _demoGameMidletState)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_demoGameMidletState this _demoGameMidletState)))
+        (set-field! f_demoGameMidletState this _demoGameMidletState))))
+(define (DemoGameMidletEvent.jnew_2 _anyType _demoGameMidletState)
+  (define this (new DemoGameMidletEvent% [jclass "DemoGameMidletEvent"]))
+  (DemoGameMidletEvent.jinit_2 this _anyType _demoGameMidletState)
   this)
 
 

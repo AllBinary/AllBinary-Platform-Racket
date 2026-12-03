@@ -30,10 +30,12 @@
         (jreturn (StaticViewPosition.jnew_3 (arithmetic-shift (send _displayInfoSingleton jm_getLastWidth_0) (- (bitwise-and 1 31))) (arithmetic-shift (send _displayInfoSingleton jm_getLastHeight_0) (- (bitwise-and 1 31))) _z)))))))
 (define (CenterStaticViewPositionFactory.jclassValue) CenterStaticViewPositionFactory%)
 
+(define (CenterStaticViewPositionFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (CenterStaticViewPositionFactory.jnew_0)
   (define this (new CenterStaticViewPositionFactory% [jclass "CenterStaticViewPositionFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (CenterStaticViewPositionFactory.jinit_0 this)
   this)
 
 

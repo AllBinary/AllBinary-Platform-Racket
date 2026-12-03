@@ -31,9 +31,12 @@
       (let/ec jreturn (void))))))
 (define (InputProcessor.jclassValue) InputProcessor%)
 
+(define (InputProcessor.jinit_0 this)
+    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+  (void))
 (define (InputProcessor.jnew_0)
   (define this (new InputProcessor% [jclass "InputProcessor"]))
-    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+  (InputProcessor.jinit_0 this)
   this)
 
 

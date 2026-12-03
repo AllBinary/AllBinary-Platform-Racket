@@ -41,8 +41,11 @@
   ColorFillPaintableFactory.jcell_instance)
 (define (ColorFillPaintableFactory.jsetstatic_instance value) (set! ColorFillPaintableFactory.jcell_instance value))
 
+(define (ColorFillPaintableFactory.jinit_0 this)
+  (void))
 (define (ColorFillPaintableFactory.jnew_0)
   (define this (new ColorFillPaintableFactory% [jclass "ColorFillPaintableFactory"]))
+  (ColorFillPaintableFactory.jinit_0 this)
   this)
 
 (define (ColorFillPaintableFactory.jm_getInstance_0)

@@ -28,6 +28,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/system/security/licensing/InApplicationPurchaseFactory.rkt" (InApplicationPurchaseFactory.jm_getInstance_0)])
 (lazy-require ["./HighScoreUtil.rkt" (HighScoreUtil.jnew_7 HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/form/item/CustomTextBox.rkt"))
 
 (define HighScoreTextBox%
   (class CustomTextBox%
@@ -87,8 +88,8 @@
         (send (get-field f_highScoreUtil this) jm_submit_1 this))))))
 (define (HighScoreTextBox.jclassValue) HighScoreTextBox%)
 
-(define (HighScoreTextBox.jnew_9 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
-  (define this (new HighScoreTextBox% [jclass "HighScoreTextBox"]))
+(define (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
+  (CustomTextBox.jinit_8 this _cmdListener "New High Score Enter Name:" _name 12 (TextField.jstatic_ANY) (Font.jm_getDefaultFont_0) _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_virtualKeyboardEventHandler this (VirtualKeyboardEventHandler.jm_getInstance_0))
     
     (set-field! f_pleaseWait this (SimpleTextPaintable.jnew_2 (get-field f_PLEASE_WAIT (get-field f_commonStrings this)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
@@ -102,7 +103,10 @@
         (when (send _operatingSystemInterface jm_isOverScan_0)
             (begin
             (set! _username (send (InApplicationPurchaseFactory.jm_getInstance_0) jm_getUserName_0))
-            (JR.className (send this jm_getTextFieldItem_0))))))
+            (JR.className (send this jm_getTextFieldItem_0)))))))
+(define (HighScoreTextBox.jnew_9 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
+  (define this (new HighScoreTextBox% [jclass "HighScoreTextBox"]))
+  (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define BaseMotionGestureEventListener%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "onScrolledMotionGestureEvent")))))
 (define (BaseMotionGestureEventListener.jclassValue) BaseMotionGestureEventListener%)
 
+(define (BaseMotionGestureEventListener.jinit_0 this)
+  (void))
 (define (BaseMotionGestureEventListener.jnew_0)
   (define this (new BaseMotionGestureEventListener% [jclass "BaseMotionGestureEventListener"]))
+  (BaseMotionGestureEventListener.jinit_0 this)
   this)
 
 

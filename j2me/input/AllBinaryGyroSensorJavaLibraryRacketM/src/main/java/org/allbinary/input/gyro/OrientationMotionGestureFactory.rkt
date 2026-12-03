@@ -38,8 +38,7 @@
   OrientationMotionGestureFactory.jcell_instance)
 (define (OrientationMotionGestureFactory.jsetstatic_instance value) (set! OrientationMotionGestureFactory.jcell_instance value))
 
-(define (OrientationMotionGestureFactory.jnew_0)
-  (define this (new OrientationMotionGestureFactory% [jclass "OrientationMotionGestureFactory"]))
+(define (OrientationMotionGestureFactory.jinit_0 this)
     
     
     
@@ -54,7 +53,10 @@
         (set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 22)) "Up Orient"))
         (set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 23)) "Down Orient"))
         (set-field! f_ROLL_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 24)) "Roll Left"))
-        (set-field! f_ROLL_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 25)) "Roll Right"))))
+        (set-field! f_ROLL_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 25)) "Roll Right")))))
+(define (OrientationMotionGestureFactory.jnew_0)
+  (define this (new OrientationMotionGestureFactory% [jclass "OrientationMotionGestureFactory"]))
+  (OrientationMotionGestureFactory.jinit_0 this)
   this)
 
 (define (OrientationMotionGestureFactory.jm_getInstance_0)

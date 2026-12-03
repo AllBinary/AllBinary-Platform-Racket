@@ -19,19 +19,23 @@
   "../../../../../org/allbinary/game/input/Input.rkt")
 (lazy-require ["../../../../../org/allbinary/game/input/InputFactory.rkt" (InputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/Input.rkt"))
 
 (define MotionGestureInput%
   (class Input%
     (super-new)))
 (define (MotionGestureInput.jclassValue) MotionGestureInput%)
 
-(define (MotionGestureInput.jnew_2 _id _name)
-  (define this (new MotionGestureInput% [jclass "MotionGestureInput"]))
+(define (MotionGestureInput.jinit_2 this _id _name)
+  (Input.jinit_2 this _id _name)
     (let ([_inputFactory JR.null])
       (let/ec jreturn
         (void)
         (set! _inputFactory (InputFactory.jm_getInstance_0))
-        (send _inputFactory jm_add_2 (send this jm_getId_0) this)))
+        (send _inputFactory jm_add_2 (send this jm_getId_0) this))))
+(define (MotionGestureInput.jnew_2 _id _name)
+  (define this (new MotionGestureInput% [jclass "MotionGestureInput"]))
+  (MotionGestureInput.jinit_2 this _id _name)
   this)
 
 

@@ -47,8 +47,11 @@
   FileFactory.jcell_instance)
 (define (FileFactory.jsetstatic_instance value) (set! FileFactory.jcell_instance value))
 
+(define (FileFactory.jinit_0 this)
+  (void))
 (define (FileFactory.jnew_0)
   (define this (new FileFactory% [jclass "FileFactory"]))
+  (FileFactory.jinit_0 this)
   this)
 
 (define (FileFactory.jm_getInstance_0)

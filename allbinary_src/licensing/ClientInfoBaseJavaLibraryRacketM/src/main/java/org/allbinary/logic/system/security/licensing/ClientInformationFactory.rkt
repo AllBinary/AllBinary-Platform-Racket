@@ -35,8 +35,11 @@
         (jreturn (ClientInformation.jnew_4 (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil))))))))
 (define (ClientInformationFactory.jclassValue) ClientInformationFactory%)
 
+(define (ClientInformationFactory.jinit_0 this)
+  (void))
 (define (ClientInformationFactory.jnew_0)
   (define this (new ClientInformationFactory% [jclass "ClientInformationFactory"]))
+  (ClientInformationFactory.jinit_0 this)
   this)
 
 

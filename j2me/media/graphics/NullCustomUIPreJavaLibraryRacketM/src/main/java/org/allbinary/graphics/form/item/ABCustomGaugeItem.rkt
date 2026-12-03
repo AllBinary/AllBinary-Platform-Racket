@@ -8,6 +8,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ABCustomItem.rkt"))
 
 (define ABCustomGaugeItem%
   (class ABCustomItem%
@@ -20,11 +21,14 @@
   ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM)
 (define (ABCustomGaugeItem.jsetstatic_NULL_GAUGE_ITEM value) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM value))
 
-(define (ABCustomGaugeItem.jnew_5 _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
-  (define this (new ABCustomGaugeItem% [jclass "ABCustomGaugeItem"]))
+(define (ABCustomGaugeItem.jinit_5 this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
+  (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (ABCustomGaugeItem.jnew_5 _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
+  (define this (new ABCustomGaugeItem% [jclass "ABCustomGaugeItem"]))
+  (ABCustomGaugeItem.jinit_5 this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

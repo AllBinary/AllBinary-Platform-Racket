@@ -54,7 +54,7 @@
 (define (TrackingEvent.jclassValue) TrackingEvent%)
 
 (define (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
-  (JR.superInit this 'jsuper_1 _allBinaryLayerInterface)
+  (AllBinaryEventObject.jinit_1 this _allBinaryLayerInterface)
     (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn

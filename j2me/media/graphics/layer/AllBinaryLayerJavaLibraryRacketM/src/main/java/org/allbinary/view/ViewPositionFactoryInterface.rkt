@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (ViewPositionFactoryInterface.jclassValue) ViewPositionFactoryInterface%)
 
+(define (ViewPositionFactoryInterface.jinit_0 this)
+  (void))
 (define (ViewPositionFactoryInterface.jnew_0)
   (define this (new ViewPositionFactoryInterface% [jclass "ViewPositionFactoryInterface"]))
+  (ViewPositionFactoryInterface.jinit_0 this)
   this)
 
 

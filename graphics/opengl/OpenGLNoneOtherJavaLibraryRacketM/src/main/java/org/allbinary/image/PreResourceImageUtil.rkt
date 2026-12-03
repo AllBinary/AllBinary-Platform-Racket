@@ -39,8 +39,11 @@
   PreResourceImageUtil.jcell_instance)
 (define (PreResourceImageUtil.jsetstatic_instance value) (set! PreResourceImageUtil.jcell_instance value))
 
+(define (PreResourceImageUtil.jinit_0 this)
+  (void))
 (define (PreResourceImageUtil.jnew_0)
   (define this (new PreResourceImageUtil% [jclass "PreResourceImageUtil"]))
+  (PreResourceImageUtil.jinit_0 this)
   this)
 
 (define (PreResourceImageUtil.jm_getInstance_0)

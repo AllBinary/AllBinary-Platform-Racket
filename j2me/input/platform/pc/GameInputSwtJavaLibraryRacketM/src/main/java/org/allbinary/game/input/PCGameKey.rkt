@@ -20,6 +20,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Input.rkt"))
 
 (define PCGameKey%
   (class Input%
@@ -30,15 +31,18 @@
         (jreturn (JR.concat "PCGameKey: " (super jm_toString_0))))))))
 (define (PCGameKey.jclassValue) PCGameKey%)
 
-(define (PCGameKey.jnew_2 _keyCode _name)
-  (define this (new PCGameKey% [jclass "PCGameKey"]))
+(define (PCGameKey.jinit_2 this _keyCode _name)
+  (Input.jinit_2 this _keyCode _name)
     (let ([_id JR.null])
       (let/ec jreturn
         (void)
         (set! _id (send this jm_getId_0))
         (when (>= _id 0)
             (begin
-            (send (InputFactory.jm_getInstance_0) jm_add_2 _id this)))))
+            (send (InputFactory.jm_getInstance_0) jm_add_2 _id this))))))
+(define (PCGameKey.jnew_2 _keyCode _name)
+  (define this (new PCGameKey% [jclass "PCGameKey"]))
+  (PCGameKey.jinit_2 this _keyCode _name)
   this)
 
 (define (PCGameKey.jm_getString_1 _keyCode)

@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "setEventHandler")))))
 (define (BasicCompositeEventHandlerInterface.jclassValue) BasicCompositeEventHandlerInterface%)
 
+(define (BasicCompositeEventHandlerInterface.jinit_0 this)
+  (void))
 (define (BasicCompositeEventHandlerInterface.jnew_0)
   (define this (new BasicCompositeEventHandlerInterface% [jclass "BasicCompositeEventHandlerInterface"]))
+  (BasicCompositeEventHandlerInterface.jinit_0 this)
   this)
 
 

@@ -27,6 +27,8 @@
 (lazy-require ["../../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
 (lazy-require ["./CollidableWeaponBehavior.rkt" (CollidableWeaponBehavior.jm_getNullInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/tick/TickableInterface.rkt"))
 
 (define WeaponLayer%
   (class MultiPlayerGameLayer%
@@ -217,8 +219,8 @@
         (send (get-field f_initAnimationInterface this) jm_set_1 _gl))))))
 (define (WeaponLayer.jclassValue) WeaponLayer%)
 
-(define (WeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
-  (define this (new WeaponLayer% [jclass "WeaponLayer"]))
+(define (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
     (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
     
     
@@ -238,7 +240,10 @@
         (send this jm_setAnimationInterface_1 _animationInterface)
         (set-field! f_destroyedAnimationInterface this _destroyedAnimationInterface)
         (set-field! f_movement this _movement)
-        (set-field! f_multiPlayerType this _multiPlayerType)))
+        (set-field! f_multiPlayerType this _multiPlayerType))))
+(define (WeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (define this (new WeaponLayer% [jclass "WeaponLayer"]))
+  (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   this)
 
 (define (WeaponLayer.jm_getStaticType_0)

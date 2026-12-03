@@ -39,12 +39,14 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (ReleaseHelper.jclassValue) ReleaseHelper%)
 
-(define (ReleaseHelper.jnew_1 _touchButtonRecognizer)
-  (define this (new ReleaseHelper% [jclass "ReleaseHelper"]))
+(define (ReleaseHelper.jinit_1 this _touchButtonRecognizer)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_touchButtonRecognizer this _touchButtonRecognizer)))
+        (set-field! f_touchButtonRecognizer this _touchButtonRecognizer))))
+(define (ReleaseHelper.jnew_1 _touchButtonRecognizer)
+  (define this (new ReleaseHelper% [jclass "ReleaseHelper"]))
+  (ReleaseHelper.jinit_1 this _touchButtonRecognizer)
   this)
 
 

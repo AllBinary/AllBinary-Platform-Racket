@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./RightToLeftImageAnimation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./RightToLeftImageAnimation.rkt"))
 
 (define AdjustedRightToLeftImageAnimation%
   (class RightToLeftImageAnimation%
@@ -35,14 +36,17 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustedRightToLeftImageAnimation.jclassValue) AdjustedRightToLeftImageAnimation%)
 
-(define (AdjustedRightToLeftImageAnimation.jnew_4 _image _dx _dy _animationBehavior)
-  (define this (new AdjustedRightToLeftImageAnimation% [jclass "AdjustedRightToLeftImageAnimation"]))
+(define (AdjustedRightToLeftImageAnimation.jinit_4 this _image _dx _dy _animationBehavior)
+  (RightToLeftImageAnimation.jinit_2 this _image _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy)))
+        (send this jm_init_2 _dx _dy))))
+(define (AdjustedRightToLeftImageAnimation.jnew_4 _image _dx _dy _animationBehavior)
+  (define this (new AdjustedRightToLeftImageAnimation% [jclass "AdjustedRightToLeftImageAnimation"]))
+  (AdjustedRightToLeftImageAnimation.jinit_4 this _image _dx _dy _animationBehavior)
   this)
 
 

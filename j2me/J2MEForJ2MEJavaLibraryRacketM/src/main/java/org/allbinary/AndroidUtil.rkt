@@ -23,10 +23,12 @@
     (super-new)))
 (define (AndroidUtil.jclassValue) AndroidUtil%)
 
+(define (AndroidUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AndroidUtil.jnew_0)
   (define this (new AndroidUtil% [jclass "AndroidUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AndroidUtil.jinit_0 this)
   this)
 
 (define (AndroidUtil.jm_isMemoryRestrictive_0)

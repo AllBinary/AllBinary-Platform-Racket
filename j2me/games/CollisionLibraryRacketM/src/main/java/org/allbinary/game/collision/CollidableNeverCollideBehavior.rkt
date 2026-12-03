@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CollidableBaseBehavior.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CollidableBaseBehavior.rkt"))
 
 (define CollidableNeverCollideBehavior%
   (class CollidableBaseBehavior%
@@ -38,11 +39,14 @@
         (jreturn #f))))))
 (define (CollidableNeverCollideBehavior.jclassValue) CollidableNeverCollideBehavior%)
 
-(define (CollidableNeverCollideBehavior.jnew_1 _isCollidable)
-  (define this (new CollidableNeverCollideBehavior% [jclass "CollidableNeverCollideBehavior"]))
+(define (CollidableNeverCollideBehavior.jinit_1 this _isCollidable)
+  (CollidableBaseBehavior.jinit_1 this _isCollidable)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CollidableNeverCollideBehavior.jnew_1 _isCollidable)
+  (define this (new CollidableNeverCollideBehavior% [jclass "CollidableNeverCollideBehavior"]))
+  (CollidableNeverCollideBehavior.jinit_1 this _isCollidable)
   this)
 
 

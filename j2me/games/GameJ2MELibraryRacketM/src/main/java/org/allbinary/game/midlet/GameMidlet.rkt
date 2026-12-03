@@ -94,6 +94,7 @@
 (lazy-require ["./DemoGameMidletEvent.rkt" (DemoGameMidletEvent.jnew_2)])
 (lazy-require ["./DemoGameMidletStateFactory.rkt" (DemoGameMidletStateFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/midlet/ProgressMidlet.rkt"))
 
 (define GameMidlet%
   (class ProgressMidlet%
@@ -628,8 +629,8 @@
         (jreturn #f))))))
 (define (GameMidlet.jclassValue) GameMidlet%)
 
-(define (GameMidlet.jnew_1 _clientInformationFactory)
-  (define this (new GameMidlet% [jclass "GameMidlet"]))
+(define (GameMidlet.jinit_1 this _clientInformationFactory)
+  (ProgressMidlet.jinit_1 this _clientInformationFactory)
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
     (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
     (set-field! f_features this (Features.jm_getInstance_0))
@@ -668,7 +669,10 @@
         (send (GameFeatureEventHandler.jm_getInstance_0) jm_addListenerInterface_1 (ChangedGameFeatureListener.jm_getInstance_0))
         (send (GamePersistanceSingleton.jm_getInstance_0) jm_clear_0)
         (set-field! f_debugInterface this (DebugFactory.jm_getInstance_0))
-        (send this jm_init_0)))
+        (send this jm_init_0))))
+(define (GameMidlet.jnew_1 _clientInformationFactory)
+  (define this (new GameMidlet% [jclass "GameMidlet"]))
+  (GameMidlet.jinit_1 this _clientInformationFactory)
   this)
 
 

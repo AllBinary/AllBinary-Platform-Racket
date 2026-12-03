@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt")
 (lazy-require ["./RandomPatrolAI.rkt" (RandomPatrolAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define RandomPatrolAIFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))
 (define (RandomPatrolAIFactory.jclassValue) RandomPatrolAIFactory%)
 
+(define (RandomPatrolAIFactory.jinit_0 this)
+  (void))
 (define (RandomPatrolAIFactory.jnew_0)
   (define this (new RandomPatrolAIFactory% [jclass "RandomPatrolAIFactory"]))
+  (RandomPatrolAIFactory.jinit_0 this)
   this)
 
 

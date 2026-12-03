@@ -33,8 +33,11 @@
   AccelerometerSensorFactory.jcell_allBinaryAccelerometerSensor)
 (define (AccelerometerSensorFactory.jsetstatic_allBinaryAccelerometerSensor value) (set! AccelerometerSensorFactory.jcell_allBinaryAccelerometerSensor value))
 
+(define (AccelerometerSensorFactory.jinit_0 this)
+  (void))
 (define (AccelerometerSensorFactory.jnew_0)
   (define this (new AccelerometerSensorFactory% [jclass "AccelerometerSensorFactory"]))
+  (AccelerometerSensorFactory.jinit_0 this)
   this)
 
 (define (AccelerometerSensorFactory.jm_init_0)

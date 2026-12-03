@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define TerrainEventHandler%
   (class BasicEventHandler%
@@ -67,11 +68,14 @@
   TerrainEventHandler.jcell_hashtable)
 (define (TerrainEventHandler.jsetstatic_hashtable value) (set! TerrainEventHandler.jcell_hashtable value))
 
-(define (TerrainEventHandler.jnew_0)
-  (define this (new TerrainEventHandler% [jclass "TerrainEventHandler"]))
+(define (TerrainEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (TerrainEventHandler.jnew_0)
+  (define this (new TerrainEventHandler% [jclass "TerrainEventHandler"]))
+  (TerrainEventHandler.jinit_0 this)
   this)
 
 (define (TerrainEventHandler.jm_init_0)

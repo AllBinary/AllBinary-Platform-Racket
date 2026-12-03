@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./GroupCommonFactory.rkt" (GroupCommonFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GroupInterface.rkt"))
 
 (define Group%
   (class JObject%
@@ -53,15 +54,17 @@
         (jreturn (get-field f_string this)))))))
 (define (Group.jclassValue) Group%)
 
-(define (Group.jnew_2 _teamName _teamId)
-  (define this (new Group% [jclass "Group"]))
+(define (Group.jinit_2 this _teamName _teamId)
     (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
     (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (set-field! f_teamId this _teamId)
-        (send this jm_setName_1 _teamName)))
+        (send this jm_setName_1 _teamName))))
+(define (Group.jnew_2 _teamName _teamId)
+  (define this (new Group% [jclass "Group"]))
+  (Group.jinit_2 this _teamName _teamId)
   this)
 
 

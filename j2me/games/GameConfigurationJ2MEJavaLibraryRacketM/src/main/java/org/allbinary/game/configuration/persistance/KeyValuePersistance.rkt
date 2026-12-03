@@ -34,6 +34,7 @@
 (lazy-require ["./NullRecordFilter.rkt" (NullRecordFilter.jstatic_NULL_RECORD_FILTER)])
 (lazy-require ["./NullRecordComparator.rkt" (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicPersitance.rkt"))
 
 (define KeyValuePersistance%
   (class BasicPersitance%
@@ -100,7 +101,7 @@
             (set! _commonSeps (CommonSeps.jm_getInstance_0))
             (set! _objectArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
             (set! _anyType JR.null)
-            (set! _size (vector-length _objectArray))
+            (set! _size (JR.length _objectArray))
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
@@ -113,7 +114,7 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
             (set! _tsUtil (TsUtil.jm_getInstance_0))
             (set! _savedGameBytes (send _tsUtil jm_getByteArray_1 (send _byteArrayOutputStream jm_toString_0)))
-            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (vector-length _savedGameBytes))))
+            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (JR.length _savedGameBytes))))
             (lambda ()
             (when (not (JR.null? _recordStore))
                 (begin
@@ -126,12 +127,15 @@
         (jreturn _hashtable))))))
 (define (KeyValuePersistance.jclassValue) KeyValuePersistance%)
 
-(define (KeyValuePersistance.jnew_1 _recordId)
-  (define this (new KeyValuePersistance% [jclass "KeyValuePersistance"]))
+(define (KeyValuePersistance.jinit_1 this _recordId)
+  (BasicPersitance.jinit_1 this _recordId)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (KeyValuePersistance.jnew_1 _recordId)
+  (define this (new KeyValuePersistance% [jclass "KeyValuePersistance"]))
+  (KeyValuePersistance.jinit_1 this _recordId)
   this)
 
 

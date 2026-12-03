@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/layer/NamedInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/NamedInterface.rkt"))
 
 (define GameInputInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "initInputProcessors")))))
 (define (GameInputInterface.jclassValue) GameInputInterface%)
 
+(define (GameInputInterface.jinit_0 this)
+  (void))
 (define (GameInputInterface.jnew_0)
   (define this (new GameInputInterface% [jclass "GameInputInterface"]))
+  (GameInputInterface.jinit_0 this)
   this)
 
 

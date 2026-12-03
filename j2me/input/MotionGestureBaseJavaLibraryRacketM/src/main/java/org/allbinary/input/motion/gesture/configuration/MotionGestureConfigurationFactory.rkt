@@ -30,10 +30,12 @@
   MotionGestureConfigurationFactory.jcell_config)
 (define (MotionGestureConfigurationFactory.jsetstatic_config value) (set! MotionGestureConfigurationFactory.jcell_config value))
 
+(define (MotionGestureConfigurationFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (MotionGestureConfigurationFactory.jnew_0)
   (define this (new MotionGestureConfigurationFactory% [jclass "MotionGestureConfigurationFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (MotionGestureConfigurationFactory.jinit_0 this)
   this)
 
 (define (MotionGestureConfigurationFactory.jm_getInstance_0)

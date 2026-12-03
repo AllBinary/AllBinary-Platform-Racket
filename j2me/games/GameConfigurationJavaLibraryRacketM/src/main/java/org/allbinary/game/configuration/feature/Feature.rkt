@@ -40,14 +40,16 @@
   Feature.jcell_hashtable)
 (define (Feature.jsetstatic_hashtable value) (set! Feature.jcell_hashtable value))
 
-(define (Feature.jnew_1 _name)
-  (define this (new Feature% [jclass "Feature"]))
+(define (Feature.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
         (set-field! f_name this _name)
         (Feature.jm_add_2 _name this)
-        (send (ChangedGameFeatureListener.jm_getInstance_0) jm_add_1 this)))
+        (send (ChangedGameFeatureListener.jm_getInstance_0) jm_add_1 this))))
+(define (Feature.jnew_1 _name)
+  (define this (new Feature% [jclass "Feature"]))
+  (Feature.jinit_1 this _name)
   this)
 
 (define (Feature.jm_getInstance_1 _name)

@@ -24,10 +24,12 @@
 (lazy-require ["../../../../org/allbinary/graphics/paint/NullPaintable.rkt" (NullPaintable.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/view/ViewPosition.rkt" (ViewPosition.jm_getInstanceD_0)])
-(lazy-require ["./GameInputProcessor.rkt" (GameInputProcessor.jnew_0)])
+(lazy-require ["./GameInputProcessor.rkt" (GameInputProcessor.jnew_0 GameInputProcessor.jclassValue GameInputProcessor.jinit_0)])
 (lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
 (lazy-require ["./GameInputProcessorUtil.rkt" (GameInputProcessorUtil.jm_init_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/layer/AllBinaryGameLayer.rkt"))
+(provide (all-from-out "./GameInputInterface.rkt"))
 
 (define TestingInputSingleton%
   (class AllBinaryGameLayer%
@@ -42,12 +44,60 @@
       (let/ec jreturn
         (set! _testInputInterface _aTestInputInterface)
         (set-field! f_testInputPaintable this _testInputInterface)
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_UP) (GameInputProcessor.jnew_0))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_DOWN) (GameInputProcessor.jnew_0))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_LEFT) (GameInputProcessor.jnew_0))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_RIGHT) (GameInputProcessor.jnew_0))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM7) (GameInputProcessor.jnew_0))
-        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM9) (GameInputProcessor.jnew_0))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_UP) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_up_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_DOWN) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_down_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_LEFT) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_left_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_RIGHT) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_right_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM7) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_strafeLeft_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM9) (let* (
+      [janon_m1 (lambda (_allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+                (send _testInputInterface jm_strafeRight_0))))]
+      [janon (new (class (GameInputProcessor.jclassValue) (super-new)
+        (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
+    (GameInputProcessor.jinit_0 janon)
+    janon))
         (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
     (define/public (jm_processInputList_2 _allbinaryLayerManager _list)
     (let ([_key JR.null][_gameKeyEvent JR.null][_size JR.null][_index JR.null])
@@ -84,14 +134,17 @@
   TestingInputSingleton.jcell_instance)
 (define (TestingInputSingleton.jsetstatic_instance value) (set! TestingInputSingleton.jcell_instance value))
 
-(define (TestingInputSingleton.jnew_0)
-  (define this (new TestingInputSingleton% [jclass "TestingInputSingleton"]))
+(define (TestingInputSingleton.jinit_0 this)
+  (AllBinaryGameLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (RectangleFactory.jstatic_SINGLETON) (ViewPosition.jm_getInstanceD_0))
     (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     (set-field! f_testInputPaintable this (NullPaintable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
-        (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this))))
+        (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
+(define (TestingInputSingleton.jnew_0)
+  (define this (new TestingInputSingleton% [jclass "TestingInputSingleton"]))
+  (TestingInputSingleton.jinit_0 this)
   this)
 
 (define (TestingInputSingleton.jm_getInstance_0)

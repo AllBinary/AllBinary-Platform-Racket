@@ -40,10 +40,12 @@
   ScreenRepaintProcessorFactory.jcell_instance)
 (define (ScreenRepaintProcessorFactory.jsetstatic_instance value) (set! ScreenRepaintProcessorFactory.jcell_instance value))
 
+(define (ScreenRepaintProcessorFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ScreenRepaintProcessorFactory.jnew_0)
   (define this (new ScreenRepaintProcessorFactory% [jclass "ScreenRepaintProcessorFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ScreenRepaintProcessorFactory.jinit_0 this)
   this)
 
 (define (ScreenRepaintProcessorFactory.jm_getInstance_0)

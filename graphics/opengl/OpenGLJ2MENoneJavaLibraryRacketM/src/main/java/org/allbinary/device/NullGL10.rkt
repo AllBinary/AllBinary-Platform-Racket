@@ -30,8 +30,11 @@
   NullGL10.jcell_NULL_GL10)
 (define (NullGL10.jsetstatic_NULL_GL10 value) (set! NullGL10.jcell_NULL_GL10 value))
 
+(define (NullGL10.jinit_0 this)
+  (void))
 (define (NullGL10.jnew_0)
   (define this (new NullGL10% [jclass "NullGL10"]))
+  (NullGL10.jinit_0 this)
   this)
 
 

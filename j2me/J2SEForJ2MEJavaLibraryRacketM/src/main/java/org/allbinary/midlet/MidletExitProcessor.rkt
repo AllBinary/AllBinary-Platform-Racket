@@ -19,6 +19,7 @@
   "../../../org/allbinary/canvas/Processor.rkt"
   "../../../java/lang/System.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/canvas/Processor.rkt"))
 
 (define MidletExitProcessor%
   (class Processor%
@@ -30,12 +31,15 @@
         (System.jm_exit_1 0))))))
 (define (MidletExitProcessor.jclassValue) MidletExitProcessor%)
 
-(define (MidletExitProcessor.jnew_1 _midlet)
-  (define this (new MidletExitProcessor% [jclass "MidletExitProcessor"]))
+(define (MidletExitProcessor.jinit_1 this _midlet)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_midlet this _midlet)))
+        (set-field! f_midlet this _midlet))))
+(define (MidletExitProcessor.jnew_1 _midlet)
+  (define this (new MidletExitProcessor% [jclass "MidletExitProcessor"]))
+  (MidletExitProcessor.jinit_1 this _midlet)
   this)
 
 

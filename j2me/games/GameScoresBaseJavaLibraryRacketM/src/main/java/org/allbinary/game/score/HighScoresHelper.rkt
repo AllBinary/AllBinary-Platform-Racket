@@ -19,6 +19,7 @@
   "./HighScoresHelperBase.rkt")
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstanceAt_2)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresHelperBase.rkt"))
 
 (define HighScoresHelper%
   (class HighScoresHelperBase%
@@ -29,13 +30,13 @@
     (let ()
       (let/ec jreturn
         (super jm_setHighScoresArray_1 _highScoresArrayP)
-        (send (get-field f_circularIndexUtil this) jm_setSize_1 (vector-length (get-field f_highScoresArrayP this))))))
+        (send (get-field f_circularIndexUtil this) jm_setSize_1 (JR.length (get-field f_highScoresArrayP this))))))
     (define/override (jm_getNextHighScores_0)
     (let ([_highScores JR.null][_index JR.null])
       (let/ec jreturn
         (set! _highScores (vector-ref (get-field f_highScoresArrayP this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)))
         (set! _index 0)
-        (let/ec jbreak (let jloop () (when (and (or (< (send _highScores jm_getTotal_0) 1) (= (get-field f_lastIndex this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))) (< _index (vector-length (get-field f_highScoresArrayP this))))
+        (let/ec jbreak (let jloop () (when (and (or (< (send _highScores jm_getTotal_0) 1) (= (get-field f_lastIndex this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))) (< _index (JR.length (get-field f_highScoresArrayP this))))
                 (let/ec jcontinue
             (send (get-field f_circularIndexUtil this) jm_next_0)
             (set! _highScores (vector-ref (get-field f_highScoresArrayP this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)))
@@ -45,13 +46,13 @@
     (define/override (jm_isAnyHighScores_0)
     (let ([_anyScores JR.null][_highScores JR.null][_index JR.null])
       (let/ec jreturn
-        (when (< (vector-length (get-field f_highScoresArrayP this)) 1)
+        (when (< (JR.length (get-field f_highScoresArrayP this)) 1)
             (begin
             (jreturn #f)))
         (set! _anyScores #f)
         (set! _highScores JR.null)
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_highScoresArrayP this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_highScoresArrayP this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (set! _highScores (vector-ref (get-field f_highScoresArrayP this) _index))
@@ -62,10 +63,14 @@
         (jreturn _anyScores))))))
 (define (HighScoresHelper.jclassValue) HighScoresHelper%)
 
-(define (HighScoresHelper.jnew_0)
-  (define this (new HighScoresHelper% [jclass "HighScoresHelper"]))
+(define (HighScoresHelper.jinit_0 this)
+  (HighScoresHelperBase.jinit_0 this)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
     (set-field! f_lastIndex this (JR.i32 (- 1)))
+  (void))
+(define (HighScoresHelper.jnew_0)
+  (define this (new HighScoresHelper% [jclass "HighScoresHelper"]))
+  (HighScoresHelper.jinit_0 this)
   this)
 
 

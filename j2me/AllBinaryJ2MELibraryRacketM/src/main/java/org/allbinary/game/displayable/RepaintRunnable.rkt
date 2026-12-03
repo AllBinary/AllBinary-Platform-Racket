@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/thread/ARunnable.rkt"))
 
 (define RepaintRunnable%
   (class ARunnable%
@@ -37,12 +38,15 @@
             (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0)))))))
 (define (RepaintRunnable.jclassValue) RepaintRunnable%)
 
-(define (RepaintRunnable.jnew_1 _canvas)
-  (define this (new RepaintRunnable% [jclass "RepaintRunnable"]))
+(define (RepaintRunnable.jinit_1 this _canvas)
+  (ARunnable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_canvas this _canvas)))
+        (set-field! f_canvas this _canvas))))
+(define (RepaintRunnable.jnew_1 _canvas)
+  (define this (new RepaintRunnable% [jclass "RepaintRunnable"]))
+  (RepaintRunnable.jinit_1 this _canvas)
   this)
 
 

@@ -37,8 +37,7 @@
   PATH_GLOBALS.jcell_instance)
 (define (PATH_GLOBALS.jsetstatic_instance value) (set! PATH_GLOBALS.jcell_instance value))
 
-(define (PATH_GLOBALS.jnew_0)
-  (define this (new PATH_GLOBALS% [jclass "PATH_GLOBALS"]))
+(define (PATH_GLOBALS.jinit_0 this)
     
     
     
@@ -70,7 +69,10 @@
         (send _stringBuffer jm_append_1 (get-field f_INIT_PATH this))
         (send _stringBuffer jm_append_1 "views")
         (send _stringBuffer jm_append_1 (get-field f_SEPARATOR _abPathData))
-        (set-field! f_VIEWS_PATH this (send _stringBuffer jm_toString_0))))
+        (set-field! f_VIEWS_PATH this (send _stringBuffer jm_toString_0)))))
+(define (PATH_GLOBALS.jnew_0)
+  (define this (new PATH_GLOBALS% [jclass "PATH_GLOBALS"]))
+  (PATH_GLOBALS.jinit_0 this)
   this)
 
 (define (PATH_GLOBALS.jm_getInstance_0)

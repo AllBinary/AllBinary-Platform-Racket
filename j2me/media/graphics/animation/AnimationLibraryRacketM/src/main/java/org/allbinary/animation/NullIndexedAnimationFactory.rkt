@@ -20,6 +20,8 @@
   "./ProceduralAnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["./NullIndexedAnimationInner.rkt" (NullIndexedAnimationInner.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "./ProceduralAnimationInterfaceFactoryInterface.rkt"))
 
 (define NullIndexedAnimationFactory%
   (class JObject%
@@ -50,11 +52,13 @@
   NullIndexedAnimationFactory.jcell_NULL_INDEXED_ANIMATION_FACTORY)
 (define (NullIndexedAnimationFactory.jsetstatic_NULL_INDEXED_ANIMATION_FACTORY value) (set! NullIndexedAnimationFactory.jcell_NULL_INDEXED_ANIMATION_FACTORY value))
 
-(define (NullIndexedAnimationFactory.jnew_0)
-  (define this (new NullIndexedAnimationFactory% [jclass "NullIndexedAnimationFactory"]))
+(define (NullIndexedAnimationFactory.jinit_0 this)
     (set-field! f_NULL_ANIMATION this (NullIndexedAnimationInner.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (NullIndexedAnimationFactory.jnew_0)
+  (define this (new NullIndexedAnimationFactory% [jclass "NullIndexedAnimationFactory"]))
+  (NullIndexedAnimationFactory.jinit_0 this)
   this)
 
 (define (NullIndexedAnimationFactory.jm_getFactoryInstance_0)

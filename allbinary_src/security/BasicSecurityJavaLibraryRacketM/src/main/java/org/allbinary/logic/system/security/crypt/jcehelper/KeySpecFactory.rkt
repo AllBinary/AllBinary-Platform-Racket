@@ -54,13 +54,15 @@
   KeySpecFactory.jcell_instance)
 (define (KeySpecFactory.jsetstatic_instance value) (set! KeySpecFactory.jcell_instance value))
 
-(define (KeySpecFactory.jnew_0)
-  (define this (new KeySpecFactory% [jclass "KeySpecFactory"]))
+(define (KeySpecFactory.jinit_0 this)
     (set-field! f_DES this "DES")
     (set-field! f_DESEDE this "DESede")
     (set-field! f_BLOWFISH this "Blowfish")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (KeySpecFactory.jnew_0)
+  (define this (new KeySpecFactory% [jclass "KeySpecFactory"]))
+  (KeySpecFactory.jinit_0 this)
   this)
 
 (define (KeySpecFactory.jm_getInstance_0)

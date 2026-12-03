@@ -19,6 +19,8 @@
   "../../../../../../org/allbinary/thirdparty/store/LongArrayIdentifierInterface.rkt"
   "./AbeClientInformation.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AbeClientInformation.rkt"))
+(provide (all-from-out "../../../../../../org/allbinary/thirdparty/store/LongArrayIdentifierInterface.rkt"))
 
 (define StoreAppClientInformation%
   (class AbeClientInformation%
@@ -30,13 +32,16 @@
         (jreturn (get-field f_longArrayIdentifier this)))))))
 (define (StoreAppClientInformation.jclassValue) StoreAppClientInformation%)
 
-(define (StoreAppClientInformation.jnew_5 _name _version _specialName _shortName _longArrayIdentifier)
-  (define this (new StoreAppClientInformation% [jclass "StoreAppClientInformation"]))
+(define (StoreAppClientInformation.jinit_5 this _name _version _specialName _shortName _longArrayIdentifier)
+  (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_longArrayIdentifier this _longArrayIdentifier)))
+        (set-field! f_longArrayIdentifier this _longArrayIdentifier))))
+(define (StoreAppClientInformation.jnew_5 _name _version _specialName _shortName _longArrayIdentifier)
+  (define this (new StoreAppClientInformation% [jclass "StoreAppClientInformation"]))
+  (StoreAppClientInformation.jinit_5 this _name _version _specialName _shortName _longArrayIdentifier)
   this)
 
 

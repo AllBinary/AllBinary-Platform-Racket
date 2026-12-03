@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./LayerManagerLoggingBase.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LayerManagerLoggingBase.rkt"))
 
 (define LayerManagerNoDebug%
   (class LayerManagerLoggingBase%
@@ -30,8 +31,12 @@
   LayerManagerNoDebug.jcell_instance)
 (define (LayerManagerNoDebug.jsetstatic_instance value) (set! LayerManagerNoDebug.jcell_instance value))
 
+(define (LayerManagerNoDebug.jinit_0 this)
+  (LayerManagerLoggingBase.jinit_0 this)
+  (void))
 (define (LayerManagerNoDebug.jnew_0)
   (define this (new LayerManagerNoDebug% [jclass "LayerManagerNoDebug"]))
+  (LayerManagerNoDebug.jinit_0 this)
   this)
 
 (define (LayerManagerNoDebug.jm_getInstance_0)

@@ -19,6 +19,7 @@
   "./BaseGameStatistics.rkt")
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseGameStatistics.rkt"))
 
 ;ActualPlatform
 (define GameStatisticsFactory%
@@ -45,9 +46,13 @@
   GameStatisticsFactory.jcell_instance)
 (define (GameStatisticsFactory.jsetstatic_instance value) (set! GameStatisticsFactory.jcell_instance value))
 
+(define (GameStatisticsFactory.jinit_0 this)
+  (BaseGameStatistics.jinit_0 this)
+    (set-field! f_stringBuffer this (StringMaker.jnew_0))
+  (void))
 (define (GameStatisticsFactory.jnew_0)
   (define this (new GameStatisticsFactory% [jclass "GameStatisticsFactory"]))
-    (set-field! f_stringBuffer this (StringMaker.jnew_0))
+  (GameStatisticsFactory.jinit_0 this)
   this)
 
 (define (GameStatisticsFactory.jm_getInstance_0)

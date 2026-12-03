@@ -56,8 +56,7 @@
   CommonSeps.jcell_instance)
 (define (CommonSeps.jsetstatic_instance value) (set! CommonSeps.jcell_instance value))
 
-(define (CommonSeps.jnew_0)
-  (define this (new CommonSeps% [jclass "CommonSeps"]))
+(define (CommonSeps.jinit_0 this)
     (set-field! f_NEW_LINE this "\n")
     (set-field! f_SEMICOLON this ";")
     (set-field! f_EQUALS this "=")
@@ -84,6 +83,10 @@
     (set-field! f_QUOTE_END this "\",")
     (set-field! f_COMMENT this "//")
     (set-field! f_INDENT this "    ")
+  (void))
+(define (CommonSeps.jnew_0)
+  (define this (new CommonSeps% [jclass "CommonSeps"]))
+  (CommonSeps.jinit_0 this)
   this)
 
 (define (CommonSeps.jm_getInstance_0)

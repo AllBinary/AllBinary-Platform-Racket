@@ -48,13 +48,16 @@
   FormTypeFactory.jcell_instance)
 (define (FormTypeFactory.jsetstatic_instance value) (set! FormTypeFactory.jcell_instance value))
 
-(define (FormTypeFactory.jnew_0)
-  (define this (new FormTypeFactory% [jclass "FormTypeFactory"]))
+(define (FormTypeFactory.jinit_0 this)
     (set-field! f_UNK this "Unknown FormType")
     (set-field! f_NULL_FORM_TYPE this (FormType.jnew_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
     (set-field! f_TEMP_HORIZONTAL_FORM this (FormType.jnew_1 "TempHorizontal"))
     (set-field! f_HORIZONTAL_FORM this (FormType.jnew_1 "Horizontal"))
     (set-field! f_VERTICAL_CENTER_FORM this (FormType.jnew_1 "Vertical"))
+  (void))
+(define (FormTypeFactory.jnew_0)
+  (define this (new FormTypeFactory% [jclass "FormTypeFactory"]))
+  (FormTypeFactory.jinit_0 this)
   this)
 
 (define (FormTypeFactory.jm_getInstance_0)

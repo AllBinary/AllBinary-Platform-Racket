@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/math/AngleFactory.rkt" (AngleFactory.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/math/AngleInfo.rkt" (AngleInfo.jm_getInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./VectorBaseRotationAnimation.rkt"))
 
 (define VectorRotationAnimation%
   (class VectorBaseRotationAnimation%
@@ -48,12 +49,15 @@
         (send this jm_adjustFrame_1 (send _newAngle jm_getValue_0)))))))
 (define (VectorRotationAnimation.jclassValue) VectorRotationAnimation%)
 
-(define (VectorRotationAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
-  (define this (new VectorRotationAnimation% [jclass "VectorRotationAnimation"]))
+(define (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
+  (VectorBaseRotationAnimation.jinit_4 this (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.length _currentPoints)))) _currentPoints _basicColor _animationBehavior)
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_angleInfo this))))
+        (JR.className (get-field f_angleInfo this)))))
+(define (VectorRotationAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
+  (define this (new VectorRotationAnimation% [jclass "VectorRotationAnimation"]))
+  (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   this)
 
 

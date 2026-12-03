@@ -37,6 +37,7 @@
 (define (TrackingEventHandler.jsetstatic_instance value) (set! TrackingEventHandler.jcell_instance value))
 
 (define (TrackingEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (TrackingEventHandler.jnew_0)

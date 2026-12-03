@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getSourceId")))))
 (define (GameKeyEventSourceInterface.jclassValue) GameKeyEventSourceInterface%)
 
+(define (GameKeyEventSourceInterface.jinit_0 this)
+  (void))
 (define (GameKeyEventSourceInterface.jnew_0)
   (define this (new GameKeyEventSourceInterface% [jclass "GameKeyEventSourceInterface"]))
+  (GameKeyEventSourceInterface.jinit_0 this)
   this)
 
 

@@ -18,14 +18,18 @@
   "../../../../../allbinary_java.rkt"
   "./EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./EventListenerInterface.rkt"))
 
 (define BasicEventListenerInterface%
   (class JObject%
     (super-new)))
 (define (BasicEventListenerInterface.jclassValue) BasicEventListenerInterface%)
 
+(define (BasicEventListenerInterface.jinit_0 this)
+  (void))
 (define (BasicEventListenerInterface.jnew_0)
   (define this (new BasicEventListenerInterface% [jclass "BasicEventListenerInterface"]))
+  (BasicEventListenerInterface.jinit_0 this)
   this)
 
 

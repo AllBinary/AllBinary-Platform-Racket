@@ -43,15 +43,17 @@
                 (send (get-field f_textBox this) jm_saveHighScore_0)))))))))
 (define (SaveHighScoreRunnable.jclassValue) SaveHighScoreRunnable%)
 
-(define (SaveHighScoreRunnable.jnew_2 _isLast _textBox)
-  (define this (new SaveHighScoreRunnable% [jclass "SaveHighScoreRunnable"]))
+(define (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)
     (set-field! f_progressCanvas this (ProgressCanvasFactory.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
         (set-field! f_isLast this _isLast)
-        (set-field! f_textBox this _textBox)))
+        (set-field! f_textBox this _textBox))))
+(define (SaveHighScoreRunnable.jnew_2 _isLast _textBox)
+  (define this (new SaveHighScoreRunnable% [jclass "SaveHighScoreRunnable"]))
+  (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)
   this)
 
 

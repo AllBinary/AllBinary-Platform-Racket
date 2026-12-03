@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./PlatformImage.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./PlatformImage.rkt"))
 
 ;PlatformNullImageJavaLibrary
 (define PostLoadPlatformImage%
@@ -31,8 +32,12 @@
   PostLoadPlatformImage.jcell_instance)
 (define (PostLoadPlatformImage.jsetstatic_instance value) (set! PostLoadPlatformImage.jcell_instance value))
 
+(define (PostLoadPlatformImage.jinit_0 this)
+  (PlatformImage.jinit_0 this)
+  (void))
 (define (PostLoadPlatformImage.jnew_0)
   (define this (new PostLoadPlatformImage% [jclass "PostLoadPlatformImage"]))
+  (PostLoadPlatformImage.jinit_0 this)
   this)
 
 (define (PostLoadPlatformImage.jm_getInstance_0)

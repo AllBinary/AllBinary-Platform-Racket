@@ -19,6 +19,7 @@
   "./HighScoresCanvasInputProcessorFactoryInterface.rkt")
 (lazy-require ["./HighScoresCanvasInputProcessor.rkt" (HighScoresCanvasInputProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresCanvasInputProcessorFactoryInterface.rkt"))
 
 (define HighScoresCanvasNoInputProcessorFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)))))))
 (define (HighScoresCanvasNoInputProcessorFactory.jclassValue) HighScoresCanvasNoInputProcessorFactory%)
 
+(define (HighScoresCanvasNoInputProcessorFactory.jinit_0 this)
+  (void))
 (define (HighScoresCanvasNoInputProcessorFactory.jnew_0)
   (define this (new HighScoresCanvasNoInputProcessorFactory% [jclass "HighScoresCanvasNoInputProcessorFactory"]))
+  (HighScoresCanvasNoInputProcessorFactory.jinit_0 this)
   this)
 
 

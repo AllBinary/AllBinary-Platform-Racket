@@ -29,8 +29,11 @@
   MidletIcon.jcell_RESOURCE)
 (define (MidletIcon.jsetstatic_RESOURCE value) (set! MidletIcon.jcell_RESOURCE value))
 
+(define (MidletIcon.jinit_0 this)
+  (void))
 (define (MidletIcon.jnew_0)
   (define this (new MidletIcon% [jclass "MidletIcon"]))
+  (MidletIcon.jinit_0 this)
   this)
 
 

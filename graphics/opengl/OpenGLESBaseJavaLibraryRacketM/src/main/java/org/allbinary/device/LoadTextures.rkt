@@ -26,8 +26,11 @@
       (let/ec jreturn (void))))))
 (define (LoadTextures.jclassValue) LoadTextures%)
 
+(define (LoadTextures.jinit_0 this)
+  (void))
 (define (LoadTextures.jnew_0)
   (define this (new LoadTextures% [jclass "LoadTextures"]))
+  (LoadTextures.jinit_0 this)
   this)
 
 

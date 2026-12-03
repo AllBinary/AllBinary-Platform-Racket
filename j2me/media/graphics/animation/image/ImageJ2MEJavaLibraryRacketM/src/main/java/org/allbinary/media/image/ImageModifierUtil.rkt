@@ -48,8 +48,11 @@
   ImageModifierUtil.jcell_instance)
 (define (ImageModifierUtil.jsetstatic_instance value) (set! ImageModifierUtil.jcell_instance value))
 
+(define (ImageModifierUtil.jinit_0 this)
+  (void))
 (define (ImageModifierUtil.jnew_0)
   (define this (new ImageModifierUtil% [jclass "ImageModifierUtil"]))
+  (ImageModifierUtil.jinit_0 this)
   this)
 
 (define (ImageModifierUtil.jm_getInstanceOrCreate_0)

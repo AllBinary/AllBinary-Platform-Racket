@@ -45,8 +45,7 @@
   AbeClientInformationData.jcell_instance)
 (define (AbeClientInformationData.jsetstatic_instance value) (set! AbeClientInformationData.jcell_instance value))
 
-(define (AbeClientInformationData.jnew_0)
-  (define this (new AbeClientInformationData% [jclass "AbeClientInformationData"]))
+(define (AbeClientInformationData.jinit_0 this)
     (set-field! f_KEY this "KEY")
     (set-field! f_NAME this "NAME")
     (set-field! f_VERSION this "VERSION")
@@ -64,7 +63,10 @@
     (set-field! f_ISNEW this "ISNEW")
     (set-field! f_SPECIAL this "SPECIAL")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (AbeClientInformationData.jnew_0)
+  (define this (new AbeClientInformationData% [jclass "AbeClientInformationData"]))
+  (AbeClientInformationData.jinit_0 this)
   this)
 
 (define (AbeClientInformationData.jm_getInstance_0)

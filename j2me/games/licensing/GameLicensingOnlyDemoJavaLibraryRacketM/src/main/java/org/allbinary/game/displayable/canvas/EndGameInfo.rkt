@@ -55,13 +55,16 @@
         (set-field! f_winStr this _winStr))))))
 (define (EndGameInfo.jclassValue) EndGameInfo%)
 
-(define (EndGameInfo.jnew_0)
-  (define this (new EndGameInfo% [jclass "EndGameInfo"]))
+(define (EndGameInfo.jinit_0 this)
     (set-field! f_NORMAL_GAME_OVER_WIN this "You Won")
     (set-field! f_TEASER_DEMO_GAME_END_LAST_LEVEL this "End of Demo.")
     (set-field! f_TEASER_DEMO_GAME_END this "Demo Game Over.")
     (set-field! f_gameOverStr this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_winStr this (get-field f_gameOverStr this))
+  (void))
+(define (EndGameInfo.jnew_0)
+  (define this (new EndGameInfo% [jclass "EndGameInfo"]))
+  (EndGameInfo.jinit_0 this)
   this)
 
 

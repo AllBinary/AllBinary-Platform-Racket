@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ItemIndexPaintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ItemIndexPaintable.rkt"))
 
 (define MultipleScrollSelectionFormVerticalPaintable%
   (class ItemIndexPaintable%
@@ -29,12 +30,15 @@
         (jreturn (send (get-field f_multipleScrollSelectionForm this) jm_paintVertical_5 _graphics _index _item _dx _dy)))))))
 (define (MultipleScrollSelectionFormVerticalPaintable.jclassValue) MultipleScrollSelectionFormVerticalPaintable%)
 
-(define (MultipleScrollSelectionFormVerticalPaintable.jnew_1 _multipleScrollSelectionForm)
-  (define this (new MultipleScrollSelectionFormVerticalPaintable% [jclass "MultipleScrollSelectionFormVerticalPaintable"]))
+(define (MultipleScrollSelectionFormVerticalPaintable.jinit_1 this _multipleScrollSelectionForm)
+  (ItemIndexPaintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm)))
+        (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
+(define (MultipleScrollSelectionFormVerticalPaintable.jnew_1 _multipleScrollSelectionForm)
+  (define this (new MultipleScrollSelectionFormVerticalPaintable% [jclass "MultipleScrollSelectionFormVerticalPaintable"]))
+  (MultipleScrollSelectionFormVerticalPaintable.jinit_1 this _multipleScrollSelectionForm)
   this)
 
 

@@ -52,12 +52,14 @@
   DamageUtil.jcell_instance)
 (define (DamageUtil.jsetstatic_instance value) (set! DamageUtil.jcell_instance value))
 
-(define (DamageUtil.jnew_0)
-  (define this (new DamageUtil% [jclass "DamageUtil"]))
+(define (DamageUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_COLLIDE this "collide")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DamageUtil.jnew_0)
+  (define this (new DamageUtil% [jclass "DamageUtil"]))
+  (DamageUtil.jinit_0 this)
   this)
 
 (define (DamageUtil.jm_getInstance_0)

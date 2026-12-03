@@ -38,8 +38,11 @@
   DisposalUtil.jcell_instance)
 (define (DisposalUtil.jsetstatic_instance value) (set! DisposalUtil.jcell_instance value))
 
+(define (DisposalUtil.jinit_0 this)
+  (void))
 (define (DisposalUtil.jnew_0)
   (define this (new DisposalUtil% [jclass "DisposalUtil"]))
+  (DisposalUtil.jinit_0 this)
   this)
 
 (define (DisposalUtil.jm_getInstance_0)

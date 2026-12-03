@@ -26,6 +26,8 @@
 (lazy-require ["../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
 (lazy-require ["./GameInputStrings.rkt" (GameInputStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameInput.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/event/GameKeyEventListenerInterface.rkt"))
 
 (define PlayerGameInput%
   (class GameInput%
@@ -67,14 +69,17 @@
         (jreturn (get-field f_playerInputId this)))))))
 (define (PlayerGameInput.jclassValue) PlayerGameInput%)
 
-(define (PlayerGameInput.jnew_3 _gameKeyEventList _removalGameKeyEventList _playerInputId)
-  (define this (new PlayerGameInput% [jclass "PlayerGameInput"]))
+(define (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
+  (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
     (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_playerInputId this _playerInputId)))
+        (set-field! f_playerInputId this _playerInputId))))
+(define (PlayerGameInput.jnew_3 _gameKeyEventList _removalGameKeyEventList _playerInputId)
+  (define this (new PlayerGameInput% [jclass "PlayerGameInput"]))
+  (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
   this)
 
 

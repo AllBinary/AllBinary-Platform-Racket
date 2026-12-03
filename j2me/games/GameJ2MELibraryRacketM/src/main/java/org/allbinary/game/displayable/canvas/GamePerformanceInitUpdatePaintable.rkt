@@ -24,6 +24,8 @@
 (lazy-require ["../../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_defaultStringWidth_2 MyFontProcessor.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define GamePerformanceInitUpdatePaintable%
   (class InitUpdatePaintable%
@@ -56,28 +58,32 @@
         (set! _charArray2 JR.null)
         (set! _size2 0)
         (set! _size3 0)
-        (set! _size (JR.i32 (- (vector-length (get-field f_baseRefreshHelperCharArray this)) 2)))
+        (set! _size (JR.i32 (- (JR.length (get-field f_baseRefreshHelperCharArray this)) 2)))
         (begin
             (set! _index _size)
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (set! _charArray (vector-ref (get-field f_baseRefreshHelperCharArray this) _index))
             (set! _charArray2 (vector-ref (get-field f_baseRefreshHelperCharArray this) (JR.i32 (+ _index 1))))
-            (set! _size2 (vector-length _charArray))
-            (set! _size3 (vector-length _charArray2))
+            (set! _size2 (JR.length _charArray))
+            (set! _size3 (JR.length _charArray2))
             (send _graphics jm_drawChars_6 _charArray 0 _size2 0 (vector-ref (get-field f_yArray this) _index) 0)
             (send _graphics jm_drawChars_6 _charArray2 0 _size3 (JR.i32 (* _size2 (get-field f_defaultStringWidth this))) (vector-ref (get-field f_yArray this) (JR.i32 (+ _index 1))) 0))
                 (set! _index (JR.i32 (- _index 2))) (jloop))))))))))
 (define (GamePerformanceInitUpdatePaintable.jclassValue) GamePerformanceInitUpdatePaintable%)
 
-(define (GamePerformanceInitUpdatePaintable.jnew_0)
-  (define this (new GamePerformanceInitUpdatePaintable% [jclass "GamePerformanceInitUpdatePaintable"]))
+(define (GamePerformanceInitUpdatePaintable.jinit_0 this)
+  (InitUpdatePaintable.jinit_0 this)
     (set-field! f_halfHeight this (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfHeight_0))
-    (set-field! f_yArray this (vector (JR.i32 (+ (get-field f_halfHeight this) 30)) (JR.i32 (+ (get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 45)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 45))))
+    (set-field! f_yArray this (JR.typedArray #\I (vector (JR.i32 (+ (get-field f_halfHeight this) 30)) (JR.i32 (+ (get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 45)) (JR.i32 (+ (JR.i32 (+ (get-field f_halfHeight this) 30)) 45)))))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (set-field! f_baseRefreshHelperCharArray this (JR.newArray 0 0 0))
+    (set-field! f_baseRefreshHelperCharArray this (JR.newTypedArray #\C 0 0 0))
     
     (set-field! f_RED this (JR.className (get-field f_RED (BasicColorFactory.jm_getInstance_0))))
+  (void))
+(define (GamePerformanceInitUpdatePaintable.jnew_0)
+  (define this (new GamePerformanceInitUpdatePaintable% [jclass "GamePerformanceInitUpdatePaintable"]))
+  (GamePerformanceInitUpdatePaintable.jinit_0 this)
   this)
 
 

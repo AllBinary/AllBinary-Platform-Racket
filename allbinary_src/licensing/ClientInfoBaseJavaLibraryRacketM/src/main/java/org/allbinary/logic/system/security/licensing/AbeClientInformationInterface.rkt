@@ -51,8 +51,11 @@
       (raise (JR.newException "AbstractMethodError" "toShortString")))))
 (define (AbeClientInformationInterface.jclassValue) AbeClientInformationInterface%)
 
+(define (AbeClientInformationInterface.jinit_0 this)
+  (void))
 (define (AbeClientInformationInterface.jnew_0)
   (define this (new AbeClientInformationInterface% [jclass "AbeClientInformationInterface"]))
+  (AbeClientInformationInterface.jinit_0 this)
   this)
 
 

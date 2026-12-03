@@ -24,8 +24,11 @@
     (super-new)))
 (define (BasicColorUtilFactory.jclassValue) BasicColorUtilFactory%)
 
+(define (BasicColorUtilFactory.jinit_0 this)
+  (void))
 (define (BasicColorUtilFactory.jnew_0)
   (define this (new BasicColorUtilFactory% [jclass "BasicColorUtilFactory"]))
+  (BasicColorUtilFactory.jinit_0 this)
   this)
 
 (define (BasicColorUtilFactory.jm_getInstance_0)

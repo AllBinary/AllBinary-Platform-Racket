@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "accelerate")))))
 (define (AccelerateableInterface.jclassValue) AccelerateableInterface%)
 
+(define (AccelerateableInterface.jinit_0 this)
+  (void))
 (define (AccelerateableInterface.jnew_0)
   (define this (new AccelerateableInterface% [jclass "AccelerateableInterface"]))
+  (AccelerateableInterface.jinit_0 this)
   this)
 
 

@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "scale")))))
 (define (ScalableListener.jclassValue) ScalableListener%)
 
+(define (ScalableListener.jinit_0 this)
+  (void))
 (define (ScalableListener.jnew_0)
   (define this (new ScalableListener% [jclass "ScalableListener"]))
+  (ScalableListener.jinit_0 this)
   this)
 
 

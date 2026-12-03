@@ -24,6 +24,9 @@
 (lazy-require ["../../../../../../../../org/allbinary/time/NoTimeDelayHelper.rkt" (NoTimeDelayHelper.jstatic_SINGLETON)])
 (lazy-require ["../../../../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/graphics/hud/BasicHud.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/health/HealthListenerInterface.rkt"))
 
 (define HealthHudWidget%
   (class BasicHud%
@@ -45,7 +48,7 @@
             (begin
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (vector-length (get-field f_xArray this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_xArray this)))
                     (let/ec jcontinue
                 (vector-set! (get-field f_xArray this) _index (JR.i32 (+ (send this jm_getX_0) (JR.i32 (* _index 16))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
@@ -87,8 +90,8 @@
       (let/ec jreturn (void))))))
 (define (HealthHudWidget.jclassValue) HealthHudWidget%)
 
-(define (HealthHudWidget.jnew_4 _animationInterface _healthInterface _location _direction)
-  (define this (new HealthHudWidget% [jclass "HealthHudWidget"]))
+(define (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
+  (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     
     
@@ -109,8 +112,11 @@
         (send this jm_onHealthChange_0)
         (set-field! f_updateMaxWidth this (JR.i32 (* (send _healthInterface jm_getMaxHealth_0) 16)))
         (set-field! f_updateMaxHeight this 16)
-        (set-field! f_xArray this (JR.newArray 0 30))
-        (send this jm_update_0)))
+        (set-field! f_xArray this (JR.newTypedArray #\I 0 30))
+        (send this jm_update_0))))
+(define (HealthHudWidget.jnew_4 _animationInterface _healthInterface _location _direction)
+  (define this (new HealthHudWidget% [jclass "HealthHudWidget"]))
+  (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
   this)
 
 

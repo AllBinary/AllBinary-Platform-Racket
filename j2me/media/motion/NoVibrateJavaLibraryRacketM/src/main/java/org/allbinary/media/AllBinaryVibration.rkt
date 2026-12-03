@@ -20,6 +20,7 @@
 (lazy-require ["../../../org/allbinary/game/configuration/GameConfigurationCentral.rkt" (GameConfigurationCentral.jm_getInstance_0)])
 (lazy-require ["./AllBinaryNoVibration.rkt" (AllBinaryNoVibration.jstatic_NO_VIBRATION)])
 (provide (all-defined-out))
+(provide (all-from-out "./AllBinaryVibrationME.rkt"))
 
 (define AllBinaryVibration%
   (class AllBinaryVibrationME%
@@ -35,10 +36,13 @@
   AllBinaryVibration.jcell_VIBRATION)
 (define (AllBinaryVibration.jsetstatic_VIBRATION value) (set! AllBinaryVibration.jcell_VIBRATION value))
 
+(define (AllBinaryVibration.jinit_0 this)
+  (AllBinaryVibrationME.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (AllBinaryVibration.jnew_0)
   (define this (new AllBinaryVibration% [jclass "AllBinaryVibration"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (AllBinaryVibration.jinit_0 this)
   this)
 
 (define (AllBinaryVibration.jm_getInstance_0)

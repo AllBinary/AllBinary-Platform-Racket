@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.rkt")
 (lazy-require ["./DestroyedEvent.rkt" (DestroyedEvent.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.rkt"))
 
 (define DestroyEventFactory%
   (class JObject%
@@ -30,12 +31,14 @@
         (jreturn (DestroyedEvent.jnew_1 (get-field f_combatGameCanvas this))))))))
 (define (DestroyEventFactory.jclassValue) DestroyEventFactory%)
 
-(define (DestroyEventFactory.jnew_1 _combatGameCanvas)
-  (define this (new DestroyEventFactory% [jclass "DestroyEventFactory"]))
+(define (DestroyEventFactory.jinit_1 this _combatGameCanvas)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_combatGameCanvas this _combatGameCanvas)))
+        (set-field! f_combatGameCanvas this _combatGameCanvas))))
+(define (DestroyEventFactory.jnew_1 _combatGameCanvas)
+  (define this (new DestroyEventFactory% [jclass "DestroyEventFactory"]))
+  (DestroyEventFactory.jinit_1 this _combatGameCanvas)
   this)
 
 

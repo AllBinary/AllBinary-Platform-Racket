@@ -41,8 +41,7 @@
   CommonStateStrings.jcell_instance)
 (define (CommonStateStrings.jsetstatic_instance value) (set! CommonStateStrings.jcell_instance value))
 
-(define (CommonStateStrings.jnew_0)
-  (define this (new CommonStateStrings% [jclass "CommonStateStrings"]))
+(define (CommonStateStrings.jinit_0 this)
     (set-field! f_CONTEXT this "Context: ")
     (set-field! f_FINISH this "finish")
     (set-field! f_CREATE this "onCreate")
@@ -55,6 +54,10 @@
     (set-field! f_BIND this "onBind")
     (set-field! f_ON_SAVE_INSTANCE_STATE this "onSaveInstanceState")
     (set-field! f_ON_START_COMMAND this "onStartCommand")
+  (void))
+(define (CommonStateStrings.jnew_0)
+  (define this (new CommonStateStrings% [jclass "CommonStateStrings"]))
+  (CommonStateStrings.jinit_0 this)
   this)
 
 (define (CommonStateStrings.jm_getInstance_0)

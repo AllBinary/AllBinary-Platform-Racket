@@ -19,6 +19,7 @@
   "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (lazy-require ["../../../../../../org/allbinary/logic/util/event/NullEventListener.rkt" (NullEventListener.jstatic_NULL_EVENT_LISTENER)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define GameNotificationEventHandler%
   (class BasicEventHandler%
@@ -52,11 +53,14 @@
   GameNotificationEventHandler.jcell_instance)
 (define (GameNotificationEventHandler.jsetstatic_instance value) (set! GameNotificationEventHandler.jcell_instance value))
 
-(define (GameNotificationEventHandler.jnew_0)
-  (define this (new GameNotificationEventHandler% [jclass "GameNotificationEventHandler"]))
+(define (GameNotificationEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_enabled this #t)
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameNotificationEventHandler.jnew_0)
+  (define this (new GameNotificationEventHandler% [jclass "GameNotificationEventHandler"]))
+  (GameNotificationEventHandler.jinit_0 this)
   this)
 
 (define (GameNotificationEventHandler.jm_getInstance_0)

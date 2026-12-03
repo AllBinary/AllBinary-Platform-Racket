@@ -32,6 +32,7 @@
 (lazy-require ["../../../../org/allbinary/input/motion/button/BasicTouchInputFactory.rkt" (BasicTouchInputFactory.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/input/motion/button/CancelTouchButtonInputFactory.rkt" (CancelTouchButtonInputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameInitializationInterface.rkt"))
 
 (define BaseGameInitialization%
   (class JObject%
@@ -146,8 +147,7 @@
   BaseGameInitialization.jcell_NULL_BASE_GAME_INITIALIZATION)
 (define (BaseGameInitialization.jsetstatic_NULL_BASE_GAME_INITIALIZATION value) (set! BaseGameInitialization.jcell_NULL_BASE_GAME_INITIALIZATION value))
 
-(define (BaseGameInitialization.jnew_2 _resourceInitializationArray _portion)
-  (define this (new BaseGameInitialization% [jclass "BaseGameInitialization"]))
+(define (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
     
     
     
@@ -160,7 +160,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_resourceInitializationArray this _resourceInitializationArray)
-        (set-field! f_portion this _portion)))
+        (set-field! f_portion this _portion))))
+(define (BaseGameInitialization.jnew_2 _resourceInitializationArray _portion)
+  (define this (new BaseGameInitialization% [jclass "BaseGameInitialization"]))
+  (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   this)
 
 

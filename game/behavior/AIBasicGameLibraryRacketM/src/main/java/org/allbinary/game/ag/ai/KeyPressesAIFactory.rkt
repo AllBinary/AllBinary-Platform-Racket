@@ -21,6 +21,7 @@
 (lazy-require ["./MultiKeyPressesAI.rkt" (MultiKeyPressesAI.jnew_3)])
 (lazy-require ["./KeyPressesAI.rkt" (KeyPressesAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define KeyPressesAIFactory%
   (class JObject%
@@ -36,8 +37,11 @@
             (jreturn (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))))
 (define (KeyPressesAIFactory.jclassValue) KeyPressesAIFactory%)
 
+(define (KeyPressesAIFactory.jinit_0 this)
+  (void))
 (define (KeyPressesAIFactory.jnew_0)
   (define this (new KeyPressesAIFactory% [jclass "KeyPressesAIFactory"]))
+  (KeyPressesAIFactory.jinit_0 this)
   this)
 
 

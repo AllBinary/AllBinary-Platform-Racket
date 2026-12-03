@@ -29,8 +29,11 @@
   CaptionResources.jcell_RESOURCE)
 (define (CaptionResources.jsetstatic_RESOURCE value) (set! CaptionResources.jcell_RESOURCE value))
 
+(define (CaptionResources.jinit_0 this)
+  (void))
 (define (CaptionResources.jnew_0)
   (define this (new CaptionResources% [jclass "CaptionResources"]))
+  (CaptionResources.jinit_0 this)
   this)
 
 

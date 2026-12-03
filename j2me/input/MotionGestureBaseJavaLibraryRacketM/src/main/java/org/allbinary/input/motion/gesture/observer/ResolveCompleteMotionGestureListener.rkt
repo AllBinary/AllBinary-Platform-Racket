@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
 (lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./CompleteMotionGestureListenerInterface.rkt"))
 
 (define ResolveCompleteMotionGestureListener%
   (class JObject%
@@ -47,14 +48,16 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (ResolveCompleteMotionGestureListener.jclassValue) ResolveCompleteMotionGestureListener%)
 
-(define (ResolveCompleteMotionGestureListener.jnew_0)
-  (define this (new ResolveCompleteMotionGestureListener% [jclass "ResolveCompleteMotionGestureListener"]))
+(define (ResolveCompleteMotionGestureListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (send (get-field f_logUtil this) jm_putF_3 "MotionGesture to CompleteMotionGesture Reciever" this (get-field f_CONSTRUCTOR _commonStrings))
-        (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListener_1 (GameKeyFromMotionGestureEventListener.jnew_0))))
+        (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListener_1 (GameKeyFromMotionGestureEventListener.jnew_0)))))
+(define (ResolveCompleteMotionGestureListener.jnew_0)
+  (define this (new ResolveCompleteMotionGestureListener% [jclass "ResolveCompleteMotionGestureListener"]))
+  (ResolveCompleteMotionGestureListener.jinit_0 this)
   this)
 
 

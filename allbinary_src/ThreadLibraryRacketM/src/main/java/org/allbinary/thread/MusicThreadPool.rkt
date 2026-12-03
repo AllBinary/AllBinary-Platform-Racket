@@ -22,6 +22,7 @@
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ThreadPool.rkt"))
 
 (define MusicThreadPool%
   (class ThreadPool%
@@ -47,11 +48,14 @@
   MusicThreadPool.jcell_THREAD_POOL)
 (define (MusicThreadPool.jsetstatic_THREAD_POOL value) (set! MusicThreadPool.jcell_THREAD_POOL value))
 
-(define (MusicThreadPool.jnew_3 _poolName _numThreads _priority)
-  (define this (new MusicThreadPool% [jclass "MusicThreadPool"]))
+(define (MusicThreadPool.jinit_3 this _poolName _numThreads _priority)
+  (ThreadPool.jinit_3 this _poolName _numThreads _priority)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (MusicThreadPool.jnew_3 _poolName _numThreads _priority)
+  (define this (new MusicThreadPool% [jclass "MusicThreadPool"]))
+  (MusicThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (MusicThreadPool.jm_getInstance_0)

@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./SimpleWeaponProperties.rkt"))
 
 (define WeaponProperties%
   (class SimpleWeaponProperties%
@@ -114,8 +115,8 @@
   WeaponProperties.jcell_RELOAD)
 (define (WeaponProperties.jsetstatic_RELOAD value) (set! WeaponProperties.jcell_RELOAD value))
 
-(define (WeaponProperties.jnew_5 _reloadTime _targetingTime _speed _damage _dissipation)
-  (define this (new WeaponProperties% [jclass "WeaponProperties"]))
+(define (WeaponProperties.jinit_5 this _reloadTime _targetingTime _speed _damage _dissipation)
+  (SimpleWeaponProperties.jinit_0 this)
     
     
     (set-field! f_speed this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
@@ -139,7 +140,10 @@
             (set! _unscaledDamage (JR.i64 (* (send (get-field f_speed this) jm_getUnscaled_0) _damage)))
             (set! _scaledDissipation (JR.i32 (* _dissipation (send (get-field f_speed this) jm_getScaledFactorValue_0))))
             (set! _value (JR.ldiv _unscaledDamage _scaledDissipation))
-            (send this jm_setRange_1 (JR.idiv (JR.i32 (JR.i64 (* _value 9))) 10))))))
+            (send this jm_setRange_1 (JR.idiv (JR.i32 (JR.i64 (* _value 9))) 10)))))))
+(define (WeaponProperties.jnew_5 _reloadTime _targetingTime _speed _damage _dissipation)
+  (define this (new WeaponProperties% [jclass "WeaponProperties"]))
+  (WeaponProperties.jinit_5 this _reloadTime _targetingTime _speed _damage _dissipation)
   this)
 
 

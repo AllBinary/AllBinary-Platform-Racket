@@ -380,8 +380,7 @@
   DisplayInfoSingleton.jcell_SINGLETON)
 (define (DisplayInfoSingleton.jsetstatic_SINGLETON value) (set! DisplayInfoSingleton.jcell_SINGLETON value))
 
-(define (DisplayInfoSingleton.jnew_0)
-  (define this (new DisplayInfoSingleton% [jclass "DisplayInfoSingleton"]))
+(define (DisplayInfoSingleton.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
     (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
@@ -389,9 +388,9 @@
     (set-field! f_ORIENTATION this "ORIENTATION")
     (set-field! f_ADJUSTING_FOR_SCALING_IN_PORTRAIT this "Adjusting for Scaling in portrait display ratio: ")
     (set-field! f_ADJUSTING_FOR_SCALING_IN_LANDSCAPE this "Adjusting for Scaling in landscape display ratio: ")
-    (set-field! f_last this (JR.newArray 0 4))
-    (set-field! f_lastHalf this (JR.newArray 0 4))
-    (set-field! f_full this (JR.newArray 0 4))
+    (set-field! f_last this (JR.newTypedArray #\I 0 4))
+    (set-field! f_lastHalf this (JR.newTypedArray #\I 0 4))
+    (set-field! f_full this (JR.newTypedArray #\I 0 4))
     
     
     
@@ -422,7 +421,7 @@
     (set-field! f_LAST_HALF this "lastHalf")
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_last this)))
+        (set! _size (JR.length (get-field f_last this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -435,7 +434,10 @@
             (begin
             (set-field! f_scaleLargestTo this 640.0))
             (begin
-            (set-field! f_scaleLargestTo this 1080.0)))))
+            (set-field! f_scaleLargestTo this 1080.0))))))
+(define (DisplayInfoSingleton.jnew_0)
+  (define this (new DisplayInfoSingleton% [jclass "DisplayInfoSingleton"]))
+  (DisplayInfoSingleton.jinit_0 this)
   this)
 
 (define (DisplayInfoSingleton.jm_getInstance_0)

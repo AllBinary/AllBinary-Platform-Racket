@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./Input.rkt"))
 
 (define J2MEGameKey%
   (class Input%
@@ -31,8 +32,8 @@
         (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 "J2MEGameKey: ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
 (define (J2MEGameKey.jclassValue) J2MEGameKey%)
 
-(define (J2MEGameKey.jnew_2 _key _keyName)
-  (define this (new J2MEGameKey% [jclass "J2MEGameKey"]))
+(define (J2MEGameKey.jinit_2 this _key _keyName)
+  (Input.jinit_2 this _key _keyName)
     (let ([_id JR.null][_inputFactory JR.null])
       (let/ec jreturn
         (void)
@@ -40,7 +41,10 @@
         (when (>= _id 0)
             (begin
             (set! _inputFactory (InputFactory.jm_getInstance_0))
-            (send _inputFactory jm_add_2 _id this)))))
+            (send _inputFactory jm_add_2 _id this))))))
+(define (J2MEGameKey.jnew_2 _key _keyName)
+  (define this (new J2MEGameKey% [jclass "J2MEGameKey"]))
+  (J2MEGameKey.jinit_2 this _key _keyName)
   this)
 
 (define (J2MEGameKey.jm_getString_1 _keyCode)

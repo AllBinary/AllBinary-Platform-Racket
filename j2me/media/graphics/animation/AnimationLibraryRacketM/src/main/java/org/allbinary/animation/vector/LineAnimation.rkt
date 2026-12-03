@@ -21,6 +21,9 @@
   "../../../../org/allbinary/layer/PositionInterface.rkt")
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/layer/PositionInterface.rkt"))
 
 (define LineAnimation%
   (class Animation%
@@ -67,14 +70,17 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (LineAnimation.jclassValue) LineAnimation%)
 
-(define (LineAnimation.jnew_1 _basicColor)
-  (define this (new LineAnimation% [jclass "LineAnimation"]))
-    (set-field! f_newLine this (JR.newArray 0 2 2))
+(define (LineAnimation.jinit_1 this _basicColor)
+  (Animation.jinit_0 this)
+    (set-field! f_newLine this (JR.newTypedArray #\I 0 2 2))
     (set-field! f_tempLine this (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (set-field! f_line this (JR.newArray 0 2 2))
+    (set-field! f_line this (JR.newTypedArray #\I 0 2 2))
     (let ()
       (let/ec jreturn
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (LineAnimation.jnew_1 _basicColor)
+  (define this (new LineAnimation% [jclass "LineAnimation"]))
+  (LineAnimation.jinit_1 this _basicColor)
   this)
 
 

@@ -36,9 +36,12 @@
   PlatformRecordIdUtil.jcell_instance)
 (define (PlatformRecordIdUtil.jsetstatic_instance value) (set! PlatformRecordIdUtil.jcell_instance value))
 
+(define (PlatformRecordIdUtil.jinit_0 this)
+    (set-field! f_PLATFORM_SHORT_NAME this "JSE")
+  (void))
 (define (PlatformRecordIdUtil.jnew_0)
   (define this (new PlatformRecordIdUtil% [jclass "PlatformRecordIdUtil"]))
-    (set-field! f_PLATFORM_SHORT_NAME this "JSE")
+  (PlatformRecordIdUtil.jinit_0 this)
   this)
 
 (define (PlatformRecordIdUtil.jm_getInstance_0)

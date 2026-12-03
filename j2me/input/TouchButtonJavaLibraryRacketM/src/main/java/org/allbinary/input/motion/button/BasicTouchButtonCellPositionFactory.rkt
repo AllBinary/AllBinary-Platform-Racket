@@ -50,8 +50,7 @@
     (field [f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT JR.null])))
 (define (BasicTouchButtonCellPositionFactory.jclassValue) BasicTouchButtonCellPositionFactory%)
 
-(define (BasicTouchButtonCellPositionFactory.jnew_0)
-  (define this (new BasicTouchButtonCellPositionFactory% [jclass "BasicTouchButtonCellPositionFactory"]))
+(define (BasicTouchButtonCellPositionFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -121,7 +120,10 @@
             (set-field! f_BOTTOM_THIRD_FROM_RIGHT this (get-field f_NONE _cellPositionFactory))
             (set-field! f_BOTTOM_FOURTH_FROM_RIGHT this (get-field f_NONE _cellPositionFactory))
             (set-field! f_TOP_SECOND_FROM_LEFT this (get-field f_NONE _cellPositionFactory))
-            (set-field! f_TOP_SECOND_FROM_RIGHT this (get-field f_NONE _cellPositionFactory))))))
+            (set-field! f_TOP_SECOND_FROM_RIGHT this (get-field f_NONE _cellPositionFactory)))))))
+(define (BasicTouchButtonCellPositionFactory.jnew_0)
+  (define this (new BasicTouchButtonCellPositionFactory% [jclass "BasicTouchButtonCellPositionFactory"]))
+  (BasicTouchButtonCellPositionFactory.jinit_0 this)
   this)
 
 

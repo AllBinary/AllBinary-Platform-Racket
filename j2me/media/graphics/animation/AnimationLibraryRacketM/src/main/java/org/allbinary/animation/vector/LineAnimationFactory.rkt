@@ -19,6 +19,7 @@
   "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt")
 (lazy-require ["./LineAnimation.rkt" (LineAnimation.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define LineAnimationFactory%
   (class JObject%
@@ -33,12 +34,14 @@
       (let/ec jreturn (void))))))
 (define (LineAnimationFactory.jclassValue) LineAnimationFactory%)
 
-(define (LineAnimationFactory.jnew_1 _basicColor)
-  (define this (new LineAnimationFactory% [jclass "LineAnimationFactory"]))
+(define (LineAnimationFactory.jinit_1 this _basicColor)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor)))
+        (set-field! f_basicColor this _basicColor))))
+(define (LineAnimationFactory.jnew_1 _basicColor)
+  (define this (new LineAnimationFactory% [jclass "LineAnimationFactory"]))
+  (LineAnimationFactory.jinit_1 this _basicColor)
   this)
 
 

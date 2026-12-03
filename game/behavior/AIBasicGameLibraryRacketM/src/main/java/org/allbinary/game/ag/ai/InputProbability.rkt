@@ -58,8 +58,7 @@
   InputProbability.jcell_INPUT_PROBABILITY)
 (define (InputProbability.jsetstatic_INPUT_PROBABILITY value) (set! InputProbability.jcell_INPUT_PROBABILITY value))
 
-(define (InputProbability.jnew_4 _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
-  (define this (new InputProbability% [jclass "InputProbability"]))
+(define (InputProbability.jinit_4 this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
     
     
     
@@ -69,7 +68,10 @@
         (set-field! f_likelyhoodIntegerArray this _likelyhoodIntegerArray)
         (set-field! f_repeatLikelyhoodIntegerArray this _repeatLikelyhoodIntegerArray)
         (set-field! f_max this _max)
-        (set-field! f_timeDelayHelper this _timeDelayHelper)))
+        (set-field! f_timeDelayHelper this _timeDelayHelper))))
+(define (InputProbability.jnew_4 _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
+  (define this (new InputProbability% [jclass "InputProbability"]))
+  (InputProbability.jinit_4 this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
   this)
 
 

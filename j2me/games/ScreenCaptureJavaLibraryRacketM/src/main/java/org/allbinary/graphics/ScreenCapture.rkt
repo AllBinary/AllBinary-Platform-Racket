@@ -32,8 +32,11 @@
       (let/ec jreturn (void))))))
 (define (ScreenCapture.jclassValue) ScreenCapture%)
 
+(define (ScreenCapture.jinit_0 this)
+  (void))
 (define (ScreenCapture.jnew_0)
   (define this (new ScreenCapture% [jclass "ScreenCapture"]))
+  (ScreenCapture.jinit_0 this)
   this)
 
 

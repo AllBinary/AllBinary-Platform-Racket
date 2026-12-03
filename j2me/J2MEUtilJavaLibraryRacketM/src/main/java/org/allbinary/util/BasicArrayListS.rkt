@@ -20,21 +20,25 @@
 (lazy-require ["../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicArrayList.rkt"))
 
 (define BasicArrayListS%
   (class BasicArrayList%
     (super-new)))
 (define (BasicArrayListS.jclassValue) BasicArrayListS%)
 
-(define (BasicArrayListS.jnew_1 _size)
-  (define this (new BasicArrayListS% [jclass "BasicArrayListS"]))
+(define (BasicArrayListS.jinit_1 this _size)
+  (BasicArrayList.jinit_1 this (get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
         (when (< _size 0)
             (begin
             (raise (JR.newException "IllegalArgumentException" (send (send (send (StringMaker.jnew_0) jm_append_1 "Init Size Exception: ") jm_appendint_1 _size) jm_toString_0)))))
-        (set-field! f_objectArray this (JR.newArray JR.null _size))))
+        (set-field! f_objectArray this (JR.newArray JR.null _size)))))
+(define (BasicArrayListS.jnew_1 _size)
+  (define this (new BasicArrayListS% [jclass "BasicArrayListS"]))
+  (BasicArrayListS.jinit_1 this _size)
   this)
 
 

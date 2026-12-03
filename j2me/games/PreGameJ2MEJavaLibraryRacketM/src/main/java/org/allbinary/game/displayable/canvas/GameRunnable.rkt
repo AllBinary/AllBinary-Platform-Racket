@@ -37,13 +37,15 @@
         (Thread.jm_sleep_1 (get-field f_waitInMillis this)))))))
 (define (GameRunnable.jclassValue) GameRunnable%)
 
-(define (GameRunnable.jnew_0)
-  (define this (new GameRunnable% [jclass "GameRunnable"]))
+(define (GameRunnable.jinit_0 this)
     (set-field! f_WAIT this 240)
     (set-field! f_FAST this 60)
     (set-field! f_waitInMillis this (get-field f_WAIT this))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameRunnable.jnew_0)
+  (define this (new GameRunnable% [jclass "GameRunnable"]))
+  (GameRunnable.jinit_0 this)
   this)
 
 

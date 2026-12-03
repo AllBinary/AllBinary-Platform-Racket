@@ -23,8 +23,11 @@
     (super-new)))
 (define (IndexedAnimationInterfaceCompositeInterface.jclassValue) IndexedAnimationInterfaceCompositeInterface%)
 
+(define (IndexedAnimationInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (IndexedAnimationInterfaceCompositeInterface.jnew_0)
   (define this (new IndexedAnimationInterfaceCompositeInterface% [jclass "IndexedAnimationInterfaceCompositeInterface"]))
+  (IndexedAnimationInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

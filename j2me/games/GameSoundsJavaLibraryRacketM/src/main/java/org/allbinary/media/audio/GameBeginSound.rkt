@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
 ;Use 8hz16bitmono for most J2ME
 (define GameBeginSound%
@@ -31,11 +32,14 @@
   GameBeginSound.jcell_soundInterface)
 (define (GameBeginSound.jsetstatic_soundInterface value) (set! GameBeginSound.jcell_soundInterface value))
 
-(define (GameBeginSound.jnew_0)
-  (define this (new GameBeginSound% [jclass "GameBeginSound"]))
+(define (GameBeginSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/begin.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameBeginSound.jnew_0)
+  (define this (new GameBeginSound% [jclass "GameBeginSound"]))
+  (GameBeginSound.jinit_0 this)
   this)
 
 (define (GameBeginSound.jm_getInstance_0)

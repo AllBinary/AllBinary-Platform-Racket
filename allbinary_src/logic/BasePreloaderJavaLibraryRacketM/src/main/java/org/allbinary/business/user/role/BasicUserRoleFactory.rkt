@@ -51,8 +51,7 @@
   BasicUserRoleFactory.jcell_instance)
 (define (BasicUserRoleFactory.jsetstatic_instance value) (set! BasicUserRoleFactory.jcell_instance value))
 
-(define (BasicUserRoleFactory.jnew_0)
-  (define this (new BasicUserRoleFactory% [jclass "BasicUserRoleFactory"]))
+(define (BasicUserRoleFactory.jinit_0 this)
     (set-field! f_INACTIVITYTIMEOUT this 360000000)
     (set-field! f_CUSTOMERTIMEOUT this 360000000)
     (set-field! f_CUSTOMERMAXSESSIONTIME this 360000000)
@@ -74,6 +73,10 @@
     (set-field! f_WORKFLOWEDITOR this (BasicUserRole.jnew_5 "WorkFlowEditor" "WorkFlow Editor" 13 (get-field f_MAXSESSIONTIME this) (get-field f_INACTIVITYTIMEOUT this)))
     (set-field! f_WIZARD this (BasicUserRole.jnew_5 "WizardUser" "Wizard User" 14 (get-field f_MAXSESSIONTIME this) (get-field f_INACTIVITYTIMEOUT this)))
     (set-field! f_VIEWEDITOR this (BasicUserRole.jnew_5 "ViewEditor" "View Editor" 15 (get-field f_MAXSESSIONTIME this) (get-field f_INACTIVITYTIMEOUT this)))
+  (void))
+(define (BasicUserRoleFactory.jnew_0)
+  (define this (new BasicUserRoleFactory% [jclass "BasicUserRoleFactory"]))
+  (BasicUserRoleFactory.jinit_0 this)
   this)
 
 (define (BasicUserRoleFactory.jm_getInstance_0)

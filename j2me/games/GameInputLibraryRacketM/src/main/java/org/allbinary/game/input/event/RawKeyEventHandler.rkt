@@ -123,13 +123,15 @@
   RawKeyEventHandler.jcell_LISTENER_LABEL)
 (define (RawKeyEventHandler.jsetstatic_LISTENER_LABEL value) (set! RawKeyEventHandler.jcell_LISTENER_LABEL value))
 
-(define (RawKeyEventHandler.jnew_0)
-  (define this (new RawKeyEventHandler% [jclass "RawKeyEventHandler"]))
+(define (RawKeyEventHandler.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0))))
+        (set-field! f_eventListenerInterfaceList this (BasicArrayListD.jnew_0)))))
+(define (RawKeyEventHandler.jnew_0)
+  (define this (new RawKeyEventHandler% [jclass "RawKeyEventHandler"]))
+  (RawKeyEventHandler.jinit_0 this)
   this)
 
 (define (RawKeyEventHandler.jm_getInstance_0)

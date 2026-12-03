@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./Paintable.rkt"))
 
 (define ProcessPaintable%
   (class Paintable%
@@ -27,8 +28,12 @@
       (let/ec jreturn (void))))))
 (define (ProcessPaintable.jclassValue) ProcessPaintable%)
 
+(define (ProcessPaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
+  (void))
 (define (ProcessPaintable.jnew_0)
   (define this (new ProcessPaintable% [jclass "ProcessPaintable"]))
+  (ProcessPaintable.jinit_0 this)
   this)
 
 

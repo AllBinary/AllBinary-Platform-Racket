@@ -55,8 +55,7 @@
   AnalogLocationInput.jcell_NULL_ANALOG_LOCATION_INPUT)
 (define (AnalogLocationInput.jsetstatic_NULL_ANALOG_LOCATION_INPUT value) (set! AnalogLocationInput.jcell_NULL_ANALOG_LOCATION_INPUT value))
 
-(define (AnalogLocationInput.jnew_1 _playerId)
-  (define this (new AnalogLocationInput% [jclass "AnalogLocationInput"]))
+(define (AnalogLocationInput.jinit_1 this _playerId)
     
     
     
@@ -65,7 +64,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_playerId this _playerId)
-        (set-field! f_customGPoint this (CustomGPoint.jnew_3 0 0 0))))
+        (set-field! f_customGPoint this (CustomGPoint.jnew_3 0 0 0)))))
+(define (AnalogLocationInput.jnew_1 _playerId)
+  (define this (new AnalogLocationInput% [jclass "AnalogLocationInput"]))
+  (AnalogLocationInput.jinit_1 this _playerId)
   this)
 
 

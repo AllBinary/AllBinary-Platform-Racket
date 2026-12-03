@@ -23,8 +23,11 @@
     (super-new)))
 (define (VideoInterface.jclassValue) VideoInterface%)
 
+(define (VideoInterface.jinit_0 this)
+  (void))
 (define (VideoInterface.jnew_0)
   (define this (new VideoInterface% [jclass "VideoInterface"]))
+  (VideoInterface.jinit_0 this)
   this)
 
 

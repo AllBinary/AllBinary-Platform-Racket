@@ -13,8 +13,11 @@
       (raise (JR.newException "AbstractMethodError" "set")))))
 (define (OpenGLSurfaceChangedInterface.jclassValue) OpenGLSurfaceChangedInterface%)
 
+(define (OpenGLSurfaceChangedInterface.jinit_0 this)
+  (void))
 (define (OpenGLSurfaceChangedInterface.jnew_0)
   (define this (new OpenGLSurfaceChangedInterface% [jclass "OpenGLSurfaceChangedInterface"]))
+  (OpenGLSurfaceChangedInterface.jinit_0 this)
   this)
 
 

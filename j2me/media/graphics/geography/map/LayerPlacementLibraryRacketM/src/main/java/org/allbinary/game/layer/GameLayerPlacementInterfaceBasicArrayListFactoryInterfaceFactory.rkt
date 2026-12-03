@@ -27,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "size")))))
 (define (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jclassValue) GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory%)
 
+(define (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jinit_0 this)
+  (void))
 (define (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jnew_0)
   (define this (new GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory% [jclass "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory"]))
+  (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jinit_0 this)
   this)
 
 

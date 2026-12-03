@@ -116,8 +116,8 @@
   AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET)
 (define (AllBinaryMidlet.jsetstatic_NULL_ALLBINARY_MIDLET value) (set! AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET value))
 
-(define (AllBinaryMidlet.jnew_0)
-  (define this (new AllBinaryMidlet% [jclass "AllBinaryMidlet"]))
+(define (AllBinaryMidlet.jinit_0 this)
+  (MIDlet.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_SET_DISPLAY this "setDisplay")
@@ -128,7 +128,10 @@
     
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) this "AllBinaryMidlet::AllBinaryMidlet")))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) this "AllBinaryMidlet::AllBinaryMidlet"))))
+(define (AllBinaryMidlet.jnew_0)
+  (define this (new AllBinaryMidlet% [jclass "AllBinaryMidlet"]))
+  (AllBinaryMidlet.jinit_0 this)
   this)
 
 (define (AllBinaryMidlet.jm_getNullInstance_0)

@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/game/input/GameInputProcessor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/GameInputProcessor.rkt"))
 
 (define SpecialGameInputInterfaceProcessor%
   (class GameInputProcessor%
@@ -25,12 +26,15 @@
     (field [f_specialGameInputInterface JR.null])))
 (define (SpecialGameInputInterfaceProcessor.jclassValue) SpecialGameInputInterfaceProcessor%)
 
-(define (SpecialGameInputInterfaceProcessor.jnew_1 _collidableDestroyableDamageableLayer)
-  (define this (new SpecialGameInputInterfaceProcessor% [jclass "SpecialGameInputInterfaceProcessor"]))
+(define (SpecialGameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
+  (GameInputProcessor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_specialGameInputInterface this _collidableDestroyableDamageableLayer)))
+        (set-field! f_specialGameInputInterface this _collidableDestroyableDamageableLayer))))
+(define (SpecialGameInputInterfaceProcessor.jnew_1 _collidableDestroyableDamageableLayer)
+  (define this (new SpecialGameInputInterfaceProcessor% [jclass "SpecialGameInputInterfaceProcessor"]))
+  (SpecialGameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   this)
 
 

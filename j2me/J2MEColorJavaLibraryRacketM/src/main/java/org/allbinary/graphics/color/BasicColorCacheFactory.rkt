@@ -35,7 +35,7 @@
         (set! _basicColor (send (get-field f_hashtable this) jm_get_1 _integer))
         (when (JR.null? _basicColor)
             (begin
-            (set! _basicColor (send (BasicColorFactory.jm_getInstance_0) jm_createInstance_1 (send _integer jm_intValue_0)))
+            (set! _basicColor (send (BasicColorFactory.jm_getInstance_0) jm_createInstance_1 (JR.i32 (JR.toIntegral _integer))))
             (send (get-field f_hashtable this) jm_put_2 _integer _basicColor)))
         (jreturn _basicColor))))))
 (define (BasicColorCacheFactory.jclassValue) BasicColorCacheFactory%)
@@ -46,11 +46,13 @@
   BasicColorCacheFactory.jcell_instance)
 (define (BasicColorCacheFactory.jsetstatic_instance value) (set! BasicColorCacheFactory.jcell_instance value))
 
-(define (BasicColorCacheFactory.jnew_0)
-  (define this (new BasicColorCacheFactory% [jclass "BasicColorCacheFactory"]))
+(define (BasicColorCacheFactory.jinit_0 this)
     (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (BasicColorCacheFactory.jnew_0)
+  (define this (new BasicColorCacheFactory% [jclass "BasicColorCacheFactory"]))
+  (BasicColorCacheFactory.jinit_0 this)
   this)
 
 (define (BasicColorCacheFactory.jm_getInstance_0)

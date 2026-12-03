@@ -30,8 +30,11 @@
   StatePaintableFactory.jcell_instance)
 (define (StatePaintableFactory.jsetstatic_instance value) (set! StatePaintableFactory.jcell_instance value))
 
+(define (StatePaintableFactory.jinit_0 this)
+  (void))
 (define (StatePaintableFactory.jnew_0)
   (define this (new StatePaintableFactory% [jclass "StatePaintableFactory"]))
+  (StatePaintableFactory.jinit_0 this)
   this)
 
 (define (StatePaintableFactory.jm_getInstance_0)

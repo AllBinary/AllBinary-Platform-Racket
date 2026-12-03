@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/time/GameTickTimeDelayHelperFactory.rkt" (GameTickTimeDelayHelperFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/time/TimeDelayHelper.rkt" (TimeDelayHelper.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./KeyPressesAI.rkt"))
 
 (define MultiKeyPressesAI%
   (class KeyPressesAI%
@@ -35,7 +36,7 @@
       (let/ec jreturn
         (set! _gameInput (send this jm_getGameInput_0))
         (set! _keys (get-field f_keys this))
-        (set! _size (vector-length _keys))
+        (set! _size (JR.length _keys))
         (if (send this jm_isOn_0)
             (begin
             (begin
@@ -80,14 +81,17 @@
             (send this jm_update_0))))))))
 (define (MultiKeyPressesAI.jclassValue) MultiKeyPressesAI%)
 
-(define (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
-  (define this (new MultiKeyPressesAI% [jclass "MultiKeyPressesAI"]))
+(define (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
+  (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
     (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_update_0)))
+        (send this jm_update_0))))
+(define (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (define this (new MultiKeyPressesAI% [jclass "MultiKeyPressesAI"]))
+  (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)
 
 

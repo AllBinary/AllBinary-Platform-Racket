@@ -26,6 +26,8 @@
 (lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresCanvasInputProcessor.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define HighScoresCanvasLevelChangeInputProcessor%
   (class HighScoresCanvasInputProcessor%
@@ -78,8 +80,8 @@
         (send _graphics jm_drawString_4 (get-field f_INSTRUCTIONS this) (JR.i32 (- (arithmetic-shift _width (- (bitwise-and 1 31))) _topScoresWidth)) (JR.i32 (* (get-field f_fontHeight this) 2)) (get-field f_anchor this)))))))
 (define (HighScoresCanvasLevelChangeInputProcessor.jclassValue) HighScoresCanvasLevelChangeInputProcessor%)
 
-(define (HighScoresCanvasLevelChangeInputProcessor.jnew_1 _highScoresCanvas)
-  (define this (new HighScoresCanvasLevelChangeInputProcessor% [jclass "HighScoresCanvasLevelChangeInputProcessor"]))
+(define (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
+  (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_INSTRUCTIONS this "(Right = Next Track, Left = Previous Track)")
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -87,7 +89,10 @@
     (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (HighScoresCanvasLevelChangeInputProcessor.jnew_1 _highScoresCanvas)
+  (define this (new HighScoresCanvasLevelChangeInputProcessor% [jclass "HighScoresCanvasLevelChangeInputProcessor"]))
+  (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
   this)
 
 

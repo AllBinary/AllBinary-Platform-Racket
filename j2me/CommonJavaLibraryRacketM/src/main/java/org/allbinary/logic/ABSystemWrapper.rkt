@@ -38,8 +38,11 @@
   ABSystemWrapper.jcell_instance)
 (define (ABSystemWrapper.jsetstatic_instance value) (set! ABSystemWrapper.jcell_instance value))
 
+(define (ABSystemWrapper.jinit_0 this)
+  (void))
 (define (ABSystemWrapper.jnew_0)
   (define this (new ABSystemWrapper% [jclass "ABSystemWrapper"]))
+  (ABSystemWrapper.jinit_0 this)
   this)
 
 (define (ABSystemWrapper.jm_getInstance_0)

@@ -32,8 +32,11 @@
       (raise (JR.newException "AbstractMethodError" "toList")))))
 (define (ValidatorBaseInterface.jclassValue) ValidatorBaseInterface%)
 
+(define (ValidatorBaseInterface.jinit_0 this)
+  (void))
 (define (ValidatorBaseInterface.jnew_0)
   (define this (new ValidatorBaseInterface% [jclass "ValidatorBaseInterface"]))
+  (ValidatorBaseInterface.jinit_0 this)
   this)
 
 

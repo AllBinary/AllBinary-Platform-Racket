@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./LocationPaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./LocationPaintableInterface.rkt"))
 
 (define LocationPaintable%
   (class JObject%
@@ -33,8 +34,11 @@
   LocationPaintable.jcell_instance)
 (define (LocationPaintable.jsetstatic_instance value) (set! LocationPaintable.jcell_instance value))
 
+(define (LocationPaintable.jinit_0 this)
+  (void))
 (define (LocationPaintable.jnew_0)
   (define this (new LocationPaintable% [jclass "LocationPaintable"]))
+  (LocationPaintable.jinit_0 this)
   this)
 
 (define (LocationPaintable.jm_getInstance_0)

@@ -8,6 +8,8 @@
   "./ABCustomItem.rkt")
 (lazy-require ["../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./ABCustomItem.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
 (define CustomCustomItem%
   (class ABCustomItem%
@@ -19,13 +21,16 @@
       (let/ec jreturn (void))))))
 (define (CustomCustomItem.jclassValue) CustomCustomItem%)
 
-(define (CustomCustomItem.jnew_3 _label _backgroundBasicColor _foregroundBasicColor)
-  (define this (new CustomCustomItem% [jclass "CustomCustomItem"]))
+(define (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
+  (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (CustomCustomItem.jnew_3 _label _backgroundBasicColor _foregroundBasicColor)
+  (define this (new CustomCustomItem% [jclass "CustomCustomItem"]))
+  (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./ResizableListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ResizableListenerInterface.rkt"))
 
 (define ResizableEmptyListener%
   (class JObject%
@@ -27,8 +28,11 @@
       (let/ec jreturn (void))))))
 (define (ResizableEmptyListener.jclassValue) ResizableEmptyListener%)
 
+(define (ResizableEmptyListener.jinit_0 this)
+  (void))
 (define (ResizableEmptyListener.jnew_0)
   (define this (new ResizableEmptyListener% [jclass "ResizableEmptyListener"]))
+  (ResizableEmptyListener.jinit_0 this)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "./InputMappingEventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./InputMappingEventListenerInterface.rkt"))
 
 (define NullInputMappingEventListener%
   (class JObject%
@@ -36,8 +37,11 @@
   NullInputMappingEventListener.jcell_NULL_INPUT_MAPPING_EVENT_LISTENER)
 (define (NullInputMappingEventListener.jsetstatic_NULL_INPUT_MAPPING_EVENT_LISTENER value) (set! NullInputMappingEventListener.jcell_NULL_INPUT_MAPPING_EVENT_LISTENER value))
 
+(define (NullInputMappingEventListener.jinit_0 this)
+  (void))
 (define (NullInputMappingEventListener.jnew_0)
   (define this (new NullInputMappingEventListener% [jclass "NullInputMappingEventListener"]))
+  (NullInputMappingEventListener.jinit_0 this)
   this)
 
 

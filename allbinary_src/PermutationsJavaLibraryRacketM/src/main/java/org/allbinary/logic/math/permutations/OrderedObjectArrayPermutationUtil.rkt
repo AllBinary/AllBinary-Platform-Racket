@@ -31,7 +31,7 @@
     (define/public (jm_getNext_1 _data)
     (let ([_length JR.null][_i JR.null][_tsUtil JR.null][_j JR.null])
       (let/ec jreturn
-        (set! _length (vector-length _data))
+        (set! _length (JR.length _data))
         (set! _i (JR.i32 (- _length 1)))
         (set! _tsUtil (TsUtil.jm_getInstance_0))
         (let/ec jbreak (let jloop () (when (>= (send _tsUtil jm_hashCode_1 (vector-ref _data (JR.i32 (- _i 1)))) (send _tsUtil jm_hashCode_1 (vector-ref _data _i)))
@@ -71,7 +71,7 @@
     (define/public (jm_generate_2 _data _visitor)
     (let ([_iterations JR.null][_count JR.null])
       (let/ec jreturn
-        (set! _iterations (send this jm_factorial_1 (vector-length _data)))
+        (set! _iterations (send this jm_factorial_1 (JR.length _data)))
         (JR.print (get-field f_TOTAL_ITERATIONS_TABLE this))
         (JR.println (JR.str _iterations))
         (begin
@@ -90,12 +90,14 @@
   OrderedObjectArrayPermutationUtil.jcell_instance)
 (define (OrderedObjectArrayPermutationUtil.jsetstatic_instance value) (set! OrderedObjectArrayPermutationUtil.jcell_instance value))
 
-(define (OrderedObjectArrayPermutationUtil.jnew_0)
-  (define this (new OrderedObjectArrayPermutationUtil% [jclass "OrderedObjectArrayPermutationUtil"]))
+(define (OrderedObjectArrayPermutationUtil.jinit_0 this)
     (set-field! f_TOTAL_ITERATIONS_TABLE this "Total Iterations: ")
     (set-field! f_FINISHED this "\nFINISHED")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OrderedObjectArrayPermutationUtil.jnew_0)
+  (define this (new OrderedObjectArrayPermutationUtil% [jclass "OrderedObjectArrayPermutationUtil"]))
+  (OrderedObjectArrayPermutationUtil.jinit_0 this)
   this)
 
 (define (OrderedObjectArrayPermutationUtil.jm_getInstance_0)

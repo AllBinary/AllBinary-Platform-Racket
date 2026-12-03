@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./HealthListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./HealthListenerInterface.rkt"))
 
 (define NullHealthListener%
   (class JObject%
@@ -33,8 +34,11 @@
   NullHealthListener.jcell_NULL_HEALTH_LISTENER)
 (define (NullHealthListener.jsetstatic_NULL_HEALTH_LISTENER value) (set! NullHealthListener.jcell_NULL_HEALTH_LISTENER value))
 
+(define (NullHealthListener.jinit_0 this)
+  (void))
 (define (NullHealthListener.jnew_0)
   (define this (new NullHealthListener% [jclass "NullHealthListener"]))
+  (NullHealthListener.jinit_0 this)
   this)
 
 

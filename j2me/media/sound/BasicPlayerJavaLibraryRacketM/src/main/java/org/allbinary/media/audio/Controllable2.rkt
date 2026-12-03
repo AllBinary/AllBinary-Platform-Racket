@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "setVolume")))))
 (define (Controllable2.jclassValue) Controllable2%)
 
+(define (Controllable2.jinit_0 this)
+  (void))
 (define (Controllable2.jnew_0)
   (define this (new Controllable2% [jclass "Controllable2"]))
+  (Controllable2.jinit_0 this)
   this)
 
 

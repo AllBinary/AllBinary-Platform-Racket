@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/canvas/Processor.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/canvas/Processor.rkt"))
 
 (define FormPlayerGameInputProcessor%
   (class Processor%
@@ -29,12 +30,15 @@
         (JR.className (send (get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0)))))))
 (define (FormPlayerGameInputProcessor.jclassValue) FormPlayerGameInputProcessor%)
 
-(define (FormPlayerGameInputProcessor.jnew_1 _playerGameInputCompositeInterface)
-  (define this (new FormPlayerGameInputProcessor% [jclass "FormPlayerGameInputProcessor"]))
+(define (FormPlayerGameInputProcessor.jinit_1 this _playerGameInputCompositeInterface)
+  (Processor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface)))
+        (set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
+(define (FormPlayerGameInputProcessor.jnew_1 _playerGameInputCompositeInterface)
+  (define this (new FormPlayerGameInputProcessor% [jclass "FormPlayerGameInputProcessor"]))
+  (FormPlayerGameInputProcessor.jinit_1 this _playerGameInputCompositeInterface)
   this)
 
 

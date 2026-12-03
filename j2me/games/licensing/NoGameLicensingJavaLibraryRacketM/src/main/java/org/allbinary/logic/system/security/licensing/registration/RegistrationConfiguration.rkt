@@ -50,12 +50,14 @@
   RegistrationConfiguration.jcell_SINGLETON)
 (define (RegistrationConfiguration.jsetstatic_SINGLETON value) (set! RegistrationConfiguration.jcell_SINGLETON value))
 
-(define (RegistrationConfiguration.jnew_0)
-  (define this (new RegistrationConfiguration% [jclass "RegistrationConfiguration"]))
+(define (RegistrationConfiguration.jinit_0 this)
     (set-field! f_registrationCode this "No Registration Code")
     (set-field! f_NAME this "registrationid")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (RegistrationConfiguration.jnew_0)
+  (define this (new RegistrationConfiguration% [jclass "RegistrationConfiguration"]))
+  (RegistrationConfiguration.jinit_0 this)
   this)
 
 (define (RegistrationConfiguration.jm_getInstance_0)

@@ -37,6 +37,7 @@
 (lazy-require ["./GameKeyMappingFactory.rkt" (GameKeyMappingFactory.jm_getInstance_0)])
 (lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/persistance/BasicPersitance.rkt"))
 
 ;GameInputPersistanceLibrary
 (define InputPersistance%
@@ -135,7 +136,7 @@
             (set! _commonSeps (CommonSeps.jm_getInstance_0))
             (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
             (set! _inputObjectArray (send (get-field f_hashtableUtil this) jm_getKeysAsArray_1 _hashtable))
-            (set! _size (vector-length _inputObjectArray))
+            (set! _size (JR.length _inputObjectArray))
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
@@ -155,7 +156,7 @@
                         (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
             (set! _savedGameBytes (send _byteArrayOutputStream jm_toByteArray_0))
-            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (vector-length _savedGameBytes))))
+            (send _recordStore jm_addRecord_3 _savedGameBytes 0 (JR.length _savedGameBytes))))
             (lambda ()
             (when (not (JR.null? _recordStore))
                 (begin
@@ -163,13 +164,16 @@
                 (send _recordStore jm_closeRecordStore_0))))))))))
 (define (InputPersistance.jclassValue) InputPersistance%)
 
-(define (InputPersistance.jnew_1 _name)
-  (define this (new InputPersistance% [jclass "InputPersistance"]))
+(define (InputPersistance.jinit_1 this _name)
+  (BasicPersitance.jinit_1 this _name)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_hashtableUtil this (HashtableUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (InputPersistance.jnew_1 _name)
+  (define this (new InputPersistance% [jclass "InputPersistance"]))
+  (InputPersistance.jinit_1 this _name)
   this)
 
 

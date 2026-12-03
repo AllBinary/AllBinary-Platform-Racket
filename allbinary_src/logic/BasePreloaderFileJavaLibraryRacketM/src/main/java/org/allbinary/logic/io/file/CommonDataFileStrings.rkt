@@ -218,8 +218,7 @@
   CommonDataFileStrings.jcell_instance)
 (define (CommonDataFileStrings.jsetstatic_instance value) (set! CommonDataFileStrings.jcell_instance value))
 
-(define (CommonDataFileStrings.jnew_0)
-  (define this (new CommonDataFileStrings% [jclass "CommonDataFileStrings"]))
+(define (CommonDataFileStrings.jinit_0 this)
     (set-field! f_XML this "xml")
     (set-field! f__XML this ".xml")
     (set-field! f_JSON this "json")
@@ -409,6 +408,10 @@
     (set-field! f_ELM_SHORT_NAME this "Elm")
     (set-field! f_UNCRYPTED_EXTENSION this (get-field f_XML this))
     (set-field! f_ENCRYPTED_EXTENSION this "abd")
+  (void))
+(define (CommonDataFileStrings.jnew_0)
+  (define this (new CommonDataFileStrings% [jclass "CommonDataFileStrings"]))
+  (CommonDataFileStrings.jinit_0 this)
   this)
 
 (define (CommonDataFileStrings.jm_getInstance_0)

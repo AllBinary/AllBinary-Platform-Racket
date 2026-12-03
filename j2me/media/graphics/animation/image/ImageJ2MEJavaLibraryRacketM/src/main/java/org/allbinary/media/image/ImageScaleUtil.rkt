@@ -37,10 +37,12 @@
   ImageScaleUtil.jcell_instance)
 (define (ImageScaleUtil.jsetstatic_instance value) (set! ImageScaleUtil.jcell_instance value))
 
+(define (ImageScaleUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ImageScaleUtil.jnew_0)
   (define this (new ImageScaleUtil% [jclass "ImageScaleUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ImageScaleUtil.jinit_0 this)
   this)
 
 (define (ImageScaleUtil.jm_getInstance_0)

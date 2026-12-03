@@ -20,6 +20,8 @@
   "../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define ColorFillBasePaintable%
   (class Paintable%
@@ -48,13 +50,16 @@
       (let/ec jreturn (void))))))
 (define (ColorFillBasePaintable.jclassValue) ColorFillBasePaintable%)
 
-(define (ColorFillBasePaintable.jnew_1 _basicColor)
-  (define this (new ColorFillBasePaintable% [jclass "ColorFillBasePaintable"]))
+(define (ColorFillBasePaintable.jinit_1 this _basicColor)
+  (Paintable.jinit_0 this)
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (ColorFillBasePaintable.jnew_1 _basicColor)
+  (define this (new ColorFillBasePaintable% [jclass "ColorFillBasePaintable"]))
+  (ColorFillBasePaintable.jinit_1 this _basicColor)
   this)
 
 

@@ -41,8 +41,11 @@
   MidletExitProcessorFactory.jcell_instance)
 (define (MidletExitProcessorFactory.jsetstatic_instance value) (set! MidletExitProcessorFactory.jcell_instance value))
 
+(define (MidletExitProcessorFactory.jinit_0 this)
+  (void))
 (define (MidletExitProcessorFactory.jnew_0)
   (define this (new MidletExitProcessorFactory% [jclass "MidletExitProcessorFactory"]))
+  (MidletExitProcessorFactory.jinit_0 this)
   this)
 
 (define (MidletExitProcessorFactory.jm_getInstance_0)

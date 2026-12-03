@@ -21,6 +21,7 @@
 (lazy-require ["../../../../../org/allbinary/game/collision/CollisionTypeFactory.rkt" (CollisionTypeFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.rkt"))
 
 (define CollidableWeaponBehavior%
   (class CollidableDestroyableDamageableBehavior%
@@ -85,8 +86,8 @@
   CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR)
 (define (CollidableWeaponBehavior.jsetstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR value) (set! CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR value))
 
-(define (CollidableWeaponBehavior.jnew_1 _collidable)
-  (define this (new CollidableWeaponBehavior% [jclass "CollidableWeaponBehavior"]))
+(define (CollidableWeaponBehavior.jinit_1 this _collidable)
+  (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     
     
     (let ()
@@ -94,7 +95,10 @@
         (void)
         (send this jm_setCollided_1 #f)
         (send this jm_setCollidable_1 #t)
-        (set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0))))
+        (set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0)))))
+(define (CollidableWeaponBehavior.jnew_1 _collidable)
+  (define this (new CollidableWeaponBehavior% [jclass "CollidableWeaponBehavior"]))
+  (CollidableWeaponBehavior.jinit_1 this _collidable)
   this)
 
 (define (CollidableWeaponBehavior.jm_getNullInstance_0)

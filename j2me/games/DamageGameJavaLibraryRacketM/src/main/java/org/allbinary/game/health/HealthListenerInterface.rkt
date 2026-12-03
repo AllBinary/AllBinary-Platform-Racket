@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "onHealthChange")))))
 (define (HealthListenerInterface.jclassValue) HealthListenerInterface%)
 
+(define (HealthListenerInterface.jinit_0 this)
+  (void))
 (define (HealthListenerInterface.jnew_0)
   (define this (new HealthListenerInterface% [jclass "HealthListenerInterface"]))
+  (HealthListenerInterface.jinit_0 this)
   this)
 
 

@@ -28,8 +28,11 @@
         (jreturn (NullImage.jstatic_NULL_IMAGE)))))))
 (define (PlatformBitmapBase.jclassValue) PlatformBitmapBase%)
 
+(define (PlatformBitmapBase.jinit_0 this)
+  (void))
 (define (PlatformBitmapBase.jnew_0)
   (define this (new PlatformBitmapBase% [jclass "PlatformBitmapBase"]))
+  (PlatformBitmapBase.jinit_0 this)
   this)
 
 

@@ -39,12 +39,14 @@
   BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO)
 (define (BasicTerrainInfo.jsetstatic_NULL_BASIC_TERRAIN_INFO value) (set! BasicTerrainInfo.jcell_NULL_BASIC_TERRAIN_INFO value))
 
-(define (BasicTerrainInfo.jnew_1 _angle)
-  (define this (new BasicTerrainInfo% [jclass "BasicTerrainInfo"]))
+(define (BasicTerrainInfo.jinit_1 this _angle)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_angle this _angle)))
+        (set-field! f_angle this _angle))))
+(define (BasicTerrainInfo.jnew_1 _angle)
+  (define this (new BasicTerrainInfo% [jclass "BasicTerrainInfo"]))
+  (BasicTerrainInfo.jinit_1 this _angle)
   this)
 
 

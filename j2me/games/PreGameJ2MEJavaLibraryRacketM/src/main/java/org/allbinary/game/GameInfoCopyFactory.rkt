@@ -24,8 +24,11 @@
     (super-new)))
 (define (GameInfoCopyFactory.jclassValue) GameInfoCopyFactory%)
 
+(define (GameInfoCopyFactory.jinit_0 this)
+  (void))
 (define (GameInfoCopyFactory.jnew_0)
   (define this (new GameInfoCopyFactory% [jclass "GameInfoCopyFactory"]))
+  (GameInfoCopyFactory.jinit_0 this)
   this)
 
 (define (GameInfoCopyFactory.jm_getInstanceMaxLevel_2 _gameInfo _maxLevel)

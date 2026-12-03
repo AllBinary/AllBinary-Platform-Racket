@@ -24,8 +24,11 @@
     (super-new)))
 (define (NullControl.jclassValue) NullControl%)
 
+(define (NullControl.jinit_0 this)
+  (void))
 (define (NullControl.jnew_0)
   (define this (new NullControl% [jclass "NullControl"]))
+  (NullControl.jinit_0 this)
   this)
 
 

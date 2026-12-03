@@ -11,8 +11,11 @@
     (super-new)))
 (define (ChoiceGroupItem.jclassValue) ChoiceGroupItem%)
 
+(define (ChoiceGroupItem.jinit_0 this)
+  (void))
 (define (ChoiceGroupItem.jnew_0)
   (define this (new ChoiceGroupItem% [jclass "ChoiceGroupItem"]))
+  (ChoiceGroupItem.jinit_0 this)
   this)
 
 

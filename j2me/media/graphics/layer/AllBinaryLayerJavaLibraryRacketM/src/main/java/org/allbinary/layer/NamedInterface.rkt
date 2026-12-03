@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getName")))))
 (define (NamedInterface.jclassValue) NamedInterface%)
 
+(define (NamedInterface.jinit_0 this)
+  (void))
 (define (NamedInterface.jnew_0)
   (define this (new NamedInterface% [jclass "NamedInterface"]))
+  (NamedInterface.jinit_0 this)
   this)
 
 

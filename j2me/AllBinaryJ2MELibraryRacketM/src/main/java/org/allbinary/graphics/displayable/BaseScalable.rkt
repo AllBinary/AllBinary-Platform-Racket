@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./ScalableListener.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ScalableListener.rkt"))
 
 (define BaseScalable%
   (class JObject%
@@ -39,8 +40,11 @@
       (let/ec jreturn (void))))))
 (define (BaseScalable.jclassValue) BaseScalable%)
 
+(define (BaseScalable.jinit_0 this)
+  (void))
 (define (BaseScalable.jnew_0)
   (define this (new BaseScalable% [jclass "BaseScalable"]))
+  (BaseScalable.jinit_0 this)
   this)
 
 

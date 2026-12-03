@@ -25,10 +25,12 @@
     (super-new)))
 (define (CanvasUtil.jclassValue) CanvasUtil%)
 
+(define (CanvasUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (CanvasUtil.jnew_0)
   (define this (new CanvasUtil% [jclass "CanvasUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (CanvasUtil.jinit_0 this)
   this)
 
 (define (CanvasUtil.jm_getKeyName_1 _key)

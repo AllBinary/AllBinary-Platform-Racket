@@ -24,6 +24,7 @@
 (lazy-require ["../../../../org/allbinary/media/image/ImageModifierUtil.rkt" (ImageModifierUtil.jm_getInstanceOrCreate_0)])
 (lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/RotationAnimation.rkt"))
 
 (define ImageArrayBaseRotationAnimation%
   (class RotationAnimation%
@@ -79,7 +80,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_imageArray this _imageArray)
-        (set-field! f_totalFrames this (vector-length _imageArray))
+        (set-field! f_totalFrames this (JR.length _imageArray))
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
@@ -89,14 +90,14 @@
     (let ([_disposalUtil JR.null][_size2 JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
         (set! _disposalUtil (DisposalUtil.jm_getInstance_0))
-        (set! _size2 (vector-length (get-field f_imageArray this)))
+        (set! _size2 (JR.length (get-field f_imageArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size2)
                 (let/ec jcontinue
             (send _disposalUtil jm_disposeImage_1 (vector-ref (get-field f_imageArray this) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (vector-length (get-field f_originalImageArray this)))
+        (set! _size (JR.length (get-field f_originalImageArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -108,14 +109,14 @@
     (let ([_disposalUtil JR.null][_size2 JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
         (set! _disposalUtil (DisposalUtil.jm_getInstance_0))
-        (set! _size2 (vector-length (get-field f_imageArray this)))
+        (set! _size2 (JR.length (get-field f_imageArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size2)
                 (let/ec jcontinue
             (send _disposalUtil jm_disposeImage_1 (vector-ref (get-field f_imageArray this) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (vector-length (get-field f_originalImageArray this)))
+        (set! _size (JR.length (get-field f_originalImageArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -125,8 +126,8 @@
         (send _disposalUtil jm_disposeImage_1 (get-field f_currentImage this)))))))
 (define (ImageArrayBaseRotationAnimation.jclassValue) ImageArrayBaseRotationAnimation%)
 
-(define (ImageArrayBaseRotationAnimation.jnew_3 _originalImageArray _angleInfo _animationBehavior)
-  (define this (new ImageArrayBaseRotationAnimation% [jclass "ImageArrayBaseRotationAnimation"]))
+(define (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
     
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
@@ -138,7 +139,10 @@
         (void)
         (set-field! f_originalImageArray this _originalImageArray)
         (send this jm_setImageArray_1 (send (get-field f_imageModifierUtil this) jm_getImageArray_1 _originalImageArray))
-        (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) (JR.className (get-field f_circularIndexUtil this))))))
+        (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+(define (ImageArrayBaseRotationAnimation.jnew_3 _originalImageArray _angleInfo _animationBehavior)
+  (define this (new ImageArrayBaseRotationAnimation% [jclass "ImageArrayBaseRotationAnimation"]))
+  (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
   this)
 
 

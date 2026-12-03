@@ -33,9 +33,12 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BaseBasicArrayListCache.jclassValue) BaseBasicArrayListCache%)
 
+(define (BaseBasicArrayListCache.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (BaseBasicArrayListCache.jnew_0)
   (define this (new BaseBasicArrayListCache% [jclass "BaseBasicArrayListCache"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (BaseBasicArrayListCache.jinit_0 this)
   this)
 
 

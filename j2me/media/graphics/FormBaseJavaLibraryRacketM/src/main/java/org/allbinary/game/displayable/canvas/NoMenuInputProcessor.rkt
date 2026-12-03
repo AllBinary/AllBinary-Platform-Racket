@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../javax/microedition/lcdui/NullCanvas.rkt" (NullCanvas.jstatic_NULL_CANVAS)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./BasicMenuInputProcessor.rkt"))
 
 (define NoMenuInputProcessor%
   (class BasicMenuInputProcessor%
@@ -41,11 +42,14 @@
   NoMenuInputProcessor.jcell_SINGLETON)
 (define (NoMenuInputProcessor.jsetstatic_SINGLETON value) (set! NoMenuInputProcessor.jcell_SINGLETON value))
 
-(define (NoMenuInputProcessor.jnew_0)
-  (define this (new NoMenuInputProcessor% [jclass "NoMenuInputProcessor"]))
+(define (NoMenuInputProcessor.jinit_0 this)
+  (BasicMenuInputProcessor.jinit_3 this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0) (JR.i32 (- 1)) (NullCanvas.jstatic_NULL_CANVAS))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (NoMenuInputProcessor.jnew_0)
+  (define this (new NoMenuInputProcessor% [jclass "NoMenuInputProcessor"]))
+  (NoMenuInputProcessor.jinit_0 this)
   this)
 
 (define (NoMenuInputProcessor.jm_getInstance_0)

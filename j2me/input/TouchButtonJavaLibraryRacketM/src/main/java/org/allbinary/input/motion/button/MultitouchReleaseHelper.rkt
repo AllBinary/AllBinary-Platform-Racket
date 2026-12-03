@@ -19,6 +19,7 @@
   "./ReleaseHelper.rkt")
 (lazy-require ["./CancelTouchButtonInputFactory.rkt" (CancelTouchButtonInputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ReleaseHelper.rkt"))
 
 (define MultitouchReleaseHelper%
   (class ReleaseHelper%
@@ -43,11 +44,14 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (MultitouchReleaseHelper.jclassValue) MultitouchReleaseHelper%)
 
-(define (MultitouchReleaseHelper.jnew_1 _touchButtonRecognizer)
-  (define this (new MultitouchReleaseHelper% [jclass "MultitouchReleaseHelper"]))
+(define (MultitouchReleaseHelper.jinit_1 this _touchButtonRecognizer)
+  (ReleaseHelper.jinit_1 this _touchButtonRecognizer)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (MultitouchReleaseHelper.jnew_1 _touchButtonRecognizer)
+  (define this (new MultitouchReleaseHelper% [jclass "MultitouchReleaseHelper"]))
+  (MultitouchReleaseHelper.jinit_1 this _touchButtonRecognizer)
   this)
 
 

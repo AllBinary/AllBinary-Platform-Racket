@@ -19,6 +19,7 @@
   "./HighScoreCommandsBaseFactory.rkt")
 (lazy-require ["./HighScoreCommands.rkt" (HighScoreCommands.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoreCommandsBaseFactory.rkt"))
 
 (define HighScoreCommandsFactory%
   (class HighScoreCommandsBaseFactory%
@@ -31,11 +32,14 @@
   HighScoreCommandsFactory.jcell_instance)
 (define (HighScoreCommandsFactory.jsetstatic_instance value) (set! HighScoreCommandsFactory.jcell_instance value))
 
-(define (HighScoreCommandsFactory.jnew_0)
-  (define this (new HighScoreCommandsFactory% [jclass "HighScoreCommandsFactory"]))
+(define (HighScoreCommandsFactory.jinit_0 this)
+  (HighScoreCommandsBaseFactory.jinit_1 this (vector (get-field f_PERSONAL (HighScoreCommands.jm_getInstance_0)) (get-field f_WORLD (HighScoreCommands.jm_getInstance_0))))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (HighScoreCommandsFactory.jnew_0)
+  (define this (new HighScoreCommandsFactory% [jclass "HighScoreCommandsFactory"]))
+  (HighScoreCommandsFactory.jinit_0 this)
   this)
 
 (define (HighScoreCommandsFactory.jm_getInstance_0)

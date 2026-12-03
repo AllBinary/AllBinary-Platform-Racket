@@ -31,6 +31,8 @@
 (lazy-require ["../../../org/allbinary/view/ViewPositionBase.rkt" (ViewPositionBase.jstatic_NULL_VIEW_POSITION)])
 (lazy-require ["../../../org/allbinary/view/event/ViewPositionEvent.rkt" (ViewPositionEvent.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "./Layer.rkt"))
+(provide (all-from-out "./LayerInterface.rkt"))
 
 (define AllBinaryLayer%
   (class Layer%
@@ -207,8 +209,8 @@
   AllBinaryLayer.jcell_TYPE)
 (define (AllBinaryLayer.jsetstatic_TYPE value) (set! AllBinaryLayer.jcell_TYPE value))
 
-(define (AllBinaryLayer.jnew_3 _name _rectangle _viewPosition)
-  (define this (new AllBinaryLayer% [jclass "AllBinaryLayer"]))
+(define (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
+  (Layer.jinit_2 this (send _rectangle jm_getWidth_0) (send _rectangle jm_getHeight_0))
     (set-field! f_viewPositionEvent this (ViewPositionEvent.jnew_1 this))
     
     
@@ -225,7 +227,10 @@
         (send this jm_setHalfWidth_1 (arithmetic-shift (send this jm_getWidth_0) (- (bitwise-and 1 31))))
         (send this jm_setHalfHeight_1 (arithmetic-shift (send this jm_getHeight_0) (- (bitwise-and 1 31))))
         (set-field! f_viewPosition this _viewPosition)
-        (send (get-field f_viewPosition this) jm_setAllbinaryLayer_1 this)))
+        (send (get-field f_viewPosition this) jm_setAllbinaryLayer_1 this))))
+(define (AllBinaryLayer.jnew_3 _name _rectangle _viewPosition)
+  (define this (new AllBinaryLayer% [jclass "AllBinaryLayer"]))
+  (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
   this)
 
 

@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (lazy-require ["../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./ResourceRelativeRelationshipFactoryInterface.rkt"))
 
 (define ResourceRelativeRelationshipFactory%
   (class JObject%
@@ -67,11 +68,14 @@
         (jreturn (get-field f_initialized this)))))))
 (define (ResourceRelativeRelationshipFactory.jclassValue) ResourceRelativeRelationshipFactory%)
 
-(define (ResourceRelativeRelationshipFactory.jnew_0)
-  (define this (new ResourceRelativeRelationshipFactory% [jclass "ResourceRelativeRelationshipFactory"]))
+(define (ResourceRelativeRelationshipFactory.jinit_0 this)
     (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     
+  (void))
+(define (ResourceRelativeRelationshipFactory.jnew_0)
+  (define this (new ResourceRelativeRelationshipFactory% [jclass "ResourceRelativeRelationshipFactory"]))
+  (ResourceRelativeRelationshipFactory.jinit_0 this)
   this)
 
 

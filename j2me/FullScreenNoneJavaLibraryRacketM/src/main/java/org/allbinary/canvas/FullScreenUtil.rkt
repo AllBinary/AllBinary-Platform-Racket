@@ -53,8 +53,11 @@
   FullScreenUtil.jcell_instance)
 (define (FullScreenUtil.jsetstatic_instance value) (set! FullScreenUtil.jcell_instance value))
 
+(define (FullScreenUtil.jinit_0 this)
+  (void))
 (define (FullScreenUtil.jnew_0)
   (define this (new FullScreenUtil% [jclass "FullScreenUtil"]))
+  (FullScreenUtil.jinit_0 this)
   this)
 
 (define (FullScreenUtil.jm_getInstance_0)

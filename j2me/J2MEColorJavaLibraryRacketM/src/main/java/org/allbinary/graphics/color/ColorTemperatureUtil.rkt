@@ -57,9 +57,12 @@
   ColorTemperatureUtil.jcell_instance)
 (define (ColorTemperatureUtil.jsetstatic_instance value) (set! ColorTemperatureUtil.jcell_instance value))
 
+(define (ColorTemperatureUtil.jinit_0 this)
+    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+  (void))
 (define (ColorTemperatureUtil.jnew_0)
   (define this (new ColorTemperatureUtil% [jclass "ColorTemperatureUtil"]))
-    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+  (ColorTemperatureUtil.jinit_0 this)
   this)
 
 (define (ColorTemperatureUtil.jm_getInstance_0)

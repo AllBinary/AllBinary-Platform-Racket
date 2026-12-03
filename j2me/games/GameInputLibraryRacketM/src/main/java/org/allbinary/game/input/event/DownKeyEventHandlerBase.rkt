@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define DownKeyEventHandlerBase%
   (class BasicEventHandler%
@@ -132,11 +133,14 @@
   DownKeyEventHandlerBase.jcell_LISTENER_LABEL)
 (define (DownKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value) (set! DownKeyEventHandlerBase.jcell_LISTENER_LABEL value))
 
-(define (DownKeyEventHandlerBase.jnew_0)
-  (define this (new DownKeyEventHandlerBase% [jclass "DownKeyEventHandlerBase"]))
+(define (DownKeyEventHandlerBase.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (DownKeyEventHandlerBase.jnew_0)
+  (define this (new DownKeyEventHandlerBase% [jclass "DownKeyEventHandlerBase"]))
+  (DownKeyEventHandlerBase.jinit_0 this)
   this)
 
 

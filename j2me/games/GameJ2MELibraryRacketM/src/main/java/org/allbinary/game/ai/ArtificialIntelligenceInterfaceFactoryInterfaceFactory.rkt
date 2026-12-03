@@ -34,7 +34,7 @@
     (let ([_typeInteger JR.null][_type JR.null][_artificialIntelligenceInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _typeInteger (send _hashtable jm_get_1 (BasicAI.jstatic_ID)))
-        (set! _type (send _typeInteger jm_intValue_0))
+        (set! _type (JR.i32 (JR.toIntegral _typeInteger)))
         (set! _artificialIntelligenceInterfaceFactoryInterface (vector-ref (get-field f_objectArray (get-field f_list this)) (JR.i32 (- _type 1))))
         (jreturn _artificialIntelligenceInterfaceFactoryInterface))))
     (define/public (jm_add_1 _artificialIntelligenceInterfaceFactoryInterface)
@@ -49,9 +49,12 @@
   ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON)
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jsetstatic_SINGLETON value) (set! ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON value))
 
+(define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 this)
+    (set-field! f_list this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+  (void))
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jnew_0)
   (define this (new ArtificialIntelligenceInterfaceFactoryInterfaceFactory% [jclass "ArtificialIntelligenceInterfaceFactoryInterfaceFactory"]))
-    (set-field! f_list this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+  (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 this)
   this)
 
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jm_getInstance_0)

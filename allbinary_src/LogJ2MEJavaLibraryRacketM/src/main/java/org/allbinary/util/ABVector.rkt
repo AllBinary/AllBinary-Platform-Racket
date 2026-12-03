@@ -24,8 +24,11 @@
     (super-new)))
 (define (ABVector.jclassValue) ABVector%)
 
+(define (ABVector.jinit_0 this)
+  (void))
 (define (ABVector.jnew_0)
   (define this (new ABVector% [jclass "ABVector"]))
+  (ABVector.jinit_0 this)
   this)
 
 

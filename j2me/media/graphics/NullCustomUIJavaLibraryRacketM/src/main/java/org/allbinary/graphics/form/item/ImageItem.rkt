@@ -11,8 +11,11 @@
     (super-new)))
 (define (ImageItem.jclassValue) ImageItem%)
 
+(define (ImageItem.jinit_0 this)
+  (void))
 (define (ImageItem.jnew_0)
   (define this (new ImageItem% [jclass "ImageItem"]))
+  (ImageItem.jinit_0 this)
   this)
 
 

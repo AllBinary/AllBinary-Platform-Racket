@@ -40,8 +40,7 @@
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))))
 (define (CommandRunnable.jclassValue) CommandRunnable%)
 
-(define (CommandRunnable.jnew_2 _commandFormInputProcessor _command)
-  (define this (new CommandRunnable% [jclass "CommandRunnable"]))
+(define (CommandRunnable.jinit_2 this _commandFormInputProcessor _command)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -49,7 +48,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_commandFormInputProcessor this _commandFormInputProcessor)
-        (set-field! f_command this _command)))
+        (set-field! f_command this _command))))
+(define (CommandRunnable.jnew_2 _commandFormInputProcessor _command)
+  (define this (new CommandRunnable% [jclass "CommandRunnable"]))
+  (CommandRunnable.jinit_2 this _commandFormInputProcessor _command)
   this)
 
 

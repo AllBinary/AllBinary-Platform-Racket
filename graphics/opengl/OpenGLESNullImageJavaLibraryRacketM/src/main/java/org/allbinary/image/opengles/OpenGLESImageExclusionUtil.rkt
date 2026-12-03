@@ -35,9 +35,12 @@
   OpenGLESImageExclusionUtil.jcell_instance)
 (define (OpenGLESImageExclusionUtil.jsetstatic_instance value) (set! OpenGLESImageExclusionUtil.jcell_instance value))
 
+(define (OpenGLESImageExclusionUtil.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
 (define (OpenGLESImageExclusionUtil.jnew_0)
   (define this (new OpenGLESImageExclusionUtil% [jclass "OpenGLESImageExclusionUtil"]))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (OpenGLESImageExclusionUtil.jinit_0 this)
   this)
 
 (define (OpenGLESImageExclusionUtil.jm_getInstance_0)

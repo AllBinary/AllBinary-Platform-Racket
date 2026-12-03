@@ -19,6 +19,7 @@
   "../../../../org/allbinary/animation/IndexedAnimation.rkt")
 (lazy-require ["../../../../org/allbinary/logic/math/PrimitiveIntUtil.rkt" (PrimitiveIntUtil.jm_getArrayInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/IndexedAnimation.rkt"))
 
 (define SimultaneousCompoundIndexedAnimation%
   (class IndexedAnimation%
@@ -29,7 +30,7 @@
       (let/ec jreturn
         (set! _indexedAnimation JR.null)
         (begin
-            (set! _index (vector-length (get-field f_animationInterfaceArray this)))
+            (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _indexedAnimation (vector-ref (get-field f_animationInterfaceArray this) _index))
@@ -49,7 +50,7 @@
       (let/ec jreturn
         (set! _indexedAnimation JR.null)
         (begin
-            (set! _index (vector-length (get-field f_animationInterfaceArray this)))
+            (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _indexedAnimation (vector-ref (get-field f_animationInterfaceArray this) _index))
@@ -65,14 +66,14 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (vector-length (get-field f_animationInterfaceArray this)))
+            (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_animationInterfaceArray this)))
+        (set! _size (JR.length (get-field f_animationInterfaceArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -82,7 +83,7 @@
     (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (vector-length (get-field f_animationInterfaceArray this)))
+        (set! _size (JR.length (get-field f_animationInterfaceArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -99,13 +100,16 @@
         (set-field! f_animationInterfaceArray this _animationInterfaceArray))))))
 (define (SimultaneousCompoundIndexedAnimation.jclassValue) SimultaneousCompoundIndexedAnimation%)
 
-(define (SimultaneousCompoundIndexedAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
-  (define this (new SimultaneousCompoundIndexedAnimation% [jclass "SimultaneousCompoundIndexedAnimation"]))
+(define (SimultaneousCompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
+  (IndexedAnimation.jinit_1 this _animationBehavior)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_animationInterfaceArray this _animationInterfaceArray)))
+        (set-field! f_animationInterfaceArray this _animationInterfaceArray))))
+(define (SimultaneousCompoundIndexedAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (define this (new SimultaneousCompoundIndexedAnimation% [jclass "SimultaneousCompoundIndexedAnimation"]))
+  (SimultaneousCompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)
 
 

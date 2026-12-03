@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define PaintableLayerComposite%
   (class Paintable%
@@ -27,7 +28,7 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (vector-length (get-field f_paintableArray this)))
+            (set! _index (JR.length (get-field f_paintableArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_paintableArray this) _index))) (jloop))))))))
@@ -36,19 +37,22 @@
       (let/ec jreturn
         (set! _paintableInterface JR.null)
         (begin
-            (set! _index (vector-length (get-field f_paintableArray this)))
+            (set! _index (JR.length (get-field f_paintableArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _paintableInterface (vector-ref (get-field f_paintableArray this) _index))
             (send _paintableInterface jm_paintThreed_1 _graphics)) (jloop))))))))))
 (define (PaintableLayerComposite.jclassValue) PaintableLayerComposite%)
 
-(define (PaintableLayerComposite.jnew_1 _paintableArray)
-  (define this (new PaintableLayerComposite% [jclass "PaintableLayerComposite"]))
+(define (PaintableLayerComposite.jinit_1 this _paintableArray)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_paintableArray this _paintableArray)))
+        (set-field! f_paintableArray this _paintableArray))))
+(define (PaintableLayerComposite.jnew_1 _paintableArray)
+  (define this (new PaintableLayerComposite% [jclass "PaintableLayerComposite"]))
+  (PaintableLayerComposite.jinit_1 this _paintableArray)
   this)
 
 

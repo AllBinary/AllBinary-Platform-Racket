@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./DamageableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./DamageableInterface.rkt"))
 
 (define DamageableBaseBehavior%
   (class JObject%
@@ -41,8 +42,11 @@
   DamageableBaseBehavior.jcell_instance)
 (define (DamageableBaseBehavior.jsetstatic_instance value) (set! DamageableBaseBehavior.jcell_instance value))
 
+(define (DamageableBaseBehavior.jinit_0 this)
+  (void))
 (define (DamageableBaseBehavior.jnew_0)
   (define this (new DamageableBaseBehavior% [jclass "DamageableBaseBehavior"]))
+  (DamageableBaseBehavior.jinit_0 this)
   this)
 
 (define (DamageableBaseBehavior.jm_getInstance_0)

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (AllBinaryLayerFactoryInterface.jclassValue) AllBinaryLayerFactoryInterface%)
 
+(define (AllBinaryLayerFactoryInterface.jinit_0 this)
+  (void))
 (define (AllBinaryLayerFactoryInterface.jnew_0)
   (define this (new AllBinaryLayerFactoryInterface% [jclass "AllBinaryLayerFactoryInterface"]))
+  (AllBinaryLayerFactoryInterface.jinit_0 this)
   this)
 
 

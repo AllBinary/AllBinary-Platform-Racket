@@ -10,6 +10,7 @@
 (lazy-require ["./ScoreComparator.rkt" (ScoreComparator.jnew_1)])
 (lazy-require ["./HighScoresHelper2.rkt" (HighScoresHelper2.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./HighScoresBase.rkt"))
 
 (define BasicHighScoresFactory%
   (class HighScoresBase%
@@ -39,8 +40,8 @@
         (jreturn (HighScoresHelper2.jnew_0)))))))
 (define (BasicHighScoresFactory.jclassValue) BasicHighScoresFactory%)
 
-(define (BasicHighScoresFactory.jnew_2 _abeClientInformation _softwareInformation)
-  (define this (new BasicHighScoresFactory% [jclass "BasicHighScoresFactory"]))
+(define (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
+  (HighScoresBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_highScoresArray this (JR.newArray JR.null 1))
@@ -50,7 +51,10 @@
     (set-field! f_FETCH this "fetchHighScores")
     (let ()
       (let/ec jreturn
-        (set-field! f_abeClientInformation this _abeClientInformation)))
+        (set-field! f_abeClientInformation this _abeClientInformation))))
+(define (BasicHighScoresFactory.jnew_2 _abeClientInformation _softwareInformation)
+  (define this (new BasicHighScoresFactory% [jclass "BasicHighScoresFactory"]))
+  (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
   this)
 
 (define (BasicHighScoresFactory.jm_loaded_1 _index2)

@@ -31,10 +31,13 @@
   ScaleFactorFactory.jcell_instance)
 (define (ScaleFactorFactory.jsetstatic_instance value) (set! ScaleFactorFactory.jcell_instance value))
 
-(define (ScaleFactorFactory.jnew_0)
-  (define this (new ScaleFactorFactory% [jclass "ScaleFactorFactory"]))
+(define (ScaleFactorFactory.jinit_0 this)
     (set-field! f_DEFAULT_SCALE_FACTOR this 10)
     (set-field! f_DEFAULT_SCALE_VALUE this 1024)
+  (void))
+(define (ScaleFactorFactory.jnew_0)
+  (define this (new ScaleFactorFactory% [jclass "ScaleFactorFactory"]))
+  (ScaleFactorFactory.jinit_0 this)
   this)
 
 (define (ScaleFactorFactory.jm_getInstance_0)

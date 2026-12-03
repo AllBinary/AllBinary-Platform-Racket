@@ -33,10 +33,12 @@
       (let/ec jreturn (void))))))
 (define (TouchJ2ME.jclassValue) TouchJ2ME%)
 
+(define (TouchJ2ME.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TouchJ2ME.jnew_0)
   (define this (new TouchJ2ME% [jclass "TouchJ2ME"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TouchJ2ME.jinit_0 this)
   this)
 
 

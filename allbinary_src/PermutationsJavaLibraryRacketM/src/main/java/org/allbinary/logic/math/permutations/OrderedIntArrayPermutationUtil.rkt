@@ -29,7 +29,7 @@
     (define/public (jm_getNext_1 _data)
     (let ([_length JR.null][_i JR.null][_j JR.null])
       (let/ec jreturn
-        (set! _length (vector-length _data))
+        (set! _length (JR.length _data))
         (set! _i (JR.i32 (- _length 1)))
         (let/ec jbreak (let jloop () (when (>= (vector-ref _data (JR.i32 (- _i 1))) (vector-ref _data _i))
                 (let/ec jcontinue
@@ -68,7 +68,7 @@
     (define/public (jm_generate_2 _data _visitor)
     (let ([_iterations JR.null][_count JR.null])
       (let/ec jreturn
-        (set! _iterations (send this jm_factorial_1 (vector-length _data)))
+        (set! _iterations (send this jm_factorial_1 (JR.length _data)))
         (JR.print (get-field f_TOTAL_ITERATIONS_TABLE this))
         (JR.println (JR.str _iterations))
         (begin
@@ -87,12 +87,14 @@
   OrderedIntArrayPermutationUtil.jcell_instance)
 (define (OrderedIntArrayPermutationUtil.jsetstatic_instance value) (set! OrderedIntArrayPermutationUtil.jcell_instance value))
 
-(define (OrderedIntArrayPermutationUtil.jnew_0)
-  (define this (new OrderedIntArrayPermutationUtil% [jclass "OrderedIntArrayPermutationUtil"]))
+(define (OrderedIntArrayPermutationUtil.jinit_0 this)
     (set-field! f_TOTAL_ITERATIONS_TABLE this "Total Iterations: ")
     (set-field! f_FINISHED this "\nFINISHED")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OrderedIntArrayPermutationUtil.jnew_0)
+  (define this (new OrderedIntArrayPermutationUtil% [jclass "OrderedIntArrayPermutationUtil"]))
+  (OrderedIntArrayPermutationUtil.jinit_0 this)
   this)
 
 (define (OrderedIntArrayPermutationUtil.jm_getInstance_0)
@@ -104,7 +106,7 @@
     (let ([_TOTAL JR.null][_data JR.null][_i JR.null][_permutationVisitor JR.null][_ORIGINAL_DATA_LABEL JR.null])
       (let/ec jreturn
         (set! _TOTAL 3)
-        (set! _data (JR.newArray 0 _TOTAL))
+        (set! _data (JR.newTypedArray #\I 0 _TOTAL))
         (begin
             (set! _i 0)
             (let/ec jbreak (let jloop () (when (< _i _TOTAL)

@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getLastFireTime")))))
 (define (TimeFiredInterface.jclassValue) TimeFiredInterface%)
 
+(define (TimeFiredInterface.jinit_0 this)
+  (void))
 (define (TimeFiredInterface.jnew_0)
   (define this (new TimeFiredInterface% [jclass "TimeFiredInterface"]))
+  (TimeFiredInterface.jinit_0 this)
   this)
 
 

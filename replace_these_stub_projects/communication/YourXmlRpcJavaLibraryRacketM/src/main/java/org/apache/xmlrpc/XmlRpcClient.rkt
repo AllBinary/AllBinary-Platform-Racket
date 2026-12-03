@@ -10,6 +10,7 @@
   "./XmlRpcHandler.rkt")
 (lazy-require ["../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./XmlRpcHandler.rkt"))
 
 (define XmlRpcClient%
   (class JObject%
@@ -32,12 +33,14 @@
         (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
 (define (XmlRpcClient.jclassValue) XmlRpcClient%)
 
-(define (XmlRpcClient.jnew_1 _url)
-  (define this (new XmlRpcClient% [jclass "XmlRpcClient"]))
+(define (XmlRpcClient.jinit_1 this _url)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_url this (URL.jnew_1 _url))))
+        (set-field! f_url this (URL.jnew_1 _url)))))
+(define (XmlRpcClient.jnew_1 _url)
+  (define this (new XmlRpcClient% [jclass "XmlRpcClient"]))
+  (XmlRpcClient.jinit_1 this _url)
   this)
 
 

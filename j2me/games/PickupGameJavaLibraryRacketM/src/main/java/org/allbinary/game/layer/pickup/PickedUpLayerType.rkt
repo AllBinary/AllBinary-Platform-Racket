@@ -28,12 +28,14 @@
         (jreturn (get-field f_name this)))))))
 (define (PickedUpLayerType.jclassValue) PickedUpLayerType%)
 
-(define (PickedUpLayerType.jnew_1 _name)
-  (define this (new PickedUpLayerType% [jclass "PickedUpLayerType"]))
+(define (PickedUpLayerType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (PickedUpLayerType.jnew_1 _name)
+  (define this (new PickedUpLayerType% [jclass "PickedUpLayerType"]))
+  (PickedUpLayerType.jinit_1 this _name)
   this)
 
 

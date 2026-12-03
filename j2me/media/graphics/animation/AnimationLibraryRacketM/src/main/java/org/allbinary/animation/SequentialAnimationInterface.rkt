@@ -19,6 +19,8 @@
   "./AnimationInterface.rkt"
   "./SequenceInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./AnimationInterface.rkt"))
+(provide (all-from-out "./SequenceInterface.rkt"))
 
 (define SequentialAnimationInterface%
   (class JObject%
@@ -29,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "previousFrame")))))
 (define (SequentialAnimationInterface.jclassValue) SequentialAnimationInterface%)
 
+(define (SequentialAnimationInterface.jinit_0 this)
+  (void))
 (define (SequentialAnimationInterface.jnew_0)
   (define this (new SequentialAnimationInterface% [jclass "SequentialAnimationInterface"]))
+  (SequentialAnimationInterface.jinit_0 this)
   this)
 
 

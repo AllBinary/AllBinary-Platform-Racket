@@ -95,6 +95,11 @@
 (lazy-require ["./DemoCanvasProgressUtil.rkt" (DemoCanvasProgressUtil.jm_showProgress_1)])
 (lazy-require ["./DemoGameRunnable.rkt" (DemoGameRunnable.jnew_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/canvas/RunnableCanvas.rkt"))
+(provide (all-from-out "./GameCanvasRunnableInterface.rkt"))
+(provide (all-from-out "./MenuListener.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/displayable/event/DisplayChangeEventListener.rkt"))
+(provide (all-from-out "./DemoPaintableInterface.rkt"))
 
 (define DemoCanvas%
   (class RunnableCanvas%
@@ -194,7 +199,7 @@
       (let/ec jreturn
         (send this jm_removeAllCommands_0)
         (set! _commandArray (send this jm_getCustomCommands_0))
-        (set! _size (vector-length _commandArray))
+        (set! _size (JR.length _commandArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -762,8 +767,8 @@
   DemoCanvas.jcell_TYPE)
 (define (DemoCanvas.jsetstatic_TYPE value) (set! DemoCanvas.jcell_TYPE value))
 
-(define (DemoCanvas.jnew_7 _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
-  (define this (new DemoCanvas% [jclass "DemoCanvas"]))
+(define (DemoCanvas.jinit_7 this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
+  (RunnableCanvas.jinit_3 this _commandListener (get-field f_DEFAULT_CHILD_NAME_LIST (CurrentDisplayableFactory.jm_getInstance_0)) #t)
     (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
     (set-field! f_myCommandsFactory this (MyCommandsFactory.jm_getInstance_0))
     (set-field! f_gameAdStateFactory this (GameAdStateFactory.jm_getInstance_0))
@@ -823,7 +828,10 @@
             (begin
             (send this jm_mediaInit_0)))
         (set-field! f_demoGameRunnable this (DemoGameStartupRunnable.jnew_1 this))
-        (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)))
+        (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
+(define (DemoCanvas.jnew_7 _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
+  (define this (new DemoCanvas% [jclass "DemoCanvas"]))
+  (DemoCanvas.jinit_7 this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
   this)
 
 

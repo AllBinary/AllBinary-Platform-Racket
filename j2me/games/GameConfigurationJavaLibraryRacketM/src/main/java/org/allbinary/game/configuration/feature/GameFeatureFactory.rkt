@@ -47,8 +47,7 @@
   GameFeatureFactory.jcell_instance)
 (define (GameFeatureFactory.jsetstatic_instance value) (set! GameFeatureFactory.jcell_instance value))
 
-(define (GameFeatureFactory.jnew_0)
-  (define this (new GameFeatureFactory% [jclass "GameFeatureFactory"]))
+(define (GameFeatureFactory.jinit_0 this)
     (set-field! f_SOUND this (GameFeature.jnew_1 "Sound"))
     (set-field! f_MUSIC this (GameFeature.jnew_1 "Music"))
     (set-field! f_SCREEN_SHAKE this (Feature.jnew_1 "Screen Shake"))
@@ -66,7 +65,10 @@
     (set-field! f_COLLISIONS_WITH_SOURCE this (GameFeature.jnew_1 "Allow Collisions With Source"))
     (set-field! f_COLLISIONS_FORCED_TWO_DIMENSIONAL this (GameFeature.jnew_1 "Collisions Forced Two Dimensional"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (GameFeatureFactory.jnew_0)
+  (define this (new GameFeatureFactory% [jclass "GameFeatureFactory"]))
+  (GameFeatureFactory.jinit_0 this)
   this)
 
 (define (GameFeatureFactory.jm_getInstance_0)

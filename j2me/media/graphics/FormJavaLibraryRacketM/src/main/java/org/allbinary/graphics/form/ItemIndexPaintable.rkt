@@ -33,8 +33,11 @@
   ItemIndexPaintable.jcell_instance)
 (define (ItemIndexPaintable.jsetstatic_instance value) (set! ItemIndexPaintable.jcell_instance value))
 
+(define (ItemIndexPaintable.jinit_0 this)
+  (void))
 (define (ItemIndexPaintable.jnew_0)
   (define this (new ItemIndexPaintable% [jclass "ItemIndexPaintable"]))
+  (ItemIndexPaintable.jinit_0 this)
   this)
 
 (define (ItemIndexPaintable.jm_getInstance_0)

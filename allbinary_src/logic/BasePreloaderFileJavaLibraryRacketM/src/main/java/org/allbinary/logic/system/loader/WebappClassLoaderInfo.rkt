@@ -30,10 +30,12 @@
   WebappClassLoaderInfo.jcell_classLoader)
 (define (WebappClassLoaderInfo.jsetstatic_classLoader value) (set! WebappClassLoaderInfo.jcell_classLoader value))
 
+(define (WebappClassLoaderInfo.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (WebappClassLoaderInfo.jnew_0)
   (define this (new WebappClassLoaderInfo% [jclass "WebappClassLoaderInfo"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (WebappClassLoaderInfo.jinit_0 this)
   this)
 
 (define (WebappClassLoaderInfo.jm_setLoader_1 _classLoader)

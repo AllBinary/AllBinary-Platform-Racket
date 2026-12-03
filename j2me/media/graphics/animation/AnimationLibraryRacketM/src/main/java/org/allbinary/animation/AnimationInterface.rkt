@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "../../../org/allbinary/graphics/paint/LocationPaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/graphics/paint/LocationPaintableInterface.rkt"))
 
 (define AnimationInterface%
   (class JObject%
@@ -28,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "paintThreedXYZ")))))
 (define (AnimationInterface.jclassValue) AnimationInterface%)
 
+(define (AnimationInterface.jinit_0 this)
+  (void))
 (define (AnimationInterface.jnew_0)
   (define this (new AnimationInterface% [jclass "AnimationInterface"]))
+  (AnimationInterface.jinit_0 this)
   this)
 
 

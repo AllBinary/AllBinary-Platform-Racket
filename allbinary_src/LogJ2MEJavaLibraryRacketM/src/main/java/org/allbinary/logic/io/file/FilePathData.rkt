@@ -31,12 +31,14 @@
   FilePathData.jcell_instance)
 (define (FilePathData.jsetstatic_instance value) (set! FilePathData.jcell_instance value))
 
-(define (FilePathData.jnew_0)
-  (define this (new FilePathData% [jclass "FilePathData"]))
+(define (FilePathData.jinit_0 this)
     (set-field! f_SEPARATORCHAR this 92)
     (set-field! f_PATH_START this "\\\\")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (FilePathData.jnew_0)
+  (define this (new FilePathData% [jclass "FilePathData"]))
+  (FilePathData.jinit_0 this)
   this)
 
 (define (FilePathData.jm_getInstance_0)

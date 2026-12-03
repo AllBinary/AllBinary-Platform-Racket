@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define DisplayChangeEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,13 @@
   DisplayChangeEventHandler.jcell_SINGLETON)
 (define (DisplayChangeEventHandler.jsetstatic_SINGLETON value) (set! DisplayChangeEventHandler.jcell_SINGLETON value))
 
+(define (DisplayChangeEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (DisplayChangeEventHandler.jnew_0)
   (define this (new DisplayChangeEventHandler% [jclass "DisplayChangeEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (DisplayChangeEventHandler.jinit_0 this)
   this)
 
 (define (DisplayChangeEventHandler.jm_getInstance_0)

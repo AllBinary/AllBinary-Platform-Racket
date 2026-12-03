@@ -24,6 +24,7 @@
 (lazy-require ["./LastKeyAIVisitorFactory.rkt" (LastKeyAIVisitorFactory.jm_getInstance_0)])
 (lazy-require ["./DiveAndDirectionalTrackingAI.rkt" (DiveAndDirectionalTrackingAI.jnew_4)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define DiveAndDirectionalTrackingAIFactory%
   (class JObject%
@@ -41,8 +42,11 @@
         (jreturn (DiveAndDirectionalTrackingAI.jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))))))
 (define (DiveAndDirectionalTrackingAIFactory.jclassValue) DiveAndDirectionalTrackingAIFactory%)
 
+(define (DiveAndDirectionalTrackingAIFactory.jinit_0 this)
+  (void))
 (define (DiveAndDirectionalTrackingAIFactory.jnew_0)
   (define this (new DiveAndDirectionalTrackingAIFactory% [jclass "DiveAndDirectionalTrackingAIFactory"]))
+  (DiveAndDirectionalTrackingAIFactory.jinit_0 this)
   this)
 
 

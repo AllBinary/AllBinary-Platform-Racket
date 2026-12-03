@@ -11,8 +11,11 @@
     (super-new)))
 (define (ABChoiceItemInterface.jclassValue) ABChoiceItemInterface%)
 
+(define (ABChoiceItemInterface.jinit_0 this)
+  (void))
 (define (ABChoiceItemInterface.jnew_0)
   (define this (new ABChoiceItemInterface% [jclass "ABChoiceItemInterface"]))
+  (ABChoiceItemInterface.jinit_0 this)
   this)
 
 

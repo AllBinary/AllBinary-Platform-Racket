@@ -24,12 +24,14 @@
     (field [f_bitmapConfig JR.null])))
 (define (OpenGLBitmapConfig.jclassValue) OpenGLBitmapConfig%)
 
-(define (OpenGLBitmapConfig.jnew_1 _bitmapConfig)
-  (define this (new OpenGLBitmapConfig% [jclass "OpenGLBitmapConfig"]))
+(define (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_bitmapConfig this _bitmapConfig)))
+        (set-field! f_bitmapConfig this _bitmapConfig))))
+(define (OpenGLBitmapConfig.jnew_1 _bitmapConfig)
+  (define this (new OpenGLBitmapConfig% [jclass "OpenGLBitmapConfig"]))
+  (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
   this)
 
 

@@ -27,6 +27,7 @@
 (lazy-require ["../../../../../../../org/allbinary/view/event/ViewPositionEventHandler.rkt" (ViewPositionEventHandler.jm_getInstance_0)])
 (lazy-require ["./MineWeaponResources.rkt" (MineWeaponResources.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/layer/weapon/SimpleWeaponLayer.rkt"))
 
 (define MineLayer%
   (class SimpleWeaponLayer%
@@ -62,12 +63,15 @@
   MineLayer.jcell_NAME)
 (define (MineLayer.jsetstatic_NAME value) (set! MineLayer.jcell_NAME value))
 
-(define (MineLayer.jnew_1 _viewPosition)
-  (define this (new MineLayer% [jclass "MineLayer"]))
+(define (MineLayer.jinit_1 this _viewPosition)
+  (SimpleWeaponLayer.jinit_8 this (MineLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) (send (NoMovementFactory.jm_getInstance_0) jm_getMovmentInstance_0) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (MineWeaponResources.jm_getInstance_0)))) (SimpleWeaponLayer.jm_createDestroyed_0) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 10 10) _viewPosition)
     (set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (MineLayer.jnew_1 _viewPosition)
+  (define this (new MineLayer% [jclass "MineLayer"]))
+  (MineLayer.jinit_1 this _viewPosition)
   this)
 
 

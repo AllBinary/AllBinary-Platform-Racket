@@ -31,8 +31,11 @@
   OpenGLImageCacheFactory.jcell_IMAGE_CACHE)
 (define (OpenGLImageCacheFactory.jsetstatic_IMAGE_CACHE value) (set! OpenGLImageCacheFactory.jcell_IMAGE_CACHE value))
 
+(define (OpenGLImageCacheFactory.jinit_0 this)
+  (void))
 (define (OpenGLImageCacheFactory.jnew_0)
   (define this (new OpenGLImageCacheFactory% [jclass "OpenGLImageCacheFactory"]))
+  (OpenGLImageCacheFactory.jinit_0 this)
   this)
 
 (define (OpenGLImageCacheFactory.jm_getInstance_0)

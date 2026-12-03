@@ -73,9 +73,12 @@
   ThreadFactoryUtil.jcell_instance)
 (define (ThreadFactoryUtil.jsetstatic_instance value) (set! ThreadFactoryUtil.jcell_instance value))
 
+(define (ThreadFactoryUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
 (define (ThreadFactoryUtil.jnew_0)
   (define this (new ThreadFactoryUtil% [jclass "ThreadFactoryUtil"]))
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (ThreadFactoryUtil.jinit_0 this)
   this)
 
 (define (ThreadFactoryUtil.jm_getInstance_0)

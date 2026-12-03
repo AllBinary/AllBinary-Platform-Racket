@@ -23,6 +23,7 @@
 (lazy-require ["../../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
 (lazy-require ["./DestroyedEventHandler.rkt" (DestroyedEventHandler.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define DestroyedEvent%
   (class AllBinaryEventObject%
@@ -57,14 +58,17 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (DestroyedEvent.jclassValue) DestroyedEvent%)
 
-(define (DestroyedEvent.jnew_1 _combatGameCanvas)
-  (define this (new DestroyedEvent% [jclass "DestroyedEvent"]))
+(define (DestroyedEvent.jinit_1 this _combatGameCanvas)
+  (AllBinaryEventObject.jinit_1 this (DestroyedEventHandler.jm_getInstance_0))
     (set-field! f_allBinaryGameCanvas this (NullGameCanvas.jm_getInstance_0))
     (set-field! f_allBinaryLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setAllBinaryGameCanvas_1 _combatGameCanvas)))
+        (send this jm_setAllBinaryGameCanvas_1 _combatGameCanvas))))
+(define (DestroyedEvent.jnew_1 _combatGameCanvas)
+  (define this (new DestroyedEvent% [jclass "DestroyedEvent"]))
+  (DestroyedEvent.jinit_1 this _combatGameCanvas)
   this)
 
 

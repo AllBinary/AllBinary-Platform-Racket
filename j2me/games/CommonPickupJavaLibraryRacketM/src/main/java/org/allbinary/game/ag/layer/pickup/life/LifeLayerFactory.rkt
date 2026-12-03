@@ -19,6 +19,7 @@
   "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt")
 (lazy-require ["./LifeLayer.rkt" (LifeLayer.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/layer/AllBinaryLayerFactoryInterface.rkt"))
 
 (define LifeLayerFactory%
   (class JObject%
@@ -29,8 +30,11 @@
         (jreturn (LifeLayer.jnew_0)))))))
 (define (LifeLayerFactory.jclassValue) LifeLayerFactory%)
 
+(define (LifeLayerFactory.jinit_0 this)
+  (void))
 (define (LifeLayerFactory.jnew_0)
   (define this (new LifeLayerFactory% [jclass "LifeLayerFactory"]))
+  (LifeLayerFactory.jinit_0 this)
   this)
 
 

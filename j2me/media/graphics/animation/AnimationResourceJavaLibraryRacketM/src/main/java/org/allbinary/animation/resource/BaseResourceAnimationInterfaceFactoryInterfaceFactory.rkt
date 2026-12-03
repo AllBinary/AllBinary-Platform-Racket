@@ -25,6 +25,7 @@
 (lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./FeatureResourceAnimationInterfaceFactoryInterface.rkt"))
 
 (define BaseResourceAnimationInterfaceFactoryInterfaceFactory%
   (class JObject%
@@ -129,8 +130,7 @@
         (jreturn (get-field f_initialized this)))))))
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
 
-(define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jnew_4 _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
-  (define this (new BaseResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "BaseResourceAnimationInterfaceFactoryInterfaceFactory"]))
+(define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -143,7 +143,10 @@
         (set-field! f_hashtable this _hashtable)
         (set-field! f_rectangleHashtable this _rectangleHashtable)
         (set-field! f_rectangleArrayOfArraysHashtable this _rectangleArrayHashtable)
-        (set-field! f_name this _name)))
+        (set-field! f_name this _name))))
+(define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jnew_4 _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
+  (define this (new BaseResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "BaseResourceAnimationInterfaceFactoryInterfaceFactory"]))
+  (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
   this)
 
 

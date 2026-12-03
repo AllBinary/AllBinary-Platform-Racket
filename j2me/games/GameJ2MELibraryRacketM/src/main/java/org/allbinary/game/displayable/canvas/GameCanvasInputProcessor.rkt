@@ -28,6 +28,7 @@
 (lazy-require ["../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/InputProcessor.rkt"))
 
 (define GameCanvasInputProcessor%
   (class InputProcessor%
@@ -77,8 +78,8 @@
                 (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)))))))))))
 (define (GameCanvasInputProcessor.jclassValue) GameCanvasInputProcessor%)
 
-(define (GameCanvasInputProcessor.jnew_1 _allBinaryGameCanvas)
-  (define this (new GameCanvasInputProcessor% [jclass "GameCanvasInputProcessor"]))
+(define (GameCanvasInputProcessor.jinit_1 this _allBinaryGameCanvas)
+  (InputProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
@@ -91,7 +92,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas)
-        (send (get-field f_inputToGameKeyMapping this) jm_init_1 (get-field f_allBinaryGameCanvas this))))
+        (send (get-field f_inputToGameKeyMapping this) jm_init_1 (get-field f_allBinaryGameCanvas this)))))
+(define (GameCanvasInputProcessor.jnew_1 _allBinaryGameCanvas)
+  (define this (new GameCanvasInputProcessor% [jclass "GameCanvasInputProcessor"]))
+  (GameCanvasInputProcessor.jinit_1 this _allBinaryGameCanvas)
   this)
 
 

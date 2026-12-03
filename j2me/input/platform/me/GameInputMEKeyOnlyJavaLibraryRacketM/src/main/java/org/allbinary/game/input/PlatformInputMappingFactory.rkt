@@ -45,10 +45,13 @@
   PlatformInputMappingFactory.jcell_instance)
 (define (PlatformInputMappingFactory.jsetstatic_instance value) (set! PlatformInputMappingFactory.jcell_instance value))
 
-(define (PlatformInputMappingFactory.jnew_0)
-  (define this (new PlatformInputMappingFactory% [jclass "PlatformInputMappingFactory"]))
+(define (PlatformInputMappingFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_inputToGameKeyMapping this (PersistentInputMapping.jm_getNullInstance_0))
+  (void))
+(define (PlatformInputMappingFactory.jnew_0)
+  (define this (new PlatformInputMappingFactory% [jclass "PlatformInputMappingFactory"]))
+  (PlatformInputMappingFactory.jinit_0 this)
   this)
 
 (define (PlatformInputMappingFactory.jm_getInstance_0)

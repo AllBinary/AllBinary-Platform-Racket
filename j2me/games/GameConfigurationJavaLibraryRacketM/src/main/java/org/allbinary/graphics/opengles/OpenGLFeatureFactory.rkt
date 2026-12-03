@@ -52,8 +52,7 @@
   OpenGLFeatureFactory.jcell_instance)
 (define (OpenGLFeatureFactory.jsetstatic_instance value) (set! OpenGLFeatureFactory.jcell_instance value))
 
-(define (OpenGLFeatureFactory.jnew_0)
-  (define this (new OpenGLFeatureFactory% [jclass "OpenGLFeatureFactory"]))
+(define (OpenGLFeatureFactory.jinit_0 this)
     (set-field! f_OPENGL_OPTIONS this (OpenGLFeature.jnew_1 "OpenGL Options"))
     (set-field! f_OPENGL this (OpenGLFeature.jnew_1 "OpenGL"))
     (set-field! f_OPENGL_SURFACE_VIEW this (OpenGLFeature.jnew_1 "GLSurfaceView"))
@@ -77,7 +76,10 @@
     (set-field! f_OPENGL_SIMPLE_TEXTURE_PROCESSOR this (OpenGLFeature.jnew_1 "Simple Texture Processor"))
     (set-field! f_OPENGL_COMPLEX_TEXTURE_PROCESSOR this (OpenGLFeature.jnew_1 "Complex Texture Processor"))
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (OpenGLFeatureFactory.jnew_0)
+  (define this (new OpenGLFeatureFactory% [jclass "OpenGLFeatureFactory"]))
+  (OpenGLFeatureFactory.jinit_0 this)
   this)
 
 (define (OpenGLFeatureFactory.jm_getInstance_0)

@@ -18,14 +18,18 @@
   "../../../allbinary_java.rkt"
   "./IndexedAnimationInterfaceCompositeInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimationInterfaceCompositeInterface.rkt"))
 
 (define SequentialAnimationInterfaceCompositeInterface%
   (class JObject%
     (super-new)))
 (define (SequentialAnimationInterfaceCompositeInterface.jclassValue) SequentialAnimationInterfaceCompositeInterface%)
 
+(define (SequentialAnimationInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (SequentialAnimationInterfaceCompositeInterface.jnew_0)
   (define this (new SequentialAnimationInterfaceCompositeInterface% [jclass "SequentialAnimationInterfaceCompositeInterface"]))
+  (SequentialAnimationInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

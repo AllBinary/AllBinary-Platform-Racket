@@ -19,6 +19,7 @@
   "./GameCommandCanvas.rkt")
 (lazy-require ["../../../../../org/allbinary/game/paint/ColorFillPaintableFactory.rkt" (ColorFillPaintableFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./GameCommandCanvas.rkt"))
 
 (define BasicPaintablesCanvas%
   (class GameCommandCanvas%
@@ -31,7 +32,7 @@
         (send (get-field f_colorFillPaintable this) jm_paint_1 _graphics)
         (send _graphics jm_setColor_1 (get-field f_foregroundColor this))
         (begin
-            (set! _index (JR.i32 (- (vector-length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (JR.className (vector-ref (get-field f_paintableArray this) _index)))
@@ -39,15 +40,18 @@
         (super jm_paint_1 _graphics))))))
 (define (BasicPaintablesCanvas.jclassValue) BasicPaintablesCanvas%)
 
-(define (BasicPaintablesCanvas.jnew_4 _cmdListener _name _allBinaryGameLayerManager _paintableArray)
-  (define this (new BasicPaintablesCanvas% [jclass "BasicPaintablesCanvas"]))
+(define (BasicPaintablesCanvas.jinit_4 this _cmdListener _name _allBinaryGameLayerManager _paintableArray)
+  (GameCommandCanvas.jinit_4 this _cmdListener _name (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
     
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_paintableArray this _paintableArray)
-        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f))))
+        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
+(define (BasicPaintablesCanvas.jnew_4 _cmdListener _name _allBinaryGameLayerManager _paintableArray)
+  (define this (new BasicPaintablesCanvas% [jclass "BasicPaintablesCanvas"]))
+  (BasicPaintablesCanvas.jinit_4 this _cmdListener _name _allBinaryGameLayerManager _paintableArray)
   this)
 
 

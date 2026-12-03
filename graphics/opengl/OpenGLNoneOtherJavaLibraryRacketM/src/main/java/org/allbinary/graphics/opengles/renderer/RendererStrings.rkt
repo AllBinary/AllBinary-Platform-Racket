@@ -34,13 +34,16 @@
   RendererStrings.jcell_instance)
 (define (RendererStrings.jsetstatic_instance value) (set! RendererStrings.jcell_instance value))
 
-(define (RendererStrings.jnew_0)
-  (define this (new RendererStrings% [jclass "RendererStrings"]))
+(define (RendererStrings.jinit_0 this)
     (set-field! f_ON_SURFACE_CREATED this "onSurfaceCreated")
     (set-field! f_ON_SURFACE_CHANGED this "onSurfaceChanged")
     (set-field! f_ON_DRAW_FRAME this "onDrawFrame")
     (set-field! f_ON_DRAW_FRAME_THREED this "onDrawFrameThreed")
     (set-field! f_ON_DRAW_FRAME_2D this "onDrawFrame2d")
+  (void))
+(define (RendererStrings.jnew_0)
+  (define this (new RendererStrings% [jclass "RendererStrings"]))
+  (RendererStrings.jinit_0 this)
   this)
 
 (define (RendererStrings.jm_getInstance_0)

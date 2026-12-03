@@ -32,8 +32,11 @@
   PostGameCommandFactory.jcell_instance)
 (define (PostGameCommandFactory.jsetstatic_instance value) (set! PostGameCommandFactory.jcell_instance value))
 
+(define (PostGameCommandFactory.jinit_0 this)
+  (void))
 (define (PostGameCommandFactory.jnew_0)
   (define this (new PostGameCommandFactory% [jclass "PostGameCommandFactory"]))
+  (PostGameCommandFactory.jinit_0 this)
   this)
 
 (define (PostGameCommandFactory.jm_getInstance_0)

@@ -34,15 +34,17 @@
   LogConfigTypeFactory.jcell_instance)
 (define (LogConfigTypeFactory.jsetstatic_instance value) (set! LogConfigTypeFactory.jcell_instance value))
 
-(define (LogConfigTypeFactory.jnew_0)
-  (define this (new LogConfigTypeFactory% [jclass "LogConfigTypeFactory"]))
+(define (LogConfigTypeFactory.jinit_0 this)
     (set-field! f_NO_DESCRIPTION this "No Description")
     (set-field! f_OS this (LogConfigType.jnew_2 "Operating System" (get-field f_NO_DESCRIPTION this)))
     (set-field! f_FACTORYERROR this (LogConfigType.jnew_2 "Factory Error" (get-field f_NO_DESCRIPTION this)))
     (let ()
       (let/ec jreturn
         (JR.className (LogConfigTypes.jstatic_LOGGING))
-        (JR.className (LogConfigTypes.jstatic_LOGGING))))
+        (JR.className (LogConfigTypes.jstatic_LOGGING)))))
+(define (LogConfigTypeFactory.jnew_0)
+  (define this (new LogConfigTypeFactory% [jclass "LogConfigTypeFactory"]))
+  (LogConfigTypeFactory.jinit_0 this)
   this)
 
 (define (LogConfigTypeFactory.jm_getInstance_0)

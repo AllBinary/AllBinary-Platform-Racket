@@ -22,6 +22,7 @@
 (lazy-require ["../../../../../org/allbinary/graphics/form/ScreenInfo.rkt" (ScreenInfo.jm_getInstance_0)])
 (lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
 (define LimitCommandsVisitor%
   (class Visitor%
@@ -39,13 +40,16 @@
             (jreturn (get-field f_FALSE _booleanFactory)))))))))
 (define (LimitCommandsVisitor.jclassValue) LimitCommandsVisitor%)
 
-(define (LimitCommandsVisitor.jnew_0)
-  (define this (new LimitCommandsVisitor% [jclass "LimitCommandsVisitor"]))
+(define (LimitCommandsVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
     
     (let ([_displayInfo JR.null])
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set-field! f_isNotSmallDisplay this (or (and (send _displayInfo jm_isPortrait_0) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (send _displayInfo jm_isPortrait_0)) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_HEIGHT (ScreenInfo.jm_getInstance_0))))))))
+        (set-field! f_isNotSmallDisplay this (or (and (send _displayInfo jm_isPortrait_0) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (send _displayInfo jm_isPortrait_0)) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_HEIGHT (ScreenInfo.jm_getInstance_0)))))))))
+(define (LimitCommandsVisitor.jnew_0)
+  (define this (new LimitCommandsVisitor% [jclass "LimitCommandsVisitor"]))
+  (LimitCommandsVisitor.jinit_0 this)
   this)
 
 

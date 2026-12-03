@@ -32,8 +32,11 @@
   PropertyInitUtil.jcell_instance)
 (define (PropertyInitUtil.jsetstatic_instance value) (set! PropertyInitUtil.jcell_instance value))
 
+(define (PropertyInitUtil.jinit_0 this)
+  (void))
 (define (PropertyInitUtil.jnew_0)
   (define this (new PropertyInitUtil% [jclass "PropertyInitUtil"]))
+  (PropertyInitUtil.jinit_0 this)
   this)
 
 (define (PropertyInitUtil.jm_getInstance_1 _value)

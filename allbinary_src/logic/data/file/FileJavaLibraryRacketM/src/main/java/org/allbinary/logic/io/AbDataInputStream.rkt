@@ -25,11 +25,14 @@
     (super-new)))
 (define (AbDataInputStream.jclassValue) AbDataInputStream%)
 
-(define (AbDataInputStream.jnew_1 _out)
-  (define this (new AbDataInputStream% [jclass "AbDataInputStream"]))
+(define (AbDataInputStream.jinit_1 this _out)
+  (JR.superInit this 'jsuper_1 _out)
     (let ()
       (let/ec jreturn
-        (JR.superInit this 'jsuper_1 _out)))
+        (void))))
+(define (AbDataInputStream.jnew_1 _out)
+  (define this (new AbDataInputStream% [jclass "AbDataInputStream"]))
+  (AbDataInputStream.jinit_1 this _out)
   this)
 
 

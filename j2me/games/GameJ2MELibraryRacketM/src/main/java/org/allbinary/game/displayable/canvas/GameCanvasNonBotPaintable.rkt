@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "../../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define GameCanvasNonBotPaintable%
   (class Paintable%
@@ -29,12 +30,15 @@
         (send (get-field f_gameCanvas this) jm_nonBotPaint_1 _graphics))))))
 (define (GameCanvasNonBotPaintable.jclassValue) GameCanvasNonBotPaintable%)
 
-(define (GameCanvasNonBotPaintable.jnew_1 _gameCanvas)
-  (define this (new GameCanvasNonBotPaintable% [jclass "GameCanvasNonBotPaintable"]))
+(define (GameCanvasNonBotPaintable.jinit_1 this _gameCanvas)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas)))
+        (set-field! f_gameCanvas this _gameCanvas))))
+(define (GameCanvasNonBotPaintable.jnew_1 _gameCanvas)
+  (define this (new GameCanvasNonBotPaintable% [jclass "GameCanvasNonBotPaintable"]))
+  (GameCanvasNonBotPaintable.jinit_1 this _gameCanvas)
   this)
 
 

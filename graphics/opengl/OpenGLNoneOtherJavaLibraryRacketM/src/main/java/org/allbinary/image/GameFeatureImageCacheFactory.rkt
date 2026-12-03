@@ -24,8 +24,11 @@
     (super-new)))
 (define (GameFeatureImageCacheFactory.jclassValue) GameFeatureImageCacheFactory%)
 
+(define (GameFeatureImageCacheFactory.jinit_0 this)
+  (void))
 (define (GameFeatureImageCacheFactory.jnew_0)
   (define this (new GameFeatureImageCacheFactory% [jclass "GameFeatureImageCacheFactory"]))
+  (GameFeatureImageCacheFactory.jinit_0 this)
   this)
 
 (define (GameFeatureImageCacheFactory.jm_getInstance_0)

@@ -18,17 +18,21 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define VirtualKeyboardEvent%
   (class AllBinaryEventObject%
     (super-new)))
 (define (VirtualKeyboardEvent.jclassValue) VirtualKeyboardEvent%)
 
-(define (VirtualKeyboardEvent.jnew_1 _anyType)
-  (define this (new VirtualKeyboardEvent% [jclass "VirtualKeyboardEvent"]))
+(define (VirtualKeyboardEvent.jinit_1 this _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (VirtualKeyboardEvent.jnew_1 _anyType)
+  (define this (new VirtualKeyboardEvent% [jclass "VirtualKeyboardEvent"]))
+  (VirtualKeyboardEvent.jinit_1 this _anyType)
   this)
 
 

@@ -20,6 +20,9 @@
   "../../../../org/allbinary/game/resource/RectangleResourceFactoryInterface.rkt"
   "./ResourceAnimationInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./ResourceAnimationInterfaceFactoryInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/resource/RectangleResourceFactoryInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/configuration/feature/GameFeatureControlledInterface.rkt"))
 
 (define FeatureResourceAnimationInterfaceFactoryInterface%
   (class JObject%
@@ -28,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "getHashtable")))))
 (define (FeatureResourceAnimationInterfaceFactoryInterface.jclassValue) FeatureResourceAnimationInterfaceFactoryInterface%)
 
+(define (FeatureResourceAnimationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (FeatureResourceAnimationInterfaceFactoryInterface.jnew_0)
   (define this (new FeatureResourceAnimationInterfaceFactoryInterface% [jclass "FeatureResourceAnimationInterfaceFactoryInterface"]))
+  (FeatureResourceAnimationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

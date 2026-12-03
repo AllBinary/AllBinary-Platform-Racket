@@ -19,6 +19,8 @@
   "../../../org/allbinary/direction/DirectionalInterface.rkt"
   "./IndexedAnimationInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./IndexedAnimationInterface.rkt"))
+(provide (all-from-out "../../../org/allbinary/direction/DirectionalInterface.rkt"))
 
 (define RotationAnimationInterface%
   (class JObject%
@@ -31,8 +33,11 @@
       (raise (JR.newException "AbstractMethodError" "previousRotation")))))
 (define (RotationAnimationInterface.jclassValue) RotationAnimationInterface%)
 
+(define (RotationAnimationInterface.jinit_0 this)
+  (void))
 (define (RotationAnimationInterface.jnew_0)
   (define this (new RotationAnimationInterface% [jclass "RotationAnimationInterface"]))
+  (RotationAnimationInterface.jinit_0 this)
   this)
 
 

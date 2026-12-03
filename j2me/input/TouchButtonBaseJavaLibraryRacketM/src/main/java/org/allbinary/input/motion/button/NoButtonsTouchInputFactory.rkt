@@ -30,8 +30,11 @@
   NoButtonsTouchInputFactory.jcell_instance)
 (define (NoButtonsTouchInputFactory.jsetstatic_instance value) (set! NoButtonsTouchInputFactory.jcell_instance value))
 
+(define (NoButtonsTouchInputFactory.jinit_0 this)
+  (void))
 (define (NoButtonsTouchInputFactory.jnew_0)
   (define this (new NoButtonsTouchInputFactory% [jclass "NoButtonsTouchInputFactory"]))
+  (NoButtonsTouchInputFactory.jinit_0 this)
   this)
 
 (define (NoButtonsTouchInputFactory.jm_getInstance_0)

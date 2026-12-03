@@ -47,8 +47,11 @@
   ScreenRelationalUtil.jcell_instance)
 (define (ScreenRelationalUtil.jsetstatic_instance value) (set! ScreenRelationalUtil.jcell_instance value))
 
+(define (ScreenRelationalUtil.jinit_0 this)
+  (void))
 (define (ScreenRelationalUtil.jnew_0)
   (define this (new ScreenRelationalUtil% [jclass "ScreenRelationalUtil"]))
+  (ScreenRelationalUtil.jinit_0 this)
   this)
 
 (define (ScreenRelationalUtil.jm_getInstance_0)

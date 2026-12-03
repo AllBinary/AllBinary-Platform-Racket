@@ -31,10 +31,12 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (TrueTypeFontUtilBase.jclassValue) TrueTypeFontUtilBase%)
 
+(define (TrueTypeFontUtilBase.jinit_1 this _scale)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TrueTypeFontUtilBase.jnew_1 _scale)
   (define this (new TrueTypeFontUtilBase% [jclass "TrueTypeFontUtilBase"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TrueTypeFontUtilBase.jinit_1 this _scale)
   this)
 
 

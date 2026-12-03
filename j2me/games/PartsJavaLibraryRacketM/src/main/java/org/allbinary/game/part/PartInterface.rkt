@@ -19,14 +19,19 @@
   "../../../../org/allbinary/animation/AnimationInterfaceCompositeInterface.rkt"
   "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceCompositeInterface.rkt"))
 
 (define PartInterface%
   (class JObject%
     (super-new)))
 (define (PartInterface.jclassValue) PartInterface%)
 
+(define (PartInterface.jinit_0 this)
+  (void))
 (define (PartInterface.jnew_0)
   (define this (new PartInterface% [jclass "PartInterface"]))
+  (PartInterface.jinit_0 this)
   this)
 
 

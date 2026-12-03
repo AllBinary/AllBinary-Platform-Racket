@@ -23,8 +23,11 @@
     (super-new)))
 (define (ScreenRepaintUtil.jclassValue) ScreenRepaintUtil%)
 
+(define (ScreenRepaintUtil.jinit_0 this)
+  (void))
 (define (ScreenRepaintUtil.jnew_0)
   (define this (new ScreenRepaintUtil% [jclass "ScreenRepaintUtil"]))
+  (ScreenRepaintUtil.jinit_0 this)
   this)
 
 (define (ScreenRepaintUtil.jm_repaint_1 _displayable)

@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
 ;Use 8hz16bitmono for most J2ME
 (define SelectSound%
@@ -31,11 +32,14 @@
   SelectSound.jcell_soundInterface)
 (define (SelectSound.jsetstatic_soundInterface value) (set! SelectSound.jcell_soundInterface value))
 
-(define (SelectSound.jnew_0)
-  (define this (new SelectSound% [jclass "SelectSound"]))
+(define (SelectSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/select.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (SelectSound.jnew_0)
+  (define this (new SelectSound% [jclass "SelectSound"]))
+  (SelectSound.jinit_0 this)
   this)
 
 (define (SelectSound.jm_getInstance_0)

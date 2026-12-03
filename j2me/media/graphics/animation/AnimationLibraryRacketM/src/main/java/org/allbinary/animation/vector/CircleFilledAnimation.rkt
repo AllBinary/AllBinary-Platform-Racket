@@ -19,6 +19,8 @@
   "../../../../org/allbinary/animation/Animation.rkt"
   "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/Animation.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/color/ColorCompositeInterface.rkt"))
 
 (define CircleFilledAnimation%
   (class Animation%
@@ -43,8 +45,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (CircleFilledAnimation.jclassValue) CircleFilledAnimation%)
 
-(define (CircleFilledAnimation.jnew_3 _width _height _basicColor)
-  (define this (new CircleFilledAnimation% [jclass "CircleFilledAnimation"]))
+(define (CircleFilledAnimation.jinit_3 this _width _height _basicColor)
+  (Animation.jinit_0 this)
     
     
     (let ()
@@ -52,7 +54,10 @@
         (void)
         (set-field! f_width this _width)
         (set-field! f_height this _height)
-        (send this jm_setBasicColorP_1 _basicColor)))
+        (send this jm_setBasicColorP_1 _basicColor))))
+(define (CircleFilledAnimation.jnew_3 _width _height _basicColor)
+  (define this (new CircleFilledAnimation% [jclass "CircleFilledAnimation"]))
+  (CircleFilledAnimation.jinit_3 this _width _height _basicColor)
   this)
 
 

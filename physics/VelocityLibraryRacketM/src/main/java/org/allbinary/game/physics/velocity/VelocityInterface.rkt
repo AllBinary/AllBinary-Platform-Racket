@@ -18,6 +18,7 @@
   "../../../../../allbinary_java.rkt"
   "./BasicVelocityInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicVelocityInterface.rkt"))
 
 (define VelocityInterface%
   (class JObject%
@@ -40,8 +41,11 @@
       (raise (JR.newException "AbstractMethodError" "setMaxReverseVelocity")))))
 (define (VelocityInterface.jclassValue) VelocityInterface%)
 
+(define (VelocityInterface.jinit_0 this)
+  (void))
 (define (VelocityInterface.jnew_0)
   (define this (new VelocityInterface% [jclass "VelocityInterface"]))
+  (VelocityInterface.jinit_0 this)
   this)
 
 

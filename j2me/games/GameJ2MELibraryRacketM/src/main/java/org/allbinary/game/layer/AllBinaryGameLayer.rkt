@@ -30,6 +30,9 @@
 (lazy-require ["./SWTBlackPaintable.rkt" (SWTBlackPaintable.jnew_0)])
 (lazy-require ["./GameLayerUtil.rkt" (GameLayerUtil.jm_isOnScreen_1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/AllBinaryLayer.rkt"))
+(provide (all-from-out "../../../../org/allbinary/view/event/ViewPositionEventListenerInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.rkt"))
 
 (define AllBinaryGameLayer%
   (class AllBinaryLayer%
@@ -99,8 +102,8 @@
         (send this jm_setHalfHeight_1 (arithmetic-shift _height (- (bitwise-and 1 31)))))))))
 (define (AllBinaryGameLayer.jclassValue) AllBinaryGameLayer%)
 
-(define (AllBinaryGameLayer.jnew_3 _name _layerInfo _viewPosition)
-  (define this (new AllBinaryGameLayer% [jclass "AllBinaryGameLayer"]))
+(define (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
+  (AllBinaryLayer.jinit_3 this _name _layerInfo _viewPosition)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     (set-field! f_RED this (get-field f_RED (BasicColorFactory.jm_getInstance_0)))
@@ -108,7 +111,10 @@
     (set-field! f_gameKeyEventList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (AllBinaryGameLayer.jnew_3 _name _layerInfo _viewPosition)
+  (define this (new AllBinaryGameLayer% [jclass "AllBinaryGameLayer"]))
+  (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
   this)
 
 (define (AllBinaryGameLayer.jm_createPaintable_0)

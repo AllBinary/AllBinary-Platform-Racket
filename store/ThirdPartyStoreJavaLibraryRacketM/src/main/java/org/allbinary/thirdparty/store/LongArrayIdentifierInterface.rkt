@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getLongArrayIdentifier")))))
 (define (LongArrayIdentifierInterface.jclassValue) LongArrayIdentifierInterface%)
 
+(define (LongArrayIdentifierInterface.jinit_0 this)
+  (void))
 (define (LongArrayIdentifierInterface.jnew_0)
   (define this (new LongArrayIdentifierInterface% [jclass "LongArrayIdentifierInterface"]))
+  (LongArrayIdentifierInterface.jinit_0 this)
   this)
 
 

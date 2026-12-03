@@ -10,6 +10,7 @@
   "../../../../java/nio/ShortBuffer.rkt"
   "./GL.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./GL.rkt"))
 
 (define GL11Ext%
   (class JObject%
@@ -150,8 +151,11 @@
   GL11Ext.jcell_GL_WEIGHT_ARRAY_TYPE_OES)
 (define (GL11Ext.jsetstatic_GL_WEIGHT_ARRAY_TYPE_OES value) (set! GL11Ext.jcell_GL_WEIGHT_ARRAY_TYPE_OES value))
 
+(define (GL11Ext.jinit_0 this)
+  (void))
 (define (GL11Ext.jnew_0)
   (define this (new GL11Ext% [jclass "GL11Ext"]))
+  (GL11Ext.jinit_0 this)
   this)
 
 

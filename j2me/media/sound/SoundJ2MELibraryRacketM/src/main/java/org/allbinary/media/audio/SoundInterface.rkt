@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "init")))))
 (define (SoundInterface.jclassValue) SoundInterface%)
 
+(define (SoundInterface.jinit_0 this)
+  (void))
 (define (SoundInterface.jnew_0)
   (define this (new SoundInterface% [jclass "SoundInterface"]))
+  (SoundInterface.jinit_0 this)
   this)
 
 

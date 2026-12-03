@@ -121,8 +121,7 @@
         (jreturn (get-field f_player this)))))))
 (define (PlayerComposite.jclassValue) PlayerComposite%)
 
-(define (PlayerComposite.jnew_2 _player _repeatTime)
-  (define this (new PlayerComposite% [jclass "PlayerComposite"]))
+(define (PlayerComposite.jinit_2 this _player _repeatTime)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
@@ -131,7 +130,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_player this _player)
-        (set-field! f_delay (get-field f_timeElapsedHelper this) _repeatTime)))
+        (set-field! f_delay (get-field f_timeElapsedHelper this) _repeatTime))))
+(define (PlayerComposite.jnew_2 _player _repeatTime)
+  (define this (new PlayerComposite% [jclass "PlayerComposite"]))
+  (PlayerComposite.jinit_2 this _player _repeatTime)
   this)
 
 

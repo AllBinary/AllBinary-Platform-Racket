@@ -30,8 +30,11 @@
   ScreenCaptureFactory.jcell_instance)
 (define (ScreenCaptureFactory.jsetstatic_instance value) (set! ScreenCaptureFactory.jcell_instance value))
 
+(define (ScreenCaptureFactory.jinit_0 this)
+  (void))
 (define (ScreenCaptureFactory.jnew_0)
   (define this (new ScreenCaptureFactory% [jclass "ScreenCaptureFactory"]))
+  (ScreenCaptureFactory.jinit_0 this)
   this)
 
 (define (ScreenCaptureFactory.jm_getInstance_0)

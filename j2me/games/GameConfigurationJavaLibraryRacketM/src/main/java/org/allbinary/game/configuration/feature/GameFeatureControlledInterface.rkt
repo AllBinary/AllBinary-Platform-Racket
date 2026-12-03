@@ -29,8 +29,11 @@
       (raise (JR.newException "AbstractMethodError" "isLoadingLevel")))))
 (define (GameFeatureControlledInterface.jclassValue) GameFeatureControlledInterface%)
 
+(define (GameFeatureControlledInterface.jinit_0 this)
+  (void))
 (define (GameFeatureControlledInterface.jnew_0)
   (define this (new GameFeatureControlledInterface% [jclass "GameFeatureControlledInterface"]))
+  (GameFeatureControlledInterface.jinit_0 this)
   this)
 
 

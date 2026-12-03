@@ -62,11 +62,14 @@
   TextNotificationUtil.jcell_instance)
 (define (TextNotificationUtil.jsetstatic_instance value) (set! TextNotificationUtil.jcell_instance value))
 
-(define (TextNotificationUtil.jnew_0)
-  (define this (new TextNotificationUtil% [jclass "TextNotificationUtil"]))
+(define (TextNotificationUtil.jinit_0 this)
     (set-field! f_TWO this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2))
     (set-field! f_FALSE this (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))
     (set-field! f_gameNotificationEventHandler this (GameNotificationEventHandler.jm_getInstance_0))
+  (void))
+(define (TextNotificationUtil.jnew_0)
+  (define this (new TextNotificationUtil% [jclass "TextNotificationUtil"]))
+  (TextNotificationUtil.jinit_0 this)
   this)
 
 (define (TextNotificationUtil.jm_getInstance_0)

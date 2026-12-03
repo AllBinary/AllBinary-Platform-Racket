@@ -25,6 +25,7 @@
 (lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["./AnimationFactoryInitializationVisitor.rkt" (AnimationFactoryInitializationVisitor.jnew_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/animation/AnimationInterfaceFactoryInterface.rkt"))
 
 (define BaseImageAnimationFactory%
   (class JObject%
@@ -79,8 +80,7 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BaseImageAnimationFactory.jclassValue) BaseImageAnimationFactory%)
 
-(define (BaseImageAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
-  (define this (new BaseImageAnimationFactory% [jclass "BaseImageAnimationFactory"]))
+(define (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
     
     
@@ -96,7 +96,10 @@
         (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
         (set-field! f_sequenceArray this _sequenceArray)
         (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) _dx)
-        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy)))
+        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy))))
+(define (BaseImageAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (define this (new BaseImageAnimationFactory% [jclass "BaseImageAnimationFactory"]))
+  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (BaseImageAnimationFactory.jm_createFactoryBase_5 _image _sequenceArray _width _height _animationBehaviorFactory)

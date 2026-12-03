@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "./CompositeSound.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
 ;Use 8hz16bitmono for most J2ME
 (define GameYouWinSound%
@@ -31,11 +32,14 @@
   GameYouWinSound.jcell_soundInterface)
 (define (GameYouWinSound.jsetstatic_soundInterface value) (set! GameYouWinSound.jcell_soundInterface value))
 
-(define (GameYouWinSound.jnew_0)
-  (define this (new GameYouWinSound% [jclass "GameYouWinSound"]))
+(define (GameYouWinSound.jinit_0 this)
+  (CompositeSound.jinit_1 this "resource:/wav/youwin.wav")
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (GameYouWinSound.jnew_0)
+  (define this (new GameYouWinSound% [jclass "GameYouWinSound"]))
+  (GameYouWinSound.jinit_0 this)
   this)
 
 (define (GameYouWinSound.jm_getInstance_0)

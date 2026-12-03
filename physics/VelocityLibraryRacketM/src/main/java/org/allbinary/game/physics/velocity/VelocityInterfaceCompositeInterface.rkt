@@ -25,8 +25,11 @@
       (raise (JR.newException "AbstractMethodError" "getVelocityProperties")))))
 (define (VelocityInterfaceCompositeInterface.jclassValue) VelocityInterfaceCompositeInterface%)
 
+(define (VelocityInterfaceCompositeInterface.jinit_0 this)
+  (void))
 (define (VelocityInterfaceCompositeInterface.jnew_0)
   (define this (new VelocityInterfaceCompositeInterface% [jclass "VelocityInterfaceCompositeInterface"]))
+  (VelocityInterfaceCompositeInterface.jinit_0 this)
   this)
 
 

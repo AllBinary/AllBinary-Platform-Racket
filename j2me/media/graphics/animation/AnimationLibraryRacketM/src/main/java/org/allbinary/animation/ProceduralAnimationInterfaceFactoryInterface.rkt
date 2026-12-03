@@ -18,6 +18,7 @@
   "../../../allbinary_java.rkt"
   "./BasicAnimationInterfaceFactoryInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "./BasicAnimationInterfaceFactoryInterface.rkt"))
 
 (define ProceduralAnimationInterfaceFactoryInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "getInstanceAnimation")))))
 (define (ProceduralAnimationInterfaceFactoryInterface.jclassValue) ProceduralAnimationInterfaceFactoryInterface%)
 
+(define (ProceduralAnimationInterfaceFactoryInterface.jinit_0 this)
+  (void))
 (define (ProceduralAnimationInterfaceFactoryInterface.jnew_0)
   (define this (new ProceduralAnimationInterfaceFactoryInterface% [jclass "ProceduralAnimationInterfaceFactoryInterface"]))
+  (ProceduralAnimationInterfaceFactoryInterface.jinit_0 this)
   this)
 
 

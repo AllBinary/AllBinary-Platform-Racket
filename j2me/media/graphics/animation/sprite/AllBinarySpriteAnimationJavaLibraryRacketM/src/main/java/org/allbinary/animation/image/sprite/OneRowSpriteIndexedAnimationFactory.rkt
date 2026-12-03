@@ -23,6 +23,7 @@
 (lazy-require ["./SpriteIndexedAnimation.rkt" (SpriteIndexedAnimation.jnew_4)])
 (lazy-require ["./AdjustedSpriteIndexedAnimation.rkt" (AdjustedSpriteIndexedAnimation.jnew_6)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/image/BaseImageAnimationFactory.rkt"))
 
 (define OneRowSpriteIndexedAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -44,17 +45,20 @@
         (set! _sprite (send (get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (send this jm_getImage_0) (get-field f_width (get-field f_animationFactoryInitializationVisitor this)) (get-field f_height (get-field f_animationFactoryInitializationVisitor this)) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
-            (jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (send this jm_getImage_0) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (send this jm_getImage_0) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))))
+            (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (OneRowSpriteIndexedAnimationFactory.jclassValue) OneRowSpriteIndexedAnimationFactory%)
 
-(define (OneRowSpriteIndexedAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
-  (define this (new OneRowSpriteIndexedAnimationFactory% [jclass "OneRowSpriteIndexedAnimationFactory"]))
+(define (OneRowSpriteIndexedAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (void)))
+        (void))))
+(define (OneRowSpriteIndexedAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (define this (new OneRowSpriteIndexedAnimationFactory% [jclass "OneRowSpriteIndexedAnimationFactory"]))
+  (OneRowSpriteIndexedAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (OneRowSpriteIndexedAnimationFactory.jm_createFactoryDX_3 _image _dx _animationBehaviorFactory)

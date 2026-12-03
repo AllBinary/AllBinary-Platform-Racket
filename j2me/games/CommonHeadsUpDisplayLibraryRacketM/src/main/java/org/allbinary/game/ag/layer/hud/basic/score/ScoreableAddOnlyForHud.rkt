@@ -18,6 +18,7 @@
   "../../../../../../../../allbinary_java.rkt"
   "../../../../../../../../org/allbinary/game/score/Scoreable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/game/score/Scoreable.rkt"))
 
 (define ScoreableAddOnlyForHud%
   (class Scoreable%
@@ -37,14 +38,17 @@
         (jreturn (get-field f_scoreHudWidget this)))))))
 (define (ScoreableAddOnlyForHud.jclassValue) ScoreableAddOnlyForHud%)
 
-(define (ScoreableAddOnlyForHud.jnew_1 _scoreVectorGraphic)
-  (define this (new ScoreableAddOnlyForHud% [jclass "ScoreableAddOnlyForHud"]))
+(define (ScoreableAddOnlyForHud.jinit_1 this _scoreVectorGraphic)
+  (Scoreable.jinit_1 this 0)
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_scoreHudWidget this _scoreVectorGraphic)
-        (send (send this jm_getScoreHudWidget_0) jm_set_1 0)))
+        (send (send this jm_getScoreHudWidget_0) jm_set_1 0))))
+(define (ScoreableAddOnlyForHud.jnew_1 _scoreVectorGraphic)
+  (define this (new ScoreableAddOnlyForHud% [jclass "ScoreableAddOnlyForHud"]))
+  (ScoreableAddOnlyForHud.jinit_1 this _scoreVectorGraphic)
   this)
 
 

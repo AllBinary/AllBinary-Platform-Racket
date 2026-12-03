@@ -25,8 +25,11 @@
     (super-new)))
 (define (DemoCanvasProgressUtil.jclassValue) DemoCanvasProgressUtil%)
 
+(define (DemoCanvasProgressUtil.jinit_0 this)
+  (void))
 (define (DemoCanvasProgressUtil.jnew_0)
   (define this (new DemoCanvasProgressUtil% [jclass "DemoCanvasProgressUtil"]))
+  (DemoCanvasProgressUtil.jinit_0 this)
   this)
 
 (define (DemoCanvasProgressUtil.jm_showProgress_1 _demoCanvas)

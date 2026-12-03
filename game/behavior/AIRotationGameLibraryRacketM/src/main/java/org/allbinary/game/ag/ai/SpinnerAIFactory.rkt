@@ -20,6 +20,7 @@
 (lazy-require ["../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_LEFT)])
 (lazy-require ["./SpinnerAI.rkt" (SpinnerAI.jnew_3)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.rkt"))
 
 (define SpinnerAIFactory%
   (class JObject%
@@ -27,12 +28,15 @@
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_direction JR.null])
       (let/ec jreturn
-        (set! _direction (vector (Canvas.jstatic_LEFT)))
+        (set! _direction (JR.typedArray #\I (vector (Canvas.jstatic_LEFT))))
         (jreturn (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)))))))
 (define (SpinnerAIFactory.jclassValue) SpinnerAIFactory%)
 
+(define (SpinnerAIFactory.jinit_0 this)
+  (void))
 (define (SpinnerAIFactory.jnew_0)
   (define this (new SpinnerAIFactory% [jclass "SpinnerAIFactory"]))
+  (SpinnerAIFactory.jinit_0 this)
   this)
 
 

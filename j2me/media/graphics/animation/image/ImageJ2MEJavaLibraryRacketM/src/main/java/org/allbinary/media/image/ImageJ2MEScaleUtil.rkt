@@ -25,9 +25,9 @@
     (define/public (jm_scaleArray_3 _images _width _height)
     (let ([_scaledImages JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _scaledImages (JR.newArray JR.null (vector-length _images)))
+        (set! _scaledImages (JR.newArray JR.null (JR.length _images)))
         (begin
-            (set! _index (vector-length _images))
+            (set! _index (JR.length _images))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (vector-set! _scaledImages _index (send this jm_scale_3 (vector-ref _images _index) _width _height))) (jloop)))))
@@ -37,12 +37,12 @@
       (let/ec jreturn
         (set! _sourceWidth (send _image jm_getWidth_0))
         (set! _sourceHeight (send _image jm_getHeight_0))
-        (set! _originalData (JR.newArray 0 (JR.i32 (* (send _image jm_getWidth_0) (send _image jm_getHeight_0)))))
+        (set! _originalData (JR.newTypedArray #\I 0 (JR.i32 (* (send _image jm_getWidth_0) (send _image jm_getHeight_0)))))
         (send _image jm_getRGB_7 _originalData 0 (send _image jm_getWidth_0) 0 0 (send _image jm_getWidth_0) (send _image jm_getHeight_0))
-        (set! _scaledData (JR.newArray 0 (JR.i32 (* _width _height))))
+        (set! _scaledData (JR.newTypedArray #\I 0 (JR.i32 (* _width _height))))
         (set! _heightRatioFactor (JR.idiv (JR.i32 (* 8 _sourceHeight)) _height))
         (set! _widthRatioFactor (JR.idiv (JR.i32 (* 8 _sourceWidth)) _width))
-        (set! _scaledIndex (JR.i32 (- (vector-length _scaledData) 1)))
+        (set! _scaledIndex (JR.i32 (- (JR.length _scaledData) 1)))
         (set! _dx 0)
         (set! _dy 0)
         (begin
@@ -66,10 +66,12 @@
   ImageJ2MEScaleUtil.jcell_instance)
 (define (ImageJ2MEScaleUtil.jsetstatic_instance value) (set! ImageJ2MEScaleUtil.jcell_instance value))
 
+(define (ImageJ2MEScaleUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (ImageJ2MEScaleUtil.jnew_0)
   (define this (new ImageJ2MEScaleUtil% [jclass "ImageJ2MEScaleUtil"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (ImageJ2MEScaleUtil.jinit_0 this)
   this)
 
 (define (ImageJ2MEScaleUtil.jm_getInstance_0)

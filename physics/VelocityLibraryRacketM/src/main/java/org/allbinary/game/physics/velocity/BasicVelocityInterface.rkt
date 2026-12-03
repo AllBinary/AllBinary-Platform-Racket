@@ -47,8 +47,11 @@
       (raise (JR.newException "AbstractMethodError" "addVelocityi")))))
 (define (BasicVelocityInterface.jclassValue) BasicVelocityInterface%)
 
+(define (BasicVelocityInterface.jinit_0 this)
+  (void))
 (define (BasicVelocityInterface.jnew_0)
   (define this (new BasicVelocityInterface% [jclass "BasicVelocityInterface"]))
+  (BasicVelocityInterface.jinit_0 this)
   this)
 
 

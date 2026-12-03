@@ -27,6 +27,8 @@
 (lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/ai/ArtificialIntelligence.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
 
 (define BasicAI%
   (class ArtificialIntelligence%
@@ -94,8 +96,8 @@
   BasicAI.jcell_ID)
 (define (BasicAI.jsetstatic_ID value) (set! BasicAI.jcell_ID value))
 
-(define (BasicAI.jnew_2 _ownerLayerInterface _gameInput)
-  (define this (new BasicAI% [jclass "BasicAI"]))
+(define (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
+  (ArtificialIntelligence.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
@@ -105,7 +107,10 @@
     (let ()
       (let/ec jreturn
         (set-field! f_ownerLayerInterface this _ownerLayerInterface)
-        (set-field! f_gameInput this _gameInput)))
+        (set-field! f_gameInput this _gameInput))))
+(define (BasicAI.jnew_2 _ownerLayerInterface _gameInput)
+  (define this (new BasicAI% [jclass "BasicAI"]))
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)
 
 

@@ -18,6 +18,7 @@
   "../../../../../../allbinary_java.rkt"
   "../../../../../../org/allbinary/graphics/paint/Paintable.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/graphics/paint/Paintable.rkt"))
 
 (define ProgressPaintable%
   (class Paintable%
@@ -29,12 +30,15 @@
         (send (get-field f_progressCanvas this) jm_paint2_1 _graphics))))))
 (define (ProgressPaintable.jclassValue) ProgressPaintable%)
 
-(define (ProgressPaintable.jnew_1 _progressCanvas)
-  (define this (new ProgressPaintable% [jclass "ProgressPaintable"]))
+(define (ProgressPaintable.jinit_1 this _progressCanvas)
+  (Paintable.jinit_0 this)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_progressCanvas this _progressCanvas)))
+        (set-field! f_progressCanvas this _progressCanvas))))
+(define (ProgressPaintable.jnew_1 _progressCanvas)
+  (define this (new ProgressPaintable% [jclass "ProgressPaintable"]))
+  (ProgressPaintable.jinit_1 this _progressCanvas)
   this)
 
 

@@ -19,6 +19,7 @@
   "./AnalogControllerVisitor.rkt")
 (lazy-require ["../../../../../org/allbinary/game/input/analog/AnalogLocationInputFactory.rkt" (AnalogLocationInputFactory.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "./AnalogControllerVisitor.rkt"))
 
 (define AllAnalogControllerVisitor%
   (class AnalogControllerVisitor%
@@ -37,8 +38,12 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (AllAnalogControllerVisitor.jclassValue) AllAnalogControllerVisitor%)
 
+(define (AllAnalogControllerVisitor.jinit_0 this)
+  (AnalogControllerVisitor.jinit_0 this)
+  (void))
 (define (AllAnalogControllerVisitor.jnew_0)
   (define this (new AllAnalogControllerVisitor% [jclass "AllAnalogControllerVisitor"]))
+  (AllAnalogControllerVisitor.jinit_0 this)
   this)
 
 

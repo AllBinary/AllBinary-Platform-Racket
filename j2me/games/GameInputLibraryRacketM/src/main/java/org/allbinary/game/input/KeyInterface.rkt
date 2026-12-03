@@ -31,8 +31,11 @@
       (raise (JR.newException "AbstractMethodError" "keyReleasedByDevice")))))
 (define (KeyInterface.jclassValue) KeyInterface%)
 
+(define (KeyInterface.jinit_0 this)
+  (void))
 (define (KeyInterface.jnew_0)
   (define this (new KeyInterface% [jclass "KeyInterface"]))
+  (KeyInterface.jinit_0 this)
   this)
 
 

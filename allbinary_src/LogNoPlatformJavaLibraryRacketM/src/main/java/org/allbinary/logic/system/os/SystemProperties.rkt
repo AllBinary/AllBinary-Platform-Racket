@@ -46,10 +46,12 @@
   SystemProperties.jcell_instance)
 (define (SystemProperties.jsetstatic_instance value) (set! SystemProperties.jcell_instance value))
 
+(define (SystemProperties.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (SystemProperties.jnew_0)
   (define this (new SystemProperties% [jclass "SystemProperties"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (SystemProperties.jinit_0 this)
   this)
 
 (define (SystemProperties.jm_getInstance_0)

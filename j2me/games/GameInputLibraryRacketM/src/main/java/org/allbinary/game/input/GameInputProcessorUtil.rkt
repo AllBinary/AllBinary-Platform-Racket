@@ -25,8 +25,11 @@
     (super-new)))
 (define (GameInputProcessorUtil.jclassValue) GameInputProcessorUtil%)
 
+(define (GameInputProcessorUtil.jinit_0 this)
+  (void))
 (define (GameInputProcessorUtil.jnew_0)
   (define this (new GameInputProcessorUtil% [jclass "GameInputProcessorUtil"]))
+  (GameInputProcessorUtil.jinit_0 this)
   this)
 
 (define (GameInputProcessorUtil.jm_init_1 _inputProcessorArray)

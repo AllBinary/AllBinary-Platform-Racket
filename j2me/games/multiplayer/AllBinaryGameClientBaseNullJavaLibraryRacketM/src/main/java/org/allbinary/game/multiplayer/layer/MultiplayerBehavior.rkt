@@ -40,10 +40,12 @@
   MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR)
 (define (MultiplayerBehavior.jsetstatic_NULL_MULTIPLAYER_BEHAVIOR value) (set! MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR value))
 
+(define (MultiplayerBehavior.jinit_1 this _username)
+    (let ()
+      (let/ec jreturn (void))))
 (define (MultiplayerBehavior.jnew_1 _username)
   (define this (new MultiplayerBehavior% [jclass "MultiplayerBehavior"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (MultiplayerBehavior.jinit_1 this _username)
   this)
 
 

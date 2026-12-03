@@ -94,8 +94,7 @@
         (jreturn (get-field f_list this)))))))
 (define (FeaturedResourceFactory.jclassValue) FeaturedResourceFactory%)
 
-(define (FeaturedResourceFactory.jnew_0)
-  (define this (new FeaturedResourceFactory% [jclass "FeaturedResourceFactory"]))
+(define (FeaturedResourceFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -109,7 +108,10 @@
     (set-field! f_IS_FEATURE this " isFeature: ")
     (set-field! f_GAME_FEATURE_CONTROLLED this "GameFeatureControlledInterface: ")
     (let ()
-      (let/ec jreturn (void)))
+      (let/ec jreturn (void))))
+(define (FeaturedResourceFactory.jnew_0)
+  (define this (new FeaturedResourceFactory% [jclass "FeaturedResourceFactory"]))
+  (FeaturedResourceFactory.jinit_0 this)
   this)
 
 

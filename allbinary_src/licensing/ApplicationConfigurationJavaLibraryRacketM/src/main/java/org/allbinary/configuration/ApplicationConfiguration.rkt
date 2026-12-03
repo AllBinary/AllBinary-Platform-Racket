@@ -153,8 +153,7 @@
   ApplicationConfiguration.jcell_instance)
 (define (ApplicationConfiguration.jsetstatic_instance value) (set! ApplicationConfiguration.jcell_instance value))
 
-(define (ApplicationConfiguration.jnew_0)
-  (define this (new ApplicationConfiguration% [jclass "ApplicationConfiguration"]))
+(define (ApplicationConfiguration.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_fullscreen this #t)
     (set-field! f_showTitleBar this #f)
@@ -169,7 +168,10 @@
                 (begin
                 (send this jm_read_0))
                 (begin
-                (send this jm_write_0))))))
+                (send this jm_write_0)))))))
+(define (ApplicationConfiguration.jnew_0)
+  (define this (new ApplicationConfiguration% [jclass "ApplicationConfiguration"]))
+  (ApplicationConfiguration.jinit_0 this)
   this)
 
 (define (ApplicationConfiguration.jm_getInstance_0)

@@ -19,6 +19,7 @@
   "../../../../../org/allbinary/game/ai/BasicAI.rkt")
 (lazy-require ["../../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_KEY_NUM1)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/ai/BasicAI.rkt"))
 
 (define SpinnerAI%
   (class BasicAI%
@@ -38,14 +39,17 @@
             (set-field! f_isEven this #t))))))))
 (define (SpinnerAI.jclassValue) SpinnerAI%)
 
-(define (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)
-  (define this (new SpinnerAI% [jclass "SpinnerAI"]))
+(define (SpinnerAI.jinit_3 this _direction _ownerLayerInterface _gameInput)
+  (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_direction this _direction)))
+        (set-field! f_direction this _direction))))
+(define (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)
+  (define this (new SpinnerAI% [jclass "SpinnerAI"]))
+  (SpinnerAI.jinit_3 this _direction _ownerLayerInterface _gameInput)
   this)
 
 

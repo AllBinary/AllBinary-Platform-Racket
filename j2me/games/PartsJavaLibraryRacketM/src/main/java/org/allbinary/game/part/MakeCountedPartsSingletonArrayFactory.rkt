@@ -36,7 +36,7 @@
         (set-field! f_list this (BasicArrayListD.jnew_0))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _partInterfaceArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _partInterfaceArray))
                 (let/ec jcontinue
             (send (get-field f_list this) jm_add_1 (vector-ref _partInterfaceArray _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -58,7 +58,7 @@
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_GET_INSTANCE _commonStrings))
         (set! _newPartInterfaceArray (JR.newArray JR.null (send (get-field f_list this) jm_size_0)))
-        (set! _newSize (vector-length _newPartInterfaceArray))
+        (set! _newSize (JR.length _newPartInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _newSize)
@@ -74,10 +74,13 @@
   MakeCountedPartsSingletonArrayFactory.jcell_instance)
 (define (MakeCountedPartsSingletonArrayFactory.jsetstatic_instance value) (set! MakeCountedPartsSingletonArrayFactory.jcell_instance value))
 
-(define (MakeCountedPartsSingletonArrayFactory.jnew_0)
-  (define this (new MakeCountedPartsSingletonArrayFactory% [jclass "MakeCountedPartsSingletonArrayFactory"]))
+(define (MakeCountedPartsSingletonArrayFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_list this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+  (void))
+(define (MakeCountedPartsSingletonArrayFactory.jnew_0)
+  (define this (new MakeCountedPartsSingletonArrayFactory% [jclass "MakeCountedPartsSingletonArrayFactory"]))
+  (MakeCountedPartsSingletonArrayFactory.jinit_0 this)
   this)
 
 (define (MakeCountedPartsSingletonArrayFactory.jm_getInstance_0)

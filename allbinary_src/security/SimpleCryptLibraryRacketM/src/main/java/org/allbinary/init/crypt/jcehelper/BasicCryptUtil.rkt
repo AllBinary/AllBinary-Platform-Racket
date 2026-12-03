@@ -56,11 +56,14 @@
   BasicCryptUtil.jcell_instance)
 (define (BasicCryptUtil.jsetstatic_instance value) (set! BasicCryptUtil.jcell_instance value))
 
-(define (BasicCryptUtil.jnew_0)
-  (define this (new BasicCryptUtil% [jclass "BasicCryptUtil"]))
+(define (BasicCryptUtil.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (set-field! f_XML_START this "<?xml")
+  (void))
+(define (BasicCryptUtil.jnew_0)
+  (define this (new BasicCryptUtil% [jclass "BasicCryptUtil"]))
+  (BasicCryptUtil.jinit_0 this)
   this)
 
 (define (BasicCryptUtil.jm_getInstance_0)

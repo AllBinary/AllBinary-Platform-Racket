@@ -23,6 +23,7 @@
 (lazy-require ["./ImageBaseRotationAnimation.rkt" (ImageBaseRotationAnimation.jnew_4)])
 (lazy-require ["./AdjustedImageBaseRotationAnimation.rkt" (AdjustedImageBaseRotationAnimation.jnew_6)])
 (provide (all-defined-out))
+(provide (all-from-out "./BaseImageAnimationFactory.rkt"))
 
 (define ImageRotationAnimationFactory%
   (class BaseImageAnimationFactory%
@@ -34,24 +35,27 @@
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
             (JR.className (get-field f_animationFactoryImageScaleUtil this))
-            (jreturn (AdjustedImageBaseRotationAnimation.jnew_6 (send this jm_getImage_0) (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedImageBaseRotationAnimation.jnew_6 (send this jm_getImage_0) (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
             (begin
-            (jreturn (ImageBaseRotationAnimation.jnew_4 (send this jm_getImage_0) (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+            (jreturn (ImageBaseRotationAnimation.jnew_4 (send this jm_getImage_0) (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.className (get-field f_animationBehaviorFactory this)))))))))
     (define/public (jm_getAngleIncrementP_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_angleIncrement this)))))))
 (define (ImageRotationAnimationFactory.jclassValue) ImageRotationAnimationFactory%)
 
-(define (ImageRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
-  (define this (new ImageRotationAnimationFactory% [jclass "ImageRotationAnimationFactory"]))
+(define (ImageRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_angleIncrement this _angleIncrement)
         (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) _dx)
-        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy)))
+        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy))))
+(define (ImageRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (define this (new ImageRotationAnimationFactory% [jclass "ImageRotationAnimationFactory"]))
+  (ImageRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   this)
 
 
