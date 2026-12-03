@@ -1,173 +1,172 @@
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local StdUtil = require("org.allbinary.logic.StdUtil")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Double.rkt"
+  "../../../java/lang/StringBuffer.rkt")
+(lazy-require ["../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./FixedPoint.rkt" (FixedPoint.jm_getInstance_0)])
+(lazy-require ["./PGUtil.rkt" (PGUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define PathParser%
+  (class JObject%
+    (super-new)))
+(define (PathParser.jclassValue) PathParser%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (PathParser.jinit_0 this)
+  (void))
+(define (PathParser.jnew_0)
+  (define this (new PathParser% [jclass "PathParser"]))
+  (PathParser.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (PathParser.jm_tokenize_1 _d)
+    (let ([_tokens JR.null][_sb JR.null][_c JR.null][_i JR.null][_res JR.null])
+      (let/ec jreturn
+        (set! _tokens (BasicArrayListD.jnew_0))
+        (set! _sb (StringBuffer.jnew_0))
+        (begin
+            (set! _i 0)
+            (let/ec jbreak (let jloop () (when (< _i (string-length _d))
+                (let/ec jcontinue
+            (set! _c (JR.charAt _d _i))
+            (if (or (or (or (or (= _c 32) (= _c (char->integer #\,))) (= _c 9)) (= _c 10)) (= _c 13))
+                (begin
+                (when (> (send _sb jm_length_0) 0)
+                    (begin
+                    (send _tokens jm_add_1 (send _sb jm_toString_0))
+                    (send _sb jm_setLength_1 0))))
+                (if (or (or (or (or (or (or (or (or (or (= _c (char->integer #\M)) (= _c (char->integer #\m))) (= _c (char->integer #\L))) (= _c (char->integer #\l))) (= _c (char->integer #\V))) (= _c (char->integer #\v))) (= _c (char->integer #\C))) (= _c (char->integer #\c))) (= _c (char->integer #\Z))) (= _c (char->integer #\z)))
+                (begin
+                (when (> (send _sb jm_length_0) 0)
+                    (begin
+                    (send _tokens jm_add_1 (send _sb jm_toString_0))
+                    (send _sb jm_setLength_1 0)))
+                (send _tokens jm_add_1 (JR.charString _c)))
+                (begin
+                (send _sb jm_append_1 _c)))))
+                (set! _i (JR.i32 (+ _i 1))) (jloop)))))
+        (when (> (send _sb jm_length_0) 0)
+            (begin
+            (send _tokens jm_add_1 (send _sb jm_toString_0))))
+        (set! _res (JR.newArray JR.null (send _tokens jm_size_0)))
+        (send _tokens jm_toArrayType_1 _res)
+        (jreturn _res))))
 
-local PathParser = {}
-PathParser.__index = PathParser
-PathParser.className = "PathParser"
+(define (PathParser.jm_parsePath_4 _d _outX _outY _maxPoints)
+    (let ([_tokens JR.null][_count JR.null][_fixedPoint JR.null][_curX JR.null][_curY JR.null][_startX JR.null][_startY JR.null][_idx JR.null][_tok JR.null][_cmd JR.null][_x1 JR.null][_y1 JR.null][_x2 JR.null][_y2 JR.null][_x3 JR.null][_y3 JR.null][_y JR.null][_x JR.null])
+      (let/ec jreturn
+        (set! _tokens (PathParser.jm_tokenize_1 _d))
+        (set! _count (JR.typedArray #\I (vector 0)))
+        (set! _fixedPoint (FixedPoint.jm_getInstance_0))
+        (set! _curX 0)
+        (set! _curY 0)
+        (set! _startX 0)
+        (set! _startY 0)
+        (set! _idx 0)
+        (let/ec jbreak (let jloop () (when (< _idx (JR.length _tokens))
+                (let/ec jcontinue
+            (set! _tok (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))
+            (set! _cmd (JR.charAt _tok 0))
+            (if (or (= _cmd (char->integer #\M)) (= _cmd (char->integer #\m)))
+                (begin
+                (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (when (= _cmd (char->integer #\m))
+                    (begin
+                    (set! _x (JR.i32 (+ _x _curX)))
+                    (set! _y (JR.i32 (+ _y _curY)))))
+                (set! _curX _x)
+                (set! _curY _y)
+                (set! _startX _x)
+                (set! _startY _y)
+                (vector-set! _outX (vector-ref _count 0) _curX)
+                (vector-set! _outY (vector-ref _count 0) _curY)
+                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (if (or (= _cmd (char->integer #\L)) (= _cmd (char->integer #\l)))
+                (begin
+                (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (when (= _cmd (char->integer #\l))
+                    (begin
+                    (set! _x (JR.i32 (+ _x _curX)))
+                    (set! _y (JR.i32 (+ _y _curY)))))
+                (set! _curX _x)
+                (set! _curY _y)
+                (vector-set! _outX (vector-ref _count 0) _curX)
+                (vector-set! _outY (vector-ref _count 0) _curY)
+                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (if (or (= _cmd (char->integer #\V)) (= _cmd (char->integer #\v)))
+                (begin
+                (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (when (= _cmd (char->integer #\v))
+                    (begin
+                    (set! _y (JR.i32 (+ _y _curY)))))
+                (set! _curY _y)
+                (vector-set! _outX (vector-ref _count 0) _curX)
+                (vector-set! _outY (vector-ref _count 0) _curY)
+                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                (if (or (= _cmd (char->integer #\C)) (= _cmd (char->integer #\c)))
+                (begin
+                (set! _x1 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y1 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x2 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y2 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _x3 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (set! _y3 (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                (when (= _cmd (char->integer #\c))
+                    (begin
+                    (set! _x1 (JR.i32 (+ _x1 _curX)))
+                    (set! _y1 (JR.i32 (+ _y1 _curY)))
+                    (set! _x2 (JR.i32 (+ _x2 _curX)))
+                    (set! _y2 (JR.i32 (+ _y2 _curY)))
+                    (set! _x3 (JR.i32 (+ _x3 _curX)))
+                    (set! _y3 (JR.i32 (+ _y3 _curY)))))
+                (send (PGUtil.jm_getInstance_0) jm_flattenCubicBezier_12 _curX _curY _x1 _y1 _x2 _y2 _x3 _y3 _outX _outY _count _maxPoints)
+                (set! _curX _x3)
+                (set! _curY _y3))
+                (when (or (= _cmd (char->integer #\Z)) (= _cmd (char->integer #\z)))
+                (begin
+                (set! _curX _startX)
+                (set! _curY _startY)
+                (vector-set! _outX (vector-ref _count 0) _curX)
+                (vector-set! _outY (vector-ref _count 0) _curY)
+                (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1)))))))))
+            (let/ec jbreak (let jloop () (when (and (< _idx (JR.length _tokens)) (not (PathParser.jm_isCommand_1 (vector-ref _tokens _idx))))
+                    (let/ec jcontinue
+                (if (or (or (or (= _cmd (char->integer #\M)) (= _cmd (char->integer #\m))) (= _cmd (char->integer #\L))) (= _cmd (char->integer #\l)))
+                    (begin
+                    (set! _x (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (when (or (= _cmd (char->integer #\m)) (= _cmd (char->integer #\l)))
+                        (begin
+                        (set! _x (JR.i32 (+ _x _curX)))
+                        (set! _y (JR.i32 (+ _y _curY)))))
+                    (set! _curX _x)
+                    (set! _curY _y)
+                    (vector-set! _outX (vector-ref _count 0) _curX)
+                    (vector-set! _outY (vector-ref _count 0) _curY)
+                    (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))
+                    (when (or (= _cmd (char->integer #\V)) (= _cmd (char->integer #\v)))
+                    (begin
+                    (set! _y (send _fixedPoint jm_toFixed_1 (Double.jm_parseDouble_1 (vector-ref _tokens (let ([jvalue _idx]) (set! _idx (JR.i32 (+ _idx 1))) jvalue)))))
+                    (when (= _cmd (char->integer #\v))
+                        (begin
+                        (set! _y (JR.i32 (+ _y _curY)))))
+                    (set! _curY _y)
+                    (vector-set! _outX (vector-ref _count 0) _curX)
+                    (vector-set! _outY (vector-ref _count 0) _curY)
+                    (vector-set! _count 0 (JR.i32 (+ (vector-ref _count 0) 1))))))) (jloop))))) (jloop))))
+        (jreturn (vector-ref _count 0)))))
 
-function PathParser.new()
-    local self = setmetatable({}, PathParser)
-    return self
-end
-
-
-function PathParser.tokenize(d)
-        local tokens = BasicArrayListD.new()
-        local sb = StringBuffer.new()
-        for i = 0, #d - 1 do
-            local c = string.sub(d, (i) + 1, (i) + 1)
-            if c == " " or c == "," or c == "\t" or c == "\n" or c == "\r" then
-                if sb:length() > 0 then
-                    tokens:add(tostring(sb))
-                    sb:setLength(0)
-                end
-            elseif c == "M" or c == "m" or c == "L" or c == "l" or c == "V" or c == "v" or c == "C" or c == "c" or c == "Z" or c == "z" then
-                if sb:length() > 0 then
-                    tokens:add(tostring(sb))
-                    sb:setLength(0)
-                end
-                tokens:add(tostring(c))
-            else
-                sb:append(c)
-            end
-        end
-        if sb:length() > 0 then
-            tokens:add(tostring(sb))
-        end
-        local res = java_new_array(nil, tokens:size())
-        tokens:toArrayType(res)
-        return res
-end
-
-
-function PathParser.parsePath(d, outX, outY, maxPoints)
-        local tokens = PathParser.tokenize(d)
-        local count = {0}
-        local fixedPoint = FixedPoint.getInstance()
-        local curX = 0
-        local curY = 0
-        local startX = 0
-        local startY = 0
-        local idx = 0
-        while idx < (tokens.n or #tokens) do
-            local tok = tokens[(function() local value = idx idx = value + 1 return value end)() + 1]
-            local cmd = string.sub(tok, (0) + 1, (0) + 1)
-            if cmd == "M" or cmd == "m" then
-                local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "m" then
-                    x = x + (curX)
-                    y = y + (curY)
-                end
-                curX = x
-                curY = y
-                startX = x
-                startY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "L" or cmd == "l" then
-                local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "l" then
-                    x = x + (curX)
-                    y = y + (curY)
-                end
-                curX = x
-                curY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "V" or cmd == "v" then
-                local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "v" then
-                    y = y + (curY)
-                end
-                curY = y
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            elseif cmd == "C" or cmd == "c" then
-                local x1 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y1 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local x2 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y2 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local x3 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                local y3 = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                if cmd == "c" then
-                    x1 = x1 + (curX)
-                    y1 = y1 + (curY)
-                    x2 = x2 + (curX)
-                    y2 = y2 + (curY)
-                    x3 = x3 + (curX)
-                    y3 = y3 + (curY)
-                end
-                PGUtil.getInstance():flattenCubicBezier(curX, curY, x1, y1, x2, y2, x3, y3, outX, outY, count, maxPoints)
-                curX = x3
-                curY = y3
-            elseif cmd == "Z" or cmd == "z" then
-                curX = startX
-                curY = startY
-                outX[count[1] + 1] = curX
-                outY[count[1] + 1] = curY
-                count[1] = count[1] + 1
-            end
-            while idx < (tokens.n or #tokens) and not PathParser.isCommand(tokens[idx + 1]) do
-                if cmd == "M" or cmd == "m" or cmd == "L" or cmd == "l" then
-                    local x = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    if cmd == "m" or cmd == "l" then
-                        x = x + (curX)
-                        y = y + (curY)
-                    end
-                    curX = x
-                    curY = y
-                    outX[count[1] + 1] = curX
-                    outY[count[1] + 1] = curY
-                    count[1] = count[1] + 1
-                elseif cmd == "V" or cmd == "v" then
-                    local y = fixedPoint:toFixed(tonumber(tokens[(function() local value = idx idx = value + 1 return value end)() + 1]))
-                    if cmd == "v" then
-                        y = y + (curY)
-                    end
-                    curY = y
-                    outX[count[1] + 1] = curX
-                    outY[count[1] + 1] = curY
-                    count[1] = count[1] + 1
-                end
-            end
-        end
-        return count[1]
-end
+(define (PathParser.jm_isCommand_1 _tok)
+    (let ([_c JR.null])
+      (let/ec jreturn
+        (set! _c (JR.charAt _tok 0))
+        (jreturn (>= (JR.indexOf "MmLlVvCcZz" _c) 0)))))
 
 
-function PathParser.isCommand(tok)
-        local c = string.sub(tok, (0) + 1, (0) + 1)
-        return ((string.find("MmLlVvCcZz", c, 1, true) or 0) - 1) >= 0
-end
-
-return PathParser
 

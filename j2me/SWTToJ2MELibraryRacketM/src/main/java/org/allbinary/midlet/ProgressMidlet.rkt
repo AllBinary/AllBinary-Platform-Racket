@@ -1,81 +1,64 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.midlet
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.midlet
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local Processor = require("org.allbinary.canvas.Processor")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local ClientInformationFactory = require("org.allbinary.logic.system.security.licensing.ClientInformationFactory")
-local PrimaryThreadPool = require("org.allbinary.thread.PrimaryThreadPool")
-local ThreadPool = require("org.allbinary.thread.ThreadPool")
-local AllBinaryMidlet = require("org.allbinary.midlet.AllBinaryMidlet")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../java/lang/Runnable.rkt"
+  "./AllBinaryMidlet.rkt")
+(lazy-require ["../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../org/allbinary/thread/PrimaryThreadPool.rkt" (PrimaryThreadPool.jm_getInstance_0)])
+(lazy-require ["./MidletExitProcessorFactory.rkt" (MidletExitProcessorFactory.jm_getInstance_0)])
+(lazy-require ["./ExitRunnable.rkt" (ExitRunnable.jnew_3)])
+(provide (all-defined-out))
+(provide (all-from-out "./AllBinaryMidlet.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;SWTForJ2ME
+(define ProgressMidlet%
+  (class AllBinaryMidlet%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_abeClientInformation JR.null])
+    (define/public (jm_preInit_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_exitProgress_1 _isProgress)
+    (let ([_processor JR.null][_primaryThreadPool JR.null][_runnable JR.null])
+      (let/ec jreturn
+        (set! _processor (send (MidletExitProcessorFactory.jm_getInstance_0) jm_getExitInstance_1 this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "exit" _e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e2)
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "exit" _e))])
+                (send _processor jm_process_0)))])
+            (set! _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))
+            (set! _runnable (ExitRunnable.jnew_3 this _processor _isProgress))
+            (send _primaryThreadPool jm_runTask_1 _runnable)))))))
+(define (ProgressMidlet.jclassValue) ProgressMidlet%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
---SWTForJ2ME
-local ProgressMidlet = {}
-ProgressMidlet.__index = ProgressMidlet
-ProgressMidlet.className = "ProgressMidlet"
-setmetatable(ProgressMidlet, {__index = AllBinaryMidlet})
-
-function ProgressMidlet:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.abeClientInformation = nil
-end
+(define (ProgressMidlet.jinit_1 this _clientInformationFactory)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    
+    (let ()
+      (let/ec jreturn
+        (send this jm_preInit_0)
+        (set-field! f_abeClientInformation this (send _clientInformationFactory jm_getInstance_0)))))
+(define (ProgressMidlet.jnew_1 _clientInformationFactory)
+  (define this (new ProgressMidlet% [jclass "ProgressMidlet"]))
+  (ProgressMidlet.jinit_1 this _clientInformationFactory)
+  this)
 
 
-function ProgressMidlet.new(clientInformationFactory)
-    local self = setmetatable(AllBinaryMidlet.new(), ProgressMidlet)
-    self:_init_fields()
-        self:preInit()
-        self.abeClientInformation = clientInformationFactory:getInstance()
-    return self
-end
-
-
-function ProgressMidlet:preInit()
-end
-
-
-function ProgressMidlet:exitProgress(isProgress)
-        local processor = MidletExitProcessorFactory.getInstance():getExitInstance(self)
-        local try_ok, try_error = pcall(function()
-            local primaryThreadPool = PrimaryThreadPool.getInstance()
-            local runnable = ExitRunnable.new(self, processor, isProgress)
-            primaryThreadPool:runTask(runnable)
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, "exit", e)
-            local try_ok, try_error = pcall(function()
-                processor:process()
-            end)
-            if not try_ok then
-                local e2 = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, "exit", e)
-            end
-        end
-end
-
-return ProgressMidlet
 

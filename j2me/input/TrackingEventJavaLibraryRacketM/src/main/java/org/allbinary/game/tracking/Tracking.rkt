@@ -26,10 +26,12 @@
       (let/ec jreturn (void))))))
 (define (Tracking.jclassValue) Tracking%)
 
+(define (Tracking.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (Tracking.jnew_0)
   (define this (new Tracking% [jclass "Tracking"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (Tracking.jinit_0 this)
   this)
 
 

@@ -1,53 +1,46 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.geological.resources
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeologicalGeographicMapCellPosition%
+  (class GeographicMapCellPosition%
+    (super-new)
+    (field [f_geologicalResource JR.null])
+    (define/public (jm_getGeologicalResource_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_geologicalResource this)))))))
+(define (GeologicalGeographicMapCellPosition.jclassValue) GeologicalGeographicMapCellPosition%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeologicalGeographicMapCellPosition = {}
-GeologicalGeographicMapCellPosition.__index = GeologicalGeographicMapCellPosition
-GeologicalGeographicMapCellPosition.className = "GeologicalGeographicMapCellPosition"
-setmetatable(GeologicalGeographicMapCellPosition, {__index = GeographicMapCellPosition})
-
-function GeologicalGeographicMapCellPosition:_init_fields()
-    self.geologicalResource = nil
-end
-
-
-function GeologicalGeographicMapCellPosition.new(column, row, columns, rows, width, height, geologicalResource)
-    local self = setmetatable(GeographicMapCellPosition.new(column, row, columns, rows, width, height), GeologicalGeographicMapCellPosition)
-    self:_init_fields()
-        -- super(...) made self above
-        self.geologicalResource = geologicalResource
-    return self
-end
+(define (GeologicalGeographicMapCellPosition.jinit_7 this _column _row _columns _rows _width _height _geologicalResource)
+  (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_geologicalResource this _geologicalResource))))
+(define (GeologicalGeographicMapCellPosition.jnew_7 _column _row _columns _rows _width _height _geologicalResource)
+  (define this (new GeologicalGeographicMapCellPosition% [jclass "GeologicalGeographicMapCellPosition"]))
+  (GeologicalGeographicMapCellPosition.jinit_7 this _column _row _columns _rows _width _height _geologicalResource)
+  this)
 
 
-function GeologicalGeographicMapCellPosition:getGeologicalResource()
-        return self.geologicalResource
-end
-
-return GeologicalGeographicMapCellPosition
 

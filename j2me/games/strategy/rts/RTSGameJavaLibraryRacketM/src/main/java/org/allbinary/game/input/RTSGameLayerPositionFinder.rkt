@@ -1,55 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./LayerPositionFinderInterface.rkt")
+(lazy-require ["../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.rkt" (DropCellPositionHistory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./LayerPositionFinderInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RTSGameLayerPositionFinder%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition)))))))
+(define (RTSGameLayerPositionFinder.jclassValue) RTSGameLayerPositionFinder%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define RTSGameLayerPositionFinder.jcell_instance 'jnone)
+(define (RTSGameLayerPositionFinder.jstatic_instance)
+  (when (eq? RTSGameLayerPositionFinder.jcell_instance 'jnone) (set! RTSGameLayerPositionFinder.jcell_instance (RTSGameLayerPositionFinder.jnew_0)))
+  RTSGameLayerPositionFinder.jcell_instance)
+(define (RTSGameLayerPositionFinder.jsetstatic_instance value) (set! RTSGameLayerPositionFinder.jcell_instance value))
 
-local RTSGameLayerPositionFinder = {}
-RTSGameLayerPositionFinder.__index = RTSGameLayerPositionFinder
-RTSGameLayerPositionFinder.className = "RTSGameLayerPositionFinder"
+(define (RTSGameLayerPositionFinder.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (RTSGameLayerPositionFinder.jnew_0)
+  (define this (new RTSGameLayerPositionFinder% [jclass "RTSGameLayerPositionFinder"]))
+  (RTSGameLayerPositionFinder.jinit_0 this)
+  this)
+
+(define (RTSGameLayerPositionFinder.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RTSGameLayerPositionFinder.jstatic_instance)))))
 
 
-function RTSGameLayerPositionFinder.getInstance()
-        return RTSGameLayerPositionFinder.instance
-end
-
-
-function RTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, RTSGameLayerPositionFinder)
-    return self
-end
-
-
-function RTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        return DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-end
-
-RTSGameLayerPositionFinder.instance = RTSGameLayerPositionFinder.new()
-
-return RTSGameLayerPositionFinder
 

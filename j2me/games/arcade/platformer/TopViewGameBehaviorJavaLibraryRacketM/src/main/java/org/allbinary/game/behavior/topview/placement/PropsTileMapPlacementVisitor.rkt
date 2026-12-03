@@ -1,135 +1,151 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.behavior.topview.placement
 
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local TileLayer = require("org.mapeditor.core.TileLayer")
-local TiledMap = require("org.mapeditor.core.TiledMap")
-local TileMapPlacementVisitor = require("org.allbinary.game.behavior.topview.placement.TileMapPlacementVisitor")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./TileMapPlacementVisitor.rkt")
+(lazy-require ["../../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TileMapPlacementVisitor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PropsTileMapPlacementVisitor%
+  (class TileMapPlacementVisitor%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_randomFactory JR.null])
+    (define/override (jm_visit_2 _lastMap _mapData)
+    (let ([_layerIndex JR.null][_tileLayer JR.null][_mapArray JR.null][_size JR.null][_size2 JR.null][_randomInt JR.null][_index2 JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _layerIndex 0)
+        (set! _tileLayer (send _lastMap jm_getLayer_1 _layerIndex))
+        (set! _mapArray (send _tileLayer jm_getMapArray_0))
+        (set! _size (JR.length _mapData))
+        (set! _size2 (JR.length (vector-ref _mapData 0)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (begin
+                (set! _index2 0)
+                (let/ec jbreak (let jloop () (when (< _index2 _size2)
+                    (let/ec jcontinue
+                (if (eq? (vector-ref (vector-ref _mapArray _index) _index2) 14)
+                    (begin
+                    (void))
+                    (begin
+                    (send this jm_visit2_4 _mapArray _mapData _index _index2)))
+                (when (= (remainder _index 7) 0)
+                    (begin
+                    (if (eq? (vector-ref (vector-ref _mapArray _index) _index2) 19)
+                        (begin
+                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
+                        (if (= _randomInt 0)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 1))
+                            (if (= _randomInt 1)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 81))
+                            (when (= _randomInt 2)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 97))))))
+                        (when (eq? (vector-ref (vector-ref _mapArray _index) _index2) 17)
+                        (begin
+                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 3))
+                        (if (= _randomInt 0)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 17))
+                            (if (= _randomInt 1)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 81))
+                            (when (= _randomInt 2)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 97))))))))))
+                (when (= (remainder _index2 7) 0)
+                    (begin
+                    (when (eq? (vector-ref (vector-ref _mapArray _index) _index2) 34)
+                        (begin
+                        (set! _randomInt (send (get-field f_randomFactory this) jm_getAbsoluteNextIntAllowZero_1 4))
+                        (if (= _randomInt 0)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 33))
+                            (if (= _randomInt 1)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 65))
+                            (if (= _randomInt 2)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 81))
+                            (when (= _randomInt 3)
+                            (begin
+                            (vector-set! (vector-ref _mapData _index) _index2 97)))))))))))
+                    (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/public (jm_visit2_4 _mapArray _mapData _index _index2)
+    (let ([_commonStrings JR.null][_countX JR.null][_countY JR.null][_index3 JR.null][_index6 JR.null][_index5 JR.null][_x JR.null][_y JR.null][_index4 JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _countX 0)
+        (set! _countY 0)
+        (set! _index3 (JR.i32 (- _index 1)))
+        (begin
+            (set! _index4 (JR.i32 (- _index2 1)))
+            (let/ec jbreak (let jloop () (when (> _index4 0)
+                (let/ec jcontinue
+            (set! _index3 (JR.i32 (- _index3 1)))
+            (when (or (< _index3 0) (< _index4 0))
+                (begin
+                (jreturn (void))))
+            (when (or (not (eq? (vector-ref (vector-ref _mapArray _index3) _index4) 14)) (not (eq? (vector-ref (vector-ref _mapData _index3) _index4) 0)))
+                (begin
+                (when (and (> _countX 10) (> _countY 10))
+                    (begin
+                    (begin
+                        (set! _index5 (JR.i32 (+ _index3 1)))
+                        (let/ec jbreak (let jloop () (when (< _index5 (JR.i32 (- _index 1)))
+                            (let/ec jcontinue
+                        (begin
+                            (set! _index6 (JR.i32 (+ _index4 1)))
+                            (let/ec jbreak (let jloop () (when (< _index6 (JR.i32 (- _index2 1)))
+                                (let/ec jcontinue
+                            (when (or (not (eq? (vector-ref (vector-ref _mapArray _index5) _index6) 14)) (not (eq? (vector-ref (vector-ref _mapData _index5) _index6) 0)))
+                                (begin
+                                (jreturn (void)))))
+                                (set! _index6 (JR.i32 (+ _index6 1))) (jloop))))))
+                            (set! _index5 (JR.i32 (+ _index5 1))) (jloop)))))
+                    (set! _x (JR.i32 (- _index (JR.idiv _countX 2))))
+                    (set! _y (JR.i32 (- _index2 (JR.idiv _countY 2))))
+                    (when (and (and (and (>= _x 0) (>= _y 0)) (< _x (JR.length _mapData))) (< _y (JR.length (vector-ref _mapData 0))))
+                        (begin
+                        (void)))))
+                (jreturn (void))))
+            (set! _countY (JR.i32 (+ _countY 1)))
+            (set! _countX (JR.i32 (+ _countX 1))))
+                (set! _index4 (JR.i32 (- _index4 1))) (jloop))))))))))
+(define (PropsTileMapPlacementVisitor.jclassValue) PropsTileMapPlacementVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PropsTileMapPlacementVisitor = {}
-PropsTileMapPlacementVisitor.__index = PropsTileMapPlacementVisitor
-PropsTileMapPlacementVisitor.className = "PropsTileMapPlacementVisitor"
-setmetatable(PropsTileMapPlacementVisitor, {__index = TileMapPlacementVisitor})
-
-function PropsTileMapPlacementVisitor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.randomFactory = MyRandomFactory.getInstance()
-end
-
-function PropsTileMapPlacementVisitor.new()
-    local self = setmetatable(TileMapPlacementVisitor.new(), PropsTileMapPlacementVisitor)
-    self:_init_fields()
-    return self
-end
+(define (PropsTileMapPlacementVisitor.jinit_0 this)
+  (TileMapPlacementVisitor.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_randomFactory this (MyRandomFactory.jm_getInstance_0))
+  (void))
+(define (PropsTileMapPlacementVisitor.jnew_0)
+  (define this (new PropsTileMapPlacementVisitor% [jclass "PropsTileMapPlacementVisitor"]))
+  (PropsTileMapPlacementVisitor.jinit_0 this)
+  this)
 
 
-function PropsTileMapPlacementVisitor:visit(lastMap, mapData)
-        local layerIndex = 0
-        local tileLayer = (lastMap:getLayer(layerIndex))
-        local mapArray = tileLayer:getMapArray()
-        local size = (mapData.n or #mapData)
-        local size2 = (mapData[1].n or #mapData[1])
-        for index = 0, size - 1 do
-            for index2 = 0, size2 - 1 do
-                if mapArray[index + 1][index2 + 1] == 14 then
-                else
-                    self:visit2(mapArray, mapData, index, index2)
-                end
-                if math.fmod(index, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 19 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 1
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    elseif mapArray[index + 1][index2 + 1] == 17 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(3)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 17
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-                if math.fmod(index2, 7) == 0 then
-                    if mapArray[index + 1][index2 + 1] == 34 then
-                        local randomInt = self.randomFactory:getAbsoluteNextIntAllowZero(4)
-                        if randomInt == 0 then
-                            mapData[index + 1][index2 + 1] = 33
-                        elseif randomInt == 1 then
-                            mapData[index + 1][index2 + 1] = 65
-                        elseif randomInt == 2 then
-                            mapData[index + 1][index2 + 1] = 81
-                        elseif randomInt == 3 then
-                            mapData[index + 1][index2 + 1] = 97
-                        end
-                    end
-                end
-            end
-        end
-end
-
-
-function PropsTileMapPlacementVisitor:visit2(mapArray, mapData, index, index2)
-        local commonStrings = CommonStrings.getInstance()
-        local countX = 0
-        local countY = 0
-        local index3 = index - 1
-        for index4 = index2 - 1, 0 + 1, -1 do
-            index3 = index3 - 1
-            if index3 < 0 or index4 < 0 then
-                return
-            end
-            if mapArray[index3 + 1][index4 + 1] ~= 14 or mapData[index3 + 1][index4 + 1] ~= 0 then
-                if countX > 10 and countY > 10 then
-                    for index5 = index3 + 1, index - 1 - 1 do
-                        for index6 = index4 + 1, index2 - 1 - 1 do
-                            if mapArray[index5 + 1][index6 + 1] ~= 14 or mapData[index5 + 1][index6 + 1] ~= 0 then
-                                return
-                            end
-                        end
-                    end
-                    local x = index - (java_idiv(countX, 2))
-                    local y = index2 - (java_idiv(countY, 2))
-                    if x >= 0 and y >= 0 and x < (mapData.n or #mapData) and y < (mapData[1].n or #mapData[1]) then
-                    end
-                end
-                return
-            end
-            countY = countY + 1
-            countX = countX + 1
-        end
-end
-
-return PropsTileMapPlacementVisitor
 

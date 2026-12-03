@@ -1,109 +1,114 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListS.rkt" (BasicArrayListS.jnew_1)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CellPositionsUtil%
+  (class JObject%
+    (super-new)
+    (field [f_reusableSingleThreadedSurroundingList JR.null])
+    (field [f_surroundArray JR.null])
+    (define/public (jm_getAll_5 _geographicMapInterface _topRightGeographicMapCellPosition _columns _rows _reusableList)
+    (let ([_geographicMapCellPositionFactory JR.null][_lastColumn JR.null][_lastRow JR.null][_geographicMapCellPosition JR.null][_columnIndex JR.null][_rowIndex JR.null])
+      (let/ec jreturn
+        (send _reusableList jm_clear_0)
+        (set! _geographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _lastColumn (JR.i32 (+ (send _topRightGeographicMapCellPosition jm_getColumn_0) _columns)))
+        (set! _lastRow (JR.i32 (+ (send _topRightGeographicMapCellPosition jm_getRow_0) _rows)))
+        (when (or (and (> _columns 1) (> _lastColumn (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)))) (and (> _rows 1) (> _lastRow (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)))))
+            (begin
+            (jreturn _reusableList)))
+        (begin
+            (set! _rowIndex 0)
+            (let/ec jbreak (let jloop () (when (< _rowIndex _rows)
+                (let/ec jcontinue
+            (begin
+                (set! _columnIndex 0)
+                (let/ec jbreak (let jloop () (when (< _columnIndex _columns)
+                    (let/ec jcontinue
+                (set! _geographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 (JR.i32 (+ (send _topRightGeographicMapCellPosition jm_getColumn_0) _columnIndex)) (JR.i32 (+ (send _topRightGeographicMapCellPosition jm_getRow_0) _rowIndex))))
+                (send _reusableList jm_add_1 _geographicMapCellPosition))
+                    (set! _columnIndex (JR.i32 (+ _columnIndex 1))) (jloop))))))
+                (set! _rowIndex (JR.i32 (+ _rowIndex 1))) (jloop)))))
+        (jreturn _reusableList))))
+    (define/public (jm_getAllSurrounding_3 _geographicMapInterface _occupyList _reusableList)
+    (let ([_layerGeographicMapCellPosition JR.null][_surroundingGeographicMapCellPositionList JR.null][_geographicMapCellPosition JR.null][_index2 JR.null][_index JR.null])
+      (let/ec jreturn
+        (send _reusableList jm_clear_0)
+        (begin
+            (set! _index (JR.i32 (- (send _occupyList jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _layerGeographicMapCellPosition (send _occupyList jm_get_1 _index))
+            (set! _surroundingGeographicMapCellPositionList (send this jm_getAllSurroundingAt_3 _geographicMapInterface _layerGeographicMapCellPosition (get-field f_reusableSingleThreadedSurroundingList this)))
+            (begin
+                (set! _index2 (JR.i32 (- (send _surroundingGeographicMapCellPositionList jm_size_0) 1)))
+                (let/ec jbreak (let jloop () (when (>= _index2 0)
+                    (let/ec jcontinue
+                (set! _geographicMapCellPosition (send _surroundingGeographicMapCellPositionList jm_get_1 _index2))
+                (when (and (not (send _reusableList jm_contains_1 _geographicMapCellPosition)) (not (send _occupyList jm_contains_1 _geographicMapCellPosition)))
+                    (begin
+                    (send _reusableList jm_add_1 _geographicMapCellPosition))))
+                    (set! _index2 (JR.i32 (- _index2 1))) (jloop))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (jreturn _reusableList))))
+    (define/public (jm_getAllSurroundingAt_3 _geographicMapInterface _layerGeographicMapCellPosition _reusableSurroundingList)
+    (let ([_geographicMapCellPositionFactory JR.null][_tiledLayer JR.null][_row JR.null][_column JR.null][_geographicMapCellPosition JR.null][_index JR.null])
+      (let/ec jreturn
+        (send _reusableSurroundingList jm_clear_0)
+        (set! _geographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _row 0)
+        (set! _column 0)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index 8)
+                (let/ec jcontinue
+            (set! _column (JR.i32 (+ (send _layerGeographicMapCellPosition jm_getColumn_0) (vector-ref (vector-ref (get-field f_surroundArray this) _index) 0))))
+            (set! _row (JR.i32 (+ (send _layerGeographicMapCellPosition jm_getRow_0) (vector-ref (vector-ref (get-field f_surroundArray this) _index) 1))))
+            (when (send _tiledLayer jm_isOnTileLayer_2 _column _row)
+                (begin
+                (set! _geographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 _column _row))
+                (send _reusableSurroundingList jm_add_1 _geographicMapCellPosition))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn _reusableSurroundingList))))))
+(define (CellPositionsUtil.jclassValue) CellPositionsUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define CellPositionsUtil.jcell_instance 'jnone)
+(define (CellPositionsUtil.jstatic_instance)
+  (when (eq? CellPositionsUtil.jcell_instance 'jnone) (set! CellPositionsUtil.jcell_instance (CellPositionsUtil.jnew_0)))
+  CellPositionsUtil.jcell_instance)
+(define (CellPositionsUtil.jsetstatic_instance value) (set! CellPositionsUtil.jcell_instance value))
 
-local CellPositionsUtil = {}
-CellPositionsUtil.__index = CellPositionsUtil
-CellPositionsUtil.className = "CellPositionsUtil"
+(define (CellPositionsUtil.jinit_0 this)
+    (set-field! f_reusableSingleThreadedSurroundingList this (BasicArrayListS.jnew_1 8))
+    (set-field! f_surroundArray this (vector (JR.typedArray #\I (vector (JR.i32 (- 1)) (JR.i32 (- 1)))) (JR.typedArray #\I (vector 0 (JR.i32 (- 1)))) (JR.typedArray #\I (vector 1 (JR.i32 (- 1)))) (JR.typedArray #\I (vector (JR.i32 (- 1)) 1)) (JR.typedArray #\I (vector 0 1)) (JR.typedArray #\I (vector 1 1)) (JR.typedArray #\I (vector 1 0)) (JR.typedArray #\I (vector (JR.i32 (- 1)) 0))))
+  (void))
+(define (CellPositionsUtil.jnew_0)
+  (define this (new CellPositionsUtil% [jclass "CellPositionsUtil"]))
+  (CellPositionsUtil.jinit_0 this)
+  this)
 
-function CellPositionsUtil:_init_fields()
-    self.reusableSingleThreadedSurroundingList = BasicArrayListS.new(8)
-    self.surroundArray = {{-1, -1}, {0, -1}, {1, -1}, {-1, 1}, {0, 1}, {1, 1}, {1, 0}, {-1, 0}}
-end
-
-function CellPositionsUtil.new()
-    local self = setmetatable({}, CellPositionsUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function CellPositionsUtil.getInstance()
-        return CellPositionsUtil.instance
-end
+(define (CellPositionsUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (CellPositionsUtil.jstatic_instance)))))
 
 
--- throws Exception
-function CellPositionsUtil:getAll(geographicMapInterface, topRightGeographicMapCellPosition, columns, rows, reusableList)
-        reusableList:clear()
-        local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local lastColumn = topRightGeographicMapCellPosition:getColumn() + columns
-        local lastRow = topRightGeographicMapCellPosition:getRow() + rows
-        if (columns > 1 and lastColumn > geographicMapInterface:getAllBinaryTiledLayer():getColumns()) or (rows > 1 and lastRow > geographicMapInterface:getAllBinaryTiledLayer():getRows()) then
-            return reusableList
-        end
-        for rowIndex = 0, rows - 1 do
-            for columnIndex = 0, columns - 1 do
-                local geographicMapCellPosition = geographicMapCellPositionFactory:getAt(topRightGeographicMapCellPosition:getColumn() + columnIndex, topRightGeographicMapCellPosition:getRow() + rowIndex)
-                reusableList:add(geographicMapCellPosition)
-            end
-        end
-        return reusableList
-end
-
-
--- throws Exception
-function CellPositionsUtil:getAllSurrounding(geographicMapInterface, occupyList, reusableList)
-        reusableList:clear()
-        for index = occupyList:size() - 1, 0, -1 do
-            local layerGeographicMapCellPosition = occupyList:get(index)
-            local surroundingGeographicMapCellPositionList = self:getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, self.reusableSingleThreadedSurroundingList)
-            for index2 = surroundingGeographicMapCellPositionList:size() - 1, 0, -1 do
-                local geographicMapCellPosition = surroundingGeographicMapCellPositionList:get(index2)
-                if not reusableList:contains(geographicMapCellPosition) and not occupyList:contains(geographicMapCellPosition) then
-                    reusableList:add(geographicMapCellPosition)
-                end
-            end
-        end
-        return reusableList
-end
-
-
--- throws Exception
-function CellPositionsUtil:getAllSurroundingAt(geographicMapInterface, layerGeographicMapCellPosition, reusableSurroundingList)
-        reusableSurroundingList:clear()
-        local geographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local row = 0
-        local column = 0
-        for index = 0, 8 - 1 do
-            column = layerGeographicMapCellPosition:getColumn() + self.surroundArray[index + 1][1]
-            row = layerGeographicMapCellPosition:getRow() + self.surroundArray[index + 1][2]
-            if tiledLayer:isOnTileLayer(column, row) then
-                local geographicMapCellPosition = geographicMapCellPositionFactory:getAt(column, row)
-                reusableSurroundingList:add(geographicMapCellPosition)
-            end
-        end
-        return reusableSurroundingList
-end
-
-CellPositionsUtil.instance = CellPositionsUtil.new()
-
-return CellPositionsUtil
 

@@ -1,76 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack.drop
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackAdjacentDropLayerFactory%
+  (class JObject%
+    (super-new)
+    (field [f_list JR.null])
+    (field [f_basicArrayListUtil JR.null])
+    (define/public (jm_clear_0)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_clear_0))))
+    (define/public (jm_getSize_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_list this) jm_size_0)))))
+    (define/public (jm_getRandomInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_basicArrayListUtil this) jm_getRandom_1 (get-field f_list this))))))
+    (define/public (jm_add_1 _layerInterfaceFactoryInterface)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
+(define (RaceTrackAdjacentDropLayerFactory.jclassValue) RaceTrackAdjacentDropLayerFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY 'jnone)
+(define (RaceTrackAdjacentDropLayerFactory.jstatic_DROP_LAYER_FACTORY)
+  (when (eq? RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY 'jnone) (set! RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY (RaceTrackAdjacentDropLayerFactory.jnew_0)))
+  RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY)
+(define (RaceTrackAdjacentDropLayerFactory.jsetstatic_DROP_LAYER_FACTORY value) (set! RaceTrackAdjacentDropLayerFactory.jcell_DROP_LAYER_FACTORY value))
 
-local RaceTrackAdjacentDropLayerFactory = {}
-RaceTrackAdjacentDropLayerFactory.__index = RaceTrackAdjacentDropLayerFactory
-RaceTrackAdjacentDropLayerFactory.className = "RaceTrackAdjacentDropLayerFactory"
+(define (RaceTrackAdjacentDropLayerFactory.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (RaceTrackAdjacentDropLayerFactory.jnew_0)
+  (define this (new RaceTrackAdjacentDropLayerFactory% [jclass "RaceTrackAdjacentDropLayerFactory"]))
+  (RaceTrackAdjacentDropLayerFactory.jinit_0 this)
+  this)
 
-function RaceTrackAdjacentDropLayerFactory:_init_fields()
-    self.list = BasicArrayListD.new()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-end
-
-
-function RaceTrackAdjacentDropLayerFactory.new()
-    local self = setmetatable({}, RaceTrackAdjacentDropLayerFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function RaceTrackAdjacentDropLayerFactory:clear()
-        self.list:clear()
-end
-
-
-function RaceTrackAdjacentDropLayerFactory.getInstance()
-        return RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY
-end
-
-
-function RaceTrackAdjacentDropLayerFactory:getSize()
-        return self.list:size()
-end
-
-
-function RaceTrackAdjacentDropLayerFactory:getRandomInstance()
-        return self.basicArrayListUtil:getRandom(self.list)
-end
+(define (RaceTrackAdjacentDropLayerFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RaceTrackAdjacentDropLayerFactory.jstatic_DROP_LAYER_FACTORY)))))
 
 
-function RaceTrackAdjacentDropLayerFactory:add(layerInterfaceFactoryInterface)
-        self.list:add(layerInterfaceFactoryInterface)
-end
-
-RaceTrackAdjacentDropLayerFactory.DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory.new()
-
-return RaceTrackAdjacentDropLayerFactory
 

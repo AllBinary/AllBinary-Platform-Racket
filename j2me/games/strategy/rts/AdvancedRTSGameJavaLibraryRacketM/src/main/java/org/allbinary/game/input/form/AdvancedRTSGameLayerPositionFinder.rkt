@@ -1,60 +1,59 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
-local WaypointCellPositionHistory = require("org.allbinary.game.layer.waypoint.WaypointCellPositionHistory")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/input/LayerPositionFinderInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.rkt" (WaypointCellPositionHistory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/layer/AllBinaryLayer.rkt" (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.rkt" (DropCellPositionHistory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/LayerPositionFinderInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvancedRTSGameLayerPositionFinder%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
+    (let ([_layerInterface JR.null])
+      (let/ec jreturn
+        (set! _layerInterface (send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))
+        (when (eq? _layerInterface (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+            (begin
+            (set! _layerInterface (send (WaypointCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))))
+        (jreturn _layerInterface))))))
+(define (AdvancedRTSGameLayerPositionFinder.jclassValue) AdvancedRTSGameLayerPositionFinder%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AdvancedRTSGameLayerPositionFinder.jcell_instance 'jnone)
+(define (AdvancedRTSGameLayerPositionFinder.jstatic_instance)
+  (when (eq? AdvancedRTSGameLayerPositionFinder.jcell_instance 'jnone) (set! AdvancedRTSGameLayerPositionFinder.jcell_instance (AdvancedRTSGameLayerPositionFinder.jnew_0)))
+  AdvancedRTSGameLayerPositionFinder.jcell_instance)
+(define (AdvancedRTSGameLayerPositionFinder.jsetstatic_instance value) (set! AdvancedRTSGameLayerPositionFinder.jcell_instance value))
 
-local AdvancedRTSGameLayerPositionFinder = {}
-AdvancedRTSGameLayerPositionFinder.__index = AdvancedRTSGameLayerPositionFinder
-AdvancedRTSGameLayerPositionFinder.className = "AdvancedRTSGameLayerPositionFinder"
+(define (AdvancedRTSGameLayerPositionFinder.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (AdvancedRTSGameLayerPositionFinder.jnew_0)
+  (define this (new AdvancedRTSGameLayerPositionFinder% [jclass "AdvancedRTSGameLayerPositionFinder"]))
+  (AdvancedRTSGameLayerPositionFinder.jinit_0 this)
+  this)
+
+(define (AdvancedRTSGameLayerPositionFinder.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AdvancedRTSGameLayerPositionFinder.jstatic_instance)))))
 
 
-function AdvancedRTSGameLayerPositionFinder.getInstance()
-        return AdvancedRTSGameLayerPositionFinder.instance
-end
-
-
-function AdvancedRTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, AdvancedRTSGameLayerPositionFinder)
-    return self
-end
-
-
-function AdvancedRTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        local layerInterface = DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        if layerInterface == AllBinaryLayer.NULL_ALLBINARY_LAYER then
-            layerInterface = WaypointCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        end
-        return layerInterface
-end
-
-AdvancedRTSGameLayerPositionFinder.instance = AdvancedRTSGameLayerPositionFinder.new()
-
-return AdvancedRTSGameLayerPositionFinder
 

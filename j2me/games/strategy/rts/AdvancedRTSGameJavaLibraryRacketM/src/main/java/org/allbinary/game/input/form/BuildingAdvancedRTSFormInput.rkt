@@ -1,115 +1,94 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local AdvancedPlayerOwnedRTSLayers = require("org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers")
-local AdvancedRTSPlayerLayerInterface = require("org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local BuildingEventHandler = require("org.allbinary.game.layer.building.event.BuildingEventHandler")
-local LocalPlayerBuildingEventHandler = require("org.allbinary.game.layer.building.event.LocalPlayerBuildingEventHandler")
-local WaypointCellPositionHistory = require("org.allbinary.game.layer.waypoint.WaypointCellPositionHistory")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local BuildingRTSFormInput = require("org.allbinary.game.input.form.BuildingRTSFormInput")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./BuildingRTSFormInput.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/RTSLayerEvent.rkt" (RTSLayerEvent.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/game/layer/building/event/BuildingEventHandler.rkt" (BuildingEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler.rkt" (LocalPlayerBuildingEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.rkt" (WaypointCellPositionHistory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/NullPathFindingLayer.rkt" (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEvent.rkt" (GameNotificationEvent.jnew_5)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler.rkt" (GameNotificationEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/ErrorSound.rkt" (ErrorSound.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.rkt" (DropCellPositionHistory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BuildingRTSFormInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BuildingAdvancedRTSFormInput%
+  (class BuildingRTSFormInput%
+    (super-new)
+    (field [f_atLeastOneHouseGameNotificationEvent JR.null])
+    (field [f_BUILD_BUILDING_RTS_LAYER_EVENT JR.null])
+    (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
+      (let/ec jreturn
+        (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+        (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (send (get-field f_atLeastOneHouseGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0)))))
+    (define/override (jm_isPositionBlocked_0)
+    (let ()
+      (let/ec jreturn
+        (if (or (send (DropCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (send this jm_getSelectedGeographicCellPosition_0)) (send (WaypointCellPositionHistory.jm_getInstance_0) jm_isCellPositionWithDrop_1 (send this jm_getSelectedGeographicCellPosition_0)))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/override (jm_isBuildAttemptValid_2 _rtsPlayerLayerInterface _layerInterface)
+    (let ([_advancedRTSPlayerLayerInterface JR.null][_advancedPlayerOwnedRTSLayers JR.null][_totalHouses JR.null])
+      (let/ec jreturn
+        (set! _advancedRTSPlayerLayerInterface _rtsPlayerLayerInterface)
+        (set! _advancedPlayerOwnedRTSLayers (send _advancedRTSPlayerLayerInterface jm_getAdvancedPlayerOwnedRTSLayers_0))
+        (set! _totalHouses (JR.className (send _advancedPlayerOwnedRTSLayers jm_getHouseList_0)))
+        (when (and (< _totalHouses 1) (< (JR.className (send _layerInterface jm_getName_0)) 0))
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_atLeastOneHouseGameNotificationEvent this))))
+            (jreturn #f)))
+        (jreturn (super jm_isBuildAttemptValid_2 _rtsPlayerLayerInterface _layerInterface)))))
+    (define/override (jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this) jm_setRtsLayer_1 _layerInterface)
+        (send (BuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))
+        (when (send _rtsPlayerLayerInterface jm_isLocalPlayer_0)
+            (begin
+            (send (LocalPlayerBuildingEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_BUILD_BUILDING_RTS_LAYER_EVENT this))))
+        (super jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface))))))
+(define (BuildingAdvancedRTSFormInput.jclassValue) BuildingAdvancedRTSFormInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BuildingAdvancedRTSFormInput = {}
-BuildingAdvancedRTSFormInput.__index = BuildingAdvancedRTSFormInput
-BuildingAdvancedRTSFormInput.className = "BuildingAdvancedRTSFormInput"
-setmetatable(BuildingAdvancedRTSFormInput, {__index = BuildingRTSFormInput})
-
-function BuildingAdvancedRTSFormInput:_init_fields()
-    self.atLeastOneHouseGameNotificationEvent = nil
-    self.BUILD_BUILDING_RTS_LAYER_EVENT = RTSLayerEvent.new(NullPathFindingLayer.NULL_PATH_FINDING_LAYER)
-end
-
-
-function BuildingAdvancedRTSFormInput.new(groupInterface, isUnitProducer)
-    local self = setmetatable(BuildingRTSFormInput.new(groupInterface, isUnitProducer), BuildingAdvancedRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.atLeastOneHouseGameNotificationEvent = GameNotificationEvent.new(self, "Build At Least One House First", SmallIntegerSingletonFactory.getInstance():getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-    return self
-end
-
-
--- throws Exception
-function BuildingAdvancedRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        BuildingRTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.atLeastOneHouseGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
-function BuildingAdvancedRTSFormInput:isPositionBlocked()
-        if DropCellPositionHistory.getInstance():isCellPositionWithDrop(self:getSelectedGeographicCellPosition()) or WaypointCellPositionHistory.getInstance():isCellPositionWithDrop(self:getSelectedGeographicCellPosition()) then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function BuildingAdvancedRTSFormInput:isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
-        local advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-        local advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface:getAdvancedPlayerOwnedRTSLayers()
-        local totalHouses = advancedPlayerOwnedRTSLayers:getHouseList():size()
-        if totalHouses < 1 and layerInterface:getName():indexOf(" House") < 0 then
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.atLeastOneHouseGameNotificationEvent)
-            end
-            return false
-        end
-        return BuildingRTSFormInput.isBuildAttemptValid(self, rtsPlayerLayerInterface, layerInterface)
-end
+(define (BuildingAdvancedRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
+  (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
+    
+    (set-field! f_BUILD_BUILDING_RTS_LAYER_EVENT this (RTSLayerEvent.jnew_1 (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
+    (let ([_basicColorFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (set-field! f_atLeastOneHouseGameNotificationEvent this (GameNotificationEvent.jnew_5 this "Build At Least One House First" (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
+(define (BuildingAdvancedRTSFormInput.jnew_2 _groupInterface _isUnitProducer)
+  (define this (new BuildingAdvancedRTSFormInput% [jclass "BuildingAdvancedRTSFormInput"]))
+  (BuildingAdvancedRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
+  this)
 
 
--- throws Exception
-function BuildingAdvancedRTSFormInput:add(rtsPlayerLayerInterface, layerManager, layerInterface)
-        self.BUILD_BUILDING_RTS_LAYER_EVENT:setRtsLayer(layerInterface)
-        BuildingEventHandler.getInstance():fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
-        if (rtsPlayerLayerInterface):isLocalPlayer() then
-            LocalPlayerBuildingEventHandler.getInstance():fireEvent(self.BUILD_BUILDING_RTS_LAYER_EVENT)
-        end
-        BuildingRTSFormInput.add(self, rtsPlayerLayerInterface, layerManager, layerInterface)
-end
-
-return BuildingAdvancedRTSFormInput
 

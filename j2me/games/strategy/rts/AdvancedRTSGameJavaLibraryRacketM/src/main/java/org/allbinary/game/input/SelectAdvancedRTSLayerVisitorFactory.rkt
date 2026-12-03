@@ -1,53 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
-local SelectRTSLayerVisitorFactoryInterface = require("org.allbinary.game.input.SelectRTSLayerVisitorFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./SelectRTSLayerVisitorFactoryInterface.rkt")
+(lazy-require ["./SelectAdvancedRTSLayerVisitor.rkt" (SelectAdvancedRTSLayerVisitor.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./SelectRTSLayerVisitorFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SelectAdvancedRTSLayerVisitorFactory%
+  (class JObject%
+    (super-new)
+    (define/public (jm_create_1 _selectedRTSLayersPlayerGameInput)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SelectAdvancedRTSLayerVisitor.jnew_1 _selectedRTSLayersPlayerGameInput)))))))
+(define (SelectAdvancedRTSLayerVisitorFactory.jclassValue) SelectAdvancedRTSLayerVisitorFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define SelectAdvancedRTSLayerVisitorFactory.jcell_instance 'jnone)
+(define (SelectAdvancedRTSLayerVisitorFactory.jstatic_instance)
+  (when (eq? SelectAdvancedRTSLayerVisitorFactory.jcell_instance 'jnone) (set! SelectAdvancedRTSLayerVisitorFactory.jcell_instance (SelectAdvancedRTSLayerVisitorFactory.jnew_0)))
+  SelectAdvancedRTSLayerVisitorFactory.jcell_instance)
+(define (SelectAdvancedRTSLayerVisitorFactory.jsetstatic_instance value) (set! SelectAdvancedRTSLayerVisitorFactory.jcell_instance value))
 
-local SelectAdvancedRTSLayerVisitorFactory = {}
-SelectAdvancedRTSLayerVisitorFactory.__index = SelectAdvancedRTSLayerVisitorFactory
-SelectAdvancedRTSLayerVisitorFactory.className = "SelectAdvancedRTSLayerVisitorFactory"
+(define (SelectAdvancedRTSLayerVisitorFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (SelectAdvancedRTSLayerVisitorFactory.jnew_0)
+  (define this (new SelectAdvancedRTSLayerVisitorFactory% [jclass "SelectAdvancedRTSLayerVisitorFactory"]))
+  (SelectAdvancedRTSLayerVisitorFactory.jinit_0 this)
+  this)
+
+(define (SelectAdvancedRTSLayerVisitorFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SelectAdvancedRTSLayerVisitorFactory.jstatic_instance)))))
 
 
-function SelectAdvancedRTSLayerVisitorFactory.getInstance()
-        return SelectAdvancedRTSLayerVisitorFactory.instance
-end
-
-
-function SelectAdvancedRTSLayerVisitorFactory.new()
-    local self = setmetatable({}, SelectAdvancedRTSLayerVisitorFactory)
-    return self
-end
-
-
-function SelectAdvancedRTSLayerVisitorFactory:create(selectedRTSLayersPlayerGameInput)
-        return SelectAdvancedRTSLayerVisitor.new(selectedRTSLayersPlayerGameInput)
-end
-
-SelectAdvancedRTSLayerVisitorFactory.instance = SelectAdvancedRTSLayerVisitorFactory.new()
-
-return SelectAdvancedRTSLayerVisitorFactory
 

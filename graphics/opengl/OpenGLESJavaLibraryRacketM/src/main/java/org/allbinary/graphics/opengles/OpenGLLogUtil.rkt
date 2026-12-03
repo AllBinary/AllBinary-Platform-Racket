@@ -1,95 +1,82 @@
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
-local OpenGLStrings = require("org.allbinary.image.opengles.OpenGLStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../javax/microedition/khronos/opengles/GL10.rkt" (GL10.jstatic_GL_NO_ERROR GL10.jstatic_GL_MAX_TEXTURE_SIZE)])
+(lazy-require ["../../../../org/allbinary/image/opengles/OpenGLStrings.rkt" (OpenGLStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define OpenGLLogUtil%
+  (class JObject%
+    (super-new)
+    (field [f_MAX_TEXTURE JR.null])
+    (field [f_LOG_ERROR JR.null])
+    (field [f_IMAGE JR.null])
+    (define/public (jm_logError_1 _gl)
+    (let ([_error JR.null][_stringBuffer JR.null][_maxTextureSize JR.null])
+      (let/ec jreturn
+        (set! _error (send _gl jm_glGetError_0))
+        (when (not (= _error (GL10.jstatic_GL_NO_ERROR)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (send _stringBuffer jm_append_1 (get-field f_GL_ERROR_LABEL (OpenGLStrings.jm_getInstance_0)))
+            (send _stringBuffer jm_appendint_1 _error)
+            (when (= _error 1281)
+                (begin
+                (send _stringBuffer jm_append_1 (get-field f_MAX_TEXTURE this))
+                (set! _maxTextureSize (JR.newTypedArray #\I 0 1))
+                (send _gl jm_glGetIntegerv_3 (GL10.jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
+                (send _stringBuffer jm_appendint_1 (vector-ref _maxTextureSize 0))))
+            (if (= _error 1280)
+                (begin
+                (PreLogUtil.jm_put_3 (send _stringBuffer jm_toString_0) this (get-field f_SET (OpenGLStrings.jm_getInstance_0))))
+                (begin
+                (ForcedLogUtil.jm_log_2 (send _stringBuffer jm_toString_0) this))))))))
+    (define/public (jm_logError_2 _gl _image)
+    (let ([_error JR.null][_stringBuffer JR.null][_maxTextureSize JR.null])
+      (let/ec jreturn
+        (set! _error (send _gl jm_glGetError_0))
+        (when (not (= _error (GL10.jstatic_GL_NO_ERROR)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (send _stringBuffer jm_append_1 (get-field f_GL_ERROR_LABEL (OpenGLStrings.jm_getInstance_0)))
+            (send _stringBuffer jm_appendint_1 _error)
+            (when (= _error 1281)
+                (begin
+                (send _stringBuffer jm_append_1 (get-field f_MAX_TEXTURE this))
+                (set! _maxTextureSize (JR.newTypedArray #\I 0 1))
+                (send _gl jm_glGetIntegerv_3 (GL10.jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSize 0)
+                (send _stringBuffer jm_appendint_1 (vector-ref _maxTextureSize 0))))
+            (send _stringBuffer jm_append_1 (get-field f_IMAGE this))
+            (send _stringBuffer jm_append_1 (send _image jm_toString_0))
+            (PreLogUtil.jm_put_3 (send _stringBuffer jm_toString_0) this (get-field f_LOG_ERROR this)))))))))
+(define (OpenGLLogUtil.jclassValue) OpenGLLogUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLLogUtil.jcell_instance 'jnone)
+(define (OpenGLLogUtil.jstatic_instance)
+  (when (eq? OpenGLLogUtil.jcell_instance 'jnone) (set! OpenGLLogUtil.jcell_instance (OpenGLLogUtil.jnew_0)))
+  OpenGLLogUtil.jcell_instance)
+(define (OpenGLLogUtil.jsetstatic_instance value) (set! OpenGLLogUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (OpenGLLogUtil.jinit_0 this)
+    (set-field! f_MAX_TEXTURE this " Max Texture Size: ")
+    (set-field! f_LOG_ERROR this "logError")
+    (set-field! f_IMAGE this " Image: ")
+  (void))
+(define (OpenGLLogUtil.jnew_0)
+  (define this (new OpenGLLogUtil% [jclass "OpenGLLogUtil"]))
+  (OpenGLLogUtil.jinit_0 this)
+  this)
 
-local OpenGLLogUtil = {}
-OpenGLLogUtil.__index = OpenGLLogUtil
-OpenGLLogUtil.className = "OpenGLLogUtil"
-
-function OpenGLLogUtil:_init_fields()
-    self.MAX_TEXTURE = " Max Texture Size: "
-    self.LOG_ERROR = "logError"
-    self.IMAGE = " Image: "
-end
-
-function OpenGLLogUtil.new()
-    local self = setmetatable({}, OpenGLLogUtil)
-    self:_init_fields()
-    return self
-end
+(define (OpenGLLogUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLLogUtil.jstatic_instance)))))
 
 
-function OpenGLLogUtil.getInstance()
-        return OpenGLLogUtil.instance
-end
-
-
-function OpenGLLogUtil:logError(gl)
-        local error = gl:glGetError()
-        if error ~= self.GL10.GL_NO_ERROR then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(OpenGLStrings.getInstance().GL_ERROR_LABEL)
-            stringBuffer:appendint(error)
-            if error == 1281 then
-                stringBuffer:append(self.MAX_TEXTURE)
-                local maxTextureSize = java_new_array(0, 1)
-                gl:glGetIntegerv(self.GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
-                stringBuffer:appendint(maxTextureSize[1])
-            end
-            if error == 1280 then
-                PreLogUtil.put(tostring(stringBuffer), self, OpenGLStrings.getInstance().SET)
-            else
-                ForcedLogUtil.log(tostring(stringBuffer), self)
-            end
-        end
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function OpenGLLogUtil:logError(gl, image)
-        local error = gl:glGetError()
-        if error ~= self.GL10.GL_NO_ERROR then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(OpenGLStrings.getInstance().GL_ERROR_LABEL)
-            stringBuffer:appendint(error)
-            if error == 1281 then
-                stringBuffer:append(self.MAX_TEXTURE)
-                local maxTextureSize = java_new_array(0, 1)
-                gl:glGetIntegerv(self.GL10.GL_MAX_TEXTURE_SIZE, maxTextureSize, 0)
-                stringBuffer:appendint(maxTextureSize[1])
-            end
-            stringBuffer:append(self.IMAGE)
-            stringBuffer:append(tostring(image))
-            PreLogUtil.put(tostring(stringBuffer), self, self.LOG_ERROR)
-        end
-end
-
-OpenGLLogUtil.instance = OpenGLLogUtil.new()
-
-return OpenGLLogUtil
 

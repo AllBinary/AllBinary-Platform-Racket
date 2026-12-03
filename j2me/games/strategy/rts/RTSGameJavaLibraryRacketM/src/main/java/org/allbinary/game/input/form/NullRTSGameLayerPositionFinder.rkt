@@ -1,56 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local LayerPositionFinderInterface = require("org.allbinary.game.input.LayerPositionFinderInterface")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/input/LayerPositionFinderInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.rkt" (DropCellPositionHistory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/input/LayerPositionFinderInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NullRTSGameLayerPositionFinder%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getLayerInterface_1 _geographicMapCellPosition)
+    (let ([_layerInterface JR.null])
+      (let/ec jreturn
+        (set! _layerInterface (send (DropCellPositionHistory.jm_getInstance_0) jm_getLayerInterface_1 _geographicMapCellPosition))
+        (jreturn _layerInterface))))))
+(define (NullRTSGameLayerPositionFinder.jclassValue) NullRTSGameLayerPositionFinder%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define NullRTSGameLayerPositionFinder.jcell_instance 'jnone)
+(define (NullRTSGameLayerPositionFinder.jstatic_instance)
+  (when (eq? NullRTSGameLayerPositionFinder.jcell_instance 'jnone) (set! NullRTSGameLayerPositionFinder.jcell_instance (NullRTSGameLayerPositionFinder.jnew_0)))
+  NullRTSGameLayerPositionFinder.jcell_instance)
+(define (NullRTSGameLayerPositionFinder.jsetstatic_instance value) (set! NullRTSGameLayerPositionFinder.jcell_instance value))
 
-local NullRTSGameLayerPositionFinder = {}
-NullRTSGameLayerPositionFinder.__index = NullRTSGameLayerPositionFinder
-NullRTSGameLayerPositionFinder.className = "NullRTSGameLayerPositionFinder"
+(define (NullRTSGameLayerPositionFinder.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (NullRTSGameLayerPositionFinder.jnew_0)
+  (define this (new NullRTSGameLayerPositionFinder% [jclass "NullRTSGameLayerPositionFinder"]))
+  (NullRTSGameLayerPositionFinder.jinit_0 this)
+  this)
+
+(define (NullRTSGameLayerPositionFinder.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (NullRTSGameLayerPositionFinder.jstatic_instance)))))
 
 
-function NullRTSGameLayerPositionFinder.getInstance()
-        return NullRTSGameLayerPositionFinder.instance
-end
-
-
-function NullRTSGameLayerPositionFinder.new()
-    local self = setmetatable({}, NullRTSGameLayerPositionFinder)
-    return self
-end
-
-
-function NullRTSGameLayerPositionFinder:getLayerInterface(geographicMapCellPosition)
-        local layerInterface = DropCellPositionHistory.getInstance():getLayerInterface(geographicMapCellPosition)
-        return layerInterface
-end
-
-NullRTSGameLayerPositionFinder.instance = NullRTSGameLayerPositionFinder.new()
-
-return NullRTSGameLayerPositionFinder
 

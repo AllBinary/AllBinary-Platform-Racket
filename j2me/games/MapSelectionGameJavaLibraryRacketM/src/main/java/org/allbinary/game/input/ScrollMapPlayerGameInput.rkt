@@ -1,279 +1,236 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
--- local Canvas = require("javax.microedition.lcdui.Canvas")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local InputFeatureFactory = require("org.allbinary.game.configuration.feature.InputFeatureFactory")
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local ScrollMapEvent = require("org.allbinary.layer.event.ScrollMapEvent")
-local ScrollMapEventHandler = require("org.allbinary.layer.event.ScrollMapEventHandler")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local PlayerGameInput = require("org.allbinary.game.input.PlayerGameInput")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./PlayerGameInput.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/Canvas.rkt" (Canvas.jstatic_UP Canvas.jstatic_DOWN Canvas.jstatic_KEY_NUM9 Canvas.jstatic_KEY_NUM7)])
+(lazy-require ["../../../../javax/microedition/lcdui/Graphics.rkt" (Graphics.jstatic_TOP Graphics.jstatic_BOTTOM Graphics.jstatic_VCENTER)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/InputFeatureFactory.rkt" (InputFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/input/event/GameKeyEvent.rkt" (GameKeyEvent.jstatic_NONE)])
+(lazy-require ["../../../../org/allbinary/game/layer/AllBinaryGameLayerManager.rkt" (AllBinaryGameLayerManager.jm_getNullInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/layer/event/ScrollMapEvent.rkt" (ScrollMapEvent.jnew_1)])
+(lazy-require ["../../../../org/allbinary/layer/event/ScrollMapEventHandler.rkt" (ScrollMapEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["./InputFactory.rkt" (InputFactory.jm_getInstance_0)])
+(lazy-require ["./ScrollMapUpGameInputProcessor.rkt" (ScrollMapUpGameInputProcessor.jnew_1)])
+(lazy-require ["./ScrollMapDownGameInputProcessor.rkt" (ScrollMapDownGameInputProcessor.jnew_1)])
+(lazy-require ["./ScrollMapRightGameInputProcessor.rkt" (ScrollMapRightGameInputProcessor.jnew_1)])
+(lazy-require ["./ScrollMapLeftGameInputProcessor.rkt" (ScrollMapLeftGameInputProcessor.jnew_1)])
+(lazy-require ["./GameInputProcessorUtil.rkt" (GameInputProcessorUtil.jm_init_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./PlayerGameInput.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define ScrollMapPlayerGameInput%
+  (class PlayerGameInput%
+    (super-new)
+    (field [f_inputProcessorArray JR.null])
+    (field [f_border 0])
+    (field [f_inputList JR.null])
+    (field [f_isSingleKeyProcessing #f])
+    (field [f_geographicMapInterface JR.null])
+    (field [f_maxBottom 0])
+    (field [f_maxRight 0])
+    (field [f_scrollMapEvent JR.null])
+    (define/public (jm_move_2 _dx _dy)
+    (let ([_terrainTiledLayer JR.null])
+      (let/ec jreturn
+        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (send _terrainTiledLayer jm_moveDXY_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
+        (send (get-field f_scrollMapEvent this) jm_setDxDy_2 (JR.i32 (- _dx)) (JR.i32 (- _dy)))
+        (send (ScrollMapEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_scrollMapEvent this)))))
+    (define/public (jm_init_0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_maxBottom this (send this jm_getSpecialHeight_0))
+        (set-field! f_maxRight this (send this jm_getSpecialWidth_0)))))
+    (define/public (jm_scrollMiddleX_0)
+    (let ([_terrainTiledLayer JR.null][_displayInfo JR.null][_diffX JR.null])
+      (let/ec jreturn
+        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (send this jm_move_2 (JR.i32 (- (send _terrainTiledLayer jm_getXP_0))) 0)
+        (if (< (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))
+            (begin
+            (set! _diffX (arithmetic-shift (JR.i32 (- (send _displayInfo jm_getLastWidth_0) (send _terrainTiledLayer jm_getWidth_0))) (- (bitwise-and 1 31))))
+            (send this jm_move_2 (JR.i32 (- _diffX)) 0))
+            (begin
+            (set! _diffX (arithmetic-shift (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))) (- (bitwise-and 1 31))))
+            (send this jm_move_2 _diffX 0))))))
+    (define/public (jm_scrollY_1 _anchor)
+    (let ([_terrainTiledLayer JR.null][_displayInfo JR.null][_diffY JR.null])
+      (let/ec jreturn
+        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (if (= _anchor (Graphics.jstatic_TOP))
+            (begin
+            (JR.className (get-field f_logUtil this)))
+            (if (= _anchor (Graphics.jstatic_BOTTOM))
+            (begin
+            (JR.className (get-field f_logUtil this))
+            (set! _diffY (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))))
+            (send this jm_move_2 0 _diffY))
+            (if (= _anchor (Graphics.jstatic_VCENTER))
+            (begin
+            (JR.className (get-field f_logUtil this))
+            (set! _diffY (JR.idiv (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))) 2))
+            (send this jm_move_2 0 _diffY))
+            (begin
+            (raise (JR.newException "Exception" "No Such Anchor Supported")))))))))
+    (define/public (jm_up_0)
+    (let ([_y JR.null])
+      (let/ec jreturn
+        (set! _y (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)) 10)))
+        (when (send this jm_keepOnMapMinY_1 _y)
+            (begin
+            (send this jm_move_2 0 (JR.i32 (- 10))))))))
+    (define/public (jm_down_0)
+    (let ([_y JR.null])
+      (let/ec jreturn
+        (set! _y (JR.i32 (+ (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))) 10)))
+        (when (send this jm_keepOnMapMaxY_1 _y)
+            (begin
+            (send this jm_move_2 0 10))))))
+    (define/public (jm_right_0)
+    (let ([_x JR.null])
+      (let/ec jreturn
+        (set! _x (JR.i32 (+ (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)) 10)))
+        (when (send this jm_keepOnMapMinX_1 _x)
+            (begin
+            (send this jm_move_2 10 0))))))
+    (define/public (jm_left_0)
+    (let ([_x JR.null])
+      (let/ec jreturn
+        (set! _x (JR.i32 (- (JR.i32 (- (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))) 10)))
+        (when (send this jm_keepOnMapMaxX_1 _x)
+            (begin
+            (send this jm_move_2 (JR.i32 (- 10)) 0))))))
+    (define/public (jm_initInputProcessors_0)
+    (let ()
+      (let/ec jreturn
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_UP) (ScrollMapUpGameInputProcessor.jnew_1 this))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_DOWN) (ScrollMapDownGameInputProcessor.jnew_1 this))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM9) (ScrollMapRightGameInputProcessor.jnew_1 this))
+        (vector-set! (get-field f_inputProcessorArray this) (Canvas.jstatic_KEY_NUM7) (ScrollMapLeftGameInputProcessor.jnew_1 this))
+        (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
+    (define/public (jm_processInputKey_1 _key)
+    (let ()
+      (let/ec jreturn
+        (JR.className (vector-ref (get-field f_inputProcessorArray this) _key)))))
+    (define/public (jm_processInput_1 _layerManager)
+    (let ([_size JR.null][_key JR.null][_gameKeyEvent JR.null][_index JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (JR.className (get-field f_logUtil this)))])
+            (set! _size (send (get-field f_inputList this) jm_size_0))
+            (set! _key 0)
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (set! _gameKeyEvent (send (get-field f_inputList this) jm_get_1 _index))
+                (set! _key (send _gameKeyEvent jm_getKey_0))
+                (send this jm_processInputKey_1 _key))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+            (if (get-field f_isSingleKeyProcessing this)
+                (begin
+                (send this jm_clear_0))
+                (begin
+                (send this jm_update_0)))))))
+    (define/public (jm_getSpecialHeight_0)
+    (let ([_terrainTiledLayer JR.null][_displayInfo JR.null])
+      (let/ec jreturn
+        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (if (> (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0))
+            (begin
+            (jreturn (JR.i32 (- (send _terrainTiledLayer jm_getHeight_0) (send _displayInfo jm_getLastHeight_0)))))
+            (begin
+            (jreturn (JR.i32 (+ (JR.i32 (- (send _displayInfo jm_getLastHeight_0) (send _terrainTiledLayer jm_getHeight_0))) (send _terrainTiledLayer jm_getCellHeight_0)))))))))
+    (define/public (jm_getSpecialWidth_0)
+    (let ([_terrainTiledLayer JR.null][_displayInfo JR.null])
+      (let/ec jreturn
+        (set! _terrainTiledLayer (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0))
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (if (> (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0))
+            (begin
+            (jreturn (JR.i32 (- (send _terrainTiledLayer jm_getWidth_0) (send _displayInfo jm_getLastWidth_0)))))
+            (begin
+            (jreturn (JR.i32 (+ (JR.i32 (- (send _displayInfo jm_getLastWidth_0) (send _terrainTiledLayer jm_getWidth_0))) (send _terrainTiledLayer jm_getCellWidth_0)))))))))
+    (define/public (jm_keepOnMapMaxY_1 _newY)
+    (let ([_y JR.null])
+      (let/ec jreturn
+        (set! _y (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
+        (if (> _y (JR.i32 (+ (get-field f_maxBottom this) (get-field f_border this))))
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))
+    (define/public (jm_keepOnMapMinY_1 _newY)
+    (let ([_y JR.null])
+      (let/ec jreturn
+        (set! _y (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
+        (if (< _y (JR.i32 (- (get-field f_border this))))
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))
+    (define/public (jm_keepOnMapMaxX_1 _newX)
+    (let ([_x JR.null])
+      (let/ec jreturn
+        (set! _x (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
+        (if (< _x (JR.i32 (- (JR.i32 (- (get-field f_maxRight this))) (get-field f_border this))))
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))
+    (define/public (jm_keepOnMapMinX_1 _newX)
+    (let ([_x JR.null])
+      (let/ec jreturn
+        (set! _x (JR.className (send (get-field f_geographicMapInterface this) jm_getAllBinaryTiledLayer_0)))
+        (if (> _x (get-field f_border this))
+            (begin
+            (jreturn #f))
+            (begin
+            (jreturn #t))))))))
+(define (ScrollMapPlayerGameInput.jclassValue) ScrollMapPlayerGameInput%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ScrollMapPlayerGameInput = {}
-ScrollMapPlayerGameInput.__index = ScrollMapPlayerGameInput
-ScrollMapPlayerGameInput.className = "ScrollMapPlayerGameInput"
-setmetatable(ScrollMapPlayerGameInput, {__index = PlayerGameInput})
-
-function ScrollMapPlayerGameInput:_init_fields()
-    self.inputProcessorArray = java_new_array(nil, InputFactory.getInstance().MAX)
-    self.border = 150
-    self.inputList = nil
-    self.isSingleKeyProcessing = Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_REPEAT_PRESS) or Features.getInstance():isFeature(InputFeatureFactory.getInstance().SINGLE_KEY_PRESS)
-    self.geographicMapInterface = nil
-    self.maxBottom = 0
-    self.maxRight = 0
-    self.scrollMapEvent = ScrollMapEvent.new(self)
-end
-
-
-function ScrollMapPlayerGameInput.new(geographicMapInterface, list, playerInputId)
-    local self = setmetatable(PlayerGameInput.new(list, BasicArrayListD.new(), playerInputId), ScrollMapPlayerGameInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initInputProcessors()
-        self.geographicMapInterface = geographicMapInterface
-        self.inputList = list
-        self:init()
-    return self
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:move(dx, dy)
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        terrainTiledLayer:moveDXY(-dx, -dy)
-        self.scrollMapEvent:setDxDy(-dx, -dy)
-        ScrollMapEventHandler.getInstance():fireEvent(self.scrollMapEvent)
-end
-
-
-function ScrollMapPlayerGameInput:init()
-        self.maxBottom = self:getSpecialHeight()
-        self.maxRight = self:getSpecialWidth()
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:scrollMiddleX()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self:move(-terrainTiledLayer:getXP(), 0)
-        if terrainTiledLayer:getWidth() < displayInfo:getLastWidth() then
-            local diffX = ((((displayInfo:getLastWidth() - terrainTiledLayer:getWidth())) // (1 << (1))))
-            self:move(-diffX, 0)
-        else
-            local diffX = ((((terrainTiledLayer:getWidth() - displayInfo:getLastWidth())) // (1 << (1))))
-            self:move(diffX, 0)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:scrollY(anchor)
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if anchor == Graphics.TOP then
-            self.logUtil:putF("Top", self, "scrollY")
-        elseif anchor == Graphics.BOTTOM then
-            self.logUtil:putF("Bottom", self, "scrollY")
-            local diffY = (terrainTiledLayer:getHeight() - displayInfo:getLastHeight())
-            self:move(0, diffY)
-        elseif anchor == Graphics.VCENTER then
-            self.logUtil:putF("Center", self, "scrollY")
-            local diffY = (terrainTiledLayer:getHeight() - displayInfo:getLastHeight()) / 2
-            self:move(0, diffY)
-        else
-            error(java_exception("Exception", "No Such Anchor Supported"), 0)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:up()
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP() - 10
-        if self:keepOnMapMinY(y) then
-            self:move(0, -10)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:down()
-        local y = -self.geographicMapInterface:getAllBinaryTiledLayer():getYP() + 10
-        if self:keepOnMapMaxY(y) then
-            self:move(0, 10)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:right()
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getYP() + 10
-        if self:keepOnMapMinX(x) then
-            self:move(10, 0)
-        end
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:left()
-        local x = -self.geographicMapInterface:getAllBinaryTiledLayer():getYP() - 10
-        if self:keepOnMapMaxX(x) then
-            self:move(-10, 0)
-        end
-end
-
-
-function ScrollMapPlayerGameInput:initInputProcessors()
-        self.inputProcessorArray[Canvas.UP + 1] = ScrollMapUpGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.DOWN + 1] = ScrollMapDownGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM9 + 1] = ScrollMapRightGameInputProcessor.new(self)
-        self.inputProcessorArray[Canvas.KEY_NUM7 + 1] = ScrollMapLeftGameInputProcessor.new(self)
-        GameInputProcessorUtil.init(self.inputProcessorArray)
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:processInputKey(key)
-        self.inputProcessorArray[key + 1]:processEvent(AllBinaryGameLayerManager.getNullInstance(), GameKeyEvent.NONE)
-end
-
-
--- throws Exception
-function ScrollMapPlayerGameInput:processInput(layerManager)
-        local try_ok, try_error = pcall(function()
-            local size = self.inputList:size()
-            local key = 0
-            for index = 0, size - 1 do
-                local gameKeyEvent = self.inputList:get(index)
-                key = gameKeyEvent:getKey()
-                self:processInputKey(key)
-            end
-            if self.isSingleKeyProcessing then
-                self:clear()
-            else
-                self:update()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.gameInputStrings.PROCESS_INPUT, e)
-        end
-end
-
-
-function ScrollMapPlayerGameInput:getSpecialHeight()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if terrainTiledLayer:getHeight() > displayInfo:getLastHeight() then
-            return terrainTiledLayer:getHeight() - displayInfo:getLastHeight()
-        else
-            return displayInfo:getLastHeight() - terrainTiledLayer:getHeight() + terrainTiledLayer:getCellHeight()
-        end
-end
-
-
-function ScrollMapPlayerGameInput:getSpecialWidth()
-        local terrainTiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        if terrainTiledLayer:getWidth() > displayInfo:getLastWidth() then
-            return terrainTiledLayer:getWidth() - displayInfo:getLastWidth()
-        else
-            return displayInfo:getLastWidth() - terrainTiledLayer:getWidth() + terrainTiledLayer:getCellWidth()
-        end
-end
+(define (ScrollMapPlayerGameInput.jinit_3 this _geographicMapInterface _list _playerInputId)
+  (JR.superInit this 'jsuper_3 _list (BasicArrayListD.jnew_0) _playerInputId)
+    (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_border this 150)
+    
+    (set-field! f_isSingleKeyProcessing this (or (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))) (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_PRESS (InputFeatureFactory.jm_getInstance_0)))))
+    
+    
+    
+    (set-field! f_scrollMapEvent this (ScrollMapEvent.jnew_1 this))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (send this jm_initInputProcessors_0)
+        (set-field! f_geographicMapInterface this _geographicMapInterface)
+        (set-field! f_inputList this _list)
+        (send this jm_init_0))))
+(define (ScrollMapPlayerGameInput.jnew_3 _geographicMapInterface _list _playerInputId)
+  (define this (new ScrollMapPlayerGameInput% [jclass "ScrollMapPlayerGameInput"]))
+  (ScrollMapPlayerGameInput.jinit_3 this _geographicMapInterface _list _playerInputId)
+  this)
 
 
-function ScrollMapPlayerGameInput:keepOnMapMaxY(newY)
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP()
-        if y > self.maxBottom + self.border then
-            return false
-        else
-            return true
-        end
-end
-
-
-function ScrollMapPlayerGameInput:keepOnMapMinY(newY)
-        local y = self.geographicMapInterface:getAllBinaryTiledLayer():getYP()
-        if y < -self.border then
-            return false
-        else
-            return true
-        end
-end
-
-
-function ScrollMapPlayerGameInput:keepOnMapMaxX(newX)
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getXP()
-        if x < -self.maxRight - self.border then
-            return false
-        else
-            return true
-        end
-end
-
-
-function ScrollMapPlayerGameInput:keepOnMapMinX(newX)
-        local x = self.geographicMapInterface:getAllBinaryTiledLayer():getXP()
-        if x > self.border then
-            return false
-        else
-            return true
-        end
-end
-
-return ScrollMapPlayerGameInput
 

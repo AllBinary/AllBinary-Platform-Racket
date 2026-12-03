@@ -1,75 +1,60 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles.renderer
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles.renderer
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
-local InitEmulatorFactory = require("org.allbinary.emulator.InitEmulatorFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../../org/allbinary/emulator/InitEmulatorFactory.rkt" (InitEmulatorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(lazy-require ["./RendererStrings.rkt" (RendererStrings.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define EmulatorCustomRenderer%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_renderStrings JR.null])
+    (define/public (jm_onSurfaceCreated_2 _gl _eglConfig)
+    (let ([_initEmulatorFactory JR.null][_WAIT_FOR_EMULATOR JR.null])
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_ON_SURFACE_CREATED (get-field f_renderStrings this)))
+        (set! _initEmulatorFactory (InitEmulatorFactory.jm_getInstance_0))
+        (when (not (send _initEmulatorFactory jm_isInitEmulator_0))
+            (begin
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_SURFACE_CREATED (get-field f_renderStrings this)) _e))])
+                (set! _WAIT_FOR_EMULATOR "Waiting on Emulator Initialization")
+                (let/ec jbreak (let jloop () (when (not (send _initEmulatorFactory jm_isInitEmulator_0))
+                        (let/ec jcontinue
+                    (PreLogUtil.jm_put_3 _WAIT_FOR_EMULATOR this (get-field f_ON_SURFACE_CREATED (get-field f_renderStrings this)))
+                    (Thread.jm_sleep_1 180)) (jloop))))))))))))
+(define (EmulatorCustomRenderer.jclassValue) EmulatorCustomRenderer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local function java_sleep(milliseconds)
-    local finish = os.clock() + milliseconds / 1000
-    while os.clock() < finish do end
-end
-
-local EmulatorCustomRenderer = {}
-EmulatorCustomRenderer.__index = EmulatorCustomRenderer
-EmulatorCustomRenderer.className = "EmulatorCustomRenderer"
-
-function EmulatorCustomRenderer:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.renderStrings = RendererStrings.getInstance()
-end
-
-function EmulatorCustomRenderer.new()
-    local self = setmetatable({}, EmulatorCustomRenderer)
-    self:_init_fields()
-    return self
-end
+(define (EmulatorCustomRenderer.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_renderStrings this (RendererStrings.jm_getInstance_0))
+  (void))
+(define (EmulatorCustomRenderer.jnew_0)
+  (define this (new EmulatorCustomRenderer% [jclass "EmulatorCustomRenderer"]))
+  (EmulatorCustomRenderer.jinit_0 this)
+  this)
 
 
-function EmulatorCustomRenderer:onSurfaceCreated(gl, eglConfig)
-        self.logUtil:putF(self.commonStrings.START, self, self.renderStrings.ON_SURFACE_CREATED)
-        local initEmulatorFactory = InitEmulatorFactory.getInstance()
-        if not initEmulatorFactory:isInitEmulator() then
-            local try_ok, try_error = pcall(function()
-                local WAIT_FOR_EMULATOR = "Waiting on Emulator Initialization"
-                while not initEmulatorFactory:isInitEmulator() do
-                    PreLogUtil.put(WAIT_FOR_EMULATOR, self, self.renderStrings.ON_SURFACE_CREATED)
-                    java_sleep(180)
-                end
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, self.renderStrings.ON_SURFACE_CREATED, e)
-            end
-        end
-end
-
-return EmulatorCustomRenderer
 

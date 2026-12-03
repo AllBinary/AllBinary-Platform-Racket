@@ -1,55 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/graphics/PointFactory.rkt" (PointFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackStartPointUtil%
+  (class JObject%
+    (super-new)))
+(define (RaceTrackStartPointUtil.jclassValue) RaceTrackStartPointUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (RaceTrackStartPointUtil.jinit_0 this)
+  (void))
+(define (RaceTrackStartPointUtil.jnew_0)
+  (define this (new RaceTrackStartPointUtil% [jclass "RaceTrackStartPointUtil"]))
+  (RaceTrackStartPointUtil.jinit_0 this)
+  this)
 
-local RaceTrackStartPointUtil = {}
-RaceTrackStartPointUtil.__index = RaceTrackStartPointUtil
-RaceTrackStartPointUtil.className = "RaceTrackStartPointUtil"
-
-function RaceTrackStartPointUtil.new()
-    local self = setmetatable({}, RaceTrackStartPointUtil)
-    return self
-end
+(define (RaceTrackStartPointUtil.jm_get_3 _geographicMapInterface _pathFindingInfo _index)
+    (let ([_list JR.null][_startPathFindingNode JR.null][_geographicMapCellPosition JR.null][_point JR.null])
+      (let/ec jreturn
+        (set! _list (send _pathFindingInfo jm_getStartPathFindingNodeList_0))
+        (set! _startPathFindingNode (send _list jm_get_1 _index))
+        (set! _geographicMapCellPosition (get-field f_geographicMapCellPosition _startPathFindingNode))
+        (set! _point (send _geographicMapCellPosition jm_getPoint_0))
+        (jreturn (send (PointFactory.jm_getInstance_0) jm_createXY_2 (send _point jm_getX_0) (JR.i32 (+ (send _point jm_getY_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)))))))))
 
 
--- throws Exception
-function RaceTrackStartPointUtil.get(geographicMapInterface, pathFindingInfo, index)
-        local list = pathFindingInfo:getStartPathFindingNodeList()
-        local startPathFindingNode = list:get(index)
-        local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
-        local point = geographicMapCellPosition:getPoint()
-        return PointFactory.getInstance():createXY(point:getX(), point:getY() + geographicMapInterface:getAllBinaryTiledLayer():getHalfCellHeight())
-end
-
-return RaceTrackStartPointUtil
 

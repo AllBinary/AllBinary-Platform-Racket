@@ -1,85 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.drop
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BaseDropCellPositionGenerator = require("org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./BaseDropCellPositionGenerator.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseDropCellPositionGenerator.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AnyRandomDropCellPositionGenerator%
+  (class BaseDropCellPositionGenerator%
+    (super-new)
+    (field [f_list JR.null])
+    (field [f_geographicMapInterface JR.null])
+    (define/override (jm_update_2 _allBinaryGameLayerManager _geographicMapInterface)
+    (let ([_basicGeographicMapCellPositionFactory JR.null][_randomFactory JR.null][_tiledLayer JR.null][_total JR.null][_randomColumn JR.null][_randomRow JR.null][_geographicMapCellPosition JR.null][_index JR.null])
+      (let/ec jreturn
+        (set-field! f_geographicMapInterface this _geographicMapInterface)
+        (set! _basicGeographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _randomFactory (MyRandomFactory.jm_getInstance_0))
+        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _total (JR.i32 (* (send _tiledLayer jm_getColumns_0) (send _tiledLayer jm_getRows_0))))
+        (set! _randomColumn 0)
+        (set! _randomRow 0)
+        (set! _geographicMapCellPosition JR.null)
+        (begin
+            (set! _index _total)
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (set! _randomColumn (send _randomFactory jm_getAbsoluteNextInt_1 (send _tiledLayer jm_getColumns_0)))
+            (set! _randomRow (send _randomFactory jm_getAbsoluteNextInt_1 (send _tiledLayer jm_getRows_0)))
+            (set! _geographicMapCellPosition (send _basicGeographicMapCellPositionFactory jm_getAt_2 _randomColumn _randomRow))
+            (when (send this jm_isDropAllowedAt_1 _geographicMapCellPosition)
+                (begin
+                (send (get-field f_list this) jm_add_1 _geographicMapCellPosition)))) (jloop))))))))
+    (define/override (jm_processTick_1 _allBinaryLayerManager)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (AnyRandomDropCellPositionGenerator.jclassValue) AnyRandomDropCellPositionGenerator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AnyRandomDropCellPositionGenerator = {}
-AnyRandomDropCellPositionGenerator.__index = AnyRandomDropCellPositionGenerator
-AnyRandomDropCellPositionGenerator.className = "AnyRandomDropCellPositionGenerator"
-setmetatable(AnyRandomDropCellPositionGenerator, {__index = BaseDropCellPositionGenerator})
-
-function AnyRandomDropCellPositionGenerator:_init_fields()
-    self.list = BasicArrayListD.new()
-    self.geographicMapInterface = NullUtil.getInstance().NULL_OBJECT
-end
-
-function AnyRandomDropCellPositionGenerator.new()
-    local self = setmetatable(BaseDropCellPositionGenerator.new(), AnyRandomDropCellPositionGenerator)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function AnyRandomDropCellPositionGenerator:update(allBinaryGameLayerManager, geographicMapInterface)
-        self.geographicMapInterface = geographicMapInterface
-        local basicGeographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local randomFactory = MyRandomFactory.getInstance()
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local total = tiledLayer:getColumns() * tiledLayer:getRows()
-        local randomColumn = 0
-        local randomRow = 0
-        local geographicMapCellPosition = nil
-        do
-            local index = total
-            while (function() index = index - 1 return index end)() >= 0 do
-            randomColumn = randomFactory:getAbsoluteNextInt(tiledLayer:getColumns())
-            randomRow = randomFactory:getAbsoluteNextInt(tiledLayer:getRows())
-            geographicMapCellPosition = basicGeographicMapCellPositionFactory:getAt(randomColumn, randomRow)
-            if self:isDropAllowedAt(geographicMapCellPosition) then
-                self.list:add(geographicMapCellPosition)
-            end
-            end
-        end
-end
+(define (AnyRandomDropCellPositionGenerator.jinit_0 this)
+  (BaseDropCellPositionGenerator.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_geographicMapInterface this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+  (void))
+(define (AnyRandomDropCellPositionGenerator.jnew_0)
+  (define this (new AnyRandomDropCellPositionGenerator% [jclass "AnyRandomDropCellPositionGenerator"]))
+  (AnyRandomDropCellPositionGenerator.jinit_0 this)
+  this)
 
 
--- throws Exception
-function AnyRandomDropCellPositionGenerator:processTick(allBinaryLayerManager)
-end
-
-return AnyRandomDropCellPositionGenerator
 

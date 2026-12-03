@@ -1,53 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local Layer = require("org.allbinary.layer.Layer")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LinePathAnimation%
+  (class JObject%
+    (super-new)
+    (define/public (jm_paint_4 _graphics _point _nextPoint _tiledLayer)
+    (let ()
+      (let/ec jreturn
+        (send _graphics jm_drawLine_4 (send _nextPoint jm_getX_0) (send _nextPoint jm_getY_0) (send _point jm_getX_0) (send _point jm_getY_0)))))))
+(define (LinePathAnimation.jclassValue) LinePathAnimation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LinePathAnimation.jcell_instance 'jnone)
+(define (LinePathAnimation.jstatic_instance)
+  (when (eq? LinePathAnimation.jcell_instance 'jnone) (set! LinePathAnimation.jcell_instance (LinePathAnimation.jnew_0)))
+  LinePathAnimation.jcell_instance)
+(define (LinePathAnimation.jsetstatic_instance value) (set! LinePathAnimation.jcell_instance value))
 
-local LinePathAnimation = {}
-LinePathAnimation.__index = LinePathAnimation
-LinePathAnimation.className = "LinePathAnimation"
+(define (LinePathAnimation.jinit_0 this)
+  (void))
+(define (LinePathAnimation.jnew_0)
+  (define this (new LinePathAnimation% [jclass "LinePathAnimation"]))
+  (LinePathAnimation.jinit_0 this)
+  this)
 
-function LinePathAnimation.new()
-    local self = setmetatable({}, LinePathAnimation)
-    return self
-end
-
-
-function LinePathAnimation.getInstance()
-        return LinePathAnimation.instance
-end
+(define (LinePathAnimation.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LinePathAnimation.jstatic_instance)))))
 
 
-function LinePathAnimation:paint(graphics, point, nextPoint, tiledLayer)
-        graphics:drawLine(nextPoint:getX(), nextPoint:getY(), point:getX(), point:getY())
-end
-
-LinePathAnimation.instance = LinePathAnimation.new()
-
-return LinePathAnimation
 

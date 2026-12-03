@@ -1,56 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology.event
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.rts.technology.event
 
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TechEventHandler%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_process_2 _eventObject _eventListenerInterface)
+    (let ([_techEventListenerInterface JR.null])
+      (let/ec jreturn
+        (set! _techEventListenerInterface _eventListenerInterface)
+        (send _techEventListenerInterface jm_onTechEvent_1 _eventObject))))))
+(define (TechEventHandler.jclassValue) TechEventHandler%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TechEventHandler.jcell_eventHandler 'jnone)
+(define (TechEventHandler.jstatic_eventHandler)
+  (when (eq? TechEventHandler.jcell_eventHandler 'jnone) (set! TechEventHandler.jcell_eventHandler (TechEventHandler.jnew_0)))
+  TechEventHandler.jcell_eventHandler)
+(define (TechEventHandler.jsetstatic_eventHandler value) (set! TechEventHandler.jcell_eventHandler value))
 
-local TechEventHandler = {}
-TechEventHandler.__index = TechEventHandler
-TechEventHandler.className = "TechEventHandler"
-setmetatable(TechEventHandler, {__index = BasicEventHandler})
+(define (TechEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (TechEventHandler.jnew_0)
+  (define this (new TechEventHandler% [jclass "TechEventHandler"]))
+  (TechEventHandler.jinit_0 this)
+  this)
 
-
-function TechEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), TechEventHandler)
-    return self
-end
-
-
-function TechEventHandler.getInstance()
-        return TechEventHandler.eventHandler
-end
+(define (TechEventHandler.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TechEventHandler.jstatic_eventHandler)))))
 
 
--- throws Exception
-function TechEventHandler:process(eventObject, eventListenerInterface)
-        local techEventListenerInterface = (eventListenerInterface)
-        techEventListenerInterface:onTechEvent(eventObject)
-end
-
-TechEventHandler.eventHandler = TechEventHandler.new()
-
-return TechEventHandler
 

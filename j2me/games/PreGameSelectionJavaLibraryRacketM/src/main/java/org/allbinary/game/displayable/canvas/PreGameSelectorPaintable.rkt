@@ -1,74 +1,65 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local CanvasDrawLineString = require("org.allbinary.graphics.draw.CanvasDrawLineString")
-local InitUpdatePaintable = require("org.allbinary.graphics.paint.InitUpdatePaintable")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable.rkt")
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/draw/CanvasDrawLineString.rkt" (CanvasDrawLineString.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/paint/InitUpdatePaintable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PreGameSelectorPaintable%
+  (class InitUpdatePaintable%
+    (super-new)
+    (field [f_title JR.null])
+    (field [f_canvasDrawLineString JR.null])
+    (field [f_preGameScrollSelectionForm JR.null])
+    (define/override (jm_update_0)
+    (let ([_displayInfo JR.null])
+      (let/ec jreturn
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (send _displayInfo jm_getLastHalfWidth_0) 0)))))
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn
+        (send _graphics jm_setColor_1 (JR.className (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
+        (send (get-field f_canvasDrawLineString this) jm_paint_3 _graphics (get-field f_title this) 0)
+        (send (send this jm_getPreGameSelectionForm_0) jm_paint_1 _graphics))))
+    (define/public (jm_getPreGameSelectionForm_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_preGameScrollSelectionForm this)))))))
+(define (PreGameSelectorPaintable.jclassValue) PreGameSelectorPaintable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PreGameSelectorPaintable = {}
-PreGameSelectorPaintable.__index = PreGameSelectorPaintable
-PreGameSelectorPaintable.className = "PreGameSelectorPaintable"
-setmetatable(PreGameSelectorPaintable, {__index = InitUpdatePaintable})
-
-function PreGameSelectorPaintable:_init_fields()
-    self.title = nil
-    self.canvasDrawLineString = nil
-    self.preGameScrollSelectionForm = nil
-end
-
-
-function PreGameSelectorPaintable.new(title, preGameScrollSelectionForm)
-    local self = setmetatable(InitUpdatePaintable.new(), PreGameSelectorPaintable)
-    self:_init_fields()
-        self.title = title
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-        self.preGameScrollSelectionForm = preGameScrollSelectionForm
-    return self
-end
-
-
-function PreGameSelectorPaintable:update()
-        local displayInfo = DisplayInfoSingleton.getInstance()
-        self.canvasDrawLineString = CanvasDrawLineString.new(displayInfo:getLastHalfWidth(), 0)
-end
-
-
-function PreGameSelectorPaintable:paint(graphics)
-        graphics:setColor(math.tointeger(BasicColorFactory.getInstance().WHITE // 1))
-        self.canvasDrawLineString:paint(graphics, self.title, 0)
-        self:getPreGameSelectionForm():paint(graphics)
-end
+(define (PreGameSelectorPaintable.jinit_2 this _title _preGameScrollSelectionForm)
+    
+    
+    
+    (let ([_displayInfo JR.null])
+      (let/ec jreturn
+        (set-field! f_title this _title)
+        (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
+        (set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (send _displayInfo jm_getLastHalfWidth_0) 0))
+        (set-field! f_preGameScrollSelectionForm this _preGameScrollSelectionForm))))
+(define (PreGameSelectorPaintable.jnew_2 _title _preGameScrollSelectionForm)
+  (define this (new PreGameSelectorPaintable% [jclass "PreGameSelectorPaintable"]))
+  (PreGameSelectorPaintable.jinit_2 this _title _preGameScrollSelectionForm)
+  this)
 
 
-function PreGameSelectorPaintable:getPreGameSelectionForm()
-        return self.preGameScrollSelectionForm
-end
-
-return PreGameSelectorPaintable
 

@@ -1,201 +1,175 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.opengles
 
--- local ByteBuffer = require("java.nio.ByteBuffer")
--- local ByteOrder = require("java.nio.ByteOrder")
--- local FloatBuffer = require("java.nio.FloatBuffer")
--- local GL = require("javax.microedition.khronos.opengles.GL")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local Image = require("javax.microedition.lcdui.Image")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local OpenGLLogUtil = require("org.allbinary.graphics.opengles.OpenGLLogUtil")
-local GLUtil = require("org.allbinary.opengles.GLUtil")
-local PlatformBitmapBaseFactory = require("org.allbinary.platform.graphics.PlatformBitmapBaseFactory")
-local PlatformTextureBaseFactory = require("org.allbinary.platform.opengles.PlatformTextureBaseFactory")
-local OpenGLESImage = require("org.allbinary.image.opengles.OpenGLESImage")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/nio/ByteBuffer.rkt"
+  "../../../../java/nio/ByteOrder.rkt"
+  "../../../../java/nio/FloatBuffer.rkt"
+  "./OpenGLESImage.rkt")
+(lazy-require ["../../../../javax/microedition/khronos/opengles/GL10.rkt" (GL10.jstatic_GL_FLOAT GL10.jstatic_GL_TRIANGLE_STRIP GL10.jstatic_GL_VERTEX_ARRAY GL10.jstatic_GL_TEXTURE_COORD_ARRAY GL10.jstatic_GL_TEXTURE_2D)])
+(lazy-require ["../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/opengles/OpenGLLogUtil.rkt" (OpenGLLogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/opengles/GLUtil.rkt" (GLUtil.jm_getInstance_0)])
+(lazy-require ["./OpenGLESImageDraw.rkt" (OpenGLESImageDraw.jnew_0 OpenGLESImageDraw.jm_getInstance_0 OpenGLESImageDraw.jclassValue OpenGLESImageDraw.jinit_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./OpenGLESImage.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define OpenGLESGL10Image%
+  (class OpenGLESImage%
+    (super-new)
+    (inherit/super jm_initTexture_1)
+    (field [f_textureVertexFloatBuffer JR.null])
+    (field [f_realOpenGLESImageDraw JR.null])
+    (field [f_openGLESImageDraw JR.null])
+    (define/public (jm_initVertices_0)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 0.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 1.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 1.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 1.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 0.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 0.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 1.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_put_1 0.0)
+        (send (get-field f_textureVertexFloatBuffer this) jm_rewind_0))))
+    (define/override (jm_set_1 _gl)
+    (let ([_gl10 JR.null])
+      (let/ec jreturn
+        (set! _gl10 _gl)
+        (when (super jm_initTexture_1 _gl10)
+            (begin
+            (JR.className (get-field f_textureFactory this))
+            (send _gl10 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (set-field! f_openGLESImageDraw this (get-field f_realOpenGLESImageDraw this))
+            (send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl10 this))))))
+    (define/override (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_openGLESImageDraw this) jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z))))
+    (define/override (jm_draw_4 _gl _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_openGLESImageDraw this) jm_draw_4 _gl _x _y _z))))))
+(define (OpenGLESGL10Image.jclassValue) OpenGLESGL10Image%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLESGL10Image = {}
-OpenGLESGL10Image.__index = OpenGLESGL10Image
-OpenGLESGL10Image.className = "OpenGLESGL10Image"
-setmetatable(OpenGLESGL10Image, {__index = OpenGLESImage})
-
-function OpenGLESGL10Image:_init_fields()
-    self.textureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2):order(ByteOrder.nativeOrder()):asFloatBuffer()
-    self.realOpenGLESImageDraw = (function()
-        local o = OpenGLESImageDraw.new and OpenGLESImageDraw.new() or setmetatable({}, {__index = OpenGLESImageDraw})
-        self.glUtil = GLUtil.getInstance()
-        self.displayInfoSingleton = DisplayInfoSingleton.getInstance()
-        self.textureVertexFloatBuffer = self.textureVertexFloatBuffer
-        self.regionTextureRectangleFloatArray = java_new_array(0.0, 8)
-        self.regionTextureVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 2):order(ByteOrder.nativeOrder()):asFloatBuffer()
-        self.regionRectangleFloatArray = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0}
-        self.regionRectangleVertexFloatBuffer = ByteBuffer.allocateDirect(4 * 4 * 3):order(ByteOrder.nativeOrder()):asFloatBuffer()
-        self.openGLESImageProperties = self.openGLESImageProperties
-        
-
-        function o:drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-            local imageWidth = self:getWidth()
-            local imageHeight = self:getHeight()
-            self.regionRectangleFloatArray[8] = (viewHeight + 0.0)
-            self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - height
-            self.regionRectangleFloatArray[4] = width
-            self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
-            self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
-            self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-            self.regionTextureRectangleFloatArray[1] = x_src / imageWidth
-            self.regionTextureRectangleFloatArray[2] = (y_src + height) / imageHeight
-            self.regionTextureRectangleFloatArray[3] = (x_src + width) / imageWidth
-            self.regionTextureRectangleFloatArray[4] = self.regionTextureRectangleFloatArray[2]
-            self.regionTextureRectangleFloatArray[5] = self.regionTextureRectangleFloatArray[1]
-            self.regionTextureRectangleFloatArray[6] = y_src / imageHeight
-            self.regionTextureRectangleFloatArray[7] = self.regionTextureRectangleFloatArray[3]
-            self.regionTextureRectangleFloatArray[8] = self.regionTextureRectangleFloatArray[6]
-            local u_center = (self.regionTextureRectangleFloatArray[1] + self.regionTextureRectangleFloatArray[3]) / 2.0
-            local v_center = (self.regionTextureRectangleFloatArray[6] + self.regionTextureRectangleFloatArray[2]) / 2.0
-            self.glUtil:rotateUVs(self.regionTextureRectangleFloatArray, (-self.openGLESImageProperties.angle + 0.0), u_center, v_center)
-            gl:glPushMatrix()
-            local imageProcessor = self.imageProcessor
-            self.openGLESImageTranslate:translate(gl, self, (x + 0.0), (-y + 0.0))
-            imageProcessor:scale(gl, self.openGLESImageProperties.scaleX, self.openGLESImageProperties.scaleY)
-            imageProcessor:colorMask(gl, self.openGLESImageProperties.redf, self.openGLESImageProperties.greenf, self.openGLESImageProperties.bluef, self.openGLESImageProperties.alphaf)
-            self.openGLESImageTranslate:translate2(gl, self)
-            self.regionRectangleVertexFloatBuffer:put(self.regionRectangleFloatArray)
-            self.glUtil:position(self.regionRectangleVertexFloatBuffer, 0)
-            gl:glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-            gl:glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-            gl:glEnable(self.GL10.GL_TEXTURE_2D)
-            gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-            gl:glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-            self.regionTextureVertexFloatBuffer:put(self.regionTextureRectangleFloatArray)
-            self.glUtil:position(self.regionTextureVertexFloatBuffer, 0)
-            gl:glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.regionTextureVertexFloatBuffer)
-            gl:glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl:glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-            gl:glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-            gl:glDisable(self.GL10.GL_TEXTURE_2D)
-            gl:glPopMatrix()
-        end
-        
-
-        function o:draw(gl, x, y, z)
-            local width = self:getWidth()
-            local height = self:getHeight()
-            self.regionRectangleFloatArray[8] = (self.displayInfoSingleton:getLastHeight() + 0.0)
-            self.regionRectangleFloatArray[2] = self.regionRectangleFloatArray[8] - height
-            self.regionRectangleFloatArray[4] = (width + 0.0)
-            self.regionRectangleFloatArray[5] = self.regionRectangleFloatArray[2]
-            self.regionRectangleFloatArray[10] = self.regionRectangleFloatArray[4]
-            self.regionRectangleFloatArray[11] = self.regionRectangleFloatArray[8]
-            self.regionTextureRectangleFloatArray[1] = 0.0
-            self.regionTextureRectangleFloatArray[2] = 1.0
-            self.regionTextureRectangleFloatArray[3] = 1.0
-            self.regionTextureRectangleFloatArray[4] = 1.0
-            self.regionTextureRectangleFloatArray[5] = 0.0
-            self.regionTextureRectangleFloatArray[6] = 0.0
-            self.regionTextureRectangleFloatArray[7] = 1.0
-            self.regionTextureRectangleFloatArray[8] = 0.0
-            gl:glPushMatrix()
-            self.openGLESImageTranslate:translate(gl, self, (x + 0.0), (-y + 0.0))
-            local imageProcessor = self.imageProcessor
-            imageProcessor:scale(gl, self.openGLESImageProperties.scaleX, self.openGLESImageProperties.scaleY)
-            imageProcessor:colorMask(gl, self.openGLESImageProperties.redf, self.openGLESImageProperties.greenf, self.openGLESImageProperties.bluef, self.openGLESImageProperties.alphaf)
-            self.openGLESImageTranslate:translate2(gl, self)
-            self.regionRectangleVertexFloatBuffer:put(self.regionRectangleFloatArray)
-            self.glUtil:position(self.regionRectangleVertexFloatBuffer, 0)
-            gl:glVertexPointer(3, self.GL10.GL_FLOAT, 0, self.regionRectangleVertexFloatBuffer)
-            gl:glEnableClientState(self.GL10.GL_VERTEX_ARRAY)
-            gl:glEnable(self.GL10.GL_TEXTURE_2D)
-            gl:glBindTexture(self.GL10.GL_TEXTURE_2D, self.openGLESImageProperties.textureID)
-            gl:glEnableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-            self.glUtil:rotateUVs(self.regionTextureRectangleFloatArray, (-self.openGLESImageProperties.angle + 0.0), 0.5, 0.5)
-            self.glUtil:position(self.textureVertexFloatBuffer, 0)
-            self.textureVertexFloatBuffer:put(self.regionTextureRectangleFloatArray)
-            self.glUtil:position(self.textureVertexFloatBuffer, 0)
-            gl:glTexCoordPointer(2, self.GL10.GL_FLOAT, 0, self.textureVertexFloatBuffer)
-            gl:glDrawArrays(self.GL10.GL_TRIANGLE_STRIP, 0, 4)
-            gl:glDisableClientState(self.GL10.GL_VERTEX_ARRAY)
-            gl:glDisableClientState(self.GL10.GL_TEXTURE_COORD_ARRAY)
-            gl:glDisable(self.GL10.GL_TEXTURE_2D)
-            gl:glPopMatrix()
-        end
-        return o
-    end)()
-    self.openGLESImageDraw = OpenGLESImageDraw.getInstance()
-end
-
-
-function OpenGLESGL10Image.new(image, bitmapFactory, textureFactory)
-    local self = setmetatable(OpenGLESImage.new(image, bitmapFactory, textureFactory), OpenGLESGL10Image)
-    self:_init_fields()
-        -- super(...) made self above
-        self:initVertices()
-    return self
-end
-
-
-function OpenGLESGL10Image:initVertices()
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:put(1.0)
-        self.textureVertexFloatBuffer:put(0.0)
-        self.textureVertexFloatBuffer:rewind()
-end
+(define (OpenGLESGL10Image.jinit_3 this _image _bitmapFactory _textureFactory)
+  (JR.superInit this 'jsuper_3 _image _bitmapFactory _textureFactory)
+    (set-field! f_textureVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))))))
+    (set-field! f_realOpenGLESImageDraw this (let* (
+      [janon_m1 (lambda (_gl _viewHeight _x_src _y_src _width _height _x _y _z)
+    (let ([_imageWidth JR.null][_imageHeight JR.null][_u_center JR.null][_v_center JR.null][_imageProcessor JR.null])
+      (let/ec jreturn
+            (set! _imageWidth (send this jm_getWidth_0))
+            (set! _imageHeight (send this jm_getHeight_0))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 7 (JR.toDouble _viewHeight))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 1 (JR.i32 (- (vector-ref (get-field f_regionRectangleFloatArray this) 7) _height)))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 3 _width)
+            (vector-set! (get-field f_regionRectangleFloatArray this) 4 (vector-ref (get-field f_regionRectangleFloatArray this) 1))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 9 (vector-ref (get-field f_regionRectangleFloatArray this) 3))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 10 (vector-ref (get-field f_regionRectangleFloatArray this) 7))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 0 (JR.idiv _x_src _imageWidth))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 1 (JR.idiv (JR.i32 (+ _y_src _height)) _imageHeight))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 2 (JR.idiv (JR.i32 (+ _x_src _width)) _imageWidth))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 3 (vector-ref (get-field f_regionTextureRectangleFloatArray this) 1))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 4 (vector-ref (get-field f_regionTextureRectangleFloatArray this) 0))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 5 (JR.idiv _y_src _imageHeight))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 6 (vector-ref (get-field f_regionTextureRectangleFloatArray this) 2))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 7 (vector-ref (get-field f_regionTextureRectangleFloatArray this) 5))
+            (set! _u_center (/ (JR.i32 (+ (vector-ref (get-field f_regionTextureRectangleFloatArray this) 0) (vector-ref (get-field f_regionTextureRectangleFloatArray this) 2))) 2.0))
+            (set! _v_center (/ (JR.i32 (+ (vector-ref (get-field f_regionTextureRectangleFloatArray this) 5) (vector-ref (get-field f_regionTextureRectangleFloatArray this) 1))) 2.0))
+            (JR.className (get-field f_glUtil this))
+            (send _gl jm_glPushMatrix_0)
+            (set! _imageProcessor (get-field f_imageProcessor this))
+            (JR.className (get-field f_openGLESImageTranslate this))
+            (send _imageProcessor jm_scale_3 _gl (get-field f_scaleX (get-field f_openGLESImageProperties this)) (get-field f_scaleY (get-field f_openGLESImageProperties this)))
+            (send _imageProcessor jm_colorMask_5 _gl (get-field f_redf (get-field f_openGLESImageProperties this)) (get-field f_greenf (get-field f_openGLESImageProperties this)) (get-field f_bluef (get-field f_openGLESImageProperties this)) (get-field f_alphaf (get-field f_openGLESImageProperties this)))
+            (JR.className (get-field f_openGLESImageTranslate this))
+            (JR.className (get-field f_regionRectangleVertexFloatBuffer this))
+            (JR.className (get-field f_glUtil this))
+            (send _gl jm_glVertexPointer_4 3 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionRectangleVertexFloatBuffer this))
+            (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
+            (send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (get-field f_textureID (get-field f_openGLESImageProperties this)))
+            (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
+            (JR.className (get-field f_regionTextureVertexFloatBuffer this))
+            (JR.className (get-field f_glUtil this))
+            (send _gl jm_glTexCoordPointer_4 2 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionTextureVertexFloatBuffer this))
+            (send _gl jm_glDrawArrays_3 (GL10.jstatic_GL_TRIANGLE_STRIP) 0 4)
+            (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
+            (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
+            (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (send _gl jm_glPopMatrix_0))))]
+      [janon_m2 (lambda (_gl _x _y _z)
+    (let ([_width JR.null][_height JR.null][_imageProcessor JR.null])
+      (let/ec jreturn
+            (set! _width (send this jm_getWidth_0))
+            (set! _height (send this jm_getHeight_0))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 7 (JR.toDouble (JR.className (get-field f_displayInfoSingleton this))))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 1 (JR.i32 (- (vector-ref (get-field f_regionRectangleFloatArray this) 7) _height)))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 3 (JR.toDouble _width))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 4 (vector-ref (get-field f_regionRectangleFloatArray this) 1))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 9 (vector-ref (get-field f_regionRectangleFloatArray this) 3))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 10 (vector-ref (get-field f_regionRectangleFloatArray this) 7))
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 0 0.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 1 1.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 2 1.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 3 1.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 4 0.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 5 0.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 6 1.0)
+            (vector-set! (get-field f_regionTextureRectangleFloatArray this) 7 0.0)
+            (send _gl jm_glPushMatrix_0)
+            (JR.className (get-field f_openGLESImageTranslate this))
+            (set! _imageProcessor (get-field f_imageProcessor this))
+            (send _imageProcessor jm_scale_3 _gl (get-field f_scaleX (get-field f_openGLESImageProperties this)) (get-field f_scaleY (get-field f_openGLESImageProperties this)))
+            (send _imageProcessor jm_colorMask_5 _gl (get-field f_redf (get-field f_openGLESImageProperties this)) (get-field f_greenf (get-field f_openGLESImageProperties this)) (get-field f_bluef (get-field f_openGLESImageProperties this)) (get-field f_alphaf (get-field f_openGLESImageProperties this)))
+            (JR.className (get-field f_openGLESImageTranslate this))
+            (JR.className (get-field f_regionRectangleVertexFloatBuffer this))
+            (JR.className (get-field f_glUtil this))
+            (send _gl jm_glVertexPointer_4 3 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionRectangleVertexFloatBuffer this))
+            (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
+            (send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (get-field f_textureID (get-field f_openGLESImageProperties this)))
+            (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
+            (JR.className (get-field f_glUtil this))
+            (JR.className (get-field f_glUtil this))
+            (send (get-field f_textureVertexFloatBuffer this) jm_put_1 (get-field f_regionTextureRectangleFloatArray this))
+            (JR.className (get-field f_glUtil this))
+            (send _gl jm_glTexCoordPointer_4 2 (GL10.jstatic_GL_FLOAT) 0 (get-field f_textureVertexFloatBuffer this))
+            (send _gl jm_glDrawArrays_3 (GL10.jstatic_GL_TRIANGLE_STRIP) 0 4)
+            (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
+            (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
+            (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (send _gl jm_glPopMatrix_0))))]
+      [janon (new (class (OpenGLESImageDraw.jclassValue) (super-new) (field [f_glUtil JR.null]) (field [f_displayInfoSingleton JR.null]) (field [f_textureVertexFloatBuffer JR.null]) (field [f_regionTextureRectangleFloatArray JR.null]) (field [f_regionTextureVertexFloatBuffer JR.null]) (field [f_regionRectangleFloatArray JR.null]) (field [f_regionRectangleVertexFloatBuffer JR.null]) (field [f_openGLESImageProperties JR.null])
+        (define/override (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z) (janon_m1 _gl _viewHeight _x_src _y_src _width _height _x _y _z))
+        (define/override (jm_draw_4 _gl _x _y _z) (janon_m2 _gl _x _y _z))) [jclass "OpenGLESImageDraw"])])
+    (OpenGLESImageDraw.jinit_0 janon)
+    janon))
+    (set-field! f_openGLESImageDraw this (OpenGLESImageDraw.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (send this jm_initVertices_0))))
+(define (OpenGLESGL10Image.jnew_3 _image _bitmapFactory _textureFactory)
+  (define this (new OpenGLESGL10Image% [jclass "OpenGLESGL10Image"]))
+  (OpenGLESGL10Image.jinit_3 this _image _bitmapFactory _textureFactory)
+  this)
 
 
-function OpenGLESGL10Image:set(gl)
-        local gl10 = gl
-        if OpenGLESImage.initTexture(self, gl10) then
-            self.textureFactory:load(gl10, self.GL10.GL_TEXTURE_2D, 0, self, 0, true)
-            gl10:glDisable(self.GL10.GL_TEXTURE_2D)
-            self.openGLESImageDraw = self.realOpenGLESImageDraw
-            OpenGLLogUtil.getInstance():logError(gl10, self)
-        end
-end
-
-
-function OpenGLESGL10Image:drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-        self.openGLESImageDraw:drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-end
-
-
-function OpenGLESGL10Image:draw(gl, x, y, z)
-        self.openGLESImageDraw:draw(gl, x, y, z)
-end
-
-return OpenGLESGL10Image
 

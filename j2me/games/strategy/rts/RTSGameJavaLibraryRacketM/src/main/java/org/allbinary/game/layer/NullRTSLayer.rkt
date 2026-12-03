@@ -1,149 +1,110 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local GameNotificationHud = require("org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud")
-local DestroyedEvent = require("org.allbinary.game.combat.destroy.event.DestroyedEvent")
-local PlayerGameInput = require("org.allbinary.game.input.PlayerGameInput")
-local NullRTSFormInputFactory = require("org.allbinary.game.input.form.NullRTSFormInputFactory")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local Sound = require("org.allbinary.media.audio.Sound")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./NullPathFindingLayer.rkt"
+  "./RTSPlayerLayerInterface.rkt")
+(lazy-require ["../../../../org/allbinary/game/input/form/NullRTSFormInputFactory.rkt" (NullRTSFormInputFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./NullPathFindingLayer.rkt"))
+(provide (all-from-out "./RTSPlayerLayerInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define NullRTSLayer%
+  (class NullPathFindingLayer%
+    (super-new)
+    (define/override (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_processInput_1 _layerManager)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_initInputProcessors_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getGameNotificationHud_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCurrentScrollSelectionForm_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setCurrentScrollSelectionForm_1 _currentScrollSelectionForm)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getBuildingScrollSelectionForm_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getPlayerGameInput_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_onEvent_1 _eventObject)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_onDestroyed_1 _destroyedEvent)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_processTick_1 _allBinaryLayerManager)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCapital_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getRTSFormInput_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (NullRTSFormInputFactory.jm_getInstance_0)))))
+    (define/public (jm_add_1 _sound)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getPlayerOwnedRTSLayers_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_implmentsArtificialIntelligenceCompositeInterface_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (NullRTSLayer.jclassValue) NullRTSLayer%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NullRTSLayer.jcell_NULL_RTS_LAYER 'jnone)
+(define (NullRTSLayer.jstatic_NULL_RTS_LAYER)
+  (when (eq? NullRTSLayer.jcell_NULL_RTS_LAYER 'jnone) (set! NullRTSLayer.jcell_NULL_RTS_LAYER (NullRTSLayer.jnew_0)))
+  NullRTSLayer.jcell_NULL_RTS_LAYER)
+(define (NullRTSLayer.jsetstatic_NULL_RTS_LAYER value) (set! NullRTSLayer.jcell_NULL_RTS_LAYER value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NullRTSLayer = {}
-NullRTSLayer.__index = NullRTSLayer
-NullRTSLayer.className = "NullRTSLayer"
-setmetatable(NullRTSLayer, {__index = NullPathFindingLayer})
-
-function NullRTSLayer.new()
-    local self = setmetatable(NullPathFindingLayer.new(), NullRTSLayer)
-    return self
-end
-
-
-function NullRTSLayer:getName()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRTSLayer:processInput(layerManager)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:initInputProcessors()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getGameNotificationHud()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getCurrentScrollSelectionForm()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:setCurrentScrollSelectionForm(currentScrollSelectionForm)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getBuildingScrollSelectionForm()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getPlayerGameInput()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:onEvent(eventObject)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function NullRTSLayer:onDestroyed(destroyedEvent)
-        error(java_exception("RuntimeException"), 0)
-end
+(define (NullRTSLayer.jinit_0 this)
+  (NullPathFindingLayer.jinit_0 this)
+  (void))
+(define (NullRTSLayer.jnew_0)
+  (define this (new NullRTSLayer% [jclass "NullRTSLayer"]))
+  (NullRTSLayer.jinit_0 this)
+  this)
 
 
--- throws Exception
-function NullRTSLayer:processTick(allBinaryLayerManager)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getCapital()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getRTSFormInput()
-        return NullRTSFormInputFactory.getInstance()
-end
-
-
-function NullRTSLayer:add(sound)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:getPlayerOwnedRTSLayers()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function NullRTSLayer:implmentsArtificialIntelligenceCompositeInterface()
-        error(java_exception("RuntimeException"), 0)
-end
-
-NullRTSLayer.NULL_RTS_LAYER = NullRTSLayer.new()
-
-return NullRTSLayer
 

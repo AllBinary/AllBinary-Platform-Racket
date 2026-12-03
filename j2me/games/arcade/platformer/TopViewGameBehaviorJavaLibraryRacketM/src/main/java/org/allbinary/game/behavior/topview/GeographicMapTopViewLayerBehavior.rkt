@@ -1,120 +1,98 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.behavior.topview
 
-local VelocityProperties = require("org.allbinary.game.physics.velocity.VelocityProperties")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local BasicTopViewGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.topview.BasicTopViewGeographicMapCellTypeFactory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local TopViewGameLayerBehavior = require("org.allbinary.game.behavior.topview.TopViewGameLayerBehavior")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./TopViewGameLayerBehavior.rkt")
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.rkt" (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)])
+(provide (all-defined-out))
+(provide (all-from-out "./TopViewGameLayerBehavior.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapTopViewLayerBehavior%
+  (class TopViewGameLayerBehavior%
+    (super-new)
+    (define/public (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6 _geographicMapInterfaceArray _geographicMapCellTypeArray _velocityProperties _layer _x _y)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+    (define/public (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5 _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition _velocityProperties _layer)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+    (define/public (jm_getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap_5 _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPositionList _velocityProperties _layer)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+    (define/public (jm_gravity_4 _velocityProperties _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_left_4 _geographicMapInterfaceArray _geographicMapCellTypeArray _velocityProperties _layer)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_move_6 _geographicMapInterfaceArray _geographicMapCellTypeArray _velocityProperties _layer _x _y)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_moveAndLand_7 _geographicMapInterfaceArray _geographicMapCellTypeArray _geographicMapCellPosition _velocityProperties _layer _x _y)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_right_4 _geographicMapInterfaceArray _geographicMapCellTypeArray _velocityProperties _layer)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_hasSolidBlock_2 _geographicMapInterfaceArray _geographicMapCellTypeArray)
+    (let ([_size JR.null][_basicTopViewGeographicMapCellTypeFactory JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _size (JR.length _geographicMapInterfaceArray))
+        (set! _basicTopViewGeographicMapCellTypeFactory JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _basicTopViewGeographicMapCellTypeFactory (JR.className (vector-ref _geographicMapInterfaceArray _index)))
+            (when (JR.className (get-field f_BLOCK_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory))
+                (begin
+                (jreturn #t))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn #f))))
+    (define/public (jm_isOffMap_2 _geographicMapInterfaceArray _geographicMapCellTypeArray)
+    (let ([_size JR.null][_basicTopViewGeographicMapCellTypeFactory JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _size (JR.length _geographicMapInterfaceArray))
+        (set! _basicTopViewGeographicMapCellTypeFactory JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _basicTopViewGeographicMapCellTypeFactory (JR.className (vector-ref _geographicMapInterfaceArray _index)))
+            (when (JR.className (get-field f_OFF_MAP_CELL_TYPE _basicTopViewGeographicMapCellTypeFactory))
+                (begin
+                (jreturn #t))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (jreturn #f))))))
+(define (GeographicMapTopViewLayerBehavior.jclassValue) GeographicMapTopViewLayerBehavior%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeographicMapTopViewLayerBehavior = {}
-GeographicMapTopViewLayerBehavior.__index = GeographicMapTopViewLayerBehavior
-GeographicMapTopViewLayerBehavior.className = "GeographicMapTopViewLayerBehavior"
-setmetatable(GeographicMapTopViewLayerBehavior, {__index = TopViewGameLayerBehavior})
-
-
-function GeographicMapTopViewLayerBehavior.new(maxGravityActionIndex)
-    local self = setmetatable(TopViewGameLayerBehavior.new(maxGravityActionIndex), GeographicMapTopViewLayerBehavior)
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
-        return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer)
-        return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPositionList, velocityProperties, layer)
-        return SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:gravity(velocityProperties, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition)
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:left(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer)
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:move(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y)
-        return false
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y)
-end
-
-
--- throws Exception
-function GeographicMapTopViewLayerBehavior:right(geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer)
-end
-
-
-function GeographicMapTopViewLayerBehavior:hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        local basicTopViewGeographicMapCellTypeFactory = nil
-        for index = 0, size - 1 do
-            basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index + 1]:getGeographicMapCellTypeFactory()
-            if basicTopViewGeographicMapCellTypeFactory.BLOCK_CELL_TYPE:isType(geographicMapCellTypeArray[index + 1]) then
-                return true
-            end
-        end
-        return false
-end
+(define (GeographicMapTopViewLayerBehavior.jinit_1 this _maxGravityActionIndex)
+  (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (GeographicMapTopViewLayerBehavior.jnew_1 _maxGravityActionIndex)
+  (define this (new GeographicMapTopViewLayerBehavior% [jclass "GeographicMapTopViewLayerBehavior"]))
+  (GeographicMapTopViewLayerBehavior.jinit_1 this _maxGravityActionIndex)
+  this)
 
 
-function GeographicMapTopViewLayerBehavior:isOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray)
-        local size = (geographicMapInterfaceArray.n or #geographicMapInterfaceArray)
-        local basicTopViewGeographicMapCellTypeFactory = nil
-        for index = 0, size - 1 do
-            basicTopViewGeographicMapCellTypeFactory = geographicMapInterfaceArray[index + 1]:getGeographicMapCellTypeFactory()
-            if basicTopViewGeographicMapCellTypeFactory.OFF_MAP_CELL_TYPE:isType(geographicMapCellTypeArray[index + 1]) then
-                return true
-            end
-        end
-        return false
-end
-
-return GeographicMapTopViewLayerBehavior
 

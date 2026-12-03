@@ -1,166 +1,151 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local GraphPath = require("org.jgrapht.GraphPath")
-local DefaultWeightedEdge = require("org.jgrapht.graph.DefaultWeightedEdge")
-local SimpleWeightedGraph = require("org.jgrapht.graph.SimpleWeightedGraph")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local BasicGeographicMapUtil = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local RaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap")
-local PathFindingNode = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNode")
-local BasePathFinderGraphVisitor = require("org.allbinary.game.media.graphics.geography.map.racetrack.BasePathFinderGraphVisitor")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "./BasePathFinderGraphVisitor.rkt")
+(lazy-require ["../../../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.rkt" (BasicGeographicMapUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BasePathFinderGraphVisitor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathFinderGraphHackVisitor%
+  (class BasePathFinderGraphVisitor%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (define/override (jm_visit_3 _graph _startPathFindingNodeList _endPathFindingNodeList)
+    (let ()
+      (let/ec jreturn
+        (send this jm_fixStart_2 _graph _startPathFindingNodeList)
+        (send this jm_fixEnd_2 _graph _endPathFindingNodeList)
+        (send this jm_fixOverPassEdges_1 _graph))))
+    (define/public (jm_fixStart_2 _graph _startPathFindingNodeList)
+    (let ([_geographicMapCellPositionFactory JR.null][_tiledLayer JR.null][_startPathFindingNode JR.null][_geographicMapCellPosition JR.null][_column JR.null][_row JR.null][_nextRow JR.null][_geographicMapCellPositionNeighbor JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionFactory (JR.className (get-field f_geographicMapInterface this)))
+        (set! _tiledLayer (JR.className (get-field f_geographicMapInterface this)))
+        (begin
+            (set! _index (JR.i32 (- (send _startPathFindingNodeList jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _startPathFindingNode (send _startPathFindingNodeList jm_get_1 _index))
+            (set! _geographicMapCellPosition (get-field f_geographicMapCellPosition _startPathFindingNode))
+            (set! _column (send _geographicMapCellPosition jm_getColumn_0))
+            (set! _row (send _geographicMapCellPosition jm_getRow_0))
+            (set! _nextRow (JR.i32 (+ _row 1)))
+            (when (send _tiledLayer jm_isOnTileLayer_2 _column _nextRow)
+                (begin
+                (set! _geographicMapCellPositionNeighbor (send _geographicMapCellPositionFactory jm_getAt_2 _column _nextRow))
+                (send _graph jm_removeEdge_2 _geographicMapCellPosition _geographicMapCellPositionNeighbor))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+    (define/public (jm_fixEnd_2 _graph _endPathFindingNodeList)
+    (let ([_geographicMapCellPositionFactory JR.null][_tiledLayer JR.null][_endPathFindingNode JR.null][_geographicMapCellPosition JR.null][_column JR.null][_row JR.null][_nextRow JR.null][_geographicMapCellPositionNeighbor JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionFactory (JR.className (get-field f_geographicMapInterface this)))
+        (set! _tiledLayer (JR.className (get-field f_geographicMapInterface this)))
+        (begin
+            (set! _index (JR.i32 (- (send _endPathFindingNodeList jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _endPathFindingNode (send _endPathFindingNodeList jm_get_1 _index))
+            (set! _geographicMapCellPosition (get-field f_geographicMapCellPosition _endPathFindingNode))
+            (send _graph jm_addVertex_1 _geographicMapCellPosition)
+            (set! _column (send _geographicMapCellPosition jm_getColumn_0))
+            (set! _row (send _geographicMapCellPosition jm_getRow_0))
+            (set! _nextRow (JR.i32 (+ _row 1)))
+            (when (send _tiledLayer jm_isOnTileLayer_2 _column _nextRow)
+                (begin
+                (set! _geographicMapCellPositionNeighbor (send _geographicMapCellPositionFactory jm_getAt_2 _column _nextRow))
+                (send _graph jm_addEdge_2 _geographicMapCellPosition _geographicMapCellPositionNeighbor))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+    (define/public (jm_fixOverPassEdges_1 _graph)
+    (let ([_geographicMapCellPositionFactory JR.null][_raceTrackGeographicMap JR.null][_CellPositionArray JR.null][_overPassGeographicMapCellPosition JR.null][_underPassGeographicMapCellPosition JR.null][_rightUnderPassGeographicMapCellPosition JR.null][_leftUnderPassGeographicMapCellPosition JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionFactory (JR.className (get-field f_geographicMapInterface this)))
+        (set! _raceTrackGeographicMap (get-field f_geographicMapInterface this))
+        (set! _CellPositionArray (JR.className (send _raceTrackGeographicMap jm_getRaceTrackData_0)))
+        (begin
+            (set! _index (JR.i32 (- (JR.length _CellPositionArray) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _overPassGeographicMapCellPosition (vector-ref _CellPositionArray _index))
+            (send (get-field f_logUtil this) jm_putF_3 (JR.concat (JR.concat (JR.concat "Fixing Over Pass: " (JR.str (send _overPassGeographicMapCellPosition jm_getColumn_0))) ", ") (JR.str (send _overPassGeographicMapCellPosition jm_getRow_0))) this "fixOverPassEdges")
+            (set! _underPassGeographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 (send _overPassGeographicMapCellPosition jm_getColumn_0) (send _overPassGeographicMapCellPosition jm_getRow_0)))
+            (set! _rightUnderPassGeographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 (JR.i32 (+ (send _overPassGeographicMapCellPosition jm_getColumn_0) 1)) (send _overPassGeographicMapCellPosition jm_getRow_0)))
+            (set! _leftUnderPassGeographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 (JR.i32 (- (send _overPassGeographicMapCellPosition jm_getColumn_0) 1)) (send _overPassGeographicMapCellPosition jm_getRow_0)))
+            (send _graph jm_removeEdge_2 _underPassGeographicMapCellPosition _rightUnderPassGeographicMapCellPosition)
+            (send _graph jm_removeEdge_2 _underPassGeographicMapCellPosition _leftUnderPassGeographicMapCellPosition)
+            (send _graph jm_addVertex_1 _overPassGeographicMapCellPosition)
+            (send _graph jm_addEdge_2 _overPassGeographicMapCellPosition _rightUnderPassGeographicMapCellPosition)
+            (send _graph jm_addEdge_2 _overPassGeographicMapCellPosition _leftUnderPassGeographicMapCellPosition))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+    (define/override (jm_fixPath_3 _startPathFindingNodeList _endPathFindingNodeList _pathList)
+    (let ([_endPathFindingNode JR.null][_startPathFindingNode JR.null][_index JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _index (JR.i32 (- (send _startPathFindingNodeList jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _endPathFindingNode (send _endPathFindingNodeList jm_get_1 _index))
+            (set! _startPathFindingNode (send _startPathFindingNodeList jm_get_1 _index))
+            (when (send (BasicGeographicMapUtil.jm_getInstance_0) jm_isSameCellPosition_2 (get-field f_geographicMapCellPosition _startPathFindingNode) (get-field f_geographicMapCellPosition _endPathFindingNode))
+                (begin
+                (when (send _pathList jm_remove_1 (get-field f_geographicMapCellPosition _endPathFindingNode))
+                    (begin
+                    (send _pathList jm_remove_1 (get-field f_geographicMapCellPosition _startPathFindingNode))
+                    (send _pathList jm_addAt_2 0 (get-field f_geographicMapCellPosition _startPathFindingNode)))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (send this jm_removeOverPassEdges_1 _pathList))))
+    (define/public (jm_removeOverPassEdges_1 _pathList)
+    (let ([_geographicMapCellPositionFactory JR.null][_raceTrackGeographicMap JR.null][_CellPositionArray JR.null][_overPassGeographicMapCellPosition JR.null][_underPassGeographicMapCellPosition JR.null][_indexOf JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionFactory (JR.className (get-field f_geographicMapInterface this)))
+        (set! _raceTrackGeographicMap (get-field f_geographicMapInterface this))
+        (set! _CellPositionArray (JR.className (send _raceTrackGeographicMap jm_getRaceTrackData_0)))
+        (begin
+            (set! _index (JR.i32 (- (JR.length _CellPositionArray) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _overPassGeographicMapCellPosition (vector-ref _CellPositionArray _index))
+            (set! _underPassGeographicMapCellPosition (send _geographicMapCellPositionFactory jm_getAt_2 (send _overPassGeographicMapCellPosition jm_getColumn_0) (send _overPassGeographicMapCellPosition jm_getRow_0)))
+            (set! _indexOf (send _pathList jm_indexOf_1 _overPassGeographicMapCellPosition))
+            (when (not (= _indexOf (JR.i32 (- 1))))
+                (begin
+                (send _pathList jm_set_2 _indexOf _underPassGeographicMapCellPosition))))
+                (set! _index (JR.i32 (- _index 1))) (jloop))))))))
+    (define/override (jm_isValid_1 _graphPath)
+    (let ()
+      (let/ec jreturn
+        (if (and (and (> (JR.className (send _graphPath jm_getEdgeList_0)) (get-field f_edgeMinimum this)) (< (send _graphPath jm_getWeight_0) (get-field f_maxPathWeight this))) (> (send _graphPath jm_getWeight_0) (get-field f_minPathWeight this)))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))))
+(define (PathFinderGraphHackVisitor.jclassValue) PathFinderGraphHackVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathFinderGraphHackVisitor = {}
-PathFinderGraphHackVisitor.__index = PathFinderGraphHackVisitor
-PathFinderGraphHackVisitor.className = "PathFinderGraphHackVisitor"
-setmetatable(PathFinderGraphHackVisitor, {__index = BasePathFinderGraphVisitor})
-
-function PathFinderGraphHackVisitor:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-
-function PathFinderGraphHackVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(BasePathFinderGraphVisitor.new(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight), PathFinderGraphHackVisitor)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:visit(graph, startPathFindingNodeList, endPathFindingNodeList)
-        self:fixStart(graph, startPathFindingNodeList)
-        self:fixEnd(graph, endPathFindingNodeList)
-        self:fixOverPassEdges(graph)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixStart(graph, startPathFindingNodeList)
-        local geographicMapCellPositionFactory = self.geographicMapInterface:getGeographicMapCellPositionFactory()
-        local tiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        for index = startPathFindingNodeList:size() - 1, 0, -1 do
-            local startPathFindingNode = startPathFindingNodeList:get(index)
-            local geographicMapCellPosition = startPathFindingNode.geographicMapCellPosition
-            local column = geographicMapCellPosition:getColumn()
-            local row = geographicMapCellPosition:getRow()
-            local nextRow = row + 1
-            if tiledLayer:isOnTileLayer(column, nextRow) then
-                local geographicMapCellPositionNeighbor = geographicMapCellPositionFactory:getAt(column, nextRow)
-                graph:removeEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
-            end
-        end
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixEnd(graph, endPathFindingNodeList)
-        local geographicMapCellPositionFactory = self.geographicMapInterface:getGeographicMapCellPositionFactory()
-        local tiledLayer = self.geographicMapInterface:getAllBinaryTiledLayer()
-        for index = endPathFindingNodeList:size() - 1, 0, -1 do
-            local endPathFindingNode = endPathFindingNodeList:get(index)
-            local geographicMapCellPosition = endPathFindingNode.geographicMapCellPosition
-            graph:addVertex(geographicMapCellPosition)
-            local column = geographicMapCellPosition:getColumn()
-            local row = geographicMapCellPosition:getRow()
-            local nextRow = row + 1
-            if tiledLayer:isOnTileLayer(column, nextRow) then
-                local geographicMapCellPositionNeighbor = geographicMapCellPositionFactory:getAt(column, nextRow)
-                graph:addEdge(geographicMapCellPosition, geographicMapCellPositionNeighbor)
-            end
-        end
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixOverPassEdges(graph)
-        local geographicMapCellPositionFactory = self.geographicMapInterface:getGeographicMapCellPositionFactory()
-        local raceTrackGeographicMap = self.geographicMapInterface
-        local CellPositionArray = raceTrackGeographicMap:getRaceTrackData():getOverPassGeographicMapCellPositionArray()
-        for index = (CellPositionArray.n or #CellPositionArray) - 1, 0, -1 do
-            local overPassGeographicMapCellPosition = CellPositionArray[index + 1]
-            self.logUtil:putF("Fixing Over Pass: " .. tostring(overPassGeographicMapCellPosition:getColumn()) .. ", " .. tostring(overPassGeographicMapCellPosition:getRow()), self, "fixOverPassEdges")
-            local underPassGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(overPassGeographicMapCellPosition:getColumn(), overPassGeographicMapCellPosition:getRow())
-            local rightUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(overPassGeographicMapCellPosition:getColumn() + 1, overPassGeographicMapCellPosition:getRow())
-            local leftUnderPassGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(overPassGeographicMapCellPosition:getColumn() - 1, overPassGeographicMapCellPosition:getRow())
-            graph:removeEdge(underPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph:removeEdge(underPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
-            graph:addVertex(overPassGeographicMapCellPosition)
-            graph:addEdge(overPassGeographicMapCellPosition, rightUnderPassGeographicMapCellPosition)
-            graph:addEdge(overPassGeographicMapCellPosition, leftUnderPassGeographicMapCellPosition)
-        end
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:fixPath(startPathFindingNodeList, endPathFindingNodeList, pathList)
-        for index = startPathFindingNodeList:size() - 1, 0, -1 do
-            local endPathFindingNode = endPathFindingNodeList:get(index)
-            local startPathFindingNode = startPathFindingNodeList:get(index)
-            if BasicGeographicMapUtil.getInstance():isSameCellPosition(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition) then
-                if pathList:remove(endPathFindingNode.geographicMapCellPosition) then
-                    pathList:remove(startPathFindingNode.geographicMapCellPosition)
-                    pathList:addAt(0, startPathFindingNode.geographicMapCellPosition)
-                end
-            end
-        end
-        self:removeOverPassEdges(pathList)
-end
-
-
--- throws Exception
-function PathFinderGraphHackVisitor:removeOverPassEdges(pathList)
-        local geographicMapCellPositionFactory = self.geographicMapInterface:getGeographicMapCellPositionFactory()
-        local raceTrackGeographicMap = self.geographicMapInterface
-        local CellPositionArray = raceTrackGeographicMap:getRaceTrackData():getOverPassGeographicMapCellPositionArray()
-        for index = (CellPositionArray.n or #CellPositionArray) - 1, 0, -1 do
-            local overPassGeographicMapCellPosition = CellPositionArray[index + 1]
-            local underPassGeographicMapCellPosition = geographicMapCellPositionFactory:getAt(overPassGeographicMapCellPosition:getColumn(), overPassGeographicMapCellPosition:getRow())
-            local indexOf = pathList:indexOf(overPassGeographicMapCellPosition)
-            if indexOf ~= -1 then
-                pathList:set(indexOf, underPassGeographicMapCellPosition)
-            end
-        end
-end
+(define (PathFinderGraphHackVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (BasePathFinderGraphVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (PathFinderGraphHackVisitor.jnew_4 _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (define this (new PathFinderGraphHackVisitor% [jclass "PathFinderGraphHackVisitor"]))
+  (PathFinderGraphHackVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  this)
 
 
-function PathFinderGraphHackVisitor:isValid(graphPath)
-        if graphPath:getEdgeList():size() > self.edgeMinimum and graphPath:getWeight() < self.maxPathWeight and graphPath:getWeight() > self.minPathWeight then
-            return true
-        else
-            return false
-        end
-end
-
-return PathFinderGraphHackVisitor
 

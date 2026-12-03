@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/AllBinaryLayerCircularPool.rkt"))
 
 (define GenericTrackingLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
@@ -30,10 +31,12 @@
   GenericTrackingLayerCircularStaticPool.jcell_SINGLETON)
 (define (GenericTrackingLayerCircularStaticPool.jsetstatic_SINGLETON value) (set! GenericTrackingLayerCircularStaticPool.jcell_SINGLETON value))
 
+(define (GenericTrackingLayerCircularStaticPool.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (GenericTrackingLayerCircularStaticPool.jnew_0)
   (define this (new GenericTrackingLayerCircularStaticPool% [jclass "GenericTrackingLayerCircularStaticPool"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (GenericTrackingLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (GenericTrackingLayerCircularStaticPool.jm_getInstance_0)

@@ -1,70 +1,61 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map
 
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local PointFactory = require("org.allbinary.graphics.PointFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/graphics/CellPosition.rkt")
+(lazy-require ["../../../../../../org/allbinary/graphics/PointFactory.rkt" (PointFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/graphics/CellPosition.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapCellPosition%
+  (class CellPosition%
+    (super-new)
+    (field [f_point JR.null])
+    (field [f_midPoint JR.null])
+    (define/public (jm_getPoint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_point this)))))
+    (define/public (jm_getMidPoint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_midPoint this)))))
+    (define/public (jm_setMidPoint_1 _midPoint)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_midPoint this _midPoint))))))
+(define (GeographicMapCellPosition.jclassValue) GeographicMapCellPosition%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeographicMapCellPosition = {}
-GeographicMapCellPosition.__index = GeographicMapCellPosition
-GeographicMapCellPosition.className = "GeographicMapCellPosition"
-setmetatable(GeographicMapCellPosition, {__index = CellPosition})
-
-function GeographicMapCellPosition:_init_fields()
-    self.point = nil
-    self.midPoint = nil
-end
-
-
-function GeographicMapCellPosition.new(column, row, columns, rows, width, height)
-    local self = setmetatable(CellPosition.new(column, row, columns, rows), GeographicMapCellPosition)
-    self:_init_fields()
-        -- super(...) made self above
-        local x = self:getColumn() * width
-        local y = self:getRow() * height
-        local pointFactory = PointFactory.getInstance()
-        self.point = pointFactory:createXY(x, y)
-        self.midPoint = pointFactory:createXY(x + (((width) // (1 << (1)))), y + (((height) // (1 << (1)))))
-    return self
-end
-
-
-function GeographicMapCellPosition:getPoint()
-        return self.point
-end
-
-
-function GeographicMapCellPosition:getMidPoint()
-        return self.midPoint
-end
+(define (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
+  (JR.superInit this 'jsuper_4 _column _row _columns _rows)
+    
+    
+    (let ([_x JR.null][_y JR.null][_pointFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _x (JR.i32 (* (send this jm_getColumn_0) _width)))
+        (set! _y (JR.i32 (* (send this jm_getRow_0) _height)))
+        (set! _pointFactory (PointFactory.jm_getInstance_0))
+        (set-field! f_point this (send _pointFactory jm_createXY_2 _x _y))
+        (set-field! f_midPoint this (send _pointFactory jm_createXY_2 (JR.i32 (+ _x (arithmetic-shift _width (- (bitwise-and 1 31))))) (JR.i32 (+ _y (arithmetic-shift _height (- (bitwise-and 1 31))))))))))
+(define (GeographicMapCellPosition.jnew_6 _column _row _columns _rows _width _height)
+  (define this (new GeographicMapCellPosition% [jclass "GeographicMapCellPosition"]))
+  (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
+  this)
 
 
-function GeographicMapCellPosition:setMidPoint(midPoint)
-        self.midPoint = midPoint
-end
-
-return GeographicMapCellPosition
 

@@ -1,82 +1,75 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.building
 
-local DamageFloaters = require("org.allbinary.game.combat.damage.DamageFloaters")
-local TrackingEvent = require("org.allbinary.game.tracking.TrackingEvent")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local NullPaintable = require("org.allbinary.graphics.paint.NullPaintable")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BuildingPropertiesFactory = require("org.allbinary.game.layer.building.BuildingPropertiesFactory")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./BuildingPropertiesFactory.rkt")
+(lazy-require ["../../../../../org/allbinary/game/combat/damage/DamageFloaters.rkt" (DamageFloaters.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/tracking/TrackingEvent.rkt" (TrackingEvent.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/game/tracking/TrackingEventHandler.rkt" (TrackingEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/paint/NullPaintable.rkt" (NullPaintable.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BuildingPropertiesFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SimulatedBuildingPropertiesFactory%
+  (class BuildingPropertiesFactory%
+    (super-new)
+    (define/override (jm_getEfficiencyPerLevel_1 _buildingLayer)
+    (let ()
+      (let/ec jreturn
+        (jreturn 0))))
+    (define/override (jm_getDamageFloaters_1 _buildingLayer)
+    (let ([_damageFloaters JR.null])
+      (let/ec jreturn
+        (set! _damageFloaters (DamageFloaters.jm_getInstance_0))
+        (set-field! f_damageFloatersPaintableInterface this _damageFloaters)
+        (jreturn _damageFloaters))))
+    (define/override (jm_getHealthBar_1 _buildingLayer)
+    (let ()
+      (let/ec jreturn
+        (jreturn (NullPaintable.jm_getInstance_0)))))
+    (define/override (jm_getHashtable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
+    (define/override (jm_getTrackingEvent_1 _buildingLayer)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))))
+(define (SimulatedBuildingPropertiesFactory.jclassValue) SimulatedBuildingPropertiesFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define SimulatedBuildingPropertiesFactory.jcell_instanceC 'jnone)
+(define (SimulatedBuildingPropertiesFactory.jstatic_instanceC)
+  (when (eq? SimulatedBuildingPropertiesFactory.jcell_instanceC 'jnone) (set! SimulatedBuildingPropertiesFactory.jcell_instanceC (SimulatedBuildingPropertiesFactory.jnew_0)))
+  SimulatedBuildingPropertiesFactory.jcell_instanceC)
+(define (SimulatedBuildingPropertiesFactory.jsetstatic_instanceC value) (set! SimulatedBuildingPropertiesFactory.jcell_instanceC value))
 
-local SimulatedBuildingPropertiesFactory = {}
-SimulatedBuildingPropertiesFactory.__index = SimulatedBuildingPropertiesFactory
-SimulatedBuildingPropertiesFactory.className = "SimulatedBuildingPropertiesFactory"
-setmetatable(SimulatedBuildingPropertiesFactory, {__index = BuildingPropertiesFactory})
+(define (SimulatedBuildingPropertiesFactory.jinit_0 this)
+  (BuildingPropertiesFactory.jinit_0 this)
+  (void))
+(define (SimulatedBuildingPropertiesFactory.jnew_0)
+  (define this (new SimulatedBuildingPropertiesFactory% [jclass "SimulatedBuildingPropertiesFactory"]))
+  (SimulatedBuildingPropertiesFactory.jinit_0 this)
+  this)
 
-function SimulatedBuildingPropertiesFactory.new()
-    local self = setmetatable(BuildingPropertiesFactory.new(), SimulatedBuildingPropertiesFactory)
-    return self
-end
-
-
-function SimulatedBuildingPropertiesFactory.getInstance()
-        return SimulatedBuildingPropertiesFactory.instanceC
-end
-
-
-function SimulatedBuildingPropertiesFactory:getEfficiencyPerLevel(buildingLayer)
-        return 0
-end
-
-
-function SimulatedBuildingPropertiesFactory:getDamageFloaters(buildingLayer)
-        local damageFloaters = DamageFloaters.getInstance()
-        self.damageFloatersPaintableInterface = damageFloaters
-        return damageFloaters
-end
-
-
--- throws Exception
-function SimulatedBuildingPropertiesFactory:getHealthBar(buildingLayer)
-        return NullPaintable.getInstance()
-end
-
-
-function SimulatedBuildingPropertiesFactory:getHashtable()
-        return StdUtil.getInstance().NULL_TABLE
-end
+(define (SimulatedBuildingPropertiesFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SimulatedBuildingPropertiesFactory.jstatic_instanceC)))))
 
 
-function SimulatedBuildingPropertiesFactory:getTrackingEvent(buildingLayer)
-        return TrackingEvent.new(TrackingEventHandler.getInstance())
-end
-
-SimulatedBuildingPropertiesFactory.instanceC = SimulatedBuildingPropertiesFactory.new()
-
-return SimulatedBuildingPropertiesFactory
 

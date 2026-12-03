@@ -1,56 +1,44 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local GeographicMapInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackGeographicMapInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getRaceTrackInfo_0)
+      (raise (JR.newException "AbstractMethodError" "getRaceTrackInfo")))
+    (define/public (jm_setRaceTrackInfo_1 _aRaceTrackInfo)
+      (raise (JR.newException "AbstractMethodError" "setRaceTrackInfo")))
+    (define/public (jm_getRaceTrackData_0)
+      (raise (JR.newException "AbstractMethodError" "getRaceTrackData")))
+    (define/public (jm_setRaceTrackData_1 _raceTrackData)
+      (raise (JR.newException "AbstractMethodError" "setRaceTrackData")))))
+(define (RaceTrackGeographicMapInterface.jclassValue) RaceTrackGeographicMapInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RaceTrackGeographicMapInterface = {}
-RaceTrackGeographicMapInterface.__index = RaceTrackGeographicMapInterface
-RaceTrackGeographicMapInterface.className = "RaceTrackGeographicMapInterface"
-setmetatable(RaceTrackGeographicMapInterface, {__index = GeographicMapInterface})
-
-
-function RaceTrackGeographicMapInterface:getRaceTrackInfo()
-    error("abstract method getRaceTrackInfo")
-end
-
-
-function RaceTrackGeographicMapInterface:setRaceTrackInfo(aRaceTrackInfo)
-    error("abstract method setRaceTrackInfo")
-end
+(define (RaceTrackGeographicMapInterface.jinit_0 this)
+  (void))
+(define (RaceTrackGeographicMapInterface.jnew_0)
+  (define this (new RaceTrackGeographicMapInterface% [jclass "RaceTrackGeographicMapInterface"]))
+  (RaceTrackGeographicMapInterface.jinit_0 this)
+  this)
 
 
-function RaceTrackGeographicMapInterface:getRaceTrackData()
-    error("abstract method getRaceTrackData")
-end
-
-
-function RaceTrackGeographicMapInterface:setRaceTrackData(raceTrackData)
-    error("abstract method setRaceTrackData")
-end
-
-return RaceTrackGeographicMapInterface
 

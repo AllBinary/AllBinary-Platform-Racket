@@ -1,80 +1,75 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.paint
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.paint
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local Anchor = require("org.allbinary.graphics.Anchor")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local Paintable = require("org.allbinary.graphics.paint.Paintable")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"
+  "../../../../org/allbinary/graphics/paint/Paintable.rkt")
+(lazy-require ["../../../../org/allbinary/graphics/Anchor.rkt" (Anchor.jstatic_TOP_LEFT)])
+(lazy-require ["../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/Paintable.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+;SwtToJ2ME
+(define FullScreenPaintable%
+  (class Paintable%
+    (super-new)
+    (field [f_displayInfo JR.null])
+    (field [f_myFontProcessor JR.null])
+    (field [f_FULLSCREEN_TEXT JR.null])
+    (field [f_anchor 0])
+    (field [f_Y 0])
+    (field [f_beginWidth 0])
+    (define/override (jm_updateMeasurement_1 _graphics)
+    (let ([_font JR.null])
+      (let/ec jreturn
+        (set! _font (send _graphics jm_getFont_0))
+        (set-field! f_Y this (JR.i32 (* 4 (send _font jm_getHeight_0))))
+        (set-field! f_beginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_FULLSCREEN_TEXT this)) (- (bitwise-and 1 31))))
+        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+    (define/override (jm_paint_1 _graphics)
+    (let ([_halfWidth JR.null][_height JR.null])
+      (let/ec jreturn
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
+        (set! _height (send (get-field f_displayInfo this) jm_getLastHeight_0))
+        (send _graphics jm_drawString_4 (get-field f_FULLSCREEN_TEXT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_Y this))) (get-field f_anchor this)))))))
+(define (FullScreenPaintable.jclassValue) FullScreenPaintable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (FullScreenPaintable.jinit_0 this)
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_FULLSCREEN_TEXT this "F11 - Toggle Fullscreen")
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (FullScreenPaintable.jnew_0)
+  (define this (new FullScreenPaintable% [jclass "FullScreenPaintable"]))
+  (FullScreenPaintable.jinit_0 this)
+  this)
 
---SwtToJ2ME
-local FullScreenPaintable = {}
-FullScreenPaintable.__index = FullScreenPaintable
-FullScreenPaintable.className = "FullScreenPaintable"
-setmetatable(FullScreenPaintable, {__index = Paintable})
-
-function FullScreenPaintable:_init_fields()
-    self.displayInfo = DisplayInfoSingleton.getInstance()
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.FULLSCREEN_TEXT = "F11 - Toggle Fullscreen"
-    self.anchor = Anchor.TOP_LEFT
-    self.Y = 0
-    self.beginWidth = 0
-end
-
-
-function FullScreenPaintable.getInstance()
-        return FullScreenPaintable.new()
-end
+(define (FullScreenPaintable.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FullScreenPaintable.jnew_0)))))
 
 
-function FullScreenPaintable.new()
-    local self = setmetatable(Paintable.new(), FullScreenPaintable)
-    self:_init_fields()
-    return self
-end
-
-
-function FullScreenPaintable:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.Y = 4 * font:getHeight()
-        self.beginWidth = (((font:stringWidth(self.FULLSCREEN_TEXT)) // (1 << (1))))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function FullScreenPaintable:paint(graphics)
-        self.myFontProcessor:process(graphics)
-        local halfWidth = self.displayInfo:getLastHalfWidth()
-        local height = self.displayInfo:getLastHeight()
-        graphics:drawString(self.FULLSCREEN_TEXT, halfWidth - self.beginWidth, height - self.Y, self.anchor)
-end
-
-return FullScreenPaintable
 

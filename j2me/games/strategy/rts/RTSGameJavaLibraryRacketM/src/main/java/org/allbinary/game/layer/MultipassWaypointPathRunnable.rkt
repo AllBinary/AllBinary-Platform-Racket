@@ -1,268 +1,225 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local ARunnable = require("org.allbinary.thread.ARunnable")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local MultipassState = require("org.allbinary.media.graphics.geography.pathfinding.MultipassState")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local WaypointPathRunnableBase = require("org.allbinary.game.layer.WaypointPathRunnableBase")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/thread/ARunnable.rkt"
+  "../../../../java/lang/Runnable.rkt"
+  "./WaypointPathRunnableBase.rkt")
+(lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/graphics/geography/pathfinding/MultipassState.rkt" (MultipassState.jnew_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./WaypointPathRunnableBase.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define MultipassWaypointPathRunnable%
+  (class WaypointPathRunnableBase%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_basicArrayListUtil JR.null])
+    (field [f_multipassState JR.null])
+    (field [f_done #f])
+    (field [f_list JR.null])
+    (field [f_pathFindingInfo JR.null])
+    (field [f_FIRST_RUNNABLE JR.null])
+    (field [f_SECOND_RUNNABLE JR.null])
+    (field [f_END_RUNNABLE JR.null])
+    (field [f_ALREADY_ENDED_RUNNABLE JR.null])
+    (field [f_currentPassRunnable JR.null])
+    (define/override (jm_setRunning_1 _isRunning)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_runningP this _isRunning)
+        (when (get-field f_runningP this)
+            (begin
+            (send this jm_reset_0)
+            (set-field! f_done this #f))))))
+    (define/override (jm_run_0)
+    (let ([_logUtil JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _logUtil (LogUtil.jm_getInstance_0))
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)
+            (send this jm_setRunning_1 #f))])
+            (send (get-field f_currentPassRunnable this) jm_run_0)))))
+    (define/public (jm_reset2_0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_step (get-field f_multipassState this) 0)
+        (set-field! f_iteration (get-field f_multipassState this) 0)
+        (set-field! f_iteration2 (get-field f_multipassState this) 0)
+        (set-field! f_pathFindingInfo this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+    (define/public (jm_finish_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_reset2_0)
+        (set-field! f_currentPassRunnable this (get-field f_ALREADY_ENDED_RUNNABLE this))
+        (set-field! f_done this #t))))
+    (define/override (jm_isDone_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_done this)))))
+    (define/override (jm_reset_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_reset2_0)
+        (set-field! f_currentPassRunnable this (get-field f_FIRST_RUNNABLE this))
+        (set-field! f_done this #f))))
+    (define/public (jm_processFirstRunnable_0)
+    (let ([_geographicMapCellPosition JR.null][_localPathFindingInfo JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)
+            (send this jm_setRunning_1 #f)
+            (send this jm_finish_0))])
+            (JR.className (JR.className (get-field f_pathFindingLayer this)))
+            (send this jm_reset2_0)
+            (set! _geographicMapCellPosition (JR.className (get-field f_pathFindingLayer this)))
+            (when (JR.null? _geographicMapCellPosition)
+                (begin
+                (raise (JR.newException "Exception" "Should never be running here"))))
+            (set-field! f_pathFindingInfo this (JR.className (JR.className (JR.className (get-field f_targetPathFindingLayer this)))))
+            (set! _localPathFindingInfo (get-field f_pathFindingInfo this))
+            (set-field! f_list this (JR.className (JR.className (JR.className (get-field f_targetPathFindingLayer this)))))
+            (if (not (eq? (get-field f_list this) (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))
+                (begin
+                (send (get-field f_END_RUNNABLE this) jm_run_0))
+                (begin
+                (set-field! f_currentPassRunnable this (get-field f_SECOND_RUNNABLE this))))))))
+    (define/public (jm_processSecondRunnable_0)
+    (let ([_geographicMapCellPosition JR.null][_localPathFindingInfo JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)
+            (send this jm_setRunning_1 #f)
+            (send this jm_finish_0))])
+            (set! _geographicMapCellPosition (JR.className (get-field f_pathFindingLayer this)))
+            (set! _localPathFindingInfo (get-field f_pathFindingInfo this))
+            (set-field! f_list this (JR.className (JR.className (JR.className (get-field f_targetPathFindingLayer this)))))
+            (when (not (eq? (get-field f_list this) (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))
+                (begin
+                (send (get-field f_END_RUNNABLE this) jm_run_0)))))))
+    (define/public (jm_processEndRunnable_0)
+    (let ([_waypointBehavior JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)
+            (send this jm_setRunning_1 #f))])
+            (set! _waypointBehavior (JR.className (get-field f_pathFindingLayer this)))
+            (send _waypointBehavior jm_setWaypointPathsList_1 (get-field f_list this))
+            (JR.className (JR.className (get-field f_pathFindingLayer this))))
+        (send this jm_finish_0))))))
+(define (MultipassWaypointPathRunnable.jclassValue) MultipassWaypointPathRunnable%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (MultipassWaypointPathRunnable.jinit_0 this)
+  (WaypointPathRunnableBase.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_multipassState this (MultipassState.jnew_0))
+    (set-field! f_done this #f)
+    (set-field! f_list this (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))
+    (set-field! f_pathFindingInfo this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+    (set-field! f_FIRST_RUNNABLE this (MultipassWaypointPathRunnable_FirstRunnable.jnew_1 this))
+    (set-field! f_SECOND_RUNNABLE this (MultipassWaypointPathRunnable_SecondRunnable.jnew_1 this))
+    (set-field! f_END_RUNNABLE this (MultipassWaypointPathRunnable_EndRunnable.jnew_1 this))
+    (set-field! f_ALREADY_ENDED_RUNNABLE this (let* (
+      [janon_m1 (lambda ()
+    (let ()
+      (let/ec jreturn
+            (raise (JR.newException "RuntimeException")))))]
+      [janon (new (class ARunnable% (super-new)
+        (define/override (jm_run_0) (janon_m1))) [jclass "ARunnable"])])
+    janon))
+    (set-field! f_currentPassRunnable this (get-field f_FIRST_RUNNABLE this))
+    (let ()
+      (let/ec jreturn (void))))
+(define (MultipassWaypointPathRunnable.jnew_0)
+  (define this (new MultipassWaypointPathRunnable% [jclass "MultipassWaypointPathRunnable"]))
+  (MultipassWaypointPathRunnable.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define MultipassWaypointPathRunnable_FirstRunnable%
+  (class ARunnable%
+    (super-new)
+    (field [f_multipassWaypointPathRunnable JR.null])
+    (define/override (jm_run_0)
+    (let ()
+      (let/ec jreturn
+            (send (get-field f_multipassWaypointPathRunnable this) jm_processFirstRunnable_0))))))
+(define (MultipassWaypointPathRunnable_FirstRunnable.jclassValue) MultipassWaypointPathRunnable_FirstRunnable%)
 
-local MultipassWaypointPathRunnable = {}
-MultipassWaypointPathRunnable.__index = MultipassWaypointPathRunnable
-MultipassWaypointPathRunnable.className = "MultipassWaypointPathRunnable"
-setmetatable(MultipassWaypointPathRunnable, {__index = WaypointPathRunnableBase})
-local FirstRunnable = {}
-    FirstRunnable.__index = FirstRunnable
-    FirstRunnable.className = "FirstRunnable"
-    setmetatable(FirstRunnable, {__index = ARunnable})
-    MultipassWaypointPathRunnable.FirstRunnable = FirstRunnable
-
-    function FirstRunnable:_init_fields()
-        self.multipassWaypointPathRunnable = nil
-    end
-    
-
-    function MultipassWaypointPathRunnable.new(multipassWaypointPathRunnable)
-        local self = setmetatable(ARunnable.new(), MultipassWaypointPathRunnable)
-        self:_init_fields()
-            self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
-        return self
-    end
-    
-
-    function MultipassWaypointPathRunnable:run()
-            self.multipassWaypointPathRunnable:processFirstRunnable()
-    end
-
---    private boolean first = true;
-    local SecondRunnable = {}
-    SecondRunnable.__index = SecondRunnable
-    SecondRunnable.className = "SecondRunnable"
-    setmetatable(SecondRunnable, {__index = ARunnable})
-    MultipassWaypointPathRunnable.SecondRunnable = SecondRunnable
-
-    function SecondRunnable:_init_fields()
-        self.multipassWaypointPathRunnable = nil
-    end
-    
-
-    function MultipassWaypointPathRunnable.new(multipassWaypointPathRunnable)
-        local self = setmetatable(ARunnable.new(), MultipassWaypointPathRunnable)
-        self:_init_fields()
-            self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
-        return self
-    end
-    
-
-    function MultipassWaypointPathRunnable:run()
-            self.multipassWaypointPathRunnable:processSecondRunnable()
-    end
-
-local EndRunnable = {}
-    EndRunnable.__index = EndRunnable
-    EndRunnable.className = "EndRunnable"
-    setmetatable(EndRunnable, {__index = ARunnable})
-    MultipassWaypointPathRunnable.EndRunnable = EndRunnable
-
-    function EndRunnable:_init_fields()
-        self.multipassWaypointPathRunnable = nil
-    end
-    
-
-    function MultipassWaypointPathRunnable.new(multipassWaypointPathRunnable)
-        local self = setmetatable(ARunnable.new(), MultipassWaypointPathRunnable)
-        self:_init_fields()
-            self.multipassWaypointPathRunnable = multipassWaypointPathRunnable
-        return self
-    end
-    
-
-    function MultipassWaypointPathRunnable:run()
-            self.multipassWaypointPathRunnable:processEndRunnable()
-    end
-
-
-function MultipassWaypointPathRunnable:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-    self.multipassState = MultipassState.new()
-    self.done = false
-    self.list = self.basicArrayListUtil:getImmutableInstance()
-    self.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT
-    self.FIRST_RUNNABLE = FirstRunnable.new(self)
-    self.SECOND_RUNNABLE = SecondRunnable.new(self)
-    self.END_RUNNABLE = EndRunnable.new(self)
-    self.ALREADY_ENDED_RUNNABLE = (function()
-        local o = ARunnable.new and ARunnable.new() or setmetatable({}, {__index = ARunnable})
+(define (MultipassWaypointPathRunnable_FirstRunnable.jinit_1 this _multipassWaypointPathRunnable)
         
-
-        function o:run()
-            error(java_exception("RuntimeException"), 0)
-        end
-        return o
-    end)()
-    self.currentPassRunnable = self.FIRST_RUNNABLE
-end
-
-
-function MultipassWaypointPathRunnable.new()
-    local self = setmetatable(WaypointPathRunnableBase.new(), MultipassWaypointPathRunnable)
-    self:_init_fields()
-    return self
-end
+    (let ()
+      (let/ec jreturn
+            (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
+(define (MultipassWaypointPathRunnable_FirstRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (define this (new MultipassWaypointPathRunnable_FirstRunnable% [jclass "MultipassWaypointPathRunnable_FirstRunnable"]))
+  (MultipassWaypointPathRunnable_FirstRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  this)
 
 
-function MultipassWaypointPathRunnable:setRunning(isRunning)
-        self.runningP = isRunning
-        if self.runningP then
-            self:reset()
-            self.done = false
-        end
-end
+;    private boolean first = true;
+(define MultipassWaypointPathRunnable_SecondRunnable%
+  (class ARunnable%
+    (super-new)
+    (field [f_multipassWaypointPathRunnable JR.null])
+    (define/override (jm_run_0)
+    (let ()
+      (let/ec jreturn
+            (send (get-field f_multipassWaypointPathRunnable this) jm_processSecondRunnable_0))))))
+(define (MultipassWaypointPathRunnable_SecondRunnable.jclassValue) MultipassWaypointPathRunnable_SecondRunnable%)
+
+(define (MultipassWaypointPathRunnable_SecondRunnable.jinit_1 this _multipassWaypointPathRunnable)
+        
+    (let ()
+      (let/ec jreturn
+            (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
+(define (MultipassWaypointPathRunnable_SecondRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (define this (new MultipassWaypointPathRunnable_SecondRunnable% [jclass "MultipassWaypointPathRunnable_SecondRunnable"]))
+  (MultipassWaypointPathRunnable_SecondRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  this)
 
 
-function MultipassWaypointPathRunnable:run()
-        local logUtil = LogUtil.getInstance()
-        local try_ok, try_error = pcall(function()
-            self.currentPassRunnable:run()
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self:setRunning(false)
-        end
-end
+(define MultipassWaypointPathRunnable_EndRunnable%
+  (class ARunnable%
+    (super-new)
+    (field [f_multipassWaypointPathRunnable JR.null])
+    (define/override (jm_run_0)
+    (let ()
+      (let/ec jreturn
+            (send (get-field f_multipassWaypointPathRunnable this) jm_processEndRunnable_0))))))
+(define (MultipassWaypointPathRunnable_EndRunnable.jclassValue) MultipassWaypointPathRunnable_EndRunnable%)
+
+(define (MultipassWaypointPathRunnable_EndRunnable.jinit_1 this _multipassWaypointPathRunnable)
+        
+    (let ()
+      (let/ec jreturn
+            (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
+(define (MultipassWaypointPathRunnable_EndRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (define this (new MultipassWaypointPathRunnable_EndRunnable% [jclass "MultipassWaypointPathRunnable_EndRunnable"]))
+  (MultipassWaypointPathRunnable_EndRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  this)
 
 
-function MultipassWaypointPathRunnable:reset2()
-        self.multipassState.step = 0
-        self.multipassState.iteration = 0
-        self.multipassState.iteration2 = 0
-        self.pathFindingInfo = NullUtil.getInstance().NULL_OBJECT
-end
 
-
-function MultipassWaypointPathRunnable:finish()
-        self:reset2()
-        self.currentPassRunnable = self.ALREADY_ENDED_RUNNABLE
-        self.done = true
-end
-
-
-function MultipassWaypointPathRunnable:isDone()
-        return self.done
-end
-
-
-function MultipassWaypointPathRunnable:reset()
-        self:reset2()
-        self.currentPassRunnable = self.FIRST_RUNNABLE
-        self.done = false
-end
-
-
-function MultipassWaypointPathRunnable:processFirstRunnable()
-        local try_ok, try_error = pcall(function()
-            self.pathFindingLayer:getWaypointRunnableLogHelper():start(self.pathFindingLayer)
-            self:reset2()
-            local geographicMapCellPosition = self.pathFindingLayer:getCurrentGeographicMapCellPosition()
-            if geographicMapCellPosition == nil then
-                error(java_exception("Exception", "Should never be running here"), 0)
-            end
-            self.pathFindingInfo = self.targetPathFindingLayer:getWaypointBehavior():getWaypoint():getPathFindingInfo(geographicMapCellPosition)
-            local localPathFindingInfo = self.pathFindingInfo
-            self.list = self.targetPathFindingLayer:getWaypointBehavior():getWaypoint():getPathsList(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-            if self.list ~= self.basicArrayListUtil:getImmutableInstance() then
-                self.END_RUNNABLE:run()
-            else
-                self.currentPassRunnable = self.SECOND_RUNNABLE
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self:setRunning(false)
-            self:finish()
-        end
-end
-
-
-function MultipassWaypointPathRunnable:processSecondRunnable()
-        local try_ok, try_error = pcall(function()
-            local geographicMapCellPosition = self.pathFindingLayer:getCurrentGeographicMapCellPosition()
-            local localPathFindingInfo = self.pathFindingInfo
-            self.list = self.targetPathFindingLayer:getWaypointBehavior():getWaypoint():getPathsList(geographicMapCellPosition, localPathFindingInfo, self.multipassState)
-            if self.list ~= self.basicArrayListUtil:getImmutableInstance() then
-                self.END_RUNNABLE:run()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self:setRunning(false)
-            self:finish()
-        end
-end
-
-
-function MultipassWaypointPathRunnable:processEndRunnable()
-        local try_ok, try_error = pcall(function()
-            local waypointBehavior = self.pathFindingLayer:getWaypointBehavior()
-            waypointBehavior:setWaypointPathsList(self.list)
-            self.pathFindingLayer:getWaypointRunnableLogHelper():end_(self.pathFindingLayer)
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, commonStrings.RUN, e)
-            self:setRunning(false)
-        end
-        self:finish()
-end
-
-return MultipassWaypointPathRunnable
 

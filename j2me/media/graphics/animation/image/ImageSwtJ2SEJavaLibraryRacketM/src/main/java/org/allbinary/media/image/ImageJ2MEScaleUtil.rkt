@@ -1,75 +1,62 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["./ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define ImageJ2MEScaleUtil%
+  (class JObject%
+    (super-new)
+    (define/public (jm_scaleArray_3 _images _width _height)
+    (let ([_scaledImages JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _scaledImages (JR.newArray JR.null (JR.length _images)))
+        (begin
+            (set! _index (JR.length _images))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (vector-set! _scaledImages _index (send this jm_scale_3 (vector-ref _images _index) _width _height))) (jloop)))))
+        (jreturn _scaledImages))))
+    (define/public (jm_scale_3 _image _width _height)
+    (let ([_scaledImage JR.null])
+      (let/ec jreturn
+        (set! _scaledImage (send (ImageCopyUtil.jm_getInstance_0) jm_createImageWH_4 _image _width _height #t))
+        (jreturn _scaledImage))))))
+(define (ImageJ2MEScaleUtil.jclassValue) ImageJ2MEScaleUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageJ2MEScaleUtil.jcell_instance 'jnone)
+(define (ImageJ2MEScaleUtil.jstatic_instance)
+  (when (eq? ImageJ2MEScaleUtil.jcell_instance 'jnone) (set! ImageJ2MEScaleUtil.jcell_instance (ImageJ2MEScaleUtil.jnew_0)))
+  ImageJ2MEScaleUtil.jcell_instance)
+(define (ImageJ2MEScaleUtil.jsetstatic_instance value) (set! ImageJ2MEScaleUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (ImageJ2MEScaleUtil.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageJ2MEScaleUtil.jnew_0)
+  (define this (new ImageJ2MEScaleUtil% [jclass "ImageJ2MEScaleUtil"]))
+  (ImageJ2MEScaleUtil.jinit_0 this)
+  this)
 
-local ImageJ2MEScaleUtil = {}
-ImageJ2MEScaleUtil.__index = ImageJ2MEScaleUtil
-ImageJ2MEScaleUtil.className = "ImageJ2MEScaleUtil"
-
-
-function ImageJ2MEScaleUtil.getInstance()
-        return ImageJ2MEScaleUtil.instance
-end
-
-
-function ImageJ2MEScaleUtil.new()
-    local self = setmetatable({}, ImageJ2MEScaleUtil)
-    return self
-end
-
-
--- throws Exception
-function ImageJ2MEScaleUtil:scaleArray(images, width, height)
-        local scaledImages = java_new_array(nil, (images.n or #images))
-        do
-            local index = (images.n or #images)
-            while (function() index = index - 1 return index end)() >= 0 do
-            scaledImages[index + 1] = self:scale(images[index + 1], width, height)
-            end
-        end
-        return scaledImages
-end
+(define (ImageJ2MEScaleUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageJ2MEScaleUtil.jstatic_instance)))))
 
 
--- throws Exception
-function ImageJ2MEScaleUtil:scale(image, width, height)
-        local scaledImage = ImageCopyUtil.getInstance():createImageWH(image, width, height, true)
-        return scaledImage
-end
-
-ImageJ2MEScaleUtil.instance = ImageJ2MEScaleUtil.new()
-
-return ImageJ2MEScaleUtil
 

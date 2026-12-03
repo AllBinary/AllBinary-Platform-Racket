@@ -1,53 +1,45 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.canvas
 
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local Rectangle = require("org.allbinary.graphics.Rectangle")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local FormTypeFactory = require("org.allbinary.graphics.form.FormTypeFactory")
-local ItemPaintableFactory = require("org.allbinary.graphics.form.ItemPaintableFactory")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/graphics/form/ScrollCurrentSelectionForm.rkt")
+(lazy-require ["../../../../../org/allbinary/graphics/form/FormTypeFactory.rkt" (FormTypeFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/form/ScrollCurrentSelectionForm.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PreGameScrollSelectionForm%
+  (class ScrollCurrentSelectionForm%
+    (super-new)
+    (inherit/super jm_init_2)
+    (define/public (jm_init_1 _rectangle)
+    (let ()
+      (let/ec jreturn
+        (super jm_init_2 _rectangle (get-field f_TEMP_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0))))))))
+(define (PreGameScrollSelectionForm.jclassValue) PreGameScrollSelectionForm%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PreGameScrollSelectionForm = {}
-PreGameScrollSelectionForm.__index = PreGameScrollSelectionForm
-PreGameScrollSelectionForm.className = "PreGameScrollSelectionForm"
-setmetatable(PreGameScrollSelectionForm, {__index = ScrollCurrentSelectionForm})
-
-
-function PreGameScrollSelectionForm.new(title, items, formPaintableFactory, backgroundBasicColor, foregroundBasicColor)
-    local self = setmetatable(ScrollCurrentSelectionForm.new(title, items, formPaintableFactory, 0, 3, false, backgroundBasicColor, foregroundBasicColor), PreGameScrollSelectionForm)
-        -- super(...) made self above
-    return self
-end
+(define (PreGameScrollSelectionForm.jinit_5 this _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
+  (JR.superInit this 'jsuper_8 _title _items _formPaintableFactory 0 3 #f _backgroundBasicColor _foregroundBasicColor)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (PreGameScrollSelectionForm.jnew_5 _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
+  (define this (new PreGameScrollSelectionForm% [jclass "PreGameScrollSelectionForm"]))
+  (PreGameScrollSelectionForm.jinit_5 this _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
+  this)
 
 
--- throws Exception
-function PreGameScrollSelectionForm:init(rectangle)
-        ScrollCurrentSelectionForm.init(self, rectangle, FormTypeFactory.getInstance().TEMP_HORIZONTAL_FORM)
-end
-
-return PreGameScrollSelectionForm
 

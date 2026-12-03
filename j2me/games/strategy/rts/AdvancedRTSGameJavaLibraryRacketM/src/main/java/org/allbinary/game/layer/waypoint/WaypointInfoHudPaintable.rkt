@@ -1,87 +1,74 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.waypoint
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local NullPathFindingLayer = require("org.allbinary.game.layer.NullPathFindingLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local SelectionHudPaintable = require("org.allbinary.game.layer.SelectionHudPaintable")
-local KeyValueDrawString = require("org.allbinary.graphics.draw.KeyValueDrawString")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/SelectionHudPaintable.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/NullPathFindingLayer.rkt" (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)])
+(lazy-require ["../../../../../org/allbinary/graphics/draw/KeyValueDrawString.rkt" (KeyValueDrawString.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/SelectionHudPaintable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WaypointInfoHudPaintable%
+  (class SelectionHudPaintable%
+    (super-new)
+    (field [f_keyvalueDrawString JR.null])
+    (field [f_rtsLayerP JR.null])
+    (field [f_textLine2Y 0])
+    (define/override (jm_updateMeasurement_1 _graphics)
+    (let ([_font JR.null])
+      (let/ec jreturn
+        (super jm_updateMeasurement_1 _graphics)
+        (set! _font (send _graphics jm_getFont_0))
+        (set-field! f_textLine2Y this (JR.i32 (+ (get-field f_y this) (send _font jm_getHeight_0)))))))
+    (define/override (jm_updateSelectionInfo_0)
+    (let ([_rtsLayer JR.null])
+      (let/ec jreturn
+        (set! _rtsLayer (get-field f_rtsLayerP this))
+        (send this jm_setName_1 (send _rtsLayer jm_getName_0))
+        (send this jm_setAnimationInterface_1 (send _rtsLayer jm_getVerticleBuildAnimationInterface_0))
+        (send (get-field f_keyvalueDrawString this) jm_update_1 (JR.className (send _rtsLayer jm_getParentLayer_0))))))
+    (define/public (jm_setRtsLayer_1 _rtsLayer)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_rtsLayerP this _rtsLayer))))
+    (define/public (jm_getRtsLayer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_rtsLayerP this)))))
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn
+        (super jm_paint_1 _graphics)
+        (send (get-field f_keyvalueDrawString this) jm_paint_2 _graphics (get-field f_textLine2Y this))
+        (JR.className (send this jm_getAnimationInterface_0)))))))
+(define (WaypointInfoHudPaintable.jclassValue) WaypointInfoHudPaintable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local WaypointInfoHudPaintable = {}
-WaypointInfoHudPaintable.__index = WaypointInfoHudPaintable
-WaypointInfoHudPaintable.className = "WaypointInfoHudPaintable"
-setmetatable(WaypointInfoHudPaintable, {__index = SelectionHudPaintable})
-
-function WaypointInfoHudPaintable:_init_fields()
-    self.keyvalueDrawString = nil
-    self.rtsLayerP = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.textLine2Y = 0
-end
-
-
-function WaypointInfoHudPaintable.new()
-    local self = setmetatable(SelectionHudPaintable.new(), WaypointInfoHudPaintable)
-    self:_init_fields()
-        self.keyvalueDrawString = KeyValueDrawString.new("Owner: ", self.textX)
-    return self
-end
-
-
-function WaypointInfoHudPaintable:updateMeasurement(graphics)
-        SelectionHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.textLine2Y = (self.y + font:getHeight())
-end
-
-
-function WaypointInfoHudPaintable:updateSelectionInfo()
-        local rtsLayer = self.rtsLayerP
-        self:setName(rtsLayer:getName())
-        self:setAnimationInterface(rtsLayer:getVerticleBuildAnimationInterface())
-        self.keyvalueDrawString:update(rtsLayer:getParentLayer():getName())
-end
-
-
-function WaypointInfoHudPaintable:setRtsLayer(rtsLayer)
-        self.rtsLayerP = rtsLayer
-end
-
-
-function WaypointInfoHudPaintable:getRtsLayer()
-        return self.rtsLayerP
-end
+(define (WaypointInfoHudPaintable.jinit_0 this)
+  (SelectionHudPaintable.jinit_0 this)
+    
+    (set-field! f_rtsLayerP this (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER))
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_keyvalueDrawString this (KeyValueDrawString.jnew_2 "Owner: " (get-field f_textX this))))))
+(define (WaypointInfoHudPaintable.jnew_0)
+  (define this (new WaypointInfoHudPaintable% [jclass "WaypointInfoHudPaintable"]))
+  (WaypointInfoHudPaintable.jinit_0 this)
+  this)
 
 
-function WaypointInfoHudPaintable:paint(graphics)
-        SelectionHudPaintable.paint(self, graphics)
-        self.keyvalueDrawString:paint(graphics, self.textLine2Y)
-        self:getAnimationInterface():paintXY(graphics, self.imageX, self.y)
-end
-
-return WaypointInfoHudPaintable
 

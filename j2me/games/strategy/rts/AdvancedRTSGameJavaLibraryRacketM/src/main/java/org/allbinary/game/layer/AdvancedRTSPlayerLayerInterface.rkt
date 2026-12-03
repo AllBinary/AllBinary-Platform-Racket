@@ -1,58 +1,44 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local GameType = require("org.allbinary.game.GameType")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./RTSPlayerLayerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./RTSPlayerLayerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvancedRTSPlayerLayerInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getAdvancedPlayerOwnedRTSLayers_0)
+      (raise (JR.newException "AbstractMethodError" "getAdvancedPlayerOwnedRTSLayers")))
+    (define/public (jm_isLocalPlayer_0)
+      (raise (JR.newException "AbstractMethodError" "isLocalPlayer")))
+    (define/public (jm_getGameType_0)
+      (raise (JR.newException "AbstractMethodError" "getGameType")))
+    (define/public (jm_getDecalBasicColor_0)
+      (raise (JR.newException "AbstractMethodError" "getDecalBasicColor")))))
+(define (AdvancedRTSPlayerLayerInterface.jclassValue) AdvancedRTSPlayerLayerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AdvancedRTSPlayerLayerInterface = {}
-AdvancedRTSPlayerLayerInterface.__index = AdvancedRTSPlayerLayerInterface
-AdvancedRTSPlayerLayerInterface.className = "AdvancedRTSPlayerLayerInterface"
-setmetatable(AdvancedRTSPlayerLayerInterface, {__index = RTSPlayerLayerInterface})
-
-
-function AdvancedRTSPlayerLayerInterface:getAdvancedPlayerOwnedRTSLayers()
-    error("abstract method getAdvancedPlayerOwnedRTSLayers")
-end
-
-
-function AdvancedRTSPlayerLayerInterface:isLocalPlayer()
-    error("abstract method isLocalPlayer")
-end
+(define (AdvancedRTSPlayerLayerInterface.jinit_0 this)
+  (void))
+(define (AdvancedRTSPlayerLayerInterface.jnew_0)
+  (define this (new AdvancedRTSPlayerLayerInterface% [jclass "AdvancedRTSPlayerLayerInterface"]))
+  (AdvancedRTSPlayerLayerInterface.jinit_0 this)
+  this)
 
 
-function AdvancedRTSPlayerLayerInterface:getGameType()
-    error("abstract method getGameType")
-end
-
-
-function AdvancedRTSPlayerLayerInterface:getDecalBasicColor()
-    error("abstract method getDecalBasicColor")
-end
-
-return AdvancedRTSPlayerLayerInterface
 

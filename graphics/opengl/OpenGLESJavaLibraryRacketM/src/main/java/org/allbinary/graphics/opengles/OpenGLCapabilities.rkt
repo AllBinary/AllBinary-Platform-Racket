@@ -1,348 +1,335 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
--- local GL11 = require("javax.microedition.khronos.opengles.GL11")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local OpenGLESGL10ImageFactory = require("org.allbinary.image.opengles.OpenGLESGL10ImageFactory")
-local OpenGLESGL11VBOImageFactory = require("org.allbinary.image.opengles.OpenGLESGL11VBOImageFactory")
-local OpenGLImageSpecificFactory = require("org.allbinary.image.opengles.OpenGLImageSpecificFactory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local Tokenizer = require("org.allbinary.logic.string.tokens.Tokenizer")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../javax/microedition/khronos/opengles/GL10.rkt"
+  "../../../../javax/microedition/khronos/opengles/GL11.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/AndroidUtil.rkt" (AndroidUtil.jm_isAndroid_0)])
+(lazy-require ["../../../../org/allbinary/image/opengles/OpenGLESGL10ImageFactory.rkt" (OpenGLESGL10ImageFactory.jnew_0)])
+(lazy-require ["../../../../org/allbinary/image/opengles/OpenGLESGL11VBOImageFactory.rkt" (OpenGLESGL11VBOImageFactory.jnew_0)])
+(lazy-require ["../../../../org/allbinary/image/opengles/OpenGLImageSpecificFactory.rkt" (OpenGLImageSpecificFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/tokens/Tokenizer.rkt" (Tokenizer.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3 PreLogUtil.jm_putOE_4)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define OpenGLCapabilities%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_CUSTOM_GL_SURFACE_VIEW #f])
+    (field [f_stringUtil JR.null])
+    (field [f_initialized #f])
+    (field [f_glVersionString JR.null])
+    (field [f_glShaderVersionString JR.null])
+    (field [f_shaderVersion 0])
+    (field [f_glRenderer JR.null])
+    (field [f_glVendor JR.null])
+    (field [f_glExtensions JR.null])
+    (field [f_possiblyAccelerated #f])
+    (field [f_acceleratedString JR.null])
+    (field [f_maxTextureSize 0])
+    (field [f_VERSION_1_0 JR.null])
+    (field [f_VERSION_1_1 JR.null])
+    (field [f_VERSION_2_0 JR.null])
+    (field [f_VERSION_3_0 JR.null])
+    (field [f_VERSION_3_1 JR.null])
+    (field [f_VERSION_3_2 JR.null])
+    (field [f_VERSION_HIGHER_THAN_EXISTS JR.null])
+    (field [f_VERSION_UNK JR.null])
+    (field [f_GL_EXT_GPU_SHADER_100 JR.null])
+    (field [f_GL_EXT_GPU_SHADER4 JR.null])
+    (field [f_glVersion JR.null])
+    (field [f_glInstanceVersion JR.null])
+    (field [f_glExtensionDrawTexture #f])
+    (field [f_glThreedDrawTexture #f])
+    (field [f_glExtensionGPUShader4 #f])
+    (field [f_glExtensionGPUShader100 #f])
+    (field [f_vertexBufferObjectSupport #f])
+    (define/public (jm_isInitialized_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_initialized this)))))
+    (define/public (jm_requireInitialization_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_initCapabilities_1 _gl)
+    (let ([_METHOD_NAME JR.null][_features JR.null][_openGLFeatureFactory JR.null][_openGLImageSpecificFactory JR.null][_stringBuffer JR.null][_GL_SHADING_LANGUAGE_VERSION JR.null][_startIndex JR.null][_commonStrings JR.null][_stringUtil JR.null][_maxTextureSizeArray JR.null])
+      (let/ec jreturn
+        (set! _METHOD_NAME "initGLCapabilities")
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this _METHOD_NAME _e))])
+            (set! _features (Features.jm_getInstance_0))
+            (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
+            (set! _openGLImageSpecificFactory (OpenGLImageSpecificFactory.jm_getInstance_0))
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (set-field! f_glVersionString this (send _gl jm_glGetString_1 (GL10.jstatic_GL_VERSION)))
+            (set! _GL_SHADING_LANGUAGE_VERSION #x8b8c)
+            (set-field! f_glShaderVersionString this (send _gl jm_glGetString_1 _GL_SHADING_LANGUAGE_VERSION))
+            (when (JR.null? (get-field f_glShaderVersionString this))
+                (begin
+                (set-field! f_glShaderVersionString this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))))
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (set! _commonStrings (CommonStrings.jm_getInstance_0))
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this _METHOD_NAME _e))])
+                (when (and (not (JR.null? (get-field f_glShaderVersionString this))) (>= (JR.indexOf (get-field f_glShaderVersionString this) (char->integer #\.)) 0))
+                    (begin
+                    (set! _startIndex (JR.lastIndexOf (get-field f_glShaderVersionString this) 32))
+                    (when (>= _startIndex 0)
+                        (begin
+                        (set-field! f_glShaderVersionString this (JR.substring (get-field f_glShaderVersionString this) (JR.i32 (+ _startIndex 1))))))
+                    (set-field! f_shaderVersion this (Integer.jm_parseInt_1 (JR.replace (get-field f_glShaderVersionString this) (get-field f_PERIOD (CommonSeps.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+            (set-field! f_glRenderer this (send _gl jm_glGetString_1 (GL10.jstatic_GL_RENDERER)))
+            (set-field! f_glVendor this (send _gl jm_glGetString_1 (GL10.jstatic_GL_VENDOR)))
+            (set-field! f_glExtensions this (send _gl jm_glGetString_1 (GL10.jstatic_GL_EXTENSIONS)))
+            (if (>= (JR.indexOf (get-field f_glExtensions this) (get-field f_GL_EXT_GPU_SHADER_100 this)) 0)
+                (begin
+                (set-field! f_glExtensionGPUShader100 this #t))
+                (begin
+                (set-field! f_glExtensionGPUShader100 this #f)))
+            (if (>= (JR.indexOf (get-field f_glExtensions this) (get-field f_GL_EXT_GPU_SHADER4 this)) 0)
+                (begin
+                (set-field! f_glExtensionGPUShader4 this #t))
+                (begin
+                (set-field! f_glExtensionGPUShader4 this #f)))
+            (when (JR.null? (get-field f_glRenderer this))
+                (begin
+                (set-field! f_glRenderer this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))))
+            (if (>= (JR.indexOf (JR.toLowerCase (get-field f_glRenderer this)) "pixelflinger") 0)
+                (begin
+                (set-field! f_acceleratedString this (JR.concat "Probably Not for " (get-field f_glRenderer this)))
+                (set-field! f_possiblyAccelerated this #f))
+                (begin
+                (set-field! f_acceleratedString this (JR.concat "Probably for " (get-field f_glRenderer this)))
+                (set-field! f_possiblyAccelerated this #t)))
+            (set-field! f_glExtensionDrawTexture this #f)
+            (if (JR.null? (get-field f_glVersionString this))
+                (begin
+                (set-field! f_glVersionString this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+                (set-field! f_glVersion this (get-field f_VERSION_UNK this)))
+                (if (>= (JR.indexOf (get-field f_glVersionString this) " 1.0") 0)
+                (begin
+                (set-field! f_glVersion this (get-field f_VERSION_1_0 this)))
+                (if (>= (JR.indexOf (get-field f_glVersionString this) " 1.1") 0)
+                (begin
+                (set-field! f_glVersion this (get-field f_VERSION_1_1 this)))
+                (begin
+                (set-field! f_glVersion this (get-field f_VERSION_UNK this))))))
+            (if (is-a? _gl GL11%)
+                (begin
+                (set-field! f_glInstanceVersion this (get-field f_VERSION_1_1 this)))
+                (when (is-a? _gl GL10%)
+                (begin
+                (set-field! f_glInstanceVersion this (get-field f_VERSION_1_0 this)))))
+            (when (JR.null? (get-field f_glVendor this))
+                (begin
+                (set-field! f_glVendor this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))))
+            (when (JR.null? (get-field f_glExtensions this))
+                (begin
+                (set-field! f_glExtensions this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))))
+            (when (get-field f_possiblyAccelerated this)
+                (begin
+                (PreLogUtil.jm_put_3 (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "VBO:?") jm_appendboolean_1 (eq? (get-field f_glInstanceVersion this) (get-field f_VERSION_1_1 this))) jm_append_1 "||") jm_appendboolean_1 (send this jm_isExtension_1 (get-field f_OPENGL_VERTEX_BUFFER_OBJECT _openGLFeatureFactory))) jm_toString_0) this _METHOD_NAME)
+                (when (or (eq? (get-field f_glInstanceVersion this) (get-field f_VERSION_1_1 this)) (send this jm_isExtension_1 (get-field f_OPENGL_VERTEX_BUFFER_OBJECT _openGLFeatureFactory)))
+                    (begin
+                    (if (AndroidUtil.jm_isAndroid_0)
+                        (begin
+                        (PreLogUtil.jm_put_3 "VBO implementation was detected, but disabled by default for Android" this _METHOD_NAME))
+                        (begin
+                        (PreLogUtil.jm_put_3 "VBO implementation was detected, but disabled for now" this _METHOD_NAME)))))))
+            (set! _stringUtil (StringUtil.jm_getInstance_0))
+            (if (send _features jm_isDefault_1 (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory))
+                (begin
+                (if (get-field f_vertexBufferObjectSupport this)
+                    (begin
+                    (send _openGLImageSpecificFactory jm_setImageFactory_1 (OpenGLESGL11VBOImageFactory.jnew_0)))
+                    (begin
+                    (send _stringBuffer jm_append_1 "OpenGL is on but ")
+                    (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (get-field f_OPENGL_DRAW_TEXTURE _openGLFeatureFactory)))
+                    (send _stringBuffer jm_append_1 " was not available")
+                    (PreLogUtil.jm_put_3 (send _stringBuffer jm_toString_0) this _METHOD_NAME)
+                    (send _openGLImageSpecificFactory jm_setImageFactory_1 (OpenGLESGL10ImageFactory.jnew_0)))))
+                (begin
+                (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory)))
+                (send _stringBuffer jm_append_1 " is not on")
+                (PreLogUtil.jm_put_3 (send _stringBuffer jm_toString_0) this _METHOD_NAME)
+                (send _openGLImageSpecificFactory jm_setImageFactory_1 (OpenGLESGL10ImageFactory.jnew_0))))
+            (set! _maxTextureSizeArray (JR.newTypedArray #\I 0 1))
+            (send _gl jm_glGetIntegerv_3 (GL10.jstatic_GL_MAX_TEXTURE_SIZE) _maxTextureSizeArray 0)
+            (set-field! f_maxTextureSize this (vector-ref _maxTextureSizeArray 0))
+            (set-field! f_initialized this #t)))))
+    (define/public (jm_isExtension_1 _gameFeature)
+    (let ([_index JR.null])
+      (let/ec jreturn
+        (set! _index (JR.indexOf (get-field f_glExtensions this) (send _gameFeature jm_getName_0)))
+        (if (>= _index 0)
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_isGlExtensionDrawTexture_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glExtensionDrawTexture this)))))
+    (define/public (jm_isGlExtensionGPUShader100_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_glExtensionGPUShader100 this)))))
+    (define/public (jm_isGlExtensionGPUShader4_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glExtensionGPUShader4 this)))))
+    (define/public (jm_getGlVersion_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glVersion this)))))
+    (define/public (jm_getGlVersionString_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glVersionString this)))))
+    (define/public (jm_getGlShaderVersion_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glShaderVersionString this)))))
+    (define/public (jm_isGlThreedDrawTexture_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glThreedDrawTexture this)))))
+    (define/public (jm_getGlRenderer_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_glRenderer this)))))
+    (define/public (jm_isVertexBufferObjectSupport_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (jreturn (get-field f_vertexBufferObjectSupport this)))))
+    (define/public (jm_isTextureSizeValid_1 _widthAndHeight)
+    (let ()
+      (let/ec jreturn
+        (send this jm_requireInitialization_0)
+        (when (>= (get-field f_maxTextureSize this) _widthAndHeight)
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/override (jm_toString_0)
+    (let ([_commonSeps JR.null][_stringBuffer JR.null][_tokenizer JR.null][_list JR.null][_size JR.null][_index JR.null][_commonStrings JR.null])
+      (let/ec jreturn
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "GL_VERSION: ")
+        (send _stringBuffer jm_append_1 (get-field f_glVersionString this))
+        (send _stringBuffer jm_append_1 " GL_SHADING_LANGUAGE_VERSION: ")
+        (send _stringBuffer jm_append_1 (get-field f_glShaderVersionString this))
+        (send _stringBuffer jm_append_1 " GL_RENDERER: ")
+        (send _stringBuffer jm_append_1 (get-field f_glRenderer this))
+        (send _stringBuffer jm_append_1 " GL_VENDOR: ")
+        (send _stringBuffer jm_append_1 (get-field f_glVendor this))
+        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
+        (send _stringBuffer jm_append_1 " Is Accelerated: ")
+        (send _stringBuffer jm_append_1 (get-field f_acceleratedString this))
+        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
+        (send _stringBuffer jm_append_1 " VBO Support: ")
+        (send _stringBuffer jm_appendboolean_1 (send this jm_isVertexBufferObjectSupport_0))
+        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
+        (send _stringBuffer jm_append_1 " Max Texture Size: ")
+        (send _stringBuffer jm_appendint_1 (get-field f_maxTextureSize this))
+        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
+        (send _stringBuffer jm_append_1 " GL_EXTENSIONS: ")
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_TOSTRING _commonStrings) _e))])
+            (set! _tokenizer (Tokenizer.jnew_1 (get-field f_SPACE _commonSeps)))
+            (set! _list (send _tokenizer jm_getTokensFromString_2 (get-field f_glExtensions this) (BasicArrayListD.jnew_0)))
+            (set! _size (send _list jm_size_0))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
+                (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (vector-ref (get-field f_objectArray _list) _index))))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop))))))
+        (jreturn (send _stringBuffer jm_toString_0)))))))
+(define (OpenGLCapabilities.jclassValue) OpenGLCapabilities%)
 
-local function java_instanceof(object, class)
-    local metatable = getmetatable(object)
-    while metatable do
-        if metatable == class then return true end
-        local parent = getmetatable(metatable)
-        metatable = parent and parent.__index
-    end
-    return false
-end
+(define OpenGLCapabilities.jcell_instance 'jnone)
+(define (OpenGLCapabilities.jstatic_instance)
+  (when (eq? OpenGLCapabilities.jcell_instance 'jnone) (set! OpenGLCapabilities.jcell_instance (OpenGLCapabilities.jnew_0)))
+  OpenGLCapabilities.jcell_instance)
+(define (OpenGLCapabilities.jsetstatic_instance value) (set! OpenGLCapabilities.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (OpenGLCapabilities.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_CUSTOM_GL_SURFACE_VIEW this #t)
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_initialized this #f)
+    (set-field! f_glVersionString this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    (set-field! f_glShaderVersionString this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    (set-field! f_shaderVersion this 0)
+    (set-field! f_glRenderer this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    (set-field! f_glVendor this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    (set-field! f_glExtensions this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    
+    (set-field! f_acceleratedString this (get-field f_EMPTY_STRING (get-field f_stringUtil this)))
+    (set-field! f_maxTextureSize this 64)
+    (set-field! f_VERSION_1_0 this "1.0")
+    (set-field! f_VERSION_1_1 this "1.1")
+    (set-field! f_VERSION_2_0 this "2.0")
+    (set-field! f_VERSION_3_0 this "3.0")
+    (set-field! f_VERSION_3_1 this "3.1")
+    (set-field! f_VERSION_3_2 this "3.2")
+    (set-field! f_VERSION_HIGHER_THAN_EXISTS this "999.999")
+    (set-field! f_VERSION_UNK this "Unk")
+    (set-field! f_GL_EXT_GPU_SHADER_100 this "GL_ARB_shading_language_100")
+    (set-field! f_GL_EXT_GPU_SHADER4 this "GL_EXT_gpu_shader4")
+    (set-field! f_glVersion this (get-field f_glVersionString this))
+    (set-field! f_glInstanceVersion this (get-field f_VERSION_UNK this))
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn (void))))
+(define (OpenGLCapabilities.jnew_0)
+  (define this (new OpenGLCapabilities% [jclass "OpenGLCapabilities"]))
+  (OpenGLCapabilities.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLCapabilities = {}
-OpenGLCapabilities.__index = OpenGLCapabilities
-OpenGLCapabilities.className = "OpenGLCapabilities"
-
-function OpenGLCapabilities:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.CUSTOM_GL_SURFACE_VIEW = true
-    self.stringUtil = StringUtil.getInstance()
-    self.initialized = false
-    self.glVersionString = self.stringUtil.EMPTY_STRING
-    self.glShaderVersionString = self.stringUtil.EMPTY_STRING
-    self.shaderVersion = 0
-    self.glRenderer = self.stringUtil.EMPTY_STRING
-    self.glVendor = self.stringUtil.EMPTY_STRING
-    self.glExtensions = self.stringUtil.EMPTY_STRING
-    self.possiblyAccelerated = false
-    self.acceleratedString = self.stringUtil.EMPTY_STRING
-    self.maxTextureSize = 64
-    self.VERSION_1_0 = "1.0"
-    self.VERSION_1_1 = "1.1"
-    self.VERSION_2_0 = "2.0"
-    self.VERSION_3_0 = "3.0"
-    self.VERSION_3_1 = "3.1"
-    self.VERSION_3_2 = "3.2"
-    self.VERSION_HIGHER_THAN_EXISTS = "999.999"
-    self.VERSION_UNK = "Unk"
-    self.GL_EXT_GPU_SHADER_100 = "GL_ARB_shading_language_100"
-    self.GL_EXT_GPU_SHADER4 = "GL_EXT_gpu_shader4"
-    self.glVersion = self.glVersionString
-    self.glInstanceVersion = self.VERSION_UNK
-    self.glExtensionDrawTexture = false
-    self.glThreedDrawTexture = false
-    self.glExtensionGPUShader4 = false
-    self.glExtensionGPUShader100 = false
-    self.vertexBufferObjectSupport = false
-end
+(define (OpenGLCapabilities.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLCapabilities.jstatic_instance)))))
 
 
-function OpenGLCapabilities.getInstance()
-        return OpenGLCapabilities.instance
-end
-
-
-function OpenGLCapabilities.new()
-    local self = setmetatable({}, OpenGLCapabilities)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLCapabilities:isInitialized()
-        return self.initialized
-end
-
-
-function OpenGLCapabilities:requireInitialization()
-end
-
-
-function OpenGLCapabilities:initCapabilities(gl)
-        local METHOD_NAME = "initGLCapabilities"
-        local try_ok, try_error = pcall(function()
-            local features = Features.getInstance()
-            local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            local openGLImageSpecificFactory = OpenGLImageSpecificFactory.getInstance()
-            local stringBuffer = StringMaker.new()
-            self.glVersionString = gl:glGetString(self.GL10.GL_VERSION)
-            local GL_SHADING_LANGUAGE_VERSION = 0x8b8c
-            self.glShaderVersionString = gl:glGetString(GL_SHADING_LANGUAGE_VERSION)
-            if self.glShaderVersionString == nil then
-                self.glShaderVersionString = self.stringUtil.EMPTY_STRING
-            end
-            local try_ok, try_error = pcall(function()
-                if self.glShaderVersionString ~= nil and ((string.find(self.glShaderVersionString, ".", 1, true) or 0) - 1) >= 0 then
-                    local startIndex = self.glShaderVersionString:lastIndexOf(" ")
-                    if startIndex >= 0 then
-                        self.glShaderVersionString = string.sub(self.glShaderVersionString, (startIndex + 1) + 1)
-                    end
-                    self.shaderVersion = math.tointeger(tonumber(self.glShaderVersionString:replace(CommonSeps.getInstance().PERIOD, StringUtil.getInstance().EMPTY_STRING)))
-                end
-            end)
-            if not try_ok then
-                local e = try_error
-                local commonStrings = CommonStrings.getInstance()
-                self.logUtil:put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
-            end
-            self.glRenderer = gl:glGetString(self.GL10.GL_RENDERER)
-            self.glVendor = gl:glGetString(self.GL10.GL_VENDOR)
-            self.glExtensions = gl:glGetString(self.GL10.GL_EXTENSIONS)
-            if ((string.find(self.glExtensions, self.GL_EXT_GPU_SHADER_100, 1, true) or 0) - 1) >= 0 then
-                self.glExtensionGPUShader100 = true
-            else
-                self.glExtensionGPUShader100 = false
-            end
-            if ((string.find(self.glExtensions, self.GL_EXT_GPU_SHADER4, 1, true) or 0) - 1) >= 0 then
-                self.glExtensionGPUShader4 = true
-            else
-                self.glExtensionGPUShader4 = false
-            end
-            if self.glRenderer == nil then
-                self.glRenderer = self.stringUtil.EMPTY_STRING
-            end
-            if ((string.find(string.lower(self.glRenderer), "pixelflinger", 1, true) or 0) - 1) >= 0 then
-                self.acceleratedString = "Probably Not for " .. self.glRenderer
-                self.possiblyAccelerated = false
-            else
-                self.acceleratedString = "Probably for " .. self.glRenderer
-                self.possiblyAccelerated = true
-            end
-            self.glExtensionDrawTexture = false
-            if self.glVersionString == nil then
-                self.glVersionString = self.stringUtil.EMPTY_STRING
-                self.glVersion = self.VERSION_UNK
-            elseif ((string.find(self.glVersionString, " 1.0", 1, true) or 0) - 1) >= 0 then
-                self.glVersion = self.VERSION_1_0
-            elseif ((string.find(self.glVersionString, " 1.1", 1, true) or 0) - 1) >= 0 then
-                self.glVersion = self.VERSION_1_1
-            else
-                self.glVersion = self.VERSION_UNK
-            end
-            if java_instanceof(gl, GL11) then
-                self.glInstanceVersion = self.VERSION_1_1
-            elseif java_instanceof(gl, GL10) then
-                self.glInstanceVersion = self.VERSION_1_0
-            end
-            if self.glVendor == nil then
-                self.glVendor = self.stringUtil.EMPTY_STRING
-            end
-            if self.glExtensions == nil then
-                self.glExtensions = self.stringUtil.EMPTY_STRING
-            end
-            if self.possiblyAccelerated then
-                PreLogUtil.put(tostring(StringMaker.new():append("VBO:?"):appendboolean((self.glInstanceVersion == self.VERSION_1_1)):append("||"):appendboolean(self:isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT))), self, METHOD_NAME)
-                if (self.glInstanceVersion == self.VERSION_1_1 or self:isExtension(openGLFeatureFactory.OPENGL_VERTEX_BUFFER_OBJECT)) then
-                    if AndroidUtil.isAndroid() then
-                        PreLogUtil.put("VBO implementation was detected, but disabled by default for Android", self, METHOD_NAME)
-                    else
-                        PreLogUtil.put("VBO implementation was detected, but disabled for now", self, METHOD_NAME)
-                    end
-                end
-            end
-            local stringUtil = StringUtil.getInstance()
-            if features:isDefault(openGLFeatureFactory.OPENGL_AUTO_SELECT) then
-                if self.vertexBufferObjectSupport then
-                    openGLImageSpecificFactory:setImageFactory(OpenGLESGL11VBOImageFactory.new())
-                else
-                    stringBuffer:append("OpenGL is on but ")
-                    stringBuffer:append(stringUtil:toString(openGLFeatureFactory.OPENGL_DRAW_TEXTURE))
-                    stringBuffer:append(" was not available")
-                    PreLogUtil.put(tostring(stringBuffer), self, METHOD_NAME)
-                    openGLImageSpecificFactory:setImageFactory(OpenGLESGL10ImageFactory.new())
-                end
-            else
-                stringBuffer:append(stringUtil:toString(openGLFeatureFactory.OPENGL_AUTO_SELECT))
-                stringBuffer:append(" is not on")
-                PreLogUtil.put(tostring(stringBuffer), self, METHOD_NAME)
-                openGLImageSpecificFactory:setImageFactory(OpenGLESGL10ImageFactory.new())
-            end
-            local maxTextureSizeArray = java_new_array(0, 1)
-            gl:glGetIntegerv(self.GL10.GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0)
-            self.maxTextureSize = maxTextureSizeArray[1]
-            self.initialized = true
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, METHOD_NAME, e)
-        end
-end
-
-
-function OpenGLCapabilities:isExtension(gameFeature)
-        local index = ((string.find(self.glExtensions, gameFeature:getName(), 1, true) or 0) - 1)
-        if index >= 0 then
-            return true
-        else
-            return false
-        end
-end
-
-
-function OpenGLCapabilities:isGlExtensionDrawTexture()
-        self:requireInitialization()
-        return self.glExtensionDrawTexture
-end
-
-
-function OpenGLCapabilities:isGlExtensionGPUShader100()
-        return self.glExtensionGPUShader100
-end
-
-
-function OpenGLCapabilities:isGlExtensionGPUShader4()
-        self:requireInitialization()
-        return self.glExtensionGPUShader4
-end
-
-
-function OpenGLCapabilities:getGlVersion()
-        self:requireInitialization()
-        return self.glVersion
-end
-
-
-function OpenGLCapabilities:getGlVersionString()
-        self:requireInitialization()
-        return self.glVersionString
-end
-
-
-function OpenGLCapabilities:getGlShaderVersion()
-        self:requireInitialization()
-        return self.glShaderVersionString
-end
-
-
-function OpenGLCapabilities:isGlThreedDrawTexture()
-        self:requireInitialization()
-        return self.glThreedDrawTexture
-end
-
-
-function OpenGLCapabilities:getGlRenderer()
-        self:requireInitialization()
-        return self.glRenderer
-end
-
-
-function OpenGLCapabilities:isVertexBufferObjectSupport()
-        self:requireInitialization()
-        return self.vertexBufferObjectSupport
-end
-
-
-function OpenGLCapabilities:isTextureSizeValid(widthAndHeight)
-        self:requireInitialization()
-        if self.maxTextureSize >= widthAndHeight then
-            return true
-        end
-        return false
-end
-
-
-function OpenGLCapabilities:toString()
-        local commonSeps = CommonSeps.getInstance()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("GL_VERSION: ")
-        stringBuffer:append(self.glVersionString)
-        stringBuffer:append(" GL_SHADING_LANGUAGE_VERSION: ")
-        stringBuffer:append(self.glShaderVersionString)
-        stringBuffer:append(" GL_RENDERER: ")
-        stringBuffer:append(self.glRenderer)
-        stringBuffer:append(" GL_VENDOR: ")
-        stringBuffer:append(self.glVendor)
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(" Is Accelerated: ")
-        stringBuffer:append(self.acceleratedString)
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(" VBO Support: ")
-        stringBuffer:appendboolean(self:isVertexBufferObjectSupport())
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(" Max Texture Size: ")
-        stringBuffer:appendint(self.maxTextureSize)
-        stringBuffer:append(commonSeps.NEW_LINE)
-        stringBuffer:append(" GL_EXTENSIONS: ")
-        local try_ok, try_error = pcall(function()
-            local tokenizer = Tokenizer.new(commonSeps.SPACE)
-            local list = tokenizer:getTokensFromString(self.glExtensions, BasicArrayListD.new())
-            local size = list:size()
-            for index = 0, size - 1 do
-                stringBuffer:append(commonSeps.NEW_LINE)
-                stringBuffer:append(self.stringUtil:toString(list.objectArray[index + 1]))
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            PreLogUtil.putOE(commonStrings.EXCEPTION, self, commonStrings.TOSTRING, e)
-        end
-        return tostring(stringBuffer)
-end
-OpenGLCapabilities.__tostring = function(self) return self:toString() end
-
-OpenGLCapabilities.instance = OpenGLCapabilities.new()
-
-return OpenGLCapabilities
 

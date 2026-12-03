@@ -1,77 +1,66 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geographic.map
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.geographic.map
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local CellPositionsUtil = require("org.allbinary.media.graphics.geography.map.CellPositionsUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/media/graphics/geography/map/CellPositionsUtil.rkt" (CellPositionsUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LayerCoveringCellPositionsUtil%
+  (class JObject%
+    (super-new)
+    (field [f_cellPositionsUtil JR.null])
+    (define/public (jm_getAllXY_5 _geographicMapInterface _layerInterface _x _y _reusableList)
+    (let ([_topLeftGeographicMapCellPosition JR.null])
+      (let/ec jreturn
+        (set! _topLeftGeographicMapCellPosition (send _geographicMapInterface jm_getCellPositionAtXY_2 _x _y))
+        (jreturn (send this jm_getAll_4 _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)))))
+    (define/public (jm_getAll_4 _geographicMapInterface _topLeftGeographicMapCellPosition _layerInterface _reusableList)
+    (let ([_columns JR.null][_rows JR.null])
+      (let/ec jreturn
+        (send _reusableList jm_clear_0)
+        (set! _columns (JR.idiv (send _layerInterface jm_getWidth_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))))
+        (set! _rows (JR.idiv (send _layerInterface jm_getHeight_0) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))))
+        (when (= _columns 0)
+            (begin
+            (set! _columns 1)))
+        (when (= _rows 0)
+            (begin
+            (set! _rows 1)))
+        (jreturn (send (get-field f_cellPositionsUtil this) jm_getAll_5 _geographicMapInterface _topLeftGeographicMapCellPosition _columns _rows _reusableList)))))))
+(define (LayerCoveringCellPositionsUtil.jclassValue) LayerCoveringCellPositionsUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LayerCoveringCellPositionsUtil.jcell_instance 'jnone)
+(define (LayerCoveringCellPositionsUtil.jstatic_instance)
+  (when (eq? LayerCoveringCellPositionsUtil.jcell_instance 'jnone) (set! LayerCoveringCellPositionsUtil.jcell_instance (LayerCoveringCellPositionsUtil.jnew_0)))
+  LayerCoveringCellPositionsUtil.jcell_instance)
+(define (LayerCoveringCellPositionsUtil.jsetstatic_instance value) (set! LayerCoveringCellPositionsUtil.jcell_instance value))
 
-local LayerCoveringCellPositionsUtil = {}
-LayerCoveringCellPositionsUtil.__index = LayerCoveringCellPositionsUtil
-LayerCoveringCellPositionsUtil.className = "LayerCoveringCellPositionsUtil"
+(define (LayerCoveringCellPositionsUtil.jinit_0 this)
+    (set-field! f_cellPositionsUtil this (CellPositionsUtil.jm_getInstance_0))
+  (void))
+(define (LayerCoveringCellPositionsUtil.jnew_0)
+  (define this (new LayerCoveringCellPositionsUtil% [jclass "LayerCoveringCellPositionsUtil"]))
+  (LayerCoveringCellPositionsUtil.jinit_0 this)
+  this)
 
-function LayerCoveringCellPositionsUtil:_init_fields()
-    self.cellPositionsUtil = CellPositionsUtil.getInstance()
-end
-
-function LayerCoveringCellPositionsUtil.new()
-    local self = setmetatable({}, LayerCoveringCellPositionsUtil)
-    self:_init_fields()
-    return self
-end
-
-
-function LayerCoveringCellPositionsUtil.getInstance()
-        return LayerCoveringCellPositionsUtil.instance
-end
+(define (LayerCoveringCellPositionsUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LayerCoveringCellPositionsUtil.jstatic_instance)))))
 
 
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAllXY(geographicMapInterface, layerInterface, x, y, reusableList)
-        local topLeftGeographicMapCellPosition = geographicMapInterface:getCellPositionAtXY(x, y)
-        return self:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-end
-
-
--- throws Exception
-function LayerCoveringCellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList)
-        reusableList:clear()
-        local columns = layerInterface:getWidth() / geographicMapInterface:getAllBinaryTiledLayer():getCellWidth()
-        local rows = layerInterface:getHeight() / geographicMapInterface:getAllBinaryTiledLayer():getCellHeight()
-        if columns == 0 then
-            columns = 1
-        end
-        if rows == 0 then
-            rows = 1
-        end
-        return self.cellPositionsUtil:getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList)
-end
-
-LayerCoveringCellPositionsUtil.instance = LayerCoveringCellPositionsUtil.new()
-
-return LayerCoveringCellPositionsUtil
 

@@ -1,249 +1,193 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.waypoint
 
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local BuildingEventListenerInterface = require("org.allbinary.game.layer.building.event.BuildingEventListenerInterface")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local UnitWaypointBehavior = require("org.allbinary.game.layer.unit.UnitWaypointBehavior")
-local PathFindingInfoFactory = require("org.allbinary.game.media.graphics.geography.map.racetrack.PathFindingInfoFactory")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local Sound = require("org.allbinary.media.audio.Sound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local CustomMapGenerator = require("org.allbinary.media.graphics.geography.map.racetrack.CustomMapGenerator")
-local RaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMap")
-local BasicGeographicMapExtractedPathsCacheFactory = require("org.allbinary.media.graphics.geography.pathfinding.BasicGeographicMapExtractedPathsCacheFactory")
-local PathFindingInfo = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfo")
-local PathGenerator = require("org.allbinary.media.graphics.geography.pathfinding.PathGenerator")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local WaypointBase = require("org.allbinary.game.layer.waypoint.WaypointBase")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/building/event/BuildingEventListenerInterface.rkt"
+  "./WaypointBase.rkt")
+(lazy-require ["../../../../../org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.rkt" (PathFindingInfoFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.rkt" (BasicGeographicMapExtractedPathsCacheFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/pathfinding/PathGenerator.rkt" (PathGenerator.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./WaypointBase.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/building/event/BuildingEventListenerInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define Waypoint%
+  (class WaypointBase%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_basicArrayListUtil JR.null])
+    (field [f_ownerLayer JR.null])
+    (field [f_endList JR.null])
+    (field [f_paths JR.null])
+    (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_tiledLayer JR.null])
+      (let/ec jreturn
+        (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+        (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (when (not (eq? (get-field f_paths this) (get-field f_NULL_ARRAY_OF_ARRAY (get-field f_basicArrayListUtil this))))
+            (begin
+            (raise (JR.newException "RuntimeException"))))
+        (set-field! f_endList this (send (get-field f_ownerLayer this) jm_getEndGeographicMapCellPositionList_0))
+        (set-field! f_paths this (JR.newArray JR.null (send _tiledLayer jm_getColumns_0) (send _tiledLayer jm_getRows_0)))
+        (send this jm_clearPaths_0))))
+    (define/public (jm_releaseCachedPaths_0)
+    (let ([_pathsList JR.null][_rowIndex JR.null][_columnIndex JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _columnIndex (JR.length (get-field f_paths this)))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _columnIndex 1))]) (set! _columnIndex jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (begin
+                (set! _rowIndex (JR.length (get-field f_paths this)))
+                (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _rowIndex 1))]) (set! _rowIndex jvalue) jvalue) 0)
+                    (let/ec jcontinue
+                (set! _pathsList (vector-ref (vector-ref (get-field f_paths this) _columnIndex) _rowIndex))
+                (when (not (eq? _pathsList (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))
+                    (begin
+                    (send (BasicGeographicMapExtractedPathsCacheFactory.jm_getInstance_0) jm_release_1 _pathsList)))) (jloop)))))) (jloop))))))))
+    (define/override (jm_getPathsListFromCacheOnly_1 _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (jreturn (vector-ref (vector-ref (get-field f_paths this) (send _geographicMapCellPosition jm_getColumn_0)) (send _geographicMapCellPosition jm_getRow_0))))))
+    (define/override (jm_getPathsListRunnable_1 _geographicMapCellPosition)
+    (let ([_pathsList JR.null])
+      (let/ec jreturn
+        (set! _pathsList (vector-ref (vector-ref (get-field f_paths this) (send _geographicMapCellPosition jm_getColumn_0)) (send _geographicMapCellPosition jm_getRow_0)))
+        (when (eq? _pathsList (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))
+            (begin
+            (set! _pathsList (send this jm_createPaths_1 _geographicMapCellPosition))
+            (vector-set! (vector-ref (get-field f_paths this) (send _geographicMapCellPosition jm_getColumn_0)) (send _geographicMapCellPosition jm_getRow_0) _pathsList)))
+        (jreturn _pathsList))))
+    (define/public (jm_getEndGeographicMapCellPosition_1 _startGeographicMapCellPosition)
+    (let ([_endGeographicMapCellPosition JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _endGeographicMapCellPosition (send (get-field f_basicArrayListUtil this) jm_getRandom_1 (get-field f_endList this)))
+        (when (eq? _startGeographicMapCellPosition _endGeographicMapCellPosition)
+            (begin
+            (begin
+                (set! _index (JR.i32 (- (send (get-field f_endList this) jm_size_0) 1)))
+                (let/ec jbreak (let jloop () (when (>= _index 0)
+                    (let/ec jcontinue
+                (set! _endGeographicMapCellPosition (send (get-field f_endList this) jm_get_1 _index))
+                (when (not (eq? _startGeographicMapCellPosition _endGeographicMapCellPosition))
+                    (begin
+                    (jbreak (void)))))
+                    (set! _index (JR.i32 (- _index 1))) (jloop)))))))
+        (jreturn _endGeographicMapCellPosition))))
+    (define/public (jm_createPaths_1 _startGeographicMapCellPosition)
+    (let ([_endGeographicMapCellPosition JR.null][_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_raceTrackGeographicMap JR.null][_raceTrackGeographicMapCellTypeFactory JR.null][_customMapGenerator JR.null][_customMapArray JR.null][_pathFindingInfo JR.null][_list JR.null])
+      (let/ec jreturn
+        (when (= (send (get-field f_endList this) jm_size_0) 0)
+            (begin
+            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
+        (set! _endGeographicMapCellPosition (send this jm_getEndGeographicMapCellPosition_1 _startGeographicMapCellPosition))
+        (when (JR.null? _endGeographicMapCellPosition)
+            (begin
+            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
+        (when (eq? _startGeographicMapCellPosition _endGeographicMapCellPosition)
+            (begin
+            (if (send (get-field f_ownerLayer this) jm_shouldHandleStartSameAsEnd_0)
+                (begin
+                (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))
+                (begin
+                (raise (JR.newException "Exception" (JR.concat "Start should not be End: " (JR.str (send (get-field f_endList this) jm_size_0)))))))))
+        (set! _geographicMapCompositeInterface (get-field f_allBinaryGameLayerManagerP this))
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (set! _raceTrackGeographicMap _geographicMapInterface)
+        (set! _raceTrackGeographicMapCellTypeFactory (send _raceTrackGeographicMap jm_getGeographicMapCellTypeFactory_0))
+        (set! _customMapGenerator (send _raceTrackGeographicMap jm_getCustomMapGenerator_0))
+        (send _customMapGenerator jm_copyMapIntoCustomMap_0)
+        (set! _customMapArray (send _customMapGenerator jm_getCustomMapArray_0))
+        (vector-set! (vector-ref _customMapArray (send _startGeographicMapCellPosition jm_getRow_0)) (send _startGeographicMapCellPosition jm_getColumn_0) (send _raceTrackGeographicMapCellTypeFactory jm_getStartType_0))
+        (vector-set! (vector-ref _customMapArray (send _endGeographicMapCellPosition jm_getRow_0)) (send _endGeographicMapCellPosition jm_getColumn_0) (send _raceTrackGeographicMapCellTypeFactory jm_getEndType_0))
+        (set! _pathFindingInfo (send (PathFindingInfoFactory.jm_getInstance_0) jm_getInstancePathFindingInfo_2 _raceTrackGeographicMap _customMapArray))
+        (set! _list (send (PathGenerator.jm_getInstance_0) jm_getInstanceNoCache_3 _geographicMapInterface _pathFindingInfo 2))
+        (when (< (send _list jm_size_0) 1)
+            (begin
+            (raise (JR.newException "Exception" "Path may have been cleared by clearing caching"))))
+        (jreturn _list))))
+    (define/override (jm_onEvent_1 _eventObject)
+    (let ()
+      (let/ec jreturn
+        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+    (define/public (jm_onBuildingEvent_1 _event)
+    (let ()
+      (let/ec jreturn
+        (send this jm_clearPaths_0))))
+    (define/public (jm_clearPaths_0)
+    (let ([_rowIndex JR.null][_columnIndex JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _columnIndex (JR.length (get-field f_paths this)))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _columnIndex 1))]) (set! _columnIndex jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (begin
+                (set! _rowIndex (JR.length (get-field f_paths this)))
+                (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _rowIndex 1))]) (set! _rowIndex jvalue) jvalue) 0)
+                    (let/ec jcontinue
+                (vector-set! (vector-ref (get-field f_paths this) _columnIndex) _rowIndex (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))) (jloop)))))) (jloop))))))))
+    (define/override (jm_reset_0)
+    (let ()
+      (let/ec jreturn
+        (JR.className (send this jm_getConnectedWaypointList_0))
+        (send this jm_releaseCachedPaths_0))))
+    (define/override (jm_visit_1 _unitLayer)
+    (let ([_size JR.null][_unitWaypointBehavior JR.null][_rtsLayer JR.null])
+      (let/ec jreturn
+        (when (not (eq? (vector-ref (send _unitLayer jm_getGroupInterface_0) 0) (vector-ref (send (get-field f_ownerLayer this) jm_getGroupInterface_0) 0)))
+            (begin
+            (jreturn (void))))
+        (set! _size (JR.className (send this jm_getConnectedWaypointList_0)))
+        (when (> _size 0)
+            (begin
+            (set! _unitWaypointBehavior (send _unitLayer jm_getWaypointBehavior_0))
+            (let/ec jbreak (let jloop () (when (> (JR.className (send this jm_getConnectedWaypointList_0)) 0)
+                    (let/ec jcontinue
+                (set! _rtsLayer (JR.className (send this jm_getConnectedWaypointList_0)))
+                (if (send _rtsLayer jm_isDestroyed_0)
+                    (begin
+                    (JR.className (send this jm_getConnectedWaypointList_0)))
+                    (begin
+                    (send _unitLayer jm_handleCost_1 (get-field f_ownerLayer this))
+                    (send _unitWaypointBehavior jm_insertWaypoint_2 0 _rtsLayer)
+                    (jbreak (void))))) (jloop)))))))))))
+(define (Waypoint.jclassValue) Waypoint%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Waypoint = {}
-Waypoint.__index = Waypoint
-Waypoint.className = "Waypoint"
-setmetatable(Waypoint, {__index = WaypointBase})
-
-function Waypoint:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-    self.ownerLayer = nil
-    self.endList = self.basicArrayListUtil:getImmutableInstance()
-    self.paths = self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY
-end
-
-
-function Waypoint.new(ownerLayer, sound)
-    local self = setmetatable(WaypointBase.new(sound), Waypoint)
-    self:_init_fields()
-        -- super(...) made self above
-        self.ownerLayer = ownerLayer
-    return self
-end
-
-
--- throws Exception
-function Waypoint:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        WaypointBase.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        if self.paths ~= self.basicArrayListUtil.NULL_ARRAY_OF_ARRAY then
-            error(java_exception("RuntimeException"), 0)
-        end
-        self.endList = self.ownerLayer:getEndGeographicMapCellPositionList()
-        self.paths = java_new_array(nil, tiledLayer:getColumns(), tiledLayer:getRows())
-        self:clearPaths()
-end
-
-
-function Waypoint:releaseCachedPaths()
-        do
-            local columnIndex = (self.paths.n or #self.paths)
-            while (function() columnIndex = columnIndex - 1 return columnIndex end)() >= 0 do
-            do
-                local rowIndex = (self.paths.n or #self.paths)
-                while (function() rowIndex = rowIndex - 1 return rowIndex end)() >= 0 do
-                local pathsList = self.paths[columnIndex + 1][rowIndex + 1]
-                if pathsList ~= self.basicArrayListUtil:getImmutableInstance() then
-                    BasicGeographicMapExtractedPathsCacheFactory.getInstance():release(pathsList)
-                end
-                end
-            end
-            end
-        end
-end
-
-
--- throws Exception
-function Waypoint:getPathsListFromCacheOnly(geographicMapCellPosition)
-        return self.paths[geographicMapCellPosition:getColumn() + 1][geographicMapCellPosition:getRow() + 1]
-end
-
-
--- throws Exception
-function Waypoint:getPathsListRunnable(geographicMapCellPosition)
-        local pathsList = self.paths[geographicMapCellPosition:getColumn() + 1][geographicMapCellPosition:getRow() + 1]
-        if pathsList == self.basicArrayListUtil:getImmutableInstance() then
-            pathsList = self:createPaths(geographicMapCellPosition)
-            self.paths[geographicMapCellPosition:getColumn() + 1][geographicMapCellPosition:getRow() + 1] = pathsList
-        end
-        return pathsList
-end
-
-
-function Waypoint:getEndGeographicMapCellPosition(startGeographicMapCellPosition)
-        local endGeographicMapCellPosition = self.basicArrayListUtil:getRandom(self.endList)
-        if startGeographicMapCellPosition == endGeographicMapCellPosition then
-            for index = self.endList:size() - 1, 0, -1 do
-                endGeographicMapCellPosition = self.endList:get(index)
-                if startGeographicMapCellPosition ~= endGeographicMapCellPosition then
-                    break
-                end
-            end
-        end
-        return endGeographicMapCellPosition
-end
-
-
--- throws Exception
-function Waypoint:createPaths(startGeographicMapCellPosition)
-        if self.endList:size() == 0 then
-            return self.basicArrayListUtil:getImmutableInstance()
-        end
-        local endGeographicMapCellPosition = self:getEndGeographicMapCellPosition(startGeographicMapCellPosition)
-        if endGeographicMapCellPosition == nil then
-            return self.basicArrayListUtil:getImmutableInstance()
-        end
-        if startGeographicMapCellPosition == endGeographicMapCellPosition then
-            if self.ownerLayer:shouldHandleStartSameAsEnd() then
-                return self.basicArrayListUtil:getImmutableInstance()
-            else
-                error(java_exception("Exception", "Start should not be End: " .. tostring(self.endList:size())), 0)
-            end
-        end
-        local geographicMapCompositeInterface = self.allBinaryGameLayerManagerP
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        local raceTrackGeographicMap = geographicMapInterface
-        local raceTrackGeographicMapCellTypeFactory = raceTrackGeographicMap:getGeographicMapCellTypeFactory()
-        local customMapGenerator = raceTrackGeographicMap:getCustomMapGenerator()
-        customMapGenerator:copyMapIntoCustomMap()
-        local customMapArray = customMapGenerator:getCustomMapArray()
-        customMapArray[startGeographicMapCellPosition:getRow() + 1][startGeographicMapCellPosition:getColumn() + 1] = raceTrackGeographicMapCellTypeFactory:getStartType()
-        customMapArray[endGeographicMapCellPosition:getRow() + 1][endGeographicMapCellPosition:getColumn() + 1] = raceTrackGeographicMapCellTypeFactory:getEndType()
-        local pathFindingInfo = PathFindingInfoFactory.getInstance():getInstancePathFindingInfo(raceTrackGeographicMap, customMapArray)
-        local list = PathGenerator.getInstance():getInstanceNoCache(geographicMapInterface, pathFindingInfo, 2)
-        if list:size() < 1 then
-            error(java_exception("Exception", "Path may have been cleared by clearing caching"), 0)
-        end
-        return list
-end
+(define (Waypoint.jinit_2 this _ownerLayer _sound)
+  (WaypointBase.jinit_1 this _sound)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    
+    (set-field! f_endList this (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))
+    (set-field! f_paths this (get-field f_NULL_ARRAY_OF_ARRAY (get-field f_basicArrayListUtil this)))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_ownerLayer this _ownerLayer))))
+(define (Waypoint.jnew_2 _ownerLayer _sound)
+  (define this (new Waypoint% [jclass "Waypoint"]))
+  (Waypoint.jinit_2 this _ownerLayer _sound)
+  this)
 
 
-function Waypoint:onEvent(eventObject)
-        ForcedLogUtil.log(EventStrings.getInstance().PERFORMANCE_MESSAGE, self)
-end
-
-
--- throws Exception
-function Waypoint:onBuildingEvent(event)
-        self:clearPaths()
-end
-
-
-function Waypoint:clearPaths()
-        do
-            local columnIndex = (self.paths.n or #self.paths)
-            while (function() columnIndex = columnIndex - 1 return columnIndex end)() >= 0 do
-            do
-                local rowIndex = (self.paths.n or #self.paths)
-                while (function() rowIndex = rowIndex - 1 return rowIndex end)() >= 0 do
-                self.paths[columnIndex + 1][rowIndex + 1] = self.basicArrayListUtil:getImmutableInstance()
-                end
-            end
-            end
-        end
-end
-
-
-function Waypoint:reset()
-        self:getConnectedWaypointList():clear()
-        self:releaseCachedPaths()
-end
-
-
--- throws Exception
-function Waypoint:visit(unitLayer)
-        if unitLayer:getGroupInterface()[1] ~= self.ownerLayer:getGroupInterface()[1] then
-            return
-        end
-        local size = self:getConnectedWaypointList():size()
-        if size > 0 then
-            local unitWaypointBehavior = unitLayer:getWaypointBehavior()
-            while self:getConnectedWaypointList():size() > 0 do
-                local rtsLayer = self:getConnectedWaypointList():get(0)
-                if rtsLayer:isDestroyed() then
-                    self:getConnectedWaypointList():remove(rtsLayer)
-                else
-                    unitLayer:handleCost(self.ownerLayer)
-                    unitWaypointBehavior:insertWaypoint(0, rtsLayer)
-                    break
-                end
-            end
-        end
-end
-
-return Waypoint
 

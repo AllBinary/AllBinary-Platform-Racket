@@ -1,94 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define RTSInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_isSelfUpgradeable_0)
+      (raise (JR.newException "AbstractMethodError" "isSelfUpgradeable")))
+    (define/public (jm_isCompleted_0)
+      (raise (JR.newException "AbstractMethodError" "isCompleted")))
+    (define/public (jm_getPercentComplete_0)
+      (raise (JR.newException "AbstractMethodError" "getPercentComplete")))
+    (define/public (jm_getLevel_0)
+      (raise (JR.newException "AbstractMethodError" "getLevel")))
+    (define/public (jm_getMaxLevel_0)
+      (raise (JR.newException "AbstractMethodError" "getMaxLevel")))
+    (define/public (jm_getCost_0)
+      (raise (JR.newException "AbstractMethodError" "getCost")))
+    (define/public (jm_downgrade_0)
+      (raise (JR.newException "AbstractMethodError" "downgrade")))
+    (define/public (jm_getDowngradeCost_0)
+      (raise (JR.newException "AbstractMethodError" "getDowngradeCost")))
+    (define/public (jm_isDowngradeable_0)
+      (raise (JR.newException "AbstractMethodError" "isDowngradeable")))
+    (define/public (jm_getUpgradeCost_0)
+      (raise (JR.newException "AbstractMethodError" "getUpgradeCost")))
+    (define/public (jm_isUpgradeable_0)
+      (raise (JR.newException "AbstractMethodError" "isUpgradeable")))
+    (define/public (jm_upgrade_0)
+      (raise (JR.newException "AbstractMethodError" "upgrade")))))
+(define (RTSInterface.jclassValue) RTSInterface%)
+
+(define (RTSInterface.jinit_0 this)
+  (void))
+(define (RTSInterface.jnew_0)
+  (define this (new RTSInterface% [jclass "RTSInterface"]))
+  (RTSInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RTSInterface = {}
-RTSInterface.__index = RTSInterface
-RTSInterface.className = "RTSInterface"
-
-
-function RTSInterface:isSelfUpgradeable()
-    error("abstract method isSelfUpgradeable")
-end
-
-
-function RTSInterface:isCompleted()
-    error("abstract method isCompleted")
-end
-
-
-function RTSInterface:getPercentComplete()
-    error("abstract method getPercentComplete")
-end
-
-
-function RTSInterface:getLevel()
-    error("abstract method getLevel")
-end
-
-
-function RTSInterface:getMaxLevel()
-    error("abstract method getMaxLevel")
-end
-
-
-function RTSInterface:getCost()
-    error("abstract method getCost")
-end
-
-
-function RTSInterface:downgrade()
-    error("abstract method downgrade")
-end
-
-
-function RTSInterface:getDowngradeCost()
-    error("abstract method getDowngradeCost")
-end
-
-
-function RTSInterface:isDowngradeable()
-    error("abstract method isDowngradeable")
-end
-
-
-function RTSInterface:getUpgradeCost()
-    error("abstract method getUpgradeCost")
-end
-
-
-function RTSInterface:isUpgradeable()
-    error("abstract method isUpgradeable")
-end
-
-
-function RTSInterface:upgrade()
-    error("abstract method upgrade")
-end
-
-return RTSInterface
 

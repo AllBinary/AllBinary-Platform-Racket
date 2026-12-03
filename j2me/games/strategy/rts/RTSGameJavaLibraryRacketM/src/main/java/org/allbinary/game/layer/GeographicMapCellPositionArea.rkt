@@ -1,89 +1,82 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local CircularIndexUtil = require("org.allbinary.util.CircularIndexUtil")
-local LayerCoveringCellPositionsUtil = require("org.allbinary.game.layer.geographic.map.LayerCoveringCellPositionsUtil")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local CellPositionsUtil = require("org.allbinary.media.graphics.geography.map.CellPositionsUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local GeographicMapCellPositionAreaBase = require("org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./GeographicMapCellPositionAreaBase.rkt")
+(lazy-require ["../../../../org/allbinary/util/CircularIndexUtil.rkt" (CircularIndexUtil.jm_createInstance_1)])
+(lazy-require ["../../../../org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.rkt" (LayerCoveringCellPositionsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/graphics/geography/map/CellPositionsUtil.rkt" (CellPositionsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListS.rkt" (BasicArrayListS.jnew_1)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./GeographicMapCellPositionAreaBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapCellPositionArea%
+  (class GeographicMapCellPositionAreaBase%
+    (super-new)
+    (field [f_cellPositionsUtil JR.null])
+    (field [f_layerCoveringCellPositionsUtil JR.null])
+    (field [f_reusableOccupyingGeographicMapCellPositionList JR.null])
+    (field [f_reusableSurroundingGeographicMapCellPositionList JR.null])
+    (field [f_surroundingCircularIndexUtil JR.null])
+    (field [f_layerInterface JR.null])
+    (field [f_LIST JR.null])
+    (field [f_occupyingGeographicMapCellPositionList JR.null])
+    (field [f_surroundingGeographicMapCellPositionList JR.null])
+    (define/override (jm_update_1 _geographicMapInterface)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_occupyingGeographicMapCellPositionList this (send (get-field f_layerCoveringCellPositionsUtil this) jm_getAllXY_5 _geographicMapInterface (get-field f_layerInterface this) (send (get-field f_layerInterface this) jm_getXP_0) (send (get-field f_layerInterface this) jm_getYP_0) (get-field f_reusableOccupyingGeographicMapCellPositionList this)))
+        (set-field! f_surroundingGeographicMapCellPositionList this (send (get-field f_cellPositionsUtil this) jm_getAllSurrounding_3 _geographicMapInterface (get-field f_occupyingGeographicMapCellPositionList this) (get-field f_reusableSurroundingGeographicMapCellPositionList this)))
+        (send (get-field f_surroundingCircularIndexUtil this) jm_setSize_1 (send (get-field f_surroundingGeographicMapCellPositionList this) jm_size_0)))))
+    (define/override (jm_getOccupyingGeographicMapCellPositionList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_occupyingGeographicMapCellPositionList this)))))
+    (define/override (jm_getSurroundingGeographicMapCellPositionList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_surroundingGeographicMapCellPositionList this)))))
+    (define/override (jm_getNextSurroundingGeographicMapCellPosition_0)
+    (let ([_geographicMapCellPosition JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPosition (send (get-field f_surroundingGeographicMapCellPositionList this) jm_get_1 (send (get-field f_surroundingCircularIndexUtil this) jm_getIndex_0)))
+        (send (get-field f_surroundingCircularIndexUtil this) jm_next_0)
+        (jreturn _geographicMapCellPosition))))))
+(define (GeographicMapCellPositionArea.jclassValue) GeographicMapCellPositionArea%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeographicMapCellPositionArea = {}
-GeographicMapCellPositionArea.__index = GeographicMapCellPositionArea
-GeographicMapCellPositionArea.className = "GeographicMapCellPositionArea"
-setmetatable(GeographicMapCellPositionArea, {__index = GeographicMapCellPositionAreaBase})
-
-function GeographicMapCellPositionArea:_init_fields()
-    self.cellPositionsUtil = CellPositionsUtil.getInstance()
-    self.layerCoveringCellPositionsUtil = LayerCoveringCellPositionsUtil.getInstance()
-    self.reusableOccupyingGeographicMapCellPositionList = BasicArrayListS.new(4)
-    self.reusableSurroundingGeographicMapCellPositionList = BasicArrayListS.new(12)
-    self.surroundingCircularIndexUtil = CircularIndexUtil.createInstance(0)
-    self.layerInterface = nil
-    self.LIST = BasicArrayListUtil.getInstance():getImmutableInstance()
-    self.occupyingGeographicMapCellPositionList = self.LIST
-    self.surroundingGeographicMapCellPositionList = self.LIST
-end
+(define (GeographicMapCellPositionArea.jinit_1 this _layerInterface)
+  (GeographicMapCellPositionAreaBase.jinit_0 this)
+    (set-field! f_cellPositionsUtil this (CellPositionsUtil.jm_getInstance_0))
+    (set-field! f_layerCoveringCellPositionsUtil this (LayerCoveringCellPositionsUtil.jm_getInstance_0))
+    (set-field! f_reusableOccupyingGeographicMapCellPositionList this (BasicArrayListS.jnew_1 4))
+    (set-field! f_reusableSurroundingGeographicMapCellPositionList this (BasicArrayListS.jnew_1 12))
+    (set-field! f_surroundingCircularIndexUtil this (CircularIndexUtil.jm_createInstance_1 0))
+    
+    (set-field! f_LIST this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_occupyingGeographicMapCellPositionList this (get-field f_LIST this))
+    (set-field! f_surroundingGeographicMapCellPositionList this (get-field f_LIST this))
+    (let ()
+      (let/ec jreturn
+        (set-field! f_layerInterface this _layerInterface))))
+(define (GeographicMapCellPositionArea.jnew_1 _layerInterface)
+  (define this (new GeographicMapCellPositionArea% [jclass "GeographicMapCellPositionArea"]))
+  (GeographicMapCellPositionArea.jinit_1 this _layerInterface)
+  this)
 
 
-function GeographicMapCellPositionArea.new(layerInterface)
-    local self = setmetatable(GeographicMapCellPositionAreaBase.new(), GeographicMapCellPositionArea)
-    self:_init_fields()
-        self.layerInterface = layerInterface
-    return self
-end
-
-
--- throws Exception
-function GeographicMapCellPositionArea:update(geographicMapInterface)
-        self.occupyingGeographicMapCellPositionList = self.layerCoveringCellPositionsUtil:getAllXY(geographicMapInterface, self.layerInterface, self.layerInterface:getXP(), self.layerInterface:getYP(), self.reusableOccupyingGeographicMapCellPositionList)
-        self.surroundingGeographicMapCellPositionList = self.cellPositionsUtil:getAllSurrounding(geographicMapInterface, self.occupyingGeographicMapCellPositionList, self.reusableSurroundingGeographicMapCellPositionList)
-        self.surroundingCircularIndexUtil:setSize(self.surroundingGeographicMapCellPositionList:size())
-end
-
-
-function GeographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        return self.occupyingGeographicMapCellPositionList
-end
-
-
-function GeographicMapCellPositionArea:getSurroundingGeographicMapCellPositionList()
-        return self.surroundingGeographicMapCellPositionList
-end
-
-
-function GeographicMapCellPositionArea:getNextSurroundingGeographicMapCellPosition()
-        local geographicMapCellPosition = self.surroundingGeographicMapCellPositionList:get(self.surroundingCircularIndexUtil:getIndex())
-        self.surroundingCircularIndexUtil:next()
-        return geographicMapCellPosition
-end
-
-return GeographicMapCellPositionArea
 

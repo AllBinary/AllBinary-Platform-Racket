@@ -1,83 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local DestroyableInterface = require("org.allbinary.game.combat.destroy.DestroyableInterface")
-local GroupInterfaceCompositeInterface = require("org.allbinary.game.identification.GroupInterfaceCompositeInterface")
-local GameKeyEventSourceInterface = require("org.allbinary.game.input.GameKeyEventSourceInterface")
-local WaypointLayerInterface = require("org.allbinary.game.layer.waypoint.WaypointLayerInterface")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/game/combat/destroy/DestroyableInterface.rkt"
+  "../../../../org/allbinary/game/identification/GroupInterfaceCompositeInterface.rkt"
+  "../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"
+  "../../../../org/allbinary/game/layer/waypoint/WaypointLayerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/layer/waypoint/WaypointLayerInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/GameKeyEventSourceInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/identification/GroupInterfaceCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/combat/destroy/DestroyableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathFindingLayerInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getEndGeographicMapCellPositionList_0)
+      (raise (JR.newException "AbstractMethodError" "getEndGeographicMapCellPositionList")))
+    (define/public (jm_shouldHandleStartSameAsEnd_0)
+      (raise (JR.newException "AbstractMethodError" "shouldHandleStartSameAsEnd")))
+    (define/public (jm_getGeographicMapCellPositionArea_0)
+      (raise (JR.newException "AbstractMethodError" "getGeographicMapCellPositionArea")))
+    (define/public (jm_getHudPaintable_0)
+      (raise (JR.newException "AbstractMethodError" "getHudPaintable")))
+    (define/public (jm_handleCost_1 _ownerLayer)
+      (raise (JR.newException "AbstractMethodError" "handleCost")))
+    (define/public (jm_getParentLayer_0)
+      (raise (JR.newException "AbstractMethodError" "getParentLayer")))
+    (define/public (jm_getRTSLayer2LogHelper_0)
+      (raise (JR.newException "AbstractMethodError" "getRTSLayer2LogHelper")))
+    (define/public (jm_setTarget_1 _targetGameLayer)
+      (raise (JR.newException "AbstractMethodError" "setTarget")))))
+(define (PathFindingLayerInterface.jclassValue) PathFindingLayerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PathFindingLayerInterface = {}
-PathFindingLayerInterface.__index = PathFindingLayerInterface
-PathFindingLayerInterface.className = "PathFindingLayerInterface"
-setmetatable(PathFindingLayerInterface, {__index = WaypointLayerInterface})
-
-
--- throws Exception
-function PathFindingLayerInterface:getEndGeographicMapCellPositionList()
-    error("abstract method getEndGeographicMapCellPositionList")
-end
-
-
-function PathFindingLayerInterface:shouldHandleStartSameAsEnd()
-    error("abstract method shouldHandleStartSameAsEnd")
-end
-
-
-function PathFindingLayerInterface:getGeographicMapCellPositionArea()
-    error("abstract method getGeographicMapCellPositionArea")
-end
-
-
-function PathFindingLayerInterface:getHudPaintable()
-    error("abstract method getHudPaintable")
-end
+(define (PathFindingLayerInterface.jinit_0 this)
+  (void))
+(define (PathFindingLayerInterface.jnew_0)
+  (define this (new PathFindingLayerInterface% [jclass "PathFindingLayerInterface"]))
+  (PathFindingLayerInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function PathFindingLayerInterface:handleCost(ownerLayer)
-    error("abstract method handleCost")
-end
-
-
-function PathFindingLayerInterface:getParentLayer()
-    error("abstract method getParentLayer")
-end
-
-
-function PathFindingLayerInterface:getRTSLayer2LogHelper()
-    error("abstract method getRTSLayer2LogHelper")
-end
-
-
--- throws Exception
-function PathFindingLayerInterface:setTarget(targetGameLayer)
-    error("abstract method setTarget")
-end
-
-return PathFindingLayerInterface
 

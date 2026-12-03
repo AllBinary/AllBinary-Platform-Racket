@@ -1,107 +1,80 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local PathGeneratorInterface = require("org.allbinary.media.graphics.geography.pathfinding.PathGeneratorInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./PathGeneratorInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./PathGeneratorInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define PathGenerator%
+  (class JObject%
+    (super-new)
+    (define/public (jm_init_2 _geographicMapInterface _totalPaths)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getInstanceNoCache_3 _geographicMapInterface _pathFindingInfo _totalPaths)
+    (let ([_geographicMapCellPositionBasicArrayList JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionBasicArrayList (send this jm_create_3 _geographicMapInterface _pathFindingInfo _totalPaths))
+        (jreturn _geographicMapCellPositionBasicArrayList))))
+    (define/public (jm_createList_4 _geographicMapInterface _geographicMapCellHistory _pathFindingInfo _totalPaths)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_create_3 _geographicMapInterface _pathFindingInfo _totalPaths)
+    (let ([_startPathFindingNodeList JR.null][_endPathFindingNodeList JR.null][_geographicPathFinderInterface JR.null][_geographicMapCellPositionBasicArrayList JR.null])
+      (let/ec jreturn
+        (set! _startPathFindingNodeList (send _pathFindingInfo jm_getStartPathFindingNodeList_0))
+        (set! _endPathFindingNodeList (send _pathFindingInfo jm_getEndPathFindingNodeList_0))
+        (set! _geographicPathFinderInterface (send _pathFindingInfo jm_getPathFinder_0))
+        (set! _geographicMapCellPositionBasicArrayList (send _geographicPathFinderInterface jm_searchTotalPath_3 _startPathFindingNodeList _endPathFindingNodeList _totalPaths))
+        (jreturn _geographicMapCellPositionBasicArrayList))))
+    (define/public (jm_createN_4 _geographicMapInterface _pathFindingInfo _totalPaths _multipassState)
+    (let ([_startPathFindingNodeList JR.null][_endPathFindingNodeList JR.null][_geographicPathFinderInterface JR.null][_geographicMapCellPositionBasicArrayList JR.null])
+      (let/ec jreturn
+        (set! _startPathFindingNodeList (send _pathFindingInfo jm_getStartPathFindingNodeList_0))
+        (set! _endPathFindingNodeList (send _pathFindingInfo jm_getEndPathFindingNodeList_0))
+        (set! _geographicPathFinderInterface (send _pathFindingInfo jm_getPathFinder_0))
+        (set! _geographicMapCellPositionBasicArrayList (send _geographicPathFinderInterface jm_searchTotalPathN_4 _startPathFindingNodeList _endPathFindingNodeList _totalPaths _multipassState))
+        (jreturn _geographicMapCellPositionBasicArrayList))))
+    (define/public (jm_isValid_2 _pathList _geographicMapCellHistory)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (PathGenerator.jclassValue) PathGenerator%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathGenerator.jcell_SINGLETON 'jnone)
+(define (PathGenerator.jstatic_SINGLETON)
+  (when (eq? PathGenerator.jcell_SINGLETON 'jnone) (set! PathGenerator.jcell_SINGLETON (PathGenerator.jnew_0)))
+  PathGenerator.jcell_SINGLETON)
+(define (PathGenerator.jsetstatic_SINGLETON value) (set! PathGenerator.jcell_SINGLETON value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (PathGenerator.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (PathGenerator.jnew_0)
+  (define this (new PathGenerator% [jclass "PathGenerator"]))
+  (PathGenerator.jinit_0 this)
+  this)
 
-local PathGenerator = {}
-PathGenerator.__index = PathGenerator
-PathGenerator.className = "PathGenerator"
-
-
-function PathGenerator.getInstance()
-        return PathGenerator.SINGLETON
-end
-
-
-function PathGenerator.new()
-    local self = setmetatable({}, PathGenerator)
-    return self
-end
-
-
--- throws Exception
-function PathGenerator:init(geographicMapInterface, totalPaths)
-end
-
-
--- throws Exception
-function PathGenerator:getInstanceNoCache(geographicMapInterface, pathFindingInfo, totalPaths)
-        local geographicMapCellPositionBasicArrayList = self:create(geographicMapInterface, pathFindingInfo, totalPaths)
-        return geographicMapCellPositionBasicArrayList
-end
-
-
--- throws Exception
-function PathGenerator:createList(geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function PathGenerator:create(geographicMapInterface, pathFindingInfo, totalPaths)
-        local startPathFindingNodeList = pathFindingInfo:getStartPathFindingNodeList()
-        local endPathFindingNodeList = pathFindingInfo:getEndPathFindingNodeList()
-        local geographicPathFinderInterface = pathFindingInfo:getPathFinder()
-        local geographicMapCellPositionBasicArrayList = geographicPathFinderInterface:searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
-        return geographicMapCellPositionBasicArrayList
-end
+(define (PathGenerator.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (PathGenerator.jstatic_SINGLETON)))))
 
 
--- throws Exception
-function PathGenerator:createN(geographicMapInterface, pathFindingInfo, totalPaths, multipassState)
-        local startPathFindingNodeList = pathFindingInfo:getStartPathFindingNodeList()
-        local endPathFindingNodeList = pathFindingInfo:getEndPathFindingNodeList()
-        local geographicPathFinderInterface = pathFindingInfo:getPathFinder()
-        local geographicMapCellPositionBasicArrayList = geographicPathFinderInterface:searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
-        return geographicMapCellPositionBasicArrayList
-end
-
-
--- throws Exception
-function PathGenerator:isValid(pathList, geographicMapCellHistory)
-        error(java_exception("RuntimeException"), 0)
-end
-
-PathGenerator.SINGLETON = PathGenerator.new()
-
-return PathGenerator
 

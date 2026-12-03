@@ -1,55 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local WorkWaypoint = require("org.allbinary.game.layer.waypoint.WorkWaypoint")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/game/layer/waypoint/WorkWaypoint.rkt" (WorkWaypoint.jstatic_ID)])
+(lazy-require ["../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["./RTSLayerUtil.rkt" (RTSLayerUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AdvancedRTSLayerUtil%
+  (class JObject%
+    (super-new)
+    (define/public (jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap)
+    (let ([_hashtable JR.null])
+      (let/ec jreturn
+        (set! _hashtable (send (RTSLayerUtil.jm_getInstance_0) jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap))
+        (send _hashtable jm_put_2 (WorkWaypoint.jstatic_ID) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 50))
+        (jreturn _hashtable))))))
+(define (AdvancedRTSLayerUtil.jclassValue) AdvancedRTSLayerUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AdvancedRTSLayerUtil.jcell_instance 'jnone)
+(define (AdvancedRTSLayerUtil.jstatic_instance)
+  (when (eq? AdvancedRTSLayerUtil.jcell_instance 'jnone) (set! AdvancedRTSLayerUtil.jcell_instance (AdvancedRTSLayerUtil.jnew_0)))
+  AdvancedRTSLayerUtil.jcell_instance)
+(define (AdvancedRTSLayerUtil.jsetstatic_instance value) (set! AdvancedRTSLayerUtil.jcell_instance value))
 
-local AdvancedRTSLayerUtil = {}
-AdvancedRTSLayerUtil.__index = AdvancedRTSLayerUtil
-AdvancedRTSLayerUtil.className = "AdvancedRTSLayerUtil"
+(define (AdvancedRTSLayerUtil.jinit_0 this)
+  (void))
+(define (AdvancedRTSLayerUtil.jnew_0)
+  (define this (new AdvancedRTSLayerUtil% [jclass "AdvancedRTSLayerUtil"]))
+  (AdvancedRTSLayerUtil.jinit_0 this)
+  this)
 
-function AdvancedRTSLayerUtil.new()
-    local self = setmetatable({}, AdvancedRTSLayerUtil)
-    return self
-end
-
-
-function AdvancedRTSLayerUtil.getInstance()
-        return AdvancedRTSLayerUtil.instance
-end
+(define (AdvancedRTSLayerUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AdvancedRTSLayerUtil.jstatic_instance)))))
 
 
-function AdvancedRTSLayerUtil:createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        local hashtable = RTSLayerUtil.getInstance():createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        hashtable:put(WorkWaypoint.ID, SmallIntegerSingletonFactory.getInstance():getAt(50))
-        return hashtable
-end
-
-AdvancedRTSLayerUtil.instance = AdvancedRTSLayerUtil.new()
-
-return AdvancedRTSLayerUtil
 

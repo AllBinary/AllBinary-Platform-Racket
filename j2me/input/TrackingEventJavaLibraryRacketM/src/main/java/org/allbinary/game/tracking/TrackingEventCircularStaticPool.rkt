@@ -42,9 +42,12 @@
   TrackingEventCircularStaticPool.jcell_instance)
 (define (TrackingEventCircularStaticPool.jsetstatic_instance value) (set! TrackingEventCircularStaticPool.jcell_instance value))
 
+(define (TrackingEventCircularStaticPool.jinit_0 this)
+    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+  (void))
 (define (TrackingEventCircularStaticPool.jnew_0)
   (define this (new TrackingEventCircularStaticPool% [jclass "TrackingEventCircularStaticPool"]))
-    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+  (TrackingEventCircularStaticPool.jinit_0 this)
   this)
 
 (define (TrackingEventCircularStaticPool.jm_getInstance_0)

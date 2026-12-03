@@ -1,192 +1,179 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.logic.communication.xmlrpc
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.logic.communication.xmlrpc
 
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local ForcedLogUtil = require("org.allbinary.logic.communication.log.ForcedLogUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AbeClientInformationInterface = require("org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local NullXmlRpcHandler = require("org.apache.xmlrpc.NullXmlRpcHandler")
-local XmlRpcClient = require("org.apache.xmlrpc.XmlRpcClient")
-local XmlRpcHandler = require("org.apache.xmlrpc.XmlRpcHandler")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/ForcedLogUtil.rkt" (ForcedLogUtil.jm_log_2)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/apache/xmlrpc/NullXmlRpcHandler.rkt" (NullXmlRpcHandler.jstatic_NULL_XML_RPC_HANDLER)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define XmlRpcAbeClient%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_remoteMethod JR.null])
+    (field [f_clientInfo JR.null])
+    (field [f_client JR.null])
+    (field [f_server 0])
+    (field [f_start 0])
+    (field [f_maxServers 0])
+    (field [f_isDone #f])
+    (field [f_START_SERVER JR.null])
+    (field [f_TRYING JR.null])
+    (field [f_SEP JR.null])
+    (field [f_CLIENT_INFO JR.null])
+    (field [f_RESULT JR.null])
+    (field [f_INVALID JR.null])
+    (field [f_EXCEPTION_IN_CLIENT JR.null])
+    (field [f_SERVER_REPORTED_ERROR JR.null])
+    (field [f_UNKNOWN_ERROR JR.null])
+    (field [f_TRYING_OTHER_SERVERS JR.null])
+    (field [f_HOST_NOT_RESOLVED_MSG JR.null])
+    (field [f_HOST_NOT_RESOLVED JR.null])
+    (field [f_myRandomFactory JR.null])
+    (define/public (jm_get_1 _anyType)
+    (let ()
+      (let/ec jreturn
+        (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this)
+        (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+    (define/public (jm_tryAnother_1 _anyType)
+    (let ()
+      (let/ec jreturn
+        (if (< (send this jm_getServer_0) (send this jm_getMaxServers_0))
+            (begin
+            (send this jm_setServer_1 (JR.i32 (+ (send this jm_getServer_0) 1))))
+            (begin
+            (send this jm_setServer_1 0)))
+        (if (and (not (= (send this jm_getServer_0) (send this jm_getStart_0))) (not (send this jm_isIsDone_0)))
+            (begin
+            (jreturn (send this jm_get_1 _anyType)))
+            (begin
+            (send this jm_setIsDone_1 #t)))
+        (raise (JR.newException "Exception" "Tried All Servers But Still Failed")))))
+    (define/public (jm_getClientInfo_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_clientInfo this)))))
+    (define/public (jm_getClient_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_client this)))))
+    (define/public (jm_setClient_1 _client)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_client this _client))))
+    (define/public (jm_getServer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_server this)))))
+    (define/public (jm_setServer_1 _server)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_server this _server))))
+    (define/public (jm_getStart_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_start this)))))
+    (define/public (jm_setStart_1 _start)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_start this _start))))
+    (define/public (jm_getMaxServers_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_maxServers this)))))
+    (define/public (jm_setMaxServers_1 _maxServers)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_maxServers this _maxServers))))
+    (define/public (jm_isIsDone_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_isDone this)))))
+    (define/public (jm_setIsDone_1 _isDone)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_isDone this _isDone))))
+    (define/public (jm_getRemoteMethod_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_remoteMethod this)))))))
+(define (XmlRpcAbeClient.jclassValue) XmlRpcAbeClient%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define XmlRpcAbeClient.jcell_isOnline 'jnone)
+(define (XmlRpcAbeClient.jstatic_isOnline)
+  (when (eq? XmlRpcAbeClient.jcell_isOnline 'jnone) (set! XmlRpcAbeClient.jcell_isOnline #t))
+  XmlRpcAbeClient.jcell_isOnline)
+(define (XmlRpcAbeClient.jsetstatic_isOnline value) (set! XmlRpcAbeClient.jcell_isOnline value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local XmlRpcAbeClient = {}
-XmlRpcAbeClient.__index = XmlRpcAbeClient
-XmlRpcAbeClient.className = "XmlRpcAbeClient"
-
-function XmlRpcAbeClient:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.remoteMethod = nil
-    self.clientInfo = nil
-    self.client = NullXmlRpcHandler.NULL_XML_RPC_HANDLER
-    self.server = nil
-    self.start = 0
-    self.maxServers = 0
-    self.isDone = nil
-    self.START_SERVER = "Start With Server #"
-    self.TRYING = "Trying Server #"
-    self.SEP = CommonLabels.getInstance().COLON_SEP
-    self.CLIENT_INFO = "Client Info: \n"
-    self.RESULT = CommonLabels.getInstance().RESULT_ + CommonSeps.getInstance().NEW_LINE
-    self.INVALID = "License data is Invalid Trying Other Servers"
-    self.EXCEPTION_IN_CLIENT = "Exception in client"
-    self.SERVER_REPORTED_ERROR = "Server reported error"
-    self.UNKNOWN_ERROR = "Unknown License Retrieval Failure"
-    self.TRYING_OTHER_SERVERS = "IOException Trying Other Servers"
-    self.HOST_NOT_RESOLVED_MSG = "Not Trying Again Since Host Unresolved"
-    self.HOST_NOT_RESOLVED = "Host is unresolved"
-    self.myRandomFactory = MyRandomFactory.getInstance()
-end
-
-
-function XmlRpcAbeClient.new(clientInfo, remoteMethod)
-    local self = setmetatable({}, XmlRpcAbeClient)
-    self:_init_fields()
-        self.remoteMethod = remoteMethod
-        self.clientInfo = clientInfo
-        if clientInfo:getNumberOfLicenseServers() > 1 then
-            self.maxServers = clientInfo:getNumberOfLicenseServers() - 2
-            self.start = self.myRandomFactory:getAbsoluteNextInt(self.maxServers) + 1
-        elseif clientInfo:getNumberOfLicenseServers() == 1 then
-            self.maxServers = 0
-            self.start = 0
-        end
-        self.isDone = false
-        self.server = self.start
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(self.START_SERVER)
-        stringBuffer:appendint(self:getServer())
-        stringBuffer:append(self.SEP)
-        stringBuffer:append(clientInfo:getLicenseServer(self:getServer()))
-        self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.CONSTRUCTOR)
-    return self
-end
-
-
--- throws Exception
-function XmlRpcAbeClient:get(anyType)
-        ForcedLogUtil.log(self.commonStrings.NOT_IMPLEMENTED, self)
-        return NullUtil.getInstance().NULL_OBJECT
-end
-
-
--- throws Exception
-function XmlRpcAbeClient:tryAnother(anyType)
-        if self:getServer() < self:getMaxServers() then
-            self:setServer(self:getServer() + 1)
-        else
-            self:setServer(0)
-        end
-        if self:getServer() ~= self:getStart() and not self:isIsDone() then
-            return self:get(anyType)
-        else
-            self:setIsDone(true)
-        end
-        error(java_exception("Exception", "Tried All Servers But Still Failed"), 0)
-end
-
-
-function XmlRpcAbeClient:getClientInfo()
-        return self.clientInfo
-end
-
-
-function XmlRpcAbeClient:getClient()
-        return self.client
-end
-
-
-function XmlRpcAbeClient:setClient(client)
-        self.client = client
-end
-
-
-function XmlRpcAbeClient:getServer()
-        return self.server
-end
-
-
-function XmlRpcAbeClient:setServer(server)
-        self.server = server
-end
-
-
-function XmlRpcAbeClient:getStart()
-        return self.start
-end
-
-
-function XmlRpcAbeClient:setStart(start)
-        self.start = start
-end
-
-
-function XmlRpcAbeClient:getMaxServers()
-        return self.maxServers
-end
-
-
-function XmlRpcAbeClient:setMaxServers(maxServers)
-        self.maxServers = maxServers
-end
-
-
-function XmlRpcAbeClient:isIsDone()
-        return self.isDone
-end
-
-
-function XmlRpcAbeClient:setIsDone(isDone)
-        self.isDone = isDone
-end
+(define (XmlRpcAbeClient.jinit_2 this _clientInfo _remoteMethod)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    
+    
+    (set-field! f_client this (NullXmlRpcHandler.jstatic_NULL_XML_RPC_HANDLER))
+    
+    
+    
+    
+    (set-field! f_START_SERVER this "Start With Server #")
+    (set-field! f_TRYING this "Trying Server #")
+    (set-field! f_SEP this (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
+    (set-field! f_CLIENT_INFO this "Client Info: \n")
+    (set-field! f_RESULT this (JR.i32 (+ (get-field f_RESULT_ (CommonLabels.jm_getInstance_0)) (get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))))
+    (set-field! f_INVALID this "License data is Invalid Trying Other Servers")
+    (set-field! f_EXCEPTION_IN_CLIENT this "Exception in client")
+    (set-field! f_SERVER_REPORTED_ERROR this "Server reported error")
+    (set-field! f_UNKNOWN_ERROR this "Unknown License Retrieval Failure")
+    (set-field! f_TRYING_OTHER_SERVERS this "IOException Trying Other Servers")
+    (set-field! f_HOST_NOT_RESOLVED_MSG this "Not Trying Again Since Host Unresolved")
+    (set-field! f_HOST_NOT_RESOLVED this "Host is unresolved")
+    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set-field! f_remoteMethod this _remoteMethod)
+        (set-field! f_clientInfo this _clientInfo)
+        (if (> (send _clientInfo jm_getNumberOfLicenseServers_0) 1)
+            (begin
+            (set-field! f_maxServers this (JR.i32 (- (send _clientInfo jm_getNumberOfLicenseServers_0) 2)))
+            (set-field! f_start this (JR.i32 (+ (send (get-field f_myRandomFactory this) jm_getAbsoluteNextInt_1 (get-field f_maxServers this)) 1))))
+            (when (eq? (send _clientInfo jm_getNumberOfLicenseServers_0) 1)
+            (begin
+            (set-field! f_maxServers this 0)
+            (set-field! f_start this 0))))
+        (set-field! f_isDone this #f)
+        (set-field! f_server this (get-field f_start this))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (get-field f_START_SERVER this))
+        (send _stringBuffer jm_appendint_1 (send this jm_getServer_0))
+        (send _stringBuffer jm_append_1 (get-field f_SEP this))
+        (send _stringBuffer jm_append_1 (send _clientInfo jm_getLicenseServer_1 (send this jm_getServer_0)))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
+(define (XmlRpcAbeClient.jnew_2 _clientInfo _remoteMethod)
+  (define this (new XmlRpcAbeClient% [jclass "XmlRpcAbeClient"]))
+  (XmlRpcAbeClient.jinit_2 this _clientInfo _remoteMethod)
+  this)
 
 
-function XmlRpcAbeClient:getRemoteMethod()
-        return self.remoteMethod
-end
-
-XmlRpcAbeClient.isOnline = true
-
-return XmlRpcAbeClient
 

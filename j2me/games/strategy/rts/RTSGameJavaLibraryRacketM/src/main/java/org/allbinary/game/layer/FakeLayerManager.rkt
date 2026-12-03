@@ -1,76 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local GameInfo = require("org.allbinary.game.GameInfo")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.rkt"
+  "./AllBinaryGameLayerManager.rkt")
+(lazy-require ["../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap.rkt" (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)])
+(lazy-require ["../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType.rkt" (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY)])
+(provide (all-defined-out))
+(provide (all-from-out "./AllBinaryGameLayerManager.rkt"))
+(provide (all-from-out "../../../../org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define FakeLayerManager%
+  (class AllBinaryGameLayerManager%
+    (super-new)
+    (field [f_geographicMapInterfaceArray JR.null])
+    (field [f_cachedGeographicMapCellTypes JR.null])
+    (define/public (jm_getGeographicMapInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_geographicMapInterfaceArray this)))))
+    (define/public (jm_setGeographicMapInterface_1 _geographicMapInterfaceArray)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_geographicMapInterfaceArray this _geographicMapInterfaceArray)
+        (set-field! f_cachedGeographicMapCellTypes this (JR.newArray JR.null (JR.length (get-field f_geographicMapInterfaceArray this)))))))
+    (define/public (jm_geographicMapCellTypeArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cachedGeographicMapCellTypes this)))))))
+(define (FakeLayerManager.jclassValue) FakeLayerManager%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FakeLayerManager = {}
-FakeLayerManager.__index = FakeLayerManager
-FakeLayerManager.className = "FakeLayerManager"
-setmetatable(FakeLayerManager, {__index = AllBinaryGameLayerManager})
-
-function FakeLayerManager:_init_fields()
-    self.geographicMapInterfaceArray = BasicGeographicMap.NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
-    self.geographicMapCellTypeArray = GeographicMapCellType.NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
-end
-
-
-function FakeLayerManager.new(gameInfo)
-    local self = setmetatable(AllBinaryGameLayerManager.new(BasicColorFactory.getInstance().BLACK, BasicColorFactory.getInstance().WHITE, gameInfo), FakeLayerManager)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function FakeLayerManager:getGeographicMapInterface()
-        return self.geographicMapInterfaceArray
-end
+(define (FakeLayerManager.jinit_1 this _gameInfo)
+  (JR.superInit this 'jsuper_3 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _gameInfo)
+    (set-field! f_geographicMapInterfaceArray this (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY))
+    (set-field! f_cachedGeographicMapCellTypes this (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY))
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (FakeLayerManager.jnew_1 _gameInfo)
+  (define this (new FakeLayerManager% [jclass "FakeLayerManager"]))
+  (FakeLayerManager.jinit_1 this _gameInfo)
+  this)
 
 
-function FakeLayerManager:setGeographicMapInterface(geographicMapInterfaceArray)
-        self.geographicMapInterfaceArray = geographicMapInterfaceArray
-        self.geographicMapCellTypeArray = java_new_array(nil, (self.geographicMapInterfaceArray.n or #self.geographicMapInterfaceArray))
-end
-
-
-function FakeLayerManager:geographicMapCellTypeArray()
-        return self.geographicMapCellTypeArray
-end
-
-return FakeLayerManager
 

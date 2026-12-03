@@ -1,50 +1,43 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local GameKeyEvent = require("org.allbinary.game.input.event.GameKeyEvent")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local ScrollMapGameInputProcessor = require("org.allbinary.game.input.ScrollMapGameInputProcessor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./ScrollMapGameInputProcessor.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./ScrollMapGameInputProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ScrollMapDownGameInputProcessor%
+  (class ScrollMapGameInputProcessor%
+    (super-new)
+    (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
+    (let ()
+      (let/ec jreturn
+        (JR.className (get-field f_scrollMapPlayerGameInput this)))))))
+(define (ScrollMapDownGameInputProcessor.jclassValue) ScrollMapDownGameInputProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ScrollMapDownGameInputProcessor = {}
-ScrollMapDownGameInputProcessor.__index = ScrollMapDownGameInputProcessor
-ScrollMapDownGameInputProcessor.className = "ScrollMapDownGameInputProcessor"
-setmetatable(ScrollMapDownGameInputProcessor, {__index = ScrollMapGameInputProcessor})
-
-
-function ScrollMapDownGameInputProcessor.new(scrollMapPlayerGameInput)
-    local self = setmetatable(ScrollMapGameInputProcessor.new(scrollMapPlayerGameInput), ScrollMapDownGameInputProcessor)
-        -- super(...) made self above
-    return self
-end
+(define (ScrollMapDownGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
+  (ScrollMapGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (ScrollMapDownGameInputProcessor.jnew_1 _scrollMapPlayerGameInput)
+  (define this (new ScrollMapDownGameInputProcessor% [jclass "ScrollMapDownGameInputProcessor"]))
+  (ScrollMapDownGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
+  this)
 
 
--- throws Exception
-function ScrollMapDownGameInputProcessor:processEvent(allbinaryLayerManager, gameKeyEvent)
-        self.scrollMapPlayerGameInput:down()
-end
-
-return ScrollMapDownGameInputProcessor
 

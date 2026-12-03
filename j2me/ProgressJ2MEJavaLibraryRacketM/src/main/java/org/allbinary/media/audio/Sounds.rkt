@@ -47,7 +47,7 @@
         (set! _stringBuffer (StringMaker.jnew_0))
         (begin
             (set! _i 0)
-            (let/ec jbreak (let jloop () (when (< _i (vector-length _soundInterfaceArray))
+            (let/ec jbreak (let jloop () (when (< _i (JR.length _soundInterfaceArray))
                 (let/ec jcontinue
             (set! _soundInterface (vector-ref _soundInterfaceArray _i))
             (when (not (JR.null? _soundInterface))
@@ -74,7 +74,7 @@
         (set! _player JR.null)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _soundInterfaceArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _soundInterfaceArray))
                 (let/ec jcontinue
             (when (not (JR.null? (vector-ref _soundInterfaceArray _index)))
                 (begin
@@ -93,7 +93,7 @@
         (set! _player JR.null)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (vector-length _soundInterfaceArray))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length _soundInterfaceArray))
                 (let/ec jcontinue
             (when (not (JR.null? (vector-ref _soundInterfaceArray _index)))
                 (begin
@@ -105,15 +105,17 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (Sounds.jclassValue) Sounds%)
 
-(define (Sounds.jnew_1 _soundsFactoryInterface)
-  (define this (new Sounds% [jclass "Sounds"]))
+(define (Sounds.jinit_1 this _soundsFactoryInterface)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_soundStrings this (SoundStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_soundsFactoryInterface this _soundsFactoryInterface)))
+        (set-field! f_soundsFactoryInterface this _soundsFactoryInterface))))
+(define (Sounds.jnew_1 _soundsFactoryInterface)
+  (define this (new Sounds% [jclass "Sounds"]))
+  (Sounds.jinit_1 this _soundsFactoryInterface)
   this)
 
 

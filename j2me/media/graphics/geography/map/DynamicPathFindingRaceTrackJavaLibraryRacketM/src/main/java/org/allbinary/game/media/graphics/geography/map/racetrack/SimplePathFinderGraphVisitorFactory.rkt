@@ -1,58 +1,52 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.media.graphics.geography.map.racetrack
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local PathFinderGraphVisitorFactoryBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorFactoryBase")
-local PathFinderGraphVisitorBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFinderGraphVisitorBase")
+(require racket/class racket/lazy-require
+  "../../../../../../../../allbinary_java.rkt"
+  "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.rkt")
+(lazy-require ["./BasePathFinderGraphVisitor.rkt" (BasePathFinderGraphVisitor.jnew_4)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../../org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SimplePathFinderGraphVisitorFactory%
+  (class PathFinderGraphVisitorFactoryBase%
+    (super-new)
+    (field [f_edgeMinimum 0])
+    (field [f_minPathWeight 0])
+    (field [f_maxPathWeight 0])
+    (define/override (jm_getInstance_1 _geographicMapInterface)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface (get-field f_edgeMinimum this) (get-field f_minPathWeight this) (get-field f_maxPathWeight this))))))))
+(define (SimplePathFinderGraphVisitorFactory.jclassValue) SimplePathFinderGraphVisitorFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SimplePathFinderGraphVisitorFactory = {}
-SimplePathFinderGraphVisitorFactory.__index = SimplePathFinderGraphVisitorFactory
-SimplePathFinderGraphVisitorFactory.className = "SimplePathFinderGraphVisitorFactory"
-setmetatable(SimplePathFinderGraphVisitorFactory, {__index = PathFinderGraphVisitorFactoryBase})
-
-function SimplePathFinderGraphVisitorFactory:_init_fields()
-    self.edgeMinimum = nil
-    self.minPathWeight = nil
-    self.maxPathWeight = nil
-end
-
-
-function SimplePathFinderGraphVisitorFactory.new(edgeMinimum, minPathWeight, maxPathWeight)
-    local self = setmetatable(PathFinderGraphVisitorFactoryBase.new(), SimplePathFinderGraphVisitorFactory)
-    self:_init_fields()
-        self.edgeMinimum = edgeMinimum
-        self.minPathWeight = minPathWeight
-        self.maxPathWeight = maxPathWeight
-    return self
-end
+(define (SimplePathFinderGraphVisitorFactory.jinit_3 this _edgeMinimum _minPathWeight _maxPathWeight)
+  (PathFinderGraphVisitorFactoryBase.jinit_0 this)
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_edgeMinimum this _edgeMinimum)
+        (set-field! f_minPathWeight this _minPathWeight)
+        (set-field! f_maxPathWeight this _maxPathWeight))))
+(define (SimplePathFinderGraphVisitorFactory.jnew_3 _edgeMinimum _minPathWeight _maxPathWeight)
+  (define this (new SimplePathFinderGraphVisitorFactory% [jclass "SimplePathFinderGraphVisitorFactory"]))
+  (SimplePathFinderGraphVisitorFactory.jinit_3 this _edgeMinimum _minPathWeight _maxPathWeight)
+  this)
 
 
-function SimplePathFinderGraphVisitorFactory:getInstance(geographicMapInterface)
-        return BasePathFinderGraphVisitor.new(geographicMapInterface, self.edgeMinimum, self.minPathWeight, self.maxPathWeight)
-end
-
-return SimplePathFinderGraphVisitorFactory
 

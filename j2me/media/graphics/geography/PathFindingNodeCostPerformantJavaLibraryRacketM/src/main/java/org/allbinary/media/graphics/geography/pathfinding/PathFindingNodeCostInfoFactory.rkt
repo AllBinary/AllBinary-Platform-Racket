@@ -1,60 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2006 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2006 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local RaceTrackGeographicMapCellType = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
-local PathFindingNodeCostInfoFactoryBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./PathFindingNodeCostInfoFactoryBase.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./PathFindingNodeCostInfoFactoryBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathFindingNodeCostInfoFactory%
+  (class PathFindingNodeCostInfoFactoryBase%
+    (super-new)
+    (define/override (jm_create_5 _geographicMapInterface _goingToGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_getTotalCost_3 _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition)
+    (let ([_geographicMapCellType JR.null][_geographicMapCellType2 JR.null][_raceTrackGeographicMapCellType JR.null][_raceTrackGeographicMapCellType2 JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellType (send _geographicMapInterface jm_getCellTypeAt_1 _comingFromGeographicMapCellPosition))
+        (set! _geographicMapCellType2 (send _geographicMapInterface jm_getCellTypeAt_1 _geographicMapCellPosition))
+        (set! _raceTrackGeographicMapCellType _geographicMapCellType)
+        (set! _raceTrackGeographicMapCellType2 _geographicMapCellType2)
+        (jreturn (JR.i64 (+ (send _raceTrackGeographicMapCellType jm_getTravelCost_0) (send _raceTrackGeographicMapCellType2 jm_getTravelCost_0)))))))))
+(define (PathFindingNodeCostInfoFactory.jclassValue) PathFindingNodeCostInfoFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathFindingNodeCostInfoFactory = {}
-PathFindingNodeCostInfoFactory.__index = PathFindingNodeCostInfoFactory
-PathFindingNodeCostInfoFactory.className = "PathFindingNodeCostInfoFactory"
-setmetatable(PathFindingNodeCostInfoFactory, {__index = PathFindingNodeCostInfoFactoryBase})
-
-
-function PathFindingNodeCostInfoFactory.new(max)
-    local self = setmetatable(PathFindingNodeCostInfoFactoryBase.new(), PathFindingNodeCostInfoFactory)
-    return self
-end
-
-
--- throws Exception
-function PathFindingNodeCostInfoFactory:create(geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-end
+(define (PathFindingNodeCostInfoFactory.jinit_1 this _max)
+  (PathFindingNodeCostInfoFactoryBase.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (PathFindingNodeCostInfoFactory.jnew_1 _max)
+  (define this (new PathFindingNodeCostInfoFactory% [jclass "PathFindingNodeCostInfoFactory"]))
+  (PathFindingNodeCostInfoFactory.jinit_1 this _max)
+  this)
 
 
--- throws Exception
-function PathFindingNodeCostInfoFactory:getTotalCost(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
-        local geographicMapCellType = geographicMapInterface:getCellTypeAt(comingFromGeographicMapCellPosition)
-        local geographicMapCellType2 = geographicMapInterface:getCellTypeAt(geographicMapCellPosition)
-        local raceTrackGeographicMapCellType = geographicMapCellType
-        local raceTrackGeographicMapCellType2 = geographicMapCellType2
-        return java_int(raceTrackGeographicMapCellType:getTravelCost()) + raceTrackGeographicMapCellType2:getTravelCost()
-end
-
-return PathFindingNodeCostInfoFactory
 

@@ -1,90 +1,79 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionBaseFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./BaseRaceTrackGeographicMap.rkt")
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["./BasicGeographicMapFactory.rkt" (BasicGeographicMapFactory.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseRaceTrackGeographicMap.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackGeographicMap%
+  (class BaseRaceTrackGeographicMap%
+    (super-new)
+    (field [f_customMapGenerator JR.null])
+    (define/public (jm_getCustomMapGenerator_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_customMapGenerator this)))))
+    (define/public (jm_isValid_1 _geographicMapCellPosition)
+    (let ([_customMapArray JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _customMapArray (send (get-field f_customMapGenerator this) jm_getCustomMapArray_0))
+        (if (>= (send _geographicMapCellPosition jm_getColumn_0) (JR.length (vector-ref _customMapArray 0)))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (send _stringBuffer jm_append_1 "Column: ")
+            (send _stringBuffer jm_appendint_1 (send _geographicMapCellPosition jm_getColumn_0))
+            (send _stringBuffer jm_append_1 " not in: ")
+            (send _stringBuffer jm_appendint_1 (JR.length (vector-ref _customMapArray 0)))
+            (JR.className (get-field f_logUtil this))
+            (if (eq? (send _geographicMapCellPosition jm_getColumn_0) (JR.length (vector-ref _customMapArray 0)))
+                (begin
+                (jreturn #t))
+                (begin
+                (jreturn #f))))
+            (when (> (send _geographicMapCellPosition jm_getRow_0) (JR.length _customMapArray))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (send _stringBuffer jm_append_1 "Row: ")
+            (send _stringBuffer jm_appendint_1 (send _geographicMapCellPosition jm_getRow_0))
+            (send _stringBuffer jm_append_1 " not in: ")
+            (send _stringBuffer jm_appendint_1 (JR.length _customMapArray))
+            (JR.className (get-field f_logUtil this))
+            (if (eq? (send _geographicMapCellPosition jm_getRow_0) (JR.length _customMapArray))
+                (begin
+                (jreturn #t))
+                (begin
+                (jreturn #f))))))
+        (jreturn #t))))))
+(define (RaceTrackGeographicMap.jclassValue) RaceTrackGeographicMap%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RaceTrackGeographicMap = {}
-RaceTrackGeographicMap.__index = RaceTrackGeographicMap
-RaceTrackGeographicMap.className = "RaceTrackGeographicMap"
-setmetatable(RaceTrackGeographicMap, {__index = BaseRaceTrackGeographicMap})
-
-function RaceTrackGeographicMap:_init_fields()
-    self.customMapGenerator = nil
-end
+(define (RaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
+  (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData (send _tiledLayerFactoryInterface jm_getInstance_2 _raceTrackInfo _raceTrackData) (send (BasicGeographicMapFactory.jnew_0) jm_getInstance_5 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellTypeFactory) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_customMapGenerator this (send _customMapGeneratorBaseFactory jm_create_1 this)))))
+(define (RaceTrackGeographicMap.jnew_7 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
+  (define this (new RaceTrackGeographicMap% [jclass "RaceTrackGeographicMap"]))
+  (RaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
+  this)
 
 
-function RaceTrackGeographicMap.new(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory, customMapGeneratorBaseFactory)
-    local self = setmetatable(BaseRaceTrackGeographicMap.new(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface:getInstance(raceTrackInfo, raceTrackData), BasicGeographicMapFactory.new():getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory), RaceTrackGeographicMap)
-    self:_init_fields()
-        -- super(...) made self above
-        self.customMapGenerator = customMapGeneratorBaseFactory:create(self)
-    return self
-end
-
-
-function RaceTrackGeographicMap:getCustomMapGenerator()
-        return self.customMapGenerator
-end
-
-
--- throws Exception
-function RaceTrackGeographicMap:isValid(geographicMapCellPosition)
-        local customMapArray = self.customMapGenerator:getCustomMapArray()
-        if geographicMapCellPosition:getColumn() >= (customMapArray[1].n or #customMapArray[1]) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Column: ")
-            stringBuffer:appendint(java_int(geographicMapCellPosition:getColumn()))
-            stringBuffer:append(" not in: ")
-            stringBuffer:appendint((customMapArray[1].n or #customMapArray[1]))
-            self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-            if geographicMapCellPosition:getColumn() == (customMapArray[1].n or #customMapArray[1]) then
-                return true
-            else
-                return false
-            end
-        elseif geographicMapCellPosition:getRow() > (customMapArray.n or #customMapArray) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append("Row: ")
-            stringBuffer:appendint(java_int(geographicMapCellPosition:getRow()))
-            stringBuffer:append(" not in: ")
-            stringBuffer:appendint((customMapArray.n or #customMapArray))
-            self.logUtil:putF(tostring(stringBuffer), self, self.commonStrings.IS_VALID)
-            if geographicMapCellPosition:getRow() == (customMapArray.n or #customMapArray) then
-                return true
-            else
-                return false
-            end
-        end
-        return true
-end
-
-return RaceTrackGeographicMap
 

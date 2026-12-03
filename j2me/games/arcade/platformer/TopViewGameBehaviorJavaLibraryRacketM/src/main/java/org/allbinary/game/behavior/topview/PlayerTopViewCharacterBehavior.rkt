@@ -1,76 +1,60 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.behavior.topview
 
-local Direction = require("org.allbinary.direction.Direction")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local TrackingEventCircularStaticPool = require("org.allbinary.game.tracking.TrackingEventCircularStaticPool")
-local TrackingEventHandler = require("org.allbinary.game.tracking.TrackingEventHandler")
-local DisplayInfoSingleton = require("org.allbinary.graphics.displayable.DisplayInfoSingleton")
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapUtil = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local TopViewCharacterBehavior = require("org.allbinary.game.behavior.topview.TopViewCharacterBehavior")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./TopViewCharacterBehavior.rkt")
+(lazy-require ["../../../../../org/allbinary/game/tracking/TrackingEventCircularStaticPool.rkt" (TrackingEventCircularStaticPool.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/tracking/TrackingEventHandler.rkt" (TrackingEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/displayable/DisplayInfoSingleton.rkt" (DisplayInfoSingleton.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.rkt" (BasicGeographicMapUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./TopViewCharacterBehavior.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PlayerTopViewCharacterBehavior%
+  (class TopViewCharacterBehavior%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (define/override (jm_terrainEvent_6 _layer _direction _x _y _geographicMapInterfaceArray _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (send (TrackingEventHandler.jm_getInstance_0) jm_fireEvent_1 (send (TrackingEventCircularStaticPool.jm_getInstance_0) jm_getNextInstance_1 _layer)))))
+    (define/override (jm_terrainMove_4 _layer _geographicMapInterfaceArray _x _y)
+    (let ([_basicGeographicMapUtil JR.null])
+      (let/ec jreturn
+        (set! _basicGeographicMapUtil (BasicGeographicMapUtil.jm_getInstance_0))
+        (send _basicGeographicMapUtil jm_setPosition_3 _geographicMapInterfaceArray _x _y))))
+    (define/public (jm_moveIfOnScreen_3 _layer _ax _ay)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_isTiledLayerMoveable_3 _terrainTiledLayer _x _y)
+    (let ()
+      (let/ec jreturn
+        (jreturn (and (or (< (JR.i32 (+ (send _terrainTiledLayer jm_getXP_0) (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))) (send _terrainTiledLayer jm_getWidth_0)) (< _x 0)) (or (> (send _terrainTiledLayer jm_getXP_0) 0) (> _x 0)))))))))
+(define (PlayerTopViewCharacterBehavior.jclassValue) PlayerTopViewCharacterBehavior%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PlayerTopViewCharacterBehavior = {}
-PlayerTopViewCharacterBehavior.__index = PlayerTopViewCharacterBehavior
-PlayerTopViewCharacterBehavior.className = "PlayerTopViewCharacterBehavior"
-setmetatable(PlayerTopViewCharacterBehavior, {__index = TopViewCharacterBehavior})
-
-function PlayerTopViewCharacterBehavior:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function PlayerTopViewCharacterBehavior.new()
-    local self = setmetatable(TopViewCharacterBehavior.new(), PlayerTopViewCharacterBehavior)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function PlayerTopViewCharacterBehavior:terrainEvent(layer, direction, x, y, geographicMapInterfaceArray, geographicMapCellPosition)
-        TrackingEventHandler.getInstance():fireEvent(TrackingEventCircularStaticPool.getInstance():getNextInstance(layer))
-end
-
-
-function PlayerTopViewCharacterBehavior:terrainMove(layer, geographicMapInterfaceArray, x, y)
-        local basicGeographicMapUtil = BasicGeographicMapUtil.getInstance()
-        basicGeographicMapUtil:setPosition(geographicMapInterfaceArray, x, y)
-end
+(define (PlayerTopViewCharacterBehavior.jinit_0 this)
+  (TopViewCharacterBehavior.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (PlayerTopViewCharacterBehavior.jnew_0)
+  (define this (new PlayerTopViewCharacterBehavior% [jclass "PlayerTopViewCharacterBehavior"]))
+  (PlayerTopViewCharacterBehavior.jinit_0 this)
+  this)
 
 
-function PlayerTopViewCharacterBehavior:moveIfOnScreen(layer, ax, ay)
-end
-
-
-function PlayerTopViewCharacterBehavior:isTiledLayerMoveable(terrainTiledLayer, x, y)
-        return (terrainTiledLayer:getXP() + DisplayInfoSingleton.getInstance():getLastWidth() < terrainTiledLayer:getWidth() or x < 0) and (terrainTiledLayer:getXP() > 0 or x > 0)
-end
-
-return PlayerTopViewCharacterBehavior
 

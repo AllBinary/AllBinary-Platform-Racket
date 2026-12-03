@@ -1,45 +1,51 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local GameFeature = require("org.allbinary.game.configuration.feature.GameFeature")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/game/configuration/feature/GameFeature.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/game/configuration/feature/GameFeature.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackGameFeature%
+  (class GameFeature%
+    (super-new)))
+(define (RaceTrackGameFeature.jclassValue) RaceTrackGameFeature%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define RaceTrackGameFeature.jcell_MINI_MAP 'jnone)
+(define (RaceTrackGameFeature.jstatic_MINI_MAP)
+  (when (eq? RaceTrackGameFeature.jcell_MINI_MAP 'jnone) (set! RaceTrackGameFeature.jcell_MINI_MAP (RaceTrackGameFeature.jnew_1 "Mini Map")))
+  RaceTrackGameFeature.jcell_MINI_MAP)
+(define (RaceTrackGameFeature.jsetstatic_MINI_MAP value) (set! RaceTrackGameFeature.jcell_MINI_MAP value))
 
-local RaceTrackGameFeature = {}
-RaceTrackGameFeature.__index = RaceTrackGameFeature
-RaceTrackGameFeature.className = "RaceTrackGameFeature"
-setmetatable(RaceTrackGameFeature, {__index = GameFeature})
+(define RaceTrackGameFeature.jcell_AUTO_FINISH_AI 'jnone)
+(define (RaceTrackGameFeature.jstatic_AUTO_FINISH_AI)
+  (when (eq? RaceTrackGameFeature.jcell_AUTO_FINISH_AI 'jnone) (set! RaceTrackGameFeature.jcell_AUTO_FINISH_AI (RaceTrackGameFeature.jnew_1 "Auto Finish AI")))
+  RaceTrackGameFeature.jcell_AUTO_FINISH_AI)
+(define (RaceTrackGameFeature.jsetstatic_AUTO_FINISH_AI value) (set! RaceTrackGameFeature.jcell_AUTO_FINISH_AI value))
+
+(define (RaceTrackGameFeature.jinit_1 this _name)
+  (JR.superInit this 'jsuper_1 _name)
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (RaceTrackGameFeature.jnew_1 _name)
+  (define this (new RaceTrackGameFeature% [jclass "RaceTrackGameFeature"]))
+  (RaceTrackGameFeature.jinit_1 this _name)
+  this)
 
 
-function RaceTrackGameFeature.new(name)
-    local self = setmetatable(GameFeature.new(name), RaceTrackGameFeature)
-        -- super(...) made self above
-    return self
-end
-
-RaceTrackGameFeature.MINI_MAP = RaceTrackGameFeature.new("Mini Map")
-RaceTrackGameFeature.AUTO_FINISH_AI = RaceTrackGameFeature.new("Auto Finish AI")
-
-return RaceTrackGameFeature
 

@@ -1,290 +1,273 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
--- 
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
--- 
--- Created By: Travis Berthelot 
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;; 
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;; 
+;; Created By: Travis Berthelot 
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.waypoint
 
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
-local WaypointBehaviorBase = require("org.allbinary.game.layer.WaypointBehaviorBase")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local PositionStrings = require("org.allbinary.math.PositionStrings")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local Waypoint2LogHelper = require("org.allbinary.game.layer.waypoint.Waypoint2LogHelper")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./Waypoint2LogHelper.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/math/PositionStrings.rkt" (PositionStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./Waypoint2LogHelper.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Waypoint2SelectedLogHelper%
+  (class Waypoint2LogHelper%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_commonSeps JR.null])
+    (field [f_positionStrings JR.null])
+    (field [f_stringUtil JR.null])
+    (field [f_ENEMY_POSSIBLE_TARGET JR.null])
+    (field [f_CLOSE_RANGE JR.null])
+    (field [f_SENSOR_RANGE JR.null])
+    (field [f_ONLY_TARGETS JR.null])
+    (field [f_SHORTER_THAN_CURRENT_TARGET_DISTANCE JR.null])
+    (field [f_CURRENT_TARGET_DESTROYED JR.null])
+    (field [f_CURRENT_TARGET_NOT_AVAILABLE JR.null])
+    (field [f_PROCESS_POSSIBLE_TARGET JR.null])
+    (define/override (jm_initRange_3 _associatedAdvancedRTSGameLayer _closeRange _sensorRange)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_CLOSE_RANGE this))
+        (send _stringBuffer jm_appendint_1 _closeRange)
+        (send _stringBuffer jm_append_1 (get-field f_SENSOR_RANGE this))
+        (send _stringBuffer jm_appendint_1 _sensorRange)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: initRange"))))
+    (define/override (jm_processPossibleTarget_6 _associatedAdvancedRTSGameLayer _waypointBehaviorBase _layerInterface _anotherTargetDistance _isShorterThanCurrentTargetDistance _isCurrentTargetDestroyed)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (when (and (send _waypointBehaviorBase jm_isWaypointListEmptyOrOnlyTargets_0) (send _waypointBehaviorBase jm_isInSensorRange_2 _layerInterface _anotherTargetDistance))
+            (begin
+            (set! _stringBuffer (StringMaker.jnew_0))
+            (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+            (send _stringBuffer jm_append_1 (get-field f_ONLY_TARGETS this))
+            (send _stringBuffer jm_appendboolean_1 (send _waypointBehaviorBase jm_isWaypointListEmptyOrOnlyTargets_0))
+            (send _stringBuffer jm_append_1 (get-field f_SHORTER_THAN_CURRENT_TARGET_DISTANCE this))
+            (send _stringBuffer jm_appendboolean_1 _isShorterThanCurrentTargetDistance)
+            (send _stringBuffer jm_append_1 (get-field f_CURRENT_TARGET_DESTROYED this))
+            (send _stringBuffer jm_appendboolean_1 _isCurrentTargetDestroyed)
+            (send _stringBuffer jm_append_1 (get-field f_CURRENT_TARGET_NOT_AVAILABLE this))
+            (send _stringBuffer jm_appendboolean_1 (JR.null? (send _waypointBehaviorBase jm_getCurrentTargetLayerInterface_0)))
+            (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_PROCESS_POSSIBLE_TARGET this)))))))
+    (define/override (jm_processSetTarget_4 _associatedAdvancedRTSGameLayer _waypointBehaviorBase _layerInterface _anotherTargetDistance)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send _waypointBehaviorBase jm_getCurrentTargetingStateString_0))
+        (send _stringBuffer jm_append_1 (get-field f_ENEMY_POSSIBLE_TARGET this))
+        (send _stringBuffer jm_append_1 (send _layerInterface jm_getName_0))
+        (send _stringBuffer jm_append_1 " anotherTargetDistance: ")
+        (send _stringBuffer jm_appendint_1 _anotherTargetDistance)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processPossibleTarget2"))))
+    (define/override (jm_processPossibleTargetCloser_4 _associatedAdvancedRTSGameLayer _waypointBehaviorBase _layerInterface _anotherTargetDistance)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send _waypointBehaviorBase jm_getCurrentTargetingStateString_0))
+        (send _stringBuffer jm_append_1 (get-field f_ENEMY_POSSIBLE_TARGET this))
+        (send _stringBuffer jm_append_1 (send _layerInterface jm_getName_0))
+        (send _stringBuffer jm_append_1 " anotherTargetDistance: ")
+        (send _stringBuffer jm_appendint_1 _anotherTargetDistance)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processPossibleTarget3"))))
+    (define/override (jm_setTarget_4 _associatedAdvancedRTSGameLayer _waypointBehaviorBase _layerInterface _anotherTargetDistance)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send _waypointBehaviorBase jm_getName_0))
+        (send _stringBuffer jm_append_1 " targeting: ")
+        (send _stringBuffer jm_append_1 (send _layerInterface jm_getName_0))
+        (send _stringBuffer jm_append_1 " at: ")
+        (send _stringBuffer jm_appendint_1 _anotherTargetDistance)
+        (send _stringBuffer jm_append_1 " instead of: ")
+        (send _stringBuffer jm_append_1 (send _waypointBehaviorBase jm_getCurrentTargetingStateString_0))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: setTarget"))))
+    (define/override (jm_setTargetPath_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 "Target Destroyed" this "selected: setTargetPath"))))
+    (define/override (jm_setTargetPathIgnoreNewPath_2 _associatedAdvancedRTSGameLayer _waypointBehaviorBase)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Set Path To Target: ")
+        (send _stringBuffer jm_append_1 (JR.className (send _waypointBehaviorBase jm_getCurrentTargetLayerInterface_0)))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (send _waypointBehaviorBase jm_getCurrentTargetLayerInterface_0)))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: setTargetPath"))))
+    (define/override (jm_processWaypoint_4 _associatedAdvancedRTSGameLayer _waypointBehaviorBase _targetLayer _size)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Size: ")
+        (send _stringBuffer jm_appendint_1 _size)
+        (send _stringBuffer jm_append_1 " Waypoint: ")
+        (send _stringBuffer jm_append_1 (send _targetLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Target: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (send _waypointBehaviorBase jm_getCurrentTargetLayerInterface_0)))
+        (send _stringBuffer jm_append_1 " isTrackingWaypoint: ")
+        (send _stringBuffer jm_appendboolean_1 (send _waypointBehaviorBase jm_isTrackingWaypoint_0))
+        (send _stringBuffer jm_append_1 " WaypointOverridesAttacking: ")
+        (send _stringBuffer jm_appendboolean_1 (send _waypointBehaviorBase jm_isWaypointOverridesAttacking_0))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processWaypoint"))))
+    (define/override (jm_processWaypointTracked_2 _associatedAdvancedRTSGameLayer _waypointBehaviorBase)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " currentPathGeographicMapCellPosition: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (send _waypointBehaviorBase jm_getCurrentPathGeographicMapCellPosition_0)))
+        (send _stringBuffer jm_append_1 " nextUnvisitedPathGeographicMapCellPosition: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (send _waypointBehaviorBase jm_getNextUnvisitedPathGeographicMapCellPosition_0)))
+        (send _stringBuffer jm_append_1 " Tracked: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 (JR.className (send _waypointBehaviorBase jm_getCurrentGeographicMapCellHistory_0))))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processWaypoint"))))
+    (define/override (jm_processWaypointTrackedVisit_2 _associatedAdvancedRTSGameLayer _geographicMapCellPosition)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Visited: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 _geographicMapCellPosition))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processWaypoint"))))
+    (define/override (jm_processWaypointTrackedWithoutProgress_2 _associatedAdvancedRTSGameLayer _reason)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 _reason) jm_toString_0) this "turnTo"))))
+    (define/override (jm_wander_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send _associatedAdvancedRTSGameLayer jm_getName_0) this "wander"))))
+    (define/override (jm_targetDestroyed_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " Target Destroyed") jm_toString_0) this "selected: processTargeting"))))
+    (define/override (jm_processTargeting_3 _associatedAdvancedRTSGameLayer _dx _dy)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (get-field f_DX_LABEL (get-field f_positionStrings this)))
+        (send _stringBuffer jm_appendint_1 _dx)
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (get-field f_DY_LABEL (get-field f_positionStrings this)))
+        (send _stringBuffer jm_appendint_1 _dy)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processTargeting"))))
+    (define/override (jm_processTargetingNonWayPoint_3 _associatedAdvancedRTSGameLayer _dx _dy)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Targeting Non Waypoint ")
+        (send _stringBuffer jm_append_1 (get-field f_DX_LABEL (get-field f_positionStrings this)))
+        (send _stringBuffer jm_appendint_1 _dx)
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (get-field f_DY_LABEL (get-field f_positionStrings this)))
+        (send _stringBuffer jm_appendint_1 _dy)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: processTargeting"))))
+    (define/override (jm_removeWaypoint_4 _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _waypointLayer _reason)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send _unitWaypointBehavior2 jm_getName_0))
+        (send _stringBuffer jm_append_1 " remove: ")
+        (send _stringBuffer jm_append_1 (send _waypointLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " because: ")
+        (send _stringBuffer jm_append_1 _reason)
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: removeWaypoint"))))
+    (define/override (jm_removeWaypointList_3 _associatedAdvancedRTSGameLayer _unitWaypointBehavior2 _list)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 (get-field f_SPACE (get-field f_commonSeps this)))
+        (send _stringBuffer jm_append_1 (send _unitWaypointBehavior2 jm_getName_0))
+        (send _stringBuffer jm_append_1 " Waypoints: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 _list))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: removeWaypoint"))))
+    (define/override (jm_removeWaypointClear_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " Clearing removed waypoint") jm_toString_0) this "selected: removeWaypoint"))))
+    (define/override (jm_clearTarget_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " Cleared Target") jm_toString_0) this "selected: clearTarget"))))
+    (define/override (jm_addWaypointFromUser_2 _associatedAdvancedRTSGameLayer _advancedRTSGameLayer)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0))
+        (send _stringBuffer jm_append_1 " Adding Waypoint to Selected: ")
+        (send _stringBuffer jm_append_1 (send _advancedRTSGameLayer jm_getName_0))
+        (when (not (JR.null? (send _advancedRTSGameLayer jm_getParentLayer_0)))
+            (begin
+            (send _stringBuffer jm_append_1 " With Parent: ")
+            (send _stringBuffer jm_append_1 (JR.className (send _advancedRTSGameLayer jm_getParentLayer_0)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "selected: onWaypointEvent"))))
+    (define/override (jm_targetMovedSoRetarget_1 _associatedAdvancedRTSGameLayer)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " - target moved so retargeting") jm_toString_0) this "turnTo"))))))
+(define (Waypoint2SelectedLogHelper.jclassValue) Waypoint2SelectedLogHelper%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define Waypoint2SelectedLogHelper.jcell_instanceC 'jnone)
+(define (Waypoint2SelectedLogHelper.jstatic_instanceC)
+  (when (eq? Waypoint2SelectedLogHelper.jcell_instanceC 'jnone) (set! Waypoint2SelectedLogHelper.jcell_instanceC (Waypoint2SelectedLogHelper.jnew_0)))
+  Waypoint2SelectedLogHelper.jcell_instanceC)
+(define (Waypoint2SelectedLogHelper.jsetstatic_instanceC value) (set! Waypoint2SelectedLogHelper.jcell_instanceC value))
 
-local Waypoint2SelectedLogHelper = {}
-Waypoint2SelectedLogHelper.__index = Waypoint2SelectedLogHelper
-Waypoint2SelectedLogHelper.className = "Waypoint2SelectedLogHelper"
-setmetatable(Waypoint2SelectedLogHelper, {__index = Waypoint2LogHelper})
+(define (Waypoint2SelectedLogHelper.jinit_0 this)
+  (Waypoint2LogHelper.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_positionStrings this (PositionStrings.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_ENEMY_POSSIBLE_TARGET this " Enemy Possible Target: ")
+    (set-field! f_CLOSE_RANGE this "closeRange: ")
+    (set-field! f_SENSOR_RANGE this " sensorRange: ")
+    (set-field! f_ONLY_TARGETS this " Only Targets: ")
+    (set-field! f_SHORTER_THAN_CURRENT_TARGET_DISTANCE this " isShorterThanCurrentTargetDistance: ")
+    (set-field! f_CURRENT_TARGET_DESTROYED this " isCurrentTargetDestroyed: ")
+    (set-field! f_CURRENT_TARGET_NOT_AVAILABLE this " isCurrentTargetNotAvailable: ")
+    (set-field! f_PROCESS_POSSIBLE_TARGET this "selected: processPossibleTarget1")
+  (void))
+(define (Waypoint2SelectedLogHelper.jnew_0)
+  (define this (new Waypoint2SelectedLogHelper% [jclass "Waypoint2SelectedLogHelper"]))
+  (Waypoint2SelectedLogHelper.jinit_0 this)
+  this)
 
-function Waypoint2SelectedLogHelper:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonSeps = CommonSeps.getInstance()
-    self.positionStrings = PositionStrings.getInstance()
-    self.stringUtil = StringUtil.getInstance()
-    self.ENEMY_POSSIBLE_TARGET = " Enemy Possible Target: "
-    self.CLOSE_RANGE = "closeRange: "
-    self.SENSOR_RANGE = " sensorRange: "
-    self.ONLY_TARGETS = " Only Targets: "
-    self.SHORTER_THAN_CURRENT_TARGET_DISTANCE = " isShorterThanCurrentTargetDistance: "
-    self.CURRENT_TARGET_DESTROYED = " isCurrentTargetDestroyed: "
-    self.CURRENT_TARGET_NOT_AVAILABLE = " isCurrentTargetNotAvailable: "
-    self.PROCESS_POSSIBLE_TARGET = "selected: processPossibleTarget1"
-end
-
-function Waypoint2SelectedLogHelper.new()
-    local self = setmetatable(Waypoint2LogHelper.new(), Waypoint2SelectedLogHelper)
-    self:_init_fields()
-    return self
-end
-
-
-function Waypoint2SelectedLogHelper.getInstance()
-        return Waypoint2SelectedLogHelper.instanceC
-end
-
-
-function Waypoint2SelectedLogHelper:initRange(associatedAdvancedRTSGameLayer, closeRange, sensorRange)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.CLOSE_RANGE)
-        stringBuffer:appendint(closeRange)
-        stringBuffer:append(self.SENSOR_RANGE)
-        stringBuffer:appendint(sensorRange)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: initRange")
-end
-
-
-function Waypoint2SelectedLogHelper:processPossibleTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
-        if waypointBehaviorBase:isWaypointListEmptyOrOnlyTargets() and waypointBehaviorBase:isInSensorRange(layerInterface, anotherTargetDistance) then
-            local stringBuffer = StringMaker.new()
-            stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-            stringBuffer:append(self.ONLY_TARGETS)
-            stringBuffer:appendboolean(waypointBehaviorBase:isWaypointListEmptyOrOnlyTargets())
-            stringBuffer:append(self.SHORTER_THAN_CURRENT_TARGET_DISTANCE)
-            stringBuffer:appendboolean(isShorterThanCurrentTargetDistance)
-            stringBuffer:append(self.CURRENT_TARGET_DESTROYED)
-            stringBuffer:appendboolean(isCurrentTargetDestroyed)
-            stringBuffer:append(self.CURRENT_TARGET_NOT_AVAILABLE)
-            stringBuffer:appendboolean((waypointBehaviorBase:getCurrentTargetLayerInterface() == nil))
-            self.logUtil:putF(tostring(stringBuffer), self, self.PROCESS_POSSIBLE_TARGET)
-        end
-end
-
-
-function Waypoint2SelectedLogHelper:processSetTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(waypointBehaviorBase:getCurrentTargetingStateString())
-        stringBuffer:append(self.ENEMY_POSSIBLE_TARGET)
-        stringBuffer:append(layerInterface:getName())
-        stringBuffer:append(" anotherTargetDistance: ")
-        stringBuffer:appendint(anotherTargetDistance)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processPossibleTarget2")
-end
-
-
-function Waypoint2SelectedLogHelper:processPossibleTargetCloser(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(waypointBehaviorBase:getCurrentTargetingStateString())
-        stringBuffer:append(self.ENEMY_POSSIBLE_TARGET)
-        stringBuffer:append(layerInterface:getName())
-        stringBuffer:append(" anotherTargetDistance: ")
-        stringBuffer:appendint(anotherTargetDistance)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processPossibleTarget3")
-end
-
-
-function Waypoint2SelectedLogHelper:setTarget(associatedAdvancedRTSGameLayer, waypointBehaviorBase, layerInterface, anotherTargetDistance)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(waypointBehaviorBase:getName())
-        stringBuffer:append(" targeting: ")
-        stringBuffer:append(layerInterface:getName())
-        stringBuffer:append(" at: ")
-        stringBuffer:appendint(anotherTargetDistance)
-        stringBuffer:append(" instead of: ")
-        stringBuffer:append(waypointBehaviorBase:getCurrentTargetingStateString())
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: setTarget")
-end
-
-
-function Waypoint2SelectedLogHelper:setTargetPath(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF("Target Destroyed", self, "selected: setTargetPath")
-end
-
-
-function Waypoint2SelectedLogHelper:setTargetPathIgnoreNewPath(associatedAdvancedRTSGameLayer, waypointBehaviorBase)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Set Path To Target: ")
-        stringBuffer:append(waypointBehaviorBase:getCurrentTargetLayerInterface():getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.stringUtil:toString(waypointBehaviorBase:getCurrentTargetLayerInterface()))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: setTargetPath")
-end
-
-
-function Waypoint2SelectedLogHelper:processWaypoint(associatedAdvancedRTSGameLayer, waypointBehaviorBase, targetLayer, size)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Size: ")
-        stringBuffer:appendint(size)
-        stringBuffer:append(" Waypoint: ")
-        stringBuffer:append(targetLayer:getName())
-        stringBuffer:append(" Target: ")
-        stringBuffer:append(self.stringUtil:toString(waypointBehaviorBase:getCurrentTargetLayerInterface()))
-        stringBuffer:append(" isTrackingWaypoint: ")
-        stringBuffer:appendboolean(waypointBehaviorBase:isTrackingWaypoint())
-        stringBuffer:append(" WaypointOverridesAttacking: ")
-        stringBuffer:appendboolean(waypointBehaviorBase:isWaypointOverridesAttacking())
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:processWaypointTracked(associatedAdvancedRTSGameLayer, waypointBehaviorBase)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" currentPathGeographicMapCellPosition: ")
-        stringBuffer:append(self.stringUtil:toString(waypointBehaviorBase:getCurrentPathGeographicMapCellPosition()))
-        stringBuffer:append(" nextUnvisitedPathGeographicMapCellPosition: ")
-        stringBuffer:append(self.stringUtil:toString(waypointBehaviorBase:getNextUnvisitedPathGeographicMapCellPosition()))
-        stringBuffer:append(" Tracked: ")
-        stringBuffer:append(self.stringUtil:toString(waypointBehaviorBase:getCurrentGeographicMapCellHistory():getTracked()))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:processWaypointTrackedVisit(associatedAdvancedRTSGameLayer, geographicMapCellPosition)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Visited: ")
-        stringBuffer:append(self.stringUtil:toString(geographicMapCellPosition))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:processWaypointTrackedWithoutProgress(associatedAdvancedRTSGameLayer, reason)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(reason)), self, "turnTo")
-end
-
-
-function Waypoint2SelectedLogHelper:wander(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(associatedAdvancedRTSGameLayer:getName(), self, "wander")
-end
-
-
-function Waypoint2SelectedLogHelper:targetDestroyed(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" Target Destroyed")), self, "selected: processTargeting")
-end
-
-
-function Waypoint2SelectedLogHelper:processTargeting(associatedAdvancedRTSGameLayer, dx, dy)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.positionStrings.DX_LABEL)
-        stringBuffer:appendint(dx)
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.positionStrings.DY_LABEL)
-        stringBuffer:appendint(dy)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processTargeting")
-end
-
-
-function Waypoint2SelectedLogHelper:processTargetingNonWayPoint(associatedAdvancedRTSGameLayer, dx, dy)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Targeting Non Waypoint ")
-        stringBuffer:append(self.positionStrings.DX_LABEL)
-        stringBuffer:appendint(dx)
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(self.positionStrings.DY_LABEL)
-        stringBuffer:appendint(dy)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: processTargeting")
-end
-
-
-function Waypoint2SelectedLogHelper:removeWaypoint(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, waypointLayer, reason)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(unitWaypointBehavior2:getName())
-        stringBuffer:append(" remove: ")
-        stringBuffer:append(waypointLayer:getName())
-        stringBuffer:append(" because: ")
-        stringBuffer:append(reason)
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: removeWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:removeWaypointList(associatedAdvancedRTSGameLayer, unitWaypointBehavior2, list)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(self.commonSeps.SPACE)
-        stringBuffer:append(unitWaypointBehavior2:getName())
-        stringBuffer:append(" Waypoints: ")
-        stringBuffer:append(self.stringUtil:toString(list))
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: removeWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:removeWaypointClear(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" Clearing removed waypoint")), self, "selected: removeWaypoint")
-end
-
-
-function Waypoint2SelectedLogHelper:clearTarget(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" Cleared Target")), self, "selected: clearTarget")
-end
-
-
-function Waypoint2SelectedLogHelper:addWaypointFromUser(associatedAdvancedRTSGameLayer, advancedRTSGameLayer)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(associatedAdvancedRTSGameLayer:getName())
-        stringBuffer:append(" Adding Waypoint to Selected: ")
-        stringBuffer:append(advancedRTSGameLayer:getName())
-        if advancedRTSGameLayer:getParentLayer() ~= nil then
-            stringBuffer:append(" With Parent: ")
-            stringBuffer:append(advancedRTSGameLayer:getParentLayer():getName())
-        end
-        self.logUtil:putF(tostring(stringBuffer), self, "selected: onWaypointEvent")
-end
+(define (Waypoint2SelectedLogHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (Waypoint2SelectedLogHelper.jstatic_instanceC)))))
 
 
-function Waypoint2SelectedLogHelper:targetMovedSoRetarget(associatedAdvancedRTSGameLayer)
-        self.logUtil:putF(tostring(StringMaker.new():append(associatedAdvancedRTSGameLayer:getName()):append(" - target moved so retargeting")), self, "turnTo")
-end
-
-Waypoint2SelectedLogHelper.instanceC = Waypoint2SelectedLogHelper.new()
-
-return Waypoint2SelectedLogHelper
 

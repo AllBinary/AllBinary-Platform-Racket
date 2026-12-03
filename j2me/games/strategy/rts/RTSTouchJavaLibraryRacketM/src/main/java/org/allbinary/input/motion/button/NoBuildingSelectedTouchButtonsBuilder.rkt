@@ -1,65 +1,54 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.input.motion.button
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2007 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.input.motion.button
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local BaseTouchInput = require("org.allbinary.input.motion.button.BaseTouchInput")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./BaseTouchInput.rkt")
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["./BasicTouchButtonsBuilder.rkt" (BasicTouchButtonsBuilder.jnew_0)])
+(lazy-require ["./BuildingScrollTouchButtonsBuilder.rkt" (BuildingScrollTouchButtonsBuilder.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./BaseTouchInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NoBuildingSelectedTouchButtonsBuilder%
+  (class BaseTouchInput%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (define/override (jm_getList_0)
+    (let ([_list JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)
+            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
+            (set! _list (BasicArrayListD.jnew_0))
+            (send _list jm_addAllList_1 (send (BasicTouchButtonsBuilder.jnew_0) jm_getList_0))
+            (send _list jm_addAllList_1 (send (BuildingScrollTouchButtonsBuilder.jnew_0) jm_getList_0))
+            (jreturn _list)))))))
+(define (NoBuildingSelectedTouchButtonsBuilder.jclassValue) NoBuildingSelectedTouchButtonsBuilder%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local NoBuildingSelectedTouchButtonsBuilder = {}
-NoBuildingSelectedTouchButtonsBuilder.__index = NoBuildingSelectedTouchButtonsBuilder
-NoBuildingSelectedTouchButtonsBuilder.className = "NoBuildingSelectedTouchButtonsBuilder"
-setmetatable(NoBuildingSelectedTouchButtonsBuilder, {__index = BaseTouchInput})
-
-function NoBuildingSelectedTouchButtonsBuilder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-end
-
-function NoBuildingSelectedTouchButtonsBuilder.new()
-    local self = setmetatable(BaseTouchInput.new(), NoBuildingSelectedTouchButtonsBuilder)
-    self:_init_fields()
-    return self
-end
+(define (NoBuildingSelectedTouchButtonsBuilder.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+  (void))
+(define (NoBuildingSelectedTouchButtonsBuilder.jnew_0)
+  (define this (new NoBuildingSelectedTouchButtonsBuilder% [jclass "NoBuildingSelectedTouchButtonsBuilder"]))
+  (NoBuildingSelectedTouchButtonsBuilder.jinit_0 this)
+  this)
 
 
-function NoBuildingSelectedTouchButtonsBuilder:getList()
-        local try_ok, try_error = pcall(function()
-            self.logUtil:putF(self.commonStrings.START, self, self.commonStrings.CONSTRUCTOR)
-            local list = BasicArrayListD.new()
-            list:addAllList(BasicTouchButtonsBuilder.new():getList())
-            list:addAllList(BuildingScrollTouchButtonsBuilder.new():getList())
-            return list
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-            return BasicArrayListUtil.getInstance():getImmutableInstance()
-        end
-end
-
-return NoBuildingSelectedTouchButtonsBuilder
 

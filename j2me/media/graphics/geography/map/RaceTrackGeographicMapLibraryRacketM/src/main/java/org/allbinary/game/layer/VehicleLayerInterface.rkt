@@ -1,103 +1,62 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local RotationAnimation = require("org.allbinary.animation.RotationAnimation")
-local LayerInterface = require("org.allbinary.layer.LayerInterface")
-local BasicDecimal = require("org.allbinary.logic.math.BasicDecimal")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPositionTracking = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionTracking")
-local VehiclePropertiesCompositeInterface = require("org.allbinary.game.layer.VehiclePropertiesCompositeInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/layer/LayerInterface.rkt"
+  "./VehiclePropertiesCompositeInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerInterface.rkt"))
+(provide (all-from-out "./VehiclePropertiesCompositeInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define VehicleLayerInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getGameKeyEventList_0)
+      (raise (JR.newException "AbstractMethodError" "getGameKeyEventList")))
+    (define/public (jm_getSpeedBasicDecimal_0)
+      (raise (JR.newException "AbstractMethodError" "getSpeedBasicDecimal")))
+    (define/public (jm_isReadyForExplosion_0)
+      (raise (JR.newException "AbstractMethodError" "isReadyForExplosion")))
+    (define/public (jm_getRotationAnimationInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getRotationAnimationInterface")))
+    (define/public (jm_setRotationAnimationInterface_1 _animationInterface)
+      (raise (JR.newException "AbstractMethodError" "setRotationAnimationInterface")))
+    (define/public (jm_isDestroyed_0)
+      (raise (JR.newException "AbstractMethodError" "isDestroyed")))
+    (define/public (jm_isFinish_0)
+      (raise (JR.newException "AbstractMethodError" "isFinish")))
+    (define/public (jm_getFinalPosition_0)
+      (raise (JR.newException "AbstractMethodError" "getFinalPosition")))
+    (define/public (jm_handleFinish_0)
+      (raise (JR.newException "AbstractMethodError" "handleFinish")))
+    (define/public (jm_getGeographicMapCellPositionTracking_0)
+      (raise (JR.newException "AbstractMethodError" "getGeographicMapCellPositionTracking")))
+    (define/public (jm_getGeographicMapCellHistoryArray_0)
+      (raise (JR.newException "AbstractMethodError" "getGeographicMapCellHistoryArray")))
+    (define/public (jm_setGeographicMapCellHistoryArray_1 _geographicMapCellHistory)
+      (raise (JR.newException "AbstractMethodError" "setGeographicMapCellHistoryArray")))))
+(define (VehicleLayerInterface.jclassValue) VehicleLayerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local VehicleLayerInterface = {}
-VehicleLayerInterface.__index = VehicleLayerInterface
-VehicleLayerInterface.className = "VehicleLayerInterface"
-setmetatable(VehicleLayerInterface, {__index = LayerInterface})
-
-
-function VehicleLayerInterface:getGameKeyEventList()
-    error("abstract method getGameKeyEventList")
-end
-
-
-function VehicleLayerInterface:getSpeedBasicDecimal()
-    error("abstract method getSpeedBasicDecimal")
-end
-
-
-function VehicleLayerInterface:isReadyForExplosion()
-    error("abstract method isReadyForExplosion")
-end
-
-
-function VehicleLayerInterface:getRotationAnimationInterface()
-    error("abstract method getRotationAnimationInterface")
-end
-
-
-function VehicleLayerInterface:setRotationAnimationInterface(animationInterface)
-    error("abstract method setRotationAnimationInterface")
-end
+(define (VehicleLayerInterface.jinit_0 this)
+  (void))
+(define (VehicleLayerInterface.jnew_0)
+  (define this (new VehicleLayerInterface% [jclass "VehicleLayerInterface"]))
+  (VehicleLayerInterface.jinit_0 this)
+  this)
 
 
-function VehicleLayerInterface:isDestroyed()
-    error("abstract method isDestroyed")
-end
-
-
-function VehicleLayerInterface:isFinish()
-    error("abstract method isFinish")
-end
-
-
-function VehicleLayerInterface:getFinalPosition()
-    error("abstract method getFinalPosition")
-end
-
-
--- throws Exception
-function VehicleLayerInterface:handleFinish()
-    error("abstract method handleFinish")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellPositionTracking()
-    error("abstract method getGeographicMapCellPositionTracking")
-end
-
-
-function VehicleLayerInterface:getGeographicMapCellHistoryArray()
-    error("abstract method getGeographicMapCellHistoryArray")
-end
-
-
-function VehicleLayerInterface:setGeographicMapCellHistoryArray(geographicMapCellHistory)
-    error("abstract method setGeographicMapCellHistoryArray")
-end
-
-return VehicleLayerInterface
 

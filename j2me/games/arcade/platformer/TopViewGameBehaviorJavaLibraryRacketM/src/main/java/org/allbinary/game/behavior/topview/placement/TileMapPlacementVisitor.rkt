@@ -1,43 +1,37 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview.placement
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.behavior.topview.placement
 
-local TiledMap = require("org.mapeditor.core.TiledMap")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TileMapPlacementVisitor%
+  (class JObject%
+    (super-new)
+    (define/public (jm_visit_2 _lastMap _mapData)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (TileMapPlacementVisitor.jclassValue) TileMapPlacementVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TileMapPlacementVisitor = {}
-TileMapPlacementVisitor.__index = TileMapPlacementVisitor
-TileMapPlacementVisitor.className = "TileMapPlacementVisitor"
-
-function TileMapPlacementVisitor.new()
-    local self = setmetatable({}, TileMapPlacementVisitor)
-    return self
-end
+(define (TileMapPlacementVisitor.jinit_0 this)
+  (void))
+(define (TileMapPlacementVisitor.jnew_0)
+  (define this (new TileMapPlacementVisitor% [jclass "TileMapPlacementVisitor"]))
+  (TileMapPlacementVisitor.jinit_0 this)
+  this)
 
 
-function TileMapPlacementVisitor:visit(lastMap, mapData)
-end
-
-return TileMapPlacementVisitor
 

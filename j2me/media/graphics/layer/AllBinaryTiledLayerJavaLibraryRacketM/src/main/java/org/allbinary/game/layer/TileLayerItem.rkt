@@ -1,101 +1,83 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Screen = require("javax.microedition.lcdui.Screen")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local ABCustomItemInterface = require("org.allbinary.graphics.form.item.ABCustomItemInterface")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/form/item/ABCustomItem.rkt"
+  "../../../../org/allbinary/graphics/form/item/ABCustomItemInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/form/item/ABCustomItem.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/form/item/ABCustomItemInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TileLayerItem%
+  (class ABCustomItem%
+    (super-new)
+    (field [f_tiledLayer JR.null])
+    (define/override (jm_setOwner_1 _owner)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_getMinimumWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getWidth_0)))))
+    (define/override (jm_getMinimumHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getHeight_0)))))
+    (define/public (jm_getMinContentHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getHeight_0)))))
+    (define/public (jm_getMinContentWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getWidth_0)))))
+    (define/public (jm_getPrefContentHeight_1 _width)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getHeight_0)))))
+    (define/public (jm_getPrefContentWidth_1 _height)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayer this) jm_getWidth_0)))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_tiledLayer this) jm_setPosition_3 _x _y (send (get-field f_tiledLayer this) jm_getZP_0))
+        (send (get-field f_tiledLayer this) jm_paint_1 _graphics))))
+    (define/override (jm_paintUnselected_3 _graphics _x _y)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/override (jm_getLabel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (super jm_getLabel_0)))))))
+(define (TileLayerItem.jclassValue) TileLayerItem%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TileLayerItem = {}
-TileLayerItem.__index = TileLayerItem
-TileLayerItem.className = "TileLayerItem"
-setmetatable(TileLayerItem, {__index = ABCustomItem})
-
-function TileLayerItem:_init_fields()
-    self.tiledLayer = nil
-end
-
-
-function TileLayerItem.new(label, tiledLayer, layout, altText, backgroundBasicColor, foregroundBasicColor)
-    local self = setmetatable(ABCustomItem.new(label, backgroundBasicColor, foregroundBasicColor), TileLayerItem)
-    self:_init_fields()
-        -- super(...) made self above
-        self.tiledLayer = tiledLayer
-    return self
-end
-
-
-function TileLayerItem:setOwner(owner)
-end
-
-
-function TileLayerItem:getMinimumWidth()
-        return self.tiledLayer:getWidth()
-end
-
-
-function TileLayerItem:getMinimumHeight()
-        return self.tiledLayer:getHeight()
-end
-
-
-function TileLayerItem:getMinContentHeight()
-        return self.tiledLayer:getHeight()
-end
-
-
-function TileLayerItem:getMinContentWidth()
-        return self.tiledLayer:getWidth()
-end
-
-
-function TileLayerItem:getPrefContentHeight(width)
-        return self.tiledLayer:getHeight()
-end
-
-
-function TileLayerItem:getPrefContentWidth(height)
-        return self.tiledLayer:getWidth()
-end
+(define (TileLayerItem.jinit_6 this _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (JR.superInit this 'jsuper_3 _label _backgroundBasicColor _foregroundBasicColor)
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_tiledLayer this _tiledLayer))))
+(define (TileLayerItem.jnew_6 _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (define this (new TileLayerItem% [jclass "TileLayerItem"]))
+  (TileLayerItem.jinit_6 this _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  this)
 
 
-function TileLayerItem:paintXY(graphics, x, y)
-        self.tiledLayer:setPosition(x, y, self.tiledLayer:getZP())
-        self.tiledLayer:paint(graphics)
-end
-
-
-function TileLayerItem:paintUnselected(graphics, x, y)
-end
-
-
-function TileLayerItem:getLabel()
-        return ABCustomItem.getLabel(self)
-end
-
-return TileLayerItem
 

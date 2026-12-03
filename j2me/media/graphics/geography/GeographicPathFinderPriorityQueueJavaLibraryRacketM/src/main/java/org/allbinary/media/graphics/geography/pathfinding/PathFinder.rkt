@@ -1,311 +1,291 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local MathUtil = require("org.allbinary.logic.math.MathUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BasicGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.BasicGeographicMapCellPositionFactory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local RaceTrackGeographicMapCellType = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
-local ABHashSet = require("org.allbinary.util.ABHashSet")
-local ABPriorityQueue = require("org.allbinary.util.ABPriorityQueue")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local GeographicPathFinderBase = require("org.allbinary.media.graphics.geography.pathfinding.GeographicPathFinderBase")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./GeographicPathFinderBase.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/math/MathUtil.rkt" (MathUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/ABHashSet.rkt" (ABHashSet.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/util/ABPriorityQueue.rkt" (ABPriorityQueue.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(lazy-require ["./PathFindingNodeCost.rkt" (PathFindingNodeCost.jnew_3 PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)])
+(lazy-require ["./PathFindingNodeCostInfo.rkt" (PathFindingNodeCostInfo.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./GeographicPathFinderBase.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define PathFinder%
+  (class GeographicPathFinderBase%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_basicArrayListUtil JR.null])
+    (field [f_mathUtil JR.null])
+    (field [f_openPriorityQueue JR.null])
+    (field [f_closedSet JR.null])
+    (field [f_geographicMapInterface JR.null])
+    (field [f_costArray JR.null])
+    (define/public (jm_init_1 _geographicMapInterface)
+    (let ([_tiledLayer JR.null][_basicGeographicMapCellPositionFactory JR.null][_node JR.null][_sizeX JR.null][_sizeY JR.null][_geographicMapCellType JR.null][_raceTrackGeographicMapCellType JR.null][_row JR.null][_column JR.null])
+      (let/ec jreturn
+        (set-field! f_geographicMapInterface this _geographicMapInterface)
+        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set-field! f_costArray this (JR.newArray JR.null (send _tiledLayer jm_getColumns_0) (send _tiledLayer jm_getRows_0)))
+        (set! _basicGeographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _node JR.null)
+        (set! _sizeX (JR.length (get-field f_costArray this)))
+        (set! _sizeY (JR.length (vector-ref (get-field f_costArray this) 0)))
+        (begin
+            (set! _column 0)
+            (let/ec jbreak (let jloop () (when (< _column _sizeX)
+                (let/ec jcontinue
+            (begin
+                (set! _row 0)
+                (let/ec jbreak (let jloop () (when (< _row _sizeY)
+                    (let/ec jcontinue
+                (set! _geographicMapCellType (send _geographicMapInterface jm_getCellTypeAt_1 (send _basicGeographicMapCellPositionFactory jm_getAt_2 _column _row)))
+                (set! _raceTrackGeographicMapCellType _geographicMapCellType)
+                (set! _node (PathFindingNodeCost.jnew_3 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (send _basicGeographicMapCellPositionFactory jm_getAt_2 _column _row) (PathFindingNodeCostInfo.jnew_2 (send _raceTrackGeographicMapCellType jm_getTravelCost_0) (JR.i32 (- 1)))))
+                (vector-set! (vector-ref (get-field f_costArray this) _column) _row _node))
+                    (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                (set! _column (JR.i32 (+ _column 1))) (jloop))))))))
+    (define/override (jm_searchTotalPath_3 _startPathFindingNodeList _endPathFindingNodeList _totalPaths)
+    (let ([_commonStrings JR.null])
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (set! _commonStrings (CommonStrings.jm_getInstance_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "search" _e)
+            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))])
+            (jreturn (send this jm_search_2 (send _startPathFindingNodeList jm_get_1 0) (send _endPathFindingNodeList jm_get_1 0)))))))
+    (define/override (jm_searchTotalPathN_4 _startPathFindingNodeList _endPathFindingNodeList _totalPaths _multipassState)
+    (let ()
+      (let/ec jreturn
+        (if (eq? (get-field f_step _multipassState) 0)
+            (begin
+            (set-field! f_step _multipassState (JR.i32 (+ (get-field f_step _multipassState) 1))))
+            (if (eq? (get-field f_step _multipassState) 1)
+            (begin
+            (send this jm_searchStart_3 (send _startPathFindingNodeList jm_get_1 0) (send _endPathFindingNodeList jm_get_1 0) _multipassState))
+            (when (eq? (get-field f_step _multipassState) 2)
+            (begin
+            (jreturn (send this jm_searchN_3 (send _startPathFindingNodeList jm_get_1 0) (send _endPathFindingNodeList jm_get_1 0) _multipassState))))))
+        (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))))
+    (define/public (jm_search_2 _startPathFindingNode _endPathFindingNode)
+    (let ([_list JR.null][_pathList JR.null])
+      (let/ec jreturn
+        (set! _list (send this jm_findPath_2 (get-field f_geographicMapCellPosition _startPathFindingNode) (get-field f_geographicMapCellPosition _endPathFindingNode)))
+        (set! _pathList (BasicArrayListD.jnew_0))
+        (send _pathList jm_add_1 _list)
+        (jreturn _pathList))))
+    (define/public (jm_searchStart_3 _startPathFindingNode _endPathFindingNode _multipassState)
+    (let ()
+      (let/ec jreturn
+        (send this jm_findPathStart_3 (get-field f_geographicMapCellPosition _startPathFindingNode) (get-field f_geographicMapCellPosition _endPathFindingNode) _multipassState))))
+    (define/public (jm_searchN_3 _startPathFindingNode _endPathFindingNode _multipassState)
+    (let ([_list JR.null][_pathList JR.null])
+      (let/ec jreturn
+        (set! _list (send this jm_findPathEnd_3 (get-field f_geographicMapCellPosition _startPathFindingNode) (get-field f_geographicMapCellPosition _endPathFindingNode) _multipassState))
+        (when (JR.null? _list)
+            (begin
+            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
+        (set! _pathList (BasicArrayListD.jnew_0))
+        (send _pathList jm_add_1 _list)
+        (set-field! f_iteration _multipassState 0)
+        (set-field! f_step _multipassState 0)
+        (jreturn _pathList))))
+    (define/public (jm_findPath_2 _start _target)
+    (let ([_discoveryCalculation JR.null][_node JR.null][_targetColumn JR.null][_targetRow JR.null][_sizeX JR.null][_sizeY JR.null][_row JR.null][_column JR.null][_startNode JR.null][_geographicMapInterface JR.null][_basicGeographicMapCellPositionFactory JR.null][_allBinaryTiledLayer JR.null][_targetNode JR.null][_current JR.null][_neighbor JR.null][_neighborInfo JR.null][_calculatedCost JR.null])
+      (let/ec jreturn
+        (send (get-field f_openPriorityQueue this) jm_clear_0)
+        (send (get-field f_closedSet this) jm_clear_0)
+        (set! _discoveryCalculation 0)
+        (set! _node JR.null)
+        (set! _targetColumn (send _target jm_getColumn_0))
+        (set! _targetRow (send _target jm_getRow_0))
+        (set! _sizeX (JR.length (get-field f_costArray this)))
+        (set! _sizeY (JR.length (vector-ref (get-field f_costArray this) 0)))
+        (begin
+            (set! _column 0)
+            (let/ec jbreak (let jloop () (when (< _column _sizeX)
+                (let/ec jcontinue
+            (begin
+                (set! _row 0)
+                (let/ec jbreak (let jloop () (when (< _row _sizeY)
+                    (let/ec jcontinue
+                (set! _discoveryCalculation (JR.i64 (+ (send (get-field f_mathUtil this) jm_abs_1 (JR.i32 (- _column _targetColumn))) (send (get-field f_mathUtil this) jm_abs_1 (JR.i32 (- _row _targetRow))))))
+                (set! _node (vector-ref (vector-ref (get-field f_costArray this) _column) _row))
+                (set-field! f_totalCostP (get-field f_pathFindingNodeCostInfoP _node) 0)
+                (set-field! f_costToEndP (get-field f_pathFindingNodeCostInfoP _node) _discoveryCalculation))
+                    (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                (set! _column (JR.i32 (+ _column 1))) (jloop)))))
+        (set! _startNode (vector-ref (vector-ref (get-field f_costArray this) (send _start jm_getColumn_0)) (send _start jm_getRow_0)))
+        (send (get-field f_openPriorityQueue this) jm_add_1 _startNode)
+        (set! _geographicMapInterface (get-field f_geographicMapInterface this))
+        (set! _basicGeographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _allBinaryTiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _targetNode (vector-ref (vector-ref (get-field f_costArray this) (send _target jm_getColumn_0)) (send _target jm_getRow_0)))
+        (set! _current JR.null)
+        (let/ec jbreak (let jloop ()
+                (let/ec jcontinue
+            (set! _current (send (get-field f_openPriorityQueue this) jm_poll_0))
+            (send (get-field f_closedSet this) jm_add_1 _current)
+            (when (send _current jm_equals_1 _targetNode)
+                (begin
+                (jreturn (send this jm_extractPath_2 _start _current))))
+            (set! _neighbor JR.null)
+            (set! _neighborInfo JR.null)
+            (set! _calculatedCost 0)
+            (begin
+                (set! _column (JR.i32 (- (JR.className (get-field f_geographicMapCellPosition _current)) 1)))
+                (let/ec jbreak (let jloop () (when (< _column (JR.i32 (+ (JR.className (get-field f_geographicMapCellPosition _current)) 2)))
+                    (let/ec jcontinue
+                (begin
+                    (set! _row (JR.i32 (- (JR.className (get-field f_geographicMapCellPosition _current)) 1)))
+                    (let/ec jbreak (let jloop () (when (< _row (JR.i32 (+ (JR.className (get-field f_geographicMapCellPosition _current)) 2)))
+                        (let/ec jcontinue
+                    (when (and (and (and (and (> _column 0) (> _row 0)) (< _column (send _allBinaryTiledLayer jm_getColumns_0))) (< _row (send _allBinaryTiledLayer jm_getRows_0))) (send _geographicMapInterface jm_isOnMap_1 (send _basicGeographicMapCellPositionFactory jm_getAt_2 _column _row)))
+                        (begin
+                        (set! _neighbor (vector-ref (vector-ref (get-field f_costArray this) _column) _row))
+                        (when (send (get-field f_closedSet this) jm_contains_1 _neighbor)
+                            (begin
+                            (jcontinue (void))))
+                        (set! _neighborInfo (get-field f_pathFindingNodeCostInfoP _neighbor))
+                        (set! _calculatedCost (JR.i64 (+ (JR.i64 (+ (get-field f_costToEndP _neighborInfo) (get-field f_costFromStartP _neighborInfo))) (get-field f_totalCostP (get-field f_pathFindingNodeCostInfoP _current)))))
+                        (when (or (< _calculatedCost (get-field f_totalCostP _neighborInfo)) (not (send (get-field f_openPriorityQueue this) jm_contains_1 _neighbor)))
+                            (begin
+                            (set-field! f_totalCostP _neighborInfo _calculatedCost)
+                            (set-field! f_parent _neighbor _current)
+                            (when (not (send (get-field f_openPriorityQueue this) jm_contains_1 _neighbor))
+                                (begin
+                                (when (send _geographicMapInterface jm_isOfFourDirections_2 (get-field f_geographicMapCellPosition _current) (get-field f_geographicMapCellPosition _neighbor))
+                                    (begin
+                                    (send (get-field f_openPriorityQueue this) jm_add_1 _neighbor))))))))))
+                        (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                    (set! _column (JR.i32 (+ _column 1))) (jloop))))))
+                (when (not (send (get-field f_openPriorityQueue this) jm_isEmpty_0)) (jloop))))
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_findPathStart_3 _start _target _multipassState)
+    (let ([_discoveryCalculation JR.null][_node JR.null][_targetColumn JR.null][_targetRow JR.null][_sizeX JR.null][_sizeY JR.null][_row JR.null][_column JR.null][_startNode JR.null])
+      (let/ec jreturn
+        (send (get-field f_openPriorityQueue this) jm_clear_0)
+        (send (get-field f_closedSet this) jm_clear_0)
+        (set! _discoveryCalculation 0)
+        (set! _node JR.null)
+        (set! _targetColumn (send _target jm_getColumn_0))
+        (set! _targetRow (send _target jm_getRow_0))
+        (set! _sizeX (JR.length (get-field f_costArray this)))
+        (set! _sizeY (JR.length (vector-ref (get-field f_costArray this) 0)))
+        (begin
+            (set! _column 0)
+            (let/ec jbreak (let jloop () (when (< _column _sizeX)
+                (let/ec jcontinue
+            (begin
+                (set! _row 0)
+                (let/ec jbreak (let jloop () (when (< _row _sizeY)
+                    (let/ec jcontinue
+                (set! _discoveryCalculation (JR.i64 (+ (send (get-field f_mathUtil this) jm_abs_1 (JR.i32 (- _column _targetColumn))) (send (get-field f_mathUtil this) jm_abs_1 (JR.i32 (- _row _targetRow))))))
+                (set! _node (vector-ref (vector-ref (get-field f_costArray this) _column) _row))
+                (set-field! f_totalCostP (get-field f_pathFindingNodeCostInfoP _node) 0)
+                (set-field! f_costToEndP (get-field f_pathFindingNodeCostInfoP _node) _discoveryCalculation))
+                    (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                (set! _column (JR.i32 (+ _column 1))) (jloop)))))
+        (set! _startNode (vector-ref (vector-ref (get-field f_costArray this) (send _start jm_getColumn_0)) (send _start jm_getRow_0)))
+        (send (get-field f_openPriorityQueue this) jm_add_1 _startNode)
+        (set-field! f_step _multipassState (JR.i32 (+ (get-field f_step _multipassState) 1))))))
+    (define/public (jm_findPathEnd_3 _start _target _multipassState)
+    (let ([_geographicMapInterface JR.null][_basicGeographicMapCellPositionFactory JR.null][_allBinaryTiledLayer JR.null][_targetNode JR.null][_current JR.null][_total JR.null][_neighbor JR.null][_neighborInfo JR.null][_calculatedCost JR.null][_row JR.null][_column JR.null])
+      (let/ec jreturn
+        (set! _geographicMapInterface (get-field f_geographicMapInterface this))
+        (set! _basicGeographicMapCellPositionFactory (send _geographicMapInterface jm_getGeographicMapCellPositionFactory_0))
+        (set! _allBinaryTiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _targetNode (vector-ref (vector-ref (get-field f_costArray this) (send _target jm_getColumn_0)) (send _target jm_getRow_0)))
+        (set! _current JR.null)
+        (set! _total 0)
+        (let/ec jbreak (let jloop ()
+                (let/ec jcontinue
+            (set! _current (send (get-field f_openPriorityQueue this) jm_poll_0))
+            (send (get-field f_closedSet this) jm_add_1 _current)
+            (when (send _current jm_equals_1 _targetNode)
+                (begin
+                (jreturn (send this jm_extractPath_2 _start _current))))
+            (set! _neighbor JR.null)
+            (set! _neighborInfo JR.null)
+            (set! _calculatedCost 0)
+            (begin
+                (set! _column (JR.i32 (- (JR.className (get-field f_geographicMapCellPosition _current)) 1)))
+                (let/ec jbreak (let jloop () (when (< _column (JR.i32 (+ (JR.className (get-field f_geographicMapCellPosition _current)) 2)))
+                    (let/ec jcontinue
+                (begin
+                    (set! _row (JR.i32 (- (JR.className (get-field f_geographicMapCellPosition _current)) 1)))
+                    (let/ec jbreak (let jloop () (when (< _row (JR.i32 (+ (JR.className (get-field f_geographicMapCellPosition _current)) 2)))
+                        (let/ec jcontinue
+                    (when (and (and (and (and (> _column 0) (> _row 0)) (< _column (send _allBinaryTiledLayer jm_getColumns_0))) (< _row (send _allBinaryTiledLayer jm_getRows_0))) (send _geographicMapInterface jm_isOnMap_1 (send _basicGeographicMapCellPositionFactory jm_getAt_2 _column _row)))
+                        (begin
+                        (set! _neighbor (vector-ref (vector-ref (get-field f_costArray this) _column) _row))
+                        (when (send (get-field f_closedSet this) jm_contains_1 _neighbor)
+                            (begin
+                            (jcontinue (void))))
+                        (set! _neighborInfo (get-field f_pathFindingNodeCostInfoP _neighbor))
+                        (set! _calculatedCost (JR.i64 (+ (JR.i64 (+ (get-field f_costToEndP _neighborInfo) (get-field f_costFromStartP _neighborInfo))) (get-field f_totalCostP (get-field f_pathFindingNodeCostInfoP _current)))))
+                        (when (or (< _calculatedCost (get-field f_totalCostP _neighborInfo)) (not (send (get-field f_openPriorityQueue this) jm_contains_1 _neighbor)))
+                            (begin
+                            (set-field! f_totalCostP _neighborInfo _calculatedCost)
+                            (set-field! f_parent _neighbor _current)
+                            (when (not (send (get-field f_openPriorityQueue this) jm_contains_1 _neighbor))
+                                (begin
+                                (when (send _geographicMapInterface jm_isOfFourDirections_2 (get-field f_geographicMapCellPosition _current) (get-field f_geographicMapCellPosition _neighbor))
+                                    (begin
+                                    (send (get-field f_openPriorityQueue this) jm_add_1 _neighbor))))))))))
+                        (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                    (set! _column (JR.i32 (+ _column 1))) (jloop)))))
+            (set! _total (JR.i32 (+ _total 1)))
+            (when (> _total 10)
+                (begin
+                (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))))
+                (when (not (send (get-field f_openPriorityQueue this) jm_isEmpty_0)) (jloop))))
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_extractPath_2 _start _current)
+    (let ([_path JR.null])
+      (let/ec jreturn
+        (set! _path (BasicArrayListD.jnew_0))
+        (let/ec jbreak (let jloop () (when (not (eq? (get-field f_parent _current) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+                (let/ec jcontinue
+            (send _path jm_add_1 (get-field f_geographicMapCellPosition _current))
+            (set! _current (get-field f_parent _current))) (jloop))))
+        (send _path jm_add_1 _start)
+        (send (get-field f_basicArrayListUtil this) jm_reverse_1 _path)
+        (jreturn _path))))))
+(define (PathFinder.jclassValue) PathFinder%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
-
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathFinder = {}
-PathFinder.__index = PathFinder
-PathFinder.className = "PathFinder"
-setmetatable(PathFinder, {__index = GeographicPathFinderBase})
-
-function PathFinder:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.basicArrayListUtil = BasicArrayListUtil.getInstance()
-    self.mathUtil = MathUtil.getInstance()
-    self.openPriorityQueue = ABPriorityQueue.new()
-    self.closedSet = ABHashSet.new()
-    self.geographicMapInterface = NullUtil.getInstance().NULL_OBJECT
-    self.costArray = PathFindingNodeCost.NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY
-end
-
-function PathFinder.new()
-    local self = setmetatable(GeographicPathFinderBase.new(), PathFinder)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function PathFinder:init(geographicMapInterface)
-        self.geographicMapInterface = geographicMapInterface
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        self.costArray = java_new_array(nil, tiledLayer:getColumns(), tiledLayer:getRows())
-        local basicGeographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local node = nil
-        local sizeX = (self.costArray.n or #self.costArray)
-        local sizeY = (self.costArray[1].n or #self.costArray[1])
-        for column = 0, sizeX - 1 do
-            for row = 0, sizeY - 1 do
-                local geographicMapCellType = geographicMapInterface:getCellTypeAt(basicGeographicMapCellPositionFactory:getAt(column, row))
-                local raceTrackGeographicMapCellType = geographicMapCellType
-                node = PathFindingNodeCost.new(NullUtil.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory:getAt(column, row), PathFindingNodeCostInfo.new(java_int(raceTrackGeographicMapCellType:getTravelCost()), -1))
-                self.costArray[column + 1][row + 1] = node
-            end
-        end
-end
-
-
-function PathFinder:searchTotalPath(startPathFindingNodeList, endPathFindingNodeList, totalPaths)
-        local try_ok, try_error = pcall(function()
-            return self:search(startPathFindingNodeList:get(0), endPathFindingNodeList:get(0))
-        end)
-        if not try_ok then
-            local e = try_error
-            local commonStrings = CommonStrings.getInstance()
-            self.logUtil:put(commonStrings.EXCEPTION, self, "search", e)
-            return self.basicArrayListUtil:getImmutableInstance()
-        end
-end
-
-
--- throws Exception
-function PathFinder:searchTotalPathN(startPathFindingNodeList, endPathFindingNodeList, totalPaths, multipassState)
-        if multipassState.step == 0 then
-            multipassState.step = multipassState.step + 1
-        elseif multipassState.step == 1 then
-            self:searchStart(startPathFindingNodeList:get(0), endPathFindingNodeList:get(0), multipassState)
-        elseif multipassState.step == 2 then
-            return self:searchN(startPathFindingNodeList:get(0), endPathFindingNodeList:get(0), multipassState)
-        end
-        return self.basicArrayListUtil:getImmutableInstance()
-end
-
-
--- throws Exception
-function PathFinder:search(startPathFindingNode, endPathFindingNode)
-        local list = self:findPath(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition)
-        local pathList = BasicArrayListD.new()
-        pathList:add(list)
-        return pathList
-end
-
-
--- throws Exception
-function PathFinder:searchStart(startPathFindingNode, endPathFindingNode, multipassState)
-        self:findPathStart(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
-end
-
-
--- throws Exception
-function PathFinder:searchN(startPathFindingNode, endPathFindingNode, multipassState)
-        local list = self:findPathEnd(startPathFindingNode.geographicMapCellPosition, endPathFindingNode.geographicMapCellPosition, multipassState)
-        if list == nil then
-            return self.basicArrayListUtil:getImmutableInstance()
-        end
-        local pathList = BasicArrayListD.new()
-        pathList:add(list)
-        multipassState.iteration = 0
-        multipassState.step = 0
-        return pathList
-end
-
-
--- throws Exception
-function PathFinder:findPath(start, target)
-        self.openPriorityQueue:clear()
-        self.closedSet:clear()
-        local discoveryCalculation = 0
-        local node = nil
-        local targetColumn = target:getColumn()
-        local targetRow = target:getRow()
-        local sizeX = (self.costArray.n or #self.costArray)
-        local sizeY = (self.costArray[1].n or #self.costArray[1])
-        for column = 0, sizeX - 1 do
-            for row = 0, sizeY - 1 do
-                discoveryCalculation = java_int(self.mathUtil:abs(column - targetColumn)) + self.mathUtil:abs(row - targetRow)
-                node = self.costArray[column + 1][row + 1]
-                node.pathFindingNodeCostInfoP.totalCostP = 0
-                node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
-            end
-        end
-        local startNode = self.costArray[start:getColumn() + 1][start:getRow() + 1]
-        self.openPriorityQueue:add(startNode)
-        local geographicMapInterface = self.geographicMapInterface
-        local basicGeographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local targetNode = self.costArray[target:getColumn() + 1][target:getRow() + 1]
-        local current = nil
-        repeat
-            current = self.openPriorityQueue:poll()
-            self.closedSet:add(current)
-            if current:equals(targetNode) then
-                return self:extractPath(start, current)
-            end
-            local neighbor = nil
-            local neighborInfo = nil
-            local calculatedCost = 0
-            for column = current.geographicMapCellPosition:getColumn() - 1, current.geographicMapCellPosition:getColumn() + 2 - 1 do
-                for row = current.geographicMapCellPosition:getRow() - 1, current.geographicMapCellPosition:getRow() + 2 - 1 do
-                    do
-                    if column > 0 and row > 0 and column < allBinaryTiledLayer:getColumns() and row < allBinaryTiledLayer:getRows() and geographicMapInterface:isOnMap(basicGeographicMapCellPositionFactory:getAt(column, row)) then
-                        neighbor = self.costArray[column + 1][row + 1]
-                        if self.closedSet:contains(neighbor) then
-                            goto continue_N70404
-                        end
-                        neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP or not self.openPriorityQueue:contains(neighbor) then
-                            neighborInfo.totalCostP = calculatedCost
-                            neighbor.parent = current
-                            if not self.openPriorityQueue:contains(neighbor) then
-                                if geographicMapInterface:isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition) then
-                                    self.openPriorityQueue:add(neighbor)
-                                end
-                            end
-                        end
-                    end
-                    end
-                    ::continue_N70404::
-                end
-            end
-        until not (not self.openPriorityQueue:isEmpty())
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function PathFinder:findPathStart(start, target, multipassState)
-        self.openPriorityQueue:clear()
-        self.closedSet:clear()
-        local discoveryCalculation = 0
-        local node = nil
-        local targetColumn = target:getColumn()
-        local targetRow = target:getRow()
-        local sizeX = (self.costArray.n or #self.costArray)
-        local sizeY = (self.costArray[1].n or #self.costArray[1])
-        for column = 0, sizeX - 1 do
-            for row = 0, sizeY - 1 do
-                discoveryCalculation = java_int(self.mathUtil:abs(column - targetColumn)) + self.mathUtil:abs(row - targetRow)
-                node = self.costArray[column + 1][row + 1]
-                node.pathFindingNodeCostInfoP.totalCostP = 0
-                node.pathFindingNodeCostInfoP.costToEndP = discoveryCalculation
-            end
-        end
-        local startNode = self.costArray[start:getColumn() + 1][start:getRow() + 1]
-        self.openPriorityQueue:add(startNode)
-        multipassState.step = multipassState.step + 1
-end
-
-
--- throws Exception
-function PathFinder:findPathEnd(start, target, multipassState)
-        local geographicMapInterface = self.geographicMapInterface
-        local basicGeographicMapCellPositionFactory = geographicMapInterface:getGeographicMapCellPositionFactory()
-        local allBinaryTiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local targetNode = self.costArray[target:getColumn() + 1][target:getRow() + 1]
-        local current = nil
-        local total = 0
-        repeat
-            current = self.openPriorityQueue:poll()
-            self.closedSet:add(current)
-            if current:equals(targetNode) then
-                return self:extractPath(start, current)
-            end
-            local neighbor = nil
-            local neighborInfo = nil
-            local calculatedCost = 0
-            for column = current.geographicMapCellPosition:getColumn() - 1, current.geographicMapCellPosition:getColumn() + 2 - 1 do
-                for row = current.geographicMapCellPosition:getRow() - 1, current.geographicMapCellPosition:getRow() + 2 - 1 do
-                    do
-                    if column > 0 and row > 0 and column < allBinaryTiledLayer:getColumns() and row < allBinaryTiledLayer:getRows() and geographicMapInterface:isOnMap(basicGeographicMapCellPositionFactory:getAt(column, row)) then
-                        neighbor = self.costArray[column + 1][row + 1]
-                        if self.closedSet:contains(neighbor) then
-                            goto continue_N72950
-                        end
-                        neighborInfo = neighbor.pathFindingNodeCostInfoP
-                        calculatedCost = neighborInfo.costToEndP + neighborInfo.costFromStartP + current.pathFindingNodeCostInfoP.totalCostP
-                        if calculatedCost < neighborInfo.totalCostP or not self.openPriorityQueue:contains(neighbor) then
-                            neighborInfo.totalCostP = calculatedCost
-                            neighbor.parent = current
-                            if not self.openPriorityQueue:contains(neighbor) then
-                                if geographicMapInterface:isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition) then
-                                    self.openPriorityQueue:add(neighbor)
-                                end
-                            end
-                        end
-                    end
-                    end
-                    ::continue_N72950::
-                end
-            end
-            total = total + 1
-            if total > 10 then
-                return self.basicArrayListUtil:getImmutableInstance()
-            end
-        until not (not self.openPriorityQueue:isEmpty())
-        error(java_exception("RuntimeException"), 0)
-end
+(define (PathFinder.jinit_0 this)
+  (GeographicPathFinderBase.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (set-field! f_openPriorityQueue this (ABPriorityQueue.jnew_0))
+    (set-field! f_closedSet this (ABHashSet.jnew_0))
+    (set-field! f_geographicMapInterface this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+    (set-field! f_costArray this (PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY))
+  (void))
+(define (PathFinder.jnew_0)
+  (define this (new PathFinder% [jclass "PathFinder"]))
+  (PathFinder.jinit_0 this)
+  this)
 
 
-function PathFinder:extractPath(start, current)
-        local path = BasicArrayListD.new()
-        while current.parent ~= NullUtil.getInstance().NULL_OBJECT do
-            path:add(current.geographicMapCellPosition)
-            current = current.parent
-        end
-        path:add(start)
-        self.basicArrayListUtil:reverse(path)
-        return path
-end
-
-return PathFinder
 

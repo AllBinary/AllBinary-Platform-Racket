@@ -1,51 +1,40 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package min3d.core
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package min3d.core
 
--- local EGLConfig = require("javax.microedition.khronos.egl.EGLConfig")
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
+(require racket/class racket/lazy-require
+  "../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Renderer%
+  (class JObject%
+    (super-new)
+    (define/public (jm_onSurfaceCreated_2 _gl _config)
+      (raise (JR.newException "AbstractMethodError" "onSurfaceCreated")))
+    (define/public (jm_onSurfaceChanged_3 _gl _width _height)
+      (raise (JR.newException "AbstractMethodError" "onSurfaceChanged")))
+    (define/public (jm_onDrawFrame_1 _gl)
+      (raise (JR.newException "AbstractMethodError" "onDrawFrame")))))
+(define (Renderer.jclassValue) Renderer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local Renderer = {}
-Renderer.__index = Renderer
-Renderer.className = "Renderer"
-
-
-function Renderer:onSurfaceCreated(gl, config)
-    error("abstract method onSurfaceCreated")
-end
-
-
-function Renderer:onSurfaceChanged(gl, width, height)
-    error("abstract method onSurfaceChanged")
-end
+(define (Renderer.jinit_0 this)
+  (void))
+(define (Renderer.jnew_0)
+  (define this (new Renderer% [jclass "Renderer"]))
+  (Renderer.jinit_0 this)
+  this)
 
 
-function Renderer:onDrawFrame(gl)
-    error("abstract method onDrawFrame")
-end
-
-return Renderer
 

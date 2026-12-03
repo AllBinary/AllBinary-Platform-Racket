@@ -1,55 +1,45 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PlayerOwnedRTSLayers%
+  (class JObject%
+    (super-new)
+    (field [f_rtsLayerList JR.null])
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "All: ")
+        (send _stringBuffer jm_appendint_1 (send (get-field f_rtsLayerList this) jm_size_0))
+        (jreturn (send _stringBuffer jm_toString_0)))))))
+(define (PlayerOwnedRTSLayers.jclassValue) PlayerOwnedRTSLayers%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PlayerOwnedRTSLayers = {}
-PlayerOwnedRTSLayers.__index = PlayerOwnedRTSLayers
-PlayerOwnedRTSLayers.className = "PlayerOwnedRTSLayers"
-
-function PlayerOwnedRTSLayers:_init_fields()
-    self.rtsLayerList = BasicArrayListD.new()
-end
-
-function PlayerOwnedRTSLayers.new()
-    local self = setmetatable({}, PlayerOwnedRTSLayers)
-    self:_init_fields()
-    return self
-end
+(define (PlayerOwnedRTSLayers.jinit_0 this)
+    (set-field! f_rtsLayerList this (BasicArrayListD.jnew_0))
+  (void))
+(define (PlayerOwnedRTSLayers.jnew_0)
+  (define this (new PlayerOwnedRTSLayers% [jclass "PlayerOwnedRTSLayers"]))
+  (PlayerOwnedRTSLayers.jinit_0 this)
+  this)
 
 
-function PlayerOwnedRTSLayers:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("All: ")
-        stringBuffer:appendint(self.rtsLayerList:size())
-        return tostring(stringBuffer)
-end
-PlayerOwnedRTSLayers.__tostring = function(self) return self:toString() end
-
-return PlayerOwnedRTSLayers
 

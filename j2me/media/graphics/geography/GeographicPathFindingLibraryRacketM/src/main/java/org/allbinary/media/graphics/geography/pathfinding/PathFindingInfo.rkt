@@ -1,90 +1,85 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListUtil = require("org.allbinary.util.BasicArrayListUtil")
-local PathFindingInfoInterface = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingInfoInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./PathFindingInfoInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListUtil.rkt" (BasicArrayListUtil.jm_getInstance_0)])
+(lazy-require ["./PathFindingNodeCostInfoFactoryBase.rkt" (PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE)])
+(lazy-require ["./GeographicPathFinderBase.rkt" (GeographicPathFinderBase.jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE)])
+(provide (all-defined-out))
+(provide (all-from-out "./PathFindingInfoInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathFindingInfo%
+  (class JObject%
+    (super-new)
+    (field [f_pathFinder JR.null])
+    (field [f_startPathFindingNodeList JR.null])
+    (field [f_endPathFindingNodeList JR.null])
+    (field [f_pathFindingNodeCostInfoFactoryInterface JR.null])
+    (define/public (jm_getStartPathFindingNodeList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_startPathFindingNodeList this)))))
+    (define/public (jm_getEndPathFindingNodeList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_endPathFindingNodeList this)))))
+    (define/public (jm_getPathFinder_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_pathFinder this)))))
+    (define/public (jm_addStartPathFindingNode_1 _startPathFindingNode)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_startPathFindingNodeList this) jm_add_1 _startPathFindingNode))))
+    (define/public (jm_addEndPathFindingNode_1 _endPathFindingNode)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_endPathFindingNodeList this) jm_add_1 _endPathFindingNode))))
+    (define/public (jm_setPathFinder_1 _pathFinder)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_pathFinder this _pathFinder))))
+    (define/public (jm_getPathFindingNodeCostInfoFactoryInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_pathFindingNodeCostInfoFactoryInterface this)))))))
+(define (PathFindingInfo.jclassValue) PathFindingInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define PathFindingInfo.jcell_NULL_PATH_FINDING_INFO 'jnone)
+(define (PathFindingInfo.jstatic_NULL_PATH_FINDING_INFO)
+  (when (eq? PathFindingInfo.jcell_NULL_PATH_FINDING_INFO 'jnone) (set! PathFindingInfo.jcell_NULL_PATH_FINDING_INFO (PathFindingInfo.jnew_3 (PathFindingNodeCostInfoFactoryBase.jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))
+  PathFindingInfo.jcell_NULL_PATH_FINDING_INFO)
+(define (PathFindingInfo.jsetstatic_NULL_PATH_FINDING_INFO value) (set! PathFindingInfo.jcell_NULL_PATH_FINDING_INFO value))
 
-local PathFindingInfo = {}
-PathFindingInfo.__index = PathFindingInfo
-PathFindingInfo.className = "PathFindingInfo"
-
-function PathFindingInfo:_init_fields()
-    self.pathFinder = GeographicPathFinderBase.NULL_GEOGRAPHIC_PATH_FINDER_BASE
-    self.startPathFindingNodeList = nil
-    self.endPathFindingNodeList = nil
-    self.pathFindingNodeCostInfoFactoryInterface = nil
-end
-
-
-function PathFindingInfo.new(pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList)
-    local self = setmetatable({}, PathFindingInfo)
-    self:_init_fields()
-        self.pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface
-        self.startPathFindingNodeList = startPathFindingNodeList
-        self.endPathFindingNodeList = endPathFindingNodeList
-    return self
-end
-
-
-function PathFindingInfo:getStartPathFindingNodeList()
-        return self.startPathFindingNodeList
-end
-
-
-function PathFindingInfo:getEndPathFindingNodeList()
-        return self.endPathFindingNodeList
-end
-
-
-function PathFindingInfo:getPathFinder()
-        return self.pathFinder
-end
-
-
-function PathFindingInfo:addStartPathFindingNode(startPathFindingNode)
-        self.startPathFindingNodeList:add(startPathFindingNode)
-end
-
-
-function PathFindingInfo:addEndPathFindingNode(endPathFindingNode)
-        self.endPathFindingNodeList:add(endPathFindingNode)
-end
-
-
-function PathFindingInfo:setPathFinder(pathFinder)
-        self.pathFinder = pathFinder
-end
+(define (PathFindingInfo.jinit_3 this _pathFindingNodeCostInfoFactoryInterface _startPathFindingNodeList _endPathFindingNodeList)
+    (set-field! f_pathFinder this (GeographicPathFinderBase.jstatic_NULL_GEOGRAPHIC_PATH_FINDER_BASE))
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_pathFindingNodeCostInfoFactoryInterface this _pathFindingNodeCostInfoFactoryInterface)
+        (set-field! f_startPathFindingNodeList this _startPathFindingNodeList)
+        (set-field! f_endPathFindingNodeList this _endPathFindingNodeList))))
+(define (PathFindingInfo.jnew_3 _pathFindingNodeCostInfoFactoryInterface _startPathFindingNodeList _endPathFindingNodeList)
+  (define this (new PathFindingInfo% [jclass "PathFindingInfo"]))
+  (PathFindingInfo.jinit_3 this _pathFindingNodeCostInfoFactoryInterface _startPathFindingNodeList _endPathFindingNodeList)
+  this)
 
 
-function PathFindingInfo:getPathFindingNodeCostInfoFactoryInterface()
-        return self.pathFindingNodeCostInfoFactoryInterface
-end
-
-PathFindingInfo.NULL_PATH_FINDING_INFO = PathFindingInfo.new(PathFindingNodeCostInfoFactoryBase.NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil.getInstance():getImmutableInstance(), BasicArrayListUtil.getInstance():getImmutableInstance())
-
-return PathFindingInfo
 

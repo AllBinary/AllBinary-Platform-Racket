@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
 (define TrackingEventHandler%
   (class BasicEventHandler%
@@ -35,10 +36,12 @@
   TrackingEventHandler.jcell_instance)
 (define (TrackingEventHandler.jsetstatic_instance value) (set! TrackingEventHandler.jcell_instance value))
 
+(define (TrackingEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TrackingEventHandler.jnew_0)
   (define this (new TrackingEventHandler% [jclass "TrackingEventHandler"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TrackingEventHandler.jinit_0 this)
   this)
 
 (define (TrackingEventHandler.jm_getInstance_0)

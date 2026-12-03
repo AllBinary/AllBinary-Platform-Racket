@@ -1,86 +1,100 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.waypoint
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.waypoint
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/resources/GameGraphicsResourceUtil.rkt" (GameGraphicsResourceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define FlagGameResources%
+  (class BasicGameResources%
+    (super-new)
+    (field [f_NAME JR.null])
+    (field [f_RESOURCE_ICON_ANIMATION JR.null])
+    (field [f_RESOURCE_ICON_BUILD JR.null])
+    (field [f_RESOURCE_ICON JR.null])
+    (field [f_ICON_SIZE JR.null])
+    (define/override (jm_append_2 _ROOT _sizeString)
+    (let ([_string JR.null])
+      (let/ec jreturn
+        (super jm_append_2 _ROOT _sizeString)
+        (set! _string (send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getName_0))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (set-field! f_RESOURCE_DESTROY this (JR.toString (BasicGameResources.jstatic_stringBuffer)))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (set-field! f_RESOURCE_ICON_ANIMATION this (JR.toString (BasicGameResources.jstatic_stringBuffer)))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (set-field! f_RESOURCE_ICON this (JR.toString (BasicGameResources.jstatic_stringBuffer)))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (JR.className (BasicGameResources.jstatic_stringBuffer))
+        (set-field! f_RESOURCE_ICON_BUILD this (JR.toString (BasicGameResources.jstatic_stringBuffer))))))))
+(define (FlagGameResources.jclassValue) FlagGameResources%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define FlagGameResources.jcell_ICON 'jnone)
+(define (FlagGameResources.jstatic_ICON)
+  (when (eq? FlagGameResources.jcell_ICON 'jnone) (set! FlagGameResources.jcell_ICON "_icon"))
+  FlagGameResources.jcell_ICON)
+(define (FlagGameResources.jsetstatic_ICON value) (set! FlagGameResources.jcell_ICON value))
 
-local FlagGameResources = {}
-FlagGameResources.__index = FlagGameResources
-FlagGameResources.className = "FlagGameResources"
-setmetatable(FlagGameResources, {__index = BasicGameResources})
+(define FlagGameResources.jcell_BUILD 'jnone)
+(define (FlagGameResources.jstatic_BUILD)
+  (when (eq? FlagGameResources.jcell_BUILD 'jnone) (set! FlagGameResources.jcell_BUILD "_build"))
+  FlagGameResources.jcell_BUILD)
+(define (FlagGameResources.jsetstatic_BUILD value) (set! FlagGameResources.jcell_BUILD value))
 
-function FlagGameResources:_init_fields()
-    self.NAME = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON_ANIMATION = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON_BUILD = StringUtil.getInstance().EMPTY_STRING
-    self.RESOURCE_ICON = StringUtil.getInstance().EMPTY_STRING
-    self.ICON_SIZE = "_64_by_64.png"
-end
+(define FlagGameResources.jcell_DESTROY 'jnone)
+(define (FlagGameResources.jstatic_DESTROY)
+  (when (eq? FlagGameResources.jcell_DESTROY 'jnone) (set! FlagGameResources.jcell_DESTROY "_destroy"))
+  FlagGameResources.jcell_DESTROY)
+(define (FlagGameResources.jsetstatic_DESTROY value) (set! FlagGameResources.jcell_DESTROY value))
+
+(define FlagGameResources.jcell_ICON_BUILD 'jnone)
+(define (FlagGameResources.jstatic_ICON_BUILD)
+  (when (eq? FlagGameResources.jcell_ICON_BUILD 'jnone) (set! FlagGameResources.jcell_ICON_BUILD (JR.concat "_icon" (FlagGameResources.jstatic_BUILD))))
+  FlagGameResources.jcell_ICON_BUILD)
+(define (FlagGameResources.jsetstatic_ICON_BUILD value) (set! FlagGameResources.jcell_ICON_BUILD value))
+
+(define (FlagGameResources.jinit_0 this)
+    (set-field! f_NAME this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_RESOURCE_ICON_ANIMATION this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_RESOURCE_ICON_BUILD this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_RESOURCE_ICON this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_ICON_SIZE this "_64_by_64.png")
+    (let ()
+      (let/ec jreturn (void))))
+(define (FlagGameResources.jnew_0)
+  (define this (new FlagGameResources% [jclass "FlagGameResources"]))
+  (FlagGameResources.jinit_0 this)
+  this)
 
 
-function FlagGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), FlagGameResources)
-    self:_init_fields()
-    return self
-end
-
-
--- throws Exception
-function FlagGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-        local string = GameGraphicsResourceUtil.getInstance():getName()
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.DESTROY)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(sizeString)
-        self.RESOURCE_DESTROY = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON)
-        BasicGameResources.stringBuffer:append(ROOT)
-        self.RESOURCE_ICON_ANIMATION = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(self.ICON_SIZE)
-        self.RESOURCE_ICON = tostring(BasicGameResources.stringBuffer)
-        BasicGameResources.stringBuffer:delete(0, BasicGameResources.stringBuffer:length())
-        BasicGameResources.stringBuffer:append(ROOT)
-        BasicGameResources.stringBuffer:append(FlagGameResources.ICON_BUILD)
-        BasicGameResources.stringBuffer:append(string)
-        BasicGameResources.stringBuffer:append(self.ICON_SIZE)
-        self.RESOURCE_ICON_BUILD = tostring(BasicGameResources.stringBuffer)
-end
-
-FlagGameResources.ICON = "_icon"
-FlagGameResources.BUILD = "_build"
-FlagGameResources.DESTROY = "_destroy"
-FlagGameResources.ICON_BUILD = "_icon" .. tostring(FlagGameResources.BUILD)
-
-return FlagGameResources
 

@@ -1,47 +1,48 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.drop
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.drop
 
-local BaseDropCellPositionGenerator = require("org.allbinary.media.graphics.geography.map.drop.BaseDropCellPositionGenerator")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./BaseDropCellPositionGenerator.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./BaseDropCellPositionGenerator.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define NullDropCellPositionGenerator%
+  (class BaseDropCellPositionGenerator%
+    (super-new)))
+(define (NullDropCellPositionGenerator.jclassValue) NullDropCellPositionGenerator%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define NullDropCellPositionGenerator.jcell_instance 'jnone)
+(define (NullDropCellPositionGenerator.jstatic_instance)
+  (when (eq? NullDropCellPositionGenerator.jcell_instance 'jnone) (set! NullDropCellPositionGenerator.jcell_instance (NullDropCellPositionGenerator.jnew_0)))
+  NullDropCellPositionGenerator.jcell_instance)
+(define (NullDropCellPositionGenerator.jsetstatic_instance value) (set! NullDropCellPositionGenerator.jcell_instance value))
 
-local NullDropCellPositionGenerator = {}
-NullDropCellPositionGenerator.__index = NullDropCellPositionGenerator
-NullDropCellPositionGenerator.className = "NullDropCellPositionGenerator"
-setmetatable(NullDropCellPositionGenerator, {__index = BaseDropCellPositionGenerator})
+(define (NullDropCellPositionGenerator.jinit_0 this)
+  (BaseDropCellPositionGenerator.jinit_0 this)
+  (void))
+(define (NullDropCellPositionGenerator.jnew_0)
+  (define this (new NullDropCellPositionGenerator% [jclass "NullDropCellPositionGenerator"]))
+  (NullDropCellPositionGenerator.jinit_0 this)
+  this)
 
-function NullDropCellPositionGenerator.new()
-    local self = setmetatable(BaseDropCellPositionGenerator.new(), NullDropCellPositionGenerator)
-    return self
-end
+(define (NullDropCellPositionGenerator.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (NullDropCellPositionGenerator.jstatic_instance)))))
 
 
-function NullDropCellPositionGenerator.getInstance()
-        return NullDropCellPositionGenerator.instance
-end
-
-NullDropCellPositionGenerator.instance = NullDropCellPositionGenerator.new()
-
-return NullDropCellPositionGenerator
 

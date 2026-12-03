@@ -1,35 +1,26 @@
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryTiledLayerFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getInstance_2 _raceTrackInfo _raceTrackData)
+      (raise (JR.newException "AbstractMethodError" "getInstance")))
+    (define/public (jm_getMiniInstance_1 _raceTrackData)
+      (raise (JR.newException "AbstractMethodError" "getMiniInstance")))))
+(define (AllBinaryTiledLayerFactoryInterface.jclassValue) AllBinaryTiledLayerFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local AllBinaryTiledLayerFactoryInterface = {}
-AllBinaryTiledLayerFactoryInterface.__index = AllBinaryTiledLayerFactoryInterface
-AllBinaryTiledLayerFactoryInterface.className = "AllBinaryTiledLayerFactoryInterface"
-
-
--- throws Exception
-function AllBinaryTiledLayerFactoryInterface:getInstance(raceTrackInfo, raceTrackData)
-    error("abstract method getInstance")
-end
+(define (AllBinaryTiledLayerFactoryInterface.jinit_0 this)
+  (void))
+(define (AllBinaryTiledLayerFactoryInterface.jnew_0)
+  (define this (new AllBinaryTiledLayerFactoryInterface% [jclass "AllBinaryTiledLayerFactoryInterface"]))
+  (AllBinaryTiledLayerFactoryInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function AllBinaryTiledLayerFactoryInterface:getMiniInstance(raceTrackData)
-    error("abstract method getMiniInstance")
-end
-
-return AllBinaryTiledLayerFactoryInterface
 

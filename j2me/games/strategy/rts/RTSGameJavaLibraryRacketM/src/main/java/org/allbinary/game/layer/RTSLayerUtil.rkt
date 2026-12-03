@@ -1,208 +1,196 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local GroupCommonFactory = require("org.allbinary.game.identification.GroupCommonFactory")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local GameInfo = require("org.allbinary.game.GameInfo")
-local WeaponProperties = require("org.allbinary.game.combat.weapon.WeaponProperties")
-local BasicGroupFactory = require("org.allbinary.game.identification.BasicGroupFactory")
-local PartInterface = require("org.allbinary.game.part.PartInterface")
-local BasicWeaponPart = require("org.allbinary.game.part.weapon.BasicWeaponPart")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local BaseRaceTrackGeographicMap = require("org.allbinary.media.graphics.geography.map.racetrack.BaseRaceTrackGeographicMap")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/game/identification/GroupCommonFactory.rkt" (GroupCommonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/direction/DirectionFactory.rkt" (DirectionFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/GameInfo.rkt" (GameInfo.jstatic_NONE)])
+(lazy-require ["../../../../org/allbinary/game/combat/weapon/WeaponProperties.rkt" (WeaponProperties.jnew_5)])
+(lazy-require ["../../../../org/allbinary/game/identification/BasicGroupFactory.rkt" (BasicGroupFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["./FakeLayerManager.rkt" (FakeLayerManager.jnew_1)])
+(lazy-require ["./AllBinaryGameLayerManager.rkt" (AllBinaryGameLayerManager.jstatic_ID)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define RTSLayerUtil%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_groupCommonFactory JR.null])
+    (field [f_MAX_RELOAD_TIME 0])
+    (define/public (jm_createWeaponProperties_3 _weaponProperties _currentLevel _lastLevel)
+    (let ([_reloadTime JR.null][_newWeaponProperties JR.null])
+      (let/ec jreturn
+        (set! _reloadTime (send _weaponProperties jm_getReloadTime_0))
+        (if (> _lastLevel _currentLevel)
+            (begin
+            (set! _reloadTime (JR.i64 (+ _reloadTime 50))))
+            (when (< _lastLevel _currentLevel)
+            (begin
+            (set! _reloadTime (JR.i64 (- _reloadTime 50))))))
+        (set! _newWeaponProperties (WeaponProperties.jnew_5 _reloadTime (send _weaponProperties jm_getTargetingTime_0) (JR.className (send _weaponProperties jm_getSpeed_0)) (JR.i32 (* (JR.idiv (send _weaponProperties jm_getDamage_0) _lastLevel) _currentLevel)) (send _weaponProperties jm_getDissipation_0)))
+        (jreturn _newWeaponProperties))))
+    (define/public (jm_downgrade_1 _rtsLayer)
+    (let ([_partInterfaceArray JR.null][_size JR.null][_partInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (send _rtsLayer jm_setLevel_1 (JR.i32 (- (send _rtsLayer jm_getLevel_0) 1)))
+        (set! _partInterfaceArray (send _rtsLayer jm_getPartInterfaceArray_0))
+        (set! _size (JR.length _partInterfaceArray))
+        (set! _partInterface JR.null)
+        (begin
+            (set! _index _size)
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (set! _partInterface (vector-ref _partInterfaceArray _index))
+            (send _partInterface jm_setWeaponProperties_1 (send this jm_createWeaponProperties_3 (send _partInterface jm_getWeaponProperties_0) (send _rtsLayer jm_getLevel_0) (JR.i32 (+ (send _rtsLayer jm_getLevel_0) 1))))) (jloop)))))
+        (send _rtsLayer jm_select_0))))
+    (define/public (jm_upgrade_1 _rtsLayer)
+    (let ([_partInterfaceArray JR.null][_size JR.null][_partInterface JR.null][_index JR.null])
+      (let/ec jreturn
+        (send _rtsLayer jm_setLevel_1 (JR.i32 (+ (send _rtsLayer jm_getLevel_0) 1)))
+        (set! _partInterfaceArray (send _rtsLayer jm_getPartInterfaceArray_0))
+        (set! _size (JR.length _partInterfaceArray))
+        (set! _partInterface JR.null)
+        (begin
+            (set! _index _size)
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (set! _partInterface (vector-ref _partInterfaceArray _index))
+            (send _partInterface jm_setWeaponProperties_1 (send this jm_createWeaponProperties_3 (send _partInterface jm_getWeaponProperties_0) (send _rtsLayer jm_getLevel_0) (JR.i32 (- (send _rtsLayer jm_getLevel_0) 1))))) (jloop)))))
+        (send _rtsLayer jm_select_0))))
+    (define/public (jm_getCostExponential_1 _cost)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.ldiv (JR.i64 (* (JR.i64 (* _cost _cost)) _cost)) (JR.i64 (* _cost 1000)))))))
+    (define/public (jm_getWeaponPropertiesCost_1 _weaponProperties)
+    (let ([_cost JR.null])
+      (let/ec jreturn
+        (set! _cost (JR.i32 (+ (JR.i32 (+ (send _weaponProperties jm_getDamage_0) (send _weaponProperties jm_getRange_0))) (arithmetic-shift (JR.ldiv (get-field f_MAX_RELOAD_TIME this) (send _weaponProperties jm_getReloadTime_0)) (- (bitwise-and 1 31))))))
+        (set! _cost (send this jm_getCostExponential_1 _cost))
+        (jreturn (JR.i32 _cost)))))
+    (define/public (jm_getCost_1 _rtsLayer)
+    (let ([_total JR.null][_partInterfaceArray JR.null][_size JR.null][_partInterface JR.null][_weaponProperties JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _total 0)
+        (set! _partInterfaceArray (send _rtsLayer jm_getPartInterfaceArray_0))
+        (set! _size (JR.length _partInterfaceArray))
+        (set! _partInterface JR.null)
+        (set! _weaponProperties JR.null)
+        (begin
+            (set! _index (JR.i32 (- _size 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _partInterface (vector-ref _partInterfaceArray _index))
+            (set! _weaponProperties (send _partInterface jm_getWeaponProperties_0))
+            (set! _total (JR.i32 (+ _total (send this jm_getWeaponPropertiesCost_1 _weaponProperties)))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (jreturn _total))))
+    (define/public (jm_getDowngradeCost_1 _rtsLayer)
+    (let ([_partInterfaceArray JR.null][_size JR.null][_downgradeCost JR.null][_partInterface JR.null][_weaponProperties JR.null][_downgradeWeaponCost JR.null][_currentWeaponCost JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _partInterfaceArray (send _rtsLayer jm_getPartInterfaceArray_0))
+        (set! _size (JR.length _partInterfaceArray))
+        (set! _downgradeCost 0)
+        (set! _partInterface JR.null)
+        (set! _weaponProperties JR.null)
+        (set! _downgradeWeaponCost 0)
+        (set! _currentWeaponCost 0)
+        (begin
+            (set! _index (JR.i32 (- _size 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _partInterface (vector-ref _partInterfaceArray _index))
+            (set! _weaponProperties (send _partInterface jm_getWeaponProperties_0))
+            (set! _downgradeWeaponCost (send this jm_getWeaponPropertiesCost_1 (send this jm_createWeaponProperties_3 _weaponProperties (JR.i32 (- (send _rtsLayer jm_getLevel_0) 1)) (send _rtsLayer jm_getLevel_0))))
+            (set! _currentWeaponCost (send this jm_getWeaponPropertiesCost_1 _weaponProperties))
+            (set! _downgradeCost (JR.i32 (+ _downgradeCost (JR.i32 (- _currentWeaponCost _downgradeWeaponCost))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (set! _downgradeCost (JR.idiv (JR.i32 (* _downgradeCost 9)) 10))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Total Cost: ") jm_appendint_1 _downgradeCost) jm_toString_0) this "getDowngradeCost")
+        (jreturn _downgradeCost))))
+    (define/public (jm_getUpgradeCost_1 _rtsLayer)
+    (let ([_upgradeCost JR.null][_partInterfaceArray JR.null][_size JR.null][_partInterface JR.null][_weaponProperties JR.null][_upgradedWeaponCost JR.null][_currentWeaponCost JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _upgradeCost 0)
+        (set! _partInterfaceArray (send _rtsLayer jm_getPartInterfaceArray_0))
+        (set! _size (JR.length _partInterfaceArray))
+        (set! _partInterface JR.null)
+        (set! _weaponProperties JR.null)
+        (set! _upgradedWeaponCost 0)
+        (set! _currentWeaponCost 0)
+        (begin
+            (set! _index (JR.i32 (- _size 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _partInterface (vector-ref _partInterfaceArray _index))
+            (set! _weaponProperties (send _partInterface jm_getWeaponProperties_0))
+            (set! _upgradedWeaponCost (send this jm_getWeaponPropertiesCost_1 (send this jm_createWeaponProperties_3 _weaponProperties (JR.i32 (+ (send _rtsLayer jm_getLevel_0) 1)) (send _rtsLayer jm_getLevel_0))))
+            (set! _currentWeaponCost (send this jm_getWeaponPropertiesCost_1 _weaponProperties))
+            (set! _upgradeCost (JR.i32 (+ _upgradeCost (JR.i32 (- _upgradedWeaponCost _currentWeaponCost))))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Total Cost: ") jm_appendint_1 _upgradeCost) jm_toString_0) this "getUpgradeCost")
+        (jreturn _upgradeCost))))
+    (define/public (jm_destroyAndClear_1 _list)
+    (let ([_rtsLayer JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _rtsLayer JR.null)
+        (begin
+            (set! _index (JR.i32 (- (send _list jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _rtsLayer (send _list jm_get_1 _index))
+            (send _rtsLayer jm_setDestroyed_1 #t))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (send _list jm_clear_0))))
+    (define/public (jm_createFakeRTSLayerHashtable_1 _baseRaceTrackGeographicMap)
+    (let ([_hashtable JR.null][_layerManager JR.null])
+      (let/ec jreturn
+        (set! _hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+        (set! _layerManager (FakeLayerManager.jnew_1 (GameInfo.jstatic_NONE)))
+        (send _layerManager jm_setGeographicMapInterface_1 (vector _baseRaceTrackGeographicMap))
+        (send _hashtable jm_put_2 (AllBinaryGameLayerManager.jstatic_ID) _layerManager)
+        (send _hashtable jm_put_2 (get-field f_NAME (DirectionFactory.jm_getInstance_0)) (get-field f_LEFT (DirectionFactory.jm_getInstance_0)))
+        (send _hashtable jm_put_2 (get-field f_ID (get-field f_groupCommonFactory this)) (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)))
+        (jreturn _hashtable))))))
+(define (RTSLayerUtil.jclassValue) RTSLayerUtil%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RTSLayerUtil.jcell_instance 'jnone)
+(define (RTSLayerUtil.jstatic_instance)
+  (when (eq? RTSLayerUtil.jcell_instance 'jnone) (set! RTSLayerUtil.jcell_instance (RTSLayerUtil.jnew_0)))
+  RTSLayerUtil.jcell_instance)
+(define (RTSLayerUtil.jsetstatic_instance value) (set! RTSLayerUtil.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (RTSLayerUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_groupCommonFactory this (GroupCommonFactory.jm_getInstance_0))
+    (set-field! f_MAX_RELOAD_TIME this (JR.ldiv (Integer.jstatic_MAX_VALUE) 100000))
+  (void))
+(define (RTSLayerUtil.jnew_0)
+  (define this (new RTSLayerUtil% [jclass "RTSLayerUtil"]))
+  (RTSLayerUtil.jinit_0 this)
+  this)
 
-local RTSLayerUtil = {}
-RTSLayerUtil.__index = RTSLayerUtil
-RTSLayerUtil.className = "RTSLayerUtil"
-
-function RTSLayerUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.groupCommonFactory = GroupCommonFactory.getInstance()
-    self.MAX_RELOAD_TIME = java_idiv(java_int(Integer.MAX_VALUE), 100000)
-end
-
-function RTSLayerUtil.new()
-    local self = setmetatable({}, RTSLayerUtil)
-    self:_init_fields()
-    return self
-end
+(define (RTSLayerUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RTSLayerUtil.jstatic_instance)))))
 
 
-function RTSLayerUtil.getInstance()
-        return RTSLayerUtil.instance
-end
-
-
-function RTSLayerUtil:createWeaponProperties(weaponProperties, currentLevel, lastLevel)
-        local reloadTime = weaponProperties:getReloadTime()
-        if lastLevel > currentLevel then
-            reloadTime = reloadTime + 50
-        elseif lastLevel < currentLevel then
-            reloadTime = reloadTime - 50
-        end
-        local newWeaponProperties = WeaponProperties.new(reloadTime, weaponProperties:getTargetingTime(), weaponProperties:getSpeed():getUnscaled(), weaponProperties:getDamage() / lastLevel * currentLevel, weaponProperties:getDissipation())
-        return newWeaponProperties
-end
-
-
-function RTSLayerUtil:downgrade(rtsLayer)
-        rtsLayer:setLevel(rtsLayer:getLevel() - 1)
-        local partInterfaceArray = rtsLayer:getPartInterfaceArray()
-        local size = (partInterfaceArray.n or #partInterfaceArray)
-        local partInterface = nil
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            partInterface = partInterfaceArray[index + 1]
-            partInterface:setWeaponProperties(self:createWeaponProperties(partInterface:getWeaponProperties(), rtsLayer:getLevel(), rtsLayer:getLevel() + 1))
-            end
-        end
-        rtsLayer:select()
-end
-
-
-function RTSLayerUtil:upgrade(rtsLayer)
-        rtsLayer:setLevel(rtsLayer:getLevel() + 1)
-        local partInterfaceArray = rtsLayer:getPartInterfaceArray()
-        local size = (partInterfaceArray.n or #partInterfaceArray)
-        local partInterface = nil
-        do
-            local index = size
-            while (function() index = index - 1 return index end)() >= 0 do
-            partInterface = partInterfaceArray[index + 1]
-            partInterface:setWeaponProperties(self:createWeaponProperties(partInterface:getWeaponProperties(), rtsLayer:getLevel(), rtsLayer:getLevel() - 1))
-            end
-        end
-        rtsLayer:select()
-end
-
-
-function RTSLayerUtil:getCostExponential(cost)
-        return (java_idiv((cost * cost * cost), (cost * 1000)))
-end
-
-
-function RTSLayerUtil:getWeaponPropertiesCost(weaponProperties)
-        local cost = (weaponProperties:getDamage() + weaponProperties:getRange() + ((((self.MAX_RELOAD_TIME / weaponProperties:getReloadTime())) // (1 << (1)))))
-        cost = self:getCostExponential(cost)
-        return cost
-end
-
-
-function RTSLayerUtil:getCost(rtsLayer)
-        local total = 0
-        local partInterfaceArray = rtsLayer:getPartInterfaceArray()
-        local size = (partInterfaceArray.n or #partInterfaceArray)
-        local partInterface = nil
-        local weaponProperties = nil
-        for index = size - 1, 0, -1 do
-            partInterface = partInterfaceArray[index + 1]
-            weaponProperties = partInterface:getWeaponProperties()
-            total = total + (self:getWeaponPropertiesCost(weaponProperties))
-        end
-        return total
-end
-
-
-function RTSLayerUtil:getDowngradeCost(rtsLayer)
-        local partInterfaceArray = rtsLayer:getPartInterfaceArray()
-        local size = (partInterfaceArray.n or #partInterfaceArray)
-        local downgradeCost = 0
-        local partInterface = nil
-        local weaponProperties = nil
-        local downgradeWeaponCost = 0
-        local currentWeaponCost = 0
-        for index = size - 1, 0, -1 do
-            partInterface = partInterfaceArray[index + 1]
-            weaponProperties = partInterface:getWeaponProperties()
-            downgradeWeaponCost = self:getWeaponPropertiesCost(self:createWeaponProperties(weaponProperties, rtsLayer:getLevel() - 1, rtsLayer:getLevel()))
-            currentWeaponCost = self:getWeaponPropertiesCost(weaponProperties)
-            downgradeCost = downgradeCost + ((currentWeaponCost - downgradeWeaponCost))
-        end
-        downgradeCost = java_idiv(downgradeCost * 9, 10)
-        self.logUtil:putF(tostring(StringMaker.new():append("Total Cost: "):appendint(downgradeCost)), self, "getDowngradeCost")
-        return downgradeCost
-end
-
-
-function RTSLayerUtil:getUpgradeCost(rtsLayer)
-        local upgradeCost = 0
-        local partInterfaceArray = rtsLayer:getPartInterfaceArray()
-        local size = (partInterfaceArray.n or #partInterfaceArray)
-        local partInterface = nil
-        local weaponProperties = nil
-        local upgradedWeaponCost = 0
-        local currentWeaponCost = 0
-        for index = size - 1, 0, -1 do
-            partInterface = partInterfaceArray[index + 1]
-            weaponProperties = partInterface:getWeaponProperties()
-            upgradedWeaponCost = self:getWeaponPropertiesCost(self:createWeaponProperties(weaponProperties, rtsLayer:getLevel() + 1, rtsLayer:getLevel()))
-            currentWeaponCost = self:getWeaponPropertiesCost(weaponProperties)
-            upgradeCost = upgradeCost + ((upgradedWeaponCost - currentWeaponCost))
-        end
-        self.logUtil:putF(tostring(StringMaker.new():append("Total Cost: "):appendint(upgradeCost)), self, "getUpgradeCost")
-        return upgradeCost
-end
-
-
--- throws Exception
-function RTSLayerUtil:destroyAndClear(list)
-        local rtsLayer = nil
-        for index = list:size() - 1, 0, -1 do
-            rtsLayer = list:get(index)
-            rtsLayer:setDestroyed(true)
-        end
-        list:clear()
-end
-
-
-function RTSLayerUtil:createFakeRTSLayerHashtable(baseRaceTrackGeographicMap)
-        local hashtable = StdUtil.getInstance():createHashtable()
-        local layerManager = FakeLayerManager.new(GameInfo.NONE)
-        layerManager:setGeographicMapInterface({baseRaceTrackGeographicMap})
-        hashtable:put(AllBinaryGameLayerManager.ID, layerManager)
-        hashtable:put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().LEFT)
-        hashtable:put(self.groupCommonFactory.ID, BasicGroupFactory.getInstance().NONE_ARRAY)
-        return hashtable
-end
-
-RTSLayerUtil.instance = RTSLayerUtil.new()
-
-return RTSLayerUtil
 

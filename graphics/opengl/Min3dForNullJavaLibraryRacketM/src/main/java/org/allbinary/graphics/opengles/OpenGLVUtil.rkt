@@ -1,47 +1,47 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
-local OpenGLVUtilBase = require("org.allbinary.graphics.opengles.OpenGLVUtilBase")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./OpenGLVUtilBase.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./OpenGLVUtilBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLVUtil%
+  (class OpenGLVUtilBase%
+    (super-new)))
+(define (OpenGLVUtil.jclassValue) OpenGLVUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OpenGLVUtil.jcell_instance 'jnone)
+(define (OpenGLVUtil.jstatic_instance)
+  (when (eq? OpenGLVUtil.jcell_instance 'jnone) (set! OpenGLVUtil.jcell_instance (OpenGLVUtil.jnew_0)))
+  OpenGLVUtil.jcell_instance)
+(define (OpenGLVUtil.jsetstatic_instance value) (set! OpenGLVUtil.jcell_instance value))
 
-local OpenGLVUtil = {}
-OpenGLVUtil.__index = OpenGLVUtil
-OpenGLVUtil.className = "OpenGLVUtil"
-setmetatable(OpenGLVUtil, {__index = OpenGLVUtilBase})
+(define (OpenGLVUtil.jinit_0 this)
+  (void))
+(define (OpenGLVUtil.jnew_0)
+  (define this (new OpenGLVUtil% [jclass "OpenGLVUtil"]))
+  (OpenGLVUtil.jinit_0 this)
+  this)
 
-function OpenGLVUtil.new()
-    local self = setmetatable(OpenGLVUtilBase.new(), OpenGLVUtil)
-    return self
-end
+(define (OpenGLVUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLVUtil.jstatic_instance)))))
 
 
-function OpenGLVUtil.getInstance()
-        return OpenGLVUtil.instance
-end
-
-OpenGLVUtil.instance = OpenGLVUtil.new()
-
-return OpenGLVUtil
 

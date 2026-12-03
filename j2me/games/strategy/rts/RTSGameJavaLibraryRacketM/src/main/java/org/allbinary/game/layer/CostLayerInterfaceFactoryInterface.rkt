@@ -1,42 +1,38 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/layer/LayerInterfaceFactoryInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/LayerInterfaceFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CostLayerInterfaceFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getCost_0)
+      (raise (JR.newException "AbstractMethodError" "getCost")))))
+(define (CostLayerInterfaceFactoryInterface.jclassValue) CostLayerInterfaceFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CostLayerInterfaceFactoryInterface = {}
-CostLayerInterfaceFactoryInterface.__index = CostLayerInterfaceFactoryInterface
-CostLayerInterfaceFactoryInterface.className = "CostLayerInterfaceFactoryInterface"
-setmetatable(CostLayerInterfaceFactoryInterface, {__index = LayerInterfaceFactoryInterface})
+(define (CostLayerInterfaceFactoryInterface.jinit_0 this)
+  (void))
+(define (CostLayerInterfaceFactoryInterface.jnew_0)
+  (define this (new CostLayerInterfaceFactoryInterface% [jclass "CostLayerInterfaceFactoryInterface"]))
+  (CostLayerInterfaceFactoryInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function CostLayerInterfaceFactoryInterface:getCost()
-    error("abstract method getCost")
-end
-
-return CostLayerInterfaceFactoryInterface
 

@@ -1,51 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["./NullOpenGLProcessorFactory.rkt" (NullOpenGLProcessorFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+
+(define OrthogonalLightingOpenGLProcessorFactory%
+  (class JObject%
+    (super-new)
+    (field [f_sceneLightingOrthogonalModeOpenGLProcessor JR.null])
+    (field [f_sceneLightsOrthogonalModeOpenGLProcessor JR.null])))
+(define (OrthogonalLightingOpenGLProcessorFactory.jclassValue) OrthogonalLightingOpenGLProcessorFactory%)
+
+(define OrthogonalLightingOpenGLProcessorFactory.jcell_instance 'jnone)
+(define (OrthogonalLightingOpenGLProcessorFactory.jstatic_instance)
+  (when (eq? OrthogonalLightingOpenGLProcessorFactory.jcell_instance 'jnone) (set! OrthogonalLightingOpenGLProcessorFactory.jcell_instance (OrthogonalLightingOpenGLProcessorFactory.jnew_0)))
+  OrthogonalLightingOpenGLProcessorFactory.jcell_instance)
+(define (OrthogonalLightingOpenGLProcessorFactory.jsetstatic_instance value) (set! OrthogonalLightingOpenGLProcessorFactory.jcell_instance value))
+
+(define (OrthogonalLightingOpenGLProcessorFactory.jinit_0 this)
+    (set-field! f_sceneLightingOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_sceneLightsOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+  (void))
+(define (OrthogonalLightingOpenGLProcessorFactory.jnew_0)
+  (define this (new OrthogonalLightingOpenGLProcessorFactory% [jclass "OrthogonalLightingOpenGLProcessorFactory"]))
+  (OrthogonalLightingOpenGLProcessorFactory.jinit_0 this)
+  this)
+
+(define (OrthogonalLightingOpenGLProcessorFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OrthogonalLightingOpenGLProcessorFactory.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OrthogonalLightingOpenGLProcessorFactory = {}
-OrthogonalLightingOpenGLProcessorFactory.__index = OrthogonalLightingOpenGLProcessorFactory
-OrthogonalLightingOpenGLProcessorFactory.className = "OrthogonalLightingOpenGLProcessorFactory"
-
-function OrthogonalLightingOpenGLProcessorFactory:_init_fields()
-    self.sceneLightingOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-    self.sceneLightsOrthogonalModeOpenGLProcessor = NullOpenGLProcessorFactory.getInstance()
-end
-
-function OrthogonalLightingOpenGLProcessorFactory.new()
-    local self = setmetatable({}, OrthogonalLightingOpenGLProcessorFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function OrthogonalLightingOpenGLProcessorFactory.getInstance()
-        return OrthogonalLightingOpenGLProcessorFactory.instance
-end
-
-OrthogonalLightingOpenGLProcessorFactory.instance = OrthogonalLightingOpenGLProcessorFactory.new()
-
-return OrthogonalLightingOpenGLProcessorFactory
 

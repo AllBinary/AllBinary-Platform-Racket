@@ -1,54 +1,51 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.opengles
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLESImageDraw%
+  (class JObject%
+    (super-new)
+    (define/public (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_draw_4 _gl _x _y _z)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (OpenGLESImageDraw.jclassValue) OpenGLESImageDraw%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OpenGLESImageDraw.jcell_instance 'jnone)
+(define (OpenGLESImageDraw.jstatic_instance)
+  (when (eq? OpenGLESImageDraw.jcell_instance 'jnone) (set! OpenGLESImageDraw.jcell_instance (OpenGLESImageDraw.jnew_0)))
+  OpenGLESImageDraw.jcell_instance)
+(define (OpenGLESImageDraw.jsetstatic_instance value) (set! OpenGLESImageDraw.jcell_instance value))
 
-local OpenGLESImageDraw = {}
-OpenGLESImageDraw.__index = OpenGLESImageDraw
-OpenGLESImageDraw.className = "OpenGLESImageDraw"
+(define (OpenGLESImageDraw.jinit_0 this)
+  (void))
+(define (OpenGLESImageDraw.jnew_0)
+  (define this (new OpenGLESImageDraw% [jclass "OpenGLESImageDraw"]))
+  (OpenGLESImageDraw.jinit_0 this)
+  this)
 
-function OpenGLESImageDraw.new()
-    local self = setmetatable({}, OpenGLESImageDraw)
-    return self
-end
-
-
-function OpenGLESImageDraw.getInstance()
-        return OpenGLESImageDraw.instance
-end
-
-
-function OpenGLESImageDraw:drawRegion(gl, viewHeight, x_src, y_src, width, height, x, y, z)
-end
+(define (OpenGLESImageDraw.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLESImageDraw.jstatic_instance)))))
 
 
-function OpenGLESImageDraw:draw(gl, x, y, z)
-end
-
-OpenGLESImageDraw.instance = OpenGLESImageDraw.new()
-
-return OpenGLESImageDraw
 

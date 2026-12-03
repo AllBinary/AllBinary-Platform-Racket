@@ -1,58 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2025 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2025 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapCellPositionAreaInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getNextSurroundingGeographicMapCellPosition_0)
+      (raise (JR.newException "AbstractMethodError" "getNextSurroundingGeographicMapCellPosition")))
+    (define/public (jm_getOccupyingGeographicMapCellPositionList_0)
+      (raise (JR.newException "AbstractMethodError" "getOccupyingGeographicMapCellPositionList")))
+    (define/public (jm_getSurroundingGeographicMapCellPositionList_0)
+      (raise (JR.newException "AbstractMethodError" "getSurroundingGeographicMapCellPositionList")))
+    (define/public (jm_update_1 _geographicMapInterface)
+      (raise (JR.newException "AbstractMethodError" "update")))))
+(define (GeographicMapCellPositionAreaInterface.jclassValue) GeographicMapCellPositionAreaInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local GeographicMapCellPositionAreaInterface = {}
-GeographicMapCellPositionAreaInterface.__index = GeographicMapCellPositionAreaInterface
-GeographicMapCellPositionAreaInterface.className = "GeographicMapCellPositionAreaInterface"
-
-
-function GeographicMapCellPositionAreaInterface:getNextSurroundingGeographicMapCellPosition()
-    error("abstract method getNextSurroundingGeographicMapCellPosition")
-end
-
-
-function GeographicMapCellPositionAreaInterface:getOccupyingGeographicMapCellPositionList()
-    error("abstract method getOccupyingGeographicMapCellPositionList")
-end
+(define (GeographicMapCellPositionAreaInterface.jinit_0 this)
+  (void))
+(define (GeographicMapCellPositionAreaInterface.jnew_0)
+  (define this (new GeographicMapCellPositionAreaInterface% [jclass "GeographicMapCellPositionAreaInterface"]))
+  (GeographicMapCellPositionAreaInterface.jinit_0 this)
+  this)
 
 
-function GeographicMapCellPositionAreaInterface:getSurroundingGeographicMapCellPositionList()
-    error("abstract method getSurroundingGeographicMapCellPositionList")
-end
-
-
--- throws Exception
-function GeographicMapCellPositionAreaInterface:update(geographicMapInterface)
-    error("abstract method update")
-end
-
-return GeographicMapCellPositionAreaInterface
 

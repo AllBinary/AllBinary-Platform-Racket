@@ -20,6 +20,7 @@
 (lazy-require ["./TrackingEvent.rkt" (TrackingEvent.jnew_1)])
 (lazy-require ["./TrackingEventHandler.rkt" (TrackingEventHandler.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.rkt"))
 
 (define TrackingEventFactory%
   (class JObject%
@@ -30,10 +31,12 @@
         (jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))))
 (define (TrackingEventFactory.jclassValue) TrackingEventFactory%)
 
+(define (TrackingEventFactory.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
 (define (TrackingEventFactory.jnew_0)
   (define this (new TrackingEventFactory% [jclass "TrackingEventFactory"]))
-    (let ()
-      (let/ec jreturn (void)))
+  (TrackingEventFactory.jinit_0 this)
   this)
 
 

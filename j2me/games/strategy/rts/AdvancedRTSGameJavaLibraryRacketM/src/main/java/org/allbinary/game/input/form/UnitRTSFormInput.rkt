@@ -1,151 +1,132 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AdvancedPlayerOwnedRTSLayers = require("org.allbinary.game.layer.AdvancedPlayerOwnedRTSLayers")
-local AdvancedRTSGameLayer = require("org.allbinary.game.layer.AdvancedRTSGameLayer")
-local AdvancedRTSPlayerLayerInterface = require("org.allbinary.game.layer.AdvancedRTSPlayerLayerInterface")
-local RTSGameStrings = require("org.allbinary.game.layer.RTSGameStrings")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local UnitLayer = require("org.allbinary.game.layer.unit.UnitLayer")
-local WorkWaypoint = require("org.allbinary.game.layer.waypoint.WorkWaypoint")
-local BuildingSound = require("org.allbinary.media.audio.BuildingSound")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local GeographicMapCellPositionAreaBase = require("org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local Layer = require("org.allbinary.layer.Layer")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../java/lang/Integer.rkt"
+  "./RTSFormInput.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/RTSGameStrings.rkt" (RTSGameStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/waypoint/WorkWaypoint.rkt" (WorkWaypoint.jstatic_ID)])
+(lazy-require ["../../../../../org/allbinary/media/audio/BuildingSound.rkt" (BuildingSound.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEvent.rkt" (GameNotificationEvent.jnew_5)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler.rkt" (GameNotificationEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.rkt" (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/layer/Layer.rkt" (Layer.jstatic_ID)])
+(lazy-require ["../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/ErrorSound.rkt" (ErrorSound.jm_getInstance_0)])
+(lazy-require ["./AssignWaypointsUtil.rkt" (AssignWaypointsUtil.jm_getInstance_0)])
+(lazy-require ["./PlayersSingletonFactory.rkt" (PlayersSingletonFactory.jstatic_total)])
+(provide (all-defined-out))
+(provide (all-from-out "./RTSFormInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define UnitRTSFormInput%
+  (class RTSFormInput%
+    (super-new)
+    (inherit/super jm_process_1)
+    (field [f_noMoneyGameNotificationEvent JR.null])
+    (field [f_newUnitGameNotificationEvent JR.null])
+    (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
+      (let/ec jreturn
+        (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+        (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (send (get-field f_noMoneyGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_newUnitGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0)))))
+    (define/override (jm_processGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _itemIndex)
+    (let ([_associatedRtsLayer2 JR.null][_geographicMapCellPositionArea JR.null][_geographicMapCellPosition JR.null][_selectedCellPoint JR.null][_positionedLayer JR.null][_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_cellPoint JR.null][_rtsLayer JR.null])
+      (let/ec jreturn
+        (super jm_process_1 _layerManager)
+        (set! _associatedRtsLayer2 _associatedRtsLayer)
+        (set! _geographicMapCellPositionArea (get-field f_geographicMapCellPositionAreaBase _associatedRtsLayer2))
+        (set! _geographicMapCellPosition (send _geographicMapCellPositionArea jm_getNextSurroundingGeographicMapCellPosition_0))
+        (JR.className (send this jm_getHashtable_0))
+        (JR.className (send this jm_getHashtable_0))
+        (if (eq? (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+            (begin
+            (vector-set! (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex (send this jm_getInstance_3 _layerManager _item _geographicMapCellPosition)))
+            (begin
+            (set! _selectedCellPoint (send _geographicMapCellPosition jm_getPoint_0))
+            (set! _positionedLayer (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex))
+            (send _positionedLayer jm_setPosition_3 (send _selectedCellPoint jm_getX_0) (send _selectedCellPoint jm_getY_0) (send _positionedLayer jm_getZP_0))
+            (set! _geographicMapCompositeInterface (get-field f_allBinaryGameLayerManagerP _positionedLayer))
+            (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+            (JR.className (get-field f_geographicMapCellPositionAreaBase _positionedLayer))))
+        (set! _cellPoint (send _geographicMapCellPosition jm_getMidPoint_0))
+        (set! _rtsLayer (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex))
+        (send _rtsLayer jm_setPosition_3 (JR.i32 (- (send _cellPoint jm_getX_0) (send _rtsLayer jm_getHalfWidth_0))) (JR.i32 (- (send _cellPoint jm_getY_0) (send _rtsLayer jm_getHalfHeight_0))) (send _rtsLayer jm_getZP_0))
+        (send this jm_attemptBuild_5 _associatedRtsLayer2 _rtsPlayerLayerInterface _layerManager _rtsLayer _itemIndex))))
+    (define/public (jm_attemptBuild_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _layerInterface _itemIndex)
+    (let ([_cost JR.null][_capital JR.null][_stringBuffer JR.null][_advancedRTSPlayerLayerInterface JR.null][_advancedPlayerOwnedRTSLayers JR.null])
+      (let/ec jreturn
+        (set! _cost (send _layerInterface jm_getCost_0))
+        (set! _capital (send _rtsPlayerLayerInterface jm_getCapital_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "Trying to Build: ")
+        (send _stringBuffer jm_append_1 (send _layerInterface jm_getName_0))
+        (send _stringBuffer jm_append_1 " for: $")
+        (send _stringBuffer jm_appendint_1 _cost)
+        (send _stringBuffer jm_append_1 " with ")
+        (send _stringBuffer jm_appendint_1 (send _capital jm_getTotalMoney_0))
+        (JR.className (get-field f_logUtil this))
+        (if (<= _cost (send _capital jm_getTotalMoney_0))
+            (begin
+            (send _layerInterface jm_construct_1 _rtsPlayerLayerInterface)
+            (vector-set! (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+            (send _rtsPlayerLayerInterface jm_add_1 (BuildingSound.jm_getInstance_0))
+            (send _capital jm_removeMoney_1 _cost)
+            (send (AssignWaypointsUtil.jm_getInstance_0) jm_set_2 _layerInterface _associatedRtsLayer)
+            (send _layerManager jm_appendAt_2 _layerInterface (PlayersSingletonFactory.jstatic_total))
+            (set! _advancedRTSPlayerLayerInterface _rtsPlayerLayerInterface)
+            (set! _advancedPlayerOwnedRTSLayers (send _advancedRTSPlayerLayerInterface jm_getAdvancedPlayerOwnedRTSLayers_0))
+            (send _advancedPlayerOwnedRTSLayers jm_addUnit_1 _layerInterface)
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_newUnitGameNotificationEvent this)))))
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_noMoneyGameNotificationEvent this)))))))))))
+(define (UnitRTSFormInput.jclassValue) UnitRTSFormInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define UnitRTSFormInput.jcell_DECAL_ID 'jnone)
+(define (UnitRTSFormInput.jstatic_DECAL_ID)
+  (when (eq? UnitRTSFormInput.jcell_DECAL_ID 'jnone) (set! UnitRTSFormInput.jcell_DECAL_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 23)))
+  UnitRTSFormInput.jcell_DECAL_ID)
+(define (UnitRTSFormInput.jsetstatic_DECAL_ID value) (set! UnitRTSFormInput.jcell_DECAL_ID value))
 
-local UnitRTSFormInput = {}
-UnitRTSFormInput.__index = UnitRTSFormInput
-UnitRTSFormInput.className = "UnitRTSFormInput"
-setmetatable(UnitRTSFormInput, {__index = RTSFormInput})
-
-function UnitRTSFormInput:_init_fields()
-    self.noMoneyGameNotificationEvent = nil
-    self.newUnitGameNotificationEvent = nil
-end
-
-
-function UnitRTSFormInput.new(groupInterface)
-    local self = setmetatable(RTSFormInput.new(groupInterface), UnitRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory:getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-        self.newUnitGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NEW_UNIT, smallIntegerSingletonFactory:getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-        self:getHashtable():put(WorkWaypoint.ID, smallIntegerSingletonFactory:getAt(50))
-    return self
-end
+(define (UnitRTSFormInput.jinit_1 this _groupInterface)
+  (RTSFormInput.jinit_1 this _groupInterface)
+    
+    
+    (let ([_smallIntegerSingletonFactory JR.null][_basicColorFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
+        (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_newUnitGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NEW_UNIT (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (JR.className (send this jm_getHashtable_0)))))
+(define (UnitRTSFormInput.jnew_1 _groupInterface)
+  (define this (new UnitRTSFormInput% [jclass "UnitRTSFormInput"]))
+  (UnitRTSFormInput.jinit_1 this _groupInterface)
+  this)
 
 
--- throws Exception
-function UnitRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        RTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.newUnitGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
--- throws Exception
-function UnitRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
-        RTSFormInput.process(self, layerManager)
-        local associatedRtsLayer2 = associatedRtsLayer
-        local geographicMapCellPositionArea = associatedRtsLayer2.geographicMapCellPositionAreaBase
-        local geographicMapCellPosition = geographicMapCellPositionArea:getNextSurroundingGeographicMapCellPosition()
-        self:getHashtable():put(Layer.ID, associatedRtsLayer)
-        self:getHashtable():put(UnitRTSFormInput.DECAL_ID, (rtsPlayerLayerInterface):getDecalBasicColor())
-        if self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] == CollidableDestroyableDamageableLayer.getNullInstance() then
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = self:getInstance(layerManager, item, geographicMapCellPosition)
-        else
-            local cellPoint = geographicMapCellPosition:getPoint()
-            local rtsLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1]
-            rtsLayer:setPosition(cellPoint:getX(), cellPoint:getY(), rtsLayer:getZP())
-            local geographicMapCompositeInterface = rtsLayer.allBinaryGameLayerManagerP
-            local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-            rtsLayer.geographicMapCellPositionAreaBase:update(geographicMapInterface)
-        end
-        local cellPoint = geographicMapCellPosition:getMidPoint()
-        local rtsLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1]
-        rtsLayer:setPosition(cellPoint:getX() - rtsLayer:getHalfWidth(), cellPoint:getY() - rtsLayer:getHalfHeight(), rtsLayer:getZP())
-        self:attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
-end
-
-
--- throws Exception
-function UnitRTSFormInput:attemptBuild(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex)
-        local cost = layerInterface:getCost()
-        local capital = rtsPlayerLayerInterface:getCapital()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Trying to Build: ")
-        stringBuffer:append(layerInterface:getName())
-        stringBuffer:append(" for: $")
-        stringBuffer:appendint(cost)
-        stringBuffer:append(" with ")
-        stringBuffer:appendint(java_int(capital:getTotalMoney()))
-        self.logUtil:putF(tostring(stringBuffer), self, "attemptBuild")
-        if cost <= capital:getTotalMoney() then
-            layerInterface:construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = CollidableDestroyableDamageableLayer.getNullInstance()
-            rtsPlayerLayerInterface:add(BuildingSound.getInstance())
-            capital:removeMoney(cost)
-            AssignWaypointsUtil.getInstance():set(layerInterface, associatedRtsLayer)
-            layerManager:appendAt(layerInterface, PlayersSingletonFactory.total)
-            local advancedRTSPlayerLayerInterface = rtsPlayerLayerInterface
-            local advancedPlayerOwnedRTSLayers = advancedRTSPlayerLayerInterface:getAdvancedPlayerOwnedRTSLayers()
-            advancedPlayerOwnedRTSLayers:addUnit(layerInterface)
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.newUnitGameNotificationEvent)
-            end
-        else
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
-            end
-        end
-end
-
-UnitRTSFormInput.DECAL_ID = SmallIntegerSingletonFactory.getInstance():getAt(23)
-
-return UnitRTSFormInput
 

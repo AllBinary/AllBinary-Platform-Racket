@@ -1,47 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.input
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input
 
-local GameInputProcessor = require("org.allbinary.game.input.GameInputProcessor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./GameInputProcessor.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./GameInputProcessor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ScrollMapGameInputProcessor%
+  (class GameInputProcessor%
+    (super-new)
+    (field [f_scrollMapPlayerGameInput JR.null])))
+(define (ScrollMapGameInputProcessor.jclassValue) ScrollMapGameInputProcessor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local ScrollMapGameInputProcessor = {}
-ScrollMapGameInputProcessor.__index = ScrollMapGameInputProcessor
-ScrollMapGameInputProcessor.className = "ScrollMapGameInputProcessor"
-setmetatable(ScrollMapGameInputProcessor, {__index = GameInputProcessor})
-
-function ScrollMapGameInputProcessor:_init_fields()
-    self.scrollMapPlayerGameInput = nil
-end
+(define (ScrollMapGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_scrollMapPlayerGameInput this _scrollMapPlayerGameInput))))
+(define (ScrollMapGameInputProcessor.jnew_1 _scrollMapPlayerGameInput)
+  (define this (new ScrollMapGameInputProcessor% [jclass "ScrollMapGameInputProcessor"]))
+  (ScrollMapGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
+  this)
 
 
-function ScrollMapGameInputProcessor.new(scrollMapPlayerGameInput)
-    local self = setmetatable(GameInputProcessor.new(), ScrollMapGameInputProcessor)
-    self:_init_fields()
-        self.scrollMapPlayerGameInput = scrollMapPlayerGameInput
-    return self
-end
-
-return ScrollMapGameInputProcessor
 

@@ -1,54 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2006 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2006 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathFindingNodeCostInfoFactoryBaseInterface = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBaseInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./PathFindingNodeCostInfoFactoryBaseInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./PathFindingNodeCostInfoFactoryBaseInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PathFindingNodeCostInfoFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getInstance_4 _comingFromGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
+      (raise (JR.newException "AbstractMethodError" "getInstance")))
+    (define/public (jm_getInstance_2 _comingFromGeographicMapCellPosition _geographicMapCellPosition)
+      (raise (JR.newException "AbstractMethodError" "getInstance")))
+    (define/public (jm_getTotalCost_2 _comingFromGeographicMapCellPosition _geographicMapCellPosition)
+      (raise (JR.newException "AbstractMethodError" "getTotalCost")))))
+(define (PathFindingNodeCostInfoFactoryInterface.jclassValue) PathFindingNodeCostInfoFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local PathFindingNodeCostInfoFactoryInterface = {}
-PathFindingNodeCostInfoFactoryInterface.__index = PathFindingNodeCostInfoFactoryInterface
-PathFindingNodeCostInfoFactoryInterface.className = "PathFindingNodeCostInfoFactoryInterface"
-setmetatable(PathFindingNodeCostInfoFactoryInterface, {__index = PathFindingNodeCostInfoFactoryBaseInterface})
-
-
--- throws Exception
-function PathFindingNodeCostInfoFactoryInterface:getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-    error("abstract method getInstance")
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function PathFindingNodeCostInfoFactoryInterface:getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition)
-    error("abstract method getInstance")
-end
+(define (PathFindingNodeCostInfoFactoryInterface.jinit_0 this)
+  (void))
+(define (PathFindingNodeCostInfoFactoryInterface.jnew_0)
+  (define this (new PathFindingNodeCostInfoFactoryInterface% [jclass "PathFindingNodeCostInfoFactoryInterface"]))
+  (PathFindingNodeCostInfoFactoryInterface.jinit_0 this)
+  this)
 
 
-function PathFindingNodeCostInfoFactoryInterface:getTotalCost(comingFromGeographicMapCellPosition, geographicMapCellPosition)
-    error("abstract method getTotalCost")
-end
-
-return PathFindingNodeCostInfoFactoryInterface
 

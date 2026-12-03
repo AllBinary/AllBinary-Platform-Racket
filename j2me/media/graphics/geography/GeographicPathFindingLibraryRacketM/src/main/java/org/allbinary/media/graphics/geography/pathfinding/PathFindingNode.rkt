@@ -1,96 +1,72 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local CommonLabels = require("org.allbinary.string.CommonLabels")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.rkt" (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)])
+(lazy-require ["../../../../../../org/allbinary/string/CommonLabels.rkt" (CommonLabels.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define PathFindingNode%
+  (class JObject%
+    (super-new)
+    (field [f_parent JR.null])
+    (field [f_geographicMapCellPosition JR.null])
+    (define/public (jm_getParentP_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_parent this)))))
+    (define/public (jm_setGeographicMapCellPositionP_1 _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_geographicMapCellPosition this _geographicMapCellPosition))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null][_pathFindingNode JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 (JR.className this))
+        (send _stringBuffer jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
+        (send _stringBuffer jm_append_1 " Path: ")
+        (send _stringBuffer jm_append_1 (send (get-field f_geographicMapCellPosition this) jm_toString_0))
+        (set! _pathFindingNode (send this jm_getParentP_0))
+        (let/ec jbreak (let jloop () (when (not (JR.null? _pathFindingNode))
+                (let/ec jcontinue
+            (send _stringBuffer jm_append_1 (JR.toString (get-field f_geographicMapCellPosition _pathFindingNode)))
+            (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+            (set! _pathFindingNode (send _pathFindingNode jm_getParentP_0))) (jloop))))
+        (jreturn (send _stringBuffer jm_toString_0)))))))
+(define (PathFindingNode.jclassValue) PathFindingNode%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathFindingNode = {}
-PathFindingNode.__index = PathFindingNode
-PathFindingNode.className = "PathFindingNode"
-
-function PathFindingNode:_init_fields()
-    self.parent = NullUtil.getInstance().NULL_OBJECT
-    self.geographicMapCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-end
-
-
-function PathFindingNode.new(parent, geographicMapCellPosition)
-    local self = setmetatable({}, PathFindingNode)
-    self:_init_fields()
-        self.parent = parent
-        self:setGeographicMapCellPositionP(geographicMapCellPosition)
-        if self.geographicMapCellPosition == SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-            error(java_exception("Exception", "No GeographicMapCellPosition"), 0)
-        end
-    return self
-end
-
-
-function PathFindingNode:getParentP()
-        return self.parent
-end
+(define (PathFindingNode.jinit_2 this _parent _geographicMapCellPosition)
+    (set-field! f_parent this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+    (set-field! f_geographicMapCellPosition this (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (let ()
+      (let/ec jreturn
+        (set-field! f_parent this _parent)
+        (send this jm_setGeographicMapCellPositionP_1 _geographicMapCellPosition)
+        (when (eq? (get-field f_geographicMapCellPosition this) (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+            (begin
+            (raise (JR.newException "Exception" "No GeographicMapCellPosition")))))))
+(define (PathFindingNode.jnew_2 _parent _geographicMapCellPosition)
+  (define this (new PathFindingNode% [jclass "PathFindingNode"]))
+  (PathFindingNode.jinit_2 this _parent _geographicMapCellPosition)
+  this)
 
 
-function PathFindingNode:setGeographicMapCellPositionP(geographicMapCellPosition)
-        self.geographicMapCellPosition = geographicMapCellPosition
-end
-
-
-function PathFindingNode:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append(getmetatable(self).className)
-        stringBuffer:append(CommonLabels.getInstance().COLON_SEP)
-        stringBuffer:append(" Path: ")
-        stringBuffer:append(tostring(self.geographicMapCellPosition))
-        local pathFindingNode = self:getParentP()
-        while pathFindingNode ~= nil do
-            stringBuffer:append(tostring(pathFindingNode.geographicMapCellPosition))
-            stringBuffer:append(CommonSeps.getInstance().SPACE)
-            pathFindingNode = pathFindingNode:getParentP()
-        end
-        return tostring(stringBuffer)
-end
-PathFindingNode.__tostring = function(self) return self:toString() end
-
-return PathFindingNode
 

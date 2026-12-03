@@ -1,328 +1,291 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local RTSPlayerGameInput = require("org.allbinary.game.input.RTSPlayerGameInput")
-local DemoLockedWithCostLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.DemoLockedWithCostLayerInterfaceFactoryInterface")
-local GeographicMapCellPositionAreaBase = require("org.allbinary.game.layer.GeographicMapCellPositionAreaBase")
-local RTSGameStrings = require("org.allbinary.game.layer.RTSGameStrings")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local LayerInterfaceFactoryImageItem = require("org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local BuildingSound = require("org.allbinary.media.audio.BuildingSound")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local LockedFeatureNotificationUtil = require("org.allbinary.logic.system.security.licensing.LockedFeatureNotificationUtil")
-local LockedUtil = require("org.allbinary.logic.system.security.licensing.LockedUtil")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local DropCellPositionHistory = require("org.allbinary.media.graphics.geography.map.drop.DropCellPositionHistory")
-local RaceTrackGeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellTypeFactory")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./RTSFormInput.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/RTSGameStrings.rkt" (RTSGameStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/BuildingSound.rkt" (BuildingSound.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil.rkt" (LockedFeatureNotificationUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/licensing/LockedUtil.rkt" (LockedUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEvent.rkt" (GameNotificationEvent.jnew_5)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler.rkt" (GameNotificationEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.rkt" (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/ErrorSound.rkt" (ErrorSound.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.rkt" (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.rkt" (DropCellPositionHistory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./RTSFormInput.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define BuildingRTSFormInput%
+  (class RTSFormInput%
+    (super-new)
+    (inherit/super jm_process_1)
+    (field [f_isUnitProducer #f])
+    (field [f_buildOnPathGameNotificationEvent JR.null])
+    (field [f_spotTakenGameNotificationEvent JR.null])
+    (field [f_selectBuildSpotGameNotificationEvent JR.null])
+    (field [f_roadCollisionGameNotificationEvent JR.null])
+    (field [f_noMoneyGameNotificationEvent JR.null])
+    (field [f_buildingCollisionGameNotificationEvent JR.null])
+    (field [f_structureToCloseCollisionGameNotificationEvent JR.null])
+    (field [f_buildingGameNotificationEvent JR.null])
+    (field [f_mapEdgeGameNotificationEvent JR.null])
+    (field [f_dropCellPositionHistory JR.null])
+    (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
+      (let/ec jreturn
+        (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+        (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (send (get-field f_buildOnPathGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_spotTakenGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_selectBuildSpotGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_roadCollisionGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_noMoneyGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_buildingCollisionGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_structureToCloseCollisionGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_buildingGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+        (send (get-field f_mapEdgeGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0)))))
+    (define/override (jm_processGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _itemIndex)
+    (let ()
+      (let/ec jreturn
+        (super jm_process_1 _layerManager)
+        (send this jm_buildFromMotionInput_4 _rtsPlayerLayerInterface _layerManager _item _itemIndex))))
+    (define/public (jm_isPositionBlocked_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_dropCellPositionHistory this) jm_isCellPositionWithDrop_1 (send this jm_getSelectedGeographicCellPosition_0))))))
+    (define/public (jm_isDemoLocked_1 _item)
+    (let ([_factoryItem JR.null][_layerInterfaceFactoryInterface JR.null])
+      (let/ec jreturn
+        (set! _factoryItem _item)
+        (set! _layerInterfaceFactoryInterface (send _factoryItem jm_getLayerInterfaceFactoryInterface_0))
+        (if (and (send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (send _layerInterfaceFactoryInterface jm_isDemoLocked_0))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_buildFromMotionInput_4 _rtsPlayerLayerInterface _layerManager _item _itemIndex)
+    (let ([_commonStrings JR.null][_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_geographicMapCellPosition JR.null][_geographicMapCellType JR.null][_raceTrackGeographicMapCellTypeFactory JR.null][_positionedLayer JR.null][_cellPoint JR.null][_rtsLayer JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.className (get-field f_logUtil this))
+        (when (JR.null? _layerManager)
+            (begin
+            (raise (JR.newException "RuntimeException"))))
+        (set! _geographicMapCompositeInterface _layerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (when (send this jm_isDemoLocked_1 _item)
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (send (LockedFeatureNotificationUtil.jm_getInstance_0) jm_fireWithColor_1 (send _geographicMapInterface jm_getForegroundBasicColor_0))
+            (jreturn (void))))
+        (set! _geographicMapCellPosition (send this jm_getSelectedGeographicCellPosition_0))
+        (if (not (eq? _geographicMapCellPosition (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+            (begin
+            (if (not (send this jm_isPositionBlocked_0))
+                (begin
+                (set! _geographicMapCellType (send _geographicMapInterface jm_getCellTypeAt_1 _geographicMapCellPosition))
+                (set! _raceTrackGeographicMapCellTypeFactory (send _geographicMapInterface jm_getGeographicMapCellTypeFactory_0))
+                (if (not (send _raceTrackGeographicMapCellTypeFactory jm_isPath_1 _geographicMapCellType))
+                    (begin
+                    (if (eq? (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex) (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+                        (begin
+                        (vector-set! (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex (send this jm_getInstance_3 _layerManager _item _geographicMapCellPosition)))
+                        (begin
+                        (set! _positionedLayer (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex))
+                        (set! _cellPoint (send _geographicMapCellPosition jm_getPoint_0))
+                        (send _positionedLayer jm_setPosition_3 (send _cellPoint jm_getX_0) (send _cellPoint jm_getY_0) (send _cellPoint jm_getZ_0))
+                        (JR.className (get-field f_geographicMapCellPositionAreaBase _positionedLayer))))
+                    (set! _rtsLayer (vector-ref (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex))
+                    (send this jm_attemptBuild_4 _rtsPlayerLayerInterface _layerManager _rtsLayer _itemIndex))
+                    (begin
+                    (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+                    (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                        (begin
+                        (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_buildOnPathGameNotificationEvent this)))))))
+                (begin
+                (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+                (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                    (begin
+                    (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_spotTakenGameNotificationEvent this)))))))
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_selectBuildSpotGameNotificationEvent this)))))))))
+    (define/public (jm_attemptBuild_4 _rtsPlayerLayerInterface _layerManager _layerInterface _itemIndex)
+    (let ([_geographicMapCellPositionArea JR.null][_occupyList JR.null][_geographicMapCellType JR.null][_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null][_raceTrackGeographicMapCellTypeFactory JR.null][_index JR.null][_cost JR.null][_capital JR.null][_stringBuffer JR.null])
+      (let/ec jreturn
+        (JR.className (get-field f_logUtil this))
+        (set! _geographicMapCellPositionArea (get-field f_geographicMapCellPositionAreaBase _layerInterface))
+        (set! _occupyList (send _geographicMapCellPositionArea jm_getOccupyingGeographicMapCellPositionList_0))
+        (when (not (send this jm_isBuildAttemptValid_2 _rtsPlayerLayerInterface _layerInterface))
+            (begin
+            (jreturn #f)))
+        (set! _geographicMapCellType JR.null)
+        (begin
+            (set! _index (JR.i32 (- (send _occupyList jm_size_0) 1)))
+            (let/ec jbreak (let jloop () (when (>= _index 0)
+                (let/ec jcontinue
+            (set! _geographicMapCompositeInterface _layerManager)
+            (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+            (set! _geographicMapCellType (send _geographicMapInterface jm_getCellTypeAt_1 (send _occupyList jm_get_1 _index)))
+            (set! _raceTrackGeographicMapCellTypeFactory (send _geographicMapInterface jm_getGeographicMapCellTypeFactory_0))
+            (when (send _raceTrackGeographicMapCellTypeFactory jm_isPath_1 _geographicMapCellType)
+                (begin
+                (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+                (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                    (begin
+                    (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_roadCollisionGameNotificationEvent this))))
+                (jreturn #f))))
+                (set! _index (JR.i32 (- _index 1))) (jloop)))))
+        (set! _cost (send _layerInterface jm_getCost_0))
+        (set! _capital (send _rtsPlayerLayerInterface jm_getCapital_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "Trying to Build: ")
+        (send _stringBuffer jm_append_1 (send _layerInterface jm_getName_0))
+        (send _stringBuffer jm_append_1 " for: $")
+        (send _stringBuffer jm_appendint_1 _cost)
+        (send _stringBuffer jm_append_1 " with ")
+        (send _stringBuffer jm_appendint_1 (send _capital jm_getTotalMoney_0))
+        (JR.className (get-field f_logUtil this))
+        (if (<= _cost (send _capital jm_getTotalMoney_0))
+            (begin
+            (send _layerInterface jm_construct_1 _rtsPlayerLayerInterface)
+            (vector-set! (get-field f_newUnconstructedRTSLayerInterfaceArray this) _itemIndex (CollidableDestroyableDamageableLayer.jm_getNullInstance_0))
+            (send _capital jm_removeMoney_1 _cost)
+            (send this jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface)
+            (jreturn #t))
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_noMoneyGameNotificationEvent this))))
+            (jreturn #f))))))
+    (define/public (jm_isBuildAttemptValid_2 _rtsPlayerLayerInterface _layerInterface)
+    (let ([_geographicMapCellPositionArea JR.null][_occupyList JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionArea (get-field f_geographicMapCellPositionAreaBase _layerInterface))
+        (set! _occupyList (send _geographicMapCellPositionArea jm_getOccupyingGeographicMapCellPositionList_0))
+        (when (send (get-field f_dropCellPositionHistory this) jm_anyCellPositionWithDrop_1 _occupyList)
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_buildingCollisionGameNotificationEvent this))))
+            (jreturn #f)))
+        (if (and (get-field f_isUnitProducer this) (send (get-field f_dropCellPositionHistory this) jm_anyCellPositionWithDrop_1 (send _geographicMapCellPositionArea jm_getSurroundingGeographicMapCellPositionList_0)))
+            (begin
+            (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+            (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                (begin
+                (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_structureToCloseCollisionGameNotificationEvent this))))
+            (jreturn #f))
+            (begin
+            (when (send this jm_isSurroundingCellsOffMap_1 _layerInterface)
+                (begin
+                (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+                (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                    (begin
+                    (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_mapEdgeGameNotificationEvent this))))
+                (jreturn #f)))))
+        (jreturn #t))))
+    (define/public (jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface)
+    (let ([_geographicMapCellPositionArea JR.null][_occupyList JR.null][_rtsPlayerGameInput JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionArea (get-field f_geographicMapCellPositionAreaBase _layerInterface))
+        (set! _occupyList (send _geographicMapCellPositionArea jm_getOccupyingGeographicMapCellPositionList_0))
+        (send (get-field f_dropCellPositionHistory this) jm_addAll_2 _occupyList _layerInterface)
+        (set! _rtsPlayerGameInput (send _rtsPlayerLayerInterface jm_getPlayerGameInput_0))
+        (send _rtsPlayerGameInput jm_setSelectedRTSLayer_2 _layerInterface (send this jm_getSelectedGeographicCellPosition_0))
+        (send _layerManager jm_append_1 _layerInterface)
+        (send _rtsPlayerLayerInterface jm_add_1 (BuildingSound.jm_getInstance_0))
+        (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+            (begin
+            (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_buildingGameNotificationEvent this)))))))
+    (define/public (jm_isSurroundingCellsOffMap_1 _layerInterface)
+    (let ([_geographicMapCellPositionArea JR.null][_occupyList JR.null][_surroundList JR.null][_occupySize JR.null][_surroundSize JR.null][_stringBuffer JR.null][_isSurroundOffMap JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionArea (get-field f_geographicMapCellPositionAreaBase _layerInterface))
+        (set! _occupyList (send _geographicMapCellPositionArea jm_getOccupyingGeographicMapCellPositionList_0))
+        (set! _surroundList (send _geographicMapCellPositionArea jm_getSurroundingGeographicMapCellPositionList_0))
+        (set! _occupySize (send _occupyList jm_size_0))
+        (set! _surroundSize (send _surroundList jm_size_0))
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "occupySize: ")
+        (send _stringBuffer jm_appendint_1 _occupySize)
+        (send _stringBuffer jm_append_1 " surroundSize: ")
+        (send _stringBuffer jm_appendint_1 _surroundSize)
+        (send _stringBuffer jm_append_1 " surroundList: ")
+        (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _surroundList))
+        (JR.className (get-field f_logUtil this))
+        (set! _isSurroundOffMap #f)
+        (if (and (= _occupySize 1) (not (= _surroundSize 8)))
+            (begin
+            (set! _isSurroundOffMap #t))
+            (when (and (= _occupySize 4) (not (= _surroundSize 12)))
+            (begin
+            (set! _isSurroundOffMap #t))))
+        (if (or (= _occupySize 0) _isSurroundOffMap)
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))))
+(define (BuildingRTSFormInput.jclassValue) BuildingRTSFormInput%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BuildingRTSFormInput = {}
-BuildingRTSFormInput.__index = BuildingRTSFormInput
-BuildingRTSFormInput.className = "BuildingRTSFormInput"
-setmetatable(BuildingRTSFormInput, {__index = RTSFormInput})
-
-function BuildingRTSFormInput:_init_fields()
-    self.isUnitProducer = nil
-    self.buildOnPathGameNotificationEvent = nil
-    self.spotTakenGameNotificationEvent = nil
-    self.selectBuildSpotGameNotificationEvent = nil
-    self.roadCollisionGameNotificationEvent = nil
-    self.noMoneyGameNotificationEvent = nil
-    self.buildingCollisionGameNotificationEvent = nil
-    self.structureToCloseCollisionGameNotificationEvent = nil
-    self.buildingGameNotificationEvent = nil
-    self.mapEdgeGameNotificationEvent = nil
-    self.dropCellPositionHistory = DropCellPositionHistory.getInstance()
-end
-
-
-function BuildingRTSFormInput.new(groupInterface, isUnitProducer)
-    local self = setmetatable(RTSFormInput.new(groupInterface), BuildingRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        self.isUnitProducer = isUnitProducer
-        local smallIntegerSingletonFactory = SmallIntegerSingletonFactory.getInstance()
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.buildOnPathGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILD_ON_PATH, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.spotTakenGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.selectBuildSpotGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().SELECT_BUILD_SPOT, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.roadCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().ROAD_COLLISION, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.buildingCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.structureToCloseCollisionGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().STRUCTURE_TO_CLOSE, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.buildingGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().BUILDING, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-        self.mapEdgeGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().MAP_EDGE, smallIntegerSingletonFactory:getAt(2), basicColorFactory.PINK, BooleanFactory.getInstance().FALSE)
-    return self
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        RTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.buildOnPathGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.spotTakenGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.selectBuildSpotGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.roadCollisionGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.buildingCollisionGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.structureToCloseCollisionGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.buildingGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-        self.mapEdgeGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
-        RTSFormInput.process(self, layerManager)
-        self:buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
-end
-
-
-function BuildingRTSFormInput:isPositionBlocked()
-        return self.dropCellPositionHistory:isCellPositionWithDrop(self:getSelectedGeographicCellPosition())
-end
-
-
-function BuildingRTSFormInput:isDemoLocked(item)
-        local factoryItem = item
-        local layerInterfaceFactoryInterface = factoryItem:getLayerInterfaceFactoryInterface()
-        if LockedUtil.getInstance():isLocked() and layerInterfaceFactoryInterface:isDemoLocked() then
-            return true
-        else
-            return false
-        end
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemIndex)
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF(commonStrings.START, self, "buildFromMotionInput")
-        if layerManager == nil then
-            error(java_exception("RuntimeException"), 0)
-        end
-        local geographicMapCompositeInterface = layerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        if self:isDemoLocked(item) then
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            LockedFeatureNotificationUtil.getInstance():fireWithColor(geographicMapInterface:getForegroundBasicColor())
-            return
-        end
-        local geographicMapCellPosition = self:getSelectedGeographicCellPosition()
-        if geographicMapCellPosition ~= SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION then
-            if not self:isPositionBlocked() then
-                local geographicMapCellType = geographicMapInterface:getCellTypeAt(geographicMapCellPosition)
-                local raceTrackGeographicMapCellTypeFactory = geographicMapInterface:getGeographicMapCellTypeFactory()
-                if not raceTrackGeographicMapCellTypeFactory:isPath(geographicMapCellType) then
-                    if self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] == CollidableDestroyableDamageableLayer.getNullInstance() then
-                        self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = self:getInstance(layerManager, item, geographicMapCellPosition)
-                    else
-                        local rtsLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1]
-                        local cellPoint = geographicMapCellPosition:getPoint()
-                        rtsLayer:setPosition(cellPoint:getX(), cellPoint:getY(), cellPoint:getZ())
-                        rtsLayer.geographicMapCellPositionAreaBase:update(geographicMapInterface)
-                    end
-                    local rtsLayer = self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1]
-                    self:attemptBuild(rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex)
-                else
-                    rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                    if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                        GameNotificationEventHandler.getInstance():fireEvent(self.buildOnPathGameNotificationEvent)
-                    end
-                end
-            else
-                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.spotTakenGameNotificationEvent)
-                end
-            end
-        else
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.selectBuildSpotGameNotificationEvent)
-            end
-        end
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:attemptBuild(rtsPlayerLayerInterface, layerManager, layerInterface, itemIndex)
-        self.logUtil:putF(tostring(StringMaker.new():append("Layer: "):append(StringUtil.getInstance():toString(layerInterface))), self, "attemptBuild")
-        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
-        local occupyList = geographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        if not self:isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface) then
-            return false
-        end
-        local geographicMapCellType = nil
-        for index = occupyList:size() - 1, 0, -1 do
-            local geographicMapCompositeInterface = layerManager
-            local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-            geographicMapCellType = geographicMapInterface:getCellTypeAt(occupyList:get(index))
-            local raceTrackGeographicMapCellTypeFactory = geographicMapInterface:getGeographicMapCellTypeFactory()
-            if raceTrackGeographicMapCellTypeFactory:isPath(geographicMapCellType) then
-                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.roadCollisionGameNotificationEvent)
-                end
-                return false
-            end
-        end
-        local cost = layerInterface:getCost()
-        local capital = rtsPlayerLayerInterface:getCapital()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Trying to Build: ")
-        stringBuffer:append(layerInterface:getName())
-        stringBuffer:append(" for: $")
-        stringBuffer:appendint(cost)
-        stringBuffer:append(" with ")
-        stringBuffer:appendint(java_int(capital:getTotalMoney()))
-        self.logUtil:putF(tostring(stringBuffer), self, "attemptBuild")
-        if cost <= capital:getTotalMoney() then
-            layerInterface:construct(rtsPlayerLayerInterface)
-            self.newUnconstructedRTSLayerInterfaceArray[itemIndex + 1] = CollidableDestroyableDamageableLayer.getNullInstance()
-            capital:removeMoney(cost)
-            self:add(rtsPlayerLayerInterface, layerManager, layerInterface)
-            return true
-        else
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
-            end
-            return false
-        end
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface)
-        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
-        local occupyList = geographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        if self.dropCellPositionHistory:anyCellPositionWithDrop(occupyList) then
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.buildingCollisionGameNotificationEvent)
-            end
-            return false
-        end
-        if self.isUnitProducer and self.dropCellPositionHistory:anyCellPositionWithDrop(geographicMapCellPositionArea:getSurroundingGeographicMapCellPositionList()) then
-            rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-            if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                GameNotificationEventHandler.getInstance():fireEvent(self.structureToCloseCollisionGameNotificationEvent)
-            end
-            return false
-        else
-            if self:isSurroundingCellsOffMap(layerInterface) then
-                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.mapEdgeGameNotificationEvent)
-                end
-                return false
-            end
-        end
-        return true
-end
-
-
--- throws Exception
-function BuildingRTSFormInput:add(rtsPlayerLayerInterface, layerManager, layerInterface)
-        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
-        local occupyList = geographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        self.dropCellPositionHistory:addAll(occupyList, layerInterface)
-        local rtsPlayerGameInput = rtsPlayerLayerInterface:getPlayerGameInput()
-        rtsPlayerGameInput:setSelectedRTSLayer(layerInterface, self:getSelectedGeographicCellPosition())
-        layerManager:append(layerInterface)
-        rtsPlayerLayerInterface:add(BuildingSound.getInstance())
-        if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-            GameNotificationEventHandler.getInstance():fireEvent(self.buildingGameNotificationEvent)
-        end
-end
+(define (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
+  (RTSFormInput.jinit_1 this _groupInterface)
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    (set-field! f_dropCellPositionHistory this (DropCellPositionHistory.jm_getInstance_0))
+    (let ([_smallIntegerSingletonFactory JR.null][_basicColorFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set-field! f_isUnitProducer this _isUnitProducer)
+        (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
+        (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (set-field! f_buildOnPathGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_BUILD_ON_PATH (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_spotTakenGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_SPOT_TAKEN (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_selectBuildSpotGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_SELECT_BUILD_SPOT (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_roadCollisionGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_ROAD_COLLISION (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_buildingCollisionGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_BUILDING_COLLISION (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_structureToCloseCollisionGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_STRUCTURE_TO_CLOSE (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_buildingGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_BUILDING (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+        (set-field! f_mapEdgeGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_MAP_EDGE (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
+(define (BuildingRTSFormInput.jnew_2 _groupInterface _isUnitProducer)
+  (define this (new BuildingRTSFormInput% [jclass "BuildingRTSFormInput"]))
+  (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
+  this)
 
 
-function BuildingRTSFormInput:isSurroundingCellsOffMap(layerInterface)
-        local geographicMapCellPositionArea = layerInterface.geographicMapCellPositionAreaBase
-        local occupyList = geographicMapCellPositionArea:getOccupyingGeographicMapCellPositionList()
-        local surroundList = geographicMapCellPositionArea:getSurroundingGeographicMapCellPositionList()
-        local occupySize = occupyList:size()
-        local surroundSize = surroundList:size()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("occupySize: ")
-        stringBuffer:appendint(occupySize)
-        stringBuffer:append(" surroundSize: ")
-        stringBuffer:appendint(surroundSize)
-        stringBuffer:append(" surroundList: ")
-        stringBuffer:append(StringUtil.getInstance():toString(surroundList))
-        self.logUtil:putF(tostring(stringBuffer), self, "isSurroundingCellsOffMap")
-        local isSurroundOffMap = false
-        if occupySize == 1 and surroundSize ~= 8 then
-            isSurroundOffMap = true
-        elseif occupySize == 4 and surroundSize ~= 12 then
-            isSurroundOffMap = true
-        end
-        if occupySize == 0 or isSurroundOffMap then
-            return true
-        else
-            return false
-        end
-end
-
-return BuildingRTSFormInput
 

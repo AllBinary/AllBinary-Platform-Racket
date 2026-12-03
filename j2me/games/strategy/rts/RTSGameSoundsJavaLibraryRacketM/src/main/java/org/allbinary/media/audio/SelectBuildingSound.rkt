@@ -1,49 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
-local CompositeSound = require("org.allbinary.media.audio.CompositeSound")
-local Sound = require("org.allbinary.media.audio.Sound")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/media/audio/CompositeSound.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/media/audio/CompositeSound.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SelectBuildingSound%
+  (class CompositeSound%
+    (super-new)))
+(define (SelectBuildingSound.jclassValue) SelectBuildingSound%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define SelectBuildingSound.jcell_soundInterface 'jnone)
+(define (SelectBuildingSound.jstatic_soundInterface)
+  (when (eq? SelectBuildingSound.jcell_soundInterface 'jnone) (set! SelectBuildingSound.jcell_soundInterface (SelectBuildingSound.jnew_0)))
+  SelectBuildingSound.jcell_soundInterface)
+(define (SelectBuildingSound.jsetstatic_soundInterface value) (set! SelectBuildingSound.jcell_soundInterface value))
 
-local SelectBuildingSound = {}
-SelectBuildingSound.__index = SelectBuildingSound
-SelectBuildingSound.className = "SelectBuildingSound"
-setmetatable(SelectBuildingSound, {__index = CompositeSound})
+(define (SelectBuildingSound.jinit_0 this)
+  (JR.superInit this 'jsuper_1 "resource:/wav/select_building.wav")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (SelectBuildingSound.jnew_0)
+  (define this (new SelectBuildingSound% [jclass "SelectBuildingSound"]))
+  (SelectBuildingSound.jinit_0 this)
+  this)
+
+(define (SelectBuildingSound.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (SelectBuildingSound.jstatic_soundInterface)))))
 
 
-function SelectBuildingSound.new()
-    local self = setmetatable(CompositeSound.new("resource:/wav/select_building.wav"), SelectBuildingSound)
-        -- super(...) made self above
-    return self
-end
-
-
-function SelectBuildingSound.getInstance()
-        return SelectBuildingSound.soundInterface
-end
-
-SelectBuildingSound.soundInterface = SelectBuildingSound.new()
-
-return SelectBuildingSound
 

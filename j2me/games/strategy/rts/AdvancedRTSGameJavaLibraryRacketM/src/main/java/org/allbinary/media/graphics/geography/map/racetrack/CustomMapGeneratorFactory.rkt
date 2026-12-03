@@ -1,46 +1,42 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local CustomMapGeneratorBaseFactory = require("org.allbinary.media.graphics.geography.map.racetrack.CustomMapGeneratorBaseFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "./CustomMapGeneratorBaseFactory.rkt")
+(lazy-require ["./CustomMapGenerator.rkt" (CustomMapGenerator.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "./CustomMapGeneratorBaseFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CustomMapGeneratorFactory%
+  (class CustomMapGeneratorBaseFactory%
+    (super-new)
+    (define/override (jm_create_1 _raceTrackGeographicMap)
+    (let ()
+      (let/ec jreturn
+        (jreturn (CustomMapGenerator.jnew_1 _raceTrackGeographicMap)))))))
+(define (CustomMapGeneratorFactory.jclassValue) CustomMapGeneratorFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CustomMapGeneratorFactory = {}
-CustomMapGeneratorFactory.__index = CustomMapGeneratorFactory
-CustomMapGeneratorFactory.className = "CustomMapGeneratorFactory"
-setmetatable(CustomMapGeneratorFactory, {__index = CustomMapGeneratorBaseFactory})
-
-function CustomMapGeneratorFactory.new()
-    local self = setmetatable(CustomMapGeneratorBaseFactory.new(), CustomMapGeneratorFactory)
-    return self
-end
+(define (CustomMapGeneratorFactory.jinit_0 this)
+  (CustomMapGeneratorBaseFactory.jinit_0 this)
+  (void))
+(define (CustomMapGeneratorFactory.jnew_0)
+  (define this (new CustomMapGeneratorFactory% [jclass "CustomMapGeneratorFactory"]))
+  (CustomMapGeneratorFactory.jinit_0 this)
+  this)
 
 
--- throws Exception
-function CustomMapGeneratorFactory:create(raceTrackGeographicMap)
-        return CustomMapGenerator.new(raceTrackGeographicMap)
-end
-
-return CustomMapGeneratorFactory
 

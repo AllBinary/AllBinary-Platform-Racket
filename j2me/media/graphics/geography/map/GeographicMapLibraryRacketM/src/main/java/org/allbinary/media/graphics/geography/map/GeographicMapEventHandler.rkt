@@ -1,94 +1,79 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map
 
-local AllBinaryGameLayer = require("org.allbinary.game.layer.AllBinaryGameLayer")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapEventHandler%
+  (class BasicEventHandler%
+    (super-new)
+    (field [f_list JR.null])
+    (define/public (jm_addListener_1 _gameLayer)
+    (let ()
+      (let/ec jreturn
+        (when (not (send (get-field f_list this) jm_contains_1 _gameLayer))
+            (begin
+            (send (get-field f_list this) jm_add_1 _gameLayer))))))
+    (define/override (jm_removeAllListeners_0)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_clear_0)
+        (super jm_removeAllListeners_0))))
+    (define/override (jm_removeListener_1 _eventListenerInterface)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (super jm_removeListener_1 _eventListenerInterface))))
+    (define/public (jm_fireEvent_0)
+    (let ([_gameLayer JR.null][_index JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _index (send (get-field f_list this) jm_size_0))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (JR.className (get-field f_logUtil this)))])
+                (set! _gameLayer (send (get-field f_list this) jm_get_1 _index))
+                (send _gameLayer jm_move_0))) (jloop))))))))))
+(define (GeographicMapEventHandler.jclassValue) GeographicMapEventHandler%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GeographicMapEventHandler.jcell_instance 'jnone)
+(define (GeographicMapEventHandler.jstatic_instance)
+  (when (eq? GeographicMapEventHandler.jcell_instance 'jnone) (set! GeographicMapEventHandler.jcell_instance (GeographicMapEventHandler.jnew_0)))
+  GeographicMapEventHandler.jcell_instance)
+(define (GeographicMapEventHandler.jsetstatic_instance value) (set! GeographicMapEventHandler.jcell_instance value))
 
-local GeographicMapEventHandler = {}
-GeographicMapEventHandler.__index = GeographicMapEventHandler
-GeographicMapEventHandler.className = "GeographicMapEventHandler"
-setmetatable(GeographicMapEventHandler, {__index = BasicEventHandler})
+(define (GeographicMapEventHandler.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (GeographicMapEventHandler.jnew_0)
+  (define this (new GeographicMapEventHandler% [jclass "GeographicMapEventHandler"]))
+  (GeographicMapEventHandler.jinit_0 this)
+  this)
 
-function GeographicMapEventHandler:_init_fields()
-    self.list = BasicArrayListD.new()
-end
-
-
-function GeographicMapEventHandler.getInstance()
-        return GeographicMapEventHandler.instance
-end
-
-
-function GeographicMapEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), GeographicMapEventHandler)
-    self:_init_fields()
-    return self
-end
+(define (GeographicMapEventHandler.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GeographicMapEventHandler.jstatic_instance)))))
 
 
-function GeographicMapEventHandler:addListener(gameLayer)
-        if not self.list:contains(gameLayer) then
-            self.list:add(gameLayer)
-        end
-end
-
-
-function GeographicMapEventHandler:removeAllListeners()
-        self.list:clear()
-        BasicEventHandler.removeAllListeners(self)
-end
-
-
-function GeographicMapEventHandler:removeListener(eventListenerInterface)
-        self.list:remove(eventListenerInterface)
-        BasicEventHandler.removeListener(self, eventListenerInterface)
-end
-
-
-function GeographicMapEventHandler:fireEvent()
-        do
-            local index = self.list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local try_ok, try_error = pcall(function()
-                local gameLayer = self.list:get(index)
-                gameLayer:move()
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-            end
-        end
-end
-
-GeographicMapEventHandler.instance = GeographicMapEventHandler.new()
-
-return GeographicMapEventHandler
 

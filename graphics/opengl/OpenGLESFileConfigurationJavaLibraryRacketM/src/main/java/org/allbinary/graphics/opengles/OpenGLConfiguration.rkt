@@ -1,355 +1,327 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.graphics.opengles
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.graphics.opengles
 
--- local Closeable = require("java.io.Closeable")
--- local DataInputStream = require("java.io.DataInputStream")
--- local InputStream = require("java.io.InputStream")
--- local OutputStream = require("java.io.OutputStream")
-local TsUtil = require("org.allbinary.TsUtil")
-local AbDataOutputStream = require("org.allbinary.logic.io.AbDataOutputStream")
-local FileStreamFactory = require("org.allbinary.logic.io.FileStreamFactory")
-local StreamUtil = require("org.allbinary.logic.io.StreamUtil")
-local FileFactory = require("org.allbinary.logic.io.file.FileFactory")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PreLogUtil = require("org.allbinary.logic.communication.log.PreLogUtil")
-local ChangedGameFeatureListener = require("org.allbinary.game.configuration.event.ChangedGameFeatureListener")
-local Feature = require("org.allbinary.game.configuration.feature.Feature")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local MainFeatureFactory = require("org.allbinary.game.configuration.feature.MainFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
-local NullCloseable = require("org.allbinary.logic.io.NullCloseable")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/io/Closeable.rkt"
+  "../../../../java/io/DataInputStream.rkt"
+  "../../../../java/io/InputStream.rkt"
+  "../../../../java/io/OutputStream.rkt")
+(lazy-require ["../../../../org/allbinary/TsUtil.rkt" (TsUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/AbDataOutputStream.rkt" (AbDataOutputStream.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/io/FileStreamFactory.rkt" (FileStreamFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/StreamUtil.rkt" (StreamUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/file/FileFactory.rkt" (FileFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/PreLogUtil.rkt" (PreLogUtil.jm_put_3)])
+(lazy-require ["../../../../org/allbinary/game/configuration/event/ChangedGameFeatureListener.rkt" (ChangedGameFeatureListener.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/MainFeatureFactory.rkt" (MainFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/io/NullCloseable.rkt" (NullCloseable.jstatic_NULL_CLOSEABLE)])
+(lazy-require ["./OpenGLFeatureFactory.rkt" (OpenGLFeatureFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define OpenGLConfiguration%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_FILE JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_tsUtil JR.null])
+    (field [f_opengl #f])
+    (field [f_type JR.null])
+    (field [f_imageColor JR.null])
+    (field [f_color JR.null])
+    (field [f_versionSelector JR.null])
+    (define/public (jm_read_0)
+    (let ([_openGLFeatureFactory JR.null][_fileInputStreamFactory JR.null][_fileInputStream JR.null][_dataInputStream JR.null][_openGLValue JR.null][_version JR.null][_type JR.null][_imageColor JR.null][_color JR.null])
+      (let/ec jreturn
+        (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
+        (set! _fileInputStreamFactory (FileStreamFactory.jm_getInstance_0))
+        (set! _fileInputStream (send _fileInputStreamFactory jm_getFileInputStreamInstance_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_FILE this)))
+        (set! _dataInputStream (DataInputStream.jnew_1 _fileInputStream))
+        (set! _openGLValue (send _dataInputStream jm_readInt_0))
+        (if (= _openGLValue 0)
+            (begin
+            (send this jm_setOpenGL_1 #f))
+            (if (= _openGLValue 1)
+            (begin
+            (send this jm_setOpenGL_1 #t))
+            (begin
+            (raise (JR.newException "Exception" "Invalid OpenGL Setting")))))
+        (set! _version (send _dataInputStream jm_readUTF_0))
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (JR.className (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setVersionSelector_1 (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (JR.className (get-field f_OPENGL_MINIMUM _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setVersionSelector_1 (get-field f_OPENGL_MINIMUM _openGLFeatureFactory)))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "OpenGLConfiguration: Error reading version selector: " _version))))))
+        (set! _type (send _dataInputStream jm_readUTF_0))
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (JR.className (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setType_1 (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (JR.className (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setType_1 (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory)))
+            (begin
+            (raise (JR.newException "Exception" "OpenGLConfiguration: Error reading image color")))))
+        (set! _imageColor (send _dataInputStream jm_readUTF_0))
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "OpenGLConfiguration: Error reading image color: " _imageColor)))))))
+        (set! _color (send _dataInputStream jm_readUTF_0))
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory)))
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory))) 0)
+            (begin
+            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory)))
+            (begin
+            (raise (JR.newException "Exception" (JR.concat "OpenGLConfiguration: Error reading color: " _color)))))))
+        (PreLogUtil.jm_put_3 (JR.concat "Read Configuration: " (send this jm_toString_0)) this "read"))))
+    (define/public (jm_write_0)
+    (let ([_closeable JR.null][_fileInputStreamFactory JR.null][_fileOutputStream JR.null][_dataOutputStream JR.null])
+      (let/ec jreturn
+        (set! _closeable (NullCloseable.jstatic_NULL_CLOSEABLE))
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (raise _e))])
+            (PreLogUtil.jm_put_3 (JR.concat "Write Configuration: " (send this jm_toString_0)) this "write")
+            (set! _fileInputStreamFactory (FileStreamFactory.jm_getInstance_0))
+            (set! _fileOutputStream (send _fileInputStreamFactory jm_getFileOutputStreamInstance_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_FILE this)))
+            (set! _dataOutputStream (AbDataOutputStream.jnew_1 _fileOutputStream))
+            (set! _closeable _dataOutputStream)
+            (if (send this jm_isOpenGL_0)
+                (begin
+                (send _dataOutputStream jm_writeInt_1 1))
+                (begin
+                (send _dataOutputStream jm_writeInt_1 0)))
+            (send _dataOutputStream jm_writeUTF_1 (send (send this jm_getVersionSelector_0) jm_getName_0))
+            (send _dataOutputStream jm_writeUTF_1 (send (send this jm_getType_0) jm_getName_0))
+            (send _dataOutputStream jm_writeUTF_1 (send (send this jm_getImageColor_0) jm_getName_0))
+            (send _dataOutputStream jm_writeUTF_1 (send (send this jm_getColor_0) jm_getName_0))
+            (send _dataOutputStream jm_flush_0)))
+            (lambda ()
+            (send (StreamUtil.jm_getInstance_0) jm_close_1 _closeable))))))
+    (define/public (jm_init_0)
+    (let ([_features JR.null][_openGLFeatureFactory JR.null])
+      (let/ec jreturn
+        (set! _features (Features.jm_getInstance_0))
+        (if (send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (get-field f_STATIC (MainFeatureFactory.jm_getInstance_0)))
+            (begin
+            (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
+            (if (send this jm_isOpenGL_0)
+                (begin
+                (if (or (or (send _features jm_isFeature_1 (get-field f_OPENGL_2D _openGLFeatureFactory)) (send _features jm_isFeature_1 (get-field f_OPENGL_3D _openGLFeatureFactory))) (send _features jm_isFeature_1 (get-field f_OPENGL_2D_AND_3D _openGLFeatureFactory)))
+                    (begin
+                    (when (not (send _features jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
+                        (begin
+                        (send (get-field f_logUtil this) jm_putF_3 "Turning on OpenGL as Default" this (get-field f_INIT (get-field f_commonStrings this)))
+                        (send _features jm_addDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
+                        (send (get-field f_logUtil this) jm_putF_3 (JR.concat "Using OpenGL Type Feature: " (JR.str (send this jm_getType_0))) this (get-field f_INIT (get-field f_commonStrings this)))
+                        (send _features jm_addDefault_1 (send this jm_getType_0))
+                        (send (get-field f_logUtil this) jm_putF_3 (JR.concat "Using OpenGL ImageColor Feature: " (JR.str (send this jm_getImageColor_0))) this (get-field f_INIT (get-field f_commonStrings this)))
+                        (send _features jm_addDefault_1 (send this jm_getImageColor_0))
+                        (send (get-field f_logUtil this) jm_putF_3 (JR.concat "Using OpenGL Color Feature: " (JR.str (send this jm_getColor_0))) this (get-field f_INIT (get-field f_commonStrings this)))
+                        (send _features jm_addDefault_1 (send this jm_getColor_0))
+                        (send (get-field f_logUtil this) jm_putF_3 (JR.concat "Using OpenGL Version Selector Feature: " (JR.str (send this jm_getVersionSelector_0))) this (get-field f_INIT (get-field f_commonStrings this)))
+                        (send _features jm_addDefault_1 (send this jm_getVersionSelector_0)))))
+                    (begin
+                    (send (get-field f_logUtil this) jm_putF_3 "OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)" this (get-field f_INIT (get-field f_commonStrings this))))))
+                (begin
+                (send (get-field f_logUtil this) jm_putF_3 "OpenGL is Off" this (get-field f_INIT (get-field f_commonStrings this))))))
+            (begin
+            (when (and (send this jm_isOpenGL_0) (not (send _features jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))))
+                (begin
+                (PreLogUtil.jm_put_3 "OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)" this (get-field f_INIT (get-field f_commonStrings this)))))))
+        (PreLogUtil.jm_put_3 (send this jm_toString_0) this (get-field f_INIT (get-field f_commonStrings this))))))
+    (define/public (jm_update_2 _gameFeature _colorLocked)
+    (let ([_features JR.null][_openGLFeatureFactory JR.null][_modified JR.null])
+      (let/ec jreturn
+        (set! _features (Features.jm_getInstance_0))
+        (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
+        (set! _modified #f)
+        (when (eq? _gameFeature (get-field f_OPENGL _openGLFeatureFactory))
+            (begin
+            (if (send _features jm_isFeature_1 _gameFeature)
+                (begin
+                (when (not (send this jm_isOpenGL_0))
+                    (begin
+                    (send this jm_setOpenGL_1 #t)
+                    (set! _modified #t))))
+                (begin
+                (when (send this jm_isOpenGL_0)
+                    (begin
+                    (send this jm_setOpenGL_1 #f)
+                    (set! _modified #t)))))))
+        (when (or (eq? _gameFeature (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory)) (eq? _gameFeature (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory)))
+            (begin
+            (when (send _features jm_isFeature_1 _gameFeature)
+                (begin
+                (when (not (eq? _gameFeature (send this jm_getType_0)))
+                    (begin
+                    (send this jm_setType_1 _gameFeature)
+                    (set! _modified #t)))))))
+        (when (or (or (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)) (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_565 _openGLFeatureFactory))) (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_8888 _openGLFeatureFactory)))
+            (begin
+            (when (send _features jm_isFeature_1 _gameFeature)
+                (begin
+                (when (not (eq? (send this jm_getImageColor_0) _gameFeature))
+                    (begin
+                    (send this jm_setImageColor_1 _gameFeature)
+                    (when _colorLocked
+                        (begin
+                        (if (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))
+                            (begin
+                            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory)))
+                            (if (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_565 _openGLFeatureFactory))
+                            (begin
+                            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory)))
+                            (when (eq? _gameFeature (get-field f_IMAGE_COLOR_DEPTH_8888 _openGLFeatureFactory))
+                            (begin
+                            (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory))))))))
+                    (set! _modified #t)))))))
+        (when (or (or (eq? _gameFeature (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory)) (eq? _gameFeature (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory))) (eq? _gameFeature (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory)))
+            (begin
+            (when (send _features jm_isFeature_1 _gameFeature)
+                (begin
+                (when (not (eq? (send this jm_getColor_0) _gameFeature))
+                    (begin
+                    (send this jm_setColor_1 _gameFeature)
+                    (set! _modified #t)))))))
+        (when (or (eq? _gameFeature (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory)) (eq? _gameFeature (get-field f_OPENGL_MINIMUM _openGLFeatureFactory)))
+            (begin
+            (when (send _features jm_isFeature_1 _gameFeature)
+                (begin
+                (send this jm_setVersionSelector_1 _gameFeature)))
+            (set! _modified #t)))
+        (when _modified
+            (begin
+            (send this jm_write_0))))))
+    (define/public (jm_setOpenGL_1 _opengl)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_opengl this _opengl))))
+    (define/public (jm_isOpenGL_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_opengl this)))))
+    (define/public (jm_setImageColor_1 _imageColor)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_imageColor this _imageColor))))
+    (define/public (jm_getImageColor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_imageColor this)))))
+    (define/public (jm_setColor_1 _color)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_color this _color))))
+    (define/public (jm_getColor_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_color this)))))
+    (define/public (jm_setVersionSelector_1 _versionSelector)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_versionSelector this _versionSelector))))
+    (define/public (jm_getVersionSelector_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_versionSelector this)))))
+    (define/public (jm_setType_1 _type)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_type this _type))))
+    (define/public (jm_getType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_type this)))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null][_stringUtil JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (set! _stringUtil (StringUtil.jm_getInstance_0))
+        (send _stringBuffer jm_append_1 " isOpenGL: ")
+        (send _stringBuffer jm_appendboolean_1 (send this jm_isOpenGL_0))
+        (send _stringBuffer jm_append_1 " VersionSelector: ")
+        (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (send this jm_getVersionSelector_0)))
+        (send _stringBuffer jm_append_1 " Type: ")
+        (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (send this jm_getType_0)))
+        (send _stringBuffer jm_append_1 " Image Color: ")
+        (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (send this jm_getImageColor_0)))
+        (send _stringBuffer jm_append_1 " Color: ")
+        (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (send this jm_getColor_0)))
+        (jreturn (send _stringBuffer jm_toString_0)))))))
+(define (OpenGLConfiguration.jclassValue) OpenGLConfiguration%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLConfiguration.jcell_instance 'jnone)
+(define (OpenGLConfiguration.jstatic_instance)
+  (when (eq? OpenGLConfiguration.jcell_instance 'jnone) (set! OpenGLConfiguration.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  OpenGLConfiguration.jcell_instance)
+(define (OpenGLConfiguration.jsetstatic_instance value) (set! OpenGLConfiguration.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (OpenGLConfiguration.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_FILE this "OpenGLConfiguration.dat")
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_opengl this #f)
+    (set-field! f_type this (get-field f_OPENGL_AS_GAME_THREAD (OpenGLFeatureFactory.jm_getInstance_0)))
+    (set-field! f_imageColor this (get-field f_IMAGE_COLOR_DEPTH_4444 (OpenGLFeatureFactory.jm_getInstance_0)))
+    (set-field! f_color this (get-field f_IMAGE_COLOR_DEPTH_4444 (OpenGLFeatureFactory.jm_getInstance_0)))
+    (set-field! f_versionSelector this (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
+    (let ()
+      (let/ec jreturn
+        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
+            (if (send (FileFactory.jm_getInstance_0) jm_isFile_1 (get-field f_FILE this))
+                (begin
+                (send this jm_read_0))
+                (begin
+                (send this jm_write_0)))))))
+(define (OpenGLConfiguration.jnew_0)
+  (define this (new OpenGLConfiguration% [jclass "OpenGLConfiguration"]))
+  (OpenGLConfiguration.jinit_0 this)
+  this)
 
-local OpenGLConfiguration = {}
-OpenGLConfiguration.__index = OpenGLConfiguration
-OpenGLConfiguration.className = "OpenGLConfiguration"
-
-function OpenGLConfiguration:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.FILE = "OpenGLConfiguration.dat"
-    self.commonStrings = CommonStrings.getInstance()
-    self.tsUtil = TsUtil.getInstance()
-    self.opengl = false
-    self.type = OpenGLFeatureFactory.getInstance().OPENGL_AS_GAME_THREAD
-    self.imageColor = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-    self.color = OpenGLFeatureFactory.getInstance().IMAGE_COLOR_DEPTH_4444
-    self.versionSelector = OpenGLFeatureFactory.getInstance().OPENGL_AUTO_SELECT
-end
-
-
-function OpenGLConfiguration.getInstance()
-        if OpenGLConfiguration.instance == NullUtil.getInstance().NULL_OBJECT then
-            OpenGLConfiguration.instance = OpenGLConfiguration.new()
-        end
-        return OpenGLConfiguration.instance
-end
-
-
-function OpenGLConfiguration.new()
-    local self = setmetatable({}, OpenGLConfiguration)
-    self:_init_fields()
-        local try_ok, try_error = pcall(function()
-            if FileFactory.getInstance():isFile(self.FILE) then
-                self:read()
-            else
-                self:write()
-            end
-        end)
-        if not try_ok then
-            local e = try_error
-            self.logUtil:put(self.commonStrings.EXCEPTION, self, self.commonStrings.CONSTRUCTOR, e)
-        end
-    return self
-end
-
-
--- throws Exception
-function OpenGLConfiguration:read()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        local fileInputStreamFactory = FileStreamFactory.getInstance()
-        local fileInputStream = fileInputStreamFactory:getFileInputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-        local dataInputStream = DataInputStream.new(fileInputStream)
-        local openGLValue = dataInputStream:readInt()
-        if openGLValue == 0 then
-            self:setOpenGL(false)
-        elseif openGLValue == 1 then
-            self:setOpenGL(true)
-        else
-            error(java_exception("Exception", "Invalid OpenGL Setting"), 0)
-        end
-        local version = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(version, openGLFeatureFactory.OPENGL_AUTO_SELECT:getName()) == 0 then
-            self:setVersionSelector(openGLFeatureFactory.OPENGL_AUTO_SELECT)
-        elseif self.tsUtil:compareTo(version, openGLFeatureFactory.OPENGL_MINIMUM:getName()) == 0 then
-            self:setVersionSelector(openGLFeatureFactory.OPENGL_MINIMUM)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading version selector: " .. version), 0)
-        end
-        local type = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(type, openGLFeatureFactory.OPENGL_AS_GAME_THREAD:getName()) == 0 then
-            self:setType(openGLFeatureFactory.OPENGL_AS_GAME_THREAD)
-        elseif self.tsUtil:compareTo(type, openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS:getName()) == 0 then
-            self:setType(openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading image color"), 0)
-        end
-        local imageColor = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(imageColor, openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setImageColor(openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading image color: " .. tostring(imageColor)), 0)
-        end
-        local color = dataInputStream:readUTF()
-        if self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-        elseif self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_565:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-        elseif self.tsUtil:compareTo(color, openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888:getName()) == 0 then
-            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
-        else
-            error(java_exception("Exception", "OpenGLConfiguration: Error reading color: " .. tostring(color)), 0)
-        end
-        PreLogUtil.put("Read Configuration: " .. tostring(self), self, "read")
-end
-
-
--- throws Exception
-function OpenGLConfiguration:write()
-        local closeable = NullCloseable.NULL_CLOSEABLE
-        local try_ok, try_error = pcall(function()
-            PreLogUtil.put("Write Configuration: " .. tostring(self), self, "write")
-            local fileInputStreamFactory = FileStreamFactory.getInstance()
-            local fileOutputStream = fileInputStreamFactory:getFileOutputStreamInstance(StringUtil.getInstance().EMPTY_STRING, self.FILE)
-            local dataOutputStream = AbDataOutputStream.new(fileOutputStream)
-            closeable = dataOutputStream
-            if self:isOpenGL() then
-                dataOutputStream:writeInt(1)
-            else
-                dataOutputStream:writeInt(0)
-            end
-            dataOutputStream:writeUTF(self:getVersionSelector():getName())
-            dataOutputStream:writeUTF(self:getType():getName())
-            dataOutputStream:writeUTF(self:getImageColor():getName())
-            dataOutputStream:writeUTF(self:getColor():getName())
-            dataOutputStream:flush()
-        end)
-        if not try_ok then
-            local e = try_error
-            error(e, 0)
-        end
-        do -- finally
-            StreamUtil.getInstance():close(closeable)
-        end
-end
-
-
--- throws Exception
-function OpenGLConfiguration:init()
-        local features = Features.getInstance()
-        if ChangedGameFeatureListener.getInstance():isChangedFeature(MainFeatureFactory.getInstance().STATIC) then
-            local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-            if self:isOpenGL() then
-                if features:isFeature(openGLFeatureFactory.OPENGL_2D) or features:isFeature(openGLFeatureFactory.OPENGL_3D) or features:isFeature(openGLFeatureFactory.OPENGL_2D_AND_3D) then
-                    if not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-                        self.logUtil:putF("Turning on OpenGL as Default", self, self.commonStrings.INIT)
-                        features:addDefault(OpenGLFeatureFactory.getInstance().OPENGL)
-                        self.logUtil:putF("Using OpenGL Type Feature: " .. tostring(self:getType()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getType())
-                        self.logUtil:putF("Using OpenGL ImageColor Feature: " .. tostring(self:getImageColor()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getImageColor())
-                        self.logUtil:putF("Using OpenGL Color Feature: " .. tostring(self:getColor()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getColor())
-                        self.logUtil:putF("Using OpenGL Version Selector Feature: " .. tostring(self:getVersionSelector()), self, self.commonStrings.INIT)
-                        features:addDefault(self:getVersionSelector())
-                    end
-                else
-                    self.logUtil:putF("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)", self, self.commonStrings.INIT)
-                end
-            else
-                self.logUtil:putF("OpenGL is Off", self, self.commonStrings.INIT)
-            end
-        else
-            if self:isOpenGL() and not features:isDefault(OpenGLFeatureFactory.getInstance().OPENGL) then
-                PreLogUtil.put("OpenGL is set but not Enabled since statics where not cleared (Reboot or Complete exit is Required)", self, self.commonStrings.INIT)
-            end
-        end
-        PreLogUtil.put(tostring(self), self, self.commonStrings.INIT)
-end
-
-
--- throws Exception
-function OpenGLConfiguration:update(gameFeature, colorLocked)
-        local features = Features.getInstance()
-        local openGLFeatureFactory = OpenGLFeatureFactory.getInstance()
-        local modified = false
-        if gameFeature == openGLFeatureFactory.OPENGL then
-            if features:isFeature(gameFeature) then
-                if not self:isOpenGL() then
-                    self:setOpenGL(true)
-                    modified = true
-                end
-            else
-                if self:isOpenGL() then
-                    self:setOpenGL(false)
-                    modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS or gameFeature == openGLFeatureFactory.OPENGL_AS_GAME_THREAD then
-            if features:isFeature(gameFeature) then
-                if gameFeature ~= self:getType() then
-                    self:setType(gameFeature)
-                    modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888 then
-            if features:isFeature(gameFeature) then
-                if self:getImageColor() ~= gameFeature then
-                    self:setImageColor(gameFeature)
-                    if colorLocked then
-                        if gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_4444 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444)
-                        elseif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_565 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_565)
-                        elseif gameFeature == openGLFeatureFactory.IMAGE_COLOR_DEPTH_8888 then
-                            self:setColor(openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888)
-                        end
-                    end
-                    modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_4444 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_565 or gameFeature == openGLFeatureFactory.OPENGL_COLOR_DEPTH_8888 then
-            if features:isFeature(gameFeature) then
-                if self:getColor() ~= gameFeature then
-                    self:setColor(gameFeature)
-                    modified = true
-                end
-            end
-        end
-        if gameFeature == openGLFeatureFactory.OPENGL_AUTO_SELECT or gameFeature == openGLFeatureFactory.OPENGL_MINIMUM then
-            if features:isFeature(gameFeature) then
-                self:setVersionSelector(gameFeature)
-            end
-            modified = true
-        end
-        if modified then
-            self:write()
-        end
-end
-
-
-function OpenGLConfiguration:setOpenGL(opengl)
-        self.opengl = opengl
-end
-
-
-function OpenGLConfiguration:isOpenGL()
-        return self.opengl
-end
-
-
-function OpenGLConfiguration:setImageColor(imageColor)
-        self.imageColor = imageColor
-end
-
-
-function OpenGLConfiguration:getImageColor()
-        return self.imageColor
-end
-
-
-function OpenGLConfiguration:setColor(color)
-        self.color = color
-end
-
-
-function OpenGLConfiguration:getColor()
-        return self.color
-end
-
-
-function OpenGLConfiguration:setVersionSelector(versionSelector)
-        self.versionSelector = versionSelector
-end
-
-
-function OpenGLConfiguration:getVersionSelector()
-        return self.versionSelector
-end
-
-
-function OpenGLConfiguration:setType(type)
-        self.type = type
-end
+(define (OpenGLConfiguration.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (OpenGLConfiguration.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! OpenGLConfiguration.jcell_instance (OpenGLConfiguration.jnew_0))))
+        (jreturn (OpenGLConfiguration.jstatic_instance)))))
 
 
-function OpenGLConfiguration:getType()
-        return self.type
-end
-
-
-function OpenGLConfiguration:toString()
-        local stringBuffer = StringMaker.new()
-        local stringUtil = StringUtil.getInstance()
-        stringBuffer:append(" isOpenGL: ")
-        stringBuffer:appendboolean(self:isOpenGL())
-        stringBuffer:append(" VersionSelector: ")
-        stringBuffer:append(stringUtil:toString(self:getVersionSelector()))
-        stringBuffer:append(" Type: ")
-        stringBuffer:append(stringUtil:toString(self:getType()))
-        stringBuffer:append(" Image Color: ")
-        stringBuffer:append(stringUtil:toString(self:getImageColor()))
-        stringBuffer:append(" Color: ")
-        stringBuffer:append(stringUtil:toString(self:getColor()))
-        return tostring(stringBuffer)
-end
-OpenGLConfiguration.__tostring = function(self) return self:toString() end
-
-OpenGLConfiguration.instance = NullUtil.getInstance().NULL_OBJECT
-
-return OpenGLConfiguration
 

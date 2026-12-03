@@ -1,79 +1,75 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.unit
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local GameGraphicsResourceUtil = require("org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
-local AndroidUtil = require("org.allbinary.AndroidUtil")
-local GraphicsFeatureFactory = require("org.allbinary.game.configuration.feature.GraphicsFeatureFactory")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/resources/GameGraphicsResourceUtil.rkt" (GameGraphicsResourceUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/AndroidUtil.rkt" (AndroidUtil.jm_isAndroid_0)])
+(lazy-require ["../../../../../org/allbinary/game/configuration/feature/GraphicsFeatureFactory.rkt" (GraphicsFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/resources/BasicGameResources.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Unit3DecalGameResources%
+  (class BasicGameResources%
+    (super-new)
+    (define/override (jm_append_2 _ROOT _sizeString)
+    (let ()
+      (let/ec jreturn
+        (super jm_append_2 _ROOT _sizeString))))
+    (define/override (jm_getString_0)
+    (let ()
+      (let/ec jreturn
+        (if (AndroidUtil.jm_isAndroid_0)
+            (begin
+            (jreturn (send (GameGraphicsResourceUtil.jm_getInstance_0) jm_getStringForFeature_1 (get-field f_SPRITE_QUARTER_ROTATION_GRAPHICS (GraphicsFeatureFactory.jm_getInstance_0)))))
+            (begin
+            (jreturn (super jm_getString_0)))))))))
+(define (Unit3DecalGameResources.jclassValue) Unit3DecalGameResources%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define Unit3DecalGameResources.jcell_instance 'jnone)
+(define (Unit3DecalGameResources.jstatic_instance)
+  (when (eq? Unit3DecalGameResources.jcell_instance 'jnone) (set! Unit3DecalGameResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  Unit3DecalGameResources.jcell_instance)
+(define (Unit3DecalGameResources.jsetstatic_instance value) (set! Unit3DecalGameResources.jcell_instance value))
 
-local Unit3DecalGameResources = {}
-Unit3DecalGameResources.__index = Unit3DecalGameResources
-Unit3DecalGameResources.className = "Unit3DecalGameResources"
-setmetatable(Unit3DecalGameResources, {__index = BasicGameResources})
+(define (Unit3DecalGameResources.jinit_0 this)
+    (let ([_ROOT JR.null][_SMALL JR.null][_MEDIUM JR.null][_SIZE_FOUR JR.null][_SIZE_FIVE JR.null][_SIZE_SIX JR.null][_SIZE JR.null])
+      (let/ec jreturn
+        (set! _ROOT "/unit_decal")
+        (set! _SMALL "_40_by_40.png")
+        (set! _MEDIUM _SMALL)
+        (set! _SIZE_FOUR _SMALL)
+        (set! _SIZE_FIVE _SMALL)
+        (set! _SIZE_SIX _SMALL)
+        (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
+        (send this jm_init_2 _ROOT _SIZE))))
+(define (Unit3DecalGameResources.jnew_0)
+  (define this (new Unit3DecalGameResources% [jclass "Unit3DecalGameResources"]))
+  (Unit3DecalGameResources.jinit_0 this)
+  this)
 
-
-function Unit3DecalGameResources.getInstance()
-        if Unit3DecalGameResources.instance == NullUtil.getInstance().NULL_OBJECT then
-            Unit3DecalGameResources.instance = Unit3DecalGameResources.new()
-        end
-        return Unit3DecalGameResources.instance
-end
-
-
-function Unit3DecalGameResources.new()
-    local self = setmetatable(BasicGameResources.new(), Unit3DecalGameResources)
-        local ROOT = "/unit_decal"
-        local SMALL = "_40_by_40.png"
-        local MEDIUM = SMALL
-        local SIZE_FOUR = SMALL
-        local SIZE_FIVE = SMALL
-        local SIZE_SIX = SMALL
-        local SIZE = {SMALL, MEDIUM, SIZE_FOUR, SIZE_FIVE, SIZE_SIX}
-        BasicGameResources.init(self, ROOT, SIZE)
-    return self
-end
+(define (Unit3DecalGameResources.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (when (eq? (Unit3DecalGameResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+            (begin
+            (set! Unit3DecalGameResources.jcell_instance (Unit3DecalGameResources.jnew_0))))
+        (jreturn (Unit3DecalGameResources.jstatic_instance)))))
 
 
--- throws Exception
-function Unit3DecalGameResources:append(ROOT, sizeString)
-        BasicGameResources.append(self, ROOT, sizeString)
-end
-
-
--- throws Exception
-function Unit3DecalGameResources:getString()
-        if AndroidUtil.isAndroid() then
-            return GameGraphicsResourceUtil.getInstance():getStringForFeature(GraphicsFeatureFactory.getInstance().SPRITE_QUARTER_ROTATION_GRAPHICS)
-        else
-            return BasicGameResources.getString(self)
-        end
-end
-
-Unit3DecalGameResources.instance = NullUtil.getInstance().NULL_OBJECT
-
-return Unit3DecalGameResources
 

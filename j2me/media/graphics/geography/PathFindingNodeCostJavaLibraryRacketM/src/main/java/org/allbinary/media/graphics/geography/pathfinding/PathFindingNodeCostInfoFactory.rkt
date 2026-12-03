@@ -1,90 +1,68 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2006 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.pathfinding
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2006 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.pathfinding
 
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local PathFindingNodeCostInfoFactoryBase = require("org.allbinary.media.graphics.geography.pathfinding.PathFindingNodeCostInfoFactoryBase")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "./PathFindingNodeCostInfoFactoryBase.rkt")
+(lazy-require ["./PathFindingNodeCostInfo.rkt" (PathFindingNodeCostInfo.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "./PathFindingNodeCostInfoFactoryBase.rkt"))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define PathFindingNodeCostInfoFactory%
+  (class PathFindingNodeCostInfoFactoryBase%
+    (super-new)
+    (field [f_pathFindingNodeCostInfoAdjacencyList JR.null])
+    (define/override (jm_create_5 _geographicMapInterface _goingToGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
+    (let ()
+      (let/ec jreturn
+        (send this jm_getInstance_4 _goingToGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd))))
+    (define/public (jm_getInstance_4 _goingToGeographicMapCellPosition _geographicMapCellPosition _costFromStart _costToEnd)
+    (let ([_pathFindingNodeCostInfo JR.null])
+      (let/ec jreturn
+        (set! _pathFindingNodeCostInfo (send this jm_getInstance_2 _goingToGeographicMapCellPosition _geographicMapCellPosition))
+        (if (JR.null? _pathFindingNodeCostInfo)
+            (begin
+            (set! _pathFindingNodeCostInfo (PathFindingNodeCostInfo.jnew_2 _costFromStart _costToEnd))
+            (send _pathFindingNodeCostInfo jm_setCalculatedTotalCost_0)
+            (vector-set! (vector-ref (get-field f_pathFindingNodeCostInfoAdjacencyList this) (send _geographicMapCellPosition jm_getId_0)) (send _goingToGeographicMapCellPosition jm_getId_0) _pathFindingNodeCostInfo))
+            (begin
+            (send _pathFindingNodeCostInfo jm_setCostFromStart_1 _costFromStart)
+            (send _pathFindingNodeCostInfo jm_setCostToEnd_1 _costToEnd)
+            (send _pathFindingNodeCostInfo jm_setCalculatedTotalCost_0)))
+        (jreturn _pathFindingNodeCostInfo))))
+    (define/public (jm_getInstance_2 _goingToFromGeographicMapCellPosition _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (jreturn (vector-ref (vector-ref (get-field f_pathFindingNodeCostInfoAdjacencyList this) (send _geographicMapCellPosition jm_getId_0)) (send _goingToFromGeographicMapCellPosition jm_getId_0))))))
+    (define/override (jm_getTotalCost_3 _geographicMapInterface _comingFromGeographicMapCellPosition _geographicMapCellPosition)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_totalCostP (send this jm_getInstance_2 _comingFromGeographicMapCellPosition _geographicMapCellPosition))))))))
+(define (PathFindingNodeCostInfoFactory.jclassValue) PathFindingNodeCostInfoFactory%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PathFindingNodeCostInfoFactory = {}
-PathFindingNodeCostInfoFactory.__index = PathFindingNodeCostInfoFactory
-PathFindingNodeCostInfoFactory.className = "PathFindingNodeCostInfoFactory"
-setmetatable(PathFindingNodeCostInfoFactory, {__index = PathFindingNodeCostInfoFactoryBase})
-
-function PathFindingNodeCostInfoFactory:_init_fields()
-    self.pathFindingNodeCostInfoAdjacencyList = nil
-end
-
-
-function PathFindingNodeCostInfoFactory.new(max)
-    local self = setmetatable(PathFindingNodeCostInfoFactoryBase.new(), PathFindingNodeCostInfoFactory)
-    self:_init_fields()
-        self.pathFindingNodeCostInfoAdjacencyList = java_new_array(nil, max, max)
-    return self
-end
-
-
--- throws Exception
-function PathFindingNodeCostInfoFactory:create(geographicMapInterface, goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-        self:getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-end
-
-
--- throws Exception
-function PathFindingNodeCostInfoFactory:getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd)
-        local pathFindingNodeCostInfo = self:getInstance(goingToGeographicMapCellPosition, geographicMapCellPosition)
-        if pathFindingNodeCostInfo == nil then
-            pathFindingNodeCostInfo = PathFindingNodeCostInfo.new(costFromStart, costToEnd)
-            pathFindingNodeCostInfo:setCalculatedTotalCost()
-            self.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition:getId() + 1][goingToGeographicMapCellPosition:getId() + 1] = pathFindingNodeCostInfo
-        else
-            pathFindingNodeCostInfo:setCostFromStart(costFromStart)
-            pathFindingNodeCostInfo:setCostToEnd(costToEnd)
-            pathFindingNodeCostInfo:setCalculatedTotalCost()
-        end
-        return pathFindingNodeCostInfo
-end
+(define (PathFindingNodeCostInfoFactory.jinit_1 this _max)
+  (PathFindingNodeCostInfoFactoryBase.jinit_0 this)
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_pathFindingNodeCostInfoAdjacencyList this (JR.newArray JR.null _max _max)))))
+(define (PathFindingNodeCostInfoFactory.jnew_1 _max)
+  (define this (new PathFindingNodeCostInfoFactory% [jclass "PathFindingNodeCostInfoFactory"]))
+  (PathFindingNodeCostInfoFactory.jinit_1 this _max)
+  this)
 
 
--- Java overloaded method: Lua keeps the last definition
-function PathFindingNodeCostInfoFactory:getInstance(goingToFromGeographicMapCellPosition, geographicMapCellPosition)
-        return self.pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition:getId() + 1][goingToFromGeographicMapCellPosition:getId() + 1]
-end
-
-
-function PathFindingNodeCostInfoFactory:getTotalCost(geographicMapInterface, comingFromGeographicMapCellPosition, geographicMapCellPosition)
-        return self:getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition).totalCostP
-end
-
-return PathFindingNodeCostInfoFactory
 

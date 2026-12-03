@@ -1,111 +1,92 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local RTSGameStrings = require("org.allbinary.game.layer.RTSGameStrings")
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local TechnologyRTSInterfaceImageItem = require("org.allbinary.game.layer.TechnologyRTSInterfaceImageItem")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local TechEventHandler = require("org.allbinary.game.rts.technology.event.TechEventHandler")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local BuildingSound = require("org.allbinary.media.audio.BuildingSound")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local BooleanFactory = require("org.allbinary.logic.java.bool.BooleanFactory")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local GameNotificationEvent = require("org.allbinary.game.layer.hud.event.GameNotificationEvent")
-local GameNotificationEventHandler = require("org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local ErrorSound = require("org.allbinary.media.audio.ErrorSound")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCompositeInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "./RTSFormInput.rkt")
+(lazy-require ["../../../../../org/allbinary/game/layer/RTSGameStrings.rkt" (RTSGameStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/rts/technology/event/TechEventHandler.rkt" (TechEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/BuildingSound.rkt" (BuildingSound.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/java/bool/BooleanFactory.rkt" (BooleanFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEvent.rkt" (GameNotificationEvent.jnew_5)])
+(lazy-require ["../../../../../org/allbinary/game/layer/hud/event/GameNotificationEventHandler.rkt" (GameNotificationEventHandler.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt" (AllBinaryEventObject.jnew_1)])
+(lazy-require ["../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/media/audio/ErrorSound.rkt" (ErrorSound.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./RTSFormInput.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TechRTSFormInput%
+  (class RTSFormInput%
+    (super-new)
+    (inherit/super jm_process_1)
+    (field [f_EVENT JR.null])
+    (field [f_noMoneyGameNotificationEvent JR.null])
+    (define/override (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ([_geographicMapCompositeInterface JR.null][_geographicMapInterface JR.null])
+      (let/ec jreturn
+        (super jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+        (set! _geographicMapCompositeInterface _allBinaryGameLayerManager)
+        (set! _geographicMapInterface (vector-ref (send _geographicMapCompositeInterface jm_getGeographicMapInterface_0) 0))
+        (send (get-field f_noMoneyGameNotificationEvent this) jm_setBasicColorP_1 (send _geographicMapInterface jm_getForegroundBasicColor_0)))))
+    (define/override (jm_processGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _itemIndex)
+    (let ([_commonStrings JR.null][_stringMaker JR.null][_technologyRTSInterfaceImageItem JR.null][_rtsInterface JR.null][_cost JR.null][_capital JR.null])
+      (let/ec jreturn
+        (super jm_process_1 _layerManager)
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (set! _stringMaker (StringMaker.jnew_0))
+        (set! _technologyRTSInterfaceImageItem _item)
+        (set! _rtsInterface (send _technologyRTSInterfaceImageItem jm_getRtsInterface_0))
+        (JR.className (get-field f_logUtil this))
+        (when (send _rtsInterface jm_isUpgradeable_0)
+            (begin
+            (set! _cost (send _rtsInterface jm_getUpgradeCost_0))
+            (set! _capital (send _rtsPlayerLayerInterface jm_getCapital_0))
+            (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+            (JR.className (get-field f_logUtil this))
+            (if (<= _cost (send _capital jm_getTotalMoney_0))
+                (begin
+                (send _rtsPlayerLayerInterface jm_add_1 (BuildingSound.jm_getInstance_0))
+                (send _capital jm_removeMoney_1 _cost)
+                (send _rtsInterface jm_upgrade_0)
+                (send _technologyRTSInterfaceImageItem jm_update_0)
+                (send (TechEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_EVENT this)))
+                (begin
+                (send _rtsPlayerLayerInterface jm_add_1 (ErrorSound.jm_getInstance_0))
+                (when (not (send _rtsPlayerLayerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0))
+                    (begin
+                    (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_noMoneyGameNotificationEvent this)))))))))))))
+(define (TechRTSFormInput.jclassValue) TechRTSFormInput%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TechRTSFormInput = {}
-TechRTSFormInput.__index = TechRTSFormInput
-TechRTSFormInput.className = "TechRTSFormInput"
-setmetatable(TechRTSFormInput, {__index = RTSFormInput})
-
-function TechRTSFormInput:_init_fields()
-    self.EVENT = AllBinaryEventObject.new(self)
-    self.noMoneyGameNotificationEvent = nil
-end
-
-
-function TechRTSFormInput.new(groupInterface)
-    local self = setmetatable(RTSFormInput.new(groupInterface), TechRTSFormInput)
-    self:_init_fields()
-        -- super(...) made self above
-        local basicColorFactory = BasicColorFactory.getInstance()
-        self.noMoneyGameNotificationEvent = GameNotificationEvent.new(self, RTSGameStrings.getInstance().NO_MONEY, SmallIntegerSingletonFactory.getInstance():getAt(2), basicColorFactory.WHITE, BooleanFactory.getInstance().FALSE)
-    return self
-end
+(define (TechRTSFormInput.jinit_1 this _groupInterface)
+  (RTSFormInput.jinit_1 this _groupInterface)
+    (set-field! f_EVENT this (AllBinaryEventObject.jnew_1 this))
+    
+    (let ([_basicColorFactory JR.null])
+      (let/ec jreturn
+        (void)
+        (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
+        (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
+(define (TechRTSFormInput.jnew_1 _groupInterface)
+  (define this (new TechRTSFormInput% [jclass "TechRTSFormInput"]))
+  (TechRTSFormInput.jinit_1 this _groupInterface)
+  this)
 
 
--- throws Exception
-function TechRTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-        RTSFormInput.setAllBinaryGameLayerManager(self, allBinaryGameLayerManager)
-        local geographicMapCompositeInterface = allBinaryGameLayerManager
-        local geographicMapInterface = geographicMapCompositeInterface:getGeographicMapInterface()[1]
-        self.noMoneyGameNotificationEvent:setBasicColorP(geographicMapInterface:getForegroundBasicColor())
-end
-
-
--- throws Exception
-function TechRTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, itemIndex)
-        RTSFormInput.process(self, layerManager)
-        local commonStrings = CommonStrings.getInstance()
-        local stringMaker = StringMaker.new()
-        local technologyRTSInterfaceImageItem = item
-        local rtsInterface = technologyRTSInterfaceImageItem:getRtsInterface()
-        self.logUtil:putF(tostring(stringMaker:append("isUpgradeable: "):appendboolean(rtsInterface:isUpgradeable())), self, commonStrings.PROCESS)
-        if rtsInterface:isUpgradeable() then
-            local cost = rtsInterface:getUpgradeCost()
-            local capital = rtsPlayerLayerInterface:getCapital()
-            stringMaker:delete(0, stringMaker:length())
-            self.logUtil:putF(tostring(stringMaker:appendint(cost):append("<="):appendint(java_int(capital:getTotalMoney()))), self, commonStrings.PROCESS)
-            if cost <= capital:getTotalMoney() then
-                rtsPlayerLayerInterface:add(BuildingSound.getInstance())
-                capital:removeMoney(cost)
-                rtsInterface:upgrade()
-                technologyRTSInterfaceImageItem:update()
-                TechEventHandler.getInstance():fireEvent(self.EVENT)
-            else
-                rtsPlayerLayerInterface:add(ErrorSound.getInstance())
-                if not rtsPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface() then
-                    GameNotificationEventHandler.getInstance():fireEvent(self.noMoneyGameNotificationEvent)
-                end
-            end
-        end
-end
-
-return TechRTSFormInput
 

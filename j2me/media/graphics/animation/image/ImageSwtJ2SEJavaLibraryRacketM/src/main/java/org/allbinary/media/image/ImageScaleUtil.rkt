@@ -1,98 +1,91 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
--- local Image = require("javax.microedition.lcdui.Image")
-local Features = require("org.allbinary.game.configuration.feature.Features")
-local GameFeatureFactory = require("org.allbinary.game.configuration.feature.GameFeatureFactory")
-local ImageCache = require("org.allbinary.image.ImageCache")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/Features.rkt" (Features.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/game/configuration/feature/GameFeatureFactory.rkt" (GameFeatureFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["./ImageCopyUtil.rkt" (ImageCopyUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageScaleUtil%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_commonStrings JR.null])
+    (field [f_imageCopyUtil JR.null])
+    (field [f_gameFeatureFactory JR.null])
+    (field [f_features JR.null])
+    (field [f_NO_COPY JR.null])
+    (define/public (jm_createImage2_7 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send this jm_createImage3_8 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached #t)))))
+    (define/public (jm_createImage3_8 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached _mutable)
+    (let ([_width JR.null][_height JR.null][_scaleX JR.null][_scaleY JR.null][_scaledImage JR.null])
+      (let/ec jreturn
+        (when (not (send (get-field f_features this) jm_isFeature_1 (get-field f_POST_IMAGE_LOADING_MODIFICATION (get-field f_gameFeatureFactory this))))
+            (begin
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_NO_COPY this) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
+            (jreturn _originalImage)))
+        (set! _width (send _originalImage jm_getWidth_0))
+        (set! _height (send _originalImage jm_getHeight_0))
+        (set! _scaleX (/ _scaleNominatorX _scaleDenominatorX))
+        (set! _scaleY (/ _scaleNominatorY _scaleDenominatorY))
+        (set! _scaledImage (send (get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.d2i (* _scaleX (JR.toDouble _width))) (JR.d2i (* _scaleY (JR.toDouble _height))) _mutable))
+        (jreturn _scaledImage))))
+    (define/public (jm_scale2_8 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY)
+    (let ()
+      (let/ec jreturn
+        (send this jm_scale_9 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY #t))))
+    (define/public (jm_scale_9 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY _mutable)
+    (let ([_width JR.null][_height JR.null][_scaledImage JR.null])
+      (let/ec jreturn
+        (set! _width (send _originalImage jm_getWidth_0))
+        (set! _height (send _originalImage jm_getHeight_0))
+        (set! _scaledImage (send (get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.d2i (* _scaleX (JR.toDouble _width))) (JR.d2i (* _scaleY (JR.toDouble _height))) _mutable))
+        (vector-set! _originalImageArray 0 _scaledImage))))))
+(define (ImageScaleUtil.jclassValue) ImageScaleUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ImageScaleUtil.jcell_instance 'jnone)
+(define (ImageScaleUtil.jstatic_instance)
+  (when (eq? ImageScaleUtil.jcell_instance 'jnone) (set! ImageScaleUtil.jcell_instance (ImageScaleUtil.jnew_0)))
+  ImageScaleUtil.jcell_instance)
+(define (ImageScaleUtil.jsetstatic_instance value) (set! ImageScaleUtil.jcell_instance value))
 
-local ImageScaleUtil = {}
-ImageScaleUtil.__index = ImageScaleUtil
-ImageScaleUtil.className = "ImageScaleUtil"
+(define (ImageScaleUtil.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageCopyUtil this (ImageCopyUtil.jm_getInstance_0))
+    (set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_NO_COPY this "SWT should not copy images after initial loading as the alpha is not honored")
+    (let ()
+      (let/ec jreturn (void))))
+(define (ImageScaleUtil.jnew_0)
+  (define this (new ImageScaleUtil% [jclass "ImageScaleUtil"]))
+  (ImageScaleUtil.jinit_0 this)
+  this)
 
-function ImageScaleUtil:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.commonStrings = CommonStrings.getInstance()
-    self.imageCopyUtil = ImageCopyUtil.getInstance()
-    self.gameFeatureFactory = GameFeatureFactory.getInstance()
-    self.features = Features.getInstance()
-    self.NO_COPY = "SWT should not copy images after initial loading as the alpha is not honored"
-end
-
-
-function ImageScaleUtil.getInstance()
-        return ImageScaleUtil.instance
-end
-
-
-function ImageScaleUtil.new()
-    local self = setmetatable({}, ImageScaleUtil)
-    self:_init_fields()
-    return self
-end
+(define (ImageScaleUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageScaleUtil.jstatic_instance)))))
 
 
--- throws Exception
-function ImageScaleUtil:createImage2(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached)
-        return self:createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true)
-end
-
-
--- throws Exception
-function ImageScaleUtil:createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, mutable)
-        if not self.features:isFeature(self.gameFeatureFactory.POST_IMAGE_LOADING_MODIFICATION) then
-            self.logUtil:putF(self.NO_COPY, self, self.commonStrings.CONSTRUCTOR)
-            return originalImage
-        end
-        local width = originalImage:getWidth()
-        local height = originalImage:getHeight()
-        local scaleX = scaleNominatorX / scaleDenominatorX
-        local scaleY = scaleNominatorY / scaleDenominatorY
-        local scaledImage = self.imageCopyUtil:createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
-        return scaledImage
-end
-
-
--- throws Exception
-function ImageScaleUtil:scale2(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY)
-        self:scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, true)
-end
-
-
--- throws Exception
-function ImageScaleUtil:scale(originalImage, originalImageArray, ximageToShowArray, unused, scaleX, scaleY, maxScaleX, maxScaleY, mutable)
-        local width = originalImage:getWidth()
-        local height = originalImage:getHeight()
-        local scaledImage = self.imageCopyUtil:createImageWH(originalImage, java_int((scaleX * (width + 0.0))), java_int((scaleY * (height + 0.0))), mutable)
-        originalImageArray[1] = scaledImage
-end
-
-ImageScaleUtil.instance = ImageScaleUtil.new()
-
-return ImageScaleUtil
 

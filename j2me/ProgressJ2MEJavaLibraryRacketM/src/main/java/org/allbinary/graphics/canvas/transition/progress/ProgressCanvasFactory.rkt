@@ -34,8 +34,11 @@
   ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN)
 (define (ProgressCanvasFactory.jsetstatic_PROGRESS_FORM_SCREEN value) (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN value))
 
+(define (ProgressCanvasFactory.jinit_0 this)
+  (void))
 (define (ProgressCanvasFactory.jnew_0)
   (define this (new ProgressCanvasFactory% [jclass "ProgressCanvasFactory"]))
+  (ProgressCanvasFactory.jinit_0 this)
   this)
 
 (define (ProgressCanvasFactory.jm_getInstance_0)

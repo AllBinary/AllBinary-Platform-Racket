@@ -1,80 +1,70 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define Aggression%
+  (class JObject%
+    (super-new)
+    (field [f_ram JR.null])
+    (field [f_projectile JR.null])
+    (field [f_drops JR.null])
+    (define/public (jm_getRam_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_ram this)))))
+    (define/public (jm_setRam_1 _ram)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_ram this _ram))))
+    (define/public (jm_getProjectile_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_projectile this)))))
+    (define/public (jm_setProjectile_1 _projectile)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_projectile this _projectile))))
+    (define/public (jm_getDrops_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_drops this)))))
+    (define/public (jm_setDrops_1 _drops)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_drops this _drops))))))
+(define (Aggression.jclassValue) Aggression%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local Aggression = {}
-Aggression.__index = Aggression
-Aggression.className = "Aggression"
-
-function Aggression:_init_fields()
-    self.ram = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.projectile = SmallIntegerSingletonFactory.getInstance():getAt(0)
-    self.drops = SmallIntegerSingletonFactory.getInstance():getAt(0)
-end
-
-
-function Aggression.new(ram, projectile, drops)
-    local self = setmetatable({}, Aggression)
-    self:_init_fields()
-        self:setRam(ram)
-        self:setProjectile(projectile)
-        self:setDrops(drops)
-    return self
-end
-
-
-function Aggression:getRam()
-        return self.ram
-end
-
-
-function Aggression:setRam(ram)
-        self.ram = ram
-end
-
-
-function Aggression:getProjectile()
-        return self.projectile
-end
-
-
-function Aggression:setProjectile(projectile)
-        self.projectile = projectile
-end
-
-
-function Aggression:getDrops()
-        return self.drops
-end
+(define (Aggression.jinit_3 this _ram _projectile _drops)
+    (set-field! f_ram this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_projectile this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_drops this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (let ()
+      (let/ec jreturn
+        (send this jm_setRam_1 _ram)
+        (send this jm_setProjectile_1 _projectile)
+        (send this jm_setDrops_1 _drops))))
+(define (Aggression.jnew_3 _ram _projectile _drops)
+  (define this (new Aggression% [jclass "Aggression"]))
+  (Aggression.jinit_3 this _ram _projectile _drops)
+  this)
 
 
-function Aggression:setDrops(drops)
-        self.drops = drops
-end
-
-return Aggression
 

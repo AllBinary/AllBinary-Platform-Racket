@@ -1,67 +1,49 @@
--- Generated Code Do Not Modify
--- package org.platform.opengl
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.platform.opengl
 
--- local GL10 = require("javax.microedition.khronos.opengles.GL10")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define OpenGLGLU%
+  (class JObject%
+    (super-new)
+    (define/public (jm_gluLookAt_10 _gl _eyeX _eyeY _eyeZ _centerX _centerY _centerZ _upX _upY _upZ)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_gluProject_12 _gl _objX _objY _objZ _model _modelOffset _project _projectOffset _view _viewOffset _win _winOffset)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_gluUnProject_12 _gl _winX _winY _winZ _model _modelOffset _project _projectOffset _view _viewOffset _obj _objOffset)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_glFrustumf_7 _gl _lt _rt _btm _top _zNear _zFar)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (OpenGLGLU.jclassValue) OpenGLGLU%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLGLU.jcell_instance 'jnone)
+(define (OpenGLGLU.jstatic_instance)
+  (when (eq? OpenGLGLU.jcell_instance 'jnone) (set! OpenGLGLU.jcell_instance (OpenGLGLU.jnew_0)))
+  OpenGLGLU.jcell_instance)
+(define (OpenGLGLU.jsetstatic_instance value) (set! OpenGLGLU.jcell_instance value))
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define (OpenGLGLU.jinit_0 this)
+  (void))
+(define (OpenGLGLU.jnew_0)
+  (define this (new OpenGLGLU% [jclass "OpenGLGLU"]))
+  (OpenGLGLU.jinit_0 this)
+  this)
 
-local OpenGLGLU = {}
-OpenGLGLU.__index = OpenGLGLU
-OpenGLGLU.className = "OpenGLGLU"
-
-function OpenGLGLU.new()
-    local self = setmetatable({}, OpenGLGLU)
-    return self
-end
-
-
-function OpenGLGLU.getInstance()
-        return OpenGLGLU.instance
-end
-
-
-function OpenGLGLU:gluLookAt(gl, eyeX, eyeY, eyeZ, centerX, centerY, centerZ, upX, upY, upZ)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLGLU:gluProject(gl, objX, objY, objZ, model, modelOffset, project, projectOffset, view, viewOffset, win, winOffset)
-        error(java_exception("RuntimeException"), 0)
-end
+(define (OpenGLGLU.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLGLU.jstatic_instance)))))
 
 
-function OpenGLGLU:gluUnProject(gl, winX, winY, winZ, model, modelOffset, project, projectOffset, view, viewOffset, obj, objOffset)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function OpenGLGLU:glFrustumf(gl, lt, rt, btm, top, zNear, zFar)
-        error(java_exception("RuntimeException"), 0)
-end
-
-OpenGLGLU.instance = OpenGLGLU.new()
-
-return OpenGLGLU
 

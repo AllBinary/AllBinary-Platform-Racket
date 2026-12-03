@@ -1,69 +1,56 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local GameNotificationHudCompositeInterface = require("org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface")
-local BuildMenuCompositeInterface = require("org.allbinary.game.input.BuildMenuCompositeInterface")
-local RTSFormInput = require("org.allbinary.game.input.form.RTSFormInput")
-local Capital = require("org.allbinary.game.layer.capital.Capital")
-local DestroyedEventListenerInterface = require("org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface")
-local PlayerGameInputCompositeInterface = require("org.allbinary.game.input.PlayerGameInputCompositeInterface")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local Sound = require("org.allbinary.media.audio.Sound")
-local PathFindingLayerInterface = require("org.allbinary.game.layer.PathFindingLayerInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface.rkt"
+  "../../../../org/allbinary/game/input/BuildMenuCompositeInterface.rkt"
+  "../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.rkt"
+  "../../../../org/allbinary/game/input/PlayerGameInputCompositeInterface.rkt"
+  "../../../../org/allbinary/game/tick/TickableInterface.rkt"
+  "./PathFindingLayerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/BuildMenuCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/input/PlayerGameInputCompositeInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/game/tick/TickableInterface.rkt"))
+(provide (all-from-out "./PathFindingLayerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RTSPlayerLayerInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getCapital_0)
+      (raise (JR.newException "AbstractMethodError" "getCapital")))
+    (define/public (jm_getRTSFormInput_0)
+      (raise (JR.newException "AbstractMethodError" "getRTSFormInput")))
+    (define/public (jm_add_1 _sound)
+      (raise (JR.newException "AbstractMethodError" "add")))
+    (define/public (jm_getPlayerOwnedRTSLayers_0)
+      (raise (JR.newException "AbstractMethodError" "getPlayerOwnedRTSLayers")))
+    (define/public (jm_implmentsArtificialIntelligenceCompositeInterface_0)
+      (raise (JR.newException "AbstractMethodError" "implmentsArtificialIntelligenceCompositeInterface")))))
+(define (RTSPlayerLayerInterface.jclassValue) RTSPlayerLayerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RTSPlayerLayerInterface = {}
-RTSPlayerLayerInterface.__index = RTSPlayerLayerInterface
-RTSPlayerLayerInterface.className = "RTSPlayerLayerInterface"
-setmetatable(RTSPlayerLayerInterface, {__index = GameNotificationHudCompositeInterface})
-
-
-function RTSPlayerLayerInterface:getCapital()
-    error("abstract method getCapital")
-end
-
-
-function RTSPlayerLayerInterface:getRTSFormInput()
-    error("abstract method getRTSFormInput")
-end
-
-
-function RTSPlayerLayerInterface:add(sound)
-    error("abstract method add")
-end
+(define (RTSPlayerLayerInterface.jinit_0 this)
+  (void))
+(define (RTSPlayerLayerInterface.jnew_0)
+  (define this (new RTSPlayerLayerInterface% [jclass "RTSPlayerLayerInterface"]))
+  (RTSPlayerLayerInterface.jinit_0 this)
+  this)
 
 
-function RTSPlayerLayerInterface:getPlayerOwnedRTSLayers()
-    error("abstract method getPlayerOwnedRTSLayers")
-end
-
-
-function RTSPlayerLayerInterface:implmentsArtificialIntelligenceCompositeInterface()
-    error("abstract method implmentsArtificialIntelligenceCompositeInterface")
-end
-
-return RTSPlayerLayerInterface
 

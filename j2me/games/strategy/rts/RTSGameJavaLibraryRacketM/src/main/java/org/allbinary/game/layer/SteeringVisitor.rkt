@@ -1,52 +1,43 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local Visitor = require("org.allbinary.logic.util.visitor.Visitor")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/logic/util/visitor/Visitor.rkt")
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/visitor/Visitor.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SteeringVisitor%
+  (class Visitor%
+    (super-new)
+    (field [f_list JR.null])
+    (define/public (jm_getList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_list this)))))))
+(define (SteeringVisitor.jclassValue) SteeringVisitor%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SteeringVisitor = {}
-SteeringVisitor.__index = SteeringVisitor
-SteeringVisitor.className = "SteeringVisitor"
-setmetatable(SteeringVisitor, {__index = Visitor})
-
-function SteeringVisitor:_init_fields()
-    self.list = BasicArrayListD.new()
-end
-
-function SteeringVisitor.new()
-    local self = setmetatable(Visitor.new(), SteeringVisitor)
-    self:_init_fields()
-    return self
-end
+(define (SteeringVisitor.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+  (void))
+(define (SteeringVisitor.jnew_0)
+  (define this (new SteeringVisitor% [jclass "SteeringVisitor"]))
+  (SteeringVisitor.jinit_0 this)
+  this)
 
 
-function SteeringVisitor:getList()
-        return self.list
-end
-
-return SteeringVisitor
 

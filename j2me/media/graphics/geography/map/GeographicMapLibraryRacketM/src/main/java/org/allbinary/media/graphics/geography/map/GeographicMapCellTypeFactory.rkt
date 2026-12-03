@@ -1,103 +1,74 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map
 
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define GeographicMapCellTypeFactory%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_geographicMapCellTypeArray JR.null])
+    (define/public (jm_get_1 _type)
+    (let ()
+      (let/ec jreturn
+        (jreturn (vector-ref (get-field f_geographicMapCellTypeArray this) _type)))))
+    (define/public (jm_getGeographicMapCellTypeArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_geographicMapCellTypeArray this)))))
+    (define/public (jm_getStartType_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getEndType_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getEmptyType_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_isPath_1 _cellType)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))))
+(define (GeographicMapCellTypeFactory.jclassValue) GeographicMapCellTypeFactory%)
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define GeographicMapCellTypeFactory.jcell_instance 'jnone)
+(define (GeographicMapCellTypeFactory.jstatic_instance)
+  (when (eq? GeographicMapCellTypeFactory.jcell_instance 'jnone) (set! GeographicMapCellTypeFactory.jcell_instance (GeographicMapCellTypeFactory.jnew_0)))
+  GeographicMapCellTypeFactory.jcell_instance)
+(define (GeographicMapCellTypeFactory.jsetstatic_instance value) (set! GeographicMapCellTypeFactory.jcell_instance value))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define (GeographicMapCellTypeFactory.jinit_0 this)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_geographicMapCellTypeArray this (JR.newArray JR.null 512))
+  (void))
+(define (GeographicMapCellTypeFactory.jnew_0)
+  (define this (new GeographicMapCellTypeFactory% [jclass "GeographicMapCellTypeFactory"]))
+  (GeographicMapCellTypeFactory.jinit_0 this)
+  this)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeographicMapCellTypeFactory = {}
-GeographicMapCellTypeFactory.__index = GeographicMapCellTypeFactory
-GeographicMapCellTypeFactory.className = "GeographicMapCellTypeFactory"
-
-function GeographicMapCellTypeFactory:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.geographicMapCellTypeArray = java_new_array(nil, 512)
-end
-
-function GeographicMapCellTypeFactory.new()
-    local self = setmetatable({}, GeographicMapCellTypeFactory)
-    self:_init_fields()
-    return self
-end
-
-
-function GeographicMapCellTypeFactory.getInstance()
-        return GeographicMapCellTypeFactory.instance
-end
-
-
-function GeographicMapCellTypeFactory:get(type)
-        return self.geographicMapCellTypeArray[type + 1]
-end
+(define (GeographicMapCellTypeFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GeographicMapCellTypeFactory.jstatic_instance)))))
 
 
-function GeographicMapCellTypeFactory:getGeographicMapCellTypeArray()
-        return self.geographicMapCellTypeArray
-end
-
-
-function GeographicMapCellTypeFactory:getStartType()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function GeographicMapCellTypeFactory:getEndType()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function GeographicMapCellTypeFactory:getEmptyType()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function GeographicMapCellTypeFactory:isPath(cellType)
-        error(java_exception("RuntimeException"), 0)
-end
-
-GeographicMapCellTypeFactory.instance = GeographicMapCellTypeFactory.new()
-
-return GeographicMapCellTypeFactory
 

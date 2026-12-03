@@ -1,56 +1,49 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellType.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RaceTrackGeographicMapCellType%
+  (class GeographicMapCellType%
+    (super-new)
+    (field [f_name JR.null])
+    (field [f_travelCost 0])
+    (define/public (jm_getTravelCost_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_travelCost this)))))))
+(define (RaceTrackGeographicMapCellType.jclassValue) RaceTrackGeographicMapCellType%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RaceTrackGeographicMapCellType = {}
-RaceTrackGeographicMapCellType.__index = RaceTrackGeographicMapCellType
-RaceTrackGeographicMapCellType.className = "RaceTrackGeographicMapCellType"
-setmetatable(RaceTrackGeographicMapCellType, {__index = GeographicMapCellType})
-
-function RaceTrackGeographicMapCellType:_init_fields()
-    self.name = nil
-    self.travelCost = nil
-end
-
-
-function RaceTrackGeographicMapCellType.new(name, type, travelCost, reset)
-    local self = setmetatable(GeographicMapCellType.new(type, reset), RaceTrackGeographicMapCellType)
-    self:_init_fields()
-        -- super(...) made self above
-        self.name = name
-        self.travelCost = travelCost
-    return self
-end
+(define (RaceTrackGeographicMapCellType.jinit_4 this _name _type _travelCost _reset)
+  (GeographicMapCellType.jinit_2 this _type _reset)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_name this _name)
+        (set-field! f_travelCost this _travelCost))))
+(define (RaceTrackGeographicMapCellType.jnew_4 _name _type _travelCost _reset)
+  (define this (new RaceTrackGeographicMapCellType% [jclass "RaceTrackGeographicMapCellType"]))
+  (RaceTrackGeographicMapCellType.jinit_4 this _name _type _travelCost _reset)
+  this)
 
 
-function RaceTrackGeographicMapCellType:getTravelCost()
-        return self.travelCost
-end
-
-return RaceTrackGeographicMapCellType
 

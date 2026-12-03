@@ -1,48 +1,45 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.image
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.image
 
-local Color = require("org.eclipse.swt.graphics.Color")
-local RGB = require("org.eclipse.swt.graphics.RGB")
-local BareMain = require("org.microemu.app.BareMain")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define ImageSwtUtil%
+  (class JObject%
+    (super-new)))
+(define (ImageSwtUtil.jclassValue) ImageSwtUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define ImageSwtUtil.jcell_instance 'jnone)
+(define (ImageSwtUtil.jstatic_instance)
+  (when (eq? ImageSwtUtil.jcell_instance 'jnone) (set! ImageSwtUtil.jcell_instance (ImageSwtUtil.jnew_0)))
+  ImageSwtUtil.jcell_instance)
+(define (ImageSwtUtil.jsetstatic_instance value) (set! ImageSwtUtil.jcell_instance value))
 
-local ImageSwtUtil = {}
-ImageSwtUtil.__index = ImageSwtUtil
-ImageSwtUtil.className = "ImageSwtUtil"
+(define (ImageSwtUtil.jinit_0 this)
+  (void))
+(define (ImageSwtUtil.jnew_0)
+  (define this (new ImageSwtUtil% [jclass "ImageSwtUtil"]))
+  (ImageSwtUtil.jinit_0 this)
+  this)
 
-function ImageSwtUtil.new()
-    local self = setmetatable({}, ImageSwtUtil)
-    return self
-end
+(define (ImageSwtUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (ImageSwtUtil.jstatic_instance)))))
 
 
-function ImageSwtUtil.getInstance()
-        return ImageSwtUtil.instance
-end
-
-ImageSwtUtil.instance = ImageSwtUtil.new()
-
-return ImageSwtUtil
 

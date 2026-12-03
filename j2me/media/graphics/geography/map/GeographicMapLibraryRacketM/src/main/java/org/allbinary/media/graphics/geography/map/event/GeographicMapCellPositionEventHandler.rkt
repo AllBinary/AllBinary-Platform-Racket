@@ -1,137 +1,110 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.event
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.event
 
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local MiniMapLayer = require("org.allbinary.game.layer.geographic.map.MiniMapLayer")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local EventStrings = require("org.allbinary.logic.util.event.EventStrings")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
+(lazy-require ["../../../../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/util/event/EventStrings.rkt" (EventStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeographicMapCellPositionEventHandler%
+  (class BasicEventHandler%
+    (super-new)
+    (field [f_list JR.null])
+    (define/public (jm_addListener_1 _miniMapLayer)
+    (let ()
+      (let/ec jreturn
+        (when (not (send (get-field f_list this) jm_contains_1 _miniMapLayer))
+            (begin
+            (send (get-field f_list this) jm_add_1 _miniMapLayer))))))
+    (define/override (jm_removeAllListeners_0)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_clear_0)
+        (super jm_removeAllListeners_0))))
+    (define/override (jm_removeListener_1 _eventListenerInterface)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (super jm_removeListener_1 _eventListenerInterface))))
+    (define/override (jm_fireEvent_1 _eventObject)
+    (let ([_miniMapLayer JR.null][_index JR.null])
+      (let/ec jreturn
+        (begin
+            (set! _index (send (get-field f_list this) jm_size_0))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (JR.className (get-field f_logUtil this)))])
+                (set! _miniMapLayer (send (get-field f_list this) jm_get_1 _index))
+                (send _miniMapLayer jm_onGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
+        (super jm_fireEvent_1 _eventObject))))
+    (define/public (jm_fireRemoveEvent_1 _eventObject)
+    (let ([_list JR.null][_miniMapLayer JR.null][_index JR.null][_eventListenerInterface JR.null][_geographicMapCellPositionEventListenerInterface JR.null][_size JR.null])
+      (let/ec jreturn
+        (set! _list (get-field f_eventListenerInterfaceList this))
+        (begin
+            (set! _index (send (get-field f_list this) jm_size_0))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (JR.className (get-field f_logUtil this)))])
+                (set! _miniMapLayer (send (get-field f_list this) jm_get_1 _index))
+                (send _miniMapLayer jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject))) (jloop)))))
+        (set! _eventListenerInterface JR.null)
+        (set! _geographicMapCellPositionEventListenerInterface JR.null)
+        (set! _size (send _list jm_size_0))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (JR.className (get-field f_logUtil this)))])
+                (set! _eventListenerInterface (send _list jm_get_1 _index))
+                (set! _geographicMapCellPositionEventListenerInterface _eventListenerInterface)
+                (send _geographicMapCellPositionEventListenerInterface jm_onRemoveGeographicMapCellPositionEvent_1 _eventObject)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
+    (define/override (jm_process_2 _eventObject _eventListenerInterface)
+    (let ([_geographicMapCellPositionEventListenerInterface JR.null])
+      (let/ec jreturn
+        (set! _geographicMapCellPositionEventListenerInterface _eventListenerInterface)
+        (send _geographicMapCellPositionEventListenerInterface jm_onGeographicMapCellPositionEvent_1 _eventObject))))))
+(define (GeographicMapCellPositionEventHandler.jclassValue) GeographicMapCellPositionEventHandler%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GeographicMapCellPositionEventHandler.jcell_instance 'jnone)
+(define (GeographicMapCellPositionEventHandler.jstatic_instance)
+  (when (eq? GeographicMapCellPositionEventHandler.jcell_instance 'jnone) (set! GeographicMapCellPositionEventHandler.jcell_instance (GeographicMapCellPositionEventHandler.jnew_0)))
+  GeographicMapCellPositionEventHandler.jcell_instance)
+(define (GeographicMapCellPositionEventHandler.jsetstatic_instance value) (set! GeographicMapCellPositionEventHandler.jcell_instance value))
 
-local GeographicMapCellPositionEventHandler = {}
-GeographicMapCellPositionEventHandler.__index = GeographicMapCellPositionEventHandler
-GeographicMapCellPositionEventHandler.className = "GeographicMapCellPositionEventHandler"
-setmetatable(GeographicMapCellPositionEventHandler, {__index = BasicEventHandler})
+(define (GeographicMapCellPositionEventHandler.jinit_0 this)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn (void))))
+(define (GeographicMapCellPositionEventHandler.jnew_0)
+  (define this (new GeographicMapCellPositionEventHandler% [jclass "GeographicMapCellPositionEventHandler"]))
+  (GeographicMapCellPositionEventHandler.jinit_0 this)
+  this)
 
-function GeographicMapCellPositionEventHandler:_init_fields()
-    self.list = BasicArrayListD.new()
-end
-
-
-function GeographicMapCellPositionEventHandler.getInstance()
-        return GeographicMapCellPositionEventHandler.instance
-end
-
-
-function GeographicMapCellPositionEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), GeographicMapCellPositionEventHandler)
-    self:_init_fields()
-    return self
-end
-
-
-function GeographicMapCellPositionEventHandler:addListener(miniMapLayer)
-        if not self.list:contains(miniMapLayer) then
-            self.list:add(miniMapLayer)
-        end
-end
-
-
-function GeographicMapCellPositionEventHandler:removeAllListeners()
-        self.list:clear()
-        BasicEventHandler.removeAllListeners(self)
-end
-
-
-function GeographicMapCellPositionEventHandler:removeListener(eventListenerInterface)
-        self.list:remove(eventListenerInterface)
-        BasicEventHandler.removeListener(self, eventListenerInterface)
-end
-
-
--- throws Exception
-function GeographicMapCellPositionEventHandler:fireEvent(eventObject)
-        do
-            local index = self.list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local try_ok, try_error = pcall(function()
-                local miniMapLayer = self.list:get(index)
-                miniMapLayer:onGeographicMapCellPositionEvent(eventObject)
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-            end
-        end
-        BasicEventHandler.fireEvent(self, eventObject)
-end
-
-
--- throws Exception
-function GeographicMapCellPositionEventHandler:fireRemoveEvent(eventObject)
-        local list = self.eventListenerInterfaceList
-        do
-            local index = self.list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local try_ok, try_error = pcall(function()
-                local miniMapLayer = self.list:get(index)
-                miniMapLayer:onRemoveGeographicMapCellPositionEvent(eventObject)
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-            end
-        end
-        local eventListenerInterface = nil
-        local geographicMapCellPositionEventListenerInterface = nil
-        local size = list:size()
-        for index = 0, size - 1 do
-            local try_ok, try_error = pcall(function()
-                eventListenerInterface = list:get(index)
-                geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-                geographicMapCellPositionEventListenerInterface:onRemoveGeographicMapCellPositionEvent(eventObject)
-            end)
-            if not try_ok then
-                local e = try_error
-                self.logUtil:put(self.commonStrings.EXCEPTION, self, EventStrings.getInstance().FIRE_EVENT, e)
-            end
-        end
-end
+(define (GeographicMapCellPositionEventHandler.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (GeographicMapCellPositionEventHandler.jstatic_instance)))))
 
 
--- throws Exception
-function GeographicMapCellPositionEventHandler:process(eventObject, eventListenerInterface)
-        local geographicMapCellPositionEventListenerInterface = (eventListenerInterface)
-        geographicMapCellPositionEventListenerInterface:onGeographicMapCellPositionEvent(eventObject)
-end
-
-GeographicMapCellPositionEventHandler.instance = GeographicMapCellPositionEventHandler.new()
-
-return GeographicMapCellPositionEventHandler
 

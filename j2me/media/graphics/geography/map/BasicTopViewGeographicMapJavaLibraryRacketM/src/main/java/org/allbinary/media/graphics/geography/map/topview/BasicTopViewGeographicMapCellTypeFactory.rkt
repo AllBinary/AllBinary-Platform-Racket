@@ -1,155 +1,161 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.topview
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.topview
 
-local CommonStrings = require("org.allbinary.string.CommonStrings")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local GeographicMapCellType = require("org.allbinary.media.graphics.geography.map.GeographicMapCellType")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
-local RaceTrackGeographicMapCellType = require("org.allbinary.media.graphics.geography.map.racetrack.RaceTrackGeographicMapCellType")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local HashtableUtil = require("org.allbinary.util.HashtableUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.rkt")
+(lazy-require ["../../../../../../../org/allbinary/string/CommonStrings.rkt" (CommonStrings.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../../../org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.rkt" (RaceTrackGeographicMapCellType.jnew_4)])
+(lazy-require ["../../../../../../../org/allbinary/util/HashtableUtil.rkt" (HashtableUtil.jm_getInstance_0)])
+(lazy-require ["./BasicTopViewGeographicMapCellType.rkt" (BasicTopViewGeographicMapCellType.jnew_3 BasicTopViewGeographicMapCellType.jm_createType_3)])
+(lazy-require ["./BasicTopViewGeographicMapStrings.rkt" (BasicTopViewGeographicMapStrings.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicTopViewGeographicMapCellTypeFactory%
+  (class GeographicMapCellTypeFactory%
+    (super-new)
+    (field [f_BLOCK_CELL_TYPE JR.null])
+    (field [f_OFF_MAP_CELL_TYPE JR.null])
+    (field [f_FLOOR_CELL_TYPE JR.null])
+    (field [f_DOOR_CELL_TYPE JR.null])
+    (field [f_STAIRS_UP_CELL_TYPE JR.null])
+    (field [f_STAIRS_DOWN_CELL_TYPE JR.null])
+    (field [f_OTHER_CELL_TYPE JR.null])
+    (field [f_maxTileId 0])
+    (define/override (jm_getStartType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (- (get-field f_maxTileId this) 1))))))
+    (define/override (jm_getEndType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (- (get-field f_maxTileId this) 2))))))
+    (define/override (jm_getEmptyType_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (vector-ref (send (get-field f_FLOOR_CELL_TYPE this) jm_getTypes_0) 0)))))
+    (define/override (jm_isPath_1 _cellType)
+    (let ()
+      (let/ec jreturn
+        (when (send (get-field f_FLOOR_CELL_TYPE this) jm_isType_1 _cellType)
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/override (jm_toString_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (send (send (send (send (send (send (send (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "key: WALL/BLOCK_CELL_TYPE: ") jm_append_1 (send (get-field f_BLOCK_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: FLOOR_CELL_TYPE: ") jm_append_1 (send (get-field f_FLOOR_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: OTHER_CELL_TYPE: ") jm_append_1 (send (get-field f_OTHER_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: OFF_MAP_CELL_TYPE: ") jm_append_1 (send (get-field f_OFF_MAP_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: DOOR_CELL_TYPE: ") jm_append_1 (send (get-field f_DOOR_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: STAIRS_DOWN_CELL_TYPE: ") jm_append_1 (send (get-field f_STAIRS_DOWN_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: STAIRS_UP_CELL_TYPE: ") jm_append_1 (send (get-field f_STAIRS_UP_CELL_TYPE this) jm_toString_0)) jm_toString_0)))))))
+(define (BasicTopViewGeographicMapCellTypeFactory.jclassValue) BasicTopViewGeographicMapCellTypeFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicTopViewGeographicMapCellTypeFactory = {}
-BasicTopViewGeographicMapCellTypeFactory.__index = BasicTopViewGeographicMapCellTypeFactory
-BasicTopViewGeographicMapCellTypeFactory.className = "BasicTopViewGeographicMapCellTypeFactory"
-setmetatable(BasicTopViewGeographicMapCellTypeFactory, {__index = GeographicMapCellTypeFactory})
-
-function BasicTopViewGeographicMapCellTypeFactory:_init_fields()
-    self.BLOCK_CELL_TYPE = nil
-    self.OFF_MAP_CELL_TYPE = nil
-    self.FLOOR_CELL_TYPE = nil
-    self.DOOR_CELL_TYPE = nil
-    self.STAIRS_UP_CELL_TYPE = nil
-    self.STAIRS_DOWN_CELL_TYPE = nil
-    self.OTHER_CELL_TYPE = nil
-    self.maxTileId = nil
-end
-
-
-function BasicTopViewGeographicMapCellTypeFactory.new(tileTypeToTileIdsMap, maxTileId)
-    local self = setmetatable(GeographicMapCellTypeFactory.new(), BasicTopViewGeographicMapCellTypeFactory)
-    self:_init_fields()
-        local commonStrings = CommonStrings.getInstance()
-        self.logUtil:putF(commonStrings.START, self, commonStrings.CONSTRUCTOR)
-        self.maxTileId = maxTileId
-        local basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings.getInstance()
-        local geographicMapCellTypeFactory = GeographicMapCellTypeFactory.getInstance()
-        local geographicMapCellTypeArray = geographicMapCellTypeFactory:getGeographicMapCellTypeArray()
-        local type = 0
-        if geographicMapCellTypeArray[type + 1] == nil then
-            RaceTrackGeographicMapCellType.new(CommonStrings.getInstance().UNKNOWN, type, 999, 0)
-        else
-        end
-        local BLOCK_CELL_TYPE = BasicTopViewGeographicMapCellType.createType(basicTopViewGeographicMapStrings.DEFAULT, 1, 1)
-        local OFF_MAP_CELL_TYPE = BLOCK_CELL_TYPE
-        local FLOOR_CELL_TYPE = BLOCK_CELL_TYPE
-        local DOOR_CELL_TYPE = BLOCK_CELL_TYPE
-        local STAIRS_UP_CELL_TYPE = BLOCK_CELL_TYPE
-        local STAIRS_DOWN_CELL_TYPE = BLOCK_CELL_TYPE
-        local OTHER_CELL_TYPE = BLOCK_CELL_TYPE
-        local keyArray = HashtableUtil.getInstance():getKeysAsArray(tileTypeToTileIdsMap)
-        local size = (keyArray.n or #keyArray)
-        local idsWithTypeList = nil
-        local key = nil
-        local basicPlatormGeographicMapCellType = nil
-        for index = 0, size - 1 do
-            key = keyArray[index + 1]
-            idsWithTypeList = tileTypeToTileIdsMap:get(key)
-            if (key == basicTopViewGeographicMapStrings.WALL) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.WALL, idsWithTypeList, 1000)
-                BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.OFF_MAP) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.OFF_MAP, idsWithTypeList, 1001)
-                OFF_MAP_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.FLOOR) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.FLOOR, idsWithTypeList, 1)
-                FLOOR_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.DOOR) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.DOOR, idsWithTypeList, 1)
-                DOOR_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.STAIRS_UP) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.STAIRS_UP, idsWithTypeList, 1)
-                STAIRS_UP_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.STAIRS_DOWN) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.STAIRS_DOWN, idsWithTypeList, 1)
-                STAIRS_DOWN_CELL_TYPE = basicPlatormGeographicMapCellType
-            elseif (key == basicTopViewGeographicMapStrings.OTHER) then
-                basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType.new(basicTopViewGeographicMapStrings.OTHER, idsWithTypeList, 1)
-                OTHER_CELL_TYPE = basicPlatormGeographicMapCellType
-            end
-        end
-        self.BLOCK_CELL_TYPE = BLOCK_CELL_TYPE
-        self.OFF_MAP_CELL_TYPE = OFF_MAP_CELL_TYPE
-        self.FLOOR_CELL_TYPE = FLOOR_CELL_TYPE
-        self.DOOR_CELL_TYPE = DOOR_CELL_TYPE
-        self.STAIRS_UP_CELL_TYPE = STAIRS_UP_CELL_TYPE
-        self.STAIRS_DOWN_CELL_TYPE = STAIRS_DOWN_CELL_TYPE
-        self.OTHER_CELL_TYPE = OTHER_CELL_TYPE
-        type = self.maxTileId - 1
-        if geographicMapCellTypeArray[type + 1] == nil then
-            RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
-        else
-        end
-        type = self.maxTileId - 2
-        if geographicMapCellTypeArray[type + 1] == nil then
-            RaceTrackGeographicMapCellType.new(commonStrings.START, type, 1, 0)
-        else
-        end
-    return self
-end
-
-
-function BasicTopViewGeographicMapCellTypeFactory:getStartType()
-        return self.maxTileId - 1
-end
+(define (BasicTopViewGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
+  (GeographicMapCellTypeFactory.jinit_0 this)
+    
+    
+    
+    
+    
+    
+    
+    
+    (let ([_commonStrings JR.null][_basicTopViewGeographicMapStrings JR.null][_geographicMapCellTypeFactory JR.null][_geographicMapCellTypeArray JR.null][_type JR.null][_BLOCK_CELL_TYPE JR.null][_OFF_MAP_CELL_TYPE JR.null][_FLOOR_CELL_TYPE JR.null][_DOOR_CELL_TYPE JR.null][_STAIRS_UP_CELL_TYPE JR.null][_STAIRS_DOWN_CELL_TYPE JR.null][_OTHER_CELL_TYPE JR.null][_keyArray JR.null][_size JR.null][_idsWithTypeList JR.null][_key JR.null][_basicPlatormGeographicMapCellType JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _commonStrings (CommonStrings.jm_getInstance_0))
+        (JR.className (get-field f_logUtil this))
+        (set-field! f_maxTileId this _maxTileId)
+        (set! _basicTopViewGeographicMapStrings (BasicTopViewGeographicMapStrings.jm_getInstance_0))
+        (set! _geographicMapCellTypeFactory (GeographicMapCellTypeFactory.jm_getInstance_0))
+        (set! _geographicMapCellTypeArray (send _geographicMapCellTypeFactory jm_getGeographicMapCellTypeArray_0))
+        (set! _type 0)
+        (if (JR.null? (vector-ref _geographicMapCellTypeArray _type))
+            (begin
+            (RaceTrackGeographicMapCellType.jnew_4 (get-field f_UNKNOWN (CommonStrings.jm_getInstance_0)) _type 999 0))
+            (begin
+            (void)))
+        (set! _BLOCK_CELL_TYPE (BasicTopViewGeographicMapCellType.jm_createType_3 (get-field f_DEFAULT _basicTopViewGeographicMapStrings) 1 1))
+        (set! _OFF_MAP_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _FLOOR_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _DOOR_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _STAIRS_UP_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _STAIRS_DOWN_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _OTHER_CELL_TYPE _BLOCK_CELL_TYPE)
+        (set! _keyArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _tileTypeToTileIdsMap))
+        (set! _size (JR.length _keyArray))
+        (set! _idsWithTypeList JR.null)
+        (set! _key JR.null)
+        (set! _basicPlatormGeographicMapCellType JR.null)
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (set! _key (vector-ref _keyArray _index))
+            (set! _idsWithTypeList (send _tileTypeToTileIdsMap jm_get_1 _key))
+            (if (equal? _key (get-field f_WALL _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_WALL _basicTopViewGeographicMapStrings) _idsWithTypeList 1000))
+                (set! _BLOCK_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (if (equal? _key (get-field f_OFF_MAP _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_OFF_MAP _basicTopViewGeographicMapStrings) _idsWithTypeList 1001))
+                (set! _OFF_MAP_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (if (equal? _key (get-field f_FLOOR _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_FLOOR _basicTopViewGeographicMapStrings) _idsWithTypeList 1))
+                (set! _FLOOR_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (if (equal? _key (get-field f_DOOR _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_DOOR _basicTopViewGeographicMapStrings) _idsWithTypeList 1))
+                (set! _DOOR_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (if (equal? _key (get-field f_STAIRS_UP _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_STAIRS_UP _basicTopViewGeographicMapStrings) _idsWithTypeList 1))
+                (set! _STAIRS_UP_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (if (equal? _key (get-field f_STAIRS_DOWN _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_STAIRS_DOWN _basicTopViewGeographicMapStrings) _idsWithTypeList 1))
+                (set! _STAIRS_DOWN_CELL_TYPE _basicPlatormGeographicMapCellType))
+                (when (equal? _key (get-field f_OTHER _basicTopViewGeographicMapStrings))
+                (begin
+                (set! _basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType.jnew_3 (get-field f_OTHER _basicTopViewGeographicMapStrings) _idsWithTypeList 1))
+                (set! _OTHER_CELL_TYPE _basicPlatormGeographicMapCellType))))))))))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set-field! f_BLOCK_CELL_TYPE this _BLOCK_CELL_TYPE)
+        (set-field! f_OFF_MAP_CELL_TYPE this _OFF_MAP_CELL_TYPE)
+        (set-field! f_FLOOR_CELL_TYPE this _FLOOR_CELL_TYPE)
+        (set-field! f_DOOR_CELL_TYPE this _DOOR_CELL_TYPE)
+        (set-field! f_STAIRS_UP_CELL_TYPE this _STAIRS_UP_CELL_TYPE)
+        (set-field! f_STAIRS_DOWN_CELL_TYPE this _STAIRS_DOWN_CELL_TYPE)
+        (set-field! f_OTHER_CELL_TYPE this _OTHER_CELL_TYPE)
+        (set! _type (JR.i32 (- (get-field f_maxTileId this) 1)))
+        (if (JR.null? (vector-ref _geographicMapCellTypeArray _type))
+            (begin
+            (RaceTrackGeographicMapCellType.jnew_4 (get-field f_START _commonStrings) _type 1 0))
+            (begin
+            (void)))
+        (set! _type (JR.i32 (- (get-field f_maxTileId this) 2)))
+        (if (JR.null? (vector-ref _geographicMapCellTypeArray _type))
+            (begin
+            (RaceTrackGeographicMapCellType.jnew_4 (get-field f_START _commonStrings) _type 1 0))
+            (begin
+            (void))))))
+(define (BasicTopViewGeographicMapCellTypeFactory.jnew_2 _tileTypeToTileIdsMap _maxTileId)
+  (define this (new BasicTopViewGeographicMapCellTypeFactory% [jclass "BasicTopViewGeographicMapCellTypeFactory"]))
+  (BasicTopViewGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
+  this)
 
 
-function BasicTopViewGeographicMapCellTypeFactory:getEndType()
-        return self.maxTileId - 2
-end
-
-
-function BasicTopViewGeographicMapCellTypeFactory:getEmptyType()
-        return self.FLOOR_CELL_TYPE:getTypes()[1]
-end
-
-
-function BasicTopViewGeographicMapCellTypeFactory:isPath(cellType)
-        if self.FLOOR_CELL_TYPE:isType(cellType) then
-            return true
-        end
-        return false
-end
-
-
-function BasicTopViewGeographicMapCellTypeFactory:toString()
-        return tostring(StringMaker.new():append("key: WALL/BLOCK_CELL_TYPE: "):append(tostring(self.BLOCK_CELL_TYPE)):append("key: FLOOR_CELL_TYPE: "):append(tostring(self.FLOOR_CELL_TYPE)):append("key: OTHER_CELL_TYPE: "):append(tostring(self.OTHER_CELL_TYPE)):append("key: OFF_MAP_CELL_TYPE: "):append(tostring(self.OFF_MAP_CELL_TYPE)):append("key: DOOR_CELL_TYPE: "):append(tostring(self.DOOR_CELL_TYPE)):append("key: STAIRS_DOWN_CELL_TYPE: "):append(tostring(self.STAIRS_DOWN_CELL_TYPE)):append("key: STAIRS_UP_CELL_TYPE: "):append(tostring(self.STAIRS_UP_CELL_TYPE)))
-end
-BasicTopViewGeographicMapCellTypeFactory.__tostring = function(self) return self:toString() end
-
-return BasicTopViewGeographicMapCellTypeFactory
 

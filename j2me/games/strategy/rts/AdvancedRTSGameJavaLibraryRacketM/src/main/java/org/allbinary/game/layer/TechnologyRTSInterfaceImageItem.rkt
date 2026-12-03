@@ -1,113 +1,114 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local ABCustomImageItem = require("org.allbinary.graphics.form.item.ABCustomImageItem")
-local CharArrayFactory = require("org.allbinary.logic.java.character.CharArrayFactory")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
-local PrimitiveLongUtil = require("org.allbinary.logic.math.PrimitiveLongUtil")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/form/item/ABCustomImageItem.rkt"
+  "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/NullImage.rkt" (NullImage.jstatic_NULL_IMAGE)])
+(lazy-require ["../../../../org/allbinary/logic/java/character/CharArrayFactory.rkt" (CharArrayFactory.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
+(lazy-require ["../../../../org/allbinary/logic/math/PrimitiveLongUtil.rkt" (PrimitiveLongUtil.jm_createPowerOfTen_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/graphics/form/item/ABCustomImageItem.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TechnologyRTSInterfaceImageItem%
+  (class ABCustomImageItem%
+    (super-new)
+    (field [f_rtsInterface JR.null])
+    (field [f_primitiveLongUtil JR.null])
+    (field [f_LEVEL JR.null])
+    (field [f_COST JR.null])
+    (field [f_DOLLAR JR.null])
+    (field [f_myFontProcessor JR.null])
+    (field [f_costString JR.null])
+    (field [f_costLength 0])
+    (field [f_levelString JR.null])
+    (field [f_levelLength 0])
+    (field [f_adjustedCostLabelY 0])
+    (field [f_adjustedCostX 0])
+    (field [f_adjustedCostY 0])
+    (field [f_adjustedLevelX 0])
+    (field [f_adjustedLevelY 0])
+    (define/override (jm_updateMeasurement_1 _graphics)
+    (let ([_font JR.null][_fontHeight JR.null][_imageHeight JR.null][_image JR.null])
+      (let/ec jreturn
+        (set! _font (send _graphics jm_getFont_0))
+        (set! _fontHeight (send _font jm_getHeight_0))
+        (set! _imageHeight 0)
+        (set! _image (send this jm_getImage_0))
+        (when (not (eq? _image (NullImage.jstatic_NULL_IMAGE)))
+            (begin
+            (set! _imageHeight (send _image jm_getHeight_0))))
+        (set-field! f_adjustedCostLabelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 3 _fontHeight)))))
+        (set-field! f_adjustedCostY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) (JR.i32 (* 2 _fontHeight)))))
+        (set-field! f_adjustedCostX this (JR.i32 (+ 2 (JR.i32 (* (string-length (get-field f_DOLLAR this)) (JR.i32 (- _fontHeight 1)))))))
+        (set-field! f_adjustedLevelY this (JR.i32 (- (JR.i32 (+ (JR.i32 (- (get-field f_yOffset this))) _imageHeight)) _fontHeight)))
+        (set-field! f_adjustedLevelX this (JR.i32 (+ 2 (JR.i32 (* (string-length (get-field f_LEVEL this)) (JR.i32 (- _fontHeight 1)))))))
+        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+    (define/public (jm_getRtsInterface_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_rtsInterface this)))))
+    (define/public (jm_update_0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_costString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (send (send this jm_getRtsInterface_0) jm_getUpgradeCost_0)))
+        (set-field! f_levelString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (send (send this jm_getRtsInterface_0) jm_getLevel_0))))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ([_xa JR.null])
+      (let/ec jreturn
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (super jm_paintXY_3 _graphics _x _y)
+        (set! _xa (JR.i32 (+ _x 2)))
+        (send _graphics jm_drawString_4 (get-field f_COST this) _xa (JR.i32 (+ _y (get-field f_adjustedCostLabelY this))) 0)
+        (send _graphics jm_drawString_4 (get-field f_DOLLAR this) _xa (JR.i32 (+ _y (get-field f_adjustedCostY this))) 0)
+        (send _graphics jm_drawChars_6 (get-field f_costString this) 0 (get-field f_costLength this) (JR.i32 (+ _x (get-field f_adjustedCostX this))) (JR.i32 (+ _y (get-field f_adjustedCostY this))) 0)
+        (send _graphics jm_drawString_4 (get-field f_LEVEL this) _xa (JR.i32 (+ _y (get-field f_adjustedLevelY this))) 0)
+        (send _graphics jm_drawChars_6 (get-field f_levelString this) 0 (get-field f_levelLength this) (JR.i32 (+ _x (get-field f_adjustedLevelX this))) (JR.i32 (+ _y (get-field f_adjustedLevelY this))) 0))))))
+(define (TechnologyRTSInterfaceImageItem.jclassValue) TechnologyRTSInterfaceImageItem%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TechnologyRTSInterfaceImageItem = {}
-TechnologyRTSInterfaceImageItem.__index = TechnologyRTSInterfaceImageItem
-TechnologyRTSInterfaceImageItem.className = "TechnologyRTSInterfaceImageItem"
-setmetatable(TechnologyRTSInterfaceImageItem, {__index = ABCustomImageItem})
-
-function TechnologyRTSInterfaceImageItem:_init_fields()
-    self.rtsInterface = nil
-    self.primitiveLongUtil = PrimitiveLongUtil.createPowerOfTen(10000)
-    self.LEVEL = "Level"
-    self.COST = "Cost"
-    self.DOLLAR = "$"
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.costString = CharArrayFactory.getInstance():getZeroCharArray()
-    self.costLength = 0
-    self.levelString = CharArrayFactory.getInstance():getZeroCharArray()
-    self.levelLength = 0
-    self.adjustedCostLabelY = 0
-    self.adjustedCostX = 0
-    self.adjustedCostY = 0
-    self.adjustedLevelX = 0
-    self.adjustedLevelY = 0
-end
-
-
-function TechnologyRTSInterfaceImageItem.new(label, img, layout, altText, basicColor, rtsInterface)
-    local self = setmetatable(ABCustomImageItem.new(label, img, layout, altText, basicColor, 0), TechnologyRTSInterfaceImageItem)
-    self:_init_fields()
-        -- super(...) made self above
-        self.rtsInterface = rtsInterface
-        self:update()
-    return self
-end
+(define (TechnologyRTSInterfaceImageItem.jinit_6 this _label _img _layout _altText _basicColor _rtsInterface)
+  (JR.superInit this 'jsuper_6 _label _img _layout _altText _basicColor 0)
+    
+    (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 10000))
+    (set-field! f_LEVEL this "Level")
+    (set-field! f_COST this "Cost")
+    (set-field! f_DOLLAR this "$")
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_costString this (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
+    
+    (set-field! f_levelString this (send (CharArrayFactory.jm_getInstance_0) jm_getZeroCharArray_0))
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_rtsInterface this _rtsInterface)
+        (send this jm_update_0))))
+(define (TechnologyRTSInterfaceImageItem.jnew_6 _label _img _layout _altText _basicColor _rtsInterface)
+  (define this (new TechnologyRTSInterfaceImageItem% [jclass "TechnologyRTSInterfaceImageItem"]))
+  (TechnologyRTSInterfaceImageItem.jinit_6 this _label _img _layout _altText _basicColor _rtsInterface)
+  this)
 
 
-function TechnologyRTSInterfaceImageItem:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        local fontHeight = font:getHeight()
-        local imageHeight = 0
-        local image = self:getImage()
-        if image ~= NullImage.NULL_IMAGE then
-            imageHeight = image:getHeight()
-        end
-        self.adjustedCostLabelY = -self.yOffset + imageHeight - (3 * fontHeight)
-        self.adjustedCostY = -self.yOffset + imageHeight - (2 * fontHeight)
-        self.adjustedCostX = 2 + (#self.DOLLAR * (fontHeight - 1))
-        self.adjustedLevelY = -self.yOffset + imageHeight - fontHeight
-        self.adjustedLevelX = 2 + (#self.LEVEL * (fontHeight - 1))
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
-
-
-function TechnologyRTSInterfaceImageItem:getRtsInterface()
-        return self.rtsInterface
-end
-
-
-function TechnologyRTSInterfaceImageItem:update()
-        self.costString = self.primitiveLongUtil:getCharArray(self:getRtsInterface():getUpgradeCost())
-        self.levelString = self.primitiveLongUtil:getCharArray(self:getRtsInterface():getLevel())
-end
-
-
-function TechnologyRTSInterfaceImageItem:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        ABCustomImageItem.paintXY(self, graphics, x, y)
-        local xa = x + 2
-        graphics:drawString(self.COST, xa, y + self.adjustedCostLabelY, 0)
-        graphics:drawString(self.DOLLAR, xa, y + self.adjustedCostY, 0)
-        graphics:drawChars(self.costString, 0, self.costLength, x + self.adjustedCostX, y + self.adjustedCostY, 0)
-        graphics:drawString(self.LEVEL, xa, y + self.adjustedLevelY, 0)
-        graphics:drawChars(self.levelString, 0, self.levelLength, x + self.adjustedLevelX, y + self.adjustedLevelY, 0)
-end
-
-return TechnologyRTSInterfaceImageItem
 

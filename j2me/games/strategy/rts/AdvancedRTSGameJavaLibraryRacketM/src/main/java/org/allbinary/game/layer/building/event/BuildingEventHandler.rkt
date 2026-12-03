@@ -1,58 +1,53 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building.event
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.building.event
 
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BuildingEventHandler%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_process_2 _eventObject _eventListenerInterface)
+    (let ([_buildingEventListenerInterface JR.null])
+      (let/ec jreturn
+        (set! _buildingEventListenerInterface _eventListenerInterface)
+        (send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
+(define (BuildingEventHandler.jclassValue) BuildingEventHandler%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define BuildingEventHandler.jcell_eventHandler 'jnone)
+(define (BuildingEventHandler.jstatic_eventHandler)
+  (when (eq? BuildingEventHandler.jcell_eventHandler 'jnone) (set! BuildingEventHandler.jcell_eventHandler (BuildingEventHandler.jnew_0)))
+  BuildingEventHandler.jcell_eventHandler)
+(define (BuildingEventHandler.jsetstatic_eventHandler value) (set! BuildingEventHandler.jcell_eventHandler value))
 
-local BuildingEventHandler = {}
-BuildingEventHandler.__index = BuildingEventHandler
-BuildingEventHandler.className = "BuildingEventHandler"
-setmetatable(BuildingEventHandler, {__index = BasicEventHandler})
+(define (BuildingEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (BuildingEventHandler.jnew_0)
+  (define this (new BuildingEventHandler% [jclass "BuildingEventHandler"]))
+  (BuildingEventHandler.jinit_0 this)
+  this)
 
-
-function BuildingEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), BuildingEventHandler)
-    return self
-end
-
-
-function BuildingEventHandler.getInstance()
-        return BuildingEventHandler.eventHandler
-end
+(define (BuildingEventHandler.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BuildingEventHandler.jstatic_eventHandler)))))
 
 
--- throws Exception
-function BuildingEventHandler:process(eventObject, eventListenerInterface)
-        local buildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface:onBuildingEvent(eventObject)
-end
-
-BuildingEventHandler.eventHandler = BuildingEventHandler.new()
-
-return BuildingEventHandler
 

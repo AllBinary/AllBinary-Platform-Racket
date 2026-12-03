@@ -18,6 +18,7 @@
   "../../../../allbinary_java.rkt"
   "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
 (define TrackingEventListenerInterface%
   (class JObject%
@@ -26,8 +27,11 @@
       (raise (JR.newException "AbstractMethodError" "onMovement")))))
 (define (TrackingEventListenerInterface.jclassValue) TrackingEventListenerInterface%)
 
+(define (TrackingEventListenerInterface.jinit_0 this)
+  (void))
 (define (TrackingEventListenerInterface.jnew_0)
   (define this (new TrackingEventListenerInterface% [jclass "TrackingEventListenerInterface"]))
+  (TrackingEventListenerInterface.jinit_0 this)
   this)
 
 

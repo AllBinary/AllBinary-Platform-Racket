@@ -1,50 +1,42 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
-local SmallIntegerSingletonFactory = require("org.allbinary.logic.math.SmallIntegerSingletonFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPositionBaseFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionBaseFactory")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
-local GeographicMapCellTypeFactory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellTypeFactory")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/logic/math/SmallIntegerSingletonFactory.rkt" (SmallIntegerSingletonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../../../org/allbinary/media/graphics/geography/map/BasicGeographicMap.rkt" (BasicGeographicMap.jnew_9)])
+(lazy-require ["../../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.rkt" (GeographicMapCellPositionBaseFactory.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define BasicGeographicMapFactory%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getInstance_5 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellTypeFactory)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BasicGeographicMap.jnew_9 (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 (JR.i32 (+ (JR.i32 (+ (JR.className (send _raceTrackInfo jm_getId_0)) 100)) 1))) (send _raceTrackInfo jm_getName_0) (send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) (send _tiledLayerFactoryInterface jm_getMiniInstance_1 _raceTrackData) (get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) (get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)) _geographicMapCellPositionFactoryInterface (GeographicMapCellPositionBaseFactory.jnew_0) _geographicMapCellTypeFactory)))))))
+(define (BasicGeographicMapFactory.jclassValue) BasicGeographicMapFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicGeographicMapFactory = {}
-BasicGeographicMapFactory.__index = BasicGeographicMapFactory
-BasicGeographicMapFactory.className = "BasicGeographicMapFactory"
-
-function BasicGeographicMapFactory.new()
-    local self = setmetatable({}, BasicGeographicMapFactory)
-    return self
-end
+(define (BasicGeographicMapFactory.jinit_0 this)
+  (void))
+(define (BasicGeographicMapFactory.jnew_0)
+  (define this (new BasicGeographicMapFactory% [jclass "BasicGeographicMapFactory"]))
+  (BasicGeographicMapFactory.jinit_0 this)
+  this)
 
 
--- throws Exception
-function BasicGeographicMapFactory:getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory)
-        return BasicGeographicMap.new(SmallIntegerSingletonFactory.getInstance():getAt(math.tointeger(raceTrackInfo:getId() // 1) + 100 + 1), raceTrackInfo:getName(), raceTrackData:getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface:getMiniInstance(raceTrackData), BasicColorFactory.getInstance().CLEAR_COLOR, BasicColorFactory.getInstance().CLEAR_COLOR, geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory.new(), geographicMapCellTypeFactory)
-end
-
-return BasicGeographicMapFactory
 

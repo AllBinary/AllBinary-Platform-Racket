@@ -63,7 +63,7 @@
         <module>../../../../workracket/j2me/media/graphics/FormJSEJavaLibraryRacketM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryRacketM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryRacketM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryRacketM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryRacketM</module>-->
 

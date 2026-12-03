@@ -1,49 +1,40 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define GeographicMapCompositeInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_geographicMapCellTypeArray_0)
+      (raise (JR.newException "AbstractMethodError" "geographicMapCellTypeArray")))
+    (define/public (jm_getGeographicMapInterface_0)
+      (raise (JR.newException "AbstractMethodError" "getGeographicMapInterface")))
+    (define/public (jm_setGeographicMapInterface_1 _geographicMapInterface)
+      (raise (JR.newException "AbstractMethodError" "setGeographicMapInterface")))))
+(define (GeographicMapCompositeInterface.jclassValue) GeographicMapCompositeInterface%)
+
+(define (GeographicMapCompositeInterface.jinit_0 this)
+  (void))
+(define (GeographicMapCompositeInterface.jnew_0)
+  (define this (new GeographicMapCompositeInterface% [jclass "GeographicMapCompositeInterface"]))
+  (GeographicMapCompositeInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local GeographicMapCompositeInterface = {}
-GeographicMapCompositeInterface.__index = GeographicMapCompositeInterface
-GeographicMapCompositeInterface.className = "GeographicMapCompositeInterface"
-
-
-function GeographicMapCompositeInterface:geographicMapCellTypeArray()
-    error("abstract method geographicMapCellTypeArray")
-end
-
-
-function GeographicMapCompositeInterface:getGeographicMapInterface()
-    error("abstract method getGeographicMapInterface")
-end
-
-
-function GeographicMapCompositeInterface:setGeographicMapInterface(geographicMapInterface)
-    error("abstract method setGeographicMapInterface")
-end
-
-return GeographicMapCompositeInterface
 

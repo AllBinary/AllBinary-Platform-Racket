@@ -1,41 +1,38 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local CostLayerInterfaceFactoryInterface = require("org.allbinary.game.layer.CostLayerInterfaceFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./CostLayerInterfaceFactoryInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./CostLayerInterfaceFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DemoLockedWithCostLayerInterfaceFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_isDemoLocked_0)
+      (raise (JR.newException "AbstractMethodError" "isDemoLocked")))))
+(define (DemoLockedWithCostLayerInterfaceFactoryInterface.jclassValue) DemoLockedWithCostLayerInterfaceFactoryInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local DemoLockedWithCostLayerInterfaceFactoryInterface = {}
-DemoLockedWithCostLayerInterfaceFactoryInterface.__index = DemoLockedWithCostLayerInterfaceFactoryInterface
-DemoLockedWithCostLayerInterfaceFactoryInterface.className = "DemoLockedWithCostLayerInterfaceFactoryInterface"
-setmetatable(DemoLockedWithCostLayerInterfaceFactoryInterface, {__index = CostLayerInterfaceFactoryInterface})
+(define (DemoLockedWithCostLayerInterfaceFactoryInterface.jinit_0 this)
+  (void))
+(define (DemoLockedWithCostLayerInterfaceFactoryInterface.jnew_0)
+  (define this (new DemoLockedWithCostLayerInterfaceFactoryInterface% [jclass "DemoLockedWithCostLayerInterfaceFactoryInterface"]))
+  (DemoLockedWithCostLayerInterfaceFactoryInterface.jinit_0 this)
+  this)
 
 
-function DemoLockedWithCostLayerInterfaceFactoryInterface:isDemoLocked()
-    error("abstract method isDemoLocked")
-end
-
-return DemoLockedWithCostLayerInterfaceFactoryInterface
 

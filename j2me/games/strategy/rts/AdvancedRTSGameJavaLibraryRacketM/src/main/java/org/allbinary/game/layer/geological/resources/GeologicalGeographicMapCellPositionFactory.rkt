@@ -1,58 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.geological.resources
 
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
-local MyRandomFactory = require("org.allbinary.game.rand.MyRandomFactory")
-local BasicGeographicMap = require("org.allbinary.media.graphics.geography.map.BasicGeographicMap")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local GeographicMapCellPositionFactoryInterface = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPositionFactoryInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.rkt")
+(lazy-require ["../../../../../../org/allbinary/game/rand/MyRandomFactory.rkt" (MyRandomFactory.jm_getInstance_0)])
+(lazy-require ["./GeologicalGeographicMapCellPosition.rkt" (GeologicalGeographicMapCellPosition.jnew_7)])
+(lazy-require ["./GeologicalResource.rkt" (GeologicalResource.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeologicalGeographicMapCellPositionFactory%
+  (class JObject%
+    (super-new)
+    (field [f_resourcePerMapCellType JR.null])
+    (define/public (jm_getInstance_7 _geographicMapInterface _i_column _i_row _columns _rows _width _height)
+    (let ([_tiledLayer JR.null][_resources JR.null])
+      (let/ec jreturn
+        (set! _tiledLayer (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))
+        (set! _resources (JR.i32 (+ (vector-ref (get-field f_resourcePerMapCellType this) (send _tiledLayer jm_getCell_2 _i_column _i_row)) (send (MyRandomFactory.jm_getInstance_0) jm_getAbsoluteNextInt_1 1000))))
+        (jreturn (GeologicalGeographicMapCellPosition.jnew_7 _i_column _i_row _columns _rows _width _height (GeologicalResource.jnew_1 _resources))))))))
+(define (GeologicalGeographicMapCellPositionFactory.jclassValue) GeologicalGeographicMapCellPositionFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeologicalGeographicMapCellPositionFactory = {}
-GeologicalGeographicMapCellPositionFactory.__index = GeologicalGeographicMapCellPositionFactory
-GeologicalGeographicMapCellPositionFactory.className = "GeologicalGeographicMapCellPositionFactory"
-
-function GeologicalGeographicMapCellPositionFactory:_init_fields()
-    self.resourcePerMapCellType = nil
-end
-
-
-function GeologicalGeographicMapCellPositionFactory.new(resourcePerMapCellType)
-    local self = setmetatable({}, GeologicalGeographicMapCellPositionFactory)
-    self:_init_fields()
-        self.resourcePerMapCellType = resourcePerMapCellType
-    return self
-end
+(define (GeologicalGeographicMapCellPositionFactory.jinit_1 this _resourcePerMapCellType)
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_resourcePerMapCellType this _resourcePerMapCellType))))
+(define (GeologicalGeographicMapCellPositionFactory.jnew_1 _resourcePerMapCellType)
+  (define this (new GeologicalGeographicMapCellPositionFactory% [jclass "GeologicalGeographicMapCellPositionFactory"]))
+  (GeologicalGeographicMapCellPositionFactory.jinit_1 this _resourcePerMapCellType)
+  this)
 
 
--- throws Exception
-function GeologicalGeographicMapCellPositionFactory:getInstance(geographicMapInterface, i_column, i_row, columns, rows, width, height)
-        local tiledLayer = geographicMapInterface:getAllBinaryTiledLayer()
-        local resources = self.resourcePerMapCellType[tiledLayer:getCell(i_column, i_row) + 1] + MyRandomFactory.getInstance():getAbsoluteNextInt(1000)
-        return GeologicalGeographicMapCellPosition.new(i_column, i_row, columns, rows, width, height, GeologicalResource.new(resources))
-end
-
-return GeologicalGeographicMapCellPositionFactory
 

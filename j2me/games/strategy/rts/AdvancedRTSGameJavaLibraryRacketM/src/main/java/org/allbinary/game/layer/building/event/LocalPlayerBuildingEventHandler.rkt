@@ -1,57 +1,52 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.building.event
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.building.event
 
-local RTSLayerEvent = require("org.allbinary.game.layer.RTSLayerEvent")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
-local BasicEventHandler = require("org.allbinary.logic.util.event.handler.BasicEventHandler")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/handler/BasicEventHandler.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LocalPlayerBuildingEventHandler%
+  (class BasicEventHandler%
+    (super-new)
+    (define/override (jm_process_2 _eventObject _eventListenerInterface)
+    (let ([_buildingEventListenerInterface JR.null])
+      (let/ec jreturn
+        (set! _buildingEventListenerInterface _eventListenerInterface)
+        (send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
+(define (LocalPlayerBuildingEventHandler.jclassValue) LocalPlayerBuildingEventHandler%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LocalPlayerBuildingEventHandler.jcell_eventHandler 'jnone)
+(define (LocalPlayerBuildingEventHandler.jstatic_eventHandler)
+  (when (eq? LocalPlayerBuildingEventHandler.jcell_eventHandler 'jnone) (set! LocalPlayerBuildingEventHandler.jcell_eventHandler (LocalPlayerBuildingEventHandler.jnew_0)))
+  LocalPlayerBuildingEventHandler.jcell_eventHandler)
+(define (LocalPlayerBuildingEventHandler.jsetstatic_eventHandler value) (set! LocalPlayerBuildingEventHandler.jcell_eventHandler value))
 
-local LocalPlayerBuildingEventHandler = {}
-LocalPlayerBuildingEventHandler.__index = LocalPlayerBuildingEventHandler
-LocalPlayerBuildingEventHandler.className = "LocalPlayerBuildingEventHandler"
-setmetatable(LocalPlayerBuildingEventHandler, {__index = BasicEventHandler})
+(define (LocalPlayerBuildingEventHandler.jinit_0 this)
+    (let ()
+      (let/ec jreturn (void))))
+(define (LocalPlayerBuildingEventHandler.jnew_0)
+  (define this (new LocalPlayerBuildingEventHandler% [jclass "LocalPlayerBuildingEventHandler"]))
+  (LocalPlayerBuildingEventHandler.jinit_0 this)
+  this)
 
-
-function LocalPlayerBuildingEventHandler.new()
-    local self = setmetatable(BasicEventHandler.new(), LocalPlayerBuildingEventHandler)
-    return self
-end
-
-
-function LocalPlayerBuildingEventHandler.getInstance()
-        return LocalPlayerBuildingEventHandler.eventHandler
-end
+(define (LocalPlayerBuildingEventHandler.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (LocalPlayerBuildingEventHandler.jstatic_eventHandler)))))
 
 
--- throws Exception
-function LocalPlayerBuildingEventHandler:process(eventObject, eventListenerInterface)
-        local buildingEventListenerInterface = (eventListenerInterface)
-        buildingEventListenerInterface:onBuildingEvent(eventObject)
-end
-
-LocalPlayerBuildingEventHandler.eventHandler = LocalPlayerBuildingEventHandler.new()
-
-return LocalPlayerBuildingEventHandler
 

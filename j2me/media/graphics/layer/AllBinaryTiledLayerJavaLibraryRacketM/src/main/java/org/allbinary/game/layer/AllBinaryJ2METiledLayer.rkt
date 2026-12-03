@@ -1,162 +1,140 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local TiledLayer = require("javax.microedition.lcdui.game.TiledLayer")
-local CommonSeps = require("org.allbinary.string.CommonSeps")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AllBinaryTiledLayer = require("org.allbinary.game.layer.AllBinaryTiledLayer")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../java/lang/Integer.rkt"
+  "./AllBinaryTiledLayer.rkt")
+(lazy-require ["../../../../javax/microedition/lcdui/Font.rkt" (Font.jm_getFont_3 Font.jstatic_FACE_SYSTEM Font.jstatic_STYLE_PLAIN)])
+(lazy-require ["../../../../org/allbinary/string/CommonSeps.rkt" (CommonSeps.jm_getInstance_0)])
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "./AllBinaryTiledLayer.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryJ2METiledLayer%
+  (class AllBinaryTiledLayer%
+    (super-new)
+    (field [f_tiledLayerP JR.null])
+    (field [f_debugColor 0])
+    (field [f_font2 JR.null])
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_tiledLayerP this) jm_paint_1 _graphics))))
+    (define/public (jm_paintDebug_1 _graphics)
+    (let ([_font JR.null][_x JR.null][_y JR.null][_firstColumn JR.null][_firstRow JR.null][_totalColumns JR.null][_totalRows JR.null][_x0 JR.null][_tile JR.null][_tileHeight JR.null][_tileWidth JR.null][_commonSeps JR.null][_stringMaker JR.null][_columnIndex JR.null][_rowIndex JR.null])
+      (let/ec jreturn
+        (set! _font (send _graphics jm_getFont_0))
+        (send _graphics jm_setFont_1 (get-field f_font2 this))
+        (send _graphics jm_setColor_1 (get-field f_debugColor this))
+        (set! _x (send (get-field f_tiledLayerP this) jm_getX_0))
+        (set! _y (send (get-field f_tiledLayerP this) jm_getY_0))
+        (set! _firstColumn 0)
+        (set! _firstRow 0)
+        (set! _totalColumns (send (get-field f_tiledLayerP this) jm_getColumns_0))
+        (set! _totalRows (send (get-field f_tiledLayerP this) jm_getRows_0))
+        (set! _x0 _x)
+        (set! _tile 0)
+        (set! _tileHeight (send (get-field f_tiledLayerP this) jm_getCellHeight_0))
+        (set! _tileWidth (send (get-field f_tiledLayerP this) jm_getCellWidth_0))
+        (set! _commonSeps (CommonSeps.jm_getInstance_0))
+        (set! _stringMaker (StringMaker.jnew_0))
+        (begin
+            (set! _rowIndex _firstRow)
+            (let/ec jbreak (let jloop () (when (< _rowIndex _totalRows)
+                (let/ec jcontinue
+            (set! _x _x0)
+            (begin
+                (set! _columnIndex _firstColumn)
+                (let/ec jbreak (let jloop () (when (< _columnIndex _totalColumns)
+                    (let/ec jcontinue
+                (set! _tile (send (get-field f_tiledLayerP this) jm_getCell_2 _columnIndex _rowIndex))
+                (when (< _tile 0)
+                    (begin
+                    (set! _tile (send (get-field f_tiledLayerP this) jm_getAnimatedTile_1 _tile))))
+                (when (= _tile 0)
+                    (begin
+                    (jcontinue (void))))
+                (set! _tile (JR.i32 (- _tile 1)))
+                (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+                (send _graphics jm_drawString_4 (send (send (send (send (send (send _stringMaker jm_appendint_1 _columnIndex) jm_append_1 (get-field f_COMMA _commonSeps)) jm_appendint_1 _rowIndex) jm_append_1 (get-field f_COLON _commonSeps)) jm_appendint_1 _tile) jm_toString_0) (JR.i32 (+ _x 5)) (JR.i32 (+ _y 10)) 0))
+                    (set! _columnIndex (JR.i32 (+ _columnIndex 1)))
+                    (set! _x (JR.i32 (+ _x _tileWidth))) (jloop))))))
+                (set! _rowIndex (JR.i32 (+ _rowIndex 1)))
+                (set! _y (JR.i32 (+ _y _tileHeight))) (jloop)))))
+        (send _graphics jm_setFont_1 _font))))
+    (define/override (jm_moveDXY_2 _dx _dy)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_tiledLayerP this) jm_move_2 _dx _dy)
+        (super jm_moveDXY_2 (JR.i32 (- _dx)) (JR.i32 (- _dy))))))
+    (define/override (jm_setPosition_3 _x _y _z)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_tiledLayerP this) jm_setPosition_2 _x _y)
+        (super jm_setPosition_3 (JR.i32 (- _x)) (JR.i32 (- _y)) _z))))
+    (define/public (jm_getTiledLayer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_tiledLayerP this)))))
+    (define/override (jm_getCellWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getCellWidth_0)))))
+    (define/override (jm_getCellHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getCellHeight_0)))))
+    (define/override (jm_getCell_2 _col _row)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getCell_2 _col _row)))))
+    (define/override (jm_getColumns_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getColumns_0)))))
+    (define/override (jm_getRows_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getRows_0)))))
+    (define/override (jm_setCell_3 _col _row _index)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_tiledLayerP this) jm_setCell_3 _col _row _index))))
+    (define/override (jm_getAnimatedTile_1 _animationTileIndex)
+    (let ()
+      (let/ec jreturn
+        (jreturn (send (get-field f_tiledLayerP this) jm_getAnimatedTile_1 _animationTileIndex)))))))
+(define (AllBinaryJ2METiledLayer.jclassValue) AllBinaryJ2METiledLayer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AllBinaryJ2METiledLayer = {}
-AllBinaryJ2METiledLayer.__index = AllBinaryJ2METiledLayer
-AllBinaryJ2METiledLayer.className = "AllBinaryJ2METiledLayer"
-setmetatable(AllBinaryJ2METiledLayer, {__index = AllBinaryTiledLayer})
-
-function AllBinaryJ2METiledLayer:_init_fields()
-    self.tiledLayerP = nil
-    self.debugColor = nil
-    self.font2 = Font.getFont(Font.FACE_SYSTEM, Font.STYLE_PLAIN, 4)
-end
-
-
-function AllBinaryJ2METiledLayer.new(dataId, tiledLayer, mapTwoDArray, debugColor)
-    local self = setmetatable(AllBinaryTiledLayer.new(dataId, tiledLayer:getWidth(), tiledLayer:getHeight(), tiledLayer:getCellWidth(), tiledLayer:getCellHeight()), AllBinaryJ2METiledLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self.tiledLayerP = tiledLayer
-        self.debugColor = debugColor
-        self:setCells(mapTwoDArray)
-    return self
-end
-
-
-function AllBinaryJ2METiledLayer:paint(graphics)
-        self.tiledLayerP:paint(graphics)
-end
-
-
-function AllBinaryJ2METiledLayer:paintDebug(graphics)
-        local font = graphics:getFont()
-        graphics:setFont(self.font2)
-        graphics:setColor(self.debugColor)
-        local x = self.tiledLayerP:getX()
-        local y = self.tiledLayerP:getY()
-        local firstColumn = 0
-        local firstRow = 0
-        local totalColumns = self.tiledLayerP:getColumns()
-        local totalRows = self.tiledLayerP:getRows()
-        local x0 = x
-        local tile = 0
-        local tileHeight = self.tiledLayerP:getCellHeight()
-        local tileWidth = self.tiledLayerP:getCellWidth()
-        local commonSeps = CommonSeps.getInstance()
-        local stringMaker = StringMaker.new()
-        do
-            local rowIndex = firstRow
-            while rowIndex < totalRows do
-            x = x0
-            do
-                local columnIndex = firstColumn
-                while columnIndex < totalColumns do
-                do
-                tile = self.tiledLayerP:getCell(columnIndex, rowIndex)
-                if tile < 0 then
-                    tile = self.tiledLayerP:getAnimatedTile(tile)
-                end
-                if tile == 0 then
-                    goto continue_N66931
-                end
-                tile = tile - 1
-                stringMaker:delete(0, stringMaker:length())
-                graphics:drawString(tostring(stringMaker:appendint(columnIndex):append(commonSeps.COMMA):appendint(rowIndex):append(commonSeps.COLON):appendint(tile)), x + 5, y + 10, 0)
-                end
-                ::continue_N66931::
-                columnIndex = columnIndex + 1
-                x = x + (tileWidth)
-                end
-            end
-            rowIndex = rowIndex + 1
-            y = y + (tileHeight)
-            end
-        end
-        graphics:setFont(font)
-end
-
-
-function AllBinaryJ2METiledLayer:moveDXY(dx, dy)
-        self.tiledLayerP:move(dx, dy)
-        AllBinaryTiledLayer.moveDXY(self, -dx, -dy)
-end
-
-
-function AllBinaryJ2METiledLayer:setPosition(x, y, z)
-        self.tiledLayerP:setPosition(x, y)
-        AllBinaryTiledLayer.setPosition(self, -x, -y, z)
-end
-
-
-function AllBinaryJ2METiledLayer:getTiledLayer()
-        return self.tiledLayerP
-end
-
-
-function AllBinaryJ2METiledLayer:getCellWidth()
-        return self.tiledLayerP:getCellWidth()
-end
-
-
-function AllBinaryJ2METiledLayer:getCellHeight()
-        return self.tiledLayerP:getCellHeight()
-end
-
-
-function AllBinaryJ2METiledLayer:getCell(col, row)
-        return self.tiledLayerP:getCell(col, row)
-end
+(define (AllBinaryJ2METiledLayer.jinit_4 this _dataId _tiledLayer _mapTwoDArray _debugColor)
+  (AllBinaryTiledLayer.jinit_5 this _dataId (send _tiledLayer jm_getWidth_0) (send _tiledLayer jm_getHeight_0) (send _tiledLayer jm_getCellWidth_0) (send _tiledLayer jm_getCellHeight_0))
+    
+    
+    (set-field! f_font2 this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) 4))
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_tiledLayerP this _tiledLayer)
+        (set-field! f_debugColor this _debugColor)
+        (send this jm_setCells_1 _mapTwoDArray))))
+(define (AllBinaryJ2METiledLayer.jnew_4 _dataId _tiledLayer _mapTwoDArray _debugColor)
+  (define this (new AllBinaryJ2METiledLayer% [jclass "AllBinaryJ2METiledLayer"]))
+  (AllBinaryJ2METiledLayer.jinit_4 this _dataId _tiledLayer _mapTwoDArray _debugColor)
+  this)
 
 
-function AllBinaryJ2METiledLayer:getColumns()
-        return self.tiledLayerP:getColumns()
-end
-
-
-function AllBinaryJ2METiledLayer:getRows()
-        return self.tiledLayerP:getRows()
-end
-
-
-function AllBinaryJ2METiledLayer:setCell(col, row, index)
-        self.tiledLayerP:setCell(col, row, index)
-end
-
-
-function AllBinaryJ2METiledLayer:getAnimatedTile(animationTileIndex)
-        return self.tiledLayerP:getAnimatedTile(animationTileIndex)
-end
-
-return AllBinaryJ2METiledLayer
 

@@ -1,66 +1,56 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.capital.event
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local AllBinaryEventObject = require("org.allbinary.logic.util.event.AllBinaryEventObject")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt")
+(lazy-require ["../../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CapitalEvent%
+  (class AllBinaryEventObject%
+    (super-new)
+    (field [f_value 0])
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "CapitalEvent: Value: \n")
+        (send _stringBuffer jm_appendint_1 (send this jm_getValue_0))
+        (jreturn (send _stringBuffer jm_toString_0)))))
+    (define/public (jm_getValue_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_value this)))))
+    (define/public (jm_setValue_1 _value)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_value this _value))))))
+(define (CapitalEvent.jclassValue) CapitalEvent%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local CapitalEvent = {}
-CapitalEvent.__index = CapitalEvent
-CapitalEvent.className = "CapitalEvent"
-setmetatable(CapitalEvent, {__index = AllBinaryEventObject})
-
-function CapitalEvent:_init_fields()
-    self.value = 0
-end
-
-
-function CapitalEvent.new(anyType)
-    local self = setmetatable(AllBinaryEventObject.new(anyType), CapitalEvent)
-    self:_init_fields()
-        -- super(...) made self above
-    return self
-end
-
-
-function CapitalEvent:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("CapitalEvent: Value: \n")
-        stringBuffer:appendint(self:getValue())
-        return tostring(stringBuffer)
-end
-CapitalEvent.__tostring = function(self) return self:toString() end
-
-
-function CapitalEvent:getValue()
-        return self.value
-end
+(define (CapitalEvent.jinit_1 this _anyType)
+  (JR.superInit this 'jsuper_1 _anyType)
+    
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (CapitalEvent.jnew_1 _anyType)
+  (define this (new CapitalEvent% [jclass "CapitalEvent"]))
+  (CapitalEvent.jinit_1 this _anyType)
+  this)
 
 
-function CapitalEvent:setValue(value)
-        self.value = value
-end
-
-return CapitalEvent
 

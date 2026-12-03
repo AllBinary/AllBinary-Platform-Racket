@@ -1,173 +1,147 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
 
--- local Image = require("javax.microedition.lcdui.Image")
--- local NullImage = require("javax.microedition.lcdui.NullImage")
-local CellPosition = require("org.allbinary.graphics.CellPosition")
-local NullUtil = require("org.allbinary.logic.NullUtil")
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../../../../javax/microedition/lcdui/NullImage.rkt" (NullImage.jstatic_NULL_IMAGE)])
+(lazy-require ["../../../../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define RaceTrackData%
+  (class JObject%
+    (super-new)
+    (field [f_tileSetImage JR.null])
+    (field [f_miniTileSetImage JR.null])
+    (field [f_cellWidth 0])
+    (field [f_cellHeight 0])
+    (field [f_miniCellWidth 0])
+    (field [f_miniCellHeight 0])
+    (field [f_mapArray JR.null])
+    (field [f_cellTypeIdToGeographicMapCellTypeArray JR.null])
+    (field [f_NO_OVER_PASSES_ARRAY JR.null])
+    (field [f_overPassGeographicMapCellPositionArray JR.null])
+    (field [f_id JR.null])
+    (define/public (jm_setMapArray_1 _mapArray)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_mapArray this _mapArray))))
+    (define/public (jm_getMapArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_mapArray this)))))
+    (define/public (jm_setCellTypeIdToGeographicMapCellTypeArray_1 _cellTypeIdToGeographicMapCellTypeArray)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_cellTypeIdToGeographicMapCellTypeArray this _cellTypeIdToGeographicMapCellTypeArray))))
+    (define/public (jm_getCellTypeIdToGeographicMapCellTypeArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cellTypeIdToGeographicMapCellTypeArray this)))))
+    (define/public (jm_setCellWidth_1 _cellWidth)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_cellWidth this _cellWidth))))
+    (define/public (jm_getCellWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cellWidth this)))))
+    (define/public (jm_setCellHeight_1 _cellHeight)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_cellHeight this _cellHeight))))
+    (define/public (jm_getCellHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cellHeight this)))))
+    (define/public (jm_getOverPassGeographicMapCellPositionArray_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_overPassGeographicMapCellPositionArray this)))))
+    (define/public (jm_setOverPassGeographicMapCellPositionArray_1 _overPassGeographicMapCellPositionArray)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_overPassGeographicMapCellPositionArray this _overPassGeographicMapCellPositionArray))))
+    (define/public (jm_getTileSetImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_tileSetImage this)))))
+    (define/public (jm_setTileSetImage_1 _tileSetImage)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_tileSetImage this _tileSetImage))))
+    (define/public (jm_getMiniTileSetImage_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_miniTileSetImage this)))))
+    (define/public (jm_setMiniTileSetImage_1 _miniTileSetImage)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_miniTileSetImage this _miniTileSetImage))))
+    (define/public (jm_getMiniCellWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_miniCellWidth this)))))
+    (define/public (jm_setMiniCellWidth_1 _miniCellWidth)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_miniCellWidth this _miniCellWidth))))
+    (define/public (jm_getMiniCellHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_miniCellHeight this)))))
+    (define/public (jm_setMiniCellHeight_1 _miniCellHeight)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_miniCellHeight this _miniCellHeight))))
+    (define/public (jm_setId_1 _id)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_id this _id))))
+    (define/public (jm_getId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_id this)))))))
+(define (RaceTrackData.jclassValue) RaceTrackData%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RaceTrackData = {}
-RaceTrackData.__index = RaceTrackData
-RaceTrackData.className = "RaceTrackData"
-
-function RaceTrackData:_init_fields()
-    self.tileSetImage = NullImage.NULL_IMAGE
-    self.miniTileSetImage = NullImage.NULL_IMAGE
-    self.cellWidth = 0
-    self.cellHeight = 0
-    self.miniCellWidth = 0
-    self.miniCellHeight = 0
-    self.mapArray = NullUtil.getInstance().NULL_INT_ARRAY_ARRAY
-    self.cellTypeIdToGeographicMapCellTypeArray = NullUtil.getInstance().NULL_INT_ARRAY
-    self.NO_OVER_PASSES_ARRAY = java_new_array(nil, 0)
-    self.overPassGeographicMapCellPositionArray = self.NO_OVER_PASSES_ARRAY
-    self.id = nil
-end
-
-
-function RaceTrackData.new(id, cellWidth, cellHeight, miniCellWidth, miniCellHeight, cellTypeIdToGeographicMapCellTypeArray, mapArray)
-    local self = setmetatable({}, RaceTrackData)
-    self:_init_fields()
-        self.id = id
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.miniCellWidth = miniCellWidth
-        self.miniCellHeight = miniCellHeight
-        self.mapArray = mapArray
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-    return self
-end
-
-
-function RaceTrackData:setMapArray(mapArray)
-        self.mapArray = mapArray
-end
-
-
-function RaceTrackData:getMapArray()
-        return self.mapArray
-end
-
-
-function RaceTrackData:setCellTypeIdToGeographicMapCellTypeArray(cellTypeIdToGeographicMapCellTypeArray)
-        self.cellTypeIdToGeographicMapCellTypeArray = cellTypeIdToGeographicMapCellTypeArray
-end
-
-
-function RaceTrackData:getCellTypeIdToGeographicMapCellTypeArray()
-        return self.cellTypeIdToGeographicMapCellTypeArray
-end
-
-
-function RaceTrackData:setCellWidth(cellWidth)
-        self.cellWidth = cellWidth
-end
-
-
-function RaceTrackData:getCellWidth()
-        return self.cellWidth
-end
-
-
-function RaceTrackData:setCellHeight(cellHeight)
-        self.cellHeight = cellHeight
-end
-
-
-function RaceTrackData:getCellHeight()
-        return self.cellHeight
-end
-
-
-function RaceTrackData:getOverPassGeographicMapCellPositionArray()
-        return self.overPassGeographicMapCellPositionArray
-end
-
-
-function RaceTrackData:setOverPassGeographicMapCellPositionArray(overPassGeographicMapCellPositionArray)
-        self.overPassGeographicMapCellPositionArray = overPassGeographicMapCellPositionArray
-end
-
-
-function RaceTrackData:getTileSetImage()
-        return self.tileSetImage
-end
-
-
-function RaceTrackData:setTileSetImage(tileSetImage)
-        self.tileSetImage = tileSetImage
-end
-
-
-function RaceTrackData:getMiniTileSetImage()
-        return self.miniTileSetImage
-end
-
-
-function RaceTrackData:setMiniTileSetImage(miniTileSetImage)
-        self.miniTileSetImage = miniTileSetImage
-end
-
-
-function RaceTrackData:getMiniCellWidth()
-        return self.miniCellWidth
-end
-
-
-function RaceTrackData:setMiniCellWidth(miniCellWidth)
-        self.miniCellWidth = miniCellWidth
-end
+(define (RaceTrackData.jinit_7 this _id _cellWidth _cellHeight _miniCellWidth _miniCellHeight _cellTypeIdToGeographicMapCellTypeArray _mapArray)
+    (set-field! f_tileSetImage this (NullImage.jstatic_NULL_IMAGE))
+    (set-field! f_miniTileSetImage this (NullImage.jstatic_NULL_IMAGE))
+    (set-field! f_cellWidth this 0)
+    (set-field! f_cellHeight this 0)
+    (set-field! f_miniCellWidth this 0)
+    (set-field! f_miniCellHeight this 0)
+    (set-field! f_mapArray this (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_cellTypeIdToGeographicMapCellTypeArray this (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_NO_OVER_PASSES_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_overPassGeographicMapCellPositionArray this (get-field f_NO_OVER_PASSES_ARRAY this))
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_id this _id)
+        (set-field! f_cellWidth this _cellWidth)
+        (set-field! f_cellHeight this _cellHeight)
+        (set-field! f_miniCellWidth this _miniCellWidth)
+        (set-field! f_miniCellHeight this _miniCellHeight)
+        (set-field! f_mapArray this _mapArray)
+        (set-field! f_cellTypeIdToGeographicMapCellTypeArray this _cellTypeIdToGeographicMapCellTypeArray))))
+(define (RaceTrackData.jnew_7 _id _cellWidth _cellHeight _miniCellWidth _miniCellHeight _cellTypeIdToGeographicMapCellTypeArray _mapArray)
+  (define this (new RaceTrackData% [jclass "RaceTrackData"]))
+  (RaceTrackData.jinit_7 this _id _cellWidth _cellHeight _miniCellWidth _miniCellHeight _cellTypeIdToGeographicMapCellTypeArray _mapArray)
+  this)
 
 
-function RaceTrackData:getMiniCellHeight()
-        return self.miniCellHeight
-end
-
-
-function RaceTrackData:setMiniCellHeight(miniCellHeight)
-        self.miniCellHeight = miniCellHeight
-end
-
-
-function RaceTrackData:setId(id)
-        self.id = id
-end
-
-
-function RaceTrackData:getId()
-        return self.id
-end
-
-return RaceTrackData
 

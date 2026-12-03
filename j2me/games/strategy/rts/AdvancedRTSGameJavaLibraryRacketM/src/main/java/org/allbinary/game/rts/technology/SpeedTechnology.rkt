@@ -1,112 +1,96 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.rts.technology
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.rts.technology
 
-local RTSInterface = require("org.allbinary.game.layer.RTSInterface")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/RTSInterface.rkt")
+(lazy-require ["./UnitTechnologySingletonFactory.rkt" (UnitTechnologySingletonFactory.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/RTSInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define SpeedTechnology%
+  (class JObject%
+    (super-new)
+    (field [f_level 0])
+    (field [f_maxLevel 0])
+    (define/public (jm_isCompleted_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_getPercentComplete_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn 0))))
+    (define/public (jm_getLevel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_level this)))))
+    (define/public (jm_getMaxLevel_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_maxLevel this)))))
+    (define/public (jm_getCost_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn 0))))
+    (define/public (jm_downgrade_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getDowngradeCost_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn 0))))
+    (define/public (jm_isDowngradeable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_getUpgradeCost_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (* (JR.i32 (* (send this jm_getLevel_0) (send this jm_getLevel_0))) 1000))))))
+    (define/public (jm_isUpgradeable_0)
+    (let ()
+      (let/ec jreturn
+        (if (< (send this jm_getLevel_0) (send this jm_getMaxLevel_0))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_upgrade_0)
+    (let ([_unitTechnologySingletonFactory JR.null])
+      (let/ec jreturn
+        (set-field! f_level this (JR.i32 (+ (get-field f_level this) 1)))
+        (set! _unitTechnologySingletonFactory (UnitTechnologySingletonFactory.jm_getInstance_0))
+        (send _unitTechnologySingletonFactory jm_setSpeed_1 (JR.i32 (+ (send _unitTechnologySingletonFactory jm_getSpeed_0) (JR.i32 (* (send this jm_getLevel_0) 100))))))))
+    (define/public (jm_isSelfUpgradeable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))))
+(define (SpeedTechnology.jclassValue) SpeedTechnology%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local SpeedTechnology = {}
-SpeedTechnology.__index = SpeedTechnology
-SpeedTechnology.className = "SpeedTechnology"
-
-function SpeedTechnology:_init_fields()
-    self.level = 0
-    self.maxLevel = nil
-end
-
-
-function SpeedTechnology.new(maxLevel)
-    local self = setmetatable({}, SpeedTechnology)
-    self:_init_fields()
-        self.maxLevel = maxLevel
-    return self
-end
-
-
-function SpeedTechnology:isCompleted()
-        return false
-end
-
-
-function SpeedTechnology:getPercentComplete()
-        return 0
-end
-
-
-function SpeedTechnology:getLevel()
-        return self.level
-end
-
-
-function SpeedTechnology:getMaxLevel()
-        return self.maxLevel
-end
-
-
-function SpeedTechnology:getCost()
-        return 0
-end
-
-
-function SpeedTechnology:downgrade()
-end
-
-
-function SpeedTechnology:getDowngradeCost()
-        return 0
-end
-
-
-function SpeedTechnology:isDowngradeable()
-        return false
-end
-
-
-function SpeedTechnology:getUpgradeCost()
-        return (self:getLevel() * self:getLevel()) * 1000
-end
-
-
-function SpeedTechnology:isUpgradeable()
-        if self:getLevel() < self:getMaxLevel() then
-            return true
-        else
-            return false
-        end
-end
+(define (SpeedTechnology.jinit_1 this _maxLevel)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_maxLevel this _maxLevel))))
+(define (SpeedTechnology.jnew_1 _maxLevel)
+  (define this (new SpeedTechnology% [jclass "SpeedTechnology"]))
+  (SpeedTechnology.jinit_1 this _maxLevel)
+  this)
 
 
-function SpeedTechnology:upgrade()
-        self.level = self.level + 1
-        local unitTechnologySingletonFactory = UnitTechnologySingletonFactory.getInstance()
-        unitTechnologySingletonFactory:setSpeed(unitTechnologySingletonFactory:getSpeed() + (self:getLevel() * 100))
-end
-
-
-function SpeedTechnology:isSelfUpgradeable()
-        return false
-end
-
-return SpeedTechnology
 

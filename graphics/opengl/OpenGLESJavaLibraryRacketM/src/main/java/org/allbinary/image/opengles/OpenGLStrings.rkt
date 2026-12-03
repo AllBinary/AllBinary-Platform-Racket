@@ -1,39 +1,37 @@
--- Generated Code Do Not Modify
--- package org.allbinary.image.opengles
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.image.opengles
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define OpenGLStrings%
+  (class JObject%
+    (super-new)
+    (field [f_GL_ERROR_LABEL JR.null])
+    (field [f_SET JR.null])))
+(define (OpenGLStrings.jclassValue) OpenGLStrings%)
+
+(define OpenGLStrings.jcell_instance 'jnone)
+(define (OpenGLStrings.jstatic_instance)
+  (when (eq? OpenGLStrings.jcell_instance 'jnone) (set! OpenGLStrings.jcell_instance (OpenGLStrings.jnew_0)))
+  OpenGLStrings.jcell_instance)
+(define (OpenGLStrings.jsetstatic_instance value) (set! OpenGLStrings.jcell_instance value))
+
+(define (OpenGLStrings.jinit_0 this)
+    (set-field! f_GL_ERROR_LABEL this "GLError: ")
+    (set-field! f_SET this "set(GL10)")
+  (void))
+(define (OpenGLStrings.jnew_0)
+  (define this (new OpenGLStrings% [jclass "OpenGLStrings"]))
+  (OpenGLStrings.jinit_0 this)
+  this)
+
+(define (OpenGLStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local OpenGLStrings = {}
-OpenGLStrings.__index = OpenGLStrings
-OpenGLStrings.className = "OpenGLStrings"
-
-function OpenGLStrings:_init_fields()
-    self.GL_ERROR_LABEL = "GLError: "
-    self.SET = "set(GL10)"
-end
-
-function OpenGLStrings.new()
-    local self = setmetatable({}, OpenGLStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function OpenGLStrings.getInstance()
-        return OpenGLStrings.instance
-end
-
-OpenGLStrings.instance = OpenGLStrings.new()
-
-return OpenGLStrings
 

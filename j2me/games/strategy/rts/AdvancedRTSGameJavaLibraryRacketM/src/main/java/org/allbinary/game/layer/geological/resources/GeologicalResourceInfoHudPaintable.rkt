@@ -1,84 +1,74 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.geological.resources
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local WaypointInfoHudPaintable = require("org.allbinary.game.layer.waypoint.WaypointInfoHudPaintable")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local KeyValueDrawCharArray = require("org.allbinary.graphics.draw.KeyValueDrawCharArray")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.rkt")
+(lazy-require ["../../../../../../org/allbinary/graphics/draw/KeyValueDrawCharArray.rkt" (KeyValueDrawCharArray.jnew_2)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define GeologicalResourceInfoHudPaintable%
+  (class WaypointInfoHudPaintable%
+    (super-new)
+    (field [f_fontHeight 0])
+    (define/override (jm_updateMeasurement_1 _graphics)
+    (let ([_font JR.null])
+      (let/ec jreturn
+        (super jm_updateMeasurement_1 _graphics)
+        (set! _font (send _graphics jm_getFont_0))
+        (set-field! f_fontHeight this (JR.i32 (* 2 (send _font jm_getHeight_0)))))))
+    (define/override (jm_updateSelectionInfo_0)
+    (let ([_rtsLayer JR.null][_list JR.null][_total JR.null][_geographicMapCellPosition JR.null][_index JR.null])
+      (let/ec jreturn
+        (super jm_updateSelectionInfo_0)
+        (set! _rtsLayer (get-field f_rtsLayerP this))
+        (set! _list (JR.className (get-field f_geographicMapCellPositionAreaBase _rtsLayer)))
+        (set! _total 0)
+        (begin
+            (set! _index (send _list jm_size_0))
+            (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
+                (let/ec jcontinue
+            (set! _geographicMapCellPosition (send _list jm_get_1 _index))
+            (set! _total (JR.i32 (+ _total (JR.className (send _geographicMapCellPosition jm_getGeologicalResource_0)))))) (jloop)))))
+        (send (get-field f_keyvalueDrawString this) jm_update_2 (JR.className (send this jm_getPrimitiveLongUtil_0)) (JR.className (send this jm_getPrimitiveLongUtil_0))))))
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn
+        (super jm_paint_1 _graphics)
+        (send (get-field f_keyvalueDrawString this) jm_paint_2 _graphics (JR.i32 (+ (get-field f_y this) (get-field f_fontHeight this)))))))))
+(define (GeologicalResourceInfoHudPaintable.jclassValue) GeologicalResourceInfoHudPaintable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone)
+(define (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES)
+  (when (eq? GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES "Resources: "))
+  GeologicalResourceInfoHudPaintable.jcell_RESOURCES)
+(define (GeologicalResourceInfoHudPaintable.jsetstatic_RESOURCES value) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES value))
 
-local GeologicalResourceInfoHudPaintable = {}
-GeologicalResourceInfoHudPaintable.__index = GeologicalResourceInfoHudPaintable
-GeologicalResourceInfoHudPaintable.className = "GeologicalResourceInfoHudPaintable"
-setmetatable(GeologicalResourceInfoHudPaintable, {__index = WaypointInfoHudPaintable})
-
-function GeologicalResourceInfoHudPaintable:_init_fields()
-    self.keyvalueDrawString = nil
-    self.fontHeight = 0
-end
-
-
-function GeologicalResourceInfoHudPaintable.new()
-    local self = setmetatable(WaypointInfoHudPaintable.new(), GeologicalResourceInfoHudPaintable)
-    self:_init_fields()
-        self.keyvalueDrawString = KeyValueDrawCharArray.new(GeologicalResourceInfoHudPaintable.RESOURCES, self.textX)
-    return self
-end
-
-
-function GeologicalResourceInfoHudPaintable:updateMeasurement(graphics)
-        WaypointInfoHudPaintable.updateMeasurement(self, graphics)
-        local font = graphics:getFont()
-        self.fontHeight = (2 * font:getHeight())
-end
-
-
-function GeologicalResourceInfoHudPaintable:updateSelectionInfo()
-        WaypointInfoHudPaintable.updateSelectionInfo(self)
-        local rtsLayer = self.rtsLayerP
-        local list = rtsLayer.geographicMapCellPositionAreaBase:getOccupyingGeographicMapCellPositionList()
-        local total = 0
-        do
-            local index = list:size()
-            while (function() index = index - 1 return index end)() >= 0 do
-            local geographicMapCellPosition = list:get(index)
-            total = total + (geographicMapCellPosition:getGeologicalResource():getTotal())
-            end
-        end
-        self.keyvalueDrawString:update(self:getPrimitiveLongUtil():getCharArray(total), self:getPrimitiveLongUtil():getCurrentTotalDigits())
-end
+(define (GeologicalResourceInfoHudPaintable.jinit_0 this)
+  (WaypointInfoHudPaintable.jinit_0 this)
+    
+    (set-field! f_fontHeight this 0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_keyvalueDrawString this (KeyValueDrawCharArray.jnew_2 (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES) (get-field f_textX this))))))
+(define (GeologicalResourceInfoHudPaintable.jnew_0)
+  (define this (new GeologicalResourceInfoHudPaintable% [jclass "GeologicalResourceInfoHudPaintable"]))
+  (GeologicalResourceInfoHudPaintable.jinit_0 this)
+  this)
 
 
-function GeologicalResourceInfoHudPaintable:paint(graphics)
-        WaypointInfoHudPaintable.paint(self, graphics)
-        self.keyvalueDrawString:paint(graphics, (self.y + self.fontHeight))
-end
-
-GeologicalResourceInfoHudPaintable.RESOURCES = "Resources: "
-
-return GeologicalResourceInfoHudPaintable
 

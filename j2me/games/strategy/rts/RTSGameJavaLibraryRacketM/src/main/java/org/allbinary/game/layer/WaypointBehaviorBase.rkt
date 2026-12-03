@@ -1,193 +1,143 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local WaypointBase = require("org.allbinary.game.layer.waypoint.WaypointBase")
-local BasicArrayList = require("org.allbinary.util.BasicArrayList")
-local BasicArrayListD = require("org.allbinary.util.BasicArrayListD")
-local TickableInterface = require("org.allbinary.game.tick.TickableInterface")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local GeographicMapCellHistory = require("org.allbinary.media.graphics.geography.map.GeographicMapCellHistory")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local BasicArrayListS = require("org.allbinary.util.BasicArrayListS")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/game/tick/TickableInterface.rkt")
+(lazy-require ["../../../../org/allbinary/game/layer/waypoint/WaypointBase.rkt" (WaypointBase.jstatic_NULL_WAYPOINT_BASE)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListD.rkt" (BasicArrayListD.jnew_0)])
+(lazy-require ["../../../../org/allbinary/util/BasicArrayListS.rkt" (BasicArrayListS.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/game/tick/TickableInterface.rkt"))
 
--- Java library Throwable. tostring gives the message like Java getMessage.
-local function java_exception(className, message, cause)
-    if cause == nil and type(message) == "table" then
-        cause = message
-        message = tostring(message)
-    end
-    local exception = {className = className, message = message, cause = cause}
-    function exception:getMessage() return self.message end
-    function exception:getCause() return self.cause end
-    function exception:printStackTrace() print(debug.traceback(tostring(self))) end
-    return setmetatable(exception, {__tostring = function(self) if self.message ~= nil then return tostring(self.message) end return self.className end})
-end
+(define WaypointBehaviorBase%
+  (class JObject%
+    (super-new)
+    (field [f_ownedWaypointList JR.null])
+    (field [f_waypointOverridesAttacking #f])
+    (field [f_waypoint JR.null])
+    (field [f_steeringVisitorList JR.null])
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.className this)))))
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #f))))
+    (define/public (jm_processTick_1 _allBinaryLayerManager)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getOwnedWaypointList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_ownedWaypointList this)))))
+    (define/public (jm_getWaypoint_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_waypoint this)))))
+    (define/public (jm_setWaypoint_1 _waypoint)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_waypoint this _waypoint))))
+    (define/public (jm_getSteeringVisitorList_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_steeringVisitorList this)))))
+    (define/public (jm_getMovementLogicAsString_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_isWaypointListEmptyOrOnlyTargets_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_isInSensorRange_2 _layerInterface _targetDistance)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCurrentTargetLayerInterface_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCurrentTargetingStateString_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_isTrackingWaypoint_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCurrentPathGeographicMapCellPosition_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getCurrentGeographicMapCellHistory_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_isWaypointOverridesAttacking_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_waypointOverridesAttacking this)))))
+    (define/public (jm_getNextUnvisitedPathGeographicMapCellPosition_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_needToMove_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setWaypointPathsList_1 _waypointPathsList)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_getWaypointPathsList_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setTarget_1 _layerInterface)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_setTargetWithDistance_2 _layerInterface _anotherTargetDistance)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_clearTarget_0)
+    (let ()
+      (let/ec jreturn
+        (raise (JR.newException "RuntimeException")))))
+    (define/public (jm_updatePathOnTargetMove_1 _reason)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (WaypointBehaviorBase.jclassValue) WaypointBehaviorBase%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local WaypointBehaviorBase = {}
-WaypointBehaviorBase.__index = WaypointBehaviorBase
-WaypointBehaviorBase.className = "WaypointBehaviorBase"
-
-function WaypointBehaviorBase:_init_fields()
-    self.ownedWaypointList = nil
-    self.waypointOverridesAttacking = true
-    self.waypoint = WaypointBase.NULL_WAYPOINT_BASE
-    self.steeringVisitorList = BasicArrayListD.new()
-end
-
-
-function WaypointBehaviorBase.new()
-    local self = setmetatable({}, WaypointBehaviorBase)
-    self:_init_fields()
-        self.ownedWaypointList = BasicArrayListS.new(1)
-    return self
-end
-
-
-function WaypointBehaviorBase:getName()
-        return getmetatable(self).className
-end
-
-
-function WaypointBehaviorBase:isRunning()
-        return false
-end
-
-
--- throws Exception
-function WaypointBehaviorBase:processTick(allBinaryLayerManager)
-end
-
-
-function WaypointBehaviorBase:getOwnedWaypointList()
-        return self.ownedWaypointList
-end
-
-
-function WaypointBehaviorBase:getWaypoint()
-        return self.waypoint
-end
-
-
-function WaypointBehaviorBase:setWaypoint(waypoint)
-        self.waypoint = waypoint
-end
-
-
-function WaypointBehaviorBase:getSteeringVisitorList()
-        return self.steeringVisitorList
-end
-
-
-function WaypointBehaviorBase:getMovementLogicAsString()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:isWaypointListEmptyOrOnlyTargets()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:isInSensorRange(layerInterface, targetDistance)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:getCurrentTargetLayerInterface()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:getCurrentTargetingStateString()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:isTrackingWaypoint()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:getCurrentPathGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:getCurrentGeographicMapCellHistory()
-        error(java_exception("RuntimeException"), 0)
-end
+(define (WaypointBehaviorBase.jinit_0 this)
+    
+    (set-field! f_waypointOverridesAttacking this #t)
+    (set-field! f_waypoint this (WaypointBase.jstatic_NULL_WAYPOINT_BASE))
+    (set-field! f_steeringVisitorList this (BasicArrayListD.jnew_0))
+    (let ()
+      (let/ec jreturn
+        (set-field! f_ownedWaypointList this (BasicArrayListS.jnew_1 1)))))
+(define (WaypointBehaviorBase.jnew_0)
+  (define this (new WaypointBehaviorBase% [jclass "WaypointBehaviorBase"]))
+  (WaypointBehaviorBase.jinit_0 this)
+  this)
 
 
-function WaypointBehaviorBase:isWaypointOverridesAttacking()
-        return self.waypointOverridesAttacking
-end
-
-
-function WaypointBehaviorBase:getNextUnvisitedPathGeographicMapCellPosition()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:needToMove()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:setWaypointPathsList(waypointPathsList)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
-function WaypointBehaviorBase:getWaypointPathsList()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function WaypointBehaviorBase:setTarget(layerInterface)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function WaypointBehaviorBase:setTargetWithDistance(layerInterface, anotherTargetDistance)
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function WaypointBehaviorBase:clearTarget()
-        error(java_exception("RuntimeException"), 0)
-end
-
-
--- throws Exception
-function WaypointBehaviorBase:updatePathOnTargetMove(reason)
-end
-
-return WaypointBehaviorBase
 

@@ -1,67 +1,58 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.displayable.canvas
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.displayable.canvas
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local GameFeatureImageCacheFactory = require("org.allbinary.image.GameFeatureImageCacheFactory")
-local LockedResources = require("org.allbinary.logic.system.security.licensing.LockedResources")
-local LockedUtil = require("org.allbinary.logic.system.security.licensing.LockedUtil")
-local LockablePaintable = require("org.allbinary.graphics.form.LockablePaintable")
-local ScrollCurrentSelectionForm = require("org.allbinary.graphics.form.ScrollCurrentSelectionForm")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/graphics/form/LockablePaintable.rkt")
+(lazy-require ["../../../../../org/allbinary/image/GameFeatureImageCacheFactory.rkt" (GameFeatureImageCacheFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/licensing/LockedResources.rkt" (LockedResources.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/system/security/licensing/LockedUtil.rkt" (LockedUtil.jm_getInstance_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/graphics/form/LockablePaintable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define PreGameLockablePaintable%
+  (class LockablePaintable%
+    (super-new)
+    (field [f_halfWidth 0])
+    (field [f_paintableForm JR.null])
+    (define/override (jm_paint_4 _graphics _currentIndex _x _y)
+    (let ()
+      (let/ec jreturn
+        (when (and (send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (>= (send (send this jm_getPaintableForm_0) jm_getSelectedIndex_0) (send this jm_getLockedIndex_0)))
+            (begin
+            (JR.className (send this jm_getAnimation_0)))))))
+    (define/public (jm_getPaintableForm_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_paintableForm this)))))))
+(define (PreGameLockablePaintable.jclassValue) PreGameLockablePaintable%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local PreGameLockablePaintable = {}
-PreGameLockablePaintable.__index = PreGameLockablePaintable
-PreGameLockablePaintable.className = "PreGameLockablePaintable"
-setmetatable(PreGameLockablePaintable, {__index = LockablePaintable})
-
-function PreGameLockablePaintable:_init_fields()
-    self.halfWidth = nil
-    self.paintableForm = nil
-end
-
-
-function PreGameLockablePaintable.new(paintableForm, lockedIndex)
-    local self = setmetatable(LockablePaintable.new(lockedIndex), PreGameLockablePaintable)
-    self:_init_fields()
-        -- super(...) made self above
-        self.paintableForm = paintableForm
-        self.halfWidth = GameFeatureImageCacheFactory.getInstance():getWithKey(LockedResources.getInstance().LOCKED_DEMO_GAME_FEATURE_RESOURCE):getWidth() / 2
-    return self
-end
-
-
-function PreGameLockablePaintable:paint(graphics, currentIndex, x, y)
-        if LockedUtil.getInstance():isLocked() and self:getPaintableForm():getSelectedIndex() >= self:getLockedIndex() then
-            self:getAnimation():paintXY(graphics, self:getPaintableForm():getDx() - self.halfWidth, self:getPaintableForm():getDy() + 34)
-        end
-end
+(define (PreGameLockablePaintable.jinit_2 this _paintableForm _lockedIndex)
+  (JR.superInit this 'jsuper_1 _lockedIndex)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_paintableForm this _paintableForm)
+        (set-field! f_halfWidth this (JR.idiv (JR.className (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_getWithKey_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0)))) 2)))))
+(define (PreGameLockablePaintable.jnew_2 _paintableForm _lockedIndex)
+  (define this (new PreGameLockablePaintable% [jclass "PreGameLockablePaintable"]))
+  (PreGameLockablePaintable.jinit_2 this _paintableForm _lockedIndex)
+  this)
 
 
-function PreGameLockablePaintable:getPaintableForm()
-        return self.paintableForm
-end
-
-return PreGameLockablePaintable
 

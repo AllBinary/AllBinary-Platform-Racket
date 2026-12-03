@@ -1,200 +1,191 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
--- local Graphics = require("javax.microedition.lcdui.Graphics")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local PaintableInterface = require("org.allbinary.graphics.paint.PaintableInterface")
-local Layer = require("org.allbinary.layer.Layer")
-local NamedInterface = require("org.allbinary.layer.NamedInterface")
-local CommonStrings = require("org.allbinary.string.CommonStrings")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"
+  "../../../../org/allbinary/layer/Layer.rkt"
+  "../../../../org/allbinary/layer/NamedInterface.rkt"
+  "../../../../java/lang/Integer.rkt")
+(lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/layer/Layer.rkt"))
+(provide (all-from-out "../../../../org/allbinary/layer/NamedInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/graphics/paint/PaintableInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AllBinaryTiledLayer%
+  (class Layer%
+    (super-new)
+    (field [f_cellWidth 0])
+    (field [f_cellHeight 0])
+    (field [f_halfWidth 0])
+    (field [f_halfHeight 0])
+    (field [f_halfCellWidth 0])
+    (field [f_halfCellHeight 0])
+    (field [f_dataId JR.null])
+    (define/public (jm_setCells_1 _mapTwoDArray)
+    (let ([_stringBuffer JR.null][_rows JR.null][_columns JR.null][_row JR.null][_col JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "Start: r: ")
+        (send _stringBuffer jm_appendint_1 (JR.length _mapTwoDArray))
+        (send _stringBuffer jm_append_1 " c: ")
+        (send _stringBuffer jm_appendint_1 (JR.length (vector-ref _mapTwoDArray 0)))
+        (send _stringBuffer jm_append_1 " rows: ")
+        (send _stringBuffer jm_appendint_1 (send this jm_getRows_0))
+        (send _stringBuffer jm_append_1 " columns: ")
+        (send _stringBuffer jm_appendint_1 (send this jm_getColumns_0))
+        (JR.className (get-field f_logUtil this))
+        (set! _rows (send this jm_getRows_0))
+        (set! _columns (send this jm_getColumns_0))
+        (begin
+            (set! _col 0)
+            (let/ec jbreak (let jloop () (when (< _col _columns)
+                (let/ec jcontinue
+            (begin
+                (set! _row 0)
+                (let/ec jbreak (let jloop () (when (< _row _rows)
+                    (let/ec jcontinue
+                (send this jm_setCell_3 _col _row (vector-ref (vector-ref _mapTwoDArray _row) _col)))
+                    (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                (set! _col (JR.i32 (+ _col 1))) (jloop))))))))
+    (define/public (jm_updateCells_3 _mapTwoDArray _fromTileId _toTileId)
+    (let ([_rows JR.null][_columns JR.null][_row JR.null][_col JR.null])
+      (let/ec jreturn
+        (set! _rows (send this jm_getRows_0))
+        (set! _columns (send this jm_getColumns_0))
+        (begin
+            (set! _col 0)
+            (let/ec jbreak (let jloop () (when (< _col _columns)
+                (let/ec jcontinue
+            (begin
+                (set! _row 0)
+                (let/ec jbreak (let jloop () (when (< _row _rows)
+                    (let/ec jcontinue
+                (when (= _fromTileId (vector-ref (vector-ref _mapTwoDArray _row) _col))
+                    (begin
+                    (vector-set! (vector-ref _mapTwoDArray _row) _col _toTileId)
+                    (send this jm_setCell_3 _col _row (vector-ref (vector-ref _mapTwoDArray _row) _col)))))
+                    (set! _row (JR.i32 (+ _row 1))) (jloop))))))
+                (set! _col (JR.i32 (+ _col 1))) (jloop))))))))
+    (define/public (jm_getName_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.className this)))))
+    (define/override (jm_paint_1 _graphics)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_paintThreed_1 _graphics)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getX2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (+ (get-field f_x this) (send this jm_getWidth_0)))))))
+    (define/public (jm_getY2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (+ (get-field f_y this) (send this jm_getHeight_0)))))))
+    (define/public (jm_getZ2_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (+ (get-field f_z this) (send this jm_getDepth_0)))))))
+    (define/public (jm_getCellWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cellWidth this)))))
+    (define/public (jm_getCellHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_cellHeight this)))))
+    (define/public (jm_getCell_2 _col _row)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (- 1))))))
+    (define/public (jm_getColumns_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (- 1))))))
+    (define/public (jm_getRows_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (- 1))))))
+    (define/public (jm_setCell_3 _col _row _tileIndex)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getHalfWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_halfWidth this)))))
+    (define/public (jm_getHalfHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_halfHeight this)))))
+    (define/public (jm_getDataId_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_dataId this)))))
+    (define/public (jm_getHalfCellWidth_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_halfCellWidth this)))))
+    (define/public (jm_getHalfCellHeight_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_halfCellHeight this)))))
+    (define/public (jm_isOnTileLayer_2 _column _row)
+    (let ()
+      (let/ec jreturn
+        (if (and (and (and (> (send this jm_getColumns_0) _column) (> (send this jm_getRows_0) _row)) (>= _row 0)) (>= _column 0))
+            (begin
+            (jreturn #t))
+            (begin
+            (jreturn #f))))))
+    (define/public (jm_getAnimatedTile_1 _animationTileIndex)
+    (let ()
+      (let/ec jreturn
+        (jreturn _animationTileIndex))))))
+(define (AllBinaryTiledLayer.jclassValue) AllBinaryTiledLayer%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local AllBinaryTiledLayer = {}
-AllBinaryTiledLayer.__index = AllBinaryTiledLayer
-AllBinaryTiledLayer.className = "AllBinaryTiledLayer"
-setmetatable(AllBinaryTiledLayer, {__index = Layer})
-
-function AllBinaryTiledLayer:_init_fields()
-    self.cellWidth = nil
-    self.cellHeight = nil
-    self.halfWidth = nil
-    self.halfHeight = nil
-    self.halfCellWidth = nil
-    self.halfCellHeight = nil
-    self.dataId = nil
-end
-
-
-function AllBinaryTiledLayer.new(dataId, width, height, cellWidth, cellHeight)
-    local self = setmetatable(Layer.new(0, 0), AllBinaryTiledLayer)
-    self:_init_fields()
-        -- super(...) made self above
-        self.dataId = dataId
-        self:setLayerWidth(width)
-        self:setLayerHeight(height)
-        Layer.setPosition(self, 0, 0, 0)
-        self.cellWidth = cellWidth
-        self.cellHeight = cellHeight
-        self.halfWidth = (((self:getWidth()) // (1 << (1))))
-        self.halfHeight = (((self:getHeight()) // (1 << (1))))
-        self.halfCellWidth = (((cellWidth) // (1 << (1))))
-        self.halfCellHeight = (((cellHeight) // (1 << (1))))
-    return self
-end
-
-
-function AllBinaryTiledLayer:setCells(mapTwoDArray)
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("Start: r: ")
-        stringBuffer:appendint((mapTwoDArray.n or #mapTwoDArray))
-        stringBuffer:append(" c: ")
-        stringBuffer:appendint((mapTwoDArray[1].n or #mapTwoDArray[1]))
-        stringBuffer:append(" rows: ")
-        stringBuffer:appendint(self:getRows())
-        stringBuffer:append(" columns: ")
-        stringBuffer:appendint(self:getColumns())
-        self.logUtil:putF(tostring(stringBuffer), self, "setCells")
-        local rows = self:getRows()
-        local columns = self:getColumns()
-        for col = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                self:setCell(col, row, mapTwoDArray[row + 1][col + 1])
-            end
-        end
-end
-
-
-function AllBinaryTiledLayer:updateCells(mapTwoDArray, fromTileId, toTileId)
-        local rows = self:getRows()
-        local columns = self:getColumns()
-        for col = 0, columns - 1 do
-            for row = 0, rows - 1 do
-                if fromTileId == mapTwoDArray[row + 1][col + 1] then
-                    mapTwoDArray[row + 1][col + 1] = toTileId
-                    self:setCell(col, row, mapTwoDArray[row + 1][col + 1])
-                end
-            end
-        end
-end
-
-
-function AllBinaryTiledLayer:getName()
-        return getmetatable(self).className
-end
-
-
-function AllBinaryTiledLayer:paint(graphics)
-end
-
-
-function AllBinaryTiledLayer:paintThreed(graphics)
-end
-
-
-function AllBinaryTiledLayer:getX2()
-        return self.x + self:getWidth()
-end
-
-
-function AllBinaryTiledLayer:getY2()
-        return self.y + self:getHeight()
-end
-
-
-function AllBinaryTiledLayer:getZ2()
-        return java_int((self.z + self:getDepth()))
-end
-
-
-function AllBinaryTiledLayer:getCellWidth()
-        return self.cellWidth
-end
-
-
-function AllBinaryTiledLayer:getCellHeight()
-        return self.cellHeight
-end
-
-
-function AllBinaryTiledLayer:getCell(col, row)
-        return -1
-end
-
-
-function AllBinaryTiledLayer:getColumns()
-        return -1
-end
-
-
-function AllBinaryTiledLayer:getRows()
-        return -1
-end
-
-
-function AllBinaryTiledLayer:setCell(col, row, tileIndex)
-end
-
-
-function AllBinaryTiledLayer:getHalfWidth()
-        return self.halfWidth
-end
-
-
-function AllBinaryTiledLayer:getHalfHeight()
-        return self.halfHeight
-end
-
-
-function AllBinaryTiledLayer:getDataId()
-        return self.dataId
-end
-
-
-function AllBinaryTiledLayer:getHalfCellWidth()
-        return self.halfCellWidth
-end
-
-
-function AllBinaryTiledLayer:getHalfCellHeight()
-        return self.halfCellHeight
-end
-
-
-function AllBinaryTiledLayer:isOnTileLayer(column, row)
-        if self:getColumns() > column and self:getRows() > row and row >= 0 and column >= 0 then
-            return true
-        else
-            return false
-        end
-end
+(define (AllBinaryTiledLayer.jinit_5 this _dataId _width _height _cellWidth _cellHeight)
+  (Layer.jinit_2 this 0 0)
+    
+    
+    
+    
+    
+    
+    
+    (let ()
+      (let/ec jreturn
+        (void)
+        (set-field! f_dataId this _dataId)
+        (send this jm_setLayerWidth_1 _width)
+        (send this jm_setLayerHeight_1 _height)
+        (send this jm_setPosition_3 0 0 0)
+        (set-field! f_cellWidth this _cellWidth)
+        (set-field! f_cellHeight this _cellHeight)
+        (set-field! f_halfWidth this (arithmetic-shift (send this jm_getWidth_0) (- (bitwise-and 1 31))))
+        (set-field! f_halfHeight this (arithmetic-shift (send this jm_getHeight_0) (- (bitwise-and 1 31))))
+        (set-field! f_halfCellWidth this (arithmetic-shift _cellWidth (- (bitwise-and 1 31))))
+        (set-field! f_halfCellHeight this (arithmetic-shift _cellHeight (- (bitwise-and 1 31)))))))
+(define (AllBinaryTiledLayer.jnew_5 _dataId _width _height _cellWidth _cellHeight)
+  (define this (new AllBinaryTiledLayer% [jclass "AllBinaryTiledLayer"]))
+  (AllBinaryTiledLayer.jinit_5 this _dataId _width _height _cellWidth _cellHeight)
+  this)
 
 
-function AllBinaryTiledLayer:getAnimatedTile(animationTileIndex)
-        return animationTileIndex
-end
-
-return AllBinaryTiledLayer
 

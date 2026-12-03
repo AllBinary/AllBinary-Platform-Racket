@@ -1,49 +1,50 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2007 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.resource
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2007 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.resource
 
-local TouchButtonResource = require("org.allbinary.input.motion.button.TouchButtonResource")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/input/motion/button/TouchButtonResource.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/input/motion/button/TouchButtonResource.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TouchButtonUpgradeResource%
+  (class TouchButtonResource%
+    (super-new)))
+(define (TouchButtonUpgradeResource.jclassValue) TouchButtonUpgradeResource%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define TouchButtonUpgradeResource.jcell_instance 'jnone)
+(define (TouchButtonUpgradeResource.jstatic_instance)
+  (when (eq? TouchButtonUpgradeResource.jcell_instance 'jnone) (set! TouchButtonUpgradeResource.jcell_instance (TouchButtonUpgradeResource.jnew_0)))
+  TouchButtonUpgradeResource.jcell_instance)
+(define (TouchButtonUpgradeResource.jsetstatic_instance value) (set! TouchButtonUpgradeResource.jcell_instance value))
 
-local TouchButtonUpgradeResource = {}
-TouchButtonUpgradeResource.__index = TouchButtonUpgradeResource
-TouchButtonUpgradeResource.className = "TouchButtonUpgradeResource"
-setmetatable(TouchButtonUpgradeResource, {__index = TouchButtonResource})
+(define (TouchButtonUpgradeResource.jinit_0 this)
+  (JR.superInit this 'jsuper_2 "/touch_button_upgrade_64_by_64.png" "/touch_button_upgrade_hint_64_by_64.png")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (TouchButtonUpgradeResource.jnew_0)
+  (define this (new TouchButtonUpgradeResource% [jclass "TouchButtonUpgradeResource"]))
+  (TouchButtonUpgradeResource.jinit_0 this)
+  this)
+
+(define (TouchButtonUpgradeResource.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (TouchButtonUpgradeResource.jstatic_instance)))))
 
 
-function TouchButtonUpgradeResource.getInstance()
-        return TouchButtonUpgradeResource.instance
-end
-
-
-function TouchButtonUpgradeResource.new()
-    local self = setmetatable(TouchButtonResource.new("/touch_button_upgrade_64_by_64.png", "/touch_button_upgrade_hint_64_by_64.png"), TouchButtonUpgradeResource)
-        -- super(...) made self above
-    return self
-end
-
-TouchButtonUpgradeResource.instance = TouchButtonUpgradeResource.new()
-
-return TouchButtonUpgradeResource
 

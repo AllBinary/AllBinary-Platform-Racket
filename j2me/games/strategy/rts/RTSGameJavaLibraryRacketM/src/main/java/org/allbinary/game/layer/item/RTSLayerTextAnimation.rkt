@@ -1,72 +1,64 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.item
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.item
 
--- local Font = require("javax.microedition.lcdui.Font")
--- local Graphics = require("javax.microedition.lcdui.Graphics")
--- local Image = require("javax.microedition.lcdui.Image")
-local Animation = require("org.allbinary.animation.Animation")
-local MyFontProcessor = require("org.allbinary.graphics.font.MyFontProcessor")
-local UpdateMyFontInterface = require("org.allbinary.graphics.font.UpdateMyFontInterface")
-local UpdateMyFontProcessor = require("org.allbinary.graphics.font.UpdateMyFontProcessor")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/animation/Animation.rkt"
+  "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt")
+(lazy-require ["../../../../../org/allbinary/graphics/font/MyFontProcessor.rkt" (MyFontProcessor.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/font/UpdateMyFontProcessor.rkt" (UpdateMyFontProcessor.jnew_1)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/animation/Animation.rkt"))
+(provide (all-from-out "../../../../../org/allbinary/graphics/font/UpdateMyFontInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define RTSLayerTextAnimation%
+  (class Animation%
+    (super-new)
+    (field [f_image JR.null])
+    (field [f_text JR.null])
+    (field [f_myFontProcessor JR.null])
+    (field [f_fontHeight 0])
+    (define/override (jm_updateMeasurement_1 _graphics)
+    (let ([_font JR.null])
+      (let/ec jreturn
+        (set! _font (send _graphics jm_getFont_0))
+        (set-field! f_fontHeight this (send _font jm_getHeight_0))
+        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+    (define/override (jm_paintXY_3 _graphics _x _y)
+    (let ([_adjustedCostY JR.null])
+      (let/ec jreturn
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (super jm_paintXY_3 _graphics _x _y)
+        (set! _adjustedCostY (JR.i32 (- (send (get-field f_image this) jm_getHeight_0) (get-field f_fontHeight this))))
+        (send _graphics jm_drawString_4 (get-field f_text this) _x (JR.i32 (+ _y _adjustedCostY)) 0))))))
+(define (RTSLayerTextAnimation.jclassValue) RTSLayerTextAnimation%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RTSLayerTextAnimation = {}
-RTSLayerTextAnimation.__index = RTSLayerTextAnimation
-RTSLayerTextAnimation.className = "RTSLayerTextAnimation"
-setmetatable(RTSLayerTextAnimation, {__index = Animation})
-
-function RTSLayerTextAnimation:_init_fields()
-    self.image = nil
-    self.text = nil
-    self.myFontProcessor = UpdateMyFontProcessor.new(self)
-    self.fontHeight = 0
-end
-
-
-function RTSLayerTextAnimation.new(text, image)
-    local self = setmetatable(Animation.new(), RTSLayerTextAnimation)
-    self:_init_fields()
-        self.text = text
-        self.image = image
-    return self
-end
-
-
-function RTSLayerTextAnimation:updateMeasurement(graphics)
-        local font = graphics:getFont()
-        self.fontHeight = font:getHeight()
-        self.myFontProcessor = MyFontProcessor.getInstance()
-end
+(define (RTSLayerTextAnimation.jinit_2 this _text _image)
+    
+    
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_fontHeight this 0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_text this _text)
+        (set-field! f_image this _image))))
+(define (RTSLayerTextAnimation.jnew_2 _text _image)
+  (define this (new RTSLayerTextAnimation% [jclass "RTSLayerTextAnimation"]))
+  (RTSLayerTextAnimation.jinit_2 this _text _image)
+  this)
 
 
-function RTSLayerTextAnimation:paintXY(graphics, x, y)
-        self.myFontProcessor:process(graphics)
-        Animation.paintXY(self, graphics, x, y)
-        local adjustedCostY = self.image:getHeight() - self.fontHeight
-        graphics:drawString(self.text, x, y + adjustedCostY, 0)
-end
-
-return RTSLayerTextAnimation
 

@@ -1,48 +1,49 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.media.audio
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.audio
 
-local CompositeSound = require("org.allbinary.media.audio.CompositeSound")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "./CompositeSound.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "./CompositeSound.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define AttackSound%
+  (class CompositeSound%
+    (super-new)))
+(define (AttackSound.jclassValue) AttackSound%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define AttackSound.jcell_soundInterface 'jnone)
+(define (AttackSound.jstatic_soundInterface)
+  (when (eq? AttackSound.jcell_soundInterface 'jnone) (set! AttackSound.jcell_soundInterface (AttackSound.jnew_0)))
+  AttackSound.jcell_soundInterface)
+(define (AttackSound.jsetstatic_soundInterface value) (set! AttackSound.jcell_soundInterface value))
 
-local AttackSound = {}
-AttackSound.__index = AttackSound
-AttackSound.className = "AttackSound"
-setmetatable(AttackSound, {__index = CompositeSound})
+(define (AttackSound.jinit_0 this)
+  (JR.superInit this 'jsuper_1 "resource:/wav/attack.wav")
+    (let ()
+      (let/ec jreturn
+        (void))))
+(define (AttackSound.jnew_0)
+  (define this (new AttackSound% [jclass "AttackSound"]))
+  (AttackSound.jinit_0 this)
+  this)
+
+(define (AttackSound.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (AttackSound.jstatic_soundInterface)))))
 
 
-function AttackSound.new()
-    local self = setmetatable(CompositeSound.new("resource:/wav/attack.wav"), AttackSound)
-        -- super(...) made self above
-    return self
-end
-
-
-function AttackSound.getInstance()
-        return AttackSound.soundInterface
-end
-
-AttackSound.soundInterface = AttackSound.new()
-
-return AttackSound
 

@@ -1,81 +1,71 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.geological.resources
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.geological.resources
+
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+
+(define GeologicalResource%
+  (class JObject%
+    (super-new)
+    (field [f_total 0])
+    (field [f_initTotal 0])
+    (define/public (jm_init_0)
+    (let ()
+      (let/ec jreturn
+        (send this jm_setTotal_1 (get-field f_initTotal this)))))
+    (define/public (jm_add_1 _value)
+    (let ([_max JR.null])
+      (let/ec jreturn
+        (set! _max (Integer.jstatic_MAX_VALUE))
+        (if (> (JR.i32 (+ (send this jm_getTotal_0) _value)) _max)
+            (begin
+            (send this jm_setTotal_1 _max))
+            (begin
+            (send this jm_setTotal_1 (JR.i32 (+ (send this jm_getTotal_0) _value))))))))
+    (define/public (jm_remove_1 _value)
+    (let ()
+      (let/ec jreturn
+        (if (< (JR.i32 (- (send this jm_getTotal_0) _value)) 0)
+            (begin
+            (send this jm_setTotal_1 0))
+            (begin
+            (send this jm_setTotal_1 (JR.i32 (- (send this jm_getTotal_0) _value))))))))
+    (define/public (jm_getTotal_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_total this)))))
+    (define/public (jm_setTotal_1 _total)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_total this _total))))))
+(define (GeologicalResource.jclassValue) GeologicalResource%)
+
+(define (GeologicalResource.jinit_1 this _initTotal)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_initTotal this _initTotal)
+        (send this jm_init_0))))
+(define (GeologicalResource.jnew_1 _initTotal)
+  (define this (new GeologicalResource% [jclass "GeologicalResource"]))
+  (GeologicalResource.jinit_1 this _initTotal)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local GeologicalResource = {}
-GeologicalResource.__index = GeologicalResource
-GeologicalResource.className = "GeologicalResource"
-
-function GeologicalResource:_init_fields()
-    self.total = 0
-    self.initTotal = nil
-end
-
-
-function GeologicalResource.new(initTotal)
-    local self = setmetatable({}, GeologicalResource)
-    self:_init_fields()
-        self.initTotal = initTotal
-        self:init()
-    return self
-end
-
-
-function GeologicalResource:init()
-        self:setTotal(self.initTotal)
-end
-
-
-function GeologicalResource:add(value)
-        local max = Integer.MAX_VALUE
-        if self:getTotal() + value > max then
-            self:setTotal(max)
-        else
-            self:setTotal(self:getTotal() + value)
-        end
-end
-
-
-function GeologicalResource:remove(value)
-        if self:getTotal() - value < 0 then
-            self:setTotal(0)
-        else
-            self:setTotal(self:getTotal() - value)
-        end
-end
-
-
-function GeologicalResource:getTotal()
-        return self.total
-end
-
-
-function GeologicalResource:setTotal(total)
-        self.total = total
-end
-
-return GeologicalResource
 

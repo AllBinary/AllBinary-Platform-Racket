@@ -21,6 +21,7 @@
 (lazy-require ["../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
 (lazy-require ["./TrackingEventHandler.rkt" (TrackingEventHandler.jm_getInstance_0)])
 (provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/logic/util/event/AllBinaryEventObject.rkt"))
 
 (define TrackingEvent%
   (class AllBinaryEventObject%
@@ -52,15 +53,18 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TrackingEvent.jclassValue) TrackingEvent%)
 
-(define (TrackingEvent.jnew_1 _allBinaryLayerInterface)
-  (define this (new TrackingEvent% [jclass "TrackingEvent"]))
+(define (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
+  (JR.superInit this 'jsuper_1 _allBinaryLayerInterface)
     (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)
         (when (not (eq? _allBinaryLayerInterface (TrackingEventHandler.jm_getInstance_0)))
             (begin
-            (send this jm_setLayerInterface_1 _allBinaryLayerInterface)))))
+            (send this jm_setLayerInterface_1 _allBinaryLayerInterface))))))
+(define (TrackingEvent.jnew_1 _allBinaryLayerInterface)
+  (define this (new TrackingEvent% [jclass "TrackingEvent"]))
+  (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
   this)
 
 

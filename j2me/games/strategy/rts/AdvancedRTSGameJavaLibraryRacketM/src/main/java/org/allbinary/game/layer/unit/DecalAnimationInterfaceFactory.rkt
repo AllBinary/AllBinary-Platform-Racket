@@ -1,63 +1,58 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2006 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.unit
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2006 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.unit
 
-local BasicGameResources = require("org.allbinary.game.layer.resources.BasicGameResources")
-local AnimationInterfaceFactoryInterface = require("org.allbinary.animation.AnimationInterfaceFactoryInterface")
-local FeaturedAnimationInterfaceFactoryInterfaceFactory = require("org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
-local NullRotationAnimationFactory = require("org.allbinary.animation.NullRotationAnimationFactory")
-local BasicColor = require("org.allbinary.graphics.color.BasicColor")
-local BasicColorFactory = require("org.allbinary.graphics.color.BasicColorFactory")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.rkt" (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/animation/NullRotationAnimationFactory.rkt" (NullRotationAnimationFactory.jm_getFactoryInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/color/BasicColorFactory.rkt" (BasicColorFactory.jm_getInstance_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define DecalAnimationInterfaceFactory%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getAnimationFactory_2 _basicGameResources _basicColor)
+    (let ([_animationInterfaceFactoryInterface JR.null])
+      (let/ec jreturn
+        (set! _animationInterfaceFactoryInterface JR.null)
+        (if (eq? _basicColor (get-field f_RED (BasicColorFactory.jm_getInstance_0)))
+            (begin
+            (set! _animationInterfaceFactoryInterface (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE _basicGameResources))))
+            (begin
+            (set! _animationInterfaceFactoryInterface (NullRotationAnimationFactory.jm_getFactoryInstance_0))))
+        (jreturn _animationInterfaceFactoryInterface))))))
+(define (DecalAnimationInterfaceFactory.jclassValue) DecalAnimationInterfaceFactory%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define DecalAnimationInterfaceFactory.jcell_instance 'jnone)
+(define (DecalAnimationInterfaceFactory.jstatic_instance)
+  (when (eq? DecalAnimationInterfaceFactory.jcell_instance 'jnone) (set! DecalAnimationInterfaceFactory.jcell_instance (DecalAnimationInterfaceFactory.jnew_0)))
+  DecalAnimationInterfaceFactory.jcell_instance)
+(define (DecalAnimationInterfaceFactory.jsetstatic_instance value) (set! DecalAnimationInterfaceFactory.jcell_instance value))
 
-local DecalAnimationInterfaceFactory = {}
-DecalAnimationInterfaceFactory.__index = DecalAnimationInterfaceFactory
-DecalAnimationInterfaceFactory.className = "DecalAnimationInterfaceFactory"
+(define (DecalAnimationInterfaceFactory.jinit_0 this)
+  (void))
+(define (DecalAnimationInterfaceFactory.jnew_0)
+  (define this (new DecalAnimationInterfaceFactory% [jclass "DecalAnimationInterfaceFactory"]))
+  (DecalAnimationInterfaceFactory.jinit_0 this)
+  this)
 
-function DecalAnimationInterfaceFactory.new()
-    local self = setmetatable({}, DecalAnimationInterfaceFactory)
-    return self
-end
-
-
-function DecalAnimationInterfaceFactory.getInstance()
-        return DecalAnimationInterfaceFactory.instance
-end
+(define (DecalAnimationInterfaceFactory.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (DecalAnimationInterfaceFactory.jstatic_instance)))))
 
 
--- throws Exception
-function DecalAnimationInterfaceFactory:getAnimationFactory(basicGameResources, basicColor)
-        local animationInterfaceFactoryInterface = nil
-        if basicColor == BasicColorFactory.getInstance().RED then
-            animationInterfaceFactoryInterface = FeaturedAnimationInterfaceFactoryInterfaceFactory.getInstance():get(basicGameResources.RESOURCE)
-        else
-            animationInterfaceFactoryInterface = NullRotationAnimationFactory.getFactoryInstance()
-        end
-        return animationInterfaceFactoryInterface
-end
-
-DecalAnimationInterfaceFactory.instance = DecalAnimationInterfaceFactory.new()
-
-return DecalAnimationInterfaceFactory
 

@@ -1,100 +1,92 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.behavior.topview
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.behavior.topview
 
-local GameLayerBehavior = require("org.allbinary.game.layer.behavior.GameLayerBehavior")
-local BasicAccelerationProperties = require("org.allbinary.game.physics.acceleration.BasicAccelerationProperties")
-local VelocityProperties = require("org.allbinary.game.physics.velocity.VelocityProperties")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt"
+  "../../../../../org/allbinary/game/layer/behavior/GameLayerBehavior.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../org/allbinary/game/layer/behavior/GameLayerBehavior.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define TopViewGameLayerBehavior%
+  (class GameLayerBehavior%
+    (super-new)
+    (field [f_maxGravityActionIndex 0])
+    (field [f_isJumpAction #f])
+    (field [f_isJumpOver #f])
+    (field [f_isFallingWithoutJumpAttempt #f])
+    (field [f_gravityActionIndex 0])
+    (define/public (jm_gravity_0)
+    (let ()
+      (let/ec jreturn
+        (when (= (get-field f_gravityActionIndex this) 0)
+            (begin
+            (set-field! f_gravityActionIndex this (JR.i32 (+ (get-field f_gravityActionIndex this) 1)))
+            (set-field! f_isFallingWithoutJumpAttempt this #t))))))
+    (define/public (jm_land_1 _velocityProperties)
+    (let ()
+      (let/ec jreturn
+        (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
+        (send this jm_landReset_0))))
+    (define/public (jm_landReset_0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_gravityActionIndex this 0)
+        (set-field! f_isFallingWithoutJumpAttempt this #f)
+        (set-field! f_isJumpAction this #t)
+        (set-field! f_isJumpOver this #f))))
+    (define/public (jm_up_4 _velocityProperties _acceleration _jumpBehavior _accelerationMultiplier)
+    (let ([_acceleration2 JR.null])
+      (let/ec jreturn
+        (if (not (get-field f_isJumpOver this))
+            (begin
+            (if (< (get-field f_gravityActionIndex this) (get-field f_maxGravityActionIndex this))
+                (begin
+                (set! _acceleration2 (JR.i32 (* (JR.i32 (- (send _acceleration jm_getForward_0))) _accelerationMultiplier)))
+                (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
+                (send _velocityProperties jm_limitXYToForwardAndReverseMaxVelocity_0)
+                (set-field! f_gravityActionIndex this (JR.i32 (+ (get-field f_gravityActionIndex this) 1))))
+                (begin
+                (void))))
+            (begin
+            (void)))
+        (when (get-field f_isJumpAction this)
+            (begin
+            (send _jumpBehavior jm_process_0)
+            (set-field! f_isJumpAction this #f))))))
+    (define/public (jm_inputFrames_1 _velocityProperties)
+    (let ()
+      (let/ec jreturn
+        (when (and (> (get-field f_gravityActionIndex this) 0) (> (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0)) 0))
+            (begin
+            (set-field! f_isJumpOver this #t))))))))
+(define (TopViewGameLayerBehavior.jclassValue) TopViewGameLayerBehavior%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local TopViewGameLayerBehavior = {}
-TopViewGameLayerBehavior.__index = TopViewGameLayerBehavior
-TopViewGameLayerBehavior.className = "TopViewGameLayerBehavior"
-setmetatable(TopViewGameLayerBehavior, {__index = GameLayerBehavior})
-
-function TopViewGameLayerBehavior:_init_fields()
-    self.maxGravityActionIndex = nil
-    self.isJumpAction = true
-    self.isJumpOver = false
-    self.isFallingWithoutJumpAttempt = false
-    self.gravityActionIndex = 0
-end
-
-
-function TopViewGameLayerBehavior.new(maxGravityActionIndex)
-    local self = setmetatable(GameLayerBehavior.new(), TopViewGameLayerBehavior)
-    self:_init_fields()
-        self.maxGravityActionIndex = maxGravityActionIndex
-    return self
-end
-
-
-function TopViewGameLayerBehavior:gravity()
-        if self.gravityActionIndex == 0 then
-            self.gravityActionIndex = self.gravityActionIndex + 1
-            self.isFallingWithoutJumpAttempt = true
-        end
-end
-
-
-function TopViewGameLayerBehavior:land(velocityProperties)
-        velocityProperties:getVelocityYBasicDecimalP():setint(0)
-        self:landReset()
-end
-
-
-function TopViewGameLayerBehavior:landReset()
-        self.gravityActionIndex = 0
-        self.isFallingWithoutJumpAttempt = false
-        self.isJumpAction = true
-        self.isJumpOver = false
-end
-
-
-function TopViewGameLayerBehavior:up(velocityProperties, acceleration, jumpBehavior, accelerationMultiplier)
-        if not self.isJumpOver then
-            if self.gravityActionIndex < self.maxGravityActionIndex then
-                local acceleration2 = -acceleration:getForward() * accelerationMultiplier
-                velocityProperties:getVelocityYBasicDecimalP():addint(acceleration2)
-                velocityProperties:limitXYToForwardAndReverseMaxVelocity()
-                self.gravityActionIndex = self.gravityActionIndex + 1
-            else
-            end
-        else
-        end
-        if self.isJumpAction then
-            jumpBehavior:process()
-            self.isJumpAction = false
-        end
-end
+(define (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
+    
+    (set-field! f_isJumpAction this #t)
+    (set-field! f_isJumpOver this #f)
+    (set-field! f_isFallingWithoutJumpAttempt this #f)
+    (set-field! f_gravityActionIndex this 0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_maxGravityActionIndex this _maxGravityActionIndex))))
+(define (TopViewGameLayerBehavior.jnew_1 _maxGravityActionIndex)
+  (define this (new TopViewGameLayerBehavior% [jclass "TopViewGameLayerBehavior"]))
+  (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
+  this)
 
 
-function TopViewGameLayerBehavior:inputFrames(velocityProperties)
-        if self.gravityActionIndex > 0 and velocityProperties:getVelocityYBasicDecimalP():getUnscaled() > 0 then
-            self.isJumpOver = true
-        end
-end
-
-return TopViewGameLayerBehavior
 

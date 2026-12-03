@@ -1,111 +1,100 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
 
-local AllBinaryLayer = require("org.allbinary.layer.AllBinaryLayer")
-local LayerDistanceUtil = require("org.allbinary.math.LayerDistanceUtil")
-local PriorityRunnable = require("org.allbinary.thread.PriorityRunnable")
-local RunnableInterface = require("org.allbinary.thread.RunnableInterface")
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt"
+  "../../../../org/allbinary/thread/PriorityRunnable.rkt"
+  "../../../../org/allbinary/thread/RunnableInterface.rkt"
+  "../../../../java/lang/Integer.rkt"
+  "../../../../java/lang/Thread.rkt")
+(lazy-require ["../../../../org/allbinary/math/LayerDistanceUtil.rkt" (LayerDistanceUtil.jm_getInstance_0)])
+(lazy-require ["./NullPathFindingLayer.rkt" (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)])
+(provide (all-defined-out))
+(provide (all-from-out "../../../../org/allbinary/thread/RunnableInterface.rkt"))
+(provide (all-from-out "../../../../org/allbinary/thread/PriorityRunnable.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define WaypointPathRunnableBase%
+  (class JObject%
+    (super-new)
+    (field [f_layerDistanceUtil JR.null])
+    (field [f_pathFindingLayer JR.null])
+    (field [f_targetPathFindingLayer JR.null])
+    (field [f_priorityP 0])
+    (field [f_runningP #f])
+    (define/public (jm_isRunning_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_runningP this)))))
+    (define/public (jm_setRunning_1 _isRunning)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_runningP this _isRunning))))
+    (define/public (jm_setThread_1 _thread)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_setTargetLayer_1 _waypointLayer)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_targetPathFindingLayer this _waypointLayer)
+        (send this jm_setPriority_0))))
+    (define/public (jm_setPriority_0)
+    (let ([_pathFindingLayer JR.null][_targetLayer JR.null][_distance JR.null][_distanceCategory JR.null])
+      (let/ec jreturn
+        (set! _pathFindingLayer (get-field f_pathFindingLayer this))
+        (set! _targetLayer (get-field f_targetPathFindingLayer this))
+        (when (not (JR.null? _targetLayer))
+            (begin
+            (set! _distance (send (get-field f_layerDistanceUtil this) jm_getDistance_2 _targetLayer _pathFindingLayer))
+            (set! _distanceCategory (JR.idiv _distance 70))
+            (set-field! f_priorityP this _distanceCategory))))))
+    (define/public (jm_getTargetLayer_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_targetPathFindingLayer this)))))
+    (define/public (jm_setUnitLayer_1 _unitLayer)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_pathFindingLayer this _unitLayer))))
+    (define/public (jm_getPriority_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_priorityP this)))))
+    (define/public (jm_isDone_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn #t))))
+    (define/public (jm_run_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_reset_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (WaypointPathRunnableBase.jclassValue) WaypointPathRunnableBase%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local WaypointPathRunnableBase = {}
-WaypointPathRunnableBase.__index = WaypointPathRunnableBase
-WaypointPathRunnableBase.className = "WaypointPathRunnableBase"
-
-function WaypointPathRunnableBase:_init_fields()
-    self.layerDistanceUtil = LayerDistanceUtil.getInstance()
-    self.pathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.targetPathFindingLayer = NullPathFindingLayer.NULL_PATH_FINDING_LAYER
-    self.priorityP = Integer.MAX_VALUE
-    self.runningP = false
-end
-
-function WaypointPathRunnableBase.new()
-    local self = setmetatable({}, WaypointPathRunnableBase)
-    self:_init_fields()
-    return self
-end
-
-
-function WaypointPathRunnableBase:isRunning()
-        return self.runningP
-end
-
-
-function WaypointPathRunnableBase:setRunning(isRunning)
-        self.runningP = isRunning
-end
-
-
--- throws Exception
-function WaypointPathRunnableBase:setThread(thread)
-end
-
-
-function WaypointPathRunnableBase:setTargetLayer(waypointLayer)
-        self.targetPathFindingLayer = waypointLayer
-        self:setPriority()
-end
-
-
-function WaypointPathRunnableBase:setPriority()
-        local pathFindingLayer = self.pathFindingLayer
-        local targetLayer = self.targetPathFindingLayer
-        if targetLayer ~= nil then
-            local distance = self.layerDistanceUtil:getDistance(targetLayer, pathFindingLayer)
-            local distanceCategory = java_idiv(distance, 70)
-            self.priorityP = distanceCategory
-        end
-end
-
-
-function WaypointPathRunnableBase:getTargetLayer()
-        return self.targetPathFindingLayer
-end
-
-
-function WaypointPathRunnableBase:setUnitLayer(unitLayer)
-        self.pathFindingLayer = unitLayer
-end
-
-
-function WaypointPathRunnableBase:getPriority()
-        return self.priorityP
-end
-
-
-function WaypointPathRunnableBase:isDone()
-        return true
-end
+(define (WaypointPathRunnableBase.jinit_0 this)
+    (set-field! f_layerDistanceUtil this (LayerDistanceUtil.jm_getInstance_0))
+    (set-field! f_pathFindingLayer this (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER))
+    (set-field! f_targetPathFindingLayer this (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER))
+    (set-field! f_priorityP this (Integer.jstatic_MAX_VALUE))
+    
+  (void))
+(define (WaypointPathRunnableBase.jnew_0)
+  (define this (new WaypointPathRunnableBase% [jclass "WaypointPathRunnableBase"]))
+  (WaypointPathRunnableBase.jinit_0 this)
+  this)
 
 
-function WaypointPathRunnableBase:run()
-end
-
-
-function WaypointPathRunnableBase:reset()
-end
-
-return WaypointPathRunnableBase
 

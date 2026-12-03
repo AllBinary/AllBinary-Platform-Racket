@@ -1,35 +1,35 @@
--- Generated Code Do Not Modify
--- package org.platform.graphics
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.platform.graphics
 
-local OpenGLImageUtilBase = require("org.allbinary.image.opengles.OpenGLImageUtilBase")
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt"
+  "../../../org/allbinary/image/opengles/OpenGLImageUtilBase.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../org/allbinary/image/opengles/OpenGLImageUtilBase.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define OpenGLImageUtil%
+  (class OpenGLImageUtilBase%
+    (super-new)))
+(define (OpenGLImageUtil.jclassValue) OpenGLImageUtil%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define OpenGLImageUtil.jcell_instance 'jnone)
+(define (OpenGLImageUtil.jstatic_instance)
+  (when (eq? OpenGLImageUtil.jcell_instance 'jnone) (set! OpenGLImageUtil.jcell_instance (OpenGLImageUtil.jnew_0)))
+  OpenGLImageUtil.jcell_instance)
+(define (OpenGLImageUtil.jsetstatic_instance value) (set! OpenGLImageUtil.jcell_instance value))
 
-local OpenGLImageUtil = {}
-OpenGLImageUtil.__index = OpenGLImageUtil
-OpenGLImageUtil.className = "OpenGLImageUtil"
-setmetatable(OpenGLImageUtil, {__index = OpenGLImageUtilBase})
+(define (OpenGLImageUtil.jinit_0 this)
+  (void))
+(define (OpenGLImageUtil.jnew_0)
+  (define this (new OpenGLImageUtil% [jclass "OpenGLImageUtil"]))
+  (OpenGLImageUtil.jinit_0 this)
+  this)
 
-function OpenGLImageUtil.new()
-    local self = setmetatable(OpenGLImageUtilBase.new(), OpenGLImageUtil)
-    return self
-end
+(define (OpenGLImageUtil.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (OpenGLImageUtil.jstatic_instance)))))
 
 
-function OpenGLImageUtil.getInstance()
-        return OpenGLImageUtil.instance
-end
-
-OpenGLImageUtil.instance = OpenGLImageUtil.new()
-
-return OpenGLImageUtil
 

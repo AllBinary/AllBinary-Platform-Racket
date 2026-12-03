@@ -1,86 +1,78 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.hud
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.hud
 
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(provide (all-defined-out))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define LapInfo%
+  (class JObject%
+    (super-new)
+    (field [f_numberOfLaps 0])
+    (field [f_totalLaps 0])
+    (define/public (jm_add_0)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_numberOfLaps this (JR.i32 (+ (get-field f_numberOfLaps this) 1))))))
+    (define/public (jm_getCurrentLap_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_numberOfLaps this)))))
+    (define/public (jm_getTotalLaps_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_totalLaps this)))))
+    (define/public (jm_isDone_0)
+    (let ()
+      (let/ec jreturn
+        (when (>= (get-field f_numberOfLaps this) (get-field f_totalLaps this))
+            (begin
+            (jreturn #t)))
+        (jreturn #f))))
+    (define/override (jm_toString_0)
+    (let ([_stringBuffer JR.null])
+      (let/ec jreturn
+        (set! _stringBuffer (StringMaker.jnew_0))
+        (send _stringBuffer jm_append_1 "isDone: ")
+        (send _stringBuffer jm_appendboolean_1 (send this jm_isDone_0))
+        (send _stringBuffer jm_append_1 " CurrentLap: ")
+        (send _stringBuffer jm_appendint_1 (send this jm_getCurrentLap_0))
+        (send _stringBuffer jm_append_1 " Total Laps: ")
+        (send _stringBuffer jm_appendint_1 (send this jm_getTotalLaps_0))
+        (jreturn (send _stringBuffer jm_toString_0)))))))
+(define (LapInfo.jclassValue) LapInfo%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
+(define LapInfo.jcell_NULL_LAP_INFO 'jnone)
+(define (LapInfo.jstatic_NULL_LAP_INFO)
+  (when (eq? LapInfo.jcell_NULL_LAP_INFO 'jnone) (set! LapInfo.jcell_NULL_LAP_INFO (LapInfo.jnew_1 (JR.i32 (- 1)))))
+  LapInfo.jcell_NULL_LAP_INFO)
+(define (LapInfo.jsetstatic_NULL_LAP_INFO value) (set! LapInfo.jcell_NULL_LAP_INFO value))
 
-local LapInfo = {}
-LapInfo.__index = LapInfo
-LapInfo.className = "LapInfo"
-
-function LapInfo:_init_fields()
-    self.numberOfLaps = nil
-    self.totalLaps = nil
-end
-
-
-function LapInfo.new(totalLaps)
-    local self = setmetatable({}, LapInfo)
-    self:_init_fields()
-        self.totalLaps = totalLaps
-        self.numberOfLaps = 1
-    return self
-end
+(define (LapInfo.jinit_1 this _totalLaps)
+    
+    
+    (let ()
+      (let/ec jreturn
+        (set-field! f_totalLaps this _totalLaps)
+        (set-field! f_numberOfLaps this 1))))
+(define (LapInfo.jnew_1 _totalLaps)
+  (define this (new LapInfo% [jclass "LapInfo"]))
+  (LapInfo.jinit_1 this _totalLaps)
+  this)
 
 
-function LapInfo:add()
-        self.numberOfLaps = self.numberOfLaps + 1
-end
-
-
-function LapInfo:getCurrentLap()
-        return self.numberOfLaps
-end
-
-
-function LapInfo:getTotalLaps()
-        return self.totalLaps
-end
-
-
-function LapInfo:isDone()
-        if self.numberOfLaps >= self.totalLaps then
-            return true
-        end
-        return false
-end
-
-
-function LapInfo:toString()
-        local stringBuffer = StringMaker.new()
-        stringBuffer:append("isDone: ")
-        stringBuffer:appendboolean(self:isDone())
-        stringBuffer:append(" CurrentLap: ")
-        stringBuffer:appendint(self:getCurrentLap())
-        stringBuffer:append(" Total Laps: ")
-        stringBuffer:appendint(self:getTotalLaps())
-        return tostring(stringBuffer)
-end
-LapInfo.__tostring = function(self) return self:toString() end
-
-LapInfo.NULL_LAP_INFO = LapInfo.new(-1)
-
-return LapInfo
 

@@ -1,216 +1,175 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2003 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.input.form
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2003 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.input.form
 
-local GroupCommonFactory = require("org.allbinary.game.identification.GroupCommonFactory")
-local RTSLayer = require("org.allbinary.game.layer.RTSLayer")
-local RTSPlayerLayerInterface = require("org.allbinary.game.layer.RTSPlayerLayerInterface")
-local LayerInterfaceFactoryImageItem = require("org.allbinary.game.layer.item.LayerInterfaceFactoryImageItem")
-local ABCustomItem = require("org.allbinary.graphics.form.item.ABCustomItem")
-local LogUtil = require("org.allbinary.logic.communication.log.LogUtil")
-local DirectionFactory = require("org.allbinary.direction.DirectionFactory")
-local Group = require("org.allbinary.game.identification.Group")
-local AllBinaryGameLayerManager = require("org.allbinary.game.layer.AllBinaryGameLayerManager")
-local CollidableDestroyableDamageableLayer = require("org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
-local GPoint = require("org.allbinary.graphics.GPoint")
-local ScrollSelectionForm = require("org.allbinary.graphics.form.ScrollSelectionForm")
-local AllBinaryLayerManager = require("org.allbinary.layer.AllBinaryLayerManager")
-local LayerInterfaceFactoryInterface = require("org.allbinary.layer.LayerInterfaceFactoryInterface")
-local StdUtil = require("org.allbinary.logic.StdUtil")
-local StringMaker = require("org.allbinary.logic.string.StringMaker")
-local StringUtil = require("org.allbinary.logic.string.StringUtil")
-local GeographicMapCellPosition = require("org.allbinary.media.graphics.geography.map.GeographicMapCellPosition")
-local SimpleGeographicMapCellPositionFactory = require("org.allbinary.media.graphics.geography.map.SimpleGeographicMapCellPositionFactory")
-local ABHashtable = require("org.allbinary.util.ABHashtable")
+(require racket/class racket/lazy-require
+  "../../../../../allbinary_java.rkt")
+(lazy-require ["../../../../../org/allbinary/game/identification/GroupCommonFactory.rkt" (GroupCommonFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/graphics/form/item/ABCustomItem.rkt" (ABCustomItem.jm_getNullInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/direction/DirectionFactory.rkt" (DirectionFactory.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/game/layer/AllBinaryGameLayerManager.rkt" (AllBinaryGameLayerManager.jstatic_ID)])
+(lazy-require ["../../../../../org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.rkt" (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/StdUtil.rkt" (StdUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringMaker.rkt" (StringMaker.jnew_0)])
+(lazy-require ["../../../../../org/allbinary/logic/string/StringUtil.rkt" (StringUtil.jm_getInstance_0)])
+(lazy-require ["../../../../../org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.rkt" (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION)])
+(provide (all-defined-out))
 
-local function java_new_array(default, size, ...)
-    local array = {n = size}
-    for index = 1, size do
-        if select("#", ...) > 0 then array[index] = java_new_array(default, ...) else array[index] = default end
-    end
-    return array
-end
+(define RTSFormInput%
+  (class JObject%
+    (super-new)
+    (field [f_logUtil JR.null])
+    (field [f_groupCommonFactory JR.null])
+    (field [f_hashtable JR.null])
+    (field [f_newUnconstructedRTSLayerInterfaceArray JR.null])
+    (field [f_groupInterfaceArray JR.null])
+    (field [f_selectedGeographicCellPosition JR.null])
+    (field [f_stickyItemSelected #f])
+    (field [f_selectedStickyItemIndex 0])
+    (field [f_selectedStickyItem JR.null])
+    (define/public (jm_setAllBinaryGameLayerManager_1 _allBinaryGameLayerManager)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_processAtPoint_4 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _point)
+    (let ([_index JR.null][_scrollSelectionForm JR.null][_item JR.null])
+      (let/ec jreturn
+        (set! _index (send this jm_getIndexAt_2 _rtsPlayerLayerInterface _point))
+        (when (< _index 0)
+            (begin
+            (jreturn (void))))
+        (set! _scrollSelectionForm (send _rtsPlayerLayerInterface jm_getCurrentScrollSelectionForm_0))
+        (set! _item (send _scrollSelectionForm jm_get_1 _index))
+        (when (JR.null? _item)
+            (begin
+            (jreturn (void))))
+        (send this jm_processGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index))))
+    (define/public (jm_process_1 _layerManager)
+    (let ()
+      (let/ec jreturn
+        (send this jm_setAllBinaryGameLayerManager_1 _layerManager))))
+    (define/public (jm_processGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_processSticky_4 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _point)
+    (let ([_index JR.null][_scrollSelectionForm JR.null][_item JR.null])
+      (let/ec jreturn
+        (set! _index (send this jm_getIndexAt_2 _rtsPlayerLayerInterface _point))
+        (when (< _index 0)
+            (begin
+            (jreturn #f)))
+        (set! _scrollSelectionForm (send _rtsPlayerLayerInterface jm_getCurrentScrollSelectionForm_0))
+        (set! _item (send _scrollSelectionForm jm_get_1 _index))
+        (when (JR.null? _item)
+            (begin
+            (jreturn #f)))
+        (send this jm_processStickyGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index)
+        (jreturn #t))))
+    (define/public (jm_processStickyGameSpecific_5 _associatedRtsLayer _rtsPlayerLayerInterface _layerManager _item _index)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_getItemAt_2 _rtsPlayerLayerInterface _point)
+    (let ([_scrollSelectionForm JR.null])
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Point: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _point)) jm_toString_0) this "getItemAt")
+        (set! _scrollSelectionForm (send _rtsPlayerLayerInterface jm_getCurrentScrollSelectionForm_0))
+        (jreturn (send _scrollSelectionForm jm_getSelectedItem_1 _point)))))
+    (define/public (jm_getIndexAt_2 _rtsPlayerLayerInterface _point)
+    (let ([_scrollSelectionForm JR.null])
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Point: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _point)) jm_toString_0) this "getItemAt")
+        (set! _scrollSelectionForm (send _rtsPlayerLayerInterface jm_getCurrentScrollSelectionForm_0))
+        (jreturn (send _scrollSelectionForm jm_getSelectedIndexForPoint_1 _point)))))
+    (define/public (jm_getInstance_3 _layerManager _aItem _geographicMapCellPosition)
+    (let ([_item JR.null][_layerInterfaceFactoryInterface JR.null][_cellPoint JR.null])
+      (let/ec jreturn
+        (set! _item _aItem)
+        (set! _layerInterfaceFactoryInterface (send _item jm_getLayerInterfaceFactoryInterface_0))
+        (set! _cellPoint (send _geographicMapCellPosition jm_getPoint_0))
+        (when (not (JR.null? _layerInterfaceFactoryInterface))
+            (begin
+            (send (get-field f_hashtable this) jm_put_2 (AllBinaryGameLayerManager.jstatic_ID) _layerManager)
+            (jreturn (send _layerInterfaceFactoryInterface jm_getNextInstance_4 (send this jm_getHashtable_0) (send _cellPoint jm_getX_0) (send _cellPoint jm_getY_0) (send _cellPoint jm_getZ_0)))))
+        (jreturn (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))))
+    (define/public (jm_getSelectedGeographicCellPosition_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_selectedGeographicCellPosition this)))))
+    (define/public (jm_setSelectedGeographicCellPosition_1 _selectedGeographicCellPosition)
+    (let ()
+      (let/ec jreturn
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Selected GeographicMapCellPosition: ") jm_append_1 (send _selectedGeographicCellPosition jm_toString_0)) jm_toString_0) this "setSelectedGeographicCellPosition")
+        (set-field! f_selectedGeographicCellPosition this _selectedGeographicCellPosition))))
+    (define/public (jm_isStickyItemSelected_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_stickyItemSelected this)))))
+    (define/public (jm_setStickyItemSelected_1 _stickyItemSelected)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_stickyItemSelected this _stickyItemSelected))))
+    (define/public (jm_getSelectedStickyItem_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_selectedStickyItem this)))))
+    (define/public (jm_setSelectedStickyItem_1 _selectedStickyItem)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_selectedStickyItem this _selectedStickyItem))))
+    (define/public (jm_getSelectedStickyItemIndex_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_selectedStickyItemIndex this)))))
+    (define/public (jm_setSelectedStickyItemIndex_1 _selectedStickyItemIndex)
+    (let ()
+      (let/ec jreturn
+        (set-field! f_selectedStickyItemIndex this _selectedStickyItemIndex))))
+    (define/public (jm_getHashtable_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (get-field f_hashtable this)))))))
+(define (RTSFormInput.jclassValue) RTSFormInput%)
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RTSFormInput = {}
-RTSFormInput.__index = RTSFormInput
-RTSFormInput.className = "RTSFormInput"
-
-function RTSFormInput:_init_fields()
-    self.logUtil = LogUtil.getInstance()
-    self.groupCommonFactory = GroupCommonFactory.getInstance()
-    self.hashtable = StdUtil.getInstance():createHashtable()
-    self.newUnconstructedRTSLayerInterfaceArray = java_new_array(nil, 7)
-    self.groupInterfaceArray = nil
-    self.selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory.NULL_GEOGRAPHIC_MAP_CELL_POSITION
-    self.stickyItemSelected = false
-    self.selectedStickyItemIndex = 0
-    self.selectedStickyItem = ABCustomItem.getNullInstance()
-end
-
-
-function RTSFormInput.new(groupInterfaceArray)
-    local self = setmetatable({}, RTSFormInput)
-    self:_init_fields()
-        local size = (self.newUnconstructedRTSLayerInterfaceArray.n or #self.newUnconstructedRTSLayerInterfaceArray)
-        for index = 0, size - 1 do
-            self.newUnconstructedRTSLayerInterfaceArray[index + 1] = CollidableDestroyableDamageableLayer.getNullInstance()
-        end
-        self.groupInterfaceArray = groupInterfaceArray
-        self.hashtable:put(DirectionFactory.getInstance().NAME, DirectionFactory.getInstance().DOWN)
-        if groupInterfaceArray ~= nil then
-            self.hashtable:put(self.groupCommonFactory.ID, groupInterfaceArray)
-        end
-    return self
-end
-
-
--- throws Exception
-function RTSFormInput:setAllBinaryGameLayerManager(allBinaryGameLayerManager)
-end
-
-
--- throws Exception
-function RTSFormInput:processAtPoint(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-        local index = self:getIndexAt(rtsPlayerLayerInterface, point)
-        if index < 0 then
-            return
-        end
-        local scrollSelectionForm = rtsPlayerLayerInterface:getCurrentScrollSelectionForm()
-        local item = scrollSelectionForm:get(index)
-        if item == nil then
-            return
-        end
-        self:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-end
-
-
--- throws Exception
-function RTSFormInput:process(layerManager)
-        self:setAllBinaryGameLayerManager(layerManager)
-end
-
-
--- throws Exception
-function RTSFormInput:processGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-end
-
-
--- throws Exception
-function RTSFormInput:processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point)
-        local index = self:getIndexAt(rtsPlayerLayerInterface, point)
-        if index < 0 then
-            return false
-        end
-        local scrollSelectionForm = rtsPlayerLayerInterface:getCurrentScrollSelectionForm()
-        local item = scrollSelectionForm:get(index)
-        if item == nil then
-            return false
-        end
-        self:processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-        return true
-end
-
-
--- throws Exception
-function RTSFormInput:processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index)
-end
-
-
--- throws Exception
-function RTSFormInput:getItemAt(rtsPlayerLayerInterface, point)
-        self.logUtil:putF(tostring(StringMaker.new():append("Point: "):append(StringUtil.getInstance():toString(point))), self, "getItemAt")
-        local scrollSelectionForm = rtsPlayerLayerInterface:getCurrentScrollSelectionForm()
-        return scrollSelectionForm:getSelectedItem(point)
-end
-
-
--- throws Exception
-function RTSFormInput:getIndexAt(rtsPlayerLayerInterface, point)
-        self.logUtil:putF(tostring(StringMaker.new():append("Point: "):append(StringUtil.getInstance():toString(point))), self, "getItemAt")
-        local scrollSelectionForm = rtsPlayerLayerInterface:getCurrentScrollSelectionForm()
-        return scrollSelectionForm:getSelectedIndexForPoint(point)
-end
-
-
--- throws Exception
-function RTSFormInput:getInstance(layerManager, aItem, geographicMapCellPosition)
-        local item = aItem
-        local layerInterfaceFactoryInterface = item:getLayerInterfaceFactoryInterface()
-        local cellPoint = geographicMapCellPosition:getPoint()
-        if layerInterfaceFactoryInterface ~= nil then
-            self.hashtable:put(AllBinaryGameLayerManager.ID, layerManager)
-            return layerInterfaceFactoryInterface:getNextInstance(self:getHashtable(), cellPoint:getX(), cellPoint:getY(), cellPoint:getZ())
-        end
-        return CollidableDestroyableDamageableLayer.getNullInstance()
-end
-
-
-function RTSFormInput:getSelectedGeographicCellPosition()
-        return self.selectedGeographicCellPosition
-end
-
-
-function RTSFormInput:setSelectedGeographicCellPosition(selectedGeographicCellPosition)
-        self.logUtil:putF(tostring(StringMaker.new():append("Selected GeographicMapCellPosition: "):append(tostring(selectedGeographicCellPosition))), self, "setSelectedGeographicCellPosition")
-        self.selectedGeographicCellPosition = selectedGeographicCellPosition
-end
+(define (RTSFormInput.jinit_1 this _groupInterfaceArray)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_groupCommonFactory this (GroupCommonFactory.jm_getInstance_0))
+    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_newUnconstructedRTSLayerInterfaceArray this (JR.newArray JR.null 7))
+    
+    (set-field! f_selectedGeographicCellPosition this (SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    
+    
+    (set-field! f_selectedStickyItem this (ABCustomItem.jm_getNullInstance_0))
+    (let ([_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _size (JR.length (get-field f_newUnconstructedRTSLayerInterfaceArray this)))
+        (begin
+            (set! _index 0)
+            (let/ec jbreak (let jloop () (when (< _index _size)
+                (let/ec jcontinue
+            (vector-set! (get-field f_newUnconstructedRTSLayerInterfaceArray this) _index (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)))
+                (set! _index (JR.i32 (+ _index 1))) (jloop)))))
+        (set-field! f_groupInterfaceArray this _groupInterfaceArray)
+        (send (get-field f_hashtable this) jm_put_2 (get-field f_NAME (DirectionFactory.jm_getInstance_0)) (get-field f_DOWN (DirectionFactory.jm_getInstance_0)))
+        (when (not (JR.null? _groupInterfaceArray))
+            (begin
+            (send (get-field f_hashtable this) jm_put_2 (get-field f_ID (get-field f_groupCommonFactory this)) _groupInterfaceArray))))))
+(define (RTSFormInput.jnew_1 _groupInterfaceArray)
+  (define this (new RTSFormInput% [jclass "RTSFormInput"]))
+  (RTSFormInput.jinit_1 this _groupInterfaceArray)
+  this)
 
 
-function RTSFormInput:isStickyItemSelected()
-        return self.stickyItemSelected
-end
-
-
-function RTSFormInput:setStickyItemSelected(stickyItemSelected)
-        self.stickyItemSelected = stickyItemSelected
-end
-
-
-function RTSFormInput:getSelectedStickyItem()
-        return self.selectedStickyItem
-end
-
-
-function RTSFormInput:setSelectedStickyItem(selectedStickyItem)
-        self.selectedStickyItem = selectedStickyItem
-end
-
-
-function RTSFormInput:getSelectedStickyItemIndex()
-        return self.selectedStickyItemIndex
-end
-
-
-function RTSFormInput:setSelectedStickyItemIndex(selectedStickyItemIndex)
-        self.selectedStickyItemIndex = selectedStickyItemIndex
-end
-
-
-function RTSFormInput:getHashtable()
-        return self.hashtable
-end
-
-return RTSFormInput
 

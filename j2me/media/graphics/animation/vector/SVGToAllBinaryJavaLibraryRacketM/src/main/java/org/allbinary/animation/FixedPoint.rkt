@@ -1,64 +1,49 @@
--- Generated Code Do Not Modify
--- package org.allbinary.animation
+#lang racket/base
+;; Generated Code Do Not Modify
+;; package org.allbinary.animation
+
+(require racket/class racket/lazy-require
+  "../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define FixedPoint%
+  (class JObject%
+    (super-new)
+    (field [f_ONE 0])
+    (define/public (jm_toFixed_1 jp1)
+      (cond))
+    (define/public (jm_mul_2 _a _b)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (arithmetic-shift (JR.i64 (* _a _b)) (- (bitwise-and 16 63))))))))
+    (define/public (jm_div_2 _a _b)
+    (let ()
+      (let/ec jreturn
+        (jreturn (JR.i32 (JR.ldiv (JR.i64 (arithmetic-shift _a (bitwise-and 16 63))) _b))))))
+    (define/public (jm_toInt_1 _fixed)
+    (let ()
+      (let/ec jreturn
+        (jreturn (arithmetic-shift _fixed (- (bitwise-and 16 31)))))))))
+(define (FixedPoint.jclassValue) FixedPoint%)
+
+(define FixedPoint.jcell_instance 'jnone)
+(define (FixedPoint.jstatic_instance)
+  (when (eq? FixedPoint.jcell_instance 'jnone) (set! FixedPoint.jcell_instance (FixedPoint.jnew_0)))
+  FixedPoint.jcell_instance)
+(define (FixedPoint.jsetstatic_instance value) (set! FixedPoint.jcell_instance value))
+
+(define (FixedPoint.jinit_0 this)
+    (set-field! f_ONE this (JR.i32 (arithmetic-shift 1 (bitwise-and 16 31))))
+  (void))
+(define (FixedPoint.jnew_0)
+  (define this (new FixedPoint% [jclass "FixedPoint"]))
+  (FixedPoint.jinit_0 this)
+  this)
+
+(define (FixedPoint.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (FixedPoint.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local FixedPoint = {}
-FixedPoint.__index = FixedPoint
-FixedPoint.className = "FixedPoint"
-
-function FixedPoint:_init_fields()
-    self.ONE = 1 << 16
-end
-
-function FixedPoint.new()
-    local self = setmetatable({}, FixedPoint)
-    self:_init_fields()
-    return self
-end
-
-
-function FixedPoint.getInstance()
-        return FixedPoint.instance
-end
-
-
-function FixedPoint:toFixed(val)
-        return java_int((val * 65536.0))
-end
-
-
--- Java overloaded method: Lua keeps the last definition
-function FixedPoint:toFixed(val)
-        return java_int((val * 65536.0))
-end
-
-
-function FixedPoint:mul(a, b)
-        return ((((a * b)) // (1 << (16))))
-end
-
-
-function FixedPoint:div(a, b)
-        return (java_idiv(((a) << 16), b))
-end
-
-
-function FixedPoint:toInt(fixed)
-        return ((fixed) // (1 << (16)))
-end
-
-FixedPoint.instance = FixedPoint.new()
-
-return FixedPoint
 

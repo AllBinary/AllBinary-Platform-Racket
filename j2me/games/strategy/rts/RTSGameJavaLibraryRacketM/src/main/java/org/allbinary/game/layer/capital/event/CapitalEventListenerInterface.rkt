@@ -1,41 +1,37 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2002 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot  
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer.capital.event
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2002 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot  
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer.capital.event
 
-local EventListenerInterface = require("org.allbinary.logic.util.event.EventListenerInterface")
+(require racket/class racket/lazy-require
+  "../../../../../../allbinary_java.rkt"
+  "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt")
+(provide (all-defined-out))
+(provide (all-from-out "../../../../../../org/allbinary/logic/util/event/EventListenerInterface.rkt"))
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
+(define CapitalEventListenerInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_onCapitalChangeEvent_1 _event)
+      (raise (JR.newException "AbstractMethodError" "onCapitalChangeEvent")))))
+(define (CapitalEventListenerInterface.jclassValue) CapitalEventListenerInterface%)
 
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local CapitalEventListenerInterface = {}
-CapitalEventListenerInterface.__index = CapitalEventListenerInterface
-CapitalEventListenerInterface.className = "CapitalEventListenerInterface"
-setmetatable(CapitalEventListenerInterface, {__index = EventListenerInterface})
+(define (CapitalEventListenerInterface.jinit_0 this)
+  (void))
+(define (CapitalEventListenerInterface.jnew_0)
+  (define this (new CapitalEventListenerInterface% [jclass "CapitalEventListenerInterface"]))
+  (CapitalEventListenerInterface.jinit_0 this)
+  this)
 
 
--- throws Exception
-function CapitalEventListenerInterface:onCapitalChangeEvent(event)
-    error("abstract method onCapitalChangeEvent")
-end
-
-return CapitalEventListenerInterface
 

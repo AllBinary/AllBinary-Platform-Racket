@@ -1,46 +1,39 @@
---
--- AllBinary Open License Version 1
--- Copyright (c) 2011 AllBinary
--- 
--- By agreeing to this license you and any business entity you represent are
--- legally bound to the AllBinary Open License Version 1 legal agreement.
--- 
--- You may obtain the AllBinary Open License Version 1 legal agreement from
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository.
--- 
--- Created By: Travis Berthelot
---  
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.racetrack
+#lang racket/base
+;;
+;; AllBinary Open License Version 1
+;; Copyright (c) 2011 AllBinary
+;; 
+;; By agreeing to this license you and any business entity you represent are
+;; legally bound to the AllBinary Open License Version 1 legal agreement.
+;; 
+;; You may obtain the AllBinary Open License Version 1 legal agreement from
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+;; 
+;; Created By: Travis Berthelot
+;;  
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.racetrack
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt"
+  "../../../../../../../java/lang/Integer.rkt")
+(provide (all-defined-out))
+
+(define RaceTrackGeographicMapInterfaceFactoryInterface%
+  (class JObject%
+    (super-new)
+    (define/public (jm_getLevelInstance_1 _id)
+      (raise (JR.newException "AbstractMethodError" "getLevelInstance")))
+    (define/public (jm_getTrackInstance_1 _id)
+      (raise (JR.newException "AbstractMethodError" "getTrackInstance")))))
+(define (RaceTrackGeographicMapInterfaceFactoryInterface.jclassValue) RaceTrackGeographicMapInterfaceFactoryInterface%)
+
+(define (RaceTrackGeographicMapInterfaceFactoryInterface.jinit_0 this)
+  (void))
+(define (RaceTrackGeographicMapInterfaceFactoryInterface.jnew_0)
+  (define this (new RaceTrackGeographicMapInterfaceFactoryInterface% [jclass "RaceTrackGeographicMapInterfaceFactoryInterface"]))
+  (RaceTrackGeographicMapInterfaceFactoryInterface.jinit_0 this)
+  this)
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
--- Java interface
-local RaceTrackGeographicMapInterfaceFactoryInterface = {}
-RaceTrackGeographicMapInterfaceFactoryInterface.__index = RaceTrackGeographicMapInterfaceFactoryInterface
-RaceTrackGeographicMapInterfaceFactoryInterface.className = "RaceTrackGeographicMapInterfaceFactoryInterface"
-
-
--- throws Exception
-function RaceTrackGeographicMapInterfaceFactoryInterface:getLevelInstance(id)
-    error("abstract method getLevelInstance")
-end
-
-
--- throws Exception
-function RaceTrackGeographicMapInterfaceFactoryInterface:getTrackInstance(id)
-    error("abstract method getTrackInstance")
-end
-
-return RaceTrackGeographicMapInterfaceFactoryInterface
 

@@ -1,85 +1,75 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.game.layer
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.game.layer
+
+(require racket/class racket/lazy-require
+  "../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define RTSLayer2LogHelper%
+  (class JObject%
+    (super-new)
+    (define/public (jm_steeringUp_1 _pathFindingLayerInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_steeringFireOrStop_1 _pathFindingLayerInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingAbove_1 _pathFindingLayerInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingChaseLeft_2 _pathFindingLayerInterface _angle)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingChaseRight_2 _pathFindingLayerInterface _angle)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingDown_1 _pathFindingLayerInterface)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingChaseDown_2 _pathFindingLayerInterface _angle)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingChaseUp_2 _pathFindingLayerInterface _angle)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingLeft_0)
+    (let ()
+      (let/ec jreturn (void))))
+    (define/public (jm_buildingRight_0)
+    (let ()
+      (let/ec jreturn (void))))))
+(define (RTSLayer2LogHelper.jclassValue) RTSLayer2LogHelper%)
+
+(define RTSLayer2LogHelper.jcell_instance 'jnone)
+(define (RTSLayer2LogHelper.jstatic_instance)
+  (when (eq? RTSLayer2LogHelper.jcell_instance 'jnone) (set! RTSLayer2LogHelper.jcell_instance (RTSLayer2LogHelper.jnew_0)))
+  RTSLayer2LogHelper.jcell_instance)
+(define (RTSLayer2LogHelper.jsetstatic_instance value) (set! RTSLayer2LogHelper.jcell_instance value))
+
+(define (RTSLayer2LogHelper.jinit_0 this)
+  (void))
+(define (RTSLayer2LogHelper.jnew_0)
+  (define this (new RTSLayer2LogHelper% [jclass "RTSLayer2LogHelper"]))
+  (RTSLayer2LogHelper.jinit_0 this)
+  this)
+
+(define (RTSLayer2LogHelper.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (RTSLayer2LogHelper.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local RTSLayer2LogHelper = {}
-RTSLayer2LogHelper.__index = RTSLayer2LogHelper
-RTSLayer2LogHelper.className = "RTSLayer2LogHelper"
-
-function RTSLayer2LogHelper.new()
-    local self = setmetatable({}, RTSLayer2LogHelper)
-    return self
-end
-
-
-function RTSLayer2LogHelper.getInstance()
-        return RTSLayer2LogHelper.instance
-end
-
-
-function RTSLayer2LogHelper:steeringUp(pathFindingLayerInterface)
-end
-
-
-function RTSLayer2LogHelper:steeringFireOrStop(pathFindingLayerInterface)
-end
-
-
-function RTSLayer2LogHelper:buildingAbove(pathFindingLayerInterface)
-end
-
-
-function RTSLayer2LogHelper:buildingChaseLeft(pathFindingLayerInterface, angle)
-end
-
-
-function RTSLayer2LogHelper:buildingChaseRight(pathFindingLayerInterface, angle)
-end
-
-
-function RTSLayer2LogHelper:buildingDown(pathFindingLayerInterface)
-end
-
-
-function RTSLayer2LogHelper:buildingChaseDown(pathFindingLayerInterface, angle)
-end
-
-
-function RTSLayer2LogHelper:buildingChaseUp(pathFindingLayerInterface, angle)
-end
-
-
-function RTSLayer2LogHelper:buildingLeft()
-end
-
-
-function RTSLayer2LogHelper:buildingRight()
-end
-
-RTSLayer2LogHelper.instance = RTSLayer2LogHelper.new()
-
-return RTSLayer2LogHelper
 

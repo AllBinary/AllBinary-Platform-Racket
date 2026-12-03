@@ -1,57 +1,61 @@
--- 
--- AllBinary Open License Version 1 
--- Copyright (c) 2022 AllBinary 
---  
--- By agreeing to this license you and any business entity you represent are 
--- legally bound to the AllBinary Open License Version 1 legal agreement. 
---  
--- You may obtain the AllBinary Open License Version 1 legal agreement from 
--- AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
---  
--- Created By: Travis Berthelot 
---   
--- Generated Code Do Not Modify
--- package org.allbinary.media.graphics.geography.map.topview
+#lang racket/base
+;; 
+;; AllBinary Open License Version 1 
+;; Copyright (c) 2022 AllBinary 
+;;  
+;; By agreeing to this license you and any business entity you represent are 
+;; legally bound to the AllBinary Open License Version 1 legal agreement. 
+;;  
+;; You may obtain the AllBinary Open License Version 1 legal agreement from 
+;; AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+;;  
+;; Created By: Travis Berthelot 
+;;   
+;; Generated Code Do Not Modify
+;; package org.allbinary.media.graphics.geography.map.topview
+
+(require racket/class racket/lazy-require
+  "../../../../../../../allbinary_java.rkt")
+(provide (all-defined-out))
+
+(define BasicTopViewGeographicMapStrings%
+  (class JObject%
+    (super-new)
+    (field [f_DEFAULT JR.null])
+    (field [f_OTHER JR.null])
+    (field [f_WALL JR.null])
+    (field [f_OFF_MAP JR.null])
+    (field [f_FLOOR JR.null])
+    (field [f_DOOR JR.null])
+    (field [f_STAIRS_UP JR.null])
+    (field [f_STAIRS_DOWN JR.null])))
+(define (BasicTopViewGeographicMapStrings.jclassValue) BasicTopViewGeographicMapStrings%)
+
+(define BasicTopViewGeographicMapStrings.jcell_instance 'jnone)
+(define (BasicTopViewGeographicMapStrings.jstatic_instance)
+  (when (eq? BasicTopViewGeographicMapStrings.jcell_instance 'jnone) (set! BasicTopViewGeographicMapStrings.jcell_instance (BasicTopViewGeographicMapStrings.jnew_0)))
+  BasicTopViewGeographicMapStrings.jcell_instance)
+(define (BasicTopViewGeographicMapStrings.jsetstatic_instance value) (set! BasicTopViewGeographicMapStrings.jcell_instance value))
+
+(define (BasicTopViewGeographicMapStrings.jinit_0 this)
+    (set-field! f_DEFAULT this "Default")
+    (set-field! f_OTHER this "Other")
+    (set-field! f_WALL this "Wall")
+    (set-field! f_OFF_MAP this "OffMap")
+    (set-field! f_FLOOR this "Floor")
+    (set-field! f_DOOR this "Door")
+    (set-field! f_STAIRS_UP this "StairsUp")
+    (set-field! f_STAIRS_DOWN this "StairsDown")
+  (void))
+(define (BasicTopViewGeographicMapStrings.jnew_0)
+  (define this (new BasicTopViewGeographicMapStrings% [jclass "BasicTopViewGeographicMapStrings"]))
+  (BasicTopViewGeographicMapStrings.jinit_0 this)
+  this)
+
+(define (BasicTopViewGeographicMapStrings.jm_getInstance_0)
+    (let ()
+      (let/ec jreturn
+        (jreturn (BasicTopViewGeographicMapStrings.jstatic_instance)))))
 
 
-local function java_idiv(a, b)
-    local q = a / b
-    if q < 0 then return math.ceil(q) end
-    return math.floor(q)
-end
-
-local function java_int(value)
-    if value < 0 then return math.tointeger(math.ceil(value)) end
-    return math.tointeger(math.floor(value))
-end
-
-local BasicTopViewGeographicMapStrings = {}
-BasicTopViewGeographicMapStrings.__index = BasicTopViewGeographicMapStrings
-BasicTopViewGeographicMapStrings.className = "BasicTopViewGeographicMapStrings"
-
-function BasicTopViewGeographicMapStrings:_init_fields()
-    self.DEFAULT = "Default"
-    self.OTHER = "Other"
-    self.WALL = "Wall"
-    self.OFF_MAP = "OffMap"
-    self.FLOOR = "Floor"
-    self.DOOR = "Door"
-    self.STAIRS_UP = "StairsUp"
-    self.STAIRS_DOWN = "StairsDown"
-end
-
-function BasicTopViewGeographicMapStrings.new()
-    local self = setmetatable({}, BasicTopViewGeographicMapStrings)
-    self:_init_fields()
-    return self
-end
-
-
-function BasicTopViewGeographicMapStrings.getInstance()
-        return BasicTopViewGeographicMapStrings.instance
-end
-
-BasicTopViewGeographicMapStrings.instance = BasicTopViewGeographicMapStrings.new()
-
-return BasicTopViewGeographicMapStrings
 
