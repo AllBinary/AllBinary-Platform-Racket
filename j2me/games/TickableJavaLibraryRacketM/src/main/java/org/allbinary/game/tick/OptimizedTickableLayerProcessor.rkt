@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (OptimizedTickableLayerProcessor.jclassValue) OptimizedTickableLayerProcessor%)
 
+(JR.registerClass! OptimizedTickableLayerProcessor% LayerProcessor% #f)
+
 (define (OptimizedTickableLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (OptimizedTickableLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedTickableLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new OptimizedTickableLayerProcessor% [jclass "OptimizedTickableLayerProcessor"]))
   (OptimizedTickableLayerProcessor.jinit_0 this)
   this)

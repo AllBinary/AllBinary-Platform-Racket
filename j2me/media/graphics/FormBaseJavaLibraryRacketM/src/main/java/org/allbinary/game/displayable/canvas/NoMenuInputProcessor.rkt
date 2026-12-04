@@ -36,11 +36,15 @@
       (let/ec jreturn (void))))))
 (define (NoMenuInputProcessor.jclassValue) NoMenuInputProcessor%)
 
+(JR.registerClass! NoMenuInputProcessor% BasicMenuInputProcessor% #f)
+
 (define NoMenuInputProcessor.jcell_SINGLETON 'jnone)
 (define (NoMenuInputProcessor.jstatic_SINGLETON)
+  (JR.clinitChain BasicMenuInputProcessor%)
   (when (eq? NoMenuInputProcessor.jcell_SINGLETON 'jnone) (set! NoMenuInputProcessor.jcell_SINGLETON (NoMenuInputProcessor.jnew_0)))
   NoMenuInputProcessor.jcell_SINGLETON)
-(define (NoMenuInputProcessor.jsetstatic_SINGLETON value) (set! NoMenuInputProcessor.jcell_SINGLETON value))
+(define (NoMenuInputProcessor.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicMenuInputProcessor%) (set! NoMenuInputProcessor.jcell_SINGLETON value))
 
 (define (NoMenuInputProcessor.jinit_0 this)
   (BasicMenuInputProcessor.jinit_3 this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0) (JR.i32 (- 1)) (NullCanvas.jstatic_NULL_CANVAS))
@@ -48,11 +52,13 @@
       (let/ec jreturn
         (void))))
 (define (NoMenuInputProcessor.jnew_0)
+  (JR.clinitChain BasicMenuInputProcessor%)
   (define this (new NoMenuInputProcessor% [jclass "NoMenuInputProcessor"]))
   (NoMenuInputProcessor.jinit_0 this)
   this)
 
 (define (NoMenuInputProcessor.jm_getInstance_0)
+  (JR.clinitChain BasicMenuInputProcessor%)
     (let ()
       (let/ec jreturn
         (jreturn (NoMenuInputProcessor.jstatic_SINGLETON)))))

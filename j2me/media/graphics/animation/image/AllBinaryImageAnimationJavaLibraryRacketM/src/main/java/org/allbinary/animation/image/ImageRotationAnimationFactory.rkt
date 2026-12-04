@@ -44,6 +44,8 @@
         (jreturn (get-field f_angleIncrement this)))))))
 (define (ImageRotationAnimationFactory.jclassValue) ImageRotationAnimationFactory%)
 
+(JR.registerClass! ImageRotationAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (ImageRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
     
@@ -54,6 +56,7 @@
         (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) _dx)
         (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy))))
 (define (ImageRotationAnimationFactory.jnew_7 _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new ImageRotationAnimationFactory% [jclass "ImageRotationAnimationFactory"]))
   (ImageRotationAnimationFactory.jinit_7 this _image _width _height _dx _dy _angleIncrement _animationBehaviorFactory)
   this)

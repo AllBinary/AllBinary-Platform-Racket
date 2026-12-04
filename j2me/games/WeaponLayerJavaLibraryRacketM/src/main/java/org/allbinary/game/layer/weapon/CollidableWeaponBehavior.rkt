@@ -80,11 +80,15 @@
         (set-field! f_collided this _collided))))))
 (define (CollidableWeaponBehavior.jclassValue) CollidableWeaponBehavior%)
 
+(JR.registerClass! CollidableWeaponBehavior% CollidableDestroyableDamageableBehavior% #f)
+
 (define CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR 'jnone)
 (define (CollidableWeaponBehavior.jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (when (eq? CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR 'jnone) (set! CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR)
-(define (CollidableWeaponBehavior.jsetstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR value) (set! CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR value))
+(define (CollidableWeaponBehavior.jsetstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR value)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%) (set! CollidableWeaponBehavior.jcell_NULL_COLLIDABLE_WEAPON_BEHAVIOR value))
 
 (define (CollidableWeaponBehavior.jinit_1 this _collidable)
   (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
@@ -97,11 +101,13 @@
         (send this jm_setCollidable_1 #t)
         (set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0)))))
 (define (CollidableWeaponBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableWeaponBehavior% [jclass "CollidableWeaponBehavior"]))
   (CollidableWeaponBehavior.jinit_1 this _collidable)
   this)
 
 (define (CollidableWeaponBehavior.jm_getNullInstance_0)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
     (let ()
       (let/ec jreturn
         (when (eq? (CollidableWeaponBehavior.jstatic_NULL_COLLIDABLE_WEAPON_BEHAVIOR) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

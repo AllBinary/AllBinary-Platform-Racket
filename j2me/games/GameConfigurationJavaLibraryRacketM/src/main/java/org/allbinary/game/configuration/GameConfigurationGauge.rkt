@@ -24,12 +24,15 @@
     (super-new)))
 (define (GameConfigurationGauge.jclassValue) GameConfigurationGauge%)
 
+(JR.registerClass! GameConfigurationGauge% Gauge% #f)
+
 (define (GameConfigurationGauge.jinit_1 this _gameConfiguration)
   (Gauge.jinit_4 this (send _gameConfiguration jm_getName_0) (JR.className (send _gameConfiguration jm_isModifiable_0)) (JR.i32 (- (JR.className (send _gameConfiguration jm_getMaxValue_0)) (JR.className (send _gameConfiguration jm_getMinValue_0)))) (JR.i32 (- (JR.className (send _gameConfiguration jm_getValue_0)) (JR.className (send _gameConfiguration jm_getMinValue_0)))))
     (let ()
       (let/ec jreturn
         (void))))
 (define (GameConfigurationGauge.jnew_1 _gameConfiguration)
+  (JR.clinitChain Gauge%)
   (define this (new GameConfigurationGauge% [jclass "GameConfigurationGauge"]))
   (GameConfigurationGauge.jinit_1 this _gameConfiguration)
   this)

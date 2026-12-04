@@ -35,6 +35,8 @@
         (send _allbinaryLayerManager jm_append_1 _weaponLayer))))))
 (define (BasicProjectileWeaponPart.jclassValue) BasicProjectileWeaponPart%)
 
+(JR.registerClass! BasicProjectileWeaponPart% BasicWeaponPart% #f)
+
 (define (BasicProjectileWeaponPart.jinit_6 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
   (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
@@ -43,11 +45,13 @@
         (void)
         (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
 (define (BasicProjectileWeaponPart.jnew_6 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
+  (JR.clinitChain BasicWeaponPart%)
   (define this (new BasicProjectileWeaponPart% [jclass "BasicProjectileWeaponPart"]))
   (BasicProjectileWeaponPart.jinit_6 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 (define (BasicProjectileWeaponPart.jm_createBasicProjectileWeaponPart_2 _animationInterface _weaponLayerCircularStaticPool)
+  (JR.clinitChain BasicWeaponPart%)
     (let ()
       (let/ec jreturn
         (jreturn (BasicProjectileWeaponPart.jnew_6 _animationInterface (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER) _weaponLayerCircularStaticPool (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES) (NoScoreable.jm_getInstance_0) (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP))))))

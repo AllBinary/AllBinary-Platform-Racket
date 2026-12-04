@@ -203,6 +203,8 @@
         (jreturn (get-field f_background this)))))))
 (define (ProgressCanvas.jclassValue) ProgressCanvas%)
 
+(JR.registerClass! ProgressCanvas% RunnableCanvas% #f)
+
 (define (ProgressCanvas.jinit_3 this _title _backgroundBasicColor _foregroundBasicColor)
   (RunnableCanvas.jinit_3 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)) #f)
     
@@ -221,12 +223,13 @@
     (set-field! f_inProgress this #f)
     (set-field! f_IN_GAME_PROCESSOR this (let* (
       [_pathFindingThreadPool (PathFindingThreadPool.jm_getInstance_0)]
-      [janon_m1 (lambda ()
+      [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
             (JR.className (get-field f_pathFindingThreadPool this)))))]
       [janon (new (class (Processor.jclassValue) (super-new)
-        (define/override (jm_process_0) (janon_m1))) [jclass "Processor"])])
+        (define/override (jm_process_0) (janon_m1 this))) [jclass "Processor"])])
+    (JR.clinitChain (Processor.jclassValue))
     (Processor.jinit_0 janon)
     janon))
     (set-field! f_inGameProcessor this (Processor.jm_getInstance_0))
@@ -241,6 +244,7 @@
         (set-field! f_backgroundBasicColor this _backgroundBasicColor)
         (set-field! f_gauge this (ABCustomGaugeItem.jnew_5 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.d2i (get-field f_maxValue this)) 0 _backgroundBasicColor _foregroundBasicColor)))))
 (define (ProgressCanvas.jnew_3 _title _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain RunnableCanvas%)
   (define this (new ProgressCanvas% [jclass "ProgressCanvas"]))
   (ProgressCanvas.jinit_3 this _title _backgroundBasicColor _foregroundBasicColor)
   this)

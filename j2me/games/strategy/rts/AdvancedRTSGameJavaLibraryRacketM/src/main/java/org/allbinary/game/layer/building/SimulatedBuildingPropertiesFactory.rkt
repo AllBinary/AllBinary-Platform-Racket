@@ -52,21 +52,27 @@
         (jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))))
 (define (SimulatedBuildingPropertiesFactory.jclassValue) SimulatedBuildingPropertiesFactory%)
 
+(JR.registerClass! SimulatedBuildingPropertiesFactory% BuildingPropertiesFactory% #f)
+
 (define SimulatedBuildingPropertiesFactory.jcell_instanceC 'jnone)
 (define (SimulatedBuildingPropertiesFactory.jstatic_instanceC)
+  (JR.clinitChain BuildingPropertiesFactory%)
   (when (eq? SimulatedBuildingPropertiesFactory.jcell_instanceC 'jnone) (set! SimulatedBuildingPropertiesFactory.jcell_instanceC (SimulatedBuildingPropertiesFactory.jnew_0)))
   SimulatedBuildingPropertiesFactory.jcell_instanceC)
-(define (SimulatedBuildingPropertiesFactory.jsetstatic_instanceC value) (set! SimulatedBuildingPropertiesFactory.jcell_instanceC value))
+(define (SimulatedBuildingPropertiesFactory.jsetstatic_instanceC value)
+  (JR.clinitChain BuildingPropertiesFactory%) (set! SimulatedBuildingPropertiesFactory.jcell_instanceC value))
 
 (define (SimulatedBuildingPropertiesFactory.jinit_0 this)
   (BuildingPropertiesFactory.jinit_0 this)
   (void))
 (define (SimulatedBuildingPropertiesFactory.jnew_0)
+  (JR.clinitChain BuildingPropertiesFactory%)
   (define this (new SimulatedBuildingPropertiesFactory% [jclass "SimulatedBuildingPropertiesFactory"]))
   (SimulatedBuildingPropertiesFactory.jinit_0 this)
   this)
 
 (define (SimulatedBuildingPropertiesFactory.jm_getInstance_0)
+  (JR.clinitChain BuildingPropertiesFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (SimulatedBuildingPropertiesFactory.jstatic_instanceC)))))

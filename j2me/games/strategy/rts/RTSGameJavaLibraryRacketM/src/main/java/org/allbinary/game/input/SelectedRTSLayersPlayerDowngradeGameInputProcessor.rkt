@@ -29,12 +29,15 @@
         (JR.className (get-field f_selectedRTSLayersPlayerGameInput this)))))))
 (define (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jclassValue) SelectedRTSLayersPlayerDowngradeGameInputProcessor%)
 
+(JR.registerClass! SelectedRTSLayersPlayerDowngradeGameInputProcessor% SelectedRTSLayersPlayerGameInputProcessor% #f)
+
 (define (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
   (SelectedRTSLayersPlayerGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jnew_1 _selectedRTSLayersPlayerGameInput)
+  (JR.clinitChain SelectedRTSLayersPlayerGameInputProcessor%)
   (define this (new SelectedRTSLayersPlayerDowngradeGameInputProcessor% [jclass "SelectedRTSLayersPlayerDowngradeGameInputProcessor"]))
   (SelectedRTSLayersPlayerDowngradeGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
   this)

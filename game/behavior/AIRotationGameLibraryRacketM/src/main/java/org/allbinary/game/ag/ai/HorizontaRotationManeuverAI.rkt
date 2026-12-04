@@ -114,6 +114,8 @@
         (jreturn (ArtificialIntelligence.jstatic_AI_ID)))))))
 (define (HorizontaRotationManeuverAI.jclassValue) HorizontaRotationManeuverAI%)
 
+(JR.registerClass! HorizontaRotationManeuverAI% BasicAI% #f)
+
 (define (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 10 (Integer.jstatic_MAX_VALUE)))
@@ -133,6 +135,7 @@
         (set! _angleIncrementInfo (JR.className (send _rotationAnimationInterface jm_getAngleInfoP_0)))
         (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_RIGHT_FRAME _angleIncrementInfo))))))
 (define (HorizontaRotationManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new HorizontaRotationManeuverAI% [jclass "HorizontaRotationManeuverAI"]))
   (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

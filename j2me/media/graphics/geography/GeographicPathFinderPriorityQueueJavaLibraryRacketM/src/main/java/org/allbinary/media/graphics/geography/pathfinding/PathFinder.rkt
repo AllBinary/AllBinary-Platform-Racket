@@ -75,13 +75,13 @@
     (define/override (jm_searchTotalPathN_4 _startPathFindingNodeList _endPathFindingNodeList _totalPaths _multipassState)
     (let ()
       (let/ec jreturn
-        (if (eq? (get-field f_step _multipassState) 0)
+        (if (= (get-field f_step _multipassState) 0)
             (begin
             (set-field! f_step _multipassState (JR.i32 (+ (get-field f_step _multipassState) 1))))
-            (if (eq? (get-field f_step _multipassState) 1)
+            (if (= (get-field f_step _multipassState) 1)
             (begin
             (send this jm_searchStart_3 (send _startPathFindingNodeList jm_get_1 0) (send _endPathFindingNodeList jm_get_1 0) _multipassState))
-            (when (eq? (get-field f_step _multipassState) 2)
+            (when (= (get-field f_step _multipassState) 2)
             (begin
             (jreturn (send this jm_searchN_3 (send _startPathFindingNodeList jm_get_1 0) (send _endPathFindingNodeList jm_get_1 0) _multipassState))))))
         (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))))
@@ -272,6 +272,8 @@
         (jreturn _path))))))
 (define (PathFinder.jclassValue) PathFinder%)
 
+(JR.registerClass! PathFinder% GeographicPathFinderBase% #f)
+
 (define (PathFinder.jinit_0 this)
   (GeographicPathFinderBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -283,6 +285,7 @@
     (set-field! f_costArray this (PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY))
   (void))
 (define (PathFinder.jnew_0)
+  (JR.clinitChain GeographicPathFinderBase%)
   (define this (new PathFinder% [jclass "PathFinder"]))
   (PathFinder.jinit_0 this)
   this)

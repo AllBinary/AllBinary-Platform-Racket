@@ -86,17 +86,23 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (DownGameKeyEventHandlerBase.jclassValue) DownGameKeyEventHandlerBase%)
 
+(JR.registerClass! DownGameKeyEventHandlerBase% BasicEventHandler% #f)
+
 (define DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone)
 (define (DownGameKeyEventHandlerBase.jstatic_TOTAL_LISTENERS)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone) (set! DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS " Total PlayerGameInput Listeners: "))
   DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS)
-(define (DownGameKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value) (set! DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS value))
+(define (DownGameKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value)
+  (JR.clinitChain BasicEventHandler%) (set! DownGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS value))
 
 (define DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone)
 (define (DownGameKeyEventHandlerBase.jstatic_LISTENER_LABEL)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone) (set! DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL " PlayerGameInput Listener: "))
   DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL)
-(define (DownGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value) (set! DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL value))
+(define (DownGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value)
+  (JR.clinitChain BasicEventHandler%) (set! DownGameKeyEventHandlerBase.jcell_LISTENER_LABEL value))
 
 (define (DownGameKeyEventHandlerBase.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -104,6 +110,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (DownGameKeyEventHandlerBase.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new DownGameKeyEventHandlerBase% [jclass "DownGameKeyEventHandlerBase"]))
   (DownGameKeyEventHandlerBase.jinit_0 this)
   this)

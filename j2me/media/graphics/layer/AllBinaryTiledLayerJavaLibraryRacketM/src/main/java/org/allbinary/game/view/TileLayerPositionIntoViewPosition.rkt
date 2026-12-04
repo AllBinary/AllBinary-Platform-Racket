@@ -43,13 +43,16 @@
         (set-field! f_tiledLayer this _tiledLayer))))))
 (define (TileLayerPositionIntoViewPosition.jclassValue) TileLayerPositionIntoViewPosition%)
 
+(JR.registerClass! TileLayerPositionIntoViewPosition% ViewPosition% #f)
+
 (define (TileLayerPositionIntoViewPosition.jinit_0 this)
-  (JR.superInit this 'jsuper_3 0 0 0)
+  (ViewPosition.jinit_3 this 0 0 0)
     (set-field! f_tiledLayer this (NullLayer.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (TileLayerPositionIntoViewPosition.jnew_0)
+  (JR.clinitChain ViewPosition%)
   (define this (new TileLayerPositionIntoViewPosition% [jclass "TileLayerPositionIntoViewPosition"]))
   (TileLayerPositionIntoViewPosition.jinit_0 this)
   this)

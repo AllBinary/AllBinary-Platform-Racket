@@ -81,11 +81,15 @@
             (send _list jm_clear_0)))))))
 (define (CheatGameInputProcessor.jclassValue) CheatGameInputProcessor%)
 
+(JR.registerClass! CheatGameInputProcessor% PlayerGameInput% #f)
+
 (define CheatGameInputProcessor.jcell_inputProcessor 'jnone)
 (define (CheatGameInputProcessor.jstatic_inputProcessor)
+  (JR.clinitChain PlayerGameInput%)
   (when (eq? CheatGameInputProcessor.jcell_inputProcessor 'jnone) (set! CheatGameInputProcessor.jcell_inputProcessor (SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT)))
   CheatGameInputProcessor.jcell_inputProcessor)
-(define (CheatGameInputProcessor.jsetstatic_inputProcessor value) (set! CheatGameInputProcessor.jcell_inputProcessor value))
+(define (CheatGameInputProcessor.jsetstatic_inputProcessor value)
+  (JR.clinitChain PlayerGameInput%) (set! CheatGameInputProcessor.jcell_inputProcessor value))
 
 (define (CheatGameInputProcessor.jinit_1 this _gameCanvas)
   (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
@@ -97,6 +101,7 @@
         (void)
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (CheatGameInputProcessor.jnew_1 _gameCanvas)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new CheatGameInputProcessor% [jclass "CheatGameInputProcessor"]))
   (CheatGameInputProcessor.jinit_1 this _gameCanvas)
   this)

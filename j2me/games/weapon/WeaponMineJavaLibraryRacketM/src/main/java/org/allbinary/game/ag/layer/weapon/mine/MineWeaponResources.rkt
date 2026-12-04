@@ -29,11 +29,15 @@
     (field [f_DROP_ICON_RESOURCE JR.null])))
 (define (MineWeaponResources.jclassValue) MineWeaponResources%)
 
+(JR.registerClass! MineWeaponResources% BasicGameResources% #f)
+
 (define MineWeaponResources.jcell_instance 'jnone)
 (define (MineWeaponResources.jstatic_instance)
+  (JR.clinitChain BasicGameResources%)
   (when (eq? MineWeaponResources.jcell_instance 'jnone) (set! MineWeaponResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   MineWeaponResources.jcell_instance)
-(define (MineWeaponResources.jsetstatic_instance value) (set! MineWeaponResources.jcell_instance value))
+(define (MineWeaponResources.jsetstatic_instance value)
+  (JR.clinitChain BasicGameResources%) (set! MineWeaponResources.jcell_instance value))
 
 (define (MineWeaponResources.jinit_0 this)
   (BasicGameResources.jinit_0 this)
@@ -51,11 +55,13 @@
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
         (send this jm_init_2 _ROOT _SIZE))))
 (define (MineWeaponResources.jnew_0)
+  (JR.clinitChain BasicGameResources%)
   (define this (new MineWeaponResources% [jclass "MineWeaponResources"]))
   (MineWeaponResources.jinit_0 this)
   this)
 
 (define (MineWeaponResources.jm_getInstance_0)
+  (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
         (when (eq? (MineWeaponResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

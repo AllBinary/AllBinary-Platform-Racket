@@ -110,11 +110,15 @@
             (send _allBinaryLayerManager jm_append_1 _layerInterface))))))))
 (define (RaceTrackAdjacentDropCellPositionGenerator.jclassValue) RaceTrackAdjacentDropCellPositionGenerator%)
 
+(JR.registerClass! RaceTrackAdjacentDropCellPositionGenerator% RaceTrackDropCellPositionGenerator% #f)
+
 (define RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON 'jnone)
 (define (RaceTrackAdjacentDropCellPositionGenerator.jstatic_SINGLETON)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
   (when (eq? RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON 'jnone) (set! RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON (RaceTrackAdjacentDropCellPositionGenerator.jnew_0)))
   RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON)
-(define (RaceTrackAdjacentDropCellPositionGenerator.jsetstatic_SINGLETON value) (set! RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON value))
+(define (RaceTrackAdjacentDropCellPositionGenerator.jsetstatic_SINGLETON value)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%) (set! RaceTrackAdjacentDropCellPositionGenerator.jcell_SINGLETON value))
 
 (define (RaceTrackAdjacentDropCellPositionGenerator.jinit_0 this)
   (RaceTrackDropCellPositionGenerator.jinit_0 this)
@@ -126,11 +130,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (RaceTrackAdjacentDropCellPositionGenerator.jnew_0)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
   (define this (new RaceTrackAdjacentDropCellPositionGenerator% [jclass "RaceTrackAdjacentDropCellPositionGenerator"]))
   (RaceTrackAdjacentDropCellPositionGenerator.jinit_0 this)
   this)
 
 (define (RaceTrackAdjacentDropCellPositionGenerator.jm_getInstance_0)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
     (let ()
       (let/ec jreturn
         (jreturn (RaceTrackAdjacentDropCellPositionGenerator.jstatic_SINGLETON)))))

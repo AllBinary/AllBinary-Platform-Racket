@@ -81,6 +81,8 @@
             (send this jm_update_0))))))))
 (define (MultiKeyPressesAI.jclassValue) MultiKeyPressesAI%)
 
+(JR.registerClass! MultiKeyPressesAI% KeyPressesAI% #f)
+
 (define (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
@@ -90,6 +92,7 @@
         (void)
         (send this jm_update_0))))
 (define (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain KeyPressesAI%)
   (define this (new MultiKeyPressesAI% [jclass "MultiKeyPressesAI"]))
   (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

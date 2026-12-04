@@ -37,6 +37,8 @@
         (send (get-field f_layerBounds this) jm_visit_1 (get-field f_boundsVisitorInterface this)))))))
 (define (BoundBounceAI.jclassValue) BoundBounceAI%)
 
+(JR.registerClass! BoundBounceAI% BasicAI% #f)
+
 (define (BoundBounceAI.jinit_4 this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_currentRelativeAngle this 0)
@@ -48,6 +50,7 @@
         (set-field! f_layerBounds this _layerBounds)
         (set-field! f_boundsVisitorInterface this _boundsVisitorInterface))))
 (define (BoundBounceAI.jnew_4 _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
+  (JR.clinitChain BasicAI%)
   (define this (new BoundBounceAI% [jclass "BoundBounceAI"]))
   (BoundBounceAI.jinit_4 this _ownerLayerInterface _gameInput _layerBounds _boundsVisitorInterface)
   this)

@@ -61,11 +61,15 @@
         (send _destroyedEventListenerInterface jm_onDestroyed_1 _eventObject))))))
 (define (DestroyedEventHandler.jclassValue) DestroyedEventHandler%)
 
+(JR.registerClass! DestroyedEventHandler% BasicEventHandler% #f)
+
 (define DestroyedEventHandler.jcell_instance 'jnone)
 (define (DestroyedEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? DestroyedEventHandler.jcell_instance 'jnone) (set! DestroyedEventHandler.jcell_instance (DestroyedEventHandler.jnew_0)))
   DestroyedEventHandler.jcell_instance)
-(define (DestroyedEventHandler.jsetstatic_instance value) (set! DestroyedEventHandler.jcell_instance value))
+(define (DestroyedEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! DestroyedEventHandler.jcell_instance value))
 
 (define (DestroyedEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -73,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (DestroyedEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new DestroyedEventHandler% [jclass "DestroyedEventHandler"]))
   (DestroyedEventHandler.jinit_0 this)
   this)
 
 (define (DestroyedEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (DestroyedEventHandler.jstatic_instance)))))

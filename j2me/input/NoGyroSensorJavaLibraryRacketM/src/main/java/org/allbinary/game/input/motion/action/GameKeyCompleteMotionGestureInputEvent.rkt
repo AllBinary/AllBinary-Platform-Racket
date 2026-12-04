@@ -54,6 +54,8 @@
         (jreturn (get-field f_gameKey this)))))))
 (define (GameKeyCompleteMotionGestureInputEvent.jclassValue) GameKeyCompleteMotionGestureInputEvent%)
 
+(JR.registerClass! GameKeyCompleteMotionGestureInputEvent% CompleteMotionGestureInputEvent% #f)
+
 (define (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
     (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
@@ -62,6 +64,7 @@
       (let/ec jreturn
         (void))))
 (define (GameKeyCompleteMotionGestureInputEvent.jnew_3 _name _motionGestureInput _inputToGameKeyMapping)
+  (JR.clinitChain CompleteMotionGestureInputEvent%)
   (define this (new GameKeyCompleteMotionGestureInputEvent% [jclass "GameKeyCompleteMotionGestureInputEvent"]))
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   this)

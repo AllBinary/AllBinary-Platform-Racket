@@ -67,11 +67,15 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (CollidableCompositeLayer.jclassValue) CollidableCompositeLayer%)
 
+(JR.registerClass! CollidableCompositeLayer% AllBinaryGameLayer% #f)
+
 (define CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER 'jnone)
 (define (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER)
+  (JR.clinitChain AllBinaryGameLayer%)
   (when (eq? CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER 'jnone) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER)
-(define (CollidableCompositeLayer.jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER value) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER value))
+(define (CollidableCompositeLayer.jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER value)
+  (JR.clinitChain AllBinaryGameLayer%) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER value))
 
 (define (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
@@ -83,11 +87,13 @@
             (begin
             (send this jm_setCollidableInferface_1 (send _collidableBaseBehaviorFactory jm_createBehavior_0)))))))
 (define (CollidableCompositeLayer.jnew_4 _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
+  (JR.clinitChain AllBinaryGameLayer%)
   (define this (new CollidableCompositeLayer% [jclass "CollidableCompositeLayer"]))
   (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   this)
 
 (define (CollidableCompositeLayer.jm_getNullInstance_0)
+  (JR.clinitChain AllBinaryGameLayer%)
     (let ()
       (let/ec jreturn
         (when (eq? (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

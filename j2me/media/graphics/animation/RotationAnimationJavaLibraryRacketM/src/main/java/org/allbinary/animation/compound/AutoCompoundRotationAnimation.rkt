@@ -139,6 +139,8 @@
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
 (define (AutoCompoundRotationAnimation.jclassValue) AutoCompoundRotationAnimation%)
 
+(JR.registerClass! AutoCompoundRotationAnimation% RotationAnimation% #f)
+
 (define (AutoCompoundRotationAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   (RotationAnimation.jinit_3 this (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)
     
@@ -148,6 +150,7 @@
         (set-field! f_animationInterfaceArray this _animationInterfaceArray)
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_animationInterfaceArray this)))))))
 (define (AutoCompoundRotationAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new AutoCompoundRotationAnimation% [jclass "AutoCompoundRotationAnimation"]))
   (AutoCompoundRotationAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)

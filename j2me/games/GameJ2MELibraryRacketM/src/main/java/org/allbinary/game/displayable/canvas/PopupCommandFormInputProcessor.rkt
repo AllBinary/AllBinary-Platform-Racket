@@ -33,12 +33,15 @@
         (super jm_processMotionInput_1 _motionGestureEvent))))))
 (define (PopupCommandFormInputProcessor.jclassValue) PopupCommandFormInputProcessor%)
 
+(JR.registerClass! PopupCommandFormInputProcessor% CommandFormInputProcessor% #f)
+
 (define (PopupCommandFormInputProcessor.jinit_5 this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
   (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
     (let ()
       (let/ec jreturn
         (void))))
 (define (PopupCommandFormInputProcessor.jnew_5 _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
+  (JR.clinitChain CommandFormInputProcessor%)
   (define this (new PopupCommandFormInputProcessor% [jclass "PopupCommandFormInputProcessor"]))
   (PopupCommandFormInputProcessor.jinit_5 this _gameKeyEventList _playerInputId _gameCanvas _form _popupMenuInputProcessor)
   this)

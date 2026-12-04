@@ -35,6 +35,8 @@
         (jreturn (get-field f_inputToGameKeyMapping this)))))))
 (define (InputMappingEvent.jclassValue) InputMappingEvent%)
 
+(JR.registerClass! InputMappingEvent% AllBinaryEventObject% #f)
+
 (define (InputMappingEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
@@ -42,6 +44,7 @@
       (let/ec jreturn
         (void))))
 (define (InputMappingEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new InputMappingEvent% [jclass "InputMappingEvent"]))
   (InputMappingEvent.jinit_1 this _anyType)
   this)

@@ -67,6 +67,8 @@
         (send _graphics jm_drawString_4 (get-field f_COPYRIGHT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_COPYRIGHT_Y this))) (get-field f_anchor this)))))))
 (define (OwnershipPaintable.jclassValue) OwnershipPaintable%)
 
+(JR.registerClass! OwnershipPaintable% Paintable% #f)
+
 (define (OwnershipPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -81,11 +83,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (OwnershipPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new OwnershipPaintable% [jclass "OwnershipPaintable"]))
   (OwnershipPaintable.jinit_0 this)
   this)
 
 (define (OwnershipPaintable.jm_getInstance_0)
+  (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
         (jreturn (OwnershipPaintable.jnew_0)))))

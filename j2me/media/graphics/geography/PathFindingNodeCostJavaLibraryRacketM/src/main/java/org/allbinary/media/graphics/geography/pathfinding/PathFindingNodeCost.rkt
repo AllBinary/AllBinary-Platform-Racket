@@ -59,11 +59,15 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (PathFindingNodeCost.jclassValue) PathFindingNodeCost%)
 
+(JR.registerClass! PathFindingNodeCost% PathFindingNode% #f)
+
 (define PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY 'jnone)
 (define (PathFindingNodeCost.jstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
+  (JR.clinitChain PathFindingNode%)
   (when (eq? PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY 'jnone) (set! PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY (JR.newArray JR.null 0 0)))
   PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY)
-(define (PathFindingNodeCost.jsetstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY value) (set! PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY value))
+(define (PathFindingNodeCost.jsetstatic_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY value)
+  (JR.clinitChain PathFindingNode%) (set! PathFindingNodeCost.jcell_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY value))
 
 (define (PathFindingNodeCost.jinit_3 this _parent _geographicMapCellPosition _pathFindingNodeCostInfo)
   (PathFindingNode.jinit_2 this _parent _geographicMapCellPosition)
@@ -80,6 +84,7 @@
             (begin
             (raise (JR.newException "Exception" "No PathFindingNodeCostInfo")))))))
 (define (PathFindingNodeCost.jnew_3 _parent _geographicMapCellPosition _pathFindingNodeCostInfo)
+  (JR.clinitChain PathFindingNode%)
   (define this (new PathFindingNodeCost% [jclass "PathFindingNodeCost"]))
   (PathFindingNodeCost.jinit_3 this _parent _geographicMapCellPosition _pathFindingNodeCostInfo)
   this)

@@ -30,6 +30,8 @@
         (send (get-field f_gameCanvas this) jm_processEndLevelIntermissionGameState_0))))))
 (define (EndLevelIntermissionProcessor.jclassValue) EndLevelIntermissionProcessor%)
 
+(JR.registerClass! EndLevelIntermissionProcessor% Processor% #f)
+
 (define (EndLevelIntermissionProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (EndLevelIntermissionProcessor.jnew_1 _gameCanvas)
+  (JR.clinitChain Processor%)
   (define this (new EndLevelIntermissionProcessor% [jclass "EndLevelIntermissionProcessor"]))
   (EndLevelIntermissionProcessor.jinit_1 this _gameCanvas)
   this)

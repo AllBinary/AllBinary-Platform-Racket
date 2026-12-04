@@ -30,21 +30,28 @@
         (send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
 (define (BuildingEventHandler.jclassValue) BuildingEventHandler%)
 
+(JR.registerClass! BuildingEventHandler% BasicEventHandler% #f)
+
 (define BuildingEventHandler.jcell_eventHandler 'jnone)
 (define (BuildingEventHandler.jstatic_eventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? BuildingEventHandler.jcell_eventHandler 'jnone) (set! BuildingEventHandler.jcell_eventHandler (BuildingEventHandler.jnew_0)))
   BuildingEventHandler.jcell_eventHandler)
-(define (BuildingEventHandler.jsetstatic_eventHandler value) (set! BuildingEventHandler.jcell_eventHandler value))
+(define (BuildingEventHandler.jsetstatic_eventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! BuildingEventHandler.jcell_eventHandler value))
 
 (define (BuildingEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (BuildingEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new BuildingEventHandler% [jclass "BuildingEventHandler"]))
   (BuildingEventHandler.jinit_0 this)
   this)
 
 (define (BuildingEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (BuildingEventHandler.jstatic_eventHandler)))))

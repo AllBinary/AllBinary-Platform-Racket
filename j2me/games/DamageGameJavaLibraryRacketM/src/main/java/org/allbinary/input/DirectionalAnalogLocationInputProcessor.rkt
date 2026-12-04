@@ -75,6 +75,8 @@
         (jreturn 0))))))
 (define (DirectionalAnalogLocationInputProcessor.jclassValue) DirectionalAnalogLocationInputProcessor%)
 
+(JR.registerClass! DirectionalAnalogLocationInputProcessor% AnalogLocationInputProcessor% #f)
+
 (define (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
   (AnalogLocationInputProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -99,6 +101,7 @@
             (set-field! f_leftTriggerGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_KEY_NUM0 (get-field f_gameKeyFactory this))))
             (set-field! f_rightTriggerGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_KEY_NUM5 (get-field f_gameKeyFactory this))))))))
 (define (DirectionalAnalogLocationInputProcessor.jnew_1 _inputProcessorArray)
+  (JR.clinitChain AnalogLocationInputProcessor%)
   (define this (new DirectionalAnalogLocationInputProcessor% [jclass "DirectionalAnalogLocationInputProcessor"]))
   (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
   this)

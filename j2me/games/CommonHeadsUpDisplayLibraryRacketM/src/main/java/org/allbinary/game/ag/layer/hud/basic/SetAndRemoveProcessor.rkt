@@ -30,6 +30,8 @@
         (send (get-field f_updateMeasurementProcessor this) jm_setAndRemoveProcess_0))))))
 (define (SetAndRemoveProcessor.jclassValue) SetAndRemoveProcessor%)
 
+(JR.registerClass! SetAndRemoveProcessor% Processor% #f)
+
 (define (SetAndRemoveProcessor.jinit_1 this _updateMeasurementProcessor)
   (Processor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor))))
 (define (SetAndRemoveProcessor.jnew_1 _updateMeasurementProcessor)
+  (JR.clinitChain Processor%)
   (define this (new SetAndRemoveProcessor% [jclass "SetAndRemoveProcessor"]))
   (SetAndRemoveProcessor.jinit_1 this _updateMeasurementProcessor)
   this)

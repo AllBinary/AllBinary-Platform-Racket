@@ -26,11 +26,15 @@
     (super-new)))
 (define (SelectSound.jclassValue) SelectSound%)
 
+(JR.registerClass! SelectSound% CompositeSound% #f)
+
 (define SelectSound.jcell_soundInterface 'jnone)
 (define (SelectSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? SelectSound.jcell_soundInterface 'jnone) (set! SelectSound.jcell_soundInterface (SelectSound.jnew_0)))
   SelectSound.jcell_soundInterface)
-(define (SelectSound.jsetstatic_soundInterface value) (set! SelectSound.jcell_soundInterface value))
+(define (SelectSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! SelectSound.jcell_soundInterface value))
 
 (define (SelectSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/select.wav")
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (SelectSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new SelectSound% [jclass "SelectSound"]))
   (SelectSound.jinit_0 this)
   this)
 
 (define (SelectSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (SelectSound.jstatic_soundInterface)))))

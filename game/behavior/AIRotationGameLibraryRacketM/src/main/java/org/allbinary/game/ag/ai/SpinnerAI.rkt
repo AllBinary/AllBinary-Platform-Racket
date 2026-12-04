@@ -39,6 +39,8 @@
             (set-field! f_isEven this #t))))))))
 (define (SpinnerAI.jclassValue) SpinnerAI%)
 
+(JR.registerClass! SpinnerAI% BasicAI% #f)
+
 (define (SpinnerAI.jinit_3 this _direction _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
@@ -48,6 +50,7 @@
         (void)
         (set-field! f_direction this _direction))))
 (define (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new SpinnerAI% [jclass "SpinnerAI"]))
   (SpinnerAI.jinit_3 this _direction _ownerLayerInterface _gameInput)
   this)

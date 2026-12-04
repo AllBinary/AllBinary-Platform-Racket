@@ -30,6 +30,8 @@
         (send (get-field f_runnableCanvas this) jm_repaint_0))))))
 (define (RunnableCanvasRefreshHelper.jclassValue) RunnableCanvasRefreshHelper%)
 
+(JR.registerClass! RunnableCanvasRefreshHelper% Processor% #f)
+
 (define (RunnableCanvasRefreshHelper.jinit_1 this _runnableCanvas)
   (Processor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_runnableCanvas this _runnableCanvas))))
 (define (RunnableCanvasRefreshHelper.jnew_1 _runnableCanvas)
+  (JR.clinitChain Processor%)
   (define this (new RunnableCanvasRefreshHelper% [jclass "RunnableCanvasRefreshHelper"]))
   (RunnableCanvasRefreshHelper.jinit_1 this _runnableCanvas)
   this)

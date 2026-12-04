@@ -60,11 +60,15 @@
       (let/ec jreturn (void))))))
 (define (GameNotificationHud.jclassValue) GameNotificationHud%)
 
+(JR.registerClass! GameNotificationHud% BasicHud% #f)
+
 (define GameNotificationHud.jcell_NULL_GAME_NOTIFICATION 'jnone)
 (define (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION)
+  (JR.clinitChain BasicHud%)
   (when (eq? GameNotificationHud.jcell_NULL_GAME_NOTIFICATION 'jnone) (set! GameNotificationHud.jcell_NULL_GAME_NOTIFICATION (GameNotificationHud.jnew_4 (get-field f_TOPCENTER (BasicHudFactory.jm_getInstance_0)) (get-field f_HORIZONTAL (BasicHudFactory.jm_getInstance_0)) 0 (get-field f_RED (BasicColorFactory.jm_getInstance_0)))))
   GameNotificationHud.jcell_NULL_GAME_NOTIFICATION)
-(define (GameNotificationHud.jsetstatic_NULL_GAME_NOTIFICATION value) (set! GameNotificationHud.jcell_NULL_GAME_NOTIFICATION value))
+(define (GameNotificationHud.jsetstatic_NULL_GAME_NOTIFICATION value)
+  (JR.clinitChain BasicHud%) (set! GameNotificationHud.jcell_NULL_GAME_NOTIFICATION value))
 
 (define (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
@@ -74,6 +78,7 @@
       (let/ec jreturn
         (void))))
 (define (GameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
+  (JR.clinitChain BasicHud%)
   (define this (new GameNotificationHud% [jclass "GameNotificationHud"]))
   (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   this)

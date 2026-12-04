@@ -108,6 +108,8 @@
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
 (define (CompoundIndexedAnimation.jclassValue) CompoundIndexedAnimation%)
 
+(JR.registerClass! CompoundIndexedAnimation% IndexedAnimation% #f)
+
 (define (CompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -118,6 +120,7 @@
         (set-field! f_animationInterfaceArray this _animationInterfaceArray)
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_animationInterfaceArray this)))))))
 (define (CompoundIndexedAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new CompoundIndexedAnimation% [jclass "CompoundIndexedAnimation"]))
   (CompoundIndexedAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)

@@ -31,22 +31,28 @@
         (jreturn (get-field f_instance this)))))))
 (define (CollidableNeverCollideBehaviorFactory.jclassValue) CollidableNeverCollideBehaviorFactory%)
 
+(JR.registerClass! CollidableNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
+
 (define CollidableNeverCollideBehaviorFactory.jcell_instanceC 'jnone)
 (define (CollidableNeverCollideBehaviorFactory.jstatic_instanceC)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
   (when (eq? CollidableNeverCollideBehaviorFactory.jcell_instanceC 'jnone) (set! CollidableNeverCollideBehaviorFactory.jcell_instanceC (CollidableNeverCollideBehaviorFactory.jnew_0)))
   CollidableNeverCollideBehaviorFactory.jcell_instanceC)
-(define (CollidableNeverCollideBehaviorFactory.jsetstatic_instanceC value) (set! CollidableNeverCollideBehaviorFactory.jcell_instanceC value))
+(define (CollidableNeverCollideBehaviorFactory.jsetstatic_instanceC value)
+  (JR.clinitChain CollidableBaseBehaviorFactory%) (set! CollidableNeverCollideBehaviorFactory.jcell_instanceC value))
 
 (define (CollidableNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
     (set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
   (void))
 (define (CollidableNeverCollideBehaviorFactory.jnew_0)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
   (define this (new CollidableNeverCollideBehaviorFactory% [jclass "CollidableNeverCollideBehaviorFactory"]))
   (CollidableNeverCollideBehaviorFactory.jinit_0 this)
   this)
 
 (define (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (CollidableNeverCollideBehaviorFactory.jstatic_instanceC)))))

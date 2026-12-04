@@ -62,6 +62,8 @@
         (jreturn (send (send (send (send (send (send (send (send (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "key: WALL/BLOCK_CELL_TYPE: ") jm_append_1 (send (get-field f_BLOCK_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: FLOOR_CELL_TYPE: ") jm_append_1 (send (get-field f_FLOOR_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: OTHER_CELL_TYPE: ") jm_append_1 (send (get-field f_OTHER_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: OFF_MAP_CELL_TYPE: ") jm_append_1 (send (get-field f_OFF_MAP_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: DOOR_CELL_TYPE: ") jm_append_1 (send (get-field f_DOOR_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: STAIRS_DOWN_CELL_TYPE: ") jm_append_1 (send (get-field f_STAIRS_DOWN_CELL_TYPE this) jm_toString_0)) jm_append_1 "key: STAIRS_UP_CELL_TYPE: ") jm_append_1 (send (get-field f_STAIRS_UP_CELL_TYPE this) jm_toString_0)) jm_toString_0)))))))
 (define (BasicTopViewGeographicMapCellTypeFactory.jclassValue) BasicTopViewGeographicMapCellTypeFactory%)
 
+(JR.registerClass! BasicTopViewGeographicMapCellTypeFactory% GeographicMapCellTypeFactory% #f)
+
 (define (BasicTopViewGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
   (GeographicMapCellTypeFactory.jinit_0 this)
     
@@ -153,6 +155,7 @@
             (begin
             (void))))))
 (define (BasicTopViewGeographicMapCellTypeFactory.jnew_2 _tileTypeToTileIdsMap _maxTileId)
+  (JR.clinitChain GeographicMapCellTypeFactory%)
   (define this (new BasicTopViewGeographicMapCellTypeFactory% [jclass "BasicTopViewGeographicMapCellTypeFactory"]))
   (BasicTopViewGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
   this)

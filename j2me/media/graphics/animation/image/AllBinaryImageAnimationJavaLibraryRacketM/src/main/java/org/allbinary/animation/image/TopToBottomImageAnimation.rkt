@@ -59,6 +59,8 @@
         (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (send this jm_getStartX_0) (send this jm_getStartY_0) (send this jm_getDrawWidth_0) (get-field f_currentHeight this) (Sprite.jstatic_TRANS_NONE) _x _y (get-field f_anchor this)))))))
 (define (TopToBottomImageAnimation.jclassValue) TopToBottomImageAnimation%)
 
+(JR.registerClass! TopToBottomImageAnimation% ImageSegmentAnimation% #f)
+
 (define (TopToBottomImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
@@ -71,6 +73,7 @@
             (begin
             (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))))
 (define (TopToBottomImageAnimation.jnew_3 _image _sequenceArray _animationBehavior)
+  (JR.clinitChain ImageSegmentAnimation%)
   (define this (new TopToBottomImageAnimation% [jclass "TopToBottomImageAnimation"]))
   (TopToBottomImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   this)

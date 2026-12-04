@@ -15,11 +15,15 @@
     (super-new)))
 (define (ABCustomGaugeItem.jclassValue) ABCustomGaugeItem%)
 
+(JR.registerClass! ABCustomGaugeItem% ABCustomItem% #f)
+
 (define ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM 'jnone)
 (define (ABCustomGaugeItem.jstatic_NULL_GAUGE_ITEM)
+  (JR.clinitChain ABCustomItem%)
   (when (eq? ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM 'jnone) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM (ABCustomGaugeItem.jnew_5 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 1 0 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))))
   ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM)
-(define (ABCustomGaugeItem.jsetstatic_NULL_GAUGE_ITEM value) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM value))
+(define (ABCustomGaugeItem.jsetstatic_NULL_GAUGE_ITEM value)
+  (JR.clinitChain ABCustomItem%) (set! ABCustomGaugeItem.jcell_NULL_GAUGE_ITEM value))
 
 (define (ABCustomGaugeItem.jinit_5 this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
   (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
@@ -27,6 +31,7 @@
       (let/ec jreturn
         (void))))
 (define (ABCustomGaugeItem.jnew_5 _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABCustomItem%)
   (define this (new ABCustomGaugeItem% [jclass "ABCustomGaugeItem"]))
   (ABCustomGaugeItem.jinit_5 this _label _maxValue _initialValue _backgroundBasicColor _foregroundBasicColor)
   this)

@@ -28,6 +28,8 @@
     (super-new)))
 (define (LaptopDefaultGameInputMapping.jclassValue) LaptopDefaultGameInputMapping%)
 
+(JR.registerClass! LaptopDefaultGameInputMapping% PersistentInputMapping% #f)
+
 (define (LaptopDefaultGameInputMapping.jinit_0 this)
   (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_pcKeyFactory JR.null][_gameKeyFactory JR.null])
@@ -84,6 +86,7 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_LEVEL_DOWN _gameKeyFactory) (get-field f_COMMA _pcKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_LEVEL_UP _gameKeyFactory) (get-field f_PERIOD _pcKeyFactory)))))
 (define (LaptopDefaultGameInputMapping.jnew_0)
+  (JR.clinitChain PersistentInputMapping%)
   (define this (new LaptopDefaultGameInputMapping% [jclass "LaptopDefaultGameInputMapping"]))
   (LaptopDefaultGameInputMapping.jinit_0 this)
   this)

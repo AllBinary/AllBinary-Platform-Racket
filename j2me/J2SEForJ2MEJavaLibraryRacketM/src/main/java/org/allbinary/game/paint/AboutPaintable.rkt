@@ -89,6 +89,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AboutPaintable.jclassValue) AboutPaintable%)
 
+(JR.registerClass! AboutPaintable% Paintable% #f)
+
 (define (AboutPaintable.jinit_2 this _info _developers)
   (Paintable.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -109,11 +111,13 @@
         (set-field! f_developers this _developers)
         (set-field! f_developersBeginWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_developers this)))))))
 (define (AboutPaintable.jnew_2 _info _developers)
+  (JR.clinitChain Paintable%)
   (define this (new AboutPaintable% [jclass "AboutPaintable"]))
   (AboutPaintable.jinit_2 this _info _developers)
   this)
 
 (define (AboutPaintable.jm_getInstance_2 _info _developers)
+  (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
         (jreturn (AboutPaintable.jnew_2 _info _developers)))))

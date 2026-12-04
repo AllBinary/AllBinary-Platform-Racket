@@ -84,12 +84,15 @@
         (jreturn #f))))))
 (define (GeographicMapTopViewLayerBehavior.jclassValue) GeographicMapTopViewLayerBehavior%)
 
+(JR.registerClass! GeographicMapTopViewLayerBehavior% TopViewGameLayerBehavior% #f)
+
 (define (GeographicMapTopViewLayerBehavior.jinit_1 this _maxGravityActionIndex)
   (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
     (let ()
       (let/ec jreturn
         (void))))
 (define (GeographicMapTopViewLayerBehavior.jnew_1 _maxGravityActionIndex)
+  (JR.clinitChain TopViewGameLayerBehavior%)
   (define this (new GeographicMapTopViewLayerBehavior% [jclass "GeographicMapTopViewLayerBehavior"]))
   (GeographicMapTopViewLayerBehavior.jinit_1 this _maxGravityActionIndex)
   this)

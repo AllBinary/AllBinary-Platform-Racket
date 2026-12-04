@@ -30,22 +30,28 @@
         (send _boundsChangeEventListener jm_onBoundsChangeEvent_1 _eventObject))))))
 (define (BoundsChangeEventHandler.jclassValue) BoundsChangeEventHandler%)
 
+(JR.registerClass! BoundsChangeEventHandler% BasicEventHandler% #f)
+
 (define BoundsChangeEventHandler.jcell_SINGLETON 'jnone)
 (define (BoundsChangeEventHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? BoundsChangeEventHandler.jcell_SINGLETON 'jnone) (set! BoundsChangeEventHandler.jcell_SINGLETON (BoundsChangeEventHandler.jnew_0)))
   BoundsChangeEventHandler.jcell_SINGLETON)
-(define (BoundsChangeEventHandler.jsetstatic_SINGLETON value) (set! BoundsChangeEventHandler.jcell_SINGLETON value))
+(define (BoundsChangeEventHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! BoundsChangeEventHandler.jcell_SINGLETON value))
 
 (define (BoundsChangeEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (BoundsChangeEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new BoundsChangeEventHandler% [jclass "BoundsChangeEventHandler"]))
   (BoundsChangeEventHandler.jinit_0 this)
   this)
 
 (define (BoundsChangeEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (BoundsChangeEventHandler.jstatic_SINGLETON)))))

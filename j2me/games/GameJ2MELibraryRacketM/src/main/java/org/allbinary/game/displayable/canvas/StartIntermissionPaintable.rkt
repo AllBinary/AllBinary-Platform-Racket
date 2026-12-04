@@ -100,6 +100,8 @@
         (jreturn (get-field f_basicColor this)))))))
 (define (StartIntermissionPaintable.jclassValue) StartIntermissionPaintable%)
 
+(JR.registerClass! StartIntermissionPaintable% InitUpdatePaintable% #f)
+
 (define (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
   (InitUpdatePaintable.jinit_0 this)
     (set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
@@ -129,6 +131,7 @@
         (set-field! f_fontSize this (send _font jm_getSize_0))
         (set-field! f_font this _font))))
 (define (StartIntermissionPaintable.jnew_4 _gameCanvas _stringArray _basicColor _font)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new StartIntermissionPaintable% [jclass "StartIntermissionPaintable"]))
   (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
   this)

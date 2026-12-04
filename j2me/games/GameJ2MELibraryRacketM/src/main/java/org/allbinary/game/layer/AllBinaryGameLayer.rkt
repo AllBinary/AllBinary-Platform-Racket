@@ -102,6 +102,8 @@
         (send this jm_setHalfHeight_1 (arithmetic-shift _height (- (bitwise-and 1 31)))))))))
 (define (AllBinaryGameLayer.jclassValue) AllBinaryGameLayer%)
 
+(JR.registerClass! AllBinaryGameLayer% AllBinaryLayer% #f)
+
 (define (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
   (AllBinaryLayer.jinit_3 this _name _layerInfo _viewPosition)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -113,11 +115,13 @@
       (let/ec jreturn
         (void))))
 (define (AllBinaryGameLayer.jnew_3 _name _layerInfo _viewPosition)
+  (JR.clinitChain AllBinaryLayer%)
   (define this (new AllBinaryGameLayer% [jclass "AllBinaryGameLayer"]))
   (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
   this)
 
 (define (AllBinaryGameLayer.jm_createPaintable_0)
+  (JR.clinitChain AllBinaryLayer%)
     (let ()
       (let/ec jreturn
         (when (SWTUtil.jstatic_isSWT)

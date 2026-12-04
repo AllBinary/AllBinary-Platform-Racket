@@ -40,6 +40,8 @@
         (jreturn (HighScoresHelper2.jnew_0)))))))
 (define (BasicHighScoresFactory.jclassValue) BasicHighScoresFactory%)
 
+(JR.registerClass! BasicHighScoresFactory% HighScoresBase% #f)
+
 (define (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
   (HighScoresBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -53,11 +55,13 @@
       (let/ec jreturn
         (set-field! f_abeClientInformation this _abeClientInformation))))
 (define (BasicHighScoresFactory.jnew_2 _abeClientInformation _softwareInformation)
+  (JR.clinitChain HighScoresBase%)
   (define this (new BasicHighScoresFactory% [jclass "BasicHighScoresFactory"]))
   (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
   this)
 
 (define (BasicHighScoresFactory.jm_loaded_1 _index2)
+  (JR.clinitChain HighScoresBase%)
     (let ()
       (let/ec jreturn
         (when (>= _index2 0)

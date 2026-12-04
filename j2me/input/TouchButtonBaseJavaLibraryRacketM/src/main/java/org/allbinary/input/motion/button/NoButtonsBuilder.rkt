@@ -37,11 +37,14 @@
             (jreturn _list)))))))
 (define (NoButtonsBuilder.jclassValue) NoButtonsBuilder%)
 
+(JR.registerClass! NoButtonsBuilder% BaseTouchInput% #f)
+
 (define (NoButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (NoButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new NoButtonsBuilder% [jclass "NoButtonsBuilder"]))
   (NoButtonsBuilder.jinit_0 this)
   this)

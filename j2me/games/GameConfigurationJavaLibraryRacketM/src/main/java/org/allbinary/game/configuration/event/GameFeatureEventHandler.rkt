@@ -30,22 +30,28 @@
         (send _gameFeatureListenerInterface jm_onGameFeatureChange_1 _eventObject))))))
 (define (GameFeatureEventHandler.jclassValue) GameFeatureEventHandler%)
 
+(JR.registerClass! GameFeatureEventHandler% BasicEventHandler% #f)
+
 (define GameFeatureEventHandler.jcell_gameKeyEventHandler 'jnone)
 (define (GameFeatureEventHandler.jstatic_gameKeyEventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? GameFeatureEventHandler.jcell_gameKeyEventHandler 'jnone) (set! GameFeatureEventHandler.jcell_gameKeyEventHandler (GameFeatureEventHandler.jnew_0)))
   GameFeatureEventHandler.jcell_gameKeyEventHandler)
-(define (GameFeatureEventHandler.jsetstatic_gameKeyEventHandler value) (set! GameFeatureEventHandler.jcell_gameKeyEventHandler value))
+(define (GameFeatureEventHandler.jsetstatic_gameKeyEventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! GameFeatureEventHandler.jcell_gameKeyEventHandler value))
 
 (define (GameFeatureEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (GameFeatureEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new GameFeatureEventHandler% [jclass "GameFeatureEventHandler"]))
   (GameFeatureEventHandler.jinit_0 this)
   this)
 
 (define (GameFeatureEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (GameFeatureEventHandler.jstatic_gameKeyEventHandler)))))

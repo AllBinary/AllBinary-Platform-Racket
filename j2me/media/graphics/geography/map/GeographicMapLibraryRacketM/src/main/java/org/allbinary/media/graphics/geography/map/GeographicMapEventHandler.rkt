@@ -55,22 +55,29 @@
                 (send _gameLayer jm_move_0))) (jloop))))))))))
 (define (GeographicMapEventHandler.jclassValue) GeographicMapEventHandler%)
 
+(JR.registerClass! GeographicMapEventHandler% BasicEventHandler% #f)
+
 (define GeographicMapEventHandler.jcell_instance 'jnone)
 (define (GeographicMapEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? GeographicMapEventHandler.jcell_instance 'jnone) (set! GeographicMapEventHandler.jcell_instance (GeographicMapEventHandler.jnew_0)))
   GeographicMapEventHandler.jcell_instance)
-(define (GeographicMapEventHandler.jsetstatic_instance value) (set! GeographicMapEventHandler.jcell_instance value))
+(define (GeographicMapEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! GeographicMapEventHandler.jcell_instance value))
 
 (define (GeographicMapEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (GeographicMapEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new GeographicMapEventHandler% [jclass "GeographicMapEventHandler"]))
   (GeographicMapEventHandler.jinit_0 this)
   this)
 
 (define (GeographicMapEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (GeographicMapEventHandler.jstatic_instance)))))

@@ -35,11 +35,15 @@
       (let/ec jreturn (void))))))
 (define (ReleaseTouchInputToGameKeyEventAction.jclassValue) ReleaseTouchInputToGameKeyEventAction%)
 
+(JR.registerClass! ReleaseTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define ReleaseTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (ReleaseTouchInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? ReleaseTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! ReleaseTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ReleaseTouchInputToGameKeyEventAction.jcell_instance)
-(define (ReleaseTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! ReleaseTouchInputToGameKeyEventAction.jcell_instance value))
+(define (ReleaseTouchInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! ReleaseTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Release Action" (get-field f_RELEASED (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -53,11 +57,13 @@
             (send this jm_setGameKey_1 (get-field f_NONE this))
             (send this jm_setGameKeyEvent_1 (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_NONE this)))))))
 (define (ReleaseTouchInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new ReleaseTouchInputToGameKeyEventAction% [jclass "ReleaseTouchInputToGameKeyEventAction"]))
   (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (ReleaseTouchInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (ReleaseTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

@@ -28,11 +28,15 @@
     (super-new)))
 (define (RollRightOrientationInputToGameKeyEventAction.jclassValue) RollRightOrientationInputToGameKeyEventAction%)
 
+(JR.registerClass! RollRightOrientationInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define RollRightOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (RollRightOrientationInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? RollRightOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! RollRightOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   RollRightOrientationInputToGameKeyEventAction.jcell_instance)
-(define (RollRightOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! RollRightOrientationInputToGameKeyEventAction.jcell_instance value))
+(define (RollRightOrientationInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RollRightOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (RollRightOrientationInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Roll Right Action" (get-field f_ROLL_RIGHT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (RollRightOrientationInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new RollRightOrientationInputToGameKeyEventAction% [jclass "RollRightOrientationInputToGameKeyEventAction"]))
   (RollRightOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (RollRightOrientationInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (RollRightOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

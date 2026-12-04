@@ -188,6 +188,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (ScrollCurrentSelectionForm.jclassValue) ScrollCurrentSelectionForm%)
 
+(JR.registerClass! ScrollCurrentSelectionForm% ScrollSelectionForm% #f)
+
 (define (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
     
@@ -203,6 +205,7 @@
         (void)
         (set-field! f_moveForSmallScreen this _moveForSmallScreen))))
 (define (ScrollCurrentSelectionForm.jnew_8 _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ScrollSelectionForm%)
   (define this (new ScrollCurrentSelectionForm% [jclass "ScrollCurrentSelectionForm"]))
   (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   this)

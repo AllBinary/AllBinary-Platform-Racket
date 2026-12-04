@@ -67,6 +67,8 @@
                 (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))))))))))
 (define (FormInputProcessor.jclassValue) FormInputProcessor%)
 
+(JR.registerClass! FormInputProcessor% InputProcessor% #f)
+
 (define (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
   (InputProcessor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -81,6 +83,7 @@
       (let/ec jreturn
         (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
 (define (FormInputProcessor.jnew_1 _allBinaryGameCanvas)
+  (JR.clinitChain InputProcessor%)
   (define this (new FormInputProcessor% [jclass "FormInputProcessor"]))
   (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
   this)

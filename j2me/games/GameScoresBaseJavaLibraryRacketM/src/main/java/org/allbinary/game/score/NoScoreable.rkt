@@ -31,11 +31,15 @@
       (let/ec jreturn (void))))))
 (define (NoScoreable.jclassValue) NoScoreable%)
 
+(JR.registerClass! NoScoreable% Scoreable% #f)
+
 (define NoScoreable.jcell_SINGLETON 'jnone)
 (define (NoScoreable.jstatic_SINGLETON)
+  (JR.clinitChain Scoreable%)
   (when (eq? NoScoreable.jcell_SINGLETON 'jnone) (set! NoScoreable.jcell_SINGLETON (NoScoreable.jnew_0)))
   NoScoreable.jcell_SINGLETON)
-(define (NoScoreable.jsetstatic_SINGLETON value) (set! NoScoreable.jcell_SINGLETON value))
+(define (NoScoreable.jsetstatic_SINGLETON value)
+  (JR.clinitChain Scoreable%) (set! NoScoreable.jcell_SINGLETON value))
 
 (define (NoScoreable.jinit_0 this)
   (Scoreable.jinit_1 this 0)
@@ -43,11 +47,13 @@
       (let/ec jreturn
         (void))))
 (define (NoScoreable.jnew_0)
+  (JR.clinitChain Scoreable%)
   (define this (new NoScoreable% [jclass "NoScoreable"]))
   (NoScoreable.jinit_0 this)
   this)
 
 (define (NoScoreable.jm_getInstance_0)
+  (JR.clinitChain Scoreable%)
     (let ()
       (let/ec jreturn
         (jreturn (NoScoreable.jstatic_SINGLETON)))))

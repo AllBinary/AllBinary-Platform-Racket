@@ -25,12 +25,15 @@
     (super-new)))
 (define (SensorFeature.jclassValue) SensorFeature%)
 
+(JR.registerClass! SensorFeature% Feature% #f)
+
 (define (SensorFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SensorFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new SensorFeature% [jclass "SensorFeature"]))
   (SensorFeature.jinit_1 this _name)
   this)

@@ -38,6 +38,8 @@
         (jreturn (get-field f_scoreHudWidget this)))))))
 (define (ScoreableAddOnlyForHud.jclassValue) ScoreableAddOnlyForHud%)
 
+(JR.registerClass! ScoreableAddOnlyForHud% Scoreable% #f)
+
 (define (ScoreableAddOnlyForHud.jinit_1 this _scoreVectorGraphic)
   (Scoreable.jinit_1 this 0)
     
@@ -47,6 +49,7 @@
         (set-field! f_scoreHudWidget this _scoreVectorGraphic)
         (send (send this jm_getScoreHudWidget_0) jm_set_1 0))))
 (define (ScoreableAddOnlyForHud.jnew_1 _scoreVectorGraphic)
+  (JR.clinitChain Scoreable%)
   (define this (new ScoreableAddOnlyForHud% [jclass "ScoreableAddOnlyForHud"]))
   (ScoreableAddOnlyForHud.jinit_1 this _scoreVectorGraphic)
   this)

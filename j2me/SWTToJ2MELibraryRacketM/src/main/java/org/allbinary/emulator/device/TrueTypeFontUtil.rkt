@@ -100,7 +100,7 @@
                 (set! _row (JR.i32 (+ _row 1))) (jloop)))))
         (set-field! f_transparentPixel _imageData (send _imageData jm_getPixel_2 0 0))
         (set-field! f_data _imageLoader (vector _imageData))
-        (send _imageLoader jm_save_2 (JR.i32 (+ (get-field f_PERIOD (CommonSeps.jm_getInstance_0)) (get-field f_FONT_ATLAS (CanvasStrings.jm_getInstance_0)))) (SWT.jstatic_IMAGE_PNG)))))
+        (send _imageLoader jm_save_2 (JR.concat (get-field f_PERIOD (CommonSeps.jm_getInstance_0)) (get-field f_FONT_ATLAS (CanvasStrings.jm_getInstance_0))) (SWT.jstatic_IMAGE_PNG)))))
     (define/public (jm_getFontBitmap_3 _filename _cellSize _basicColor)
     (let ([_cellsPerRow2 JR.null][_cellsPerRow3 JR.null][_cellsPerRow4 JR.null][_cellsPerRow5 JR.null][_cellsPerRow6 JR.null][_cellsPerRow7 JR.null][_image JR.null][_graphics JR.null][_biggestHeight JR.null][_bounds JR.null][_x JR.null][_y JR.null][_index JR.null])
       (let/ec jreturn
@@ -195,14 +195,18 @@
         (jreturn (get-field f__characterWidth this)))))))
 (define (TrueTypeFontUtil.jclassValue) TrueTypeFontUtil%)
 
+(JR.registerClass! TrueTypeFontUtil% TrueTypeFontUtilBase% #f)
+
 (define TrueTypeFontUtil.jcell_instance 'jnone)
 (define (TrueTypeFontUtil.jstatic_instance)
+  (JR.clinitChain TrueTypeFontUtilBase%)
   (when (eq? TrueTypeFontUtil.jcell_instance 'jnone) (set! TrueTypeFontUtil.jcell_instance (TrueTypeFontUtil.jnew_0)))
   TrueTypeFontUtil.jcell_instance)
-(define (TrueTypeFontUtil.jsetstatic_instance value) (set! TrueTypeFontUtil.jcell_instance value))
+(define (TrueTypeFontUtil.jsetstatic_instance value)
+  (JR.clinitChain TrueTypeFontUtilBase%) (set! TrueTypeFontUtil.jcell_instance value))
 
 (define (TrueTypeFontUtil.jinit_0 this)
-  (JR.superInit this 'jsuper_1 2)
+  (TrueTypeFontUtilBase.jinit_1 this 2)
     (set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
     
     (set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
@@ -217,11 +221,13 @@
             (set-field! f_widthFloatArray this (JR.typedArray #\F (vector 1504.0 967.0 527.0 961.0 957.0 1087.0 920.0 954.0 973.0 961.0 955.0 1296.0 1013.0 1106.0 1167.0 815.0 815.0 1216.0 1110.0 170.0 520.0 1056.0 815.0 1448.0 1142.0 1345.0 927.0 1345.0 1030.0 920.0 1096.0 1119.0 1219.0 1841.0 1166.0 1147.0 1005.0 879.0 965.0 792.0 964.0 927.0 753.0 1034.0 916.0 196.0 469.0 877.0 166.0 1563.0 916.0 1007.0 965.0 964.0 631.0 777.0 649.0 917.0 1026.0 1548.0 993.0 1028.0 795.0 241.0 798.0 241.0 905.0 1477.0 393.0 961.0 555.0 1029.0 1010.0 1378.0 952.0 463.0 463.0 926.0 961.0 491.0 930.0 457.0 457.0 644.0 643.0 326.0 186.0 1219.0 241.0 1599.0 961.0 302.0 711.0 961.0 961.0 710.0 141.0 1504.0 1504.0)))))
         (set-field! f_widthScale this (if (eq? (get-field f_scale this) 2) 1.2 1.0)))))
 (define (TrueTypeFontUtil.jnew_0)
+  (JR.clinitChain TrueTypeFontUtilBase%)
   (define this (new TrueTypeFontUtil% [jclass "TrueTypeFontUtil"]))
   (TrueTypeFontUtil.jinit_0 this)
   this)
 
 (define (TrueTypeFontUtil.jm_getInstance_0)
+  (JR.clinitChain TrueTypeFontUtilBase%)
     (let ()
       (let/ec jreturn
         (jreturn (TrueTypeFontUtil.jstatic_instance)))))

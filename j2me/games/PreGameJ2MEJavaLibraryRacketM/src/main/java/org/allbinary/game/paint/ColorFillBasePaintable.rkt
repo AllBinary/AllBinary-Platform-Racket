@@ -50,6 +50,8 @@
       (let/ec jreturn (void))))))
 (define (ColorFillBasePaintable.jclassValue) ColorFillBasePaintable%)
 
+(JR.registerClass! ColorFillBasePaintable% Paintable% #f)
+
 (define (ColorFillBasePaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
@@ -58,6 +60,7 @@
       (let/ec jreturn
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (ColorFillBasePaintable.jnew_1 _basicColor)
+  (JR.clinitChain Paintable%)
   (define this (new ColorFillBasePaintable% [jclass "ColorFillBasePaintable"]))
   (ColorFillBasePaintable.jinit_1 this _basicColor)
   this)

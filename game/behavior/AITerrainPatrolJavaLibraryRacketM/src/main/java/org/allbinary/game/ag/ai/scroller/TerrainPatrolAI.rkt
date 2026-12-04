@@ -58,6 +58,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TerrainPatrolAI.jclassValue) TerrainPatrolAI%)
 
+(JR.registerClass! TerrainPatrolAI% PacePatrolAI% #f)
+
 (define (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_terrainEventListener this (TerrainEventListener.jnew_0))
@@ -69,6 +71,7 @@
         (send (TerrainEventHandler.jm_getInstance_1 _ownerLayerInterface) jm_addListener_1 (get-field f_terrainEventListener this))
         (send (get-field f_terrainEventListener this) jm_onTerrainEvent_1 (send (TerrainEventCircularStaticPool.jm_getInstance_0) jm_getNext_1 (get-field f_CLIFF this))))))
 (define (TerrainPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain PacePatrolAI%)
   (define this (new TerrainPatrolAI% [jclass "TerrainPatrolAI"]))
   (TerrainPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

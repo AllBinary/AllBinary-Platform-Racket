@@ -29,12 +29,15 @@
         (jreturn (send this jm_getSource_0)))))))
 (define (BoundsChangeEvent.jclassValue) BoundsChangeEvent%)
 
+(JR.registerClass! BoundsChangeEvent% AllBinaryEventObject% #f)
+
 (define (BoundsChangeEvent.jinit_1 this _rectangle)
   (AllBinaryEventObject.jinit_1 this _rectangle)
     (let ()
       (let/ec jreturn
         (void))))
 (define (BoundsChangeEvent.jnew_1 _rectangle)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new BoundsChangeEvent% [jclass "BoundsChangeEvent"]))
   (BoundsChangeEvent.jinit_1 this _rectangle)
   this)

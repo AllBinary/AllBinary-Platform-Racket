@@ -70,6 +70,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (LineAnimation.jclassValue) LineAnimation%)
 
+(JR.registerClass! LineAnimation% Animation% #f)
+
 (define (LineAnimation.jinit_1 this _basicColor)
   (Animation.jinit_0 this)
     (set-field! f_newLine this (JR.newTypedArray #\I 0 2 2))
@@ -79,6 +81,7 @@
       (let/ec jreturn
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (LineAnimation.jnew_1 _basicColor)
+  (JR.clinitChain Animation%)
   (define this (new LineAnimation% [jclass "LineAnimation"]))
   (LineAnimation.jinit_1 this _basicColor)
   this)

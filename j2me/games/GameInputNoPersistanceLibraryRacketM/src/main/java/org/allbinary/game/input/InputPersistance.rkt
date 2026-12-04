@@ -78,6 +78,8 @@
         (send _recordStore jm_closeRecordStore_0))))))
 (define (InputPersistance.jclassValue) InputPersistance%)
 
+(JR.registerClass! InputPersistance% BasicPersitance% #f)
+
 (define (InputPersistance.jinit_1 this _name)
   (BasicPersitance.jinit_1 this _name)
     (set-field! f_hashtableUtil this (HashtableUtil.jm_getInstance_0))
@@ -85,6 +87,7 @@
       (let/ec jreturn
         (void))))
 (define (InputPersistance.jnew_1 _name)
+  (JR.clinitChain BasicPersitance%)
   (define this (new InputPersistance% [jclass "InputPersistance"]))
   (InputPersistance.jinit_1 this _name)
   this)

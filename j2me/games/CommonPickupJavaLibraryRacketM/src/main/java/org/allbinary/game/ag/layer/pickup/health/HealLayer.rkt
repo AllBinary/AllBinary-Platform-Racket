@@ -42,12 +42,15 @@
             (JR.className (get-field f_logUtil this)))))))))
 (define (HealLayer.jclassValue) HealLayer%)
 
+(JR.registerClass! HealLayer% AllBinaryLayer% #f)
+
 (define (HealLayer.jinit_0 this)
   (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (HealLayer.jnew_0)
+  (JR.clinitChain AllBinaryLayer%)
   (define this (new HealLayer% [jclass "HealLayer"]))
   (HealLayer.jinit_0 this)
   this)

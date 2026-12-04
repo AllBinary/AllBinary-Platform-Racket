@@ -55,11 +55,12 @@
 
 (define (NullAnimationFactory.jinit_0 this)
     (set-field! f_NULL_ANIMATION this (let* (
-      [janon_m1 (lambda (_graphics _x _y)
+      [janon_m1 (lambda (janonSelf _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))]
       [janon (new (class (Animation.jclassValue) (super-new)
-        (define/override (jm_paintXY_3 _graphics _x _y) (janon_m1 _graphics _x _y))) [jclass "Animation"])])
+        (define/override (jm_paintXY_3 _graphics _x _y) (janon_m1 this _graphics _x _y))) [jclass "Animation"])])
+    (JR.clinitChain (Animation.jclassValue))
     (Animation.jinit_0 janon)
     janon))
     (set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))

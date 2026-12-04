@@ -19,6 +19,8 @@
         (jreturn (NullImage.jstatic_NULL_IMAGE)))))))
 (define (ABCustomImageItem.jclassValue) ABCustomImageItem%)
 
+(JR.registerClass! ABCustomImageItem% ABCustomItem% #f)
+
 (define (ABCustomImageItem.jinit_6 this _label _image _layout _altText _basicColor _yOffset)
   (ABCustomItem.jinit_3 this _label _basicColor _basicColor)
     (set-field! f_yOffset this 0)
@@ -26,6 +28,7 @@
       (let/ec jreturn
         (void))))
 (define (ABCustomImageItem.jnew_6 _label _image _layout _altText _basicColor _yOffset)
+  (JR.clinitChain ABCustomItem%)
   (define this (new ABCustomImageItem% [jclass "ABCustomImageItem"]))
   (ABCustomImageItem.jinit_6 this _label _image _layout _altText _basicColor _yOffset)
   this)

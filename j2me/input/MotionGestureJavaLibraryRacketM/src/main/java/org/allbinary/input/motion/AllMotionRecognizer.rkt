@@ -97,17 +97,23 @@
         (jreturn (get-field f_motionGestureRecognizer this)))))))
 (define (AllMotionRecognizer.jclassValue) AllMotionRecognizer%)
 
+(JR.registerClass! AllMotionRecognizer% MotionRecognizer% #f)
+
 (define AllMotionRecognizer.jcell_index 'jnone)
 (define (AllMotionRecognizer.jstatic_index)
+  (JR.clinitChain MotionRecognizer%)
   (when (eq? AllMotionRecognizer.jcell_index 'jnone) (set! AllMotionRecognizer.jcell_index 0))
   AllMotionRecognizer.jcell_index)
-(define (AllMotionRecognizer.jsetstatic_index value) (set! AllMotionRecognizer.jcell_index value))
+(define (AllMotionRecognizer.jsetstatic_index value)
+  (JR.clinitChain MotionRecognizer%) (set! AllMotionRecognizer.jcell_index value))
 
 (define AllMotionRecognizer.jcell_pointCircularPool 'jnone)
 (define (AllMotionRecognizer.jstatic_pointCircularPool)
+  (JR.clinitChain MotionRecognizer%)
   (when (eq? AllMotionRecognizer.jcell_pointCircularPool 'jnone) (set! AllMotionRecognizer.jcell_pointCircularPool (GPointCircularPool.jnew_1 40)))
   AllMotionRecognizer.jcell_pointCircularPool)
-(define (AllMotionRecognizer.jsetstatic_pointCircularPool value) (set! AllMotionRecognizer.jcell_pointCircularPool value))
+(define (AllMotionRecognizer.jsetstatic_pointCircularPool value)
+  (JR.clinitChain MotionRecognizer%) (set! AllMotionRecognizer.jcell_pointCircularPool value))
 
 (define (AllMotionRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
@@ -124,6 +130,7 @@
         (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this)))
         (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
 (define (AllMotionRecognizer.jnew_0)
+  (JR.clinitChain MotionRecognizer%)
   (define this (new AllMotionRecognizer% [jclass "AllMotionRecognizer"]))
   (AllMotionRecognizer.jinit_0 this)
   this)

@@ -106,6 +106,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (MultipleScrollSelectionHorizontalForm.jclassValue) MultipleScrollSelectionHorizontalForm%)
 
+(JR.registerClass! MultipleScrollSelectionHorizontalForm% ScrollSelectionForm% #f)
+
 (define (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border 3 _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_rectPaintable this (NullPaintable.jm_getInstance_0))
@@ -123,11 +125,13 @@
             (begin
             (set-field! f_rectPaintable this (MultipleScrollSelectionFormRectPaintable.jnew_1 this)))))))
 (define (MultipleScrollSelectionHorizontalForm.jnew_6 _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ScrollSelectionForm%)
   (define this (new MultipleScrollSelectionHorizontalForm% [jclass "MultipleScrollSelectionHorizontalForm"]))
   (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (MultipleScrollSelectionHorizontalForm.jm_createForm_7 _title _items _rectangle _formType _border _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ScrollSelectionForm%)
     (let ([_scrollSelectionForm JR.null])
       (let/ec jreturn
         (set! _scrollSelectionForm (MultipleScrollSelectionHorizontalForm.jnew_6 _title _items (ItemPaintableFactory.jm_getInstance_0) _border _backgroundBasicColor _foregroundBasicColor))

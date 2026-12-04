@@ -66,17 +66,23 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (UpKeyEventHandler.jclassValue) UpKeyEventHandler%)
 
+(JR.registerClass! UpKeyEventHandler% UpKeyEventHandlerBase% #f)
+
 (define UpKeyEventHandler.jcell_instance 'jnone)
 (define (UpKeyEventHandler.jstatic_instance)
+  (JR.clinitChain UpKeyEventHandlerBase%)
   (when (eq? UpKeyEventHandler.jcell_instance 'jnone) (set! UpKeyEventHandler.jcell_instance (UpKeyEventHandler.jnew_0)))
   UpKeyEventHandler.jcell_instance)
-(define (UpKeyEventHandler.jsetstatic_instance value) (set! UpKeyEventHandler.jcell_instance value))
+(define (UpKeyEventHandler.jsetstatic_instance value)
+  (JR.clinitChain UpKeyEventHandlerBase%) (set! UpKeyEventHandler.jcell_instance value))
 
 (define UpKeyEventHandler.jcell_instanceArray 'jnone)
 (define (UpKeyEventHandler.jstatic_instanceArray)
+  (JR.clinitChain UpKeyEventHandlerBase%)
   (when (eq? UpKeyEventHandler.jcell_instanceArray 'jnone) (set! UpKeyEventHandler.jcell_instanceArray (vector (UpKeyEventHandlerBase.jnew_0) (UpKeyEventHandlerBase.jnew_0) (UpKeyEventHandlerBase.jnew_0) (UpKeyEventHandlerBase.jnew_0) (UpKeyEventHandlerBase.jnew_0) (UpKeyEventHandlerBase.jnew_0))))
   UpKeyEventHandler.jcell_instanceArray)
-(define (UpKeyEventHandler.jsetstatic_instanceArray value) (set! UpKeyEventHandler.jcell_instanceArray value))
+(define (UpKeyEventHandler.jsetstatic_instanceArray value)
+  (JR.clinitChain UpKeyEventHandlerBase%) (set! UpKeyEventHandler.jcell_instanceArray value))
 
 (define (UpKeyEventHandler.jinit_0 this)
   (UpKeyEventHandlerBase.jinit_0 this)
@@ -84,11 +90,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (UpKeyEventHandler.jnew_0)
+  (JR.clinitChain UpKeyEventHandlerBase%)
   (define this (new UpKeyEventHandler% [jclass "UpKeyEventHandler"]))
   (UpKeyEventHandler.jinit_0 this)
   this)
 
 (define (UpKeyEventHandler.jm_getInstance_0)
+  (JR.clinitChain UpKeyEventHandlerBase%)
     (let ()
       (let/ec jreturn
         (jreturn (UpKeyEventHandler.jstatic_instance)))))

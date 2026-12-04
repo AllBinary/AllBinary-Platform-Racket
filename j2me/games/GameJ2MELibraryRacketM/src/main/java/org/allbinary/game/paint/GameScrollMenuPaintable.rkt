@@ -55,6 +55,8 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (GameScrollMenuPaintable.jclassValue) GameScrollMenuPaintable%)
 
+(JR.registerClass! GameScrollMenuPaintable% BasicGameDemoPaintable% #f)
+
 (define (GameScrollMenuPaintable.jinit_4 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
   (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
     (let ()
@@ -63,6 +65,7 @@
         (send this jm_setColor_1 _basicColor)
         (send (ColorChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (GameScrollMenuPaintable.jnew_4 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
+  (JR.clinitChain BasicGameDemoPaintable%)
   (define this (new GameScrollMenuPaintable% [jclass "GameScrollMenuPaintable"]))
   (GameScrollMenuPaintable.jinit_4 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface _basicColor)
   this)

@@ -86,22 +86,29 @@
         (send _geographicMapCellPositionEventListenerInterface jm_onGeographicMapCellPositionEvent_1 _eventObject))))))
 (define (GeographicMapCellPositionEventHandler.jclassValue) GeographicMapCellPositionEventHandler%)
 
+(JR.registerClass! GeographicMapCellPositionEventHandler% BasicEventHandler% #f)
+
 (define GeographicMapCellPositionEventHandler.jcell_instance 'jnone)
 (define (GeographicMapCellPositionEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? GeographicMapCellPositionEventHandler.jcell_instance 'jnone) (set! GeographicMapCellPositionEventHandler.jcell_instance (GeographicMapCellPositionEventHandler.jnew_0)))
   GeographicMapCellPositionEventHandler.jcell_instance)
-(define (GeographicMapCellPositionEventHandler.jsetstatic_instance value) (set! GeographicMapCellPositionEventHandler.jcell_instance value))
+(define (GeographicMapCellPositionEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! GeographicMapCellPositionEventHandler.jcell_instance value))
 
 (define (GeographicMapCellPositionEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (GeographicMapCellPositionEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new GeographicMapCellPositionEventHandler% [jclass "GeographicMapCellPositionEventHandler"]))
   (GeographicMapCellPositionEventHandler.jinit_0 this)
   this)
 
 (define (GeographicMapCellPositionEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (GeographicMapCellPositionEventHandler.jstatic_instance)))))

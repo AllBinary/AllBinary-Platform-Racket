@@ -47,10 +47,13 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllAnimationsEverywhereTileMapPlacementVisitor.jclassValue) AllAnimationsEverywhereTileMapPlacementVisitor%)
 
+(JR.registerClass! AllAnimationsEverywhereTileMapPlacementVisitor% TileMapPlacementVisitor% #f)
+
 (define (AllAnimationsEverywhereTileMapPlacementVisitor.jinit_0 this)
   (TileMapPlacementVisitor.jinit_0 this)
   (void))
 (define (AllAnimationsEverywhereTileMapPlacementVisitor.jnew_0)
+  (JR.clinitChain TileMapPlacementVisitor%)
   (define this (new AllAnimationsEverywhereTileMapPlacementVisitor% [jclass "AllAnimationsEverywhereTileMapPlacementVisitor"]))
   (AllAnimationsEverywhereTileMapPlacementVisitor.jinit_0 this)
   this)

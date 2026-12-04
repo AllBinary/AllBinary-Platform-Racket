@@ -47,6 +47,8 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustCustomTextAnimation.jclassValue) AdjustCustomTextAnimation%)
 
+(JR.registerClass! AdjustCustomTextAnimation% CustomTextAnimation% #f)
+
 (define (AdjustCustomTextAnimation.jinit_5 this _text _fontSize _dx _dy _animationBehavior)
   (CustomTextAnimation.jinit_3 this _text _fontSize _animationBehavior)
     
@@ -57,6 +59,7 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy))))
 (define (AdjustCustomTextAnimation.jnew_5 _text _fontSize _dx _dy _animationBehavior)
+  (JR.clinitChain CustomTextAnimation%)
   (define this (new AdjustCustomTextAnimation% [jclass "AdjustCustomTextAnimation"]))
   (AdjustCustomTextAnimation.jinit_5 this _text _fontSize _dx _dy _animationBehavior)
   this)

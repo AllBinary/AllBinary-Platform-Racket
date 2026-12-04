@@ -53,6 +53,8 @@
         (jreturn (get-field f_dy this)))))))
 (define (AdjustedImageArrayRotationAnimation.jclassValue) AdjustedImageArrayRotationAnimation%)
 
+(JR.registerClass! AdjustedImageArrayRotationAnimation% ImageArrayRotationAnimation% #f)
+
 (define (AdjustedImageArrayRotationAnimation.jinit_6 this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
   (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
     
@@ -62,17 +64,20 @@
         (void)
         (send this jm_init_2 _dx _dy))))
 (define (AdjustedImageArrayRotationAnimation.jnew_6 _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
+  (JR.clinitChain ImageArrayRotationAnimation%)
   (define this (new AdjustedImageArrayRotationAnimation% [jclass "AdjustedImageArrayRotationAnimation"]))
   (AdjustedImageArrayRotationAnimation.jinit_6 this _imageArray _angleInfo _totalAngle _dx _dy _animationBehavior)
   this)
 
 (define (AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo_2 _anyType _animationBehavior)
+  (JR.clinitChain ImageArrayRotationAnimation%)
     (let ([_imageRotationAnimationInfo JR.null])
       (let/ec jreturn
         (set! _imageRotationAnimationInfo _anyType)
         (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 (send _imageRotationAnimationInfo jm_getImageArray_0) (send _imageRotationAnimationInfo jm_getAngleInfoP_0) (send _imageRotationAnimationInfo jm_getTotalAngle_0) (send _imageRotationAnimationInfo jm_getDx_0) (send _imageRotationAnimationInfo jm_getDy_0) _animationBehavior)))))
 
 (define (AdjustedImageArrayRotationAnimation.jm_createAnimation_4 _imageArray _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain ImageArrayRotationAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (AdjustedImageArrayRotationAnimation.jnew_6 _imageArray _angleInfo _totalAngle (JR.i32 (- (arithmetic-shift (JR.className (vector-ref _imageArray 0)) (- (bitwise-and 2 31))))) (JR.i32 (- (arithmetic-shift (JR.className (vector-ref _imageArray 0)) (- (bitwise-and 2 31))))) _animationBehavior)))))

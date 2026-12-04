@@ -120,6 +120,8 @@
         (jreturn (send (get-field f_tiledLayerP this) jm_getAnimatedTile_1 _animationTileIndex)))))))
 (define (AllBinaryJ2METiledLayer.jclassValue) AllBinaryJ2METiledLayer%)
 
+(JR.registerClass! AllBinaryJ2METiledLayer% AllBinaryTiledLayer% #f)
+
 (define (AllBinaryJ2METiledLayer.jinit_4 this _dataId _tiledLayer _mapTwoDArray _debugColor)
   (AllBinaryTiledLayer.jinit_5 this _dataId (send _tiledLayer jm_getWidth_0) (send _tiledLayer jm_getHeight_0) (send _tiledLayer jm_getCellWidth_0) (send _tiledLayer jm_getCellHeight_0))
     
@@ -132,6 +134,7 @@
         (set-field! f_debugColor this _debugColor)
         (send this jm_setCells_1 _mapTwoDArray))))
 (define (AllBinaryJ2METiledLayer.jnew_4 _dataId _tiledLayer _mapTwoDArray _debugColor)
+  (JR.clinitChain AllBinaryTiledLayer%)
   (define this (new AllBinaryJ2METiledLayer% [jclass "AllBinaryJ2METiledLayer"]))
   (AllBinaryJ2METiledLayer.jinit_4 this _dataId _tiledLayer _mapTwoDArray _debugColor)
   this)

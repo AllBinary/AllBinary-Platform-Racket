@@ -95,6 +95,8 @@
         (set-field! f_drawHeight this _drawHeight))))))
 (define (ImageSegmentAnimation.jclassValue) ImageSegmentAnimation%)
 
+(JR.registerClass! ImageSegmentAnimation% ImageAnimation% #f)
+
 (define (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   (ImageAnimation.jinit_2 this _image _animationBehavior)
     
@@ -113,6 +115,7 @@
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_drawHeight this)))
         (set-field! f_sequenceArray this _sequenceArray))))
 (define (ImageSegmentAnimation.jnew_3 _image _sequenceArray _animationBehavior)
+  (JR.clinitChain ImageAnimation%)
   (define this (new ImageSegmentAnimation% [jclass "ImageSegmentAnimation"]))
   (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   this)

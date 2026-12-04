@@ -42,11 +42,15 @@
         (JR.className (get-field f_logUtil this)))))))
 (define (PrimaryThreadPool.jclassValue) PrimaryThreadPool%)
 
+(JR.registerClass! PrimaryThreadPool% ThreadPool% #f)
+
 (define PrimaryThreadPool.jcell_THREAD_POOL 'jnone)
 (define (PrimaryThreadPool.jstatic_THREAD_POOL)
+  (JR.clinitChain ThreadPool%)
   (when (eq? PrimaryThreadPool.jcell_THREAD_POOL 'jnone) (set! PrimaryThreadPool.jcell_THREAD_POOL (ThreadPool.jnew_3 "Primary" 1 (ThreadPool.jstatic_NORMAL_PRIORITY))))
   PrimaryThreadPool.jcell_THREAD_POOL)
-(define (PrimaryThreadPool.jsetstatic_THREAD_POOL value) (set! PrimaryThreadPool.jcell_THREAD_POOL value))
+(define (PrimaryThreadPool.jsetstatic_THREAD_POOL value)
+  (JR.clinitChain ThreadPool%) (set! PrimaryThreadPool.jcell_THREAD_POOL value))
 
 (define (PrimaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   (ThreadPool.jinit_3 this _poolName _numThreads _priority)
@@ -54,11 +58,13 @@
       (let/ec jreturn
         (void))))
 (define (PrimaryThreadPool.jnew_3 _poolName _numThreads _priority)
+  (JR.clinitChain ThreadPool%)
   (define this (new PrimaryThreadPool% [jclass "PrimaryThreadPool"]))
   (PrimaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (PrimaryThreadPool.jm_getInstance_0)
+  (JR.clinitChain ThreadPool%)
     (let ()
       (let/ec jreturn
         (jreturn (PrimaryThreadPool.jstatic_THREAD_POOL)))))

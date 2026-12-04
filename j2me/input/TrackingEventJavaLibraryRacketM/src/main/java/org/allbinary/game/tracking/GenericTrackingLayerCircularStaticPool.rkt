@@ -25,22 +25,28 @@
     (super-new)))
 (define (GenericTrackingLayerCircularStaticPool.jclassValue) GenericTrackingLayerCircularStaticPool%)
 
+(JR.registerClass! GenericTrackingLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
+
 (define GenericTrackingLayerCircularStaticPool.jcell_SINGLETON 'jnone)
 (define (GenericTrackingLayerCircularStaticPool.jstatic_SINGLETON)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (when (eq? GenericTrackingLayerCircularStaticPool.jcell_SINGLETON 'jnone) (set! GenericTrackingLayerCircularStaticPool.jcell_SINGLETON (GenericTrackingLayerCircularStaticPool.jnew_0)))
   GenericTrackingLayerCircularStaticPool.jcell_SINGLETON)
-(define (GenericTrackingLayerCircularStaticPool.jsetstatic_SINGLETON value) (set! GenericTrackingLayerCircularStaticPool.jcell_SINGLETON value))
+(define (GenericTrackingLayerCircularStaticPool.jsetstatic_SINGLETON value)
+  (JR.clinitChain AllBinaryLayerCircularPool%) (set! GenericTrackingLayerCircularStaticPool.jcell_SINGLETON value))
 
 (define (GenericTrackingLayerCircularStaticPool.jinit_0 this)
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (GenericTrackingLayerCircularStaticPool.jnew_0)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new GenericTrackingLayerCircularStaticPool% [jclass "GenericTrackingLayerCircularStaticPool"]))
   (GenericTrackingLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (GenericTrackingLayerCircularStaticPool.jm_getInstance_0)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
     (let ()
       (let/ec jreturn
         (jreturn (GenericTrackingLayerCircularStaticPool.jstatic_SINGLETON)))))

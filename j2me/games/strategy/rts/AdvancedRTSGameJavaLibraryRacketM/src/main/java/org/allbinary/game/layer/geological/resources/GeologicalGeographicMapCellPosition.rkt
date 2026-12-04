@@ -30,6 +30,8 @@
         (jreturn (get-field f_geologicalResource this)))))))
 (define (GeologicalGeographicMapCellPosition.jclassValue) GeologicalGeographicMapCellPosition%)
 
+(JR.registerClass! GeologicalGeographicMapCellPosition% GeographicMapCellPosition% #f)
+
 (define (GeologicalGeographicMapCellPosition.jinit_7 this _column _row _columns _rows _width _height _geologicalResource)
   (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
     
@@ -38,6 +40,7 @@
         (void)
         (set-field! f_geologicalResource this _geologicalResource))))
 (define (GeologicalGeographicMapCellPosition.jnew_7 _column _row _columns _rows _width _height _geologicalResource)
+  (JR.clinitChain GeographicMapCellPosition%)
   (define this (new GeologicalGeographicMapCellPosition% [jclass "GeologicalGeographicMapCellPosition"]))
   (GeologicalGeographicMapCellPosition.jinit_7 this _column _row _columns _rows _width _height _geologicalResource)
   this)

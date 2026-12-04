@@ -58,6 +58,8 @@
         (jreturn (send this jm_getInstance_1 0)))))))
 (define (AllBinarySpriteRotationAnimationFactory.jclassValue) AllBinarySpriteRotationAnimationFactory%)
 
+(JR.registerClass! AllBinarySpriteRotationAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (AllBinarySpriteRotationAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
@@ -68,11 +70,13 @@
             (begin
             (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this))))))
 (define (AllBinarySpriteRotationAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new AllBinarySpriteRotationAnimationFactory% [jclass "AllBinarySpriteRotationAnimationFactory"]))
   (AllBinarySpriteRotationAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createWHDY_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
         (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
@@ -80,11 +84,13 @@
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createWH_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinarySpriteRotationAnimationFactory.jm_createWHDY_4 _image 0 0 _animationBehaviorFactory)))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createDXY_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
         (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory))
@@ -92,6 +98,7 @@
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createDXYQ_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
         (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
@@ -99,11 +106,13 @@
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createQ_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory)))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createWHF_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)))))

@@ -41,13 +41,18 @@
             (jreturn (super jm_getString_0)))))))))
 (define (GeologicalGameResources.jclassValue) GeologicalGameResources%)
 
+(JR.registerClass! GeologicalGameResources% BasicGameResources% #f)
+
 (define GeologicalGameResources.jcell_instance 'jnone)
 (define (GeologicalGameResources.jstatic_instance)
+  (JR.clinitChain BasicGameResources%)
   (when (eq? GeologicalGameResources.jcell_instance 'jnone) (set! GeologicalGameResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   GeologicalGameResources.jcell_instance)
-(define (GeologicalGameResources.jsetstatic_instance value) (set! GeologicalGameResources.jcell_instance value))
+(define (GeologicalGameResources.jsetstatic_instance value)
+  (JR.clinitChain BasicGameResources%) (set! GeologicalGameResources.jcell_instance value))
 
 (define (GeologicalGameResources.jinit_0 this)
+  (BasicGameResources.jinit_0 this)
     (let ([_ROOT JR.null][_SMALL JR.null][_MEDIUM JR.null][_SIZE_FOUR JR.null][_SIZE_FIVE JR.null][_SIZE_SIX JR.null][_SIZE JR.null])
       (let/ec jreturn
         (set! _ROOT "/resource")
@@ -59,11 +64,13 @@
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
         (send this jm_init_2 _ROOT _SIZE))))
 (define (GeologicalGameResources.jnew_0)
+  (JR.clinitChain BasicGameResources%)
   (define this (new GeologicalGameResources% [jclass "GeologicalGameResources"]))
   (GeologicalGameResources.jinit_0 this)
   this)
 
 (define (GeologicalGameResources.jm_getInstance_0)
+  (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
         (when (eq? (GeologicalGameResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

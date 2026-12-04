@@ -146,6 +146,8 @@
         (jreturn (super jm_getBasicColorP_0)))))))
 (define (VectorAnimation.jclassValue) VectorAnimation%)
 
+(JR.registerClass! VectorAnimation% IndexedAnimation% #f)
+
 (define (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
@@ -156,11 +158,13 @@
         (send this jm_setPoints_1 _currentPoints)
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (VectorAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new VectorAnimation% [jclass "VectorAnimation"]))
   (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   this)
 
 (define (VectorAnimation.jm_createVectorAnimation_3 _currentPoints2 _basicColor _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
     (let ([_currentPoints JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _currentPoints (JR.newTypedArray #\I 0 1 (JR.length _currentPoints2) 2))

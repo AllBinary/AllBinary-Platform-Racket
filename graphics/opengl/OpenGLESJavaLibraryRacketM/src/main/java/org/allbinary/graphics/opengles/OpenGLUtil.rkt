@@ -44,7 +44,7 @@
             (when (not (get-field f_created this))
                 (begin
                 (set-field! f_created this #t)
-                (PreLogUtil.jm_put_3 (JR.concat (JR.str (get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) (send (OpenGLCapabilities.jm_getInstance_0) jm_toString_0)) this (get-field f_ON_SURFACE_CREATED (get-field f_renderStrings this)))))))))
+                (PreLogUtil.jm_put_3 (JR.concat (get-field f_START_LABEL (CommonLabels.jm_getInstance_0)) (send (OpenGLCapabilities.jm_getInstance_0) jm_toString_0)) this (get-field f_ON_SURFACE_CREATED (get-field f_renderStrings this)))))))))
     (define/public (jm_onSurfaceCreated_2 _gl _loadTextures)
     (let ()
       (let/ec jreturn

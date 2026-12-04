@@ -44,6 +44,8 @@
             (send _paintableInterface jm_paintThreed_1 _graphics)) (jloop))))))))))
 (define (PaintableLayerComposite.jclassValue) PaintableLayerComposite%)
 
+(JR.registerClass! PaintableLayerComposite% Paintable% #f)
+
 (define (PaintableLayerComposite.jinit_1 this _paintableArray)
   (Paintable.jinit_0 this)
     
@@ -51,6 +53,7 @@
       (let/ec jreturn
         (set-field! f_paintableArray this _paintableArray))))
 (define (PaintableLayerComposite.jnew_1 _paintableArray)
+  (JR.clinitChain Paintable%)
   (define this (new PaintableLayerComposite% [jclass "PaintableLayerComposite"]))
   (PaintableLayerComposite.jinit_1 this _paintableArray)
   this)

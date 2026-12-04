@@ -42,23 +42,30 @@
         (JR.className (get-field f_list this)))))))
 (define (BasicGeographicMapExtractedPathCacheFactory.jclassValue) BasicGeographicMapExtractedPathCacheFactory%)
 
+(JR.registerClass! BasicGeographicMapExtractedPathCacheFactory% BaseBasicArrayListCache% #f)
+
 (define BasicGeographicMapExtractedPathCacheFactory.jcell_instance 'jnone)
 (define (BasicGeographicMapExtractedPathCacheFactory.jstatic_instance)
+  (JR.clinitChain BaseBasicArrayListCache%)
   (when (eq? BasicGeographicMapExtractedPathCacheFactory.jcell_instance 'jnone) (set! BasicGeographicMapExtractedPathCacheFactory.jcell_instance (BasicGeographicMapExtractedPathCacheFactory.jnew_0)))
   BasicGeographicMapExtractedPathCacheFactory.jcell_instance)
-(define (BasicGeographicMapExtractedPathCacheFactory.jsetstatic_instance value) (set! BasicGeographicMapExtractedPathCacheFactory.jcell_instance value))
+(define (BasicGeographicMapExtractedPathCacheFactory.jsetstatic_instance value)
+  (JR.clinitChain BaseBasicArrayListCache%) (set! BasicGeographicMapExtractedPathCacheFactory.jcell_instance value))
 
 (define (BasicGeographicMapExtractedPathCacheFactory.jinit_0 this)
+  (BaseBasicArrayListCache.jinit_0 this)
     
     
     (let ()
       (let/ec jreturn (void))))
 (define (BasicGeographicMapExtractedPathCacheFactory.jnew_0)
+  (JR.clinitChain BaseBasicArrayListCache%)
   (define this (new BasicGeographicMapExtractedPathCacheFactory% [jclass "BasicGeographicMapExtractedPathCacheFactory"]))
   (BasicGeographicMapExtractedPathCacheFactory.jinit_0 this)
   this)
 
 (define (BasicGeographicMapExtractedPathCacheFactory.jm_getInstance_0)
+  (JR.clinitChain BaseBasicArrayListCache%)
     (let ()
       (let/ec jreturn
         (jreturn (BasicGeographicMapExtractedPathCacheFactory.jstatic_instance)))))

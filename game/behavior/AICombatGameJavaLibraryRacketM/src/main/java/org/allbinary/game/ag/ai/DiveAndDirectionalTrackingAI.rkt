@@ -284,6 +284,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (DiveAndDirectionalTrackingAI.jclassValue) DiveAndDirectionalTrackingAI%)
 
+(JR.registerClass! DiveAndDirectionalTrackingAI% BasicAI% #f)
+
 (define (DiveAndDirectionalTrackingAI.jinit_4 this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
@@ -314,6 +316,7 @@
         (send (DestroyedEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)
         (send this jm_init_0))))
 (define (DiveAndDirectionalTrackingAI.jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
+  (JR.clinitChain BasicAI%)
   (define this (new DiveAndDirectionalTrackingAI% [jclass "DiveAndDirectionalTrackingAI"]))
   (DiveAndDirectionalTrackingAI.jinit_4 this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
   this)

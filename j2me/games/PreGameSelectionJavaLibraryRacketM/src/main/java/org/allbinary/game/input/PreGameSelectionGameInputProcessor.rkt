@@ -52,7 +52,7 @@
     (let ()
       (let/ec jreturn
         (send (send this jm_getPlayerGameInput_0) jm_update_0))))
-    (define/override (jm_onInput_1 _list)
+    (define/public (jm_onInput_1 _list)
     (let ([_size JR.null][_anyType JR.null][_key JR.null][_selectedIndex JR.null][_index JR.null])
       (let/ec jreturn
         (set! _size (send _list jm_size_0))
@@ -87,23 +87,26 @@
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_preGameSelectorPaintable this)))))
-    (define/override (jm_processInput_1 _layerManager)
+    (define/public (jm_processInput_1 _layerManager)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_initInputProcessors_0)
+    (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getName_0)
+    (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
         (jreturn (send this jm_toString_0)))))
-    (define/override (jm_getPlayerGameInput_0)
+    (define/public (jm_getPlayerGameInput_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_playerGameInput this)))))))
 (define (PreGameSelectionGameInputProcessor.jclassValue) PreGameSelectionGameInputProcessor%)
 
+(JR.registerClass! PreGameSelectionGameInputProcessor% Processor% #f)
+
 (define (PreGameSelectionGameInputProcessor.jinit_4 this _gameCanvas _preGameSelectorPaintable _nextGameState _lockedIndex)
+  (Processor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -120,6 +123,7 @@
         (set-field! f_playerGameInput this (GameInputProcessorComposite.jnew_2 "Pre Game Selection" this))
         (set-field! f_lockedIndex this _lockedIndex))))
 (define (PreGameSelectionGameInputProcessor.jnew_4 _gameCanvas _preGameSelectorPaintable _nextGameState _lockedIndex)
+  (JR.clinitChain Processor%)
   (define this (new PreGameSelectionGameInputProcessor% [jclass "PreGameSelectionGameInputProcessor"]))
   (PreGameSelectionGameInputProcessor.jinit_4 this _gameCanvas _preGameSelectorPaintable _nextGameState _lockedIndex)
   this)
@@ -143,12 +147,16 @@
                 (send this jm_setRunning_1 #f)))))))
 (define (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable.jclassValue) PreGameSelectionGameInputProcessor_PreGameSelectionRunnable%)
 
+(JR.registerClass! PreGameSelectionGameInputProcessor_PreGameSelectionRunnable% ABRunnable% #f)
+
 (define (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable.jinit_1 this _inputProcessor)
+  (ABRunnable.jinit_0 this)
         
     (let ()
       (let/ec jreturn
             (set-field! f_inputProcessor this _inputProcessor))))
 (define (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable.jnew_1 _inputProcessor)
+  (JR.clinitChain ABRunnable%)
   (define this (new PreGameSelectionGameInputProcessor_PreGameSelectionRunnable% [jclass "PreGameSelectionGameInputProcessor_PreGameSelectionRunnable"]))
   (PreGameSelectionGameInputProcessor_PreGameSelectionRunnable.jinit_1 this _inputProcessor)
   this)

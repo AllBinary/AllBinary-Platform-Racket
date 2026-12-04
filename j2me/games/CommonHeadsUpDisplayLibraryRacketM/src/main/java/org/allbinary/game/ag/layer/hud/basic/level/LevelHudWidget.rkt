@@ -83,6 +83,8 @@
       (let/ec jreturn (void))))))
 (define (LevelHudWidget.jclassValue) LevelHudWidget%)
 
+(JR.registerClass! LevelHudWidget% BasicHud% #f)
+
 (define (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
   (BasicHud.jinit_4 this _location _direction 2 (get-field f_GREY (BasicColorFactory.jm_getInstance_0)))
     
@@ -103,11 +105,13 @@
         (send this jm_update_0)
         (set-field! f_updateMaxHeight this 14))))
 (define (LevelHudWidget.jnew_3 _maxlevel _location _direction)
+  (JR.clinitChain BasicHud%)
   (define this (new LevelHudWidget% [jclass "LevelHudWidget"]))
   (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
   this)
 
 (define (LevelHudWidget.jm_createHud_3 _maxlevel _location _direction)
+  (JR.clinitChain BasicHud%)
     (let ()
       (let/ec jreturn
         (jreturn (LevelHudWidget.jnew_3 _maxlevel _location _direction)))))

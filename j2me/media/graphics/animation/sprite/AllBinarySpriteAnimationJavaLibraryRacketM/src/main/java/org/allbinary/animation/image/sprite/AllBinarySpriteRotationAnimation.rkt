@@ -59,6 +59,8 @@
         (send this jm_setFrame_1 (JR.className (get-field f_frameUtil this))))))))
 (define (AllBinarySpriteRotationAnimation.jclassValue) AllBinarySpriteRotationAnimation%)
 
+(JR.registerClass! AllBinarySpriteRotationAnimation% HackRotationSpriteIndexedAnimation% #f)
+
 (define (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
   (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send _sprite jm_getRawFrameCount_0)))) _animationBehavior)
     (let ()
@@ -66,6 +68,7 @@
         (void)
         (JR.className (get-field f_angleInfo this)))))
 (define (AllBinarySpriteRotationAnimation.jnew_3 _sprite _image _animationBehavior)
+  (JR.clinitChain HackRotationSpriteIndexedAnimation%)
   (define this (new AllBinarySpriteRotationAnimation% [jclass "AllBinarySpriteRotationAnimation"]))
   (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
   this)

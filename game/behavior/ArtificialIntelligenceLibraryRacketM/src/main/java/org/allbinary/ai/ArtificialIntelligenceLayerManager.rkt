@@ -26,12 +26,15 @@
     (super-new)))
 (define (ArtificialIntelligenceLayerManager.jclassValue) ArtificialIntelligenceLayerManager%)
 
+(JR.registerClass! ArtificialIntelligenceLayerManager% LayerManager% #f)
+
 (define (ArtificialIntelligenceLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (ArtificialIntelligenceLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new ArtificialIntelligenceLayerManager% [jclass "ArtificialIntelligenceLayerManager"]))
   (ArtificialIntelligenceLayerManager.jinit_0 this)
   this)

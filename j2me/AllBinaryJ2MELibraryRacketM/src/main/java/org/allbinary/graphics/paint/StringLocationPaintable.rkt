@@ -30,6 +30,8 @@
         (send _graphics jm_drawString_4 (get-field f_value this) _x _y 0))))))
 (define (StringLocationPaintable.jclassValue) StringLocationPaintable%)
 
+(JR.registerClass! StringLocationPaintable% LocationPaintable% #f)
+
 (define (StringLocationPaintable.jinit_1 this _value)
   (LocationPaintable.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_value this _value))))
 (define (StringLocationPaintable.jnew_1 _value)
+  (JR.clinitChain LocationPaintable%)
   (define this (new StringLocationPaintable% [jclass "StringLocationPaintable"]))
   (StringLocationPaintable.jinit_1 this _value)
   this)

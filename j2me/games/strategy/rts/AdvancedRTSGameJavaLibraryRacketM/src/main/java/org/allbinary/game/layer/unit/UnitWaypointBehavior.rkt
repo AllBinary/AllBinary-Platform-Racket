@@ -285,6 +285,8 @@
         (set-field! f_trackingWaypoint this _trackingWaypoint))))))
 (define (UnitWaypointBehavior.jclassValue) UnitWaypointBehavior%)
 
+(JR.registerClass! UnitWaypointBehavior% WaypointBehaviorBase% #f)
+
 (define (UnitWaypointBehavior.jinit_2 this _associatedAdvancedRTSGameLayer _fakeWaypoint)
   (WaypointBehaviorBase.jinit_0 this)
     (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
@@ -316,6 +318,7 @@
         (set-field! f_currentGeographicMapCellHistoryP this (GeographicMapCellHistory.jnew_0))
         (set-field! f_FAKE_WAYPOINT_LAYER this _fakeWaypoint))))
 (define (UnitWaypointBehavior.jnew_2 _associatedAdvancedRTSGameLayer _fakeWaypoint)
+  (JR.clinitChain WaypointBehaviorBase%)
   (define this (new UnitWaypointBehavior% [jclass "UnitWaypointBehavior"]))
   (UnitWaypointBehavior.jinit_2 this _associatedAdvancedRTSGameLayer _fakeWaypoint)
   this)

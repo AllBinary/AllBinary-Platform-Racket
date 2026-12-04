@@ -47,6 +47,8 @@
             (JR.className (JR.className (send this jm_getVelocityProperties_0))))))))))
 (define (OscillateVelocityMovement.jclassValue) OscillateVelocityMovement%)
 
+(JR.registerClass! OscillateVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (OscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
   (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     
@@ -59,6 +61,7 @@
         (set-field! f_oscillateMin this _oscillateMin)
         (set-field! f_oscillateMax this _oscillateMax))))
 (define (OscillateVelocityMovement.jnew_3 _speedBasicDecimal _oscillateMin _oscillateMax)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new OscillateVelocityMovement% [jclass "OscillateVelocityMovement"]))
   (OscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
   this)

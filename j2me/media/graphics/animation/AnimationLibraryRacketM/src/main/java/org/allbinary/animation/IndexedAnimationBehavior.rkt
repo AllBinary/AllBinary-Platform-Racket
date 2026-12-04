@@ -33,6 +33,8 @@
         (set-field! f_loopIndex this 0))))))
 (define (IndexedAnimationBehavior.jclassValue) IndexedAnimationBehavior%)
 
+(JR.registerClass! IndexedAnimationBehavior% AnimationBehavior% #f)
+
 (define (IndexedAnimationBehavior.jinit_2 this _loopTotal _frameDelayTime)
   (AnimationBehavior.jinit_0 this)
     
@@ -44,6 +46,7 @@
         (set-field! f_loopTotal this _loopTotal)
         (set-field! f_frameDelayTime this _frameDelayTime))))
 (define (IndexedAnimationBehavior.jnew_2 _loopTotal _frameDelayTime)
+  (JR.clinitChain AnimationBehavior%)
   (define this (new IndexedAnimationBehavior% [jclass "IndexedAnimationBehavior"]))
   (IndexedAnimationBehavior.jinit_2 this _loopTotal _frameDelayTime)
   this)

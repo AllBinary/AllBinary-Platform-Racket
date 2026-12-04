@@ -25,12 +25,15 @@
     (super-new)))
 (define (ViewPositionEvent.jclassValue) ViewPositionEvent%)
 
+(JR.registerClass! ViewPositionEvent% AllBinaryEventObject% #f)
+
 (define (ViewPositionEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ViewPositionEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new ViewPositionEvent% [jclass "ViewPositionEvent"]))
   (ViewPositionEvent.jinit_1 this _anyType)
   this)

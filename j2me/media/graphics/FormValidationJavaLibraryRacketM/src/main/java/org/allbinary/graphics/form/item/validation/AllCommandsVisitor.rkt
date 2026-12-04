@@ -30,11 +30,14 @@
         (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))))
 (define (AllCommandsVisitor.jclassValue) AllCommandsVisitor%)
 
+(JR.registerClass! AllCommandsVisitor% Visitor% #f)
+
 (define (AllCommandsVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (AllCommandsVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new AllCommandsVisitor% [jclass "AllCommandsVisitor"]))
   (AllCommandsVisitor.jinit_0 this)
   this)

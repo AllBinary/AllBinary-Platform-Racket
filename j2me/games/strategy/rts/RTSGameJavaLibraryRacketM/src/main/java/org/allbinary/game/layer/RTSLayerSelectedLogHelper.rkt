@@ -75,7 +75,7 @@
         (send _stringBuffer jm_append_1 " movementAngle: ")
         (send _stringBuffer jm_append_1 (get-field f_name _movementAngle))
         (send _stringBuffer jm_append_1 (get-field f_FORWARD_SLASH (get-field f_commonSeps this)))
-        (send _stringBuffer jm_appendshort_1 (JR.i16 (send _movementAngle jm_getValue_0)))
+        (send _stringBuffer jm_appendshort_1 (send _movementAngle jm_getValue_0))
         (when (not (JR.null? _angleInfo))
             (begin
             (set! _angleIncrement (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))
@@ -127,7 +127,7 @@
     (define/override (jm_handle_2 _associatedAdvancedRTSGameLayer _movementAngle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " steering - movementAngle: ") jm_append_1 (get-field f_name _movementAngle)) jm_append_1 (get-field f_FORWARD_SLASH (get-field f_commonSeps this))) jm_appendshort_1 (JR.i16 (send _movementAngle jm_getValue_0))) jm_toString_0) this (get-field f_TRACKTO_TURNTO this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " steering - movementAngle: ") jm_append_1 (get-field f_name _movementAngle)) jm_append_1 (get-field f_FORWARD_SLASH (get-field f_commonSeps this))) jm_appendshort_1 (send _movementAngle jm_getValue_0)) jm_toString_0) this (get-field f_TRACKTO_TURNTO this)))))
     (define/override (jm_noRotation_1 _associatedAdvancedRTSGameLayer)
     (let ()
       (let/ec jreturn
@@ -139,11 +139,15 @@
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_appendint_1 (send _geographicMapCellHistory jm_getTotalVisited_0)) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (send _stringUtil jm_toString_1 _currentGeographicMapCellPosition)) jm_append_1 " - trying to move but not on path: ") jm_append_1 (send _stringUtil jm_toString_1 _pathList)) jm_toString_0) this "turnTo"))))))
 (define (RTSLayerSelectedLogHelper.jclassValue) RTSLayerSelectedLogHelper%)
 
+(JR.registerClass! RTSLayerSelectedLogHelper% RTSLayerLogHelper% #f)
+
 (define RTSLayerSelectedLogHelper.jcell_instanceC 'jnone)
 (define (RTSLayerSelectedLogHelper.jstatic_instanceC)
+  (JR.clinitChain RTSLayerLogHelper%)
   (when (eq? RTSLayerSelectedLogHelper.jcell_instanceC 'jnone) (set! RTSLayerSelectedLogHelper.jcell_instanceC (RTSLayerSelectedLogHelper.jnew_0)))
   RTSLayerSelectedLogHelper.jcell_instanceC)
-(define (RTSLayerSelectedLogHelper.jsetstatic_instanceC value) (set! RTSLayerSelectedLogHelper.jcell_instanceC value))
+(define (RTSLayerSelectedLogHelper.jsetstatic_instanceC value)
+  (JR.clinitChain RTSLayerLogHelper%) (set! RTSLayerSelectedLogHelper.jcell_instanceC value))
 
 (define (RTSLayerSelectedLogHelper.jinit_0 this)
   (RTSLayerLogHelper.jinit_0 this)
@@ -153,11 +157,13 @@
     (set-field! f_TRACKTO_TURNTO this "trackTo:turnTo")
   (void))
 (define (RTSLayerSelectedLogHelper.jnew_0)
+  (JR.clinitChain RTSLayerLogHelper%)
   (define this (new RTSLayerSelectedLogHelper% [jclass "RTSLayerSelectedLogHelper"]))
   (RTSLayerSelectedLogHelper.jinit_0 this)
   this)
 
 (define (RTSLayerSelectedLogHelper.jm_getInstance_0)
+  (JR.clinitChain RTSLayerLogHelper%)
     (let ()
       (let/ec jreturn
         (jreturn (RTSLayerSelectedLogHelper.jstatic_instanceC)))))

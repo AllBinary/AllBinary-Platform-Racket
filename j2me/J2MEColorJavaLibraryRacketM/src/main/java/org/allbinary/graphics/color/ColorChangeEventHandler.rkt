@@ -25,22 +25,28 @@
     (super-new)))
 (define (ColorChangeEventHandler.jclassValue) ColorChangeEventHandler%)
 
+(JR.registerClass! ColorChangeEventHandler% BasicEventHandler% #f)
+
 (define ColorChangeEventHandler.jcell_eventHandler 'jnone)
 (define (ColorChangeEventHandler.jstatic_eventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? ColorChangeEventHandler.jcell_eventHandler 'jnone) (set! ColorChangeEventHandler.jcell_eventHandler (ColorChangeEventHandler.jnew_0)))
   ColorChangeEventHandler.jcell_eventHandler)
-(define (ColorChangeEventHandler.jsetstatic_eventHandler value) (set! ColorChangeEventHandler.jcell_eventHandler value))
+(define (ColorChangeEventHandler.jsetstatic_eventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! ColorChangeEventHandler.jcell_eventHandler value))
 
 (define (ColorChangeEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (ColorChangeEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new ColorChangeEventHandler% [jclass "ColorChangeEventHandler"]))
   (ColorChangeEventHandler.jinit_0 this)
   this)
 
 (define (ColorChangeEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (ColorChangeEventHandler.jstatic_eventHandler)))))

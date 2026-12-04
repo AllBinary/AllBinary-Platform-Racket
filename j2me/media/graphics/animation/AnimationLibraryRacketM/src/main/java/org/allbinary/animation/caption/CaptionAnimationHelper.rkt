@@ -61,6 +61,8 @@
         (send (get-field f_animation this) jm_paintXY_3 _graphics _x _y))))))
 (define (CaptionAnimationHelper.jclassValue) CaptionAnimationHelper%)
 
+(JR.registerClass! CaptionAnimationHelper% CaptionAnimationHelperBase% #f)
+
 (define (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
   (CaptionAnimationHelperBase.jinit_0 this)
     (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 620))
@@ -71,6 +73,7 @@
       (let/ec jreturn
         (set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (get-field f_textAnimation this) _captionDx _captionDy _dx _dy)))))
 (define (CaptionAnimationHelper.jnew_5 _captionAnimation _captionDx _captionDy _dx _dy)
+  (JR.clinitChain CaptionAnimationHelperBase%)
   (define this (new CaptionAnimationHelper% [jclass "CaptionAnimationHelper"]))
   (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
   this)

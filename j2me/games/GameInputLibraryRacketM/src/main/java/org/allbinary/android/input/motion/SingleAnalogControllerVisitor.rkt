@@ -32,6 +32,8 @@
         (send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))))))
 (define (SingleAnalogControllerVisitor.jclassValue) SingleAnalogControllerVisitor%)
 
+(JR.registerClass! SingleAnalogControllerVisitor% AnalogControllerVisitor% #f)
+
 (define (SingleAnalogControllerVisitor.jinit_1 this _playerInputId)
   (AnalogControllerVisitor.jinit_0 this)
     
@@ -39,6 +41,7 @@
       (let/ec jreturn
         (set-field! f_playerInputId this _playerInputId))))
 (define (SingleAnalogControllerVisitor.jnew_1 _playerInputId)
+  (JR.clinitChain AnalogControllerVisitor%)
   (define this (new SingleAnalogControllerVisitor% [jclass "SingleAnalogControllerVisitor"]))
   (SingleAnalogControllerVisitor.jinit_1 this _playerInputId)
   this)

@@ -44,11 +44,15 @@
         (set-field! f_initUpdatePaintable this _hudPaintable))))))
 (define (RTSLayerInfoPaintable.jclassValue) RTSLayerInfoPaintable%)
 
+(JR.registerClass! RTSLayerInfoPaintable% InitUpdatePaintable% #f)
+
 (define (RTSLayerInfoPaintable.jinit_0 this)
+  (InitUpdatePaintable.jinit_0 this)
     (set-field! f_initUpdatePaintable this (NullInitUpdatePaintable.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (RTSLayerInfoPaintable.jnew_0)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new RTSLayerInfoPaintable% [jclass "RTSLayerInfoPaintable"]))
   (RTSLayerInfoPaintable.jinit_0 this)
   this)

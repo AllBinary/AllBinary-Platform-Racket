@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.jclassValue) OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer%)
 
+(JR.registerClass! OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer% LayerProcessor% #f)
+
 (define (OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.jinit_0 this)
   (LayerProcessor.jinit_1 this (OptimizedArtificialIntelligenceLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer% [jclass "OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer"]))
   (OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer.jinit_0 this)
   this)

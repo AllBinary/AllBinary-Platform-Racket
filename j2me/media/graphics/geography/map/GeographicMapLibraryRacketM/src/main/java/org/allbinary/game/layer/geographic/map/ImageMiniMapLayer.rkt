@@ -41,6 +41,8 @@
         (send this jm_paintDots_1 _graphics))))))
 (define (ImageMiniMapLayer.jclassValue) ImageMiniMapLayer%)
 
+(JR.registerClass! ImageMiniMapLayer% MiniMapLayer% #f)
+
 (define (ImageMiniMapLayer.jinit_2 this _geographicMapInterface _viewPosition)
   (MiniMapLayer.jinit_2 this _geographicMapInterface _viewPosition)
     (set-field! f_image this (NullImage.jstatic_NULL_IMAGE))
@@ -49,6 +51,7 @@
       (let/ec jreturn
         (void))))
 (define (ImageMiniMapLayer.jnew_2 _geographicMapInterface _viewPosition)
+  (JR.clinitChain MiniMapLayer%)
   (define this (new ImageMiniMapLayer% [jclass "ImageMiniMapLayer"]))
   (ImageMiniMapLayer.jinit_2 this _geographicMapInterface _viewPosition)
   this)

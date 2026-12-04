@@ -62,6 +62,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (AnimationDamageFloaters.jclassValue) AnimationDamageFloaters%)
 
+(JR.registerClass! AnimationDamageFloaters% DamageFloaters% #f)
+
 (define (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
   (DamageFloaters.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -84,6 +86,7 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy))))
 (define (AnimationDamageFloaters.jnew_4 _layerInterface _animationInterfaceArray _dx _dy)
+  (JR.clinitChain DamageFloaters%)
   (define this (new AnimationDamageFloaters% [jclass "AnimationDamageFloaters"]))
   (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
   this)

@@ -119,6 +119,8 @@
         (jreturn (get-field f_fontHeight this)))))))
 (define (TextAnimation.jclassValue) TextAnimation%)
 
+(JR.registerClass! TextAnimation% IndexedAnimation% #f)
+
 (define (TextAnimation.jinit_2 this _text _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -133,6 +135,7 @@
         (void)
         (send this jm_setText_1 _text))))
 (define (TextAnimation.jnew_2 _text _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new TextAnimation% [jclass "TextAnimation"]))
   (TextAnimation.jinit_2 this _text _animationBehavior)
   this)

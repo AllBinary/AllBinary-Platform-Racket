@@ -39,12 +39,15 @@
       (let/ec jreturn (void))))))
 (define (CollidableWaypointBehavior.jclassValue) CollidableWaypointBehavior%)
 
+(JR.registerClass! CollidableWaypointBehavior% CollidableRTSBehavior% #f)
+
 (define (CollidableWaypointBehavior.jinit_1 this _collidable)
   (CollidableRTSBehavior.jinit_1 this _collidable)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableWaypointBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableRTSBehavior%)
   (define this (new CollidableWaypointBehavior% [jclass "CollidableWaypointBehavior"]))
   (CollidableWaypointBehavior.jinit_1 this _collidable)
   this)

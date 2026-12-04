@@ -25,21 +25,27 @@
     (super-new)))
 (define (ModifierOpenGLESImageProcessor.jclassValue) ModifierOpenGLESImageProcessor%)
 
+(JR.registerClass! ModifierOpenGLESImageProcessor% OpenGLESImageProcessor% #f)
+
 (define ModifierOpenGLESImageProcessor.jcell_instanceC 'jnone)
 (define (ModifierOpenGLESImageProcessor.jstatic_instanceC)
+  (JR.clinitChain OpenGLESImageProcessor%)
   (when (eq? ModifierOpenGLESImageProcessor.jcell_instanceC 'jnone) (set! ModifierOpenGLESImageProcessor.jcell_instanceC (ModifierOpenGLESImageProcessor.jnew_0)))
   ModifierOpenGLESImageProcessor.jcell_instanceC)
-(define (ModifierOpenGLESImageProcessor.jsetstatic_instanceC value) (set! ModifierOpenGLESImageProcessor.jcell_instanceC value))
+(define (ModifierOpenGLESImageProcessor.jsetstatic_instanceC value)
+  (JR.clinitChain OpenGLESImageProcessor%) (set! ModifierOpenGLESImageProcessor.jcell_instanceC value))
 
 (define (ModifierOpenGLESImageProcessor.jinit_0 this)
   (OpenGLESImageProcessor.jinit_0 this)
   (void))
 (define (ModifierOpenGLESImageProcessor.jnew_0)
+  (JR.clinitChain OpenGLESImageProcessor%)
   (define this (new ModifierOpenGLESImageProcessor% [jclass "ModifierOpenGLESImageProcessor"]))
   (ModifierOpenGLESImageProcessor.jinit_0 this)
   this)
 
 (define (ModifierOpenGLESImageProcessor.jm_getInstance_0)
+  (JR.clinitChain OpenGLESImageProcessor%)
     (let ()
       (let/ec jreturn
         (jreturn (ModifierOpenGLESImageProcessor.jstatic_instanceC)))))

@@ -63,6 +63,8 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (HealthBarAnimation.jclassValue) HealthBarAnimation%)
 
+(JR.registerClass! HealthBarAnimation% Animation% #f)
+
 (define (HealthBarAnimation.jinit_2 this _layerInterface _location)
   (Animation.jinit_0 this)
     (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
@@ -87,6 +89,7 @@
             (begin
             (set-field! f_thickness this 1)))))))
 (define (HealthBarAnimation.jnew_2 _layerInterface _location)
+  (JR.clinitChain Animation%)
   (define this (new HealthBarAnimation% [jclass "HealthBarAnimation"]))
   (HealthBarAnimation.jinit_2 this _layerInterface _location)
   this)

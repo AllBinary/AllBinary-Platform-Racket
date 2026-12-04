@@ -81,6 +81,8 @@
         (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
 (define (TouchButtonsPaintableComposite.jclassValue) TouchButtonsPaintableComposite%)
 
+(JR.registerClass! TouchButtonsPaintableComposite% ProcessPaintable% #f)
+
 (define (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
   (ProcessPaintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -99,6 +101,7 @@
         (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)
         (set-field! f_touchButtonsPaintable this (TouchButtonsMappingPaintable.jnew_1 _basicColor)))))
 (define (TouchButtonsPaintableComposite.jnew_2 _inputMappingInterface _basicColor)
+  (JR.clinitChain ProcessPaintable%)
   (define this (new TouchButtonsPaintableComposite% [jclass "TouchButtonsPaintableComposite"]))
   (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
   this)

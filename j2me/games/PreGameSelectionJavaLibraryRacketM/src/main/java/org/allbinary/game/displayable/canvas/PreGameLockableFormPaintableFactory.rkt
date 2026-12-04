@@ -31,12 +31,16 @@
         (jreturn (PreGameLockablePaintable.jnew_2 _paintableForm (get-field f_lockedIndex this))))))))
 (define (PreGameLockableFormPaintableFactory.jclassValue) PreGameLockableFormPaintableFactory%)
 
+(JR.registerClass! PreGameLockableFormPaintableFactory% ItemPaintableFactory% #f)
+
 (define (PreGameLockableFormPaintableFactory.jinit_1 this _lockedIndex)
+  (ItemPaintableFactory.jinit_0 this)
     
     (let ()
       (let/ec jreturn
         (set-field! f_lockedIndex this _lockedIndex))))
 (define (PreGameLockableFormPaintableFactory.jnew_1 _lockedIndex)
+  (JR.clinitChain ItemPaintableFactory%)
   (define this (new PreGameLockableFormPaintableFactory% [jclass "PreGameLockableFormPaintableFactory"]))
   (PreGameLockableFormPaintableFactory.jinit_1 this _lockedIndex)
   this)

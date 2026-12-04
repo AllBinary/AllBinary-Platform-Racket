@@ -90,6 +90,8 @@
         (send (get-field f_movieIndexedAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (get-field f_captionDx this))) (get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (get-field f_captionDy this))) (get-field f_dy this))) _z))))))
 (define (CaptionIndexedAnimation.jclassValue) CaptionIndexedAnimation%)
 
+(JR.registerClass! CaptionIndexedAnimation% IndexedAnimation% #f)
+
 (define (CaptionIndexedAnimation.jinit_9 this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -118,6 +120,7 @@
         (set-field! f_player this _player)
         (send (get-field f_player this) jm_start_0))))
 (define (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new CaptionIndexedAnimation% [jclass "CaptionIndexedAnimation"]))
   (CaptionIndexedAnimation.jinit_9 this _animationInterface _movieIndexedAnimationInterface _player _captionDx _captionDy _dx _dy _time _animationBehavior)
   this)

@@ -82,7 +82,7 @@
     (define/public (jm_getWeaponPropertiesCost_1 _weaponProperties)
     (let ([_cost JR.null])
       (let/ec jreturn
-        (set! _cost (JR.i32 (+ (JR.i32 (+ (send _weaponProperties jm_getDamage_0) (send _weaponProperties jm_getRange_0))) (arithmetic-shift (JR.ldiv (get-field f_MAX_RELOAD_TIME this) (send _weaponProperties jm_getReloadTime_0)) (- (bitwise-and 1 31))))))
+        (set! _cost (JR.i64 (+ (JR.i32 (+ (send _weaponProperties jm_getDamage_0) (send _weaponProperties jm_getRange_0))) (arithmetic-shift (JR.ldiv (get-field f_MAX_RELOAD_TIME this) (send _weaponProperties jm_getReloadTime_0)) (- (bitwise-and 1 63))))))
         (set! _cost (send this jm_getCostExponential_1 _cost))
         (jreturn (JR.i32 _cost)))))
     (define/public (jm_getCost_1 _rtsLayer)

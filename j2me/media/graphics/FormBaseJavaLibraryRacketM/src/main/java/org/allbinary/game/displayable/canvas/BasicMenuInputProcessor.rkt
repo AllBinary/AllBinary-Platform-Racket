@@ -50,6 +50,8 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (BasicMenuInputProcessor.jclassValue) BasicMenuInputProcessor%)
 
+(JR.registerClass! BasicMenuInputProcessor% PlayerGameInput% #f)
+
 (define (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
   (PlayerGameInput.jinit_3 this _gameKeyEventList (BasicArrayListD.jnew_0) _playerInputId)
     (set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
@@ -59,6 +61,7 @@
         (void)
         (set-field! f_canvas this _gameCanvas))))
 (define (BasicMenuInputProcessor.jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new BasicMenuInputProcessor% [jclass "BasicMenuInputProcessor"]))
   (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
   this)

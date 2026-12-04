@@ -30,12 +30,15 @@
         (send this jm_paintVectors_3 _graphics _x _y))))))
 (define (ColorLessVectorAnimation.jclassValue) ColorLessVectorAnimation%)
 
+(JR.registerClass! ColorLessVectorAnimation% VectorAnimation% #f)
+
 (define (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
   (VectorAnimation.jinit_3 this _currentPoints (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _animationBehavior)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ColorLessVectorAnimation.jnew_2 _currentPoints _animationBehavior)
+  (JR.clinitChain VectorAnimation%)
   (define this (new ColorLessVectorAnimation% [jclass "ColorLessVectorAnimation"]))
   (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
   this)

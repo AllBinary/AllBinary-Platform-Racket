@@ -70,6 +70,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (KeylessBasicArrayListCache.jclassValue) KeylessBasicArrayListCache%)
 
+(JR.registerClass! KeylessBasicArrayListCache% IndexedBasicArrayListCache% #f)
+
 (define (KeylessBasicArrayListCache.jinit_0 this)
   (IndexedBasicArrayListCache.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -77,6 +79,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (KeylessBasicArrayListCache.jnew_0)
+  (JR.clinitChain IndexedBasicArrayListCache%)
   (define this (new KeylessBasicArrayListCache% [jclass "KeylessBasicArrayListCache"]))
   (KeylessBasicArrayListCache.jinit_0 this)
   this)

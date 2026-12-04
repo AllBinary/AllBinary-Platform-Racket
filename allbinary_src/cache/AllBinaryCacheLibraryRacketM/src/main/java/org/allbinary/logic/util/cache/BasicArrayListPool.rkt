@@ -60,12 +60,15 @@
                 (send this jm_add_1 _list)))) (jloop))))))))))
 (define (BasicArrayListPool.jclassValue) BasicArrayListPool%)
 
+(JR.registerClass! BasicArrayListPool% AbstractArrayListPool% #f)
+
 (define (BasicArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
         (void))))
 (define (BasicArrayListPool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (JR.clinitChain AbstractArrayListPool%)
   (define this (new BasicArrayListPool% [jclass "BasicArrayListPool"]))
   (BasicArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)

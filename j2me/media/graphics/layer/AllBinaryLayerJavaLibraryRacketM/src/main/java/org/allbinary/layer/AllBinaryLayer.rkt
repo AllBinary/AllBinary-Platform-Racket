@@ -197,17 +197,23 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (AllBinaryLayer.jclassValue) AllBinaryLayer%)
 
+(JR.registerClass! AllBinaryLayer% Layer% #f)
+
 (define AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER 'jnone)
 (define (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)
+  (JR.clinitChain Layer%)
   (when (eq? AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER 'jnone) (set! AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER (AllBinaryLayer.jnew_3 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (RectangleFactory.jstatic_SINGLETON) (ViewPositionBase.jstatic_NULL_VIEW_POSITION))))
   AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER)
-(define (AllBinaryLayer.jsetstatic_NULL_ALLBINARY_LAYER value) (set! AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER value))
+(define (AllBinaryLayer.jsetstatic_NULL_ALLBINARY_LAYER value)
+  (JR.clinitChain Layer%) (set! AllBinaryLayer.jcell_NULL_ALLBINARY_LAYER value))
 
 (define AllBinaryLayer.jcell_TYPE 'jnone)
 (define (AllBinaryLayer.jstatic_TYPE)
+  (JR.clinitChain Layer%)
   (when (eq? AllBinaryLayer.jcell_TYPE 'jnone) (set! AllBinaryLayer.jcell_TYPE "Type: "))
   AllBinaryLayer.jcell_TYPE)
-(define (AllBinaryLayer.jsetstatic_TYPE value) (set! AllBinaryLayer.jcell_TYPE value))
+(define (AllBinaryLayer.jsetstatic_TYPE value)
+  (JR.clinitChain Layer%) (set! AllBinaryLayer.jcell_TYPE value))
 
 (define (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
   (Layer.jinit_2 this (send _rectangle jm_getWidth_0) (send _rectangle jm_getHeight_0))
@@ -229,6 +235,7 @@
         (set-field! f_viewPosition this _viewPosition)
         (send (get-field f_viewPosition this) jm_setAllbinaryLayer_1 this))))
 (define (AllBinaryLayer.jnew_3 _name _rectangle _viewPosition)
+  (JR.clinitChain Layer%)
   (define this (new AllBinaryLayer% [jclass "AllBinaryLayer"]))
   (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
   this)

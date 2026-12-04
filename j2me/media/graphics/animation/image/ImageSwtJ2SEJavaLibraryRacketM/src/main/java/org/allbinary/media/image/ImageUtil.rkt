@@ -139,7 +139,7 @@
       (let/ec jreturn
         (set! _imageCanvas (Canvas.jnew_2 _parent (SWT.jstatic_NONE)))
         (send _imageCanvas jm_addPaintListener_1 (let* (
-      [janon_m1 (lambda (_event)
+      [janon_m1 (lambda (janonSelf _event)
     (let ([_gc JR.null][_affineTransform JR.null])
       (let/ec jreturn
                 (set! _gc (get-field f_gc _event))
@@ -149,7 +149,7 @@
                 (send _gc jm_setInterpolation_1 (SWT.jstatic_HIGH))
                 (send _gc jm_drawImage_9 _image 0 0 (get-field f_width (send _image jm_getBounds_0)) (get-field f_height (send _image jm_getBounds_0)) 0 0 _width _height))))]
       [janon (new (class (PaintListener.jclassValue) (super-new)
-        (define/public (jm_paintControl_1 _event) (janon_m1 _event))) [jclass "PaintListener"])])
+        (define/public (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
     janon))
         (jreturn _imageCanvas))))
     (define/public (jm_toString_1 _bufferedImage)

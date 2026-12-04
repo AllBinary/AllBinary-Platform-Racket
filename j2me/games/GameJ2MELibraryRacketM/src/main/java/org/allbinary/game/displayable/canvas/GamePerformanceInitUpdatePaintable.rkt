@@ -72,6 +72,8 @@
                 (set! _index (JR.i32 (- _index 2))) (jloop))))))))))
 (define (GamePerformanceInitUpdatePaintable.jclassValue) GamePerformanceInitUpdatePaintable%)
 
+(JR.registerClass! GamePerformanceInitUpdatePaintable% InitUpdatePaintable% #f)
+
 (define (GamePerformanceInitUpdatePaintable.jinit_0 this)
   (InitUpdatePaintable.jinit_0 this)
     (set-field! f_halfHeight this (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfHeight_0))
@@ -82,6 +84,7 @@
     (set-field! f_RED this (JR.className (get-field f_RED (BasicColorFactory.jm_getInstance_0))))
   (void))
 (define (GamePerformanceInitUpdatePaintable.jnew_0)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new GamePerformanceInitUpdatePaintable% [jclass "GamePerformanceInitUpdatePaintable"]))
   (GamePerformanceInitUpdatePaintable.jinit_0 this)
   this)

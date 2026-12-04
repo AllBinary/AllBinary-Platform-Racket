@@ -26,12 +26,15 @@
     (super-new)))
 (define (GameInputLayerManager.jclassValue) GameInputLayerManager%)
 
+(JR.registerClass! GameInputLayerManager% LayerManager% #f)
+
 (define (GameInputLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (GameInputLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new GameInputLayerManager% [jclass "GameInputLayerManager"]))
   (GameInputLayerManager.jinit_0 this)
   this)

@@ -36,6 +36,8 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustedLeftToRightImageAnimation.jclassValue) AdjustedLeftToRightImageAnimation%)
 
+(JR.registerClass! AdjustedLeftToRightImageAnimation% LeftToRightImageAnimation% #f)
+
 (define (AdjustedLeftToRightImageAnimation.jinit_5 this _image _sequenceArray _dx _dy _animationBehavior)
   (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
@@ -45,6 +47,7 @@
         (void)
         (send this jm_init_2 _dx _dy))))
 (define (AdjustedLeftToRightImageAnimation.jnew_5 _image _sequenceArray _dx _dy _animationBehavior)
+  (JR.clinitChain LeftToRightImageAnimation%)
   (define this (new AdjustedLeftToRightImageAnimation% [jclass "AdjustedLeftToRightImageAnimation"]))
   (AdjustedLeftToRightImageAnimation.jinit_5 this _image _sequenceArray _dx _dy _animationBehavior)
   this)

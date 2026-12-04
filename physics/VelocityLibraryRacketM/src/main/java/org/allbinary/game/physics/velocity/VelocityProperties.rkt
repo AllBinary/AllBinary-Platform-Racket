@@ -139,11 +139,15 @@
         (send this jm_limitXYToForwardAndReverseMaxVelocity_0))))))
 (define (VelocityProperties.jclassValue) VelocityProperties%)
 
+(JR.registerClass! VelocityProperties% BasicVelocityProperties% #f)
+
 (define VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES 'jnone)
 (define (VelocityProperties.jstatic_NULL_VELOCITY_PROPERTIES)
+  (JR.clinitChain BasicVelocityProperties%)
   (when (eq? VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES 'jnone) (set! VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES (VelocityProperties.jnew_2 0 0)))
   VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES)
-(define (VelocityProperties.jsetstatic_NULL_VELOCITY_PROPERTIES value) (set! VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES value))
+(define (VelocityProperties.jsetstatic_NULL_VELOCITY_PROPERTIES value)
+  (JR.clinitChain BasicVelocityProperties%) (set! VelocityProperties.jcell_NULL_VELOCITY_PROPERTIES value))
 
 (define (VelocityProperties.jinit_2 this _maxForwardVelocity _maxReverseVelocity)
   (BasicVelocityProperties.jinit_0 this)
@@ -154,6 +158,7 @@
         (send this jm_setMaxForwardVelocity_1 _maxForwardVelocity)
         (send this jm_setMaxReverseVelocity_1 _maxReverseVelocity))))
 (define (VelocityProperties.jnew_2 _maxForwardVelocity _maxReverseVelocity)
+  (JR.clinitChain BasicVelocityProperties%)
   (define this (new VelocityProperties% [jclass "VelocityProperties"]))
   (VelocityProperties.jinit_2 this _maxForwardVelocity _maxReverseVelocity)
   this)

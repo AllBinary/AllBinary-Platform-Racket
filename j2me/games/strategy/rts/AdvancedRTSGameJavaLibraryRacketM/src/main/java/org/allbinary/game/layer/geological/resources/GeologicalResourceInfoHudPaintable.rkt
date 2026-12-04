@@ -52,11 +52,15 @@
         (send (get-field f_keyvalueDrawString this) jm_paint_2 _graphics (JR.i32 (+ (get-field f_y this) (get-field f_fontHeight this)))))))))
 (define (GeologicalResourceInfoHudPaintable.jclassValue) GeologicalResourceInfoHudPaintable%)
 
+(JR.registerClass! GeologicalResourceInfoHudPaintable% WaypointInfoHudPaintable% #f)
+
 (define GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone)
 (define (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES)
+  (JR.clinitChain WaypointInfoHudPaintable%)
   (when (eq? GeologicalResourceInfoHudPaintable.jcell_RESOURCES 'jnone) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES "Resources: "))
   GeologicalResourceInfoHudPaintable.jcell_RESOURCES)
-(define (GeologicalResourceInfoHudPaintable.jsetstatic_RESOURCES value) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES value))
+(define (GeologicalResourceInfoHudPaintable.jsetstatic_RESOURCES value)
+  (JR.clinitChain WaypointInfoHudPaintable%) (set! GeologicalResourceInfoHudPaintable.jcell_RESOURCES value))
 
 (define (GeologicalResourceInfoHudPaintable.jinit_0 this)
   (WaypointInfoHudPaintable.jinit_0 this)
@@ -66,6 +70,7 @@
       (let/ec jreturn
         (set-field! f_keyvalueDrawString this (KeyValueDrawCharArray.jnew_2 (GeologicalResourceInfoHudPaintable.jstatic_RESOURCES) (get-field f_textX this))))))
 (define (GeologicalResourceInfoHudPaintable.jnew_0)
+  (JR.clinitChain WaypointInfoHudPaintable%)
   (define this (new GeologicalResourceInfoHudPaintable% [jclass "GeologicalResourceInfoHudPaintable"]))
   (GeologicalResourceInfoHudPaintable.jinit_0 this)
   this)

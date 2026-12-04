@@ -40,6 +40,8 @@
             (set-field! f_accumulatedZ this 0))))))))
 (define (PreciseConstantVelocityMovement.jclassValue) PreciseConstantVelocityMovement%)
 
+(JR.registerClass! PreciseConstantVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (PreciseConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
     
@@ -50,6 +52,7 @@
       (let/ec jreturn
         (void))))
 (define (PreciseConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new PreciseConstantVelocityMovement% [jclass "PreciseConstantVelocityMovement"]))
   (PreciseConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)

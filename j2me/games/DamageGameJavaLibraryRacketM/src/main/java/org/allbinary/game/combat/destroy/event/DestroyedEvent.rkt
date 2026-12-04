@@ -58,6 +58,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (DestroyedEvent.jclassValue) DestroyedEvent%)
 
+(JR.registerClass! DestroyedEvent% AllBinaryEventObject% #f)
+
 (define (DestroyedEvent.jinit_1 this _combatGameCanvas)
   (AllBinaryEventObject.jinit_1 this (DestroyedEventHandler.jm_getInstance_0))
     (set-field! f_allBinaryGameCanvas this (NullGameCanvas.jm_getInstance_0))
@@ -67,6 +69,7 @@
         (void)
         (send this jm_setAllBinaryGameCanvas_1 _combatGameCanvas))))
 (define (DestroyedEvent.jnew_1 _combatGameCanvas)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new DestroyedEvent% [jclass "DestroyedEvent"]))
   (DestroyedEvent.jinit_1 this _combatGameCanvas)
   this)

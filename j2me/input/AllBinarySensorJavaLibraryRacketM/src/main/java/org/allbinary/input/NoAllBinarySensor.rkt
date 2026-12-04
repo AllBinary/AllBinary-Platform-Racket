@@ -25,22 +25,28 @@
     (super-new)))
 (define (NoAllBinarySensor.jclassValue) NoAllBinarySensor%)
 
+(JR.registerClass! NoAllBinarySensor% AllBinarySensor% #f)
+
 (define NoAllBinarySensor.jcell_instance 'jnone)
 (define (NoAllBinarySensor.jstatic_instance)
+  (JR.clinitChain AllBinarySensor%)
   (when (eq? NoAllBinarySensor.jcell_instance 'jnone) (set! NoAllBinarySensor.jcell_instance (NoAllBinarySensor.jnew_0)))
   NoAllBinarySensor.jcell_instance)
-(define (NoAllBinarySensor.jsetstatic_instance value) (set! NoAllBinarySensor.jcell_instance value))
+(define (NoAllBinarySensor.jsetstatic_instance value)
+  (JR.clinitChain AllBinarySensor%) (set! NoAllBinarySensor.jcell_instance value))
 
 (define (NoAllBinarySensor.jinit_0 this)
   (AllBinarySensor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NoAllBinarySensor.jnew_0)
+  (JR.clinitChain AllBinarySensor%)
   (define this (new NoAllBinarySensor% [jclass "NoAllBinarySensor"]))
   (NoAllBinarySensor.jinit_0 this)
   this)
 
 (define (NoAllBinarySensor.jm_getInstance_0)
+  (JR.clinitChain AllBinarySensor%)
     (let ()
       (let/ec jreturn
         (jreturn (NoAllBinarySensor.jstatic_instance)))))

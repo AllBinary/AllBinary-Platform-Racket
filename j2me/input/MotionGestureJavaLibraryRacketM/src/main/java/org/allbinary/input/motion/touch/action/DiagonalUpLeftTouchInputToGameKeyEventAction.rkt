@@ -28,11 +28,15 @@
     (super-new)))
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jclassValue) DiagonalUpLeftTouchInputToGameKeyEventAction%)
 
+(JR.registerClass! DiagonalUpLeftTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance)
-(define (DiagonalUpLeftTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance value))
+(define (DiagonalUpLeftTouchInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Left Action" (get-field f_DIAGONAL_UP_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new DiagonalUpLeftTouchInputToGameKeyEventAction% [jclass "DiagonalUpLeftTouchInputToGameKeyEventAction"]))
   (DiagonalUpLeftTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

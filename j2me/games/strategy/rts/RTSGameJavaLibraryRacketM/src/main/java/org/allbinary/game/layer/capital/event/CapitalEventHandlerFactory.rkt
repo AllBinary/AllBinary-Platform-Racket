@@ -30,6 +30,8 @@
     (set! CapitalEventHandlerFactory.jclinit_done #t)
     (CapitalEventHandlerFactory.jinitializer)))
 
+(JR.registerClass! CapitalEventHandlerFactory% #f CapitalEventHandlerFactory.jclinit)
+
 (define CapitalEventHandlerFactory.jcell_capitalEventHandlerArray 'jnone)
 (define (CapitalEventHandlerFactory.jstatic_capitalEventHandlerArray)
   (CapitalEventHandlerFactory.jclinit)

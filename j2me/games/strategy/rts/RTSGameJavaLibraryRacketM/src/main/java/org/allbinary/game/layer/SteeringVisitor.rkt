@@ -31,10 +31,14 @@
         (jreturn (get-field f_list this)))))))
 (define (SteeringVisitor.jclassValue) SteeringVisitor%)
 
+(JR.registerClass! SteeringVisitor% Visitor% #f)
+
 (define (SteeringVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (SteeringVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new SteeringVisitor% [jclass "SteeringVisitor"]))
   (SteeringVisitor.jinit_0 this)
   this)

@@ -24,23 +24,29 @@
     (super-new)))
 (define (AttackSound.jclassValue) AttackSound%)
 
+(JR.registerClass! AttackSound% CompositeSound% #f)
+
 (define AttackSound.jcell_soundInterface 'jnone)
 (define (AttackSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? AttackSound.jcell_soundInterface 'jnone) (set! AttackSound.jcell_soundInterface (AttackSound.jnew_0)))
   AttackSound.jcell_soundInterface)
-(define (AttackSound.jsetstatic_soundInterface value) (set! AttackSound.jcell_soundInterface value))
+(define (AttackSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! AttackSound.jcell_soundInterface value))
 
 (define (AttackSound.jinit_0 this)
-  (JR.superInit this 'jsuper_1 "resource:/wav/attack.wav")
+  (CompositeSound.jinit_1 this "resource:/wav/attack.wav")
     (let ()
       (let/ec jreturn
         (void))))
 (define (AttackSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new AttackSound% [jclass "AttackSound"]))
   (AttackSound.jinit_0 this)
   this)
 
 (define (AttackSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (AttackSound.jstatic_soundInterface)))))

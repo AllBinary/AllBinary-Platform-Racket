@@ -43,11 +43,14 @@
             (jreturn _list)))))))
 (define (EndLevelNoBuildingSelectedTouchButtonsBuilder.jclassValue) EndLevelNoBuildingSelectedTouchButtonsBuilder%)
 
+(JR.registerClass! EndLevelNoBuildingSelectedTouchButtonsBuilder% TouchButtonsListBuilder% #f)
+
 (define (EndLevelNoBuildingSelectedTouchButtonsBuilder.jinit_0 this)
   (TouchButtonsListBuilder.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (EndLevelNoBuildingSelectedTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain TouchButtonsListBuilder%)
   (define this (new EndLevelNoBuildingSelectedTouchButtonsBuilder% [jclass "EndLevelNoBuildingSelectedTouchButtonsBuilder"]))
   (EndLevelNoBuildingSelectedTouchButtonsBuilder.jinit_0 this)
   this)

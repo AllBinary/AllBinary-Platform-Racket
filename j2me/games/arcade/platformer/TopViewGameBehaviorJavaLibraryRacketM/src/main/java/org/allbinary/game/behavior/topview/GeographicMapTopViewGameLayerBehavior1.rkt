@@ -148,6 +148,8 @@
                 (send _topViewCharacterInterface jm_rightp_0))))))))))
 (define (GeographicMapTopViewGameLayerBehavior1.jclassValue) GeographicMapTopViewGameLayerBehavior1%)
 
+(JR.registerClass! GeographicMapTopViewGameLayerBehavior1% GeographicMapTopViewLayerBehavior% #f)
+
 (define (GeographicMapTopViewGameLayerBehavior1.jinit_3 this _maxGravityActionIndex _autoStepBlocks _offsetY)
   (GeographicMapTopViewLayerBehavior.jinit_1 this _maxGravityActionIndex)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -162,6 +164,7 @@
         (set-field! f_autoStepBlocks this _autoStepBlocks)
         (set-field! f_offsetY this _offsetY))))
 (define (GeographicMapTopViewGameLayerBehavior1.jnew_3 _maxGravityActionIndex _autoStepBlocks _offsetY)
+  (JR.clinitChain GeographicMapTopViewLayerBehavior%)
   (define this (new GeographicMapTopViewGameLayerBehavior1% [jclass "GeographicMapTopViewGameLayerBehavior1"]))
   (GeographicMapTopViewGameLayerBehavior1.jinit_3 this _maxGravityActionIndex _autoStepBlocks _offsetY)
   this)

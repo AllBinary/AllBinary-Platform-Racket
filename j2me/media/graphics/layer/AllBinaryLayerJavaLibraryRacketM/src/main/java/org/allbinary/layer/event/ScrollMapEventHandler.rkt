@@ -30,22 +30,28 @@
         (send _scrollMapEventListenerInterface jm_onMoveEvent_1 _eventObject))))))
 (define (ScrollMapEventHandler.jclassValue) ScrollMapEventHandler%)
 
+(JR.registerClass! ScrollMapEventHandler% BasicEventHandler% #f)
+
 (define ScrollMapEventHandler.jcell_SINGLETON 'jnone)
 (define (ScrollMapEventHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? ScrollMapEventHandler.jcell_SINGLETON 'jnone) (set! ScrollMapEventHandler.jcell_SINGLETON (ScrollMapEventHandler.jnew_0)))
   ScrollMapEventHandler.jcell_SINGLETON)
-(define (ScrollMapEventHandler.jsetstatic_SINGLETON value) (set! ScrollMapEventHandler.jcell_SINGLETON value))
+(define (ScrollMapEventHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! ScrollMapEventHandler.jcell_SINGLETON value))
 
 (define (ScrollMapEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (ScrollMapEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new ScrollMapEventHandler% [jclass "ScrollMapEventHandler"]))
   (ScrollMapEventHandler.jinit_0 this)
   this)
 
 (define (ScrollMapEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (ScrollMapEventHandler.jstatic_SINGLETON)))))

@@ -36,7 +36,6 @@
     (field [f_imageCache JR.null])
     (field [f_preResourceImageUtil JR.null])
     (field [f_gl JR.null])
-    (field [f_lock JR.null])
     (field [f_list JR.null])
     (field [f_renderer JR.null])
     (define/override (jm_addListener_1 _renderer)
@@ -103,7 +102,10 @@
             (send (get-field f_renderer this) jm_add_1 _image)))))))
 (define (OpenGLImageCache.jclassValue) OpenGLImageCache%)
 
+(JR.registerClass! OpenGLImageCache% ImageCache% #f)
+
 (define (OpenGLImageCache.jinit_0 this)
+  (ImageCache.jinit_0 this)
     (set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
     (set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
     (set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
@@ -113,6 +115,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLImageCache.jnew_0)
+  (JR.clinitChain ImageCache%)
   (define this (new OpenGLImageCache% [jclass "OpenGLImageCache"]))
   (OpenGLImageCache.jinit_0 this)
   this)

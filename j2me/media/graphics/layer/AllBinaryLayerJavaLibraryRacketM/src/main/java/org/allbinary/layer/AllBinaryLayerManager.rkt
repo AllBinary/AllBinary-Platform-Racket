@@ -116,6 +116,8 @@
         (super jm_cleanup_0))))))
 (define (AllBinaryLayerManager.jclassValue) AllBinaryLayerManager%)
 
+(JR.registerClass! AllBinaryLayerManager% LayerManager% #f)
+
 (define (AllBinaryLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
@@ -126,6 +128,7 @@
       (let/ec jreturn
         (void))))
 (define (AllBinaryLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new AllBinaryLayerManager% [jclass "AllBinaryLayerManager"]))
   (AllBinaryLayerManager.jinit_0 this)
   this)

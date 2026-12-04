@@ -85,12 +85,15 @@
         (jreturn #t))))))
 (define (DemoGameMidlet.jclassValue) DemoGameMidlet%)
 
+(JR.registerClass! DemoGameMidlet% GameMidlet% #f)
+
 (define (DemoGameMidlet.jinit_1 this _clientInformationFactory)
   (GameMidlet.jinit_1 this _clientInformationFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (DemoGameMidlet.jnew_1 _clientInformationFactory)
+  (JR.clinitChain GameMidlet%)
   (define this (new DemoGameMidlet% [jclass "DemoGameMidlet"]))
   (DemoGameMidlet.jinit_1 this _clientInformationFactory)
   this)

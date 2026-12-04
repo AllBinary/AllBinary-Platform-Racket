@@ -25,12 +25,15 @@
     (super-new)))
 (define (UsernameValidator.jclassValue) UsernameValidator%)
 
+(JR.registerClass! UsernameValidator% TextFieldItemValidator% #f)
+
 (define (UsernameValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
     (let ()
       (let/ec jreturn
         (void))))
 (define (UsernameValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
+  (JR.clinitChain TextFieldItemValidator%)
   (define this (new UsernameValidator% [jclass "UsernameValidator"]))
   (UsernameValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   this)

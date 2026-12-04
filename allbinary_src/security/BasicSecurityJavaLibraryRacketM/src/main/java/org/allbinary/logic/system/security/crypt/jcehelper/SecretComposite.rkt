@@ -56,6 +56,8 @@
         (jreturn _array))))))
 (define (SecretComposite.jclassValue) SecretComposite%)
 
+(JR.registerClass! SecretComposite% BaseSecretComposite% #f)
+
 (define (SecretComposite.jinit_3 this _secretKey _cipher _key)
   (BaseSecretComposite.jinit_0 this)
     (set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
@@ -68,6 +70,7 @@
         (set-field! f_cipher this _cipher)
         (set-field! f_key this _key))))
 (define (SecretComposite.jnew_3 _secretKey _cipher _key)
+  (JR.clinitChain BaseSecretComposite%)
   (define this (new SecretComposite% [jclass "SecretComposite"]))
   (SecretComposite.jinit_3 this _secretKey _cipher _key)
   this)

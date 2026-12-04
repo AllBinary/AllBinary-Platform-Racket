@@ -30,22 +30,28 @@
         (send _baseMotionGestureEventListener jm_onMotionGestureEvent_1 _eventObject))))))
 (define (BasicMotionGesturesHandler.jclassValue) BasicMotionGesturesHandler%)
 
+(JR.registerClass! BasicMotionGesturesHandler% BasicEventHandler% #f)
+
 (define BasicMotionGesturesHandler.jcell_SINGLETON 'jnone)
 (define (BasicMotionGesturesHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? BasicMotionGesturesHandler.jcell_SINGLETON 'jnone) (set! BasicMotionGesturesHandler.jcell_SINGLETON (BasicMotionGesturesHandler.jnew_0)))
   BasicMotionGesturesHandler.jcell_SINGLETON)
-(define (BasicMotionGesturesHandler.jsetstatic_SINGLETON value) (set! BasicMotionGesturesHandler.jcell_SINGLETON value))
+(define (BasicMotionGesturesHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! BasicMotionGesturesHandler.jcell_SINGLETON value))
 
 (define (BasicMotionGesturesHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (BasicMotionGesturesHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new BasicMotionGesturesHandler% [jclass "BasicMotionGesturesHandler"]))
   (BasicMotionGesturesHandler.jinit_0 this)
   this)
 
 (define (BasicMotionGesturesHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (BasicMotionGesturesHandler.jstatic_SINGLETON)))))

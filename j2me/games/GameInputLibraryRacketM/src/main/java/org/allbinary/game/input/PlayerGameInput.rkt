@@ -69,6 +69,8 @@
         (jreturn (get-field f_playerInputId this)))))))
 (define (PlayerGameInput.jclassValue) PlayerGameInput%)
 
+(JR.registerClass! PlayerGameInput% GameInput% #f)
+
 (define (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
   (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
     (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
@@ -78,6 +80,7 @@
         (void)
         (set-field! f_playerInputId this _playerInputId))))
 (define (PlayerGameInput.jnew_3 _gameKeyEventList _removalGameKeyEventList _playerInputId)
+  (JR.clinitChain GameInput%)
   (define this (new PlayerGameInput% [jclass "PlayerGameInput"]))
   (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
   this)

@@ -25,12 +25,15 @@
     (super-new)))
 (define (InputFeature.jclassValue) InputFeature%)
 
+(JR.registerClass! InputFeature% Feature% #f)
+
 (define (InputFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (InputFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new InputFeature% [jclass "InputFeature"]))
   (InputFeature.jinit_1 this _name)
   this)

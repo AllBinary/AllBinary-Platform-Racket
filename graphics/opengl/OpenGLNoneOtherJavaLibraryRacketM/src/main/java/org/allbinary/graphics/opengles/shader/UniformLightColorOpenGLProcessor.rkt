@@ -28,11 +28,14 @@
       (let/ec jreturn (void))))))
 (define (UniformLightColorOpenGLProcessor.jclassValue) UniformLightColorOpenGLProcessor%)
 
+(JR.registerClass! UniformLightColorOpenGLProcessor% OpenGLObject3dProcessor% #f)
+
 (define (UniformLightColorOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   (OpenGLObject3dProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (UniformLightColorOpenGLProcessor.jnew_2 _shaderComposite _handleIndex)
+  (JR.clinitChain OpenGLObject3dProcessor%)
   (define this (new UniformLightColorOpenGLProcessor% [jclass "UniformLightColorOpenGLProcessor"]))
   (UniformLightColorOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   this)

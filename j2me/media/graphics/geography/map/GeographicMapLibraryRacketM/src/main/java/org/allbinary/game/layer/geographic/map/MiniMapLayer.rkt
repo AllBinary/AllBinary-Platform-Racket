@@ -44,7 +44,7 @@
     (let ()
       (let/ec jreturn
         (send (get-field f_allBinaryTiledLayer this) jm_setPosition_3 (get-field f_x this) (get-field f_y this) (get-field f_z this)))))
-    (define/override (jm_onEvent_1 _eventObject)
+    (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
         (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
@@ -110,8 +110,10 @@
         (send this jm_paintDots_1 _graphics))))))
 (define (MiniMapLayer.jclassValue) MiniMapLayer%)
 
+(JR.registerClass! MiniMapLayer% AllBinaryLayer% #f)
+
 (define (MiniMapLayer.jinit_2 this _geographicMapInterface _viewPosition)
-  (JR.superInit this 'jsuper_3 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (send (PointFactory.jm_getInstance_0) jm_createXY_2 0 (send _viewPosition jm_getY_0)) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))) _viewPosition)
+  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (send (PointFactory.jm_getInstance_0) jm_createXY_2 0 (send _viewPosition jm_getY_0)) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0)) (JR.className (send _geographicMapInterface jm_getAllBinaryTiledLayer_0))) _viewPosition)
     
     
     
@@ -130,6 +132,7 @@
         (send (GeographicMapCellPositionEventHandler.jm_getInstance_0) jm_addListener_1 this)
         (send this jm_init_0))))
 (define (MiniMapLayer.jnew_2 _geographicMapInterface _viewPosition)
+  (JR.clinitChain AllBinaryLayer%)
   (define this (new MiniMapLayer% [jclass "MiniMapLayer"]))
   (MiniMapLayer.jinit_2 this _geographicMapInterface _viewPosition)
   this)

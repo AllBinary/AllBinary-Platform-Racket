@@ -49,6 +49,8 @@
         (send _graphics jm_drawArc_6 (JR.i32 (+ _x (get-field f_xAdjustment this))) (JR.i32 (+ _y (get-field f_yAdjustment this))) (get-field f_width this) (get-field f_height this) 0 (get-field f_TOTAL_ANGLE this)))))))
 (define (AdjustedCircleAnimation.jclassValue) AdjustedCircleAnimation%)
 
+(JR.registerClass! AdjustedCircleAnimation% CircleAnimation% #f)
+
 (define (AdjustedCircleAnimation.jinit_3 this _width _height _basicColor)
   (CircleAnimation.jinit_3 this _width _height _basicColor)
     
@@ -57,11 +59,13 @@
       (let/ec jreturn
         (void))))
 (define (AdjustedCircleAnimation.jnew_3 _width _height _basicColor)
+  (JR.clinitChain CircleAnimation%)
   (define this (new AdjustedCircleAnimation% [jclass "AdjustedCircleAnimation"]))
   (AdjustedCircleAnimation.jinit_3 this _width _height _basicColor)
   this)
 
 (define (AdjustedCircleAnimation.jm_createAnimation_5 _width _height _xAdjustment _yAdjustment _basicColor)
+  (JR.clinitChain CircleAnimation%)
     (let ([_adjustedCircleAnimation JR.null])
       (let/ec jreturn
         (set! _adjustedCircleAnimation (AdjustedCircleAnimation.jnew_3 _width _height _basicColor))
@@ -69,6 +73,7 @@
         (jreturn _adjustedCircleAnimation))))
 
 (define (AdjustedCircleAnimation.jm_createW_4 _width _height _innerWidth _basicColor)
+  (JR.clinitChain CircleAnimation%)
     (let ([_adjustedCircleAnimation JR.null])
       (let/ec jreturn
         (set! _adjustedCircleAnimation (AdjustedCircleAnimation.jnew_3 _width _height _basicColor))

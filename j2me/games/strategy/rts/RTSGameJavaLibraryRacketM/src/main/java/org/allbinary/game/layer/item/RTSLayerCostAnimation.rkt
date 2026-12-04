@@ -45,14 +45,14 @@
     (field [f_len 0])
     (field [f_adjustedCostX 0])
     (field [f_fontHeight 0])
-    (define/override (jm_updateMeasurement_1 _graphics)
+    (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
         (set! _font (send _graphics jm_getFont_0))
         (set-field! f_fontHeight this (send _font jm_getHeight_0))
         (set-field! f_adjustedCostX this (send _font jm_stringWidth_1 (get-field f_DOLLAR this)))
         (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
-    (define/override (jm_onEvent_1 _event)
+    (define/public (jm_onEvent_1 _event)
     (let ()
       (let/ec jreturn
         (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
@@ -80,7 +80,10 @@
         (send _graphics jm_drawChars_6 (get-field f_costString this) 0 (get-field f_len this) (JR.i32 (+ _x (get-field f_adjustedCostX this))) (JR.i32 (+ _y _adjustedCostY)) 0))))))
 (define (RTSLayerCostAnimation.jclassValue) RTSLayerCostAnimation%)
 
+(JR.registerClass! RTSLayerCostAnimation% Animation% #f)
+
 (define (RTSLayerCostAnimation.jinit_2 this _image _layerInterfaceFactoryInterface)
+  (Animation.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 10000))
     (set-field! f_DOLLAR this "$")
@@ -97,6 +100,7 @@
         (set-field! f_layerInterfaceFactoryInterface this _layerInterfaceFactoryInterface)
         (send this jm_update_0))))
 (define (RTSLayerCostAnimation.jnew_2 _image _layerInterfaceFactoryInterface)
+  (JR.clinitChain Animation%)
   (define this (new RTSLayerCostAnimation% [jclass "RTSLayerCostAnimation"]))
   (RTSLayerCostAnimation.jinit_2 this _image _layerInterfaceFactoryInterface)
   this)

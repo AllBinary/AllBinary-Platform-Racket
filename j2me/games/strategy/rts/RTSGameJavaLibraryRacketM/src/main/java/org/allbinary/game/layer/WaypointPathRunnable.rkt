@@ -49,12 +49,15 @@
         (jreturn #t))))))
 (define (WaypointPathRunnable.jclassValue) WaypointPathRunnable%)
 
+(JR.registerClass! WaypointPathRunnable% WaypointPathRunnableBase% #f)
+
 (define (WaypointPathRunnable.jinit_0 this)
   (WaypointPathRunnableBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (WaypointPathRunnable.jnew_0)
+  (JR.clinitChain WaypointPathRunnableBase%)
   (define this (new WaypointPathRunnable% [jclass "WaypointPathRunnable"]))
   (WaypointPathRunnable.jinit_0 this)
   this)

@@ -37,12 +37,15 @@
         (jreturn (send this jm_getRawZ_0)))))))
 (define (StaticViewPosition.jclassValue) StaticViewPosition%)
 
+(JR.registerClass! StaticViewPosition% ViewPosition% #f)
+
 (define (StaticViewPosition.jinit_3 this _x _y _z)
   (ViewPosition.jinit_3 this _x _y _z)
     (let ()
       (let/ec jreturn
         (void))))
 (define (StaticViewPosition.jnew_3 _x _y _z)
+  (JR.clinitChain ViewPosition%)
   (define this (new StaticViewPosition% [jclass "StaticViewPosition"]))
   (StaticViewPosition.jinit_3 this _x _y _z)
   this)

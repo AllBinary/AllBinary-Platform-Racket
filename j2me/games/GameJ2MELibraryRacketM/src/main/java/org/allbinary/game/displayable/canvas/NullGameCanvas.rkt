@@ -75,23 +75,31 @@
         (jreturn (NullGameCanvas.jstatic_TYPE)))))))
 (define (NullGameCanvas.jclassValue) NullGameCanvas%)
 
+(JR.registerClass! NullGameCanvas% AllBinaryGameCanvas% #f)
+
 (define NullGameCanvas.jcell_instance 'jnone)
 (define (NullGameCanvas.jstatic_instance)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (when (eq? NullGameCanvas.jcell_instance 'jnone) (set! NullGameCanvas.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   NullGameCanvas.jcell_instance)
-(define (NullGameCanvas.jsetstatic_instance value) (set! NullGameCanvas.jcell_instance value))
+(define (NullGameCanvas.jsetstatic_instance value)
+  (JR.clinitChain AllBinaryGameCanvas%) (set! NullGameCanvas.jcell_instance value))
 
 (define NullGameCanvas.jcell_NO_GAME 'jnone)
 (define (NullGameCanvas.jstatic_NO_GAME)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (when (eq? NullGameCanvas.jcell_NO_GAME 'jnone) (set! NullGameCanvas.jcell_NO_GAME "No Background Game"))
   NullGameCanvas.jcell_NO_GAME)
-(define (NullGameCanvas.jsetstatic_NO_GAME value) (set! NullGameCanvas.jcell_NO_GAME value))
+(define (NullGameCanvas.jsetstatic_NO_GAME value)
+  (JR.clinitChain AllBinaryGameCanvas%) (set! NullGameCanvas.jcell_NO_GAME value))
 
 (define NullGameCanvas.jcell_TYPE 'jnone)
 (define (NullGameCanvas.jstatic_TYPE)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (when (eq? NullGameCanvas.jcell_TYPE 'jnone) (set! NullGameCanvas.jcell_TYPE 1))
   NullGameCanvas.jcell_TYPE)
-(define (NullGameCanvas.jsetstatic_TYPE value) (set! NullGameCanvas.jcell_TYPE value))
+(define (NullGameCanvas.jsetstatic_TYPE value)
+  (JR.clinitChain AllBinaryGameCanvas%) (set! NullGameCanvas.jcell_TYPE value))
 
 (define (NullGameCanvas.jinit_1 this _gameLayerManager)
   (AllBinaryGameCanvas.jinit_5 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) _gameLayerManager (NoHighScoresFactory.jm_getInstance_0) (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) #f)
@@ -101,11 +109,13 @@
         (void)
         (send this jm_setWait_1 1200))))
 (define (NullGameCanvas.jnew_1 _gameLayerManager)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (define this (new NullGameCanvas% [jclass "NullGameCanvas"]))
   (NullGameCanvas.jinit_1 this _gameLayerManager)
   this)
 
 (define (NullGameCanvas.jm_createNull_0)
+  (JR.clinitChain AllBinaryGameCanvas%)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
@@ -114,6 +124,7 @@
             (jreturn (NullGameCanvas.jnew_1 (AllBinaryGameLayerManager.jm_getNullInstance_0)))))))
 
 (define (NullGameCanvas.jm_getInstance_0)
+  (JR.clinitChain AllBinaryGameCanvas%)
     (let ()
       (let/ec jreturn
         (when (eq? (NullGameCanvas.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
@@ -122,6 +133,7 @@
         (jreturn (NullGameCanvas.jstatic_instance)))))
 
 (define (NullGameCanvas.jm_createCanvas_1 _gameLayerManager)
+  (JR.clinitChain AllBinaryGameCanvas%)
     (let ([_nullGameCanvas JR.null])
       (let/ec jreturn
         (set! _nullGameCanvas (NullGameCanvas.jnew_1 _gameLayerManager))

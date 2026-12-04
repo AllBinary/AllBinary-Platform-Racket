@@ -110,11 +110,15 @@
       (let/ec jreturn (void))))))
 (define (AllBinaryMidlet.jclassValue) AllBinaryMidlet%)
 
+(JR.registerClass! AllBinaryMidlet% MIDlet% #f)
+
 (define AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET 'jnone)
 (define (AllBinaryMidlet.jstatic_NULL_ALLBINARY_MIDLET)
+  (JR.clinitChain MIDlet%)
   (when (eq? AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET 'jnone) (set! AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET)
-(define (AllBinaryMidlet.jsetstatic_NULL_ALLBINARY_MIDLET value) (set! AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET value))
+(define (AllBinaryMidlet.jsetstatic_NULL_ALLBINARY_MIDLET value)
+  (JR.clinitChain MIDlet%) (set! AllBinaryMidlet.jcell_NULL_ALLBINARY_MIDLET value))
 
 (define (AllBinaryMidlet.jinit_0 this)
   (MIDlet.jinit_0 this)
@@ -130,11 +134,13 @@
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) this "AllBinaryMidlet::AllBinaryMidlet"))))
 (define (AllBinaryMidlet.jnew_0)
+  (JR.clinitChain MIDlet%)
   (define this (new AllBinaryMidlet% [jclass "AllBinaryMidlet"]))
   (AllBinaryMidlet.jinit_0 this)
   this)
 
 (define (AllBinaryMidlet.jm_getNullInstance_0)
+  (JR.clinitChain MIDlet%)
     (let ()
       (let/ec jreturn
         (when (eq? (AllBinaryMidlet.jstatic_NULL_ALLBINARY_MIDLET) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

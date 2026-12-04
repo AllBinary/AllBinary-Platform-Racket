@@ -25,10 +25,13 @@
     (super-new)))
 (define (CenterViewPositionFactory.jclassValue) CenterViewPositionFactory%)
 
+(JR.registerClass! CenterViewPositionFactory% CenterStaticViewPositionFactory% #f)
+
 (define (CenterViewPositionFactory.jinit_0 this)
   (CenterStaticViewPositionFactory.jinit_0 this)
   (void))
 (define (CenterViewPositionFactory.jnew_0)
+  (JR.clinitChain CenterStaticViewPositionFactory%)
   (define this (new CenterViewPositionFactory% [jclass "CenterViewPositionFactory"]))
   (CenterViewPositionFactory.jinit_0 this)
   this)

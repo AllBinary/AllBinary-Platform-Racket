@@ -85,6 +85,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TouchButton.jclassValue) TouchButton%)
 
+(JR.registerClass! TouchButton% Paintable% #f)
+
 (define (TouchButton.jinit_6 this _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   (Paintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -109,6 +111,7 @@
         (send this jm_updateRectangle_0)
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Created: ") jm_append_1 (send this jm_toString_0)) jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
 (define (TouchButton.jnew_6 _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (JR.clinitChain Paintable%)
   (define this (new TouchButton% [jclass "TouchButton"]))
   (TouchButton.jinit_6 this _touchButtonInput _animationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   this)

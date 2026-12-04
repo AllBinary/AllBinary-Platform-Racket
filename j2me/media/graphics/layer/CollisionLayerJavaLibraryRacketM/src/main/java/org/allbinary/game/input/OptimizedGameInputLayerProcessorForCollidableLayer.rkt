@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (OptimizedGameInputLayerProcessorForCollidableLayer.jclassValue) OptimizedGameInputLayerProcessorForCollidableLayer%)
 
+(JR.registerClass! OptimizedGameInputLayerProcessorForCollidableLayer% LayerProcessor% #f)
+
 (define (OptimizedGameInputLayerProcessorForCollidableLayer.jinit_0 this)
   (LayerProcessor.jinit_1 this (OptimizedGameInputLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedGameInputLayerProcessorForCollidableLayer.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new OptimizedGameInputLayerProcessorForCollidableLayer% [jclass "OptimizedGameInputLayerProcessorForCollidableLayer"]))
   (OptimizedGameInputLayerProcessorForCollidableLayer.jinit_0 this)
   this)

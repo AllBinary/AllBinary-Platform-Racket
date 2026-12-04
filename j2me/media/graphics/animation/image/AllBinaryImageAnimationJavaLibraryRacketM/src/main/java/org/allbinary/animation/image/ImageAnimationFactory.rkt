@@ -42,17 +42,21 @@
             (jreturn (ImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (ImageAnimationFactory.jclassValue) ImageAnimationFactory%)
 
+(JR.registerClass! ImageAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (ImageAnimationFactory.jinit_6 this _image _width _height _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height _dx _dy _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ImageAnimationFactory.jnew_6 _image _width _height _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new ImageAnimationFactory% [jclass "ImageAnimationFactory"]))
   (ImageAnimationFactory.jinit_6 this _image _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (ImageAnimationFactory.jm_createFactory_1 _image)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (ImageAnimationFactory.jnew_6 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) 0 0 (AnimationBehaviorFactory.jm_getInstance_0))))))

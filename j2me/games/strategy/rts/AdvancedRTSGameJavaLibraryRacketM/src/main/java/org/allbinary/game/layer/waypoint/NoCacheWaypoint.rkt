@@ -125,6 +125,8 @@
                     (jbreak (void))))) (jloop)))))))))))
 (define (NoCacheWaypoint.jclassValue) NoCacheWaypoint%)
 
+(JR.registerClass! NoCacheWaypoint% WaypointBase% #f)
+
 (define (NoCacheWaypoint.jinit_2 this _ownerLayer _sound)
   (WaypointBase.jinit_1 this _sound)
     
@@ -133,6 +135,7 @@
         (void)
         (set-field! f_ownerLayer this _ownerLayer))))
 (define (NoCacheWaypoint.jnew_2 _ownerLayer _sound)
+  (JR.clinitChain WaypointBase%)
   (define this (new NoCacheWaypoint% [jclass "NoCacheWaypoint"]))
   (NoCacheWaypoint.jinit_2 this _ownerLayer _sound)
   this)

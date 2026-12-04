@@ -41,7 +41,10 @@
         (jreturn (get-field f_COLLISION_FRICTION_NOMINATOR this)))))))
 (define (CharacterFrictionProperties.jclassValue) CharacterFrictionProperties%)
 
+(JR.registerClass! CharacterFrictionProperties% FrictionProperties% #f)
+
 (define (CharacterFrictionProperties.jinit_3 this _airFriction _waterFriction _collisionFriction)
+  (FrictionProperties.jinit_0 this)
     
     
     
@@ -51,6 +54,7 @@
         (set-field! f_COLLISION_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _collisionFriction)))
         (set-field! f_WATER_FRICTION_NOMINATOR this (JR.i32 (- (FrictionData.jm_getFrictionDenominator_0) _waterFriction))))))
 (define (CharacterFrictionProperties.jnew_3 _airFriction _waterFriction _collisionFriction)
+  (JR.clinitChain FrictionProperties%)
   (define this (new CharacterFrictionProperties% [jclass "CharacterFrictionProperties"]))
   (CharacterFrictionProperties.jinit_3 this _airFriction _waterFriction _collisionFriction)
   this)

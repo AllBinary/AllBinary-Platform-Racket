@@ -27,6 +27,8 @@
     (super-new)))
 (define (NormalJ2MEDefaultGameInputMapping.jclassValue) NormalJ2MEDefaultGameInputMapping%)
 
+(JR.registerClass! NormalJ2MEDefaultGameInputMapping% PersistentInputMapping% #f)
+
 (define (NormalJ2MEDefaultGameInputMapping.jinit_0 this)
   (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_gameKeyFactory JR.null])
@@ -58,6 +60,7 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM0 _gameKeyFactory) (get-field f_KEY_NUM0 _gameKeyFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM1 _gameKeyFactory) (get-field f_FIRE _gameKeyFactory)))))
 (define (NormalJ2MEDefaultGameInputMapping.jnew_0)
+  (JR.clinitChain PersistentInputMapping%)
   (define this (new NormalJ2MEDefaultGameInputMapping% [jclass "NormalJ2MEDefaultGameInputMapping"]))
   (NormalJ2MEDefaultGameInputMapping.jinit_0 this)
   this)

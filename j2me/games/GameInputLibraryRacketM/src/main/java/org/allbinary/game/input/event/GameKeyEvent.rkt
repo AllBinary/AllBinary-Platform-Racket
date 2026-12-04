@@ -75,11 +75,15 @@
         (jreturn (get-field f_sourceId this)))))))
 (define (GameKeyEvent.jclassValue) GameKeyEvent%)
 
+(JR.registerClass! GameKeyEvent% AllBinaryEventObject% #f)
+
 (define GameKeyEvent.jcell_NONE 'jnone)
 (define (GameKeyEvent.jstatic_NONE)
+  (JR.clinitChain AllBinaryEventObject%)
   (when (eq? GameKeyEvent.jcell_NONE 'jnone) (set! GameKeyEvent.jcell_NONE (GameKeyEvent.jnew_6 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) #f)))
   GameKeyEvent.jcell_NONE)
-(define (GameKeyEvent.jsetstatic_NONE value) (set! GameKeyEvent.jcell_NONE value))
+(define (GameKeyEvent.jsetstatic_NONE value)
+  (JR.clinitChain AllBinaryEventObject%) (set! GameKeyEvent.jcell_NONE value))
 
 (define (GameKeyEvent.jinit_6 this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
   (AllBinaryEventObject.jinit_1 this _anyType)
@@ -97,11 +101,13 @@
         (send this jm_setGameActionKey_1 _gameActionKey)
         (send this jm_setRepeatEvents_1 _repeated))))
 (define (GameKeyEvent.jnew_6 _anyType _sourceId _originalKey _gameActionKey _key _repeated)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new GameKeyEvent% [jclass "GameKeyEvent"]))
   (GameKeyEvent.jinit_6 this _anyType _sourceId _originalKey _gameActionKey _key _repeated)
   this)
 
 (define (GameKeyEvent.jm_createEvent_3 _anyType _sourceId _key)
+  (JR.clinitChain AllBinaryEventObject%)
     (let ()
       (let/ec jreturn
         (jreturn (GameKeyEvent.jnew_6 _anyType _sourceId 0 0 _key #f)))))

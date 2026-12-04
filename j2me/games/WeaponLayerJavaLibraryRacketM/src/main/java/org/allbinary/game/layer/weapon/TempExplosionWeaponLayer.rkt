@@ -26,6 +26,8 @@
         (super jm_processTick_1 _allBinaryLayerManager))))))
 (define (TempExplosionWeaponLayer.jclassValue) TempExplosionWeaponLayer%)
 
+(JR.registerClass! TempExplosionWeaponLayer% SimpleWeaponLayer% #f)
+
 (define (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   (SimpleWeaponLayer.jinit_8 this _name (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) _movement _animationInterface (SimpleWeaponLayer.jm_createDestroyed_0) _rectangle _viewPosition)
     (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.i16 0)))
@@ -35,6 +37,7 @@
         (void)
         (set-field! f_delay (get-field f_timeDelayHelper this) _timeDelay))))
 (define (TempExplosionWeaponLayer.jnew_6 _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
+  (JR.clinitChain SimpleWeaponLayer%)
   (define this (new TempExplosionWeaponLayer% [jclass "TempExplosionWeaponLayer"]))
   (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   this)

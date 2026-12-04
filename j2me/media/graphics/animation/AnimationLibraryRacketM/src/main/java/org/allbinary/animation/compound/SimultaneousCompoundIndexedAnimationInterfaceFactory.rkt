@@ -34,12 +34,15 @@
         (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jclassValue) SimultaneousCompoundIndexedAnimationInterfaceFactory%)
 
+(JR.registerClass! SimultaneousCompoundIndexedAnimationInterfaceFactory% CompoundAnimationInterfaceFactory% #f)
+
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (JR.clinitChain CompoundAnimationInterfaceFactory%)
   (define this (new SimultaneousCompoundIndexedAnimationInterfaceFactory% [jclass "SimultaneousCompoundIndexedAnimationInterfaceFactory"]))
   (SimultaneousCompoundIndexedAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)

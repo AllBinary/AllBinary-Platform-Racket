@@ -25,20 +25,27 @@
     (super-new)))
 (define (OpenGLVUtil.jclassValue) OpenGLVUtil%)
 
+(JR.registerClass! OpenGLVUtil% OpenGLVUtilBase% #f)
+
 (define OpenGLVUtil.jcell_instance 'jnone)
 (define (OpenGLVUtil.jstatic_instance)
+  (JR.clinitChain OpenGLVUtilBase%)
   (when (eq? OpenGLVUtil.jcell_instance 'jnone) (set! OpenGLVUtil.jcell_instance (OpenGLVUtil.jnew_0)))
   OpenGLVUtil.jcell_instance)
-(define (OpenGLVUtil.jsetstatic_instance value) (set! OpenGLVUtil.jcell_instance value))
+(define (OpenGLVUtil.jsetstatic_instance value)
+  (JR.clinitChain OpenGLVUtilBase%) (set! OpenGLVUtil.jcell_instance value))
 
 (define (OpenGLVUtil.jinit_0 this)
+  (OpenGLVUtilBase.jinit_0 this)
   (void))
 (define (OpenGLVUtil.jnew_0)
+  (JR.clinitChain OpenGLVUtilBase%)
   (define this (new OpenGLVUtil% [jclass "OpenGLVUtil"]))
   (OpenGLVUtil.jinit_0 this)
   this)
 
 (define (OpenGLVUtil.jm_getInstance_0)
+  (JR.clinitChain OpenGLVUtilBase%)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLVUtil.jstatic_instance)))))

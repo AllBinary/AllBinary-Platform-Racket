@@ -63,12 +63,15 @@
         (jreturn _anyScores))))))
 (define (HighScoresHelper.jclassValue) HighScoresHelper%)
 
+(JR.registerClass! HighScoresHelper% HighScoresHelperBase% #f)
+
 (define (HighScoresHelper.jinit_0 this)
   (HighScoresHelperBase.jinit_0 this)
     (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
     (set-field! f_lastIndex this (JR.i32 (- 1)))
   (void))
 (define (HighScoresHelper.jnew_0)
+  (JR.clinitChain HighScoresHelperBase%)
   (define this (new HighScoresHelper% [jclass "HighScoresHelper"]))
   (HighScoresHelper.jinit_0 this)
   this)

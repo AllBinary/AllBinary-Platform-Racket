@@ -66,11 +66,15 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (SequenceAI.jclassValue) SequenceAI%)
 
+(JR.registerClass! SequenceAI% ArrayAI% #f)
+
 (define SequenceAI.jcell_SEQUENCE_AI 'jnone)
 (define (SequenceAI.jstatic_SEQUENCE_AI)
+  (JR.clinitChain ArrayAI%)
   (when (eq? SequenceAI.jcell_SEQUENCE_AI 'jnone) (set! SequenceAI.jcell_SEQUENCE_AI "Sequence AI"))
   SequenceAI.jcell_SEQUENCE_AI)
-(define (SequenceAI.jsetstatic_SEQUENCE_AI value) (set! SequenceAI.jcell_SEQUENCE_AI value))
+(define (SequenceAI.jsetstatic_SEQUENCE_AI value)
+  (JR.clinitChain ArrayAI%) (set! SequenceAI.jcell_SEQUENCE_AI value))
 
 (define (SequenceAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
   (ArrayAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
@@ -79,6 +83,7 @@
       (let/ec jreturn
         (void))))
 (define (SequenceAI.jnew_3 _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
+  (JR.clinitChain ArrayAI%)
   (define this (new SequenceAI% [jclass "SequenceAI"]))
   (SequenceAI.jinit_3 this _artificialIntelligenceInterfaceArray _ownerLayerInterface _gameInput)
   this)

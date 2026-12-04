@@ -33,6 +33,8 @@
         (send (get-field f_gravityUtil this) jm_process_2 (send this jm_getVelocityProperties_0) (get-field f_GAME_GRAVITY_VELOCITY (get-field f_gravityUtil this))))))))
 (define (BasicGravityConstantVelocityMovement.jclassValue) BasicGravityConstantVelocityMovement%)
 
+(JR.registerClass! BasicGravityConstantVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (BasicGravityConstantVelocityMovement.jinit_1 this _speedBasicDecimal)
   (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     (set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
@@ -40,6 +42,7 @@
       (let/ec jreturn
         (void))))
 (define (BasicGravityConstantVelocityMovement.jnew_1 _speedBasicDecimal)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new BasicGravityConstantVelocityMovement% [jclass "BasicGravityConstantVelocityMovement"]))
   (BasicGravityConstantVelocityMovement.jinit_1 this _speedBasicDecimal)
   this)

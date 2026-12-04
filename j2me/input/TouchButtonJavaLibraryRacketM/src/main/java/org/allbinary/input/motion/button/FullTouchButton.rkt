@@ -41,17 +41,21 @@
             (set-field! f_hintAnimationY this (arithmetic-shift (JR.i32 (- (get-field f_animationY this) (JR.className (get-field f_rectangleP this)))) (- (bitwise-and 1 31))))))))))
 (define (FullTouchButton.jclassValue) FullTouchButton%)
 
+(JR.registerClass! FullTouchButton% TouchButton% #f)
+
 (define (FullTouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   (TouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
     (let ()
       (let/ec jreturn
         (void))))
 (define (FullTouchButton.jnew_7 _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
+  (JR.clinitChain TouchButton%)
   (define this (new FullTouchButton% [jclass "FullTouchButton"]))
   (FullTouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   this)
 
 (define (FullTouchButton.jm_createButton_6 _touchButtonInput _touchButtonResource _rawRectangle _cellPosition _xBorder _yBorder)
+  (JR.clinitChain TouchButton%)
     (let ()
       (let/ec jreturn
         (jreturn (FullTouchButton.jnew_7 _touchButtonInput (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE _touchButtonResource))) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_HINT _touchButtonResource))) _rawRectangle _cellPosition _xBorder _yBorder)))))

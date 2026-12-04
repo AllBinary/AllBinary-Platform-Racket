@@ -30,6 +30,8 @@
         (JR.className (send (get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0)))))))
 (define (FormPlayerGameInputProcessor.jclassValue) FormPlayerGameInputProcessor%)
 
+(JR.registerClass! FormPlayerGameInputProcessor% Processor% #f)
+
 (define (FormPlayerGameInputProcessor.jinit_1 this _playerGameInputCompositeInterface)
   (Processor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
 (define (FormPlayerGameInputProcessor.jnew_1 _playerGameInputCompositeInterface)
+  (JR.clinitChain Processor%)
   (define this (new FormPlayerGameInputProcessor% [jclass "FormPlayerGameInputProcessor"]))
   (FormPlayerGameInputProcessor.jinit_1 this _playerGameInputCompositeInterface)
   this)

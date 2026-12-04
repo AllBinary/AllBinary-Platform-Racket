@@ -43,11 +43,15 @@
         (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (LifePickedUpLayerInterfaceFactory.jclassValue) LifePickedUpLayerInterfaceFactory%)
 
+(JR.registerClass! LifePickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
+
 (define LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone)
 (define (LifePickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (when (eq? LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone) (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)))
   LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
-(define (LifePickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
+(define (LifePickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (LifePickedUpLayerInterfaceFactory.jinit_0 this)
   (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_LIFE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))))
@@ -56,16 +60,19 @@
       (let/ec jreturn
         (void))))
 (define (LifePickedUpLayerInterfaceFactory.jnew_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (define this (new LifePickedUpLayerInterfaceFactory% [jclass "LifePickedUpLayerInterfaceFactory"]))
   (LifePickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (LifePickedUpLayerInterfaceFactory.jm_init_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (LifePickedUpLayerInterfaceFactory.jnew_0)))))
 
 (define (LifePickedUpLayerInterfaceFactory.jm_getInstance_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (LifePickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)))))

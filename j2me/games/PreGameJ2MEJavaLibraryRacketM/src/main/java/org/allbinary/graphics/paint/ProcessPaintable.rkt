@@ -28,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (ProcessPaintable.jclassValue) ProcessPaintable%)
 
+(JR.registerClass! ProcessPaintable% Paintable% #f)
+
 (define (ProcessPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
   (void))
 (define (ProcessPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new ProcessPaintable% [jclass "ProcessPaintable"]))
   (ProcessPaintable.jinit_0 this)
   this)

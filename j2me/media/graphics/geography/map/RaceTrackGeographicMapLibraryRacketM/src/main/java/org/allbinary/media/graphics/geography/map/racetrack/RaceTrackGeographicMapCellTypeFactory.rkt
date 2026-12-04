@@ -57,11 +57,15 @@
         (jreturn #f))))))
 (define (RaceTrackGeographicMapCellTypeFactory.jclassValue) RaceTrackGeographicMapCellTypeFactory%)
 
+(JR.registerClass! RaceTrackGeographicMapCellTypeFactory% GeographicMapCellTypeFactory% #f)
+
 (define RaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone)
 (define (RaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)
+  (JR.clinitChain GeographicMapCellTypeFactory%)
   (when (eq? RaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone) (set! RaceTrackGeographicMapCellTypeFactory.jcell_instanceC (RaceTrackGeographicMapCellTypeFactory.jnew_0)))
   RaceTrackGeographicMapCellTypeFactory.jcell_instanceC)
-(define (RaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value) (set! RaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
+(define (RaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value)
+  (JR.clinitChain GeographicMapCellTypeFactory%) (set! RaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
 
 (define (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   (GeographicMapCellTypeFactory.jinit_0 this)
@@ -88,11 +92,13 @@
         (set-field! f_START_LINE_ROAD_CELL_TYPE this (get-field f_START_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes))
         (set-field! f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE _raceTrackGeographicMapCellTypes)))))
 (define (RaceTrackGeographicMapCellTypeFactory.jnew_0)
+  (JR.clinitChain GeographicMapCellTypeFactory%)
   (define this (new RaceTrackGeographicMapCellTypeFactory% [jclass "RaceTrackGeographicMapCellTypeFactory"]))
   (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   this)
 
 (define (RaceTrackGeographicMapCellTypeFactory.jm_getInstance_0)
+  (JR.clinitChain GeographicMapCellTypeFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (RaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)))))

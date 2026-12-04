@@ -45,11 +45,15 @@
         (jreturn (DemoGameStartupRunnable.jstatic_TYPE)))))))
 (define (DemoGameStartupRunnable.jclassValue) DemoGameStartupRunnable%)
 
+(JR.registerClass! DemoGameStartupRunnable% ABRunnable% #f)
+
 (define DemoGameStartupRunnable.jcell_TYPE 'jnone)
 (define (DemoGameStartupRunnable.jstatic_TYPE)
+  (JR.clinitChain ABRunnable%)
   (when (eq? DemoGameStartupRunnable.jcell_TYPE 'jnone) (set! DemoGameStartupRunnable.jcell_TYPE 4))
   DemoGameStartupRunnable.jcell_TYPE)
-(define (DemoGameStartupRunnable.jsetstatic_TYPE value) (set! DemoGameStartupRunnable.jcell_TYPE value))
+(define (DemoGameStartupRunnable.jsetstatic_TYPE value)
+  (JR.clinitChain ABRunnable%) (set! DemoGameStartupRunnable.jcell_TYPE value))
 
 (define (DemoGameStartupRunnable.jinit_1 this _demoCanvas)
   (ABRunnable.jinit_0 this)
@@ -59,6 +63,7 @@
       (let/ec jreturn
         (set-field! f_demoCanvas this _demoCanvas))))
 (define (DemoGameStartupRunnable.jnew_1 _demoCanvas)
+  (JR.clinitChain ABRunnable%)
   (define this (new DemoGameStartupRunnable% [jclass "DemoGameStartupRunnable"]))
   (DemoGameStartupRunnable.jinit_1 this _demoCanvas)
   this)

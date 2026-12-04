@@ -25,22 +25,28 @@
     (super-new)))
 (define (NullInitUpdatePaintable.jclassValue) NullInitUpdatePaintable%)
 
+(JR.registerClass! NullInitUpdatePaintable% InitUpdatePaintable% #f)
+
 (define NullInitUpdatePaintable.jcell_SINGLETON 'jnone)
 (define (NullInitUpdatePaintable.jstatic_SINGLETON)
+  (JR.clinitChain InitUpdatePaintable%)
   (when (eq? NullInitUpdatePaintable.jcell_SINGLETON 'jnone) (set! NullInitUpdatePaintable.jcell_SINGLETON (NullInitUpdatePaintable.jnew_0)))
   NullInitUpdatePaintable.jcell_SINGLETON)
-(define (NullInitUpdatePaintable.jsetstatic_SINGLETON value) (set! NullInitUpdatePaintable.jcell_SINGLETON value))
+(define (NullInitUpdatePaintable.jsetstatic_SINGLETON value)
+  (JR.clinitChain InitUpdatePaintable%) (set! NullInitUpdatePaintable.jcell_SINGLETON value))
 
 (define (NullInitUpdatePaintable.jinit_0 this)
   (InitUpdatePaintable.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NullInitUpdatePaintable.jnew_0)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new NullInitUpdatePaintable% [jclass "NullInitUpdatePaintable"]))
   (NullInitUpdatePaintable.jinit_0 this)
   this)
 
 (define (NullInitUpdatePaintable.jm_getInstance_0)
+  (JR.clinitChain InitUpdatePaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (NullInitUpdatePaintable.jstatic_SINGLETON)))))

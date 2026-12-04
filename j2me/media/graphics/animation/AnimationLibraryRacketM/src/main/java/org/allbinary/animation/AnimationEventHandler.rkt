@@ -25,22 +25,28 @@
     (super-new)))
 (define (AnimationEventHandler.jclassValue) AnimationEventHandler%)
 
+(JR.registerClass! AnimationEventHandler% BasicEventHandler% #f)
+
 (define AnimationEventHandler.jcell_eventHandler 'jnone)
 (define (AnimationEventHandler.jstatic_eventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? AnimationEventHandler.jcell_eventHandler 'jnone) (set! AnimationEventHandler.jcell_eventHandler (AnimationEventHandler.jnew_0)))
   AnimationEventHandler.jcell_eventHandler)
-(define (AnimationEventHandler.jsetstatic_eventHandler value) (set! AnimationEventHandler.jcell_eventHandler value))
+(define (AnimationEventHandler.jsetstatic_eventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! AnimationEventHandler.jcell_eventHandler value))
 
 (define (AnimationEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (AnimationEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new AnimationEventHandler% [jclass "AnimationEventHandler"]))
   (AnimationEventHandler.jinit_0 this)
   this)
 
 (define (AnimationEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (AnimationEventHandler.jstatic_eventHandler)))))

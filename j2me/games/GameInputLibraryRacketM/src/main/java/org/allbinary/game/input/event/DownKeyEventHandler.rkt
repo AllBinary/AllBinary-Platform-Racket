@@ -66,17 +66,23 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (DownKeyEventHandler.jclassValue) DownKeyEventHandler%)
 
+(JR.registerClass! DownKeyEventHandler% DownKeyEventHandlerBase% #f)
+
 (define DownKeyEventHandler.jcell_instance 'jnone)
 (define (DownKeyEventHandler.jstatic_instance)
+  (JR.clinitChain DownKeyEventHandlerBase%)
   (when (eq? DownKeyEventHandler.jcell_instance 'jnone) (set! DownKeyEventHandler.jcell_instance (DownKeyEventHandler.jnew_0)))
   DownKeyEventHandler.jcell_instance)
-(define (DownKeyEventHandler.jsetstatic_instance value) (set! DownKeyEventHandler.jcell_instance value))
+(define (DownKeyEventHandler.jsetstatic_instance value)
+  (JR.clinitChain DownKeyEventHandlerBase%) (set! DownKeyEventHandler.jcell_instance value))
 
 (define DownKeyEventHandler.jcell_instanceArray 'jnone)
 (define (DownKeyEventHandler.jstatic_instanceArray)
+  (JR.clinitChain DownKeyEventHandlerBase%)
   (when (eq? DownKeyEventHandler.jcell_instanceArray 'jnone) (set! DownKeyEventHandler.jcell_instanceArray (vector (DownKeyEventHandlerBase.jnew_0) (DownKeyEventHandlerBase.jnew_0) (DownKeyEventHandlerBase.jnew_0) (DownKeyEventHandlerBase.jnew_0) (DownKeyEventHandlerBase.jnew_0) (DownKeyEventHandlerBase.jnew_0))))
   DownKeyEventHandler.jcell_instanceArray)
-(define (DownKeyEventHandler.jsetstatic_instanceArray value) (set! DownKeyEventHandler.jcell_instanceArray value))
+(define (DownKeyEventHandler.jsetstatic_instanceArray value)
+  (JR.clinitChain DownKeyEventHandlerBase%) (set! DownKeyEventHandler.jcell_instanceArray value))
 
 (define (DownKeyEventHandler.jinit_0 this)
   (DownKeyEventHandlerBase.jinit_0 this)
@@ -84,11 +90,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (DownKeyEventHandler.jnew_0)
+  (JR.clinitChain DownKeyEventHandlerBase%)
   (define this (new DownKeyEventHandler% [jclass "DownKeyEventHandler"]))
   (DownKeyEventHandler.jinit_0 this)
   this)
 
 (define (DownKeyEventHandler.jm_getInstance_0)
+  (JR.clinitChain DownKeyEventHandlerBase%)
     (let ()
       (let/ec jreturn
         (jreturn (DownKeyEventHandler.jstatic_instance)))))

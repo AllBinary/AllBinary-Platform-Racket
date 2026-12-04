@@ -35,6 +35,8 @@
         (super jm_onEvent_1 _eventObject))))))
 (define (GameAdState.jclassValue) GameAdState%)
 
+(JR.registerClass! GameAdState% GameAdStateBase% #f)
+
 (define (GameAdState.jinit_1 this _adConfiguration)
   (GameAdStateBase.jinit_1 this _adConfiguration)
     (let ()
@@ -42,6 +44,7 @@
         (void)
         (send (VirtualKeyboardEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (GameAdState.jnew_1 _adConfiguration)
+  (JR.clinitChain GameAdStateBase%)
   (define this (new GameAdState% [jclass "GameAdState"]))
   (GameAdState.jinit_1 this _adConfiguration)
   this)

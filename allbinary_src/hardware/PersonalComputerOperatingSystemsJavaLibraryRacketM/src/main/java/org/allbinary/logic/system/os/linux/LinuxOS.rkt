@@ -29,12 +29,15 @@
         (jreturn #t))))))
 (define (LinuxOS.jclassValue) LinuxOS%)
 
+(JR.registerClass! LinuxOS% GenericOperatingSystem% #f)
+
 (define (LinuxOS.jinit_0 this)
   (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn
         (set-field! f_scalable this #t))))
 (define (LinuxOS.jnew_0)
+  (JR.clinitChain GenericOperatingSystem%)
   (define this (new LinuxOS% [jclass "LinuxOS"]))
   (LinuxOS.jinit_0 this)
   this)

@@ -29,12 +29,15 @@
         (jreturn #t))))))
 (define (SolarisOS.jclassValue) SolarisOS%)
 
+(JR.registerClass! SolarisOS% GenericOperatingSystem% #f)
+
 (define (SolarisOS.jinit_0 this)
   (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn
         (set-field! f_scalable this #t))))
 (define (SolarisOS.jnew_0)
+  (JR.clinitChain GenericOperatingSystem%)
   (define this (new SolarisOS% [jclass "SolarisOS"]))
   (SolarisOS.jinit_0 this)
   this)

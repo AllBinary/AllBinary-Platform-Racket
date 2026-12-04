@@ -66,7 +66,10 @@
         (jreturn (get-field f_downGradeCost this)))))))
 (define (RTSLayerCompositePaintable.jclassValue) RTSLayerCompositePaintable%)
 
+(JR.registerClass! RTSLayerCompositePaintable% Paintable% #f)
+
 (define (RTSLayerCompositePaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
+  (Paintable.jinit_0 this)
     (set-field! f_upgradeCost this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_downGradeCost this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (set-field! f_UPGRADE this "Up: $")
@@ -76,6 +79,7 @@
       (let/ec jreturn
         (set-field! f_upgradableRTSLayerHudPaintable this _upgradableRTSLayerHudPaintable))))
 (define (RTSLayerCompositePaintable.jnew_1 _upgradableRTSLayerHudPaintable)
+  (JR.clinitChain Paintable%)
   (define this (new RTSLayerCompositePaintable% [jclass "RTSLayerCompositePaintable"]))
   (RTSLayerCompositePaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
   this)

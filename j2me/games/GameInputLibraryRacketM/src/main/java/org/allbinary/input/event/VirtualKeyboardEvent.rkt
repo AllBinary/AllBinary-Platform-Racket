@@ -25,12 +25,15 @@
     (super-new)))
 (define (VirtualKeyboardEvent.jclassValue) VirtualKeyboardEvent%)
 
+(JR.registerClass! VirtualKeyboardEvent% AllBinaryEventObject% #f)
+
 (define (VirtualKeyboardEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
         (void))))
 (define (VirtualKeyboardEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new VirtualKeyboardEvent% [jclass "VirtualKeyboardEvent"]))
   (VirtualKeyboardEvent.jinit_1 this _anyType)
   this)

@@ -25,12 +25,15 @@
     (super-new)))
 (define (PasswordValidator.jclassValue) PasswordValidator%)
 
+(JR.registerClass! PasswordValidator% TextFieldItemValidator% #f)
+
 (define (PasswordValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
     (let ()
       (let/ec jreturn
         (void))))
 (define (PasswordValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
+  (JR.clinitChain TextFieldItemValidator%)
   (define this (new PasswordValidator% [jclass "PasswordValidator"]))
   (PasswordValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   this)

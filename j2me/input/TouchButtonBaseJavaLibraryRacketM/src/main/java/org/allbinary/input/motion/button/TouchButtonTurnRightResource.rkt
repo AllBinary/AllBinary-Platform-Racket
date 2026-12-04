@@ -25,11 +25,15 @@
     (super-new)))
 (define (TouchButtonTurnRightResource.jclassValue) TouchButtonTurnRightResource%)
 
+(JR.registerClass! TouchButtonTurnRightResource% TouchButtonResource% #f)
+
 (define TouchButtonTurnRightResource.jcell_instance 'jnone)
 (define (TouchButtonTurnRightResource.jstatic_instance)
+  (JR.clinitChain TouchButtonResource%)
   (when (eq? TouchButtonTurnRightResource.jcell_instance 'jnone) (set! TouchButtonTurnRightResource.jcell_instance (TouchButtonTurnRightResource.jnew_0)))
   TouchButtonTurnRightResource.jcell_instance)
-(define (TouchButtonTurnRightResource.jsetstatic_instance value) (set! TouchButtonTurnRightResource.jcell_instance value))
+(define (TouchButtonTurnRightResource.jsetstatic_instance value)
+  (JR.clinitChain TouchButtonResource%) (set! TouchButtonTurnRightResource.jcell_instance value))
 
 (define (TouchButtonTurnRightResource.jinit_0 this)
   (TouchButtonResource.jinit_2 this "/touch_button_turn_right_arrow_64_by_64.png" "/touch_button_turn_right_arrow_hint_64_by_64.png")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (TouchButtonTurnRightResource.jnew_0)
+  (JR.clinitChain TouchButtonResource%)
   (define this (new TouchButtonTurnRightResource% [jclass "TouchButtonTurnRightResource"]))
   (TouchButtonTurnRightResource.jinit_0 this)
   this)
 
 (define (TouchButtonTurnRightResource.jm_getInstance_0)
+  (JR.clinitChain TouchButtonResource%)
     (let ()
       (let/ec jreturn
         (jreturn (TouchButtonTurnRightResource.jstatic_instance)))))

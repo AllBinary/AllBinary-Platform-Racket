@@ -59,6 +59,8 @@
         (jreturn _geographicMapCellPosition))))))
 (define (GeographicMapCellPositionArea.jclassValue) GeographicMapCellPositionArea%)
 
+(JR.registerClass! GeographicMapCellPositionArea% GeographicMapCellPositionAreaBase% #f)
+
 (define (GeographicMapCellPositionArea.jinit_1 this _layerInterface)
   (GeographicMapCellPositionAreaBase.jinit_0 this)
     (set-field! f_cellPositionsUtil this (CellPositionsUtil.jm_getInstance_0))
@@ -74,6 +76,7 @@
       (let/ec jreturn
         (set-field! f_layerInterface this _layerInterface))))
 (define (GeographicMapCellPositionArea.jnew_1 _layerInterface)
+  (JR.clinitChain GeographicMapCellPositionAreaBase%)
   (define this (new GeographicMapCellPositionArea% [jclass "GeographicMapCellPositionArea"]))
   (GeographicMapCellPositionArea.jinit_1 this _layerInterface)
   this)

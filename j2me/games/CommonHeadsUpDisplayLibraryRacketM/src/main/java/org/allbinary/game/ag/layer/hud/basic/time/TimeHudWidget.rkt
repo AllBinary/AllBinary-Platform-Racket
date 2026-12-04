@@ -59,6 +59,8 @@
         (super jm_paintDX_8 _graphics (get-field f_TIME_CHAR_ARRAY this) 0 (JR.length (get-field f_TIME_CHAR_ARRAY this)) (get-field f_string this) 0 (get-field f_totalDigits this) (get-field f_offset this)))))))
 (define (TimeHudWidget.jclassValue) TimeHudWidget%)
 
+(JR.registerClass! TimeHudWidget% BasicHud% #f)
+
 (define (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
   (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_TIME_STRING this "Time ")
@@ -74,11 +76,13 @@
         (send this jm_set_0)
         (set-field! f_updateMaxHeight this 14))))
 (define (TimeHudWidget.jnew_5 _location _direction _bufferZone _basicColor _timer)
+  (JR.clinitChain BasicHud%)
   (define this (new TimeHudWidget% [jclass "TimeHudWidget"]))
   (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
   this)
 
 (define (TimeHudWidget.jm_getInstance_4 _location _direction _basicColor _timer)
+  (JR.clinitChain BasicHud%)
     (let ()
       (let/ec jreturn
         (jreturn (TimeHudWidget.jnew_5 _location _direction 2 _basicColor _timer)))))

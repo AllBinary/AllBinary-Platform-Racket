@@ -61,11 +61,15 @@
         (send _viewPositionEventListenerInterface jm_onChangeEvent_1 _eventObject))))))
 (define (ViewPositionEventHandler.jclassValue) ViewPositionEventHandler%)
 
+(JR.registerClass! ViewPositionEventHandler% BasicEventHandler% #f)
+
 (define ViewPositionEventHandler.jcell_SINGLETON 'jnone)
 (define (ViewPositionEventHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? ViewPositionEventHandler.jcell_SINGLETON 'jnone) (set! ViewPositionEventHandler.jcell_SINGLETON (ViewPositionEventHandler.jnew_0)))
   ViewPositionEventHandler.jcell_SINGLETON)
-(define (ViewPositionEventHandler.jsetstatic_SINGLETON value) (set! ViewPositionEventHandler.jcell_SINGLETON value))
+(define (ViewPositionEventHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! ViewPositionEventHandler.jcell_SINGLETON value))
 
 (define (ViewPositionEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -73,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (ViewPositionEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new ViewPositionEventHandler% [jclass "ViewPositionEventHandler"]))
   (ViewPositionEventHandler.jinit_0 this)
   this)
 
 (define (ViewPositionEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (ViewPositionEventHandler.jstatic_SINGLETON)))))

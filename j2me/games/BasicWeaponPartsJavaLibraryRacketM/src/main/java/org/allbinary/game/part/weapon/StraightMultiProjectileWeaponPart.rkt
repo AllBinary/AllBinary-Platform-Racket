@@ -60,6 +60,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (StraightMultiProjectileWeaponPart.jclassValue) StraightMultiProjectileWeaponPart%)
 
+(JR.registerClass! StraightMultiProjectileWeaponPart% BasicWeaponPart% #f)
+
 (define (StraightMultiProjectileWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
@@ -71,11 +73,13 @@
         (set-field! f_total this _total)
         (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
 (define (StraightMultiProjectileWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (JR.clinitChain BasicWeaponPart%)
   (define this (new StraightMultiProjectileWeaponPart% [jclass "StraightMultiProjectileWeaponPart"]))
   (StraightMultiProjectileWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   this)
 
 (define (StraightMultiProjectileWeaponPart.jm_createStraightMultiProjectileWeaponPart_2 _animationInterface _weaponLayerCircularStaticPool)
+  (JR.clinitChain BasicWeaponPart%)
     (let ()
       (let/ec jreturn
         (jreturn (StraightMultiProjectileWeaponPart.jnew_7 _animationInterface (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER) _weaponLayerCircularStaticPool 2 (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES) (NoScoreable.jm_getInstance_0) (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP))))))

@@ -32,12 +32,15 @@
         (jreturn #f))))))
 (define (SourceCollisionHelper.jclassValue) SourceCollisionHelper%)
 
+(JR.registerClass! SourceCollisionHelper% CollisionHelper% #f)
+
 (define (SourceCollisionHelper.jinit_1 this _layerInterface)
   (CollisionHelper.jinit_1 this _layerInterface)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SourceCollisionHelper.jnew_1 _layerInterface)
+  (JR.clinitChain CollisionHelper%)
   (define this (new SourceCollisionHelper% [jclass "SourceCollisionHelper"]))
   (SourceCollisionHelper.jinit_1 this _layerInterface)
   this)

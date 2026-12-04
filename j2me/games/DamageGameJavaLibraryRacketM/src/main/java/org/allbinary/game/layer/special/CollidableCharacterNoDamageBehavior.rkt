@@ -42,12 +42,15 @@
         (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this))))))
 (define (CollidableCharacterNoDamageBehavior.jclassValue) CollidableCharacterNoDamageBehavior%)
 
+(JR.registerClass! CollidableCharacterNoDamageBehavior% CollidableDestroyableDamageableBehavior% #f)
+
 (define (CollidableCharacterNoDamageBehavior.jinit_1 this _collidable)
   (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableCharacterNoDamageBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableCharacterNoDamageBehavior% [jclass "CollidableCharacterNoDamageBehavior"]))
   (CollidableCharacterNoDamageBehavior.jinit_1 this _collidable)
   this)

@@ -28,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (GyroSensorUpdateProcessor.jclassValue) GyroSensorUpdateProcessor%)
 
+(JR.registerClass! GyroSensorUpdateProcessor% Processor% #f)
+
 (define (GyroSensorUpdateProcessor.jinit_0 this)
   (Processor.jinit_0 this)
   (void))
 (define (GyroSensorUpdateProcessor.jnew_0)
+  (JR.clinitChain Processor%)
   (define this (new GyroSensorUpdateProcessor% [jclass "GyroSensorUpdateProcessor"]))
   (GyroSensorUpdateProcessor.jinit_0 this)
   this)

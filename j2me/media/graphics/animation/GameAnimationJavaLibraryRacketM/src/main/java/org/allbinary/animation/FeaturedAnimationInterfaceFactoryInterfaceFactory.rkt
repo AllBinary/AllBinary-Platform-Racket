@@ -137,22 +137,28 @@
             (raise (JR.newException "Exception" (send (send (send (send (send _stringBuffer jm_append_1 "No feature resource type available for Resource: ") jm_append_1 _resource) jm_append_1 " Resource Factories Available: ") jm_append_1 _result) jm_toString_0))))))))))
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jclassValue) FeaturedAnimationInterfaceFactoryInterfaceFactory%)
 
+(JR.registerClass! FeaturedAnimationInterfaceFactoryInterfaceFactory% FeaturedResourceFactory% #f)
+
 (define FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE 'jnone)
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jstatic_INSTANCE)
+  (JR.clinitChain FeaturedResourceFactory%)
   (when (eq? FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE 'jnone) (set! FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE (FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew_0)))
   FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE)
-(define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jsetstatic_INSTANCE value) (set! FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE value))
+(define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jsetstatic_INSTANCE value)
+  (JR.clinitChain FeaturedResourceFactory%) (set! FeaturedAnimationInterfaceFactoryInterfaceFactory.jcell_INSTANCE value))
 
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   (FeaturedResourceFactory.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew_0)
+  (JR.clinitChain FeaturedResourceFactory%)
   (define this (new FeaturedAnimationInterfaceFactoryInterfaceFactory% [jclass "FeaturedAnimationInterfaceFactoryInterfaceFactory"]))
   (FeaturedAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   this)
 
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0)
+  (JR.clinitChain FeaturedResourceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (FeaturedAnimationInterfaceFactoryInterfaceFactory.jstatic_INSTANCE)))))

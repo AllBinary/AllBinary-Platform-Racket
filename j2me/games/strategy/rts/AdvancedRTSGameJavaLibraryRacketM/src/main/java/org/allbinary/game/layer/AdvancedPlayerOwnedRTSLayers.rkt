@@ -160,6 +160,8 @@
         (jreturn (get-field f_buildingList this)))))))
 (define (AdvancedPlayerOwnedRTSLayers.jclassValue) AdvancedPlayerOwnedRTSLayers%)
 
+(JR.registerClass! AdvancedPlayerOwnedRTSLayers% PlayerOwnedRTSLayers% #f)
+
 (define (AdvancedPlayerOwnedRTSLayers.jinit_0 this)
   (PlayerOwnedRTSLayers.jinit_0 this)
     (set-field! f_unitsList this (BasicArrayListD.jnew_0))
@@ -172,6 +174,7 @@
     (set-field! f_factoryList this (BasicArrayListD.jnew_0))
   (void))
 (define (AdvancedPlayerOwnedRTSLayers.jnew_0)
+  (JR.clinitChain PlayerOwnedRTSLayers%)
   (define this (new AdvancedPlayerOwnedRTSLayers% [jclass "AdvancedPlayerOwnedRTSLayers"]))
   (AdvancedPlayerOwnedRTSLayers.jinit_0 this)
   this)

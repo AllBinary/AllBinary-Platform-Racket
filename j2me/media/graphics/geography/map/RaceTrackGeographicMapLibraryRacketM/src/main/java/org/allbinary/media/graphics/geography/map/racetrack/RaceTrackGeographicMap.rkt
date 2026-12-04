@@ -42,7 +42,7 @@
             (send _stringBuffer jm_append_1 " not in: ")
             (send _stringBuffer jm_appendint_1 (JR.length (vector-ref _customMapArray 0)))
             (JR.className (get-field f_logUtil this))
-            (if (eq? (send _geographicMapCellPosition jm_getColumn_0) (JR.length (vector-ref _customMapArray 0)))
+            (if (= (send _geographicMapCellPosition jm_getColumn_0) (JR.length (vector-ref _customMapArray 0)))
                 (begin
                 (jreturn #t))
                 (begin
@@ -55,13 +55,15 @@
             (send _stringBuffer jm_append_1 " not in: ")
             (send _stringBuffer jm_appendint_1 (JR.length _customMapArray))
             (JR.className (get-field f_logUtil this))
-            (if (eq? (send _geographicMapCellPosition jm_getRow_0) (JR.length _customMapArray))
+            (if (= (send _geographicMapCellPosition jm_getRow_0) (JR.length _customMapArray))
                 (begin
                 (jreturn #t))
                 (begin
                 (jreturn #f))))))
         (jreturn #t))))))
 (define (RaceTrackGeographicMap.jclassValue) RaceTrackGeographicMap%)
+
+(JR.registerClass! RaceTrackGeographicMap% BaseRaceTrackGeographicMap% #f)
 
 (define (RaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
   (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData (send _tiledLayerFactoryInterface jm_getInstance_2 _raceTrackInfo _raceTrackData) (send (BasicGeographicMapFactory.jnew_0) jm_getInstance_5 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellTypeFactory) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
@@ -71,6 +73,7 @@
         (void)
         (set-field! f_customMapGenerator this (send _customMapGeneratorBaseFactory jm_create_1 this)))))
 (define (RaceTrackGeographicMap.jnew_7 _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
+  (JR.clinitChain BaseRaceTrackGeographicMap%)
   (define this (new RaceTrackGeographicMap% [jclass "RaceTrackGeographicMap"]))
   (RaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayerFactoryInterface _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory _customMapGeneratorBaseFactory)
   this)

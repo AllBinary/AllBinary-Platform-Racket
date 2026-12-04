@@ -89,6 +89,8 @@
         (jreturn 0))))))
 (define (IndexedAnimation.jclassValue) IndexedAnimation%)
 
+(JR.registerClass! IndexedAnimation% Animation% #f)
+
 (define (IndexedAnimation.jinit_1 this _animationBehavior)
   (Animation.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -98,6 +100,7 @@
       (let/ec jreturn
         (set-field! f_animationBehaviorP this _animationBehavior))))
 (define (IndexedAnimation.jnew_1 _animationBehavior)
+  (JR.clinitChain Animation%)
   (define this (new IndexedAnimation% [jclass "IndexedAnimation"]))
   (IndexedAnimation.jinit_1 this _animationBehavior)
   this)

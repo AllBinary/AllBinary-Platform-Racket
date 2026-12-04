@@ -44,12 +44,15 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (MultitouchReleaseHelper.jclassValue) MultitouchReleaseHelper%)
 
+(JR.registerClass! MultitouchReleaseHelper% ReleaseHelper% #f)
+
 (define (MultitouchReleaseHelper.jinit_1 this _touchButtonRecognizer)
   (ReleaseHelper.jinit_1 this _touchButtonRecognizer)
     (let ()
       (let/ec jreturn
         (void))))
 (define (MultitouchReleaseHelper.jnew_1 _touchButtonRecognizer)
+  (JR.clinitChain ReleaseHelper%)
   (define this (new MultitouchReleaseHelper% [jclass "MultitouchReleaseHelper"]))
   (MultitouchReleaseHelper.jinit_1 this _touchButtonRecognizer)
   this)

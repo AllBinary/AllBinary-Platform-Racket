@@ -130,7 +130,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_selected this _selected))))
-    (define/override (jm_isSelected_0)
+    (define/public (jm_isSelected_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_selected this)))))
@@ -142,7 +142,7 @@
     (let ()
       (let/ec jreturn
         (jreturn (ScrollSelectionForm.jm_getNullScrollSelectionForm_0)))))
-    (define/override (jm_initInputProcessors_0)
+    (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn
         (GameInputProcessorUtil.jm_init_1 (get-field f_inputProcessorArray this)))))
@@ -183,7 +183,7 @@
     (define/override (jm_damage_2 _damage _damageType)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getSourceId_0)
+    (define/public (jm_getSourceId_0)
     (let ()
       (let/ec jreturn
         (jreturn (RTSLayer.jstatic_id)))))
@@ -326,7 +326,7 @@
     (define/public (jm_handleCost_1 _ownerLayer)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getWaypointBehavior_0)
+    (define/public (jm_getWaypointBehavior_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
@@ -338,77 +338,77 @@
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_rtsLayer2LogHelper this)))))
-    (define/override (jm_getWaypointLogHelper_0)
+    (define/public (jm_getWaypointLogHelper_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_waypointLogHelperP this)))))
-    (define/override (jm_getWaypoint2LogHelper_0)
+    (define/public (jm_getWaypoint2LogHelper_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_waypoint2LogHelperP this)))))
-    (define/override (jm_getWaypointRunnableLogHelper_0)
+    (define/public (jm_getWaypointRunnableLogHelper_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_waypointRunnableLogHelperP this)))))
-    (define/override (jm_shouldAddWaypointFromBuilding_0)
+    (define/public (jm_shouldAddWaypointFromBuilding_0)
     (let ()
       (let/ec jreturn
         (jreturn #f))))
-    (define/override (jm_getCaptionAnimationHelper_0)
+    (define/public (jm_getCaptionAnimationHelper_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_isShowMoreCaptionStates_0)
+    (define/public (jm_isShowMoreCaptionStates_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_showMoreCaptionStates this)))))
-    (define/override (jm_init_2 _geographicMapCellHistory _geographicMapCellPositionBasicArrayList)
+    (define/public (jm_init_2 _geographicMapCellHistory _geographicMapCellPositionBasicArrayList)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getCurrentGeographicMapCellPosition_0)
+    (define/public (jm_getCurrentGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_getTopLeftGeographicMapCellPosition_0)
+    (define/public (jm_getTopLeftGeographicMapCellPosition_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_getMoveOutOfBuildAreaPath_1 _geographicMapCellPosition)
+    (define/public (jm_getMoveOutOfBuildAreaPath_1 _geographicMapCellPosition)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_setClosestGeographicMapCellHistory_1 _pathsList)
+    (define/public (jm_setClosestGeographicMapCellHistory_1 _pathsList)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_teleportTo_1 _geographicMapCellPosition)
+    (define/public (jm_teleportTo_1 _geographicMapCellPosition)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_setLoad_1 _resource)
+    (define/public (jm_setLoad_1 _resource)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getSurroundingGeographicMapCellPositionList_0)
+    (define/public (jm_getSurroundingGeographicMapCellPositionList_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_trackTo_1 _reason)
+    (define/public (jm_trackTo_1 _reason)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_trackToDXY_2 _dx _dy)
+    (define/public (jm_trackToDXY_2 _dx _dy)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_isWaypointListEmptyOrOnlyTargets_0)
+    (define/public (jm_isWaypointListEmptyOrOnlyTargets_0)
     (let ()
       (let/ec jreturn
         (jreturn #f))))
-    (define/override (jm_getTrackingEvent_0)
+    (define/public (jm_getTrackingEvent_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))
-    (define/override (jm_buildingChase_2 _allbinaryLayer _cellPosition)
+    (define/public (jm_buildingChase_2 _allbinaryLayer _cellPosition)
     (let ()
       (let/ec jreturn
         (jreturn #f))))
-    (define/override (jm_allStop_0)
+    (define/public (jm_allStop_0)
     (let ()
       (let/ec jreturn (void))))
     (define/override (jm_implmentsTickableInterface_0)
@@ -437,26 +437,34 @@
         (set-field! f_indexedButShouldBeRotationAnimationInterface this _rotationAnimationInterface))))))
 (define (RTSLayer.jclassValue) RTSLayer%)
 
+(JR.registerClass! RTSLayer% MultiPlayerGameLayer% #f)
+
 (define RTSLayer.jcell_id 'jnone)
 (define (RTSLayer.jstatic_id)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_id 'jnone) (set! RTSLayer.jcell_id 0))
   RTSLayer.jcell_id)
-(define (RTSLayer.jsetstatic_id value) (set! RTSLayer.jcell_id value))
+(define (RTSLayer.jsetstatic_id value)
+  (JR.clinitChain MultiPlayerGameLayer%) (set! RTSLayer.jcell_id value))
 
 (define RTSLayer.jcell_MAIN_INDEX 'jnone)
 (define (RTSLayer.jstatic_MAIN_INDEX)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_MAIN_INDEX 'jnone) (set! RTSLayer.jcell_MAIN_INDEX 0))
   RTSLayer.jcell_MAIN_INDEX)
-(define (RTSLayer.jsetstatic_MAIN_INDEX value) (set! RTSLayer.jcell_MAIN_INDEX value))
+(define (RTSLayer.jsetstatic_MAIN_INDEX value)
+  (JR.clinitChain MultiPlayerGameLayer%) (set! RTSLayer.jcell_MAIN_INDEX value))
 
 (define RTSLayer.jcell_SECONDARY_INDEX 'jnone)
 (define (RTSLayer.jstatic_SECONDARY_INDEX)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (when (eq? RTSLayer.jcell_SECONDARY_INDEX 'jnone) (set! RTSLayer.jcell_SECONDARY_INDEX 1))
   RTSLayer.jcell_SECONDARY_INDEX)
-(define (RTSLayer.jsetstatic_SECONDARY_INDEX value) (set! RTSLayer.jcell_SECONDARY_INDEX value))
+(define (RTSLayer.jsetstatic_SECONDARY_INDEX value)
+  (JR.clinitChain MultiPlayerGameLayer%) (set! RTSLayer.jcell_SECONDARY_INDEX value))
 
 (define (RTSLayer.jinit_16 this _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
-  (JR.superInit this 'jsuper_5 _remoteInfo _groupInterface _name _rectangle _viewPosition)
+  (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _rectangle _viewPosition)
     (set-field! f_debug this #t)
     (set-field! f_showMoreCaptionStates this (get-field f_debug this))
     (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
@@ -516,11 +524,13 @@
         (set-field! f_animationInterface this (get-field f_initAnimationInterface this))
         (set-field! f_geographicMapCellPositionAreaBase this (GeographicMapCellPositionArea.jnew_1 this)))))
 (define (RTSLayer.jnew_16 _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (define this (new RTSLayer% [jclass "RTSLayer"]))
   (RTSLayer.jinit_16 this _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   this)
 
 (define (RTSLayer.jm_createSimulatedInstance_1 _remoteInfo)
+  (JR.clinitChain MultiPlayerGameLayer%)
     (let ([_nullAnimationInterfaceFactoryInterface JR.null][_nullIndexedAnimationInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _nullAnimationInterfaceFactoryInterface (NullAnimationFactory.jm_getFactoryInstance_0))
@@ -528,16 +538,19 @@
         (jreturn (RTSLayer.jnew_16 (RemoteInfo.jstatic_REMOTE_INFO) (get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0 (TileLayerPositionIntoViewPosition.jnew_0))))))
 
 (define (RTSLayer.jm_getMinStaticType_0)
+  (JR.clinitChain MultiPlayerGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 1))))
 
 (define (RTSLayer.jm_getMaxStaticType_0)
+  (JR.clinitChain MultiPlayerGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 4))))
 
 (define (RTSLayer.jm_isRTSLayer_1 _layerInterface)
+  (JR.clinitChain MultiPlayerGameLayer%)
     (let ()
       (let/ec jreturn
         (when (and (>= (send _layerInterface jm_getType_0) (RTSLayer.jm_getMinStaticType_0)) (<= (send _layerInterface jm_getType_0) (RTSLayer.jm_getMaxStaticType_0)))

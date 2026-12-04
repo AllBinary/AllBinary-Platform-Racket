@@ -80,6 +80,8 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (TouchButtonsMappingPaintable.jclassValue) TouchButtonsMappingPaintable%)
 
+(JR.registerClass! TouchButtonsMappingPaintable% Paintable% #f)
+
 (define (TouchButtonsMappingPaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -91,6 +93,7 @@
         (set-field! f_foregroundColor this (send _basicColor jm_intValue_0))
         (send this jm_init_0))))
 (define (TouchButtonsMappingPaintable.jnew_1 _basicColor)
+  (JR.clinitChain Paintable%)
   (define this (new TouchButtonsMappingPaintable% [jclass "TouchButtonsMappingPaintable"]))
   (TouchButtonsMappingPaintable.jinit_1 this _basicColor)
   this)

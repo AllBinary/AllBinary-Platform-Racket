@@ -29,6 +29,8 @@
     (super-new)))
 (define (MotionJ2MEDefaultGameInputMapping.jclassValue) MotionJ2MEDefaultGameInputMapping%)
 
+(JR.registerClass! MotionJ2MEDefaultGameInputMapping% PersistentInputMapping% #f)
+
 (define (MotionJ2MEDefaultGameInputMapping.jinit_0 this)
   (PersistentInputMapping.jinit_1 this (get-field f_DEFAULT_INPUT_MAPPING_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ([_inputToGameKeyMapping JR.null][_gameKeyFactory JR.null][_basicTouchInputFactory JR.null])
@@ -75,6 +77,7 @@
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM3 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_ONE _basicTouchInputFactory))
         (send _inputToGameKeyMapping jm_add_2 (get-field f_KEY_NUM2 _gameKeyFactory) (get-field f_SPECIAL_BUTTON_SIX _basicTouchInputFactory)))))
 (define (MotionJ2MEDefaultGameInputMapping.jnew_0)
+  (JR.clinitChain PersistentInputMapping%)
   (define this (new MotionJ2MEDefaultGameInputMapping% [jclass "MotionJ2MEDefaultGameInputMapping"]))
   (MotionJ2MEDefaultGameInputMapping.jinit_0 this)
   this)

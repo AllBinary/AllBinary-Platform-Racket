@@ -31,6 +31,8 @@
         (jreturn (LockablePaintable.jnew_1 (get-field f_lockedIndex this))))))))
 (define (LockableFormPaintableFactory.jclassValue) LockableFormPaintableFactory%)
 
+(JR.registerClass! LockableFormPaintableFactory% ItemPaintableFactory% #f)
+
 (define (LockableFormPaintableFactory.jinit_1 this _lockedIndex)
   (ItemPaintableFactory.jinit_0 this)
     
@@ -38,6 +40,7 @@
       (let/ec jreturn
         (set-field! f_lockedIndex this _lockedIndex))))
 (define (LockableFormPaintableFactory.jnew_1 _lockedIndex)
+  (JR.clinitChain ItemPaintableFactory%)
   (define this (new LockableFormPaintableFactory% [jclass "LockableFormPaintableFactory"]))
   (LockableFormPaintableFactory.jinit_1 this _lockedIndex)
   this)

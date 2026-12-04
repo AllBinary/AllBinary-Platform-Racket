@@ -42,12 +42,15 @@
         (jreturn 0))))))
 (define (MultiPlayerGameLayer.jclassValue) MultiPlayerGameLayer%)
 
+(JR.registerClass! MultiPlayerGameLayer% CollidableDestroyableDamageableLayer% #f)
+
 (define (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
   (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
     (let ()
       (let/ec jreturn
         (void))))
 (define (MultiPlayerGameLayer.jnew_5 _remoteInfo _groupInterface _name _layerInfo _viewPosition)
+  (JR.clinitChain CollidableDestroyableDamageableLayer%)
   (define this (new MultiPlayerGameLayer% [jclass "MultiPlayerGameLayer"]))
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo _groupInterface _name _layerInfo _viewPosition)
   this)

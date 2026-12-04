@@ -82,11 +82,15 @@
         (set-field! f_rtsLayer this _rtsLayer))))))
 (define (BuildingInfoHudPaintable.jclassValue) BuildingInfoHudPaintable%)
 
+(JR.registerClass! BuildingInfoHudPaintable% SelectionHudPaintable% #f)
+
 (define BuildingInfoHudPaintable.jcell_instance 'jnone)
 (define (BuildingInfoHudPaintable.jstatic_instance)
+  (JR.clinitChain SelectionHudPaintable%)
   (when (eq? BuildingInfoHudPaintable.jcell_instance 'jnone) (set! BuildingInfoHudPaintable.jcell_instance (BuildingInfoHudPaintable.jnew_0)))
   BuildingInfoHudPaintable.jcell_instance)
-(define (BuildingInfoHudPaintable.jsetstatic_instance value) (set! BuildingInfoHudPaintable.jcell_instance value))
+(define (BuildingInfoHudPaintable.jsetstatic_instance value)
+  (JR.clinitChain SelectionHudPaintable%) (set! BuildingInfoHudPaintable.jcell_instance value))
 
 (define (BuildingInfoHudPaintable.jinit_0 this)
   (SelectionHudPaintable.jinit_0 this)
@@ -121,11 +125,13 @@
         (set-field! f_healthHud this _healthHud)
         (set-field! f_maxHealthHud this _maxHealthHud))))
 (define (BuildingInfoHudPaintable.jnew_0)
+  (JR.clinitChain SelectionHudPaintable%)
   (define this (new BuildingInfoHudPaintable% [jclass "BuildingInfoHudPaintable"]))
   (BuildingInfoHudPaintable.jinit_0 this)
   this)
 
 (define (BuildingInfoHudPaintable.jm_getInstance_0)
+  (JR.clinitChain SelectionHudPaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (BuildingInfoHudPaintable.jstatic_instance)))))
@@ -152,8 +158,10 @@
                 (super jm_updateMeasurement_1 _graphics))))))))
 (define (BuildingInfoHudPaintable_BuildingNumberHud.jclassValue) BuildingInfoHudPaintable_BuildingNumberHud%)
 
+(JR.registerClass! BuildingInfoHudPaintable_BuildingNumberHud% NumberStringHud% #f)
+
 (define (BuildingInfoHudPaintable_BuildingNumberHud.jinit_9 this _label _maximum _basicHudFactory _basicColor _baseTextX _baseY _row _prefixLength _positionBeforeMeasurement)
-  (JR.superInit this 'jsuper_6 _label _maximum (get-field f_ABSOLUTE _basicHudFactory) (get-field f_HORIZONTAL _basicHudFactory) 0 _basicColor)
+  (NumberStringHud.jinit_6 this _label _maximum (get-field f_ABSOLUTE _basicHudFactory) (get-field f_HORIZONTAL _basicHudFactory) 0 _basicColor)
         
         
         
@@ -168,6 +176,7 @@
             (set-field! f_prefixLength this _prefixLength)
             (set-field! f_positionBeforeMeasurement this _positionBeforeMeasurement))))
 (define (BuildingInfoHudPaintable_BuildingNumberHud.jnew_9 _label _maximum _basicHudFactory _basicColor _baseTextX _baseY _row _prefixLength _positionBeforeMeasurement)
+  (JR.clinitChain NumberStringHud%)
   (define this (new BuildingInfoHudPaintable_BuildingNumberHud% [jclass "BuildingInfoHudPaintable_BuildingNumberHud"]))
   (BuildingInfoHudPaintable_BuildingNumberHud.jinit_9 this _label _maximum _basicHudFactory _basicColor _baseTextX _baseY _row _prefixLength _positionBeforeMeasurement)
   this)

@@ -32,12 +32,15 @@
         (jreturn (BottomToTopImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (BottomToTopImageAnimationFactory.jclassValue) BottomToTopImageAnimationFactory%)
 
+(JR.registerClass! BottomToTopImageAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (BottomToTopImageAnimationFactory.jinit_2 this _image _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getWidth_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (BottomToTopImageAnimationFactory.jnew_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new BottomToTopImageAnimationFactory% [jclass "BottomToTopImageAnimationFactory"]))
   (BottomToTopImageAnimationFactory.jinit_2 this _image _animationBehaviorFactory)
   this)

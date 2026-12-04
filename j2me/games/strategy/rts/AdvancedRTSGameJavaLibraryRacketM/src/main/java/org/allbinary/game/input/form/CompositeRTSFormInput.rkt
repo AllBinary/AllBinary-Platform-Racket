@@ -100,6 +100,8 @@
         (JR.className (vector-ref (get-field f_rtsFormInputArray this) 0)))))))
 (define (CompositeRTSFormInput.jclassValue) CompositeRTSFormInput%)
 
+(JR.registerClass! CompositeRTSFormInput% RTSFormInput% #f)
+
 (define (CompositeRTSFormInput.jinit_3 this _groupInterface _isPrimaryWaypointCreator _itemIndex)
   (RTSFormInput.jinit_1 this _groupInterface)
     
@@ -114,6 +116,7 @@
         (vector-set! (get-field f_rtsFormInputArray this) 0 (WaypointRTSFormInput.jnew_2 (get-field f_groupInterfaceArray this) _isPrimaryWaypointCreator))
         (vector-set! (get-field f_rtsFormInputArray this) 1 (UnitRTSFormInput.jnew_1 (get-field f_groupInterfaceArray this))))))
 (define (CompositeRTSFormInput.jnew_3 _groupInterface _isPrimaryWaypointCreator _itemIndex)
+  (JR.clinitChain RTSFormInput%)
   (define this (new CompositeRTSFormInput% [jclass "CompositeRTSFormInput"]))
   (CompositeRTSFormInput.jinit_3 this _groupInterface _isPrimaryWaypointCreator _itemIndex)
   this)

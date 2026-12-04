@@ -31,12 +31,15 @@
         (send _graphics jm_fillRect_4 _ax (JR.i32 (- (send this jm_getY_0) 1)) (get-field f_x2 this) (get-field f_thickness this)))))))
 (define (HealthBarTwodAnimation.jclassValue) HealthBarTwodAnimation%)
 
+(JR.registerClass! HealthBarTwodAnimation% HealthBarAnimation% #f)
+
 (define (HealthBarTwodAnimation.jinit_2 this _layerInterface _location)
   (HealthBarAnimation.jinit_2 this _layerInterface _location)
     (let ()
       (let/ec jreturn
         (void))))
 (define (HealthBarTwodAnimation.jnew_2 _layerInterface _location)
+  (JR.clinitChain HealthBarAnimation%)
   (define this (new HealthBarTwodAnimation% [jclass "HealthBarTwodAnimation"]))
   (HealthBarTwodAnimation.jinit_2 this _layerInterface _location)
   this)

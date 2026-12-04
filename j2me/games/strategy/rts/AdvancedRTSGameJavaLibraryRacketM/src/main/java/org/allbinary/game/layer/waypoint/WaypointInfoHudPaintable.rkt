@@ -57,6 +57,8 @@
         (JR.className (send this jm_getAnimationInterface_0)))))))
 (define (WaypointInfoHudPaintable.jclassValue) WaypointInfoHudPaintable%)
 
+(JR.registerClass! WaypointInfoHudPaintable% SelectionHudPaintable% #f)
+
 (define (WaypointInfoHudPaintable.jinit_0 this)
   (SelectionHudPaintable.jinit_0 this)
     
@@ -66,6 +68,7 @@
       (let/ec jreturn
         (set-field! f_keyvalueDrawString this (KeyValueDrawString.jnew_2 "Owner: " (get-field f_textX this))))))
 (define (WaypointInfoHudPaintable.jnew_0)
+  (JR.clinitChain SelectionHudPaintable%)
   (define this (new WaypointInfoHudPaintable% [jclass "WaypointInfoHudPaintable"]))
   (WaypointInfoHudPaintable.jinit_0 this)
   this)

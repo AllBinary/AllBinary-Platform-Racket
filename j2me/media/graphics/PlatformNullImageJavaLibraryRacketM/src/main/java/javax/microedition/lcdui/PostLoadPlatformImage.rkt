@@ -26,21 +26,27 @@
     (super-new)))
 (define (PostLoadPlatformImage.jclassValue) PostLoadPlatformImage%)
 
+(JR.registerClass! PostLoadPlatformImage% PlatformImage% #f)
+
 (define PostLoadPlatformImage.jcell_instance 'jnone)
 (define (PostLoadPlatformImage.jstatic_instance)
+  (JR.clinitChain PlatformImage%)
   (when (eq? PostLoadPlatformImage.jcell_instance 'jnone) (set! PostLoadPlatformImage.jcell_instance (PostLoadPlatformImage.jnew_0)))
   PostLoadPlatformImage.jcell_instance)
-(define (PostLoadPlatformImage.jsetstatic_instance value) (set! PostLoadPlatformImage.jcell_instance value))
+(define (PostLoadPlatformImage.jsetstatic_instance value)
+  (JR.clinitChain PlatformImage%) (set! PostLoadPlatformImage.jcell_instance value))
 
 (define (PostLoadPlatformImage.jinit_0 this)
   (PlatformImage.jinit_0 this)
   (void))
 (define (PostLoadPlatformImage.jnew_0)
+  (JR.clinitChain PlatformImage%)
   (define this (new PostLoadPlatformImage% [jclass "PostLoadPlatformImage"]))
   (PostLoadPlatformImage.jinit_0 this)
   this)
 
 (define (PostLoadPlatformImage.jm_getInstance_0)
+  (JR.clinitChain PlatformImage%)
     (let ()
       (let/ec jreturn
         (jreturn (PostLoadPlatformImage.jstatic_instance)))))

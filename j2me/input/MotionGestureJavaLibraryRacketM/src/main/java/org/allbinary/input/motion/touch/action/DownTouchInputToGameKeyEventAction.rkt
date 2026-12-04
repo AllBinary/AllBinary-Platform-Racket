@@ -28,11 +28,15 @@
     (super-new)))
 (define (DownTouchInputToGameKeyEventAction.jclassValue) DownTouchInputToGameKeyEventAction%)
 
+(JR.registerClass! DownTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define DownTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DownTouchInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? DownTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DownTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DownTouchInputToGameKeyEventAction.jcell_instance)
-(define (DownTouchInputToGameKeyEventAction.jsetstatic_instance value) (set! DownTouchInputToGameKeyEventAction.jcell_instance value))
+(define (DownTouchInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DownTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (DownTouchInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (get-field f_DOWN (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (DownTouchInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new DownTouchInputToGameKeyEventAction% [jclass "DownTouchInputToGameKeyEventAction"]))
   (DownTouchInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DownTouchInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (DownTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

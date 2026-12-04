@@ -76,6 +76,8 @@
         (super jm_add_3 _rtsPlayerLayerInterface _layerManager _layerInterface))))))
 (define (BuildingAdvancedRTSFormInput.jclassValue) BuildingAdvancedRTSFormInput%)
 
+(JR.registerClass! BuildingAdvancedRTSFormInput% BuildingRTSFormInput% #f)
+
 (define (BuildingAdvancedRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
   (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
     
@@ -86,6 +88,7 @@
         (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
         (set-field! f_atLeastOneHouseGameNotificationEvent this (GameNotificationEvent.jnew_5 this "Build At Least One House First" (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (BuildingAdvancedRTSFormInput.jnew_2 _groupInterface _isUnitProducer)
+  (JR.clinitChain BuildingRTSFormInput%)
   (define this (new BuildingAdvancedRTSFormInput% [jclass "BuildingAdvancedRTSFormInput"]))
   (BuildingAdvancedRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
   this)

@@ -230,23 +230,31 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (InputMappingHelpPaintable.jclassValue) InputMappingHelpPaintable%)
 
+(JR.registerClass! InputMappingHelpPaintable% HelpPaintable% #f)
+
 (define InputMappingHelpPaintable.jcell_AND 'jnone)
 (define (InputMappingHelpPaintable.jstatic_AND)
+  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_AND 'jnone) (set! InputMappingHelpPaintable.jcell_AND " and "))
   InputMappingHelpPaintable.jcell_AND)
-(define (InputMappingHelpPaintable.jsetstatic_AND value) (set! InputMappingHelpPaintable.jcell_AND value))
+(define (InputMappingHelpPaintable.jsetstatic_AND value)
+  (JR.clinitChain HelpPaintable%) (set! InputMappingHelpPaintable.jcell_AND value))
 
 (define InputMappingHelpPaintable.jcell_SEP 'jnone)
 (define (InputMappingHelpPaintable.jstatic_SEP)
+  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_SEP 'jnone) (set! InputMappingHelpPaintable.jcell_SEP ", "))
   InputMappingHelpPaintable.jcell_SEP)
-(define (InputMappingHelpPaintable.jsetstatic_SEP value) (set! InputMappingHelpPaintable.jcell_SEP value))
+(define (InputMappingHelpPaintable.jsetstatic_SEP value)
+  (JR.clinitChain HelpPaintable%) (set! InputMappingHelpPaintable.jcell_SEP value))
 
 (define InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND 'jnone)
 (define (InputMappingHelpPaintable.jstatic_MORE_THAN_TWO_IN_LIST_AND)
+  (JR.clinitChain HelpPaintable%)
   (when (eq? InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND 'jnone) (set! InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND ", and "))
   InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND)
-(define (InputMappingHelpPaintable.jsetstatic_MORE_THAN_TWO_IN_LIST_AND value) (set! InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND value))
+(define (InputMappingHelpPaintable.jsetstatic_MORE_THAN_TWO_IN_LIST_AND value)
+  (JR.clinitChain HelpPaintable%) (set! InputMappingHelpPaintable.jcell_MORE_THAN_TWO_IN_LIST_AND value))
 
 (define (InputMappingHelpPaintable.jinit_3 this _gameInputMappingArray _backgroundBasicColor _basicColor)
   (HelpPaintable.jinit_3 this "Input Mapping" _backgroundBasicColor _basicColor)
@@ -274,6 +282,7 @@
             (begin
             (set-field! f_selectedBasicColor this (get-field f_WHITE (get-field f_basicColorFactory this))))))))
 (define (InputMappingHelpPaintable.jnew_3 _gameInputMappingArray _backgroundBasicColor _basicColor)
+  (JR.clinitChain HelpPaintable%)
   (define this (new InputMappingHelpPaintable% [jclass "InputMappingHelpPaintable"]))
   (InputMappingHelpPaintable.jinit_3 this _gameInputMappingArray _backgroundBasicColor _basicColor)
   this)

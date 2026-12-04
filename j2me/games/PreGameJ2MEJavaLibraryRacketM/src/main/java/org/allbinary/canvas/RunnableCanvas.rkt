@@ -206,6 +206,8 @@
         (jreturn (JR.i32 (- 1))))))))
 (define (RunnableCanvas.jclassValue) RunnableCanvas%)
 
+(JR.registerClass! RunnableCanvas% MyCanvas% #f)
+
 (define (RunnableCanvas.jinit_3 this _commandListener _childNameList _hasParam)
   (MyCanvas.jinit_2 this (get-field f_UNKNOWN (CommonStrings.jm_getInstance_0)) _childNameList)
     (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
@@ -241,6 +243,7 @@
             (begin
             (JR.className (get-field f_logUtil this))))))))
 (define (RunnableCanvas.jnew_3 _commandListener _childNameList _hasParam)
+  (JR.clinitChain MyCanvas%)
   (define this (new RunnableCanvas% [jclass "RunnableCanvas"]))
   (RunnableCanvas.jinit_3 this _commandListener _childNameList _hasParam)
   this)

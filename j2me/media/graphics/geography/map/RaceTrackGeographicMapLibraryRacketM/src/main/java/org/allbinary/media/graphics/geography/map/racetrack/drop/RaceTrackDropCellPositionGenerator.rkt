@@ -102,6 +102,8 @@
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))))
 (define (RaceTrackDropCellPositionGenerator.jclassValue) RaceTrackDropCellPositionGenerator%)
 
+(JR.registerClass! RaceTrackDropCellPositionGenerator% BaseDropCellPositionGenerator% #f)
+
 (define (RaceTrackDropCellPositionGenerator.jinit_0 this)
   (BaseDropCellPositionGenerator.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
@@ -114,6 +116,7 @@
       (let/ec jreturn
         (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 10000)))))
 (define (RaceTrackDropCellPositionGenerator.jnew_0)
+  (JR.clinitChain BaseDropCellPositionGenerator%)
   (define this (new RaceTrackDropCellPositionGenerator% [jclass "RaceTrackDropCellPositionGenerator"]))
   (RaceTrackDropCellPositionGenerator.jinit_0 this)
   this)

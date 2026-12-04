@@ -89,17 +89,23 @@
         (jreturn (get-field f_playerGameInputCompositeInterface this)))))))
 (define (AllBinaryGameLayerManager.jclassValue) AllBinaryGameLayerManager%)
 
+(JR.registerClass! AllBinaryGameLayerManager% AllBinaryLayerManager% #f)
+
 (define AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER 'jnone)
 (define (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER)
+  (JR.clinitChain AllBinaryLayerManager%)
   (when (eq? AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER 'jnone) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER)
-(define (AllBinaryGameLayerManager.jsetstatic_NULL_ALLBINARY_LAYER_MANAGER value) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER value))
+(define (AllBinaryGameLayerManager.jsetstatic_NULL_ALLBINARY_LAYER_MANAGER value)
+  (JR.clinitChain AllBinaryLayerManager%) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER value))
 
 (define AllBinaryGameLayerManager.jcell_ID 'jnone)
 (define (AllBinaryGameLayerManager.jstatic_ID)
+  (JR.clinitChain AllBinaryLayerManager%)
   (when (eq? AllBinaryGameLayerManager.jcell_ID 'jnone) (set! AllBinaryGameLayerManager.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 22)))
   AllBinaryGameLayerManager.jcell_ID)
-(define (AllBinaryGameLayerManager.jsetstatic_ID value) (set! AllBinaryGameLayerManager.jcell_ID value))
+(define (AllBinaryGameLayerManager.jsetstatic_ID value)
+  (JR.clinitChain AllBinaryLayerManager%) (set! AllBinaryGameLayerManager.jcell_ID value))
 
 (define (AllBinaryGameLayerManager.jinit_3 this _backgroundBasicColor _foregroundBasicColor _gameInfo)
   (AllBinaryLayerManager.jinit_0 this)
@@ -116,11 +122,13 @@
         (set-field! f_PAINT _itemColorFactory (send (get-field f_foregroundBasicColor this) jm_intValue_0))
         (set-field! f_gameInfo this _gameInfo))))
 (define (AllBinaryGameLayerManager.jnew_3 _backgroundBasicColor _foregroundBasicColor _gameInfo)
+  (JR.clinitChain AllBinaryLayerManager%)
   (define this (new AllBinaryGameLayerManager% [jclass "AllBinaryGameLayerManager"]))
   (AllBinaryGameLayerManager.jinit_3 this _backgroundBasicColor _foregroundBasicColor _gameInfo)
   this)
 
 (define (AllBinaryGameLayerManager.jm_getNullInstance_0)
+  (JR.clinitChain AllBinaryLayerManager%)
     (let ()
       (let/ec jreturn
         (when (eq? (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

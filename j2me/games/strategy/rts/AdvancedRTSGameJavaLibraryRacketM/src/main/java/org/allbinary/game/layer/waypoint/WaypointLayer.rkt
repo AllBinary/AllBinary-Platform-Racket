@@ -72,6 +72,8 @@
         (jreturn #f))))))
 (define (WaypointLayer.jclassValue) WaypointLayer%)
 
+(JR.registerClass! WaypointLayer% AdvancedRTSGameLayer% #f)
+
 (define (WaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   (AdvancedRTSGameLayer.jinit_18 this _remoteInfo _parentLayer (AdvancedRTSProperties.jm_createProperties_0) _groupInterface _rootName _name (Health.jnew_1 1000) (NullRTSFormInputFactory.jm_getInstance_0) _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y (TileLayerPositionIntoViewPosition.jnew_0))
     (let ()
@@ -81,11 +83,13 @@
         (JR.className (send this jm_getWaypointBehavior_0))
         (send this jm_setAnimationInterface_1 (get-field f_indexedButShouldBeRotationAnimationInterface this)))))
 (define (WaypointLayer.jnew_10 _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (define this (new WaypointLayer% [jclass "WaypointLayer"]))
   (WaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   this)
 
 (define (WaypointLayer.jm_getStaticType_0)
+  (JR.clinitChain AdvancedRTSGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 4))))

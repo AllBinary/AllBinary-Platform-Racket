@@ -34,6 +34,8 @@
         (jreturn (get-field f_form this)))))))
 (define (FormPaintable.jclassValue) FormPaintable%)
 
+(JR.registerClass! FormPaintable% Paintable% #f)
+
 (define (FormPaintable.jinit_1 this _form)
   (Paintable.jinit_0 this)
     
@@ -41,6 +43,7 @@
       (let/ec jreturn
         (set-field! f_form this _form))))
 (define (FormPaintable.jnew_1 _form)
+  (JR.clinitChain Paintable%)
   (define this (new FormPaintable% [jclass "FormPaintable"]))
   (FormPaintable.jinit_1 this _form)
   this)

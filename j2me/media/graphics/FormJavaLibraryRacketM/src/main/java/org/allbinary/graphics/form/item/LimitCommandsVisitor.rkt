@@ -40,6 +40,8 @@
             (jreturn (get-field f_FALSE _booleanFactory)))))))))
 (define (LimitCommandsVisitor.jclassValue) LimitCommandsVisitor%)
 
+(JR.registerClass! LimitCommandsVisitor% Visitor% #f)
+
 (define (LimitCommandsVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     
@@ -48,6 +50,7 @@
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (set-field! f_isNotSmallDisplay this (or (and (send _displayInfo jm_isPortrait_0) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (send _displayInfo jm_isPortrait_0)) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_HEIGHT (ScreenInfo.jm_getInstance_0)))))))))
 (define (LimitCommandsVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new LimitCommandsVisitor% [jclass "LimitCommandsVisitor"]))
   (LimitCommandsVisitor.jinit_0 this)
   this)

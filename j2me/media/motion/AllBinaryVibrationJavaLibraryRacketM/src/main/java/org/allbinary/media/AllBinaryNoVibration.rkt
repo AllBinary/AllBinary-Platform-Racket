@@ -28,16 +28,21 @@
       (let/ec jreturn (void))))))
 (define (AllBinaryNoVibration.jclassValue) AllBinaryNoVibration%)
 
+(JR.registerClass! AllBinaryNoVibration% AllBinaryVibrationME% #f)
+
 (define AllBinaryNoVibration.jcell_NO_VIBRATION 'jnone)
 (define (AllBinaryNoVibration.jstatic_NO_VIBRATION)
+  (JR.clinitChain AllBinaryVibrationME%)
   (when (eq? AllBinaryNoVibration.jcell_NO_VIBRATION 'jnone) (set! AllBinaryNoVibration.jcell_NO_VIBRATION (AllBinaryNoVibration.jnew_0)))
   AllBinaryNoVibration.jcell_NO_VIBRATION)
-(define (AllBinaryNoVibration.jsetstatic_NO_VIBRATION value) (set! AllBinaryNoVibration.jcell_NO_VIBRATION value))
+(define (AllBinaryNoVibration.jsetstatic_NO_VIBRATION value)
+  (JR.clinitChain AllBinaryVibrationME%) (set! AllBinaryNoVibration.jcell_NO_VIBRATION value))
 
 (define (AllBinaryNoVibration.jinit_0 this)
   (AllBinaryVibrationME.jinit_0 this)
   (void))
 (define (AllBinaryNoVibration.jnew_0)
+  (JR.clinitChain AllBinaryVibrationME%)
   (define this (new AllBinaryNoVibration% [jclass "AllBinaryNoVibration"]))
   (AllBinaryNoVibration.jinit_0 this)
   this)

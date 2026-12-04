@@ -39,6 +39,8 @@
         (jreturn (JR.i32 (+ (send (get-field f_layer this) jm_getZP_0) (super jm_getZ_0)))))))))
 (define (RelativeLayerRelationship.jclassValue) RelativeLayerRelationship%)
 
+(JR.registerClass! RelativeLayerRelationship% RelativeRelationship% #f)
+
 (define (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
   (RelativeRelationship.jinit_2 this _point _typesAllowedList)
     (set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
@@ -47,6 +49,7 @@
         (void)
         (set-field! f_layer this _layer))))
 (define (RelativeLayerRelationship.jnew_3 _layer _point _typesAllowedList)
+  (JR.clinitChain RelativeRelationship%)
   (define this (new RelativeLayerRelationship% [jclass "RelativeLayerRelationship"]))
   (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
   this)

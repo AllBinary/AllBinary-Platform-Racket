@@ -33,12 +33,15 @@
         (send (LicenseServerInitFileUtil.jnew_0) jm_init_0))))))
 (define (SpecialDemoGameMidlet.jclassValue) SpecialDemoGameMidlet%)
 
+(JR.registerClass! SpecialDemoGameMidlet% DemoGameMidlet% #f)
+
 (define (SpecialDemoGameMidlet.jinit_4 this _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
   (DemoGameMidlet.jinit_1 this _clientInformationFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SpecialDemoGameMidlet.jnew_4 _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
+  (JR.clinitChain DemoGameMidlet%)
   (define this (new SpecialDemoGameMidlet% [jclass "SpecialDemoGameMidlet"]))
   (SpecialDemoGameMidlet.jinit_4 this _clientInformationFactory _licenseLoadingType _demoSetupFactory _licenseCheckRunnableFactory)
   this)

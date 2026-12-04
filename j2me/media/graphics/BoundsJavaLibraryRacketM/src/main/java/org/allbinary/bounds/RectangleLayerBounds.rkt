@@ -40,12 +40,15 @@
             (send _boundsVisitorInterface jm_minY_0))))))))
 (define (RectangleLayerBounds.jclassValue) RectangleLayerBounds%)
 
+(JR.registerClass! RectangleLayerBounds% LayerBounds% #f)
+
 (define (RectangleLayerBounds.jinit_1 this _rectangle)
   (LayerBounds.jinit_1 this _rectangle)
     (let ()
       (let/ec jreturn
         (void))))
 (define (RectangleLayerBounds.jnew_1 _rectangle)
+  (JR.clinitChain LayerBounds%)
   (define this (new RectangleLayerBounds% [jclass "RectangleLayerBounds"]))
   (RectangleLayerBounds.jinit_1 this _rectangle)
   this)

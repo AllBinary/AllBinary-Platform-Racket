@@ -52,10 +52,14 @@
             (jreturn _list)))))))
 (define (BuildingScrollTouchButtonsBuilder.jclassValue) BuildingScrollTouchButtonsBuilder%)
 
+(JR.registerClass! BuildingScrollTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define (BuildingScrollTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BuildingScrollTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new BuildingScrollTouchButtonsBuilder% [jclass "BuildingScrollTouchButtonsBuilder"]))
   (BuildingScrollTouchButtonsBuilder.jinit_0 this)
   this)

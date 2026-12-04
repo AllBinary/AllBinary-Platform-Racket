@@ -30,27 +30,34 @@
       (let/ec jreturn (void))))))
 (define (AllBinaryVibration.jclassValue) AllBinaryVibration%)
 
+(JR.registerClass! AllBinaryVibration% AllBinaryVibrationME% #f)
+
 (define AllBinaryVibration.jcell_VIBRATION 'jnone)
 (define (AllBinaryVibration.jstatic_VIBRATION)
+  (JR.clinitChain AllBinaryVibrationME%)
   (when (eq? AllBinaryVibration.jcell_VIBRATION 'jnone) (set! AllBinaryVibration.jcell_VIBRATION (AllBinaryNoVibration.jstatic_NO_VIBRATION)))
   AllBinaryVibration.jcell_VIBRATION)
-(define (AllBinaryVibration.jsetstatic_VIBRATION value) (set! AllBinaryVibration.jcell_VIBRATION value))
+(define (AllBinaryVibration.jsetstatic_VIBRATION value)
+  (JR.clinitChain AllBinaryVibrationME%) (set! AllBinaryVibration.jcell_VIBRATION value))
 
 (define (AllBinaryVibration.jinit_0 this)
   (AllBinaryVibrationME.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinaryVibration.jnew_0)
+  (JR.clinitChain AllBinaryVibrationME%)
   (define this (new AllBinaryVibration% [jclass "AllBinaryVibration"]))
   (AllBinaryVibration.jinit_0 this)
   this)
 
 (define (AllBinaryVibration.jm_getInstance_0)
+  (JR.clinitChain AllBinaryVibrationME%)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinaryVibration.jstatic_VIBRATION)))))
 
 (define (AllBinaryVibration.jm_init_0)
+  (JR.clinitChain AllBinaryVibrationME%)
     (let ()
       (let/ec jreturn
         (if (eq? (JR.className (JR.className (get-field f_VIBRATION (GameConfigurationCentral.jm_getInstance_0)))) 0)

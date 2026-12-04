@@ -45,6 +45,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (CircleFilledAnimation.jclassValue) CircleFilledAnimation%)
 
+(JR.registerClass! CircleFilledAnimation% Animation% #f)
+
 (define (CircleFilledAnimation.jinit_3 this _width _height _basicColor)
   (Animation.jinit_0 this)
     
@@ -56,6 +58,7 @@
         (set-field! f_height this _height)
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (CircleFilledAnimation.jnew_3 _width _height _basicColor)
+  (JR.clinitChain Animation%)
   (define this (new CircleFilledAnimation% [jclass "CircleFilledAnimation"]))
   (CircleFilledAnimation.jinit_3 this _width _height _basicColor)
   this)

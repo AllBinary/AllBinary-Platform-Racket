@@ -61,11 +61,15 @@
         (send _analogControllerConfigurationEventListenerInterface jm_onAnalogControllerConfigurationEvent_1 _eventObject))))))
 (define (AnalogControllerConfigurationEventHandler.jclassValue) AnalogControllerConfigurationEventHandler%)
 
+(JR.registerClass! AnalogControllerConfigurationEventHandler% BasicEventHandler% #f)
+
 (define AnalogControllerConfigurationEventHandler.jcell_instance 'jnone)
 (define (AnalogControllerConfigurationEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? AnalogControllerConfigurationEventHandler.jcell_instance 'jnone) (set! AnalogControllerConfigurationEventHandler.jcell_instance (AnalogControllerConfigurationEventHandler.jnew_0)))
   AnalogControllerConfigurationEventHandler.jcell_instance)
-(define (AnalogControllerConfigurationEventHandler.jsetstatic_instance value) (set! AnalogControllerConfigurationEventHandler.jcell_instance value))
+(define (AnalogControllerConfigurationEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! AnalogControllerConfigurationEventHandler.jcell_instance value))
 
 (define (AnalogControllerConfigurationEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -73,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (AnalogControllerConfigurationEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new AnalogControllerConfigurationEventHandler% [jclass "AnalogControllerConfigurationEventHandler"]))
   (AnalogControllerConfigurationEventHandler.jinit_0 this)
   this)
 
 (define (AnalogControllerConfigurationEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (AnalogControllerConfigurationEventHandler.jstatic_instance)))))

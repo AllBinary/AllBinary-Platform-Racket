@@ -51,12 +51,15 @@
         (jreturn #f))))))
 (define (PathFinderGraphHackVisitor.jclassValue) PathFinderGraphHackVisitor%)
 
+(JR.registerClass! PathFinderGraphHackVisitor% BasePathFinderGraphVisitor% #f)
+
 (define (PathFinderGraphHackVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
   (BasePathFinderGraphVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
     (let ()
       (let/ec jreturn
         (void))))
 (define (PathFinderGraphHackVisitor.jnew_4 _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (JR.clinitChain BasePathFinderGraphVisitor%)
   (define this (new PathFinderGraphHackVisitor% [jclass "PathFinderGraphHackVisitor"]))
   (PathFinderGraphHackVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
   this)

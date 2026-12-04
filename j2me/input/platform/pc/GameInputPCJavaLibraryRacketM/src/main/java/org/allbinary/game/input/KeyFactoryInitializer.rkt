@@ -33,11 +33,14 @@
         (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_initWithRange_2 #x2D0 6))))))
 (define (KeyFactoryInitializer.jclassValue) KeyFactoryInitializer%)
 
+(JR.registerClass! KeyFactoryInitializer% Init% #f)
+
 (define (KeyFactoryInitializer.jinit_0 this)
   (Init.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (KeyFactoryInitializer.jnew_0)
+  (JR.clinitChain Init%)
   (define this (new KeyFactoryInitializer% [jclass "KeyFactoryInitializer"]))
   (KeyFactoryInitializer.jinit_0 this)
   this)

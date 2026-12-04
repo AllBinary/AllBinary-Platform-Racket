@@ -58,12 +58,15 @@
         (jreturn (or (and (> _value 64) (< _value 91)) (and (> _value 96) (< _value 123)))))))))
 (define (TextItemUserIdentifierVisitor.jclassValue) TextItemUserIdentifierVisitor%)
 
+(JR.registerClass! TextItemUserIdentifierVisitor% Visitor% #f)
+
 (define (TextItemUserIdentifierVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (TextItemUserIdentifierVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new TextItemUserIdentifierVisitor% [jclass "TextItemUserIdentifierVisitor"]))
   (TextItemUserIdentifierVisitor.jinit_0 this)
   this)

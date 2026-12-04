@@ -56,6 +56,8 @@
         (jreturn (send this jm_getInstance_1 0)))))))
 (define (SpriteIndexedAnimationFactory.jclassValue) SpriteIndexedAnimationFactory%)
 
+(JR.registerClass! SpriteIndexedAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (SpriteIndexedAnimationFactory.jinit_8 this _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
@@ -65,16 +67,19 @@
         (void)
         (set-field! f_basicColorArray this _basicColorArray))))
 (define (SpriteIndexedAnimationFactory.jnew_8 _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new SpriteIndexedAnimationFactory% [jclass "SpriteIndexedAnimationFactory"]))
   (SpriteIndexedAnimationFactory.jinit_8 this _image _basicColorArray _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (SpriteIndexedAnimationFactory.jm_createCWHDXY_7 _image _basicColorArray _width _height _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (SpriteIndexedAnimationFactory.jnew_8 _image _basicColorArray (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height _dx _dy _animationBehaviorFactory)))))
 
 (define (SpriteIndexedAnimationFactory.jm_createCWH_5 _image _basicColorArray _width _height _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteIndexedAnimationFactory JR.null])
       (let/ec jreturn
         (set! _spriteIndexedAnimationFactory (SpriteIndexedAnimationFactory.jnew_8 _image _basicColorArray (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory))
@@ -82,6 +87,7 @@
         (jreturn _spriteIndexedAnimationFactory))))
 
 (define (SpriteIndexedAnimationFactory.jm_createWH_4 _image _width _height _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (SpriteIndexedAnimationFactory.jnew_8 _image (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)))))

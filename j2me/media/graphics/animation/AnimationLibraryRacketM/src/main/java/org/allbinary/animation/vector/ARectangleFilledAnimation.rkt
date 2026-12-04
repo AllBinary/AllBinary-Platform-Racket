@@ -23,6 +23,8 @@
         (super jm_paintXY_3 _graphics (get-field f_x this) (get-field f_y this)))))))
 (define (ARectangleFilledAnimation.jclassValue) ARectangleFilledAnimation%)
 
+(JR.registerClass! ARectangleFilledAnimation% RectangleFilledAnimation% #f)
+
 (define (ARectangleFilledAnimation.jinit_0 this)
   (RectangleFilledAnimation.jinit_3 this 0 0 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
@@ -31,6 +33,7 @@
       (let/ec jreturn
         (void))))
 (define (ARectangleFilledAnimation.jnew_0)
+  (JR.clinitChain RectangleFilledAnimation%)
   (define this (new ARectangleFilledAnimation% [jclass "ARectangleFilledAnimation"]))
   (ARectangleFilledAnimation.jinit_0 this)
   this)

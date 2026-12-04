@@ -55,6 +55,8 @@
         (set-field! f_allbinaryLayer this _allbinaryLayer))))))
 (define (ViewPosition.jclassValue) ViewPosition%)
 
+(JR.registerClass! ViewPosition% ViewPositionBase% #f)
+
 (define (ViewPosition.jinit_3 this _x _y _z)
   (ViewPositionBase.jinit_3 this _x _y _z)
     (set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
@@ -62,11 +64,13 @@
       (let/ec jreturn
         (void))))
 (define (ViewPosition.jnew_3 _x _y _z)
+  (JR.clinitChain ViewPositionBase%)
   (define this (new ViewPosition% [jclass "ViewPosition"]))
   (ViewPosition.jinit_3 this _x _y _z)
   this)
 
 (define (ViewPosition.jm_getInstanceD_0)
+  (JR.clinitChain ViewPositionBase%)
     (let ()
       (let/ec jreturn
         (jreturn (ViewPosition.jnew_3 0 0 0)))))

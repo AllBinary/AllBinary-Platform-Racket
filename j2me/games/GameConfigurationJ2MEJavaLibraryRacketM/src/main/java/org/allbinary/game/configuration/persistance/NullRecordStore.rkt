@@ -24,16 +24,21 @@
     (super-new)))
 (define (NullRecordStore.jclassValue) NullRecordStore%)
 
+(JR.registerClass! NullRecordStore% RecordStore% #f)
+
 (define NullRecordStore.jcell_NULL_RECORD_STORE 'jnone)
 (define (NullRecordStore.jstatic_NULL_RECORD_STORE)
+  (JR.clinitChain RecordStore%)
   (when (eq? NullRecordStore.jcell_NULL_RECORD_STORE 'jnone) (set! NullRecordStore.jcell_NULL_RECORD_STORE (NullRecordStore.jnew_0)))
   NullRecordStore.jcell_NULL_RECORD_STORE)
-(define (NullRecordStore.jsetstatic_NULL_RECORD_STORE value) (set! NullRecordStore.jcell_NULL_RECORD_STORE value))
+(define (NullRecordStore.jsetstatic_NULL_RECORD_STORE value)
+  (JR.clinitChain RecordStore%) (set! NullRecordStore.jcell_NULL_RECORD_STORE value))
 
 (define (NullRecordStore.jinit_0 this)
   (RecordStore.jinit_0 this)
   (void))
 (define (NullRecordStore.jnew_0)
+  (JR.clinitChain RecordStore%)
   (define this (new NullRecordStore% [jclass "NullRecordStore"]))
   (NullRecordStore.jinit_0 this)
   this)

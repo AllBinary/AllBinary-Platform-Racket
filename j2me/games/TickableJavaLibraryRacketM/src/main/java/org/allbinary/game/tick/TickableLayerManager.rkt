@@ -26,12 +26,15 @@
     (super-new)))
 (define (TickableLayerManager.jclassValue) TickableLayerManager%)
 
+(JR.registerClass! TickableLayerManager% LayerManager% #f)
+
 (define (TickableLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (TickableLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new TickableLayerManager% [jclass "TickableLayerManager"]))
   (TickableLayerManager.jinit_0 this)
   this)

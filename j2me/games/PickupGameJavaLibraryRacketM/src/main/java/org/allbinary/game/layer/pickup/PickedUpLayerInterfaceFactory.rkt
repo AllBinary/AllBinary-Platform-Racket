@@ -40,6 +40,8 @@
         (jreturn (get-field f_pickedUpLayerType this)))))))
 (define (PickedUpLayerInterfaceFactory.jclassValue) PickedUpLayerInterfaceFactory%)
 
+(JR.registerClass! PickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactoryBase% #f)
+
 (define (PickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
   (PickedUpLayerInterfaceFactoryBase.jinit_0 this)
     
@@ -51,6 +53,7 @@
         (set-field! f_animationInterface this _animationInterface)
         (set-field! f_iconLayer this _iconLayer))))
 (define (PickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
+  (JR.clinitChain PickedUpLayerInterfaceFactoryBase%)
   (define this (new PickedUpLayerInterfaceFactory% [jclass "PickedUpLayerInterfaceFactory"]))
   (PickedUpLayerInterfaceFactory.jinit_3 this _pickeUpLayerType _iconLayer _animationInterface)
   this)

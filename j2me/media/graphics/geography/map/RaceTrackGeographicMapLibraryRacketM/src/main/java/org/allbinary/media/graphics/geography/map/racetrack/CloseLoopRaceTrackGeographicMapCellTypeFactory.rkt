@@ -26,11 +26,15 @@
     (super-new)))
 (define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jclassValue) CloseLoopRaceTrackGeographicMapCellTypeFactory%)
 
+(JR.registerClass! CloseLoopRaceTrackGeographicMapCellTypeFactory% RaceTrackGeographicMapCellTypeFactory% #f)
+
 (define CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone)
 (define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (when (eq? CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone) (set! CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC (CloseLoopRaceTrackGeographicMapCellTypeFactory.jnew_0)))
   CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC)
-(define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value) (set! CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
+(define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%) (set! CloseLoopRaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
 
 (define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
@@ -40,11 +44,13 @@
         (set-field! f_EASY_CELL_TYPE this (get-field f_EMPTY_CELL_TYPE this))
         (set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_START_LINE_ROAD_CELL_TYPE this)))))
 (define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jnew_0)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (define this (new CloseLoopRaceTrackGeographicMapCellTypeFactory% [jclass "CloseLoopRaceTrackGeographicMapCellTypeFactory"]))
   (CloseLoopRaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   this)
 
 (define (CloseLoopRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (CloseLoopRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)))))

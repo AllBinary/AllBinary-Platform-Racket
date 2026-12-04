@@ -31,12 +31,15 @@
         (super jm_init_2 _rectangle (get-field f_TEMP_HORIZONTAL_FORM (FormTypeFactory.jm_getInstance_0))))))))
 (define (PreGameScrollSelectionForm.jclassValue) PreGameScrollSelectionForm%)
 
+(JR.registerClass! PreGameScrollSelectionForm% ScrollCurrentSelectionForm% #f)
+
 (define (PreGameScrollSelectionForm.jinit_5 this _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
-  (JR.superInit this 'jsuper_8 _title _items _formPaintableFactory 0 3 #f _backgroundBasicColor _foregroundBasicColor)
+  (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory 0 3 #f _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
         (void))))
 (define (PreGameScrollSelectionForm.jnew_5 _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ScrollCurrentSelectionForm%)
   (define this (new PreGameScrollSelectionForm% [jclass "PreGameScrollSelectionForm"]))
   (PreGameScrollSelectionForm.jinit_5 this _title _items _formPaintableFactory _backgroundBasicColor _foregroundBasicColor)
   this)

@@ -29,12 +29,15 @@
         (JR.className (get-field f_specialGameInputInterface this)))))))
 (define (SpecialRightGameInputInterfaceProcessor.jclassValue) SpecialRightGameInputInterfaceProcessor%)
 
+(JR.registerClass! SpecialRightGameInputInterfaceProcessor% SpecialGameInputInterfaceProcessor% #f)
+
 (define (SpecialRightGameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   (SpecialGameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SpecialRightGameInputInterfaceProcessor.jnew_1 _collidableDestroyableDamageableLayer)
+  (JR.clinitChain SpecialGameInputInterfaceProcessor%)
   (define this (new SpecialRightGameInputInterfaceProcessor% [jclass "SpecialRightGameInputInterfaceProcessor"]))
   (SpecialRightGameInputInterfaceProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   this)

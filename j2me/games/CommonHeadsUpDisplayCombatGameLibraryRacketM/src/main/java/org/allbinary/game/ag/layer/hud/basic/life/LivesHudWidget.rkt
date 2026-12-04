@@ -68,6 +68,8 @@
         (jreturn (get-field f_lifeInterface this)))))))
 (define (LivesHudWidget.jclassValue) LivesHudWidget%)
 
+(JR.registerClass! LivesHudWidget% BasicHud% #f)
+
 (define (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
   (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
@@ -83,6 +85,7 @@
         (set-field! f_updateMaxWidth this (JR.i32 (* (send (get-field f_lifeInterface this) jm_getMaxlives_0) 16)))
         (set-field! f_updateMaxHeight this 16))))
 (define (LivesHudWidget.jnew_4 _animationInterface _lifeInterface _location _direction)
+  (JR.clinitChain BasicHud%)
   (define this (new LivesHudWidget% [jclass "LivesHudWidget"]))
   (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
   this)

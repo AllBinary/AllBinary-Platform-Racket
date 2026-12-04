@@ -30,6 +30,8 @@
         (send (get-field f_multipleScrollSelectionForm this) jm_fillRect_1 _graphics))))))
 (define (MultipleScrollSelectionFormRectPaintable.jclassValue) MultipleScrollSelectionFormRectPaintable%)
 
+(JR.registerClass! MultipleScrollSelectionFormRectPaintable% Paintable% #f)
+
 (define (MultipleScrollSelectionFormRectPaintable.jinit_1 this _multipleScrollSelectionForm)
   (Paintable.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
 (define (MultipleScrollSelectionFormRectPaintable.jnew_1 _multipleScrollSelectionForm)
+  (JR.clinitChain Paintable%)
   (define this (new MultipleScrollSelectionFormRectPaintable% [jclass "MultipleScrollSelectionFormRectPaintable"]))
   (MultipleScrollSelectionFormRectPaintable.jinit_1 this _multipleScrollSelectionForm)
   this)

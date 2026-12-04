@@ -85,7 +85,10 @@
                             (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))))))
 (define (PathAnimation.jclassValue) PathAnimation%)
 
+(JR.registerClass! PathAnimation% Animation% #f)
+
 (define (PathAnimation.jinit_2 this _pathFindingLayer _linePathAnimation)
+  (Animation.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -98,6 +101,7 @@
         (set-field! f_pathFindingLayer this _pathFindingLayer)
         (set-field! f_linePathAnimation this _linePathAnimation))))
 (define (PathAnimation.jnew_2 _pathFindingLayer _linePathAnimation)
+  (JR.clinitChain Animation%)
   (define this (new PathAnimation% [jclass "PathAnimation"]))
   (PathAnimation.jinit_2 this _pathFindingLayer _linePathAnimation)
   this)

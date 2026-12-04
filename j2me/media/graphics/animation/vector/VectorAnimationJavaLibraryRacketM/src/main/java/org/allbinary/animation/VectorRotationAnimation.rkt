@@ -49,6 +49,8 @@
         (send this jm_adjustFrame_1 (send _newAngle jm_getValue_0)))))))
 (define (VectorRotationAnimation.jclassValue) VectorRotationAnimation%)
 
+(JR.registerClass! VectorRotationAnimation% VectorBaseRotationAnimation% #f)
+
 (define (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   (VectorBaseRotationAnimation.jinit_4 this (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.length _currentPoints)))) _currentPoints _basicColor _animationBehavior)
     (let ()
@@ -56,6 +58,7 @@
         (void)
         (JR.className (get-field f_angleInfo this)))))
 (define (VectorRotationAnimation.jnew_3 _currentPoints _basicColor _animationBehavior)
+  (JR.clinitChain VectorBaseRotationAnimation%)
   (define this (new VectorRotationAnimation% [jclass "VectorRotationAnimation"]))
   (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   this)

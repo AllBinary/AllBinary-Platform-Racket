@@ -152,8 +152,8 @@
                 (set-field! f_scaleY _openGLESImageProperties (* (get-field f_scaleY _openGLESImageProperties) 0.75))
                 (when (not (= (remainder (send _originalImage jm_getHeight_0) 2) 0))
                     (begin
-                    (set-field! f_scaleX2 _openGLESImageProperties (JR.i32 (+ (get-field f_scaleX2 _openGLESImageProperties) (/ 1.0 (JR.toDouble _openGLWidth)))))
-                    (set-field! f_scaleY2 _openGLESImageProperties (JR.i32 (+ (get-field f_scaleY2 _openGLESImageProperties) (/ 1.0 (JR.toDouble _openGLHeight)))))))
+                    (set-field! f_scaleX2 _openGLESImageProperties (+ (get-field f_scaleX2 _openGLESImageProperties) (/ 1.0 (JR.toDouble _openGLWidth))))
+                    (set-field! f_scaleY2 _openGLESImageProperties (+ (get-field f_scaleY2 _openGLESImageProperties) (/ 1.0 (JR.toDouble _openGLHeight))))))
                 (set! _image (SwtOpenGLESImageBridge.jm_asImage_1 _openGLESImage)))
                 (begin
                 (set! _image _originalImage)
@@ -167,8 +167,8 @@
                     (begin
                     (set-field! f_openGLESImageTranslate _openGLESImage (OpenGLESDeviceImageTranslate.jnew_0))
                     (set! _openGLESDeviceImageTranslate (get-field f_openGLESImageTranslate _openGLESImage))
-                    (set-field! f_translateX _openGLESDeviceImageTranslate (JR.idiv (/ (send _displayInfoSingleton jm_getLastWidth_0) 1.4) (get-field f_scaleX _openGLESImageProperties)))
-                    (set-field! f_translateY _openGLESDeviceImageTranslate (JR.idiv (JR.idiv (send _displayInfoSingleton jm_getLastHeight_0) 4) (get-field f_scaleY _openGLESImageProperties)))
+                    (set-field! f_translateX _openGLESDeviceImageTranslate (/ (/ (JR.toDouble (send _displayInfoSingleton jm_getLastWidth_0)) 1.4) (get-field f_scaleX _openGLESImageProperties)))
+                    (set-field! f_translateY _openGLESDeviceImageTranslate (/ (JR.toDouble (JR.idiv (send _displayInfoSingleton jm_getLastHeight_0) 4)) (get-field f_scaleY _openGLESImageProperties)))
                     (set-field! f_scaleX _openGLESImageProperties (* (get-field f_scaleX _openGLESImageProperties) 0.25))
                     (set-field! f_scaleY _openGLESImageProperties (* (get-field f_scaleY _openGLESImageProperties) 0.25)))
                     (begin
@@ -178,7 +178,7 @@
                         (begin
                         (set-field! f_openGLESImageTranslate _openGLESImage (OpenGLESDeviceImageTranslate.jnew_0))
                         (set! _openGLESDeviceImageTranslate (get-field f_openGLESImageTranslate _openGLESImage))
-                        (set-field! f_translateX _openGLESDeviceImageTranslate (JR.idiv (JR.idiv (JR.i32 (- (send _displayInfoSingleton jm_getLastWidth_0))) 40) (get-field f_scaleX _openGLESImageProperties)))))
+                        (set-field! f_translateX _openGLESDeviceImageTranslate (/ (JR.toDouble (JR.idiv (JR.i32 (- (send _displayInfoSingleton jm_getLastWidth_0))) 40)) (get-field f_scaleX _openGLESImageProperties)))))
                     (if (JR.className (send _image jm_getName_0))
                         (begin
                         (void))

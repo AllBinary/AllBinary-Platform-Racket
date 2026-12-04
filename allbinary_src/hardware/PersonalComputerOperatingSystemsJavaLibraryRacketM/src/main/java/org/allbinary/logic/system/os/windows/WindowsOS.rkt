@@ -29,12 +29,15 @@
         (jreturn #t))))))
 (define (WindowsOS.jclassValue) WindowsOS%)
 
+(JR.registerClass! WindowsOS% GenericOperatingSystem% #f)
+
 (define (WindowsOS.jinit_0 this)
   (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn
         (set-field! f_scalable this #t))))
 (define (WindowsOS.jnew_0)
+  (JR.clinitChain GenericOperatingSystem%)
   (define this (new WindowsOS% [jclass "WindowsOS"]))
   (WindowsOS.jinit_0 this)
   this)

@@ -61,11 +61,15 @@
         (send _completeMotionGestureInputEventListenerInterface jm_onCompleteMotionGestureInputEvent_1 _eventObject))))))
 (define (CompleteMotionGestureInputEventHandler.jclassValue) CompleteMotionGestureInputEventHandler%)
 
+(JR.registerClass! CompleteMotionGestureInputEventHandler% BasicEventHandler% #f)
+
 (define CompleteMotionGestureInputEventHandler.jcell_SINGLETON 'jnone)
 (define (CompleteMotionGestureInputEventHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? CompleteMotionGestureInputEventHandler.jcell_SINGLETON 'jnone) (set! CompleteMotionGestureInputEventHandler.jcell_SINGLETON (CompleteMotionGestureInputEventHandler.jnew_0)))
   CompleteMotionGestureInputEventHandler.jcell_SINGLETON)
-(define (CompleteMotionGestureInputEventHandler.jsetstatic_SINGLETON value) (set! CompleteMotionGestureInputEventHandler.jcell_SINGLETON value))
+(define (CompleteMotionGestureInputEventHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! CompleteMotionGestureInputEventHandler.jcell_SINGLETON value))
 
 (define (CompleteMotionGestureInputEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -73,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (CompleteMotionGestureInputEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new CompleteMotionGestureInputEventHandler% [jclass "CompleteMotionGestureInputEventHandler"]))
   (CompleteMotionGestureInputEventHandler.jinit_0 this)
   this)
 
 (define (CompleteMotionGestureInputEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (CompleteMotionGestureInputEventHandler.jstatic_SINGLETON)))))

@@ -33,12 +33,15 @@
         (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (get-field f_BLACK this)))))))
 (define (SWTBlackPaintable.jclassValue) SWTBlackPaintable%)
 
+(JR.registerClass! SWTBlackPaintable% Paintable% #f)
+
 (define (SWTBlackPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     (set-field! f_BLACK this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
   (void))
 (define (SWTBlackPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new SWTBlackPaintable% [jclass "SWTBlackPaintable"]))
   (SWTBlackPaintable.jinit_0 this)
   this)

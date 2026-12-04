@@ -30,10 +30,13 @@
         (jreturn (send (MotionLaptopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (MotionLaptopGameInputMapping.jclassValue) MotionLaptopGameInputMapping%)
 
+(JR.registerClass! MotionLaptopGameInputMapping% PCGameInputMapping% #f)
+
 (define (MotionLaptopGameInputMapping.jinit_0 this)
   (PCGameInputMapping.jinit_0 this)
   (void))
 (define (MotionLaptopGameInputMapping.jnew_0)
+  (JR.clinitChain PCGameInputMapping%)
   (define this (new MotionLaptopGameInputMapping% [jclass "MotionLaptopGameInputMapping"]))
   (MotionLaptopGameInputMapping.jinit_0 this)
   this)

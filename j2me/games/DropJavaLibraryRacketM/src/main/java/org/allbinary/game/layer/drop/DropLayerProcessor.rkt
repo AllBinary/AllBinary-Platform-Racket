@@ -42,22 +42,28 @@
         (send _list jm_clear_0))))))
 (define (DropLayerProcessor.jclassValue) DropLayerProcessor%)
 
+(JR.registerClass! DropLayerProcessor% BasicLayerProcessor% #f)
+
 (define DropLayerProcessor.jcell_LAYER_PROCESSOR 'jnone)
 (define (DropLayerProcessor.jstatic_LAYER_PROCESSOR)
+  (JR.clinitChain BasicLayerProcessor%)
   (when (eq? DropLayerProcessor.jcell_LAYER_PROCESSOR 'jnone) (set! DropLayerProcessor.jcell_LAYER_PROCESSOR (DropLayerProcessor.jnew_0)))
   DropLayerProcessor.jcell_LAYER_PROCESSOR)
-(define (DropLayerProcessor.jsetstatic_LAYER_PROCESSOR value) (set! DropLayerProcessor.jcell_LAYER_PROCESSOR value))
+(define (DropLayerProcessor.jsetstatic_LAYER_PROCESSOR value)
+  (JR.clinitChain BasicLayerProcessor%) (set! DropLayerProcessor.jcell_LAYER_PROCESSOR value))
 
 (define (DropLayerProcessor.jinit_0 this)
   (BasicLayerProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (DropLayerProcessor.jnew_0)
+  (JR.clinitChain BasicLayerProcessor%)
   (define this (new DropLayerProcessor% [jclass "DropLayerProcessor"]))
   (DropLayerProcessor.jinit_0 this)
   this)
 
 (define (DropLayerProcessor.jm_getInstance_0)
+  (JR.clinitChain BasicLayerProcessor%)
     (let ()
       (let/ec jreturn
         (jreturn (DropLayerProcessor.jstatic_LAYER_PROCESSOR)))))

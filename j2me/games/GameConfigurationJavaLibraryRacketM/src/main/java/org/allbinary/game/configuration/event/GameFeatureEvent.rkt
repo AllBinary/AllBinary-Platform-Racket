@@ -34,6 +34,8 @@
         (jreturn (send this jm_getSource_0)))))))
 (define (GameFeatureEvent.jclassValue) GameFeatureEvent%)
 
+(JR.registerClass! GameFeatureEvent% AllBinaryEventObject% #f)
+
 (define (GameFeatureEvent.jinit_2 this _anyType _whatChanged)
   (AllBinaryEventObject.jinit_1 this _anyType)
     
@@ -42,6 +44,7 @@
         (void)
         (set-field! f_whatChanged this _whatChanged))))
 (define (GameFeatureEvent.jnew_2 _anyType _whatChanged)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new GameFeatureEvent% [jclass "GameFeatureEvent"]))
   (GameFeatureEvent.jinit_2 this _anyType _whatChanged)
   this)

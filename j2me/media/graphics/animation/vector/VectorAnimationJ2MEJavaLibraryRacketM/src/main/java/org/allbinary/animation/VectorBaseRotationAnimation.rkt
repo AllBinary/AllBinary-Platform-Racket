@@ -103,6 +103,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (VectorBaseRotationAnimation.jclassValue) VectorBaseRotationAnimation%)
 
+(JR.registerClass! VectorBaseRotationAnimation% RotationAnimation% #f)
+
 (define (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
@@ -112,6 +114,7 @@
         (send this jm_setPoints_1 _currentPoints)
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (VectorBaseRotationAnimation.jnew_4 _angleInfo _currentPoints _basicColor _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new VectorBaseRotationAnimation% [jclass "VectorBaseRotationAnimation"]))
   (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
   this)

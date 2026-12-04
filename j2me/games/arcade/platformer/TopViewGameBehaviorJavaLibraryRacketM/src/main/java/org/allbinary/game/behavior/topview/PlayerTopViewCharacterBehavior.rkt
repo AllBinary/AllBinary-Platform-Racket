@@ -47,11 +47,14 @@
         (jreturn (and (or (< (JR.i32 (+ (send _terrainTiledLayer jm_getXP_0) (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))) (send _terrainTiledLayer jm_getWidth_0)) (< _x 0)) (or (> (send _terrainTiledLayer jm_getXP_0) 0) (> _x 0)))))))))
 (define (PlayerTopViewCharacterBehavior.jclassValue) PlayerTopViewCharacterBehavior%)
 
+(JR.registerClass! PlayerTopViewCharacterBehavior% TopViewCharacterBehavior% #f)
+
 (define (PlayerTopViewCharacterBehavior.jinit_0 this)
   (TopViewCharacterBehavior.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (PlayerTopViewCharacterBehavior.jnew_0)
+  (JR.clinitChain TopViewCharacterBehavior%)
   (define this (new PlayerTopViewCharacterBehavior% [jclass "PlayerTopViewCharacterBehavior"]))
   (PlayerTopViewCharacterBehavior.jinit_0 this)
   this)

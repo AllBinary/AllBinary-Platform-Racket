@@ -46,7 +46,10 @@
         (jreturn (get-field f_preGameScrollSelectionForm this)))))))
 (define (PreGameSelectorPaintable.jclassValue) PreGameSelectorPaintable%)
 
+(JR.registerClass! PreGameSelectorPaintable% InitUpdatePaintable% #f)
+
 (define (PreGameSelectorPaintable.jinit_2 this _title _preGameScrollSelectionForm)
+  (InitUpdatePaintable.jinit_0 this)
     
     
     
@@ -57,6 +60,7 @@
         (set-field! f_canvasDrawLineString this (CanvasDrawLineString.jnew_2 (send _displayInfo jm_getLastHalfWidth_0) 0))
         (set-field! f_preGameScrollSelectionForm this _preGameScrollSelectionForm))))
 (define (PreGameSelectorPaintable.jnew_2 _title _preGameScrollSelectionForm)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new PreGameSelectorPaintable% [jclass "PreGameSelectorPaintable"]))
   (PreGameSelectorPaintable.jinit_2 this _title _preGameScrollSelectionForm)
   this)

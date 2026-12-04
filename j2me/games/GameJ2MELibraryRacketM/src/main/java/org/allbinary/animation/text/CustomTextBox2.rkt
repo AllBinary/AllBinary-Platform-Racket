@@ -25,6 +25,8 @@
     (super-new)))
 (define (CustomTextBox2.jclassValue) CustomTextBox2%)
 
+(JR.registerClass! CustomTextBox2% CustomTextBox% #f)
+
 (define (CustomTextBox2.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
     (let ()
@@ -32,6 +34,7 @@
         (void)
         (JR.className (send this jm_getTextFieldItem_0)))))
 (define (CustomTextBox2.jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain CustomTextBox%)
   (define this (new CustomTextBox2% [jclass "CustomTextBox2"]))
   (CustomTextBox2.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   this)

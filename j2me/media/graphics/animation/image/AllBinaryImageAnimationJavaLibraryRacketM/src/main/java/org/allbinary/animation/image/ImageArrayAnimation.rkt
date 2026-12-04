@@ -82,6 +82,8 @@
         (send _graphics jm_drawImage_4 (vector-ref (get-field f_imageArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) _x _y (get-field f_anchor this)))))))
 (define (ImageArrayAnimation.jclassValue) ImageArrayAnimation%)
 
+(JR.registerClass! ImageArrayAnimation% IndexedAnimation% #f)
+
 (define (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
@@ -93,6 +95,7 @@
         (void)
         (send this jm_setImageArray_1 _imageArray))))
 (define (ImageArrayAnimation.jnew_2 _imageArray _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new ImageArrayAnimation% [jclass "ImageArrayAnimation"]))
   (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
   this)

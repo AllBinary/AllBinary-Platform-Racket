@@ -61,11 +61,15 @@
         (send _pressGameKeyEventListenerInterface jm_onPressGameKeyEvent_1 _eventObject))))))
 (define (PressGameKeyEventHandler.jclassValue) PressGameKeyEventHandler%)
 
+(JR.registerClass! PressGameKeyEventHandler% BasicEventHandler% #f)
+
 (define PressGameKeyEventHandler.jcell_instance 'jnone)
 (define (PressGameKeyEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? PressGameKeyEventHandler.jcell_instance 'jnone) (set! PressGameKeyEventHandler.jcell_instance (PressGameKeyEventHandler.jnew_0)))
   PressGameKeyEventHandler.jcell_instance)
-(define (PressGameKeyEventHandler.jsetstatic_instance value) (set! PressGameKeyEventHandler.jcell_instance value))
+(define (PressGameKeyEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! PressGameKeyEventHandler.jcell_instance value))
 
 (define (PressGameKeyEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -73,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (PressGameKeyEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new PressGameKeyEventHandler% [jclass "PressGameKeyEventHandler"]))
   (PressGameKeyEventHandler.jinit_0 this)
   this)
 
 (define (PressGameKeyEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (PressGameKeyEventHandler.jstatic_instance)))))

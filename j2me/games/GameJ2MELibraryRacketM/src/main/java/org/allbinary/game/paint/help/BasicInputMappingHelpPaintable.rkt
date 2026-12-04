@@ -83,6 +83,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicInputMappingHelpPaintable.jclassValue) BasicInputMappingHelpPaintable%)
 
+(JR.registerClass! BasicInputMappingHelpPaintable% HelpPaintable% #f)
+
 (define (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
   (HelpPaintable.jinit_3 this "Help Screen" (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) _basicColor)
     
@@ -93,6 +95,7 @@
         (set-field! f_gameInputMappingArray this _gameInputMappingArray)
         (send this jm_update_2 (get-field f_NONE this) (get-field f_NONE this)))))
 (define (BasicInputMappingHelpPaintable.jnew_2 _gameInputMappingArray _basicColor)
+  (JR.clinitChain HelpPaintable%)
   (define this (new BasicInputMappingHelpPaintable% [jclass "BasicInputMappingHelpPaintable"]))
   (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
   this)

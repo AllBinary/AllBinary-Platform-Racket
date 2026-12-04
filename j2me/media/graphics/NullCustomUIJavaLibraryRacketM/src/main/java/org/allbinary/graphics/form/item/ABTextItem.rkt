@@ -42,12 +42,15 @@
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ABTextItem.jclassValue) ABTextItem%)
 
+(JR.registerClass! ABTextItem% CustomCustomItem% #f)
+
 (define (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ABTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain CustomCustomItem%)
   (define this (new ABTextItem% [jclass "ABTextItem"]))
   (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)

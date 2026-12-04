@@ -59,6 +59,8 @@
         (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (send this jm_getStartX_0) (send this jm_getStartY_0) (get-field f_currentWidth this) (send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) _x _y (get-field f_anchor this)))))))
 (define (LeftToRightImageAnimation.jclassValue) LeftToRightImageAnimation%)
 
+(JR.registerClass! LeftToRightImageAnimation% ImageSegmentAnimation% #f)
+
 (define (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
@@ -71,6 +73,7 @@
             (begin
             (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))))
 (define (LeftToRightImageAnimation.jnew_3 _image _sequenceArray _animationBehavior)
+  (JR.clinitChain ImageSegmentAnimation%)
   (define this (new LeftToRightImageAnimation% [jclass "LeftToRightImageAnimation"]))
   (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   this)

@@ -31,11 +31,14 @@
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this))))))))
 (define (KeyFactoryInitializer.jclassValue) KeyFactoryInitializer%)
 
+(JR.registerClass! KeyFactoryInitializer% Init% #f)
+
 (define (KeyFactoryInitializer.jinit_0 this)
   (Init.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (KeyFactoryInitializer.jnew_0)
+  (JR.clinitChain Init%)
   (define this (new KeyFactoryInitializer% [jclass "KeyFactoryInitializer"]))
   (KeyFactoryInitializer.jinit_0 this)
   this)

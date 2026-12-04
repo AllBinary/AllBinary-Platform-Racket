@@ -38,22 +38,28 @@
             (jreturn _list)))))))
 (define (BasicTouchButtonsBuilder.jclassValue) BasicTouchButtonsBuilder%)
 
+(JR.registerClass! BasicTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define BasicTouchButtonsBuilder.jcell_SINGLETON 'jnone)
 (define (BasicTouchButtonsBuilder.jstatic_SINGLETON)
+  (JR.clinitChain BaseTouchInput%)
   (when (eq? BasicTouchButtonsBuilder.jcell_SINGLETON 'jnone) (set! BasicTouchButtonsBuilder.jcell_SINGLETON (BasicTouchButtonsBuilder.jnew_0)))
   BasicTouchButtonsBuilder.jcell_SINGLETON)
-(define (BasicTouchButtonsBuilder.jsetstatic_SINGLETON value) (set! BasicTouchButtonsBuilder.jcell_SINGLETON value))
+(define (BasicTouchButtonsBuilder.jsetstatic_SINGLETON value)
+  (JR.clinitChain BaseTouchInput%) (set! BasicTouchButtonsBuilder.jcell_SINGLETON value))
 
 (define (BasicTouchButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BasicTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new BasicTouchButtonsBuilder% [jclass "BasicTouchButtonsBuilder"]))
   (BasicTouchButtonsBuilder.jinit_0 this)
   this)
 
 (define (BasicTouchButtonsBuilder.jm_getInstance_0)
+  (JR.clinitChain BaseTouchInput%)
     (let ()
       (let/ec jreturn
         (jreturn (BasicTouchButtonsBuilder.jstatic_SINGLETON)))))

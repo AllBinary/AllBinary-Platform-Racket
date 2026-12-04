@@ -66,6 +66,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasePathFinderGraphVisitor.jclassValue) BasePathFinderGraphVisitor%)
 
+(JR.registerClass! BasePathFinderGraphVisitor% PathFinderGraphVisitorBase% #f)
+
 (define (BasePathFinderGraphVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
   (PathFinderGraphVisitorBase.jinit_0 this)
     
@@ -79,6 +81,7 @@
         (set-field! f_minPathWeight this _minPathWeight)
         (set-field! f_maxPathWeight this _maxPathWeight))))
 (define (BasePathFinderGraphVisitor.jnew_4 _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
+  (JR.clinitChain PathFinderGraphVisitorBase%)
   (define this (new BasePathFinderGraphVisitor% [jclass "BasePathFinderGraphVisitor"]))
   (BasePathFinderGraphVisitor.jinit_4 this _geographicMapInterface _edgeMinimum _minPathWeight _maxPathWeight)
   this)

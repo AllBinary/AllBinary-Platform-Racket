@@ -44,6 +44,8 @@
         (send (get-field f_overlayAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (get-field f_captionDx this))) (get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (get-field f_captionDy this))) (get-field f_dy this))) _z))))))
 (define (CaptionAnimation.jclassValue) CaptionAnimation%)
 
+(JR.registerClass! CaptionAnimation% Animation% #f)
+
 (define (CaptionAnimation.jinit_6 this _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
   (Animation.jinit_0 this)
     
@@ -61,6 +63,7 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy))))
 (define (CaptionAnimation.jnew_6 _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
+  (JR.clinitChain Animation%)
   (define this (new CaptionAnimation% [jclass "CaptionAnimation"]))
   (CaptionAnimation.jinit_6 this _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
   this)

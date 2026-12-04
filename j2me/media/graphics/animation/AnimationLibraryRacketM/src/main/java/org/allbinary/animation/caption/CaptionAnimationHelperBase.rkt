@@ -38,16 +38,21 @@
       (let/ec jreturn (void))))))
 (define (CaptionAnimationHelperBase.jclassValue) CaptionAnimationHelperBase%)
 
+(JR.registerClass! CaptionAnimationHelperBase% Animation% #f)
+
 (define CaptionAnimationHelperBase.jcell_INSTANCE 'jnone)
 (define (CaptionAnimationHelperBase.jstatic_INSTANCE)
+  (JR.clinitChain Animation%)
   (when (eq? CaptionAnimationHelperBase.jcell_INSTANCE 'jnone) (set! CaptionAnimationHelperBase.jcell_INSTANCE (CaptionAnimationHelperBase.jnew_0)))
   CaptionAnimationHelperBase.jcell_INSTANCE)
-(define (CaptionAnimationHelperBase.jsetstatic_INSTANCE value) (set! CaptionAnimationHelperBase.jcell_INSTANCE value))
+(define (CaptionAnimationHelperBase.jsetstatic_INSTANCE value)
+  (JR.clinitChain Animation%) (set! CaptionAnimationHelperBase.jcell_INSTANCE value))
 
 (define (CaptionAnimationHelperBase.jinit_0 this)
   (Animation.jinit_0 this)
   (void))
 (define (CaptionAnimationHelperBase.jnew_0)
+  (JR.clinitChain Animation%)
   (define this (new CaptionAnimationHelperBase% [jclass "CaptionAnimationHelperBase"]))
   (CaptionAnimationHelperBase.jinit_0 this)
   this)

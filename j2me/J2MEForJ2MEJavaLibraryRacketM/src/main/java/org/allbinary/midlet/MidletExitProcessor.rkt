@@ -29,6 +29,8 @@
       (let/ec jreturn (void))))))
 (define (MidletExitProcessor.jclassValue) MidletExitProcessor%)
 
+(JR.registerClass! MidletExitProcessor% Processor% #f)
+
 (define (MidletExitProcessor.jinit_1 this _midlet)
   (Processor.jinit_0 this)
     
@@ -36,6 +38,7 @@
       (let/ec jreturn
         (set-field! f_midlet this _midlet))))
 (define (MidletExitProcessor.jnew_1 _midlet)
+  (JR.clinitChain Processor%)
   (define this (new MidletExitProcessor% [jclass "MidletExitProcessor"]))
   (MidletExitProcessor.jinit_1 this _midlet)
   this)

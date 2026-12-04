@@ -49,12 +49,15 @@
             (send _ownerLayerInterface jm_setPosition_3 _x 0 (send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverXImmediateYStopAI.jclassValue) ScrollOverXImmediateYStopAI%)
 
+(JR.registerClass! ScrollOverXImmediateYStopAI% BasicAI% #f)
+
 (define (ScrollOverXImmediateYStopAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ScrollOverXImmediateYStopAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new ScrollOverXImmediateYStopAI% [jclass "ScrollOverXImmediateYStopAI"]))
   (ScrollOverXImmediateYStopAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

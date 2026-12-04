@@ -38,12 +38,15 @@
             (jreturn (RightToLeftImageAnimation.jnew_2 _scaledImage (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (RightToLeftImageAnimationFactory.jclassValue) RightToLeftImageAnimationFactory%)
 
+(JR.registerClass! RightToLeftImageAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (RightToLeftImageAnimationFactory.jinit_4 this _image _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getWidth_0) (send _image jm_getHeight_0) _dx _dy _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (RightToLeftImageAnimationFactory.jnew_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new RightToLeftImageAnimationFactory% [jclass "RightToLeftImageAnimationFactory"]))
   (RightToLeftImageAnimationFactory.jinit_4 this _image _dx _dy _animationBehaviorFactory)
   this)

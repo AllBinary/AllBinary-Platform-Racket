@@ -182,6 +182,8 @@
         (jreturn (super jm_paintUnselectedItem_5 _graphics _index _item _x _y)))))))
 (define (CommandCurrentSelectionForm.jclassValue) CommandCurrentSelectionForm%)
 
+(JR.registerClass! CommandCurrentSelectionForm% ScrollCurrentSelectionForm% #f)
+
 (define (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (ScrollCurrentSelectionForm.jinit_8 this _title _items (ItemPaintableFactory.jm_getInstance_0) _border (JR.i32 (- 3)) _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_selectedAnimationArray this (JR.newArray JR.null 16))
@@ -192,6 +194,7 @@
         (send this jm_initAnimations_0)
         (send this jm_addAll_1 _items))))
 (define (CommandCurrentSelectionForm.jnew_6 _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ScrollCurrentSelectionForm%)
   (define this (new CommandCurrentSelectionForm% [jclass "CommandCurrentSelectionForm"]))
   (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   this)

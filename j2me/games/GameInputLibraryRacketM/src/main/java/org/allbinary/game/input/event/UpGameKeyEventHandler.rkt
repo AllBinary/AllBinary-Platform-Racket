@@ -66,17 +66,23 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (UpGameKeyEventHandler.jclassValue) UpGameKeyEventHandler%)
 
+(JR.registerClass! UpGameKeyEventHandler% UpGameKeyEventHandlerBase% #f)
+
 (define UpGameKeyEventHandler.jcell_instance 'jnone)
 (define (UpGameKeyEventHandler.jstatic_instance)
+  (JR.clinitChain UpGameKeyEventHandlerBase%)
   (when (eq? UpGameKeyEventHandler.jcell_instance 'jnone) (set! UpGameKeyEventHandler.jcell_instance (UpGameKeyEventHandler.jnew_0)))
   UpGameKeyEventHandler.jcell_instance)
-(define (UpGameKeyEventHandler.jsetstatic_instance value) (set! UpGameKeyEventHandler.jcell_instance value))
+(define (UpGameKeyEventHandler.jsetstatic_instance value)
+  (JR.clinitChain UpGameKeyEventHandlerBase%) (set! UpGameKeyEventHandler.jcell_instance value))
 
 (define UpGameKeyEventHandler.jcell_instanceArray 'jnone)
 (define (UpGameKeyEventHandler.jstatic_instanceArray)
+  (JR.clinitChain UpGameKeyEventHandlerBase%)
   (when (eq? UpGameKeyEventHandler.jcell_instanceArray 'jnone) (set! UpGameKeyEventHandler.jcell_instanceArray (vector (UpGameKeyEventHandlerBase.jnew_0) (UpGameKeyEventHandlerBase.jnew_0) (UpGameKeyEventHandlerBase.jnew_0) (UpGameKeyEventHandlerBase.jnew_0) (UpGameKeyEventHandlerBase.jnew_0) (UpGameKeyEventHandlerBase.jnew_0))))
   UpGameKeyEventHandler.jcell_instanceArray)
-(define (UpGameKeyEventHandler.jsetstatic_instanceArray value) (set! UpGameKeyEventHandler.jcell_instanceArray value))
+(define (UpGameKeyEventHandler.jsetstatic_instanceArray value)
+  (JR.clinitChain UpGameKeyEventHandlerBase%) (set! UpGameKeyEventHandler.jcell_instanceArray value))
 
 (define (UpGameKeyEventHandler.jinit_0 this)
   (UpGameKeyEventHandlerBase.jinit_0 this)
@@ -84,11 +90,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (UpGameKeyEventHandler.jnew_0)
+  (JR.clinitChain UpGameKeyEventHandlerBase%)
   (define this (new UpGameKeyEventHandler% [jclass "UpGameKeyEventHandler"]))
   (UpGameKeyEventHandler.jinit_0 this)
   this)
 
 (define (UpGameKeyEventHandler.jm_getInstance_0)
+  (JR.clinitChain UpGameKeyEventHandlerBase%)
     (let ()
       (let/ec jreturn
         (jreturn (UpGameKeyEventHandler.jstatic_instance)))))

@@ -82,8 +82,10 @@
         (super jm_paintDXY_9 _graphics (get-field f_string this) 0 (get-field f_totalDigits this) (get-field f_KILOMETERS_PER_HOUR_STR this) 0 (get-field f_totalChars this) (get-field f_offset2 this) (get-field f_offset this)))))))
 (define (VelocityWidget.jclassValue) VelocityWidget%)
 
+(JR.registerClass! VelocityWidget% BasicHud% #f)
+
 (define (VelocityWidget.jinit_4 this _powerOfTenVelocity _location _direction _basicColor)
-  (JR.superInit this 'jsuper_4 _location _direction 2 _basicColor)
+  (BasicHud.jinit_4 this _location _direction 2 _basicColor)
     (set-field! f_KILOMETERS_PER_HOUR_STR this (JR.typedArray #\C (vector 32 (char->integer #\k) (char->integer #\m) (char->integer #\/) (char->integer #\h))))
     (set-field! f_totalChars this (JR.length (get-field f_KILOMETERS_PER_HOUR_STR this)))
     
@@ -103,6 +105,7 @@
         (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 _powerOfTenVelocity))
         (set-field! f_updateMaxHeight this 14))))
 (define (VelocityWidget.jnew_4 _powerOfTenVelocity _location _direction _basicColor)
+  (JR.clinitChain BasicHud%)
   (define this (new VelocityWidget% [jclass "VelocityWidget"]))
   (VelocityWidget.jinit_4 this _powerOfTenVelocity _location _direction _basicColor)
   this)

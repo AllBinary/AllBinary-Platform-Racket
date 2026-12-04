@@ -28,11 +28,14 @@
       (let/ec jreturn (void))))))
 (define (UniformCameraPositionOpenGLProcessor.jclassValue) UniformCameraPositionOpenGLProcessor%)
 
+(JR.registerClass! UniformCameraPositionOpenGLProcessor% OpenGLObject3dProcessor% #f)
+
 (define (UniformCameraPositionOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   (OpenGLObject3dProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (UniformCameraPositionOpenGLProcessor.jnew_2 _shaderComposite _handleIndex)
+  (JR.clinitChain OpenGLObject3dProcessor%)
   (define this (new UniformCameraPositionOpenGLProcessor% [jclass "UniformCameraPositionOpenGLProcessor"]))
   (UniformCameraPositionOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   this)

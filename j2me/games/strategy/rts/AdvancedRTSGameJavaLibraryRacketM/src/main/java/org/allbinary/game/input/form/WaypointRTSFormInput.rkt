@@ -193,6 +193,8 @@
         (send (WaypointEventHandlerFactory.jm_getInstance_1 (vector-ref (send _layerInterface jm_getGroupInterface_0) 0)) jm_fireEvent_1 (get-field f_WAYPOINT_EVENT this)))))))
 (define (WaypointRTSFormInput.jclassValue) WaypointRTSFormInput%)
 
+(JR.registerClass! WaypointRTSFormInput% RTSFormInput% #f)
+
 (define (WaypointRTSFormInput.jinit_2 this _groupInterface _isPrimaryWaypointCreator)
   (RTSFormInput.jinit_1 this _groupInterface)
     (set-field! f_WAYPOINT_EVENT this (RTSLayerEvent.jnew_1 (NullRTSLayer.jstatic_NULL_RTS_LAYER)))
@@ -217,6 +219,7 @@
         (set-field! f_newWaypointGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NEW_WAYPOINT (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
         (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (WaypointRTSFormInput.jnew_2 _groupInterface _isPrimaryWaypointCreator)
+  (JR.clinitChain RTSFormInput%)
   (define this (new WaypointRTSFormInput% [jclass "WaypointRTSFormInput"]))
   (WaypointRTSFormInput.jinit_2 this _groupInterface _isPrimaryWaypointCreator)
   this)

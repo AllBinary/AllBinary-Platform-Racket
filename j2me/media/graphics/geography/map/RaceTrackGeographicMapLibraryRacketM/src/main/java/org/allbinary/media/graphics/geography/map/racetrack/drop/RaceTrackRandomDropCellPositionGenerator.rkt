@@ -57,11 +57,15 @@
         (send _allBinaryLayerManager jm_append_1 _pickupLayer))))))
 (define (RaceTrackRandomDropCellPositionGenerator.jclassValue) RaceTrackRandomDropCellPositionGenerator%)
 
+(JR.registerClass! RaceTrackRandomDropCellPositionGenerator% RaceTrackDropCellPositionGenerator% #f)
+
 (define RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON 'jnone)
 (define (RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
   (when (eq? RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON 'jnone) (set! RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON (RaceTrackRandomDropCellPositionGenerator.jnew_0)))
   RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON)
-(define (RaceTrackRandomDropCellPositionGenerator.jsetstatic_SINGLETON value) (set! RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON value))
+(define (RaceTrackRandomDropCellPositionGenerator.jsetstatic_SINGLETON value)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%) (set! RaceTrackRandomDropCellPositionGenerator.jcell_SINGLETON value))
 
 (define (RaceTrackRandomDropCellPositionGenerator.jinit_0 this)
   (RaceTrackDropCellPositionGenerator.jinit_0 this)
@@ -75,11 +79,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (RaceTrackRandomDropCellPositionGenerator.jnew_0)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
   (define this (new RaceTrackRandomDropCellPositionGenerator% [jclass "RaceTrackRandomDropCellPositionGenerator"]))
   (RaceTrackRandomDropCellPositionGenerator.jinit_0 this)
   this)
 
 (define (RaceTrackRandomDropCellPositionGenerator.jm_getInstance_0)
+  (JR.clinitChain RaceTrackDropCellPositionGenerator%)
     (let ()
       (let/ec jreturn
         (jreturn (RaceTrackRandomDropCellPositionGenerator.jstatic_SINGLETON)))))

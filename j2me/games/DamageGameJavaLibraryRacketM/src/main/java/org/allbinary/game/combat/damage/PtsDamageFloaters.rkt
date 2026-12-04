@@ -66,11 +66,15 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PtsDamageFloaters.jclassValue) PtsDamageFloaters%)
 
+(JR.registerClass! PtsDamageFloaters% DamageFloaters% #f)
+
 (define PtsDamageFloaters.jcell_basicColorArrayIndexer 'jnone)
 (define (PtsDamageFloaters.jstatic_basicColorArrayIndexer)
+  (JR.clinitChain DamageFloaters%)
   (when (eq? PtsDamageFloaters.jcell_basicColorArrayIndexer 'jnone) (set! PtsDamageFloaters.jcell_basicColorArrayIndexer (BasicColorArrayIndexer.jnew_1 (vector (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) (get-field f_RED (BasicColorFactory.jm_getInstance_0)) (get-field f_YELLOW (BasicColorFactory.jm_getInstance_0)) (get-field f_BLUE (BasicColorFactory.jm_getInstance_0))))))
   PtsDamageFloaters.jcell_basicColorArrayIndexer)
-(define (PtsDamageFloaters.jsetstatic_basicColorArrayIndexer value) (set! PtsDamageFloaters.jcell_basicColorArrayIndexer value))
+(define (PtsDamageFloaters.jsetstatic_basicColorArrayIndexer value)
+  (JR.clinitChain DamageFloaters%) (set! PtsDamageFloaters.jcell_basicColorArrayIndexer value))
 
 (define (PtsDamageFloaters.jinit_1 this _layerInterface)
   (DamageFloaters.jinit_0 this)
@@ -94,6 +98,7 @@
             (vector-set! (get-field f_lastDamageString this) _index _CHAR_ARRAY))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
 (define (PtsDamageFloaters.jnew_1 _layerInterface)
+  (JR.clinitChain DamageFloaters%)
   (define this (new PtsDamageFloaters% [jclass "PtsDamageFloaters"]))
   (PtsDamageFloaters.jinit_1 this _layerInterface)
   this)

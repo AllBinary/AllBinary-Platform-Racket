@@ -49,12 +49,15 @@
             (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
 (define (TextItemNumberVisitor.jclassValue) TextItemNumberVisitor%)
 
+(JR.registerClass! TextItemNumberVisitor% Visitor% #f)
+
 (define (TextItemNumberVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (TextItemNumberVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new TextItemNumberVisitor% [jclass "TextItemNumberVisitor"]))
   (TextItemNumberVisitor.jinit_0 this)
   this)

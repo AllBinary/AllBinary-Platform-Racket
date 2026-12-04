@@ -39,6 +39,8 @@
             (send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 (get-field f_ownerLayer this)))))))))
 (define (DestroyableSimpleBehavior.jclassValue) DestroyableSimpleBehavior%)
 
+(JR.registerClass! DestroyableSimpleBehavior% DestroyableBaseBehavior% #f)
+
 (define (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
   (DestroyableBaseBehavior.jinit_0 this)
     
@@ -47,6 +49,7 @@
       (let/ec jreturn
         (set-field! f_ownerLayer this _ownerLayer))))
 (define (DestroyableSimpleBehavior.jnew_1 _ownerLayer)
+  (JR.clinitChain DestroyableBaseBehavior%)
   (define this (new DestroyableSimpleBehavior% [jclass "DestroyableSimpleBehavior"]))
   (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
   this)

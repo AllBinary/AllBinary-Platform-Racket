@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (GameInputLayerProcessor.jclassValue) GameInputLayerProcessor%)
 
+(JR.registerClass! GameInputLayerProcessor% LayerProcessor% #f)
+
 (define (GameInputLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (GameInputLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (GameInputLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new GameInputLayerProcessor% [jclass "GameInputLayerProcessor"]))
   (GameInputLayerProcessor.jinit_0 this)
   this)

@@ -36,6 +36,8 @@
         (send _velocityProperties jm_limitMaxYForwardVelocity_0))))))
 (define (CustomGravityConstantVelocityMovement.jclassValue) CustomGravityConstantVelocityMovement%)
 
+(JR.registerClass! CustomGravityConstantVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (CustomGravityConstantVelocityMovement.jinit_2 this _speedBasicDecimal _customGravity)
   (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     
@@ -45,6 +47,7 @@
         (void)
         (set-field! f_customGravity this _customGravity))))
 (define (CustomGravityConstantVelocityMovement.jnew_2 _speedBasicDecimal _customGravity)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new CustomGravityConstantVelocityMovement% [jclass "CustomGravityConstantVelocityMovement"]))
   (CustomGravityConstantVelocityMovement.jinit_2 this _speedBasicDecimal _customGravity)
   this)

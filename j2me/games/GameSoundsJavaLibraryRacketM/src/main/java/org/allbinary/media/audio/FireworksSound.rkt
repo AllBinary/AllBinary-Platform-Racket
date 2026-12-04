@@ -26,11 +26,15 @@
     (super-new)))
 (define (FireworksSound.jclassValue) FireworksSound%)
 
+(JR.registerClass! FireworksSound% CompositeSound% #f)
+
 (define FireworksSound.jcell_soundInterface 'jnone)
 (define (FireworksSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? FireworksSound.jcell_soundInterface 'jnone) (set! FireworksSound.jcell_soundInterface (FireworksSound.jnew_0)))
   FireworksSound.jcell_soundInterface)
-(define (FireworksSound.jsetstatic_soundInterface value) (set! FireworksSound.jcell_soundInterface value))
+(define (FireworksSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! FireworksSound.jcell_soundInterface value))
 
 (define (FireworksSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/fireworks.wav")
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (FireworksSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new FireworksSound% [jclass "FireworksSound"]))
   (FireworksSound.jinit_0 this)
   this)
 
 (define (FireworksSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (FireworksSound.jstatic_soundInterface)))))

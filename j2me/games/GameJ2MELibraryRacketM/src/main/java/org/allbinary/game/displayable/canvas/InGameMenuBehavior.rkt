@@ -50,21 +50,27 @@
         (send _allBinaryGameCanvas jm_closeMenu2_0))))))
 (define (InGameMenuBehavior.jclassValue) InGameMenuBehavior%)
 
+(JR.registerClass! InGameMenuBehavior% BaseMenuBehavior% #f)
+
 (define InGameMenuBehavior.jcell_instanceC 'jnone)
 (define (InGameMenuBehavior.jstatic_instanceC)
+  (JR.clinitChain BaseMenuBehavior%)
   (when (eq? InGameMenuBehavior.jcell_instanceC 'jnone) (set! InGameMenuBehavior.jcell_instanceC (InGameMenuBehavior.jnew_0)))
   InGameMenuBehavior.jcell_instanceC)
-(define (InGameMenuBehavior.jsetstatic_instanceC value) (set! InGameMenuBehavior.jcell_instanceC value))
+(define (InGameMenuBehavior.jsetstatic_instanceC value)
+  (JR.clinitChain BaseMenuBehavior%) (set! InGameMenuBehavior.jcell_instanceC value))
 
 (define (InGameMenuBehavior.jinit_0 this)
   (BaseMenuBehavior.jinit_0 this)
   (void))
 (define (InGameMenuBehavior.jnew_0)
+  (JR.clinitChain BaseMenuBehavior%)
   (define this (new InGameMenuBehavior% [jclass "InGameMenuBehavior"]))
   (InGameMenuBehavior.jinit_0 this)
   this)
 
 (define (InGameMenuBehavior.jm_getInstance_0)
+  (JR.clinitChain BaseMenuBehavior%)
     (let ()
       (let/ec jreturn
         (jreturn (InGameMenuBehavior.jstatic_instanceC)))))

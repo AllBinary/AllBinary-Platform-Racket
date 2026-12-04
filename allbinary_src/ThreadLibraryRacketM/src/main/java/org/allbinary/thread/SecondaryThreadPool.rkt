@@ -43,11 +43,15 @@
         (JR.className (get-field f_logUtil this)))))))
 (define (SecondaryThreadPool.jclassValue) SecondaryThreadPool%)
 
+(JR.registerClass! SecondaryThreadPool% ThreadPool% #f)
+
 (define SecondaryThreadPool.jcell_instance 'jnone)
 (define (SecondaryThreadPool.jstatic_instance)
+  (JR.clinitChain ThreadPool%)
   (when (eq? SecondaryThreadPool.jcell_instance 'jnone) (set! SecondaryThreadPool.jcell_instance (SecondaryThreadPool.jnew_3 "Secondary" 1 (ThreadPool.jstatic_NORMAL_PRIORITY))))
   SecondaryThreadPool.jcell_instance)
-(define (SecondaryThreadPool.jsetstatic_instance value) (set! SecondaryThreadPool.jcell_instance value))
+(define (SecondaryThreadPool.jsetstatic_instance value)
+  (JR.clinitChain ThreadPool%) (set! SecondaryThreadPool.jcell_instance value))
 
 (define (SecondaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   (ThreadPool.jinit_3 this _poolName _numThreads _priority)
@@ -55,11 +59,13 @@
       (let/ec jreturn
         (void))))
 (define (SecondaryThreadPool.jnew_3 _poolName _numThreads _priority)
+  (JR.clinitChain ThreadPool%)
   (define this (new SecondaryThreadPool% [jclass "SecondaryThreadPool"]))
   (SecondaryThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (SecondaryThreadPool.jm_getInstance_0)
+  (JR.clinitChain ThreadPool%)
     (let ()
       (let/ec jreturn
         (jreturn (SecondaryThreadPool.jstatic_instance)))))

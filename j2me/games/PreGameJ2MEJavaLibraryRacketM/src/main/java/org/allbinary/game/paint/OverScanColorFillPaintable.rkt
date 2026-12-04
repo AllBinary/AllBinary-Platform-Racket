@@ -30,12 +30,15 @@
         (send _graphics jm_fillRect_4 (JR.i32 (- (send _graphics jm_getClipX_0))) (JR.i32 (- (send _graphics jm_getClipY_0))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipX_0) 2)))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipY_0) 2))))))))))
 (define (OverScanColorFillPaintable.jclassValue) OverScanColorFillPaintable%)
 
+(JR.registerClass! OverScanColorFillPaintable% ColorFillPaintable% #f)
+
 (define (OverScanColorFillPaintable.jinit_1 this _basicColor)
   (ColorFillPaintable.jinit_1 this _basicColor)
     (let ()
       (let/ec jreturn
         (void))))
 (define (OverScanColorFillPaintable.jnew_1 _basicColor)
+  (JR.clinitChain ColorFillPaintable%)
   (define this (new OverScanColorFillPaintable% [jclass "OverScanColorFillPaintable"]))
   (OverScanColorFillPaintable.jinit_1 this _basicColor)
   this)

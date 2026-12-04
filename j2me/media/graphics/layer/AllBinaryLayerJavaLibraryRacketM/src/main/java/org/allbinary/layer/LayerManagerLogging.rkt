@@ -100,17 +100,23 @@
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (get-field f_stringBuilder this) jm_appendint_1 (send (TsUtil.jm_getInstance_0) jm_hashCode_1 this)) jm_append_1 (get-field f_CLEAR this)) jm_toString_0) this (get-field f_CLEAR this)))))))
 (define (LayerManagerLogging.jclassValue) LayerManagerLogging%)
 
+(JR.registerClass! LayerManagerLogging% LayerManagerLoggingBase% #f)
+
 (define LayerManagerLogging.jcell_instance 'jnone)
 (define (LayerManagerLogging.jstatic_instance)
+  (JR.clinitChain LayerManagerLoggingBase%)
   (when (eq? LayerManagerLogging.jcell_instance 'jnone) (set! LayerManagerLogging.jcell_instance (LayerManagerLogging.jnew_0)))
   LayerManagerLogging.jcell_instance)
-(define (LayerManagerLogging.jsetstatic_instance value) (set! LayerManagerLogging.jcell_instance value))
+(define (LayerManagerLogging.jsetstatic_instance value)
+  (JR.clinitChain LayerManagerLoggingBase%) (set! LayerManagerLogging.jcell_instance value))
 
 (define LayerManagerLogging.jcell_removeFailed 'jnone)
 (define (LayerManagerLogging.jstatic_removeFailed)
+  (JR.clinitChain LayerManagerLoggingBase%)
   (when (eq? LayerManagerLogging.jcell_removeFailed 'jnone) (set! LayerManagerLogging.jcell_removeFailed #f))
   LayerManagerLogging.jcell_removeFailed)
-(define (LayerManagerLogging.jsetstatic_removeFailed value) (set! LayerManagerLogging.jcell_removeFailed value))
+(define (LayerManagerLogging.jsetstatic_removeFailed value)
+  (JR.clinitChain LayerManagerLoggingBase%) (set! LayerManagerLogging.jcell_removeFailed value))
 
 (define (LayerManagerLogging.jinit_0 this)
   (LayerManagerLoggingBase.jinit_0 this)
@@ -126,11 +132,13 @@
     (set-field! f_CLEAR this " Clear List")
   (void))
 (define (LayerManagerLogging.jnew_0)
+  (JR.clinitChain LayerManagerLoggingBase%)
   (define this (new LayerManagerLogging% [jclass "LayerManagerLogging"]))
   (LayerManagerLogging.jinit_0 this)
   this)
 
 (define (LayerManagerLogging.jm_getInstance_0)
+  (JR.clinitChain LayerManagerLoggingBase%)
     (let ()
       (let/ec jreturn
         (jreturn (LayerManagerLogging.jstatic_instance)))))

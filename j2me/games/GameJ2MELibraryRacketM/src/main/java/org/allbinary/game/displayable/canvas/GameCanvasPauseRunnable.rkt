@@ -45,6 +45,8 @@
                 (send (get-field f_allBinaryGameCanvas this) jm_processSleep_0)))))))))
 (define (GameCanvasPauseRunnable.jclassValue) GameCanvasPauseRunnable%)
 
+(JR.registerClass! GameCanvasPauseRunnable% GameRunnable% #f)
+
 (define (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -53,6 +55,7 @@
       (let/ec jreturn
         (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
 (define (GameCanvasPauseRunnable.jnew_1 _allBinaryGameCanvas)
+  (JR.clinitChain GameRunnable%)
   (define this (new GameCanvasPauseRunnable% [jclass "GameCanvasPauseRunnable"]))
   (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
   this)

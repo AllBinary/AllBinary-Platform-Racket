@@ -42,12 +42,15 @@
             (jreturn #f))))))))
 (define (CollidableInterfaceLayerProcessor.jclassValue) CollidableInterfaceLayerProcessor%)
 
+(JR.registerClass! CollidableInterfaceLayerProcessor% LayerProcessor% #f)
+
 (define (CollidableInterfaceLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (CollidableInterfaceLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableInterfaceLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new CollidableInterfaceLayerProcessor% [jclass "CollidableInterfaceLayerProcessor"]))
   (CollidableInterfaceLayerProcessor.jinit_0 this)
   this)

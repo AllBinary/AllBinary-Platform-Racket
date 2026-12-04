@@ -31,6 +31,8 @@
         (ScreenRepaintUtil.jm_repaint_1 (get-field f_displayable this)))))))
 (define (ScreenRepaintProcessor.jclassValue) ScreenRepaintProcessor%)
 
+(JR.registerClass! ScreenRepaintProcessor% Processor% #f)
+
 (define (ScreenRepaintProcessor.jinit_1 this _displayable)
   (Processor.jinit_0 this)
     
@@ -38,6 +40,7 @@
       (let/ec jreturn
         (set-field! f_displayable this _displayable))))
 (define (ScreenRepaintProcessor.jnew_1 _displayable)
+  (JR.clinitChain Processor%)
   (define this (new ScreenRepaintProcessor% [jclass "ScreenRepaintProcessor"]))
   (ScreenRepaintProcessor.jinit_1 this _displayable)
   this)

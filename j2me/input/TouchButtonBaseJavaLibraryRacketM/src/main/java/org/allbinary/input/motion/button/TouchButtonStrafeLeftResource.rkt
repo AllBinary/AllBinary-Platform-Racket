@@ -25,11 +25,15 @@
     (super-new)))
 (define (TouchButtonStrafeLeftResource.jclassValue) TouchButtonStrafeLeftResource%)
 
+(JR.registerClass! TouchButtonStrafeLeftResource% TouchButtonResource% #f)
+
 (define TouchButtonStrafeLeftResource.jcell_instance 'jnone)
 (define (TouchButtonStrafeLeftResource.jstatic_instance)
+  (JR.clinitChain TouchButtonResource%)
   (when (eq? TouchButtonStrafeLeftResource.jcell_instance 'jnone) (set! TouchButtonStrafeLeftResource.jcell_instance (TouchButtonStrafeLeftResource.jnew_0)))
   TouchButtonStrafeLeftResource.jcell_instance)
-(define (TouchButtonStrafeLeftResource.jsetstatic_instance value) (set! TouchButtonStrafeLeftResource.jcell_instance value))
+(define (TouchButtonStrafeLeftResource.jsetstatic_instance value)
+  (JR.clinitChain TouchButtonResource%) (set! TouchButtonStrafeLeftResource.jcell_instance value))
 
 (define (TouchButtonStrafeLeftResource.jinit_0 this)
   (TouchButtonResource.jinit_2 this "/touch_button_strafe_left_arrow_64_by_64.png" "/touch_button_strafe_left_arrow_hint_64_by_64.png")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (TouchButtonStrafeLeftResource.jnew_0)
+  (JR.clinitChain TouchButtonResource%)
   (define this (new TouchButtonStrafeLeftResource% [jclass "TouchButtonStrafeLeftResource"]))
   (TouchButtonStrafeLeftResource.jinit_0 this)
   this)
 
 (define (TouchButtonStrafeLeftResource.jm_getInstance_0)
+  (JR.clinitChain TouchButtonResource%)
     (let ()
       (let/ec jreturn
         (jreturn (TouchButtonStrafeLeftResource.jstatic_instance)))))

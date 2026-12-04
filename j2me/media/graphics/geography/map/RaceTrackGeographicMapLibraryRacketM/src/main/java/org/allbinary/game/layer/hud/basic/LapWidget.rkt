@@ -45,8 +45,10 @@
         (super jm_paintString_2 _graphics (get-field f_string this)))))))
 (define (LapWidget.jclassValue) LapWidget%)
 
+(JR.registerClass! LapWidget% BasicHud% #f)
+
 (define (LapWidget.jinit_3 this _location _direction _basicColor)
-  (JR.superInit this 'jsuper_4 _location _direction 2 _basicColor)
+  (BasicHud.jinit_4 this _location _direction 2 _basicColor)
     (set-field! f_LAP_STR this "Lap ")
     (set-field! f_OF_STR this " of ")
     (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
@@ -56,6 +58,7 @@
         (set-field! f_updateMaxHeight this 15)
         (set-field! f_updateMaxWidth this 40))))
 (define (LapWidget.jnew_3 _location _direction _basicColor)
+  (JR.clinitChain BasicHud%)
   (define this (new LapWidget% [jclass "LapWidget"]))
   (LapWidget.jinit_3 this _location _direction _basicColor)
   this)

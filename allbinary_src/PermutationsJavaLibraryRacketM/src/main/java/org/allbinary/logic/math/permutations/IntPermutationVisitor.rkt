@@ -43,6 +43,8 @@
         (JR.println (send _stringBuilder jm_toString_0)))))))
 (define (IntPermutationVisitor.jclassValue) IntPermutationVisitor%)
 
+(JR.registerClass! IntPermutationVisitor% Visitor% #f)
+
 (define (IntPermutationVisitor.jinit_1 this _data)
   (Visitor.jinit_0 this)
     
@@ -51,6 +53,7 @@
       (let/ec jreturn
         (set-field! f_data this _data))))
 (define (IntPermutationVisitor.jnew_1 _data)
+  (JR.clinitChain Visitor%)
   (define this (new IntPermutationVisitor% [jclass "IntPermutationVisitor"]))
   (IntPermutationVisitor.jinit_1 this _data)
   this)

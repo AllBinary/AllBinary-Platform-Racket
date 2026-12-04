@@ -43,13 +43,16 @@
         (set-field! f_rtsLayer this _rtsLayer))))))
 (define (RTSLayerEvent.jclassValue) RTSLayerEvent%)
 
+(JR.registerClass! RTSLayerEvent% AllBinaryEventObject% #f)
+
 (define (RTSLayerEvent.jinit_1 this _rtsLayer)
-  (JR.superInit this 'jsuper_1 _rtsLayer)
+  (AllBinaryEventObject.jinit_1 this _rtsLayer)
     (set-field! f_rtsLayer this (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER))
     (let ()
       (let/ec jreturn
         (void))))
 (define (RTSLayerEvent.jnew_1 _rtsLayer)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new RTSLayerEvent% [jclass "RTSLayerEvent"]))
   (RTSLayerEvent.jinit_1 this _rtsLayer)
   this)

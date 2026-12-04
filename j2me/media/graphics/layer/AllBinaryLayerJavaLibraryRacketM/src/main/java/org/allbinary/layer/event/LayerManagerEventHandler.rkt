@@ -86,11 +86,15 @@
         (send _layerManagerEventListenerInterface jm_onCreateLayerManagerEvent_1 _eventObject))))))
 (define (LayerManagerEventHandler.jclassValue) LayerManagerEventHandler%)
 
+(JR.registerClass! LayerManagerEventHandler% BasicEventHandler% #f)
+
 (define LayerManagerEventHandler.jcell_instance 'jnone)
 (define (LayerManagerEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? LayerManagerEventHandler.jcell_instance 'jnone) (set! LayerManagerEventHandler.jcell_instance (LayerManagerEventHandler.jnew_0)))
   LayerManagerEventHandler.jcell_instance)
-(define (LayerManagerEventHandler.jsetstatic_instance value) (set! LayerManagerEventHandler.jcell_instance value))
+(define (LayerManagerEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! LayerManagerEventHandler.jcell_instance value))
 
 (define (LayerManagerEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -100,11 +104,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (LayerManagerEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new LayerManagerEventHandler% [jclass "LayerManagerEventHandler"]))
   (LayerManagerEventHandler.jinit_0 this)
   this)
 
 (define (LayerManagerEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (LayerManagerEventHandler.jstatic_instance)))))

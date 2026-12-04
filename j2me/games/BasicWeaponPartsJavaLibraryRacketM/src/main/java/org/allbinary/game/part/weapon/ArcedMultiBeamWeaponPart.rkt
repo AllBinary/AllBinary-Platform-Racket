@@ -44,6 +44,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ArcedMultiBeamWeaponPart.jclassValue) ArcedMultiBeamWeaponPart%)
 
+(JR.registerClass! ArcedMultiBeamWeaponPart% BasicWeaponPart% #f)
+
 (define (ArcedMultiBeamWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
@@ -55,6 +57,7 @@
         (set-field! f_total this _total)
         (set-field! f_weaponLayerCircularStaticPool this _weaponLayerCircularStaticPool))))
 (define (ArcedMultiBeamWeaponPart.jnew_7 _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
+  (JR.clinitChain BasicWeaponPart%)
   (define this (new ArcedMultiBeamWeaponPart% [jclass "ArcedMultiBeamWeaponPart"]))
   (ArcedMultiBeamWeaponPart.jinit_7 this _animationInterface _sourceLayerInterface _weaponLayerCircularStaticPool _total _weaponProperties _scoreableInterface _relativeRelationship)
   this)

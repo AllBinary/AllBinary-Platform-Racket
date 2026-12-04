@@ -38,12 +38,15 @@
       (let/ec jreturn (void))))))
 (define (OverlayPaintable.jclassValue) OverlayPaintable%)
 
+(JR.registerClass! OverlayPaintable% InitUpdatePaintable% #f)
+
 (define (OverlayPaintable.jinit_0 this)
   (InitUpdatePaintable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (OverlayPaintable.jnew_0)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new OverlayPaintable% [jclass "OverlayPaintable"]))
   (OverlayPaintable.jinit_0 this)
   this)

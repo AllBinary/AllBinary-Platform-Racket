@@ -25,7 +25,7 @@
   "../../../../javax/sound/sampled/LineEvent.rkt"
   "../../../../javax/sound/sampled/LineListener.rkt"
   "./BasicPlayer.rkt")
-(lazy-require ["../../../../org/allbinary/thread/ARunnable.rkt" (ARunnable.jnew_0 ARunnable.jclassValue)])
+(lazy-require ["../../../../org/allbinary/thread/ARunnable.rkt" (ARunnable.jnew_0 ARunnable.jclassValue ARunnable.jinit_0)])
 (lazy-require ["../../../../javax/microedition/media/PlayerListener.rkt" (PlayerListener.jstatic_END_OF_MEDIA)])
 (lazy-require ["../../../../org/allbinary/logic/NullUtil.rkt" (NullUtil.jm_getInstance_0)])
 (lazy-require ["../../../../org/allbinary/logic/communication/log/LogUtil.rkt" (LogUtil.jm_getInstance_0)])
@@ -48,14 +48,16 @@
     (let ()
       (let/ec jreturn
         (send (MusicThreadPool.jm_getInstance_0) jm_runTask_1 (let* (
-      [janon_m1 (lambda ()
+      [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
                     (send this jm_close2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
-        (define/override (jm_run_0) (janon_m1))) [jclass "ARunnable"])])
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
+    (JR.clinitChain (ARunnable.jclassValue))
+    (ARunnable.jinit_0 janon)
     janon)))))
     (define/public (jm_close2_0)
     (let ()
@@ -71,14 +73,16 @@
     (let ()
       (let/ec jreturn
         (send (MusicThreadPool.jm_getInstance_0) jm_runTask_1 (let* (
-      [janon_m1 (lambda ()
+      [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
                     (send this jm_start2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
-        (define/override (jm_run_0) (janon_m1))) [jclass "ARunnable"])])
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
+    (JR.clinitChain (ARunnable.jclassValue))
+    (ARunnable.jinit_0 janon)
     janon)))))
     (define/public (jm_start2_0)
     (let ()
@@ -98,14 +102,16 @@
     (let ()
       (let/ec jreturn
         (send (MusicThreadPool.jm_getInstance_0) jm_runTask_1 (let* (
-      [janon_m1 (lambda ()
+      [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
                     (send this jm_stop2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
-        (define/override (jm_run_0) (janon_m1))) [jclass "ARunnable"])])
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
+    (JR.clinitChain (ARunnable.jclassValue))
+    (ARunnable.jinit_0 janon)
     janon)))))
     (define/public (jm_stop2_0)
     (let ()
@@ -120,7 +126,7 @@
     (let ()
       (let/ec jreturn
         (jreturn (JR.newArray JR.null 0)))))
-    (define/public (jm_setVolume_2 _leftVolume _rightVolume)
+    (define/override (jm_setVolume_2 _leftVolume _rightVolume)
     (let ()
       (let/ec jreturn
         (send this jm_setVolumeF_1 (/ (JR.toDouble _leftVolume) 100.0)))))
@@ -156,6 +162,8 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))))
 (define (PCClipWavPlayer.jclassValue) PCClipWavPlayer%)
 
+(JR.registerClass! PCClipWavPlayer% BasicPlayer% #f)
+
 (define (PCClipWavPlayer.jinit_1 this _inputStream)
   (BasicPlayer.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -176,6 +184,7 @@
         (set-field! f_audioInputStream this _audioInputStream)
         (set-field! f_clip this _clip))))
 (define (PCClipWavPlayer.jnew_1 _inputStream)
+  (JR.clinitChain BasicPlayer%)
   (define this (new PCClipWavPlayer% [jclass "PCClipWavPlayer"]))
   (PCClipWavPlayer.jinit_1 this _inputStream)
   this)

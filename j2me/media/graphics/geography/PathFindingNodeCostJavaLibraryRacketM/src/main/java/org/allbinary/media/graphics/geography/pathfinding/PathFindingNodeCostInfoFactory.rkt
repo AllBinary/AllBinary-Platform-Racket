@@ -53,6 +53,8 @@
         (jreturn (get-field f_totalCostP (send this jm_getInstance_2 _comingFromGeographicMapCellPosition _geographicMapCellPosition))))))))
 (define (PathFindingNodeCostInfoFactory.jclassValue) PathFindingNodeCostInfoFactory%)
 
+(JR.registerClass! PathFindingNodeCostInfoFactory% PathFindingNodeCostInfoFactoryBase% #f)
+
 (define (PathFindingNodeCostInfoFactory.jinit_1 this _max)
   (PathFindingNodeCostInfoFactoryBase.jinit_0 this)
     
@@ -60,6 +62,7 @@
       (let/ec jreturn
         (set-field! f_pathFindingNodeCostInfoAdjacencyList this (JR.newArray JR.null _max _max)))))
 (define (PathFindingNodeCostInfoFactory.jnew_1 _max)
+  (JR.clinitChain PathFindingNodeCostInfoFactoryBase%)
   (define this (new PathFindingNodeCostInfoFactory% [jclass "PathFindingNodeCostInfoFactory"]))
   (PathFindingNodeCostInfoFactory.jinit_1 this _max)
   this)

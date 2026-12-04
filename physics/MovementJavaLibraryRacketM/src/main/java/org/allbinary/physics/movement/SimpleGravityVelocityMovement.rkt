@@ -33,6 +33,8 @@
         (super jm_process_1 _layer))))))
 (define (SimpleGravityVelocityMovement.jclassValue) SimpleGravityVelocityMovement%)
 
+(JR.registerClass! SimpleGravityVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (SimpleGravityVelocityMovement.jinit_1 this _speedBasicDecimal)
   (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
     (set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
@@ -40,6 +42,7 @@
       (let/ec jreturn
         (void))))
 (define (SimpleGravityVelocityMovement.jnew_1 _speedBasicDecimal)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new SimpleGravityVelocityMovement% [jclass "SimpleGravityVelocityMovement"]))
   (SimpleGravityVelocityMovement.jinit_1 this _speedBasicDecimal)
   this)

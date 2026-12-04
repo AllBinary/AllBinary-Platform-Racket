@@ -37,12 +37,15 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ComboSequenceAI.jclassValue) ComboSequenceAI%)
 
+(JR.registerClass! ComboSequenceAI% SequenceAI% #f)
+
 (define (ComboSequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (SequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ComboSequenceAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (JR.clinitChain SequenceAI%)
   (define this (new ComboSequenceAI% [jclass "ComboSequenceAI"]))
   (ComboSequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)

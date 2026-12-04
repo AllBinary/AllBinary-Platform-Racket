@@ -29,21 +29,28 @@
         (send _techEventListenerInterface jm_onTechEvent_1 _eventObject))))))
 (define (TechEventHandler.jclassValue) TechEventHandler%)
 
+(JR.registerClass! TechEventHandler% BasicEventHandler% #f)
+
 (define TechEventHandler.jcell_eventHandler 'jnone)
 (define (TechEventHandler.jstatic_eventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? TechEventHandler.jcell_eventHandler 'jnone) (set! TechEventHandler.jcell_eventHandler (TechEventHandler.jnew_0)))
   TechEventHandler.jcell_eventHandler)
-(define (TechEventHandler.jsetstatic_eventHandler value) (set! TechEventHandler.jcell_eventHandler value))
+(define (TechEventHandler.jsetstatic_eventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! TechEventHandler.jcell_eventHandler value))
 
 (define (TechEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (TechEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new TechEventHandler% [jclass "TechEventHandler"]))
   (TechEventHandler.jinit_0 this)
   this)
 
 (define (TechEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (TechEventHandler.jstatic_eventHandler)))))

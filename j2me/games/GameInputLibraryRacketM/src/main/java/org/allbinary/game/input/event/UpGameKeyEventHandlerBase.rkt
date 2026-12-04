@@ -86,17 +86,23 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (UpGameKeyEventHandlerBase.jclassValue) UpGameKeyEventHandlerBase%)
 
+(JR.registerClass! UpGameKeyEventHandlerBase% BasicEventHandler% #f)
+
 (define UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone)
 (define (UpGameKeyEventHandlerBase.jstatic_TOTAL_LISTENERS)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS 'jnone) (set! UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS " Total PlayerGameInput Listeners: "))
   UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS)
-(define (UpGameKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value) (set! UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS value))
+(define (UpGameKeyEventHandlerBase.jsetstatic_TOTAL_LISTENERS value)
+  (JR.clinitChain BasicEventHandler%) (set! UpGameKeyEventHandlerBase.jcell_TOTAL_LISTENERS value))
 
 (define UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone)
 (define (UpGameKeyEventHandlerBase.jstatic_LISTENER_LABEL)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL 'jnone) (set! UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL " PlayerGameInput Listener: "))
   UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL)
-(define (UpGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value) (set! UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL value))
+(define (UpGameKeyEventHandlerBase.jsetstatic_LISTENER_LABEL value)
+  (JR.clinitChain BasicEventHandler%) (set! UpGameKeyEventHandlerBase.jcell_LISTENER_LABEL value))
 
 (define (UpGameKeyEventHandlerBase.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -104,6 +110,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (UpGameKeyEventHandlerBase.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new UpGameKeyEventHandlerBase% [jclass "UpGameKeyEventHandlerBase"]))
   (UpGameKeyEventHandlerBase.jinit_0 this)
   this)

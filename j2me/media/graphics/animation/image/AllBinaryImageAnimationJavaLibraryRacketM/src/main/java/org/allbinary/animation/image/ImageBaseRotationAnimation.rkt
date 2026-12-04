@@ -66,6 +66,8 @@
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (ImageBaseRotationAnimation.jclassValue) ImageBaseRotationAnimation%)
 
+(JR.registerClass! ImageBaseRotationAnimation% RotationAnimation% #f)
+
 (define (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     
@@ -75,6 +77,7 @@
         (void)
         (set-field! f_image this _image))))
 (define (ImageBaseRotationAnimation.jnew_4 _image _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new ImageBaseRotationAnimation% [jclass "ImageBaseRotationAnimation"]))
   (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
   this)

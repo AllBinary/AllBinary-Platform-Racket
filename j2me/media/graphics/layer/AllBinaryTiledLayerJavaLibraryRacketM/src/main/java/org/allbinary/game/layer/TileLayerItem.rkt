@@ -67,14 +67,17 @@
         (jreturn (super jm_getLabel_0)))))))
 (define (TileLayerItem.jclassValue) TileLayerItem%)
 
+(JR.registerClass! TileLayerItem% ABCustomItem% #f)
+
 (define (TileLayerItem.jinit_6 this _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
-  (JR.superInit this 'jsuper_3 _label _backgroundBasicColor _foregroundBasicColor)
+  (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_tiledLayer this _tiledLayer))))
 (define (TileLayerItem.jnew_6 _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABCustomItem%)
   (define this (new TileLayerItem% [jclass "TileLayerItem"]))
   (TileLayerItem.jinit_6 this _label _tiledLayer _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)

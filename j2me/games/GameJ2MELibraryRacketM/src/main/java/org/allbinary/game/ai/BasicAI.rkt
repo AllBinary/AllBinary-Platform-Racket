@@ -84,17 +84,23 @@
         (jreturn 1))))))
 (define (BasicAI.jclassValue) BasicAI%)
 
+(JR.registerClass! BasicAI% ArtificialIntelligence% #f)
+
 (define BasicAI.jcell_AI_VISITOR 'jnone)
 (define (BasicAI.jstatic_AI_VISITOR)
+  (JR.clinitChain ArtificialIntelligence%)
   (when (eq? BasicAI.jcell_AI_VISITOR 'jnone) (set! BasicAI.jcell_AI_VISITOR (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2)))
   BasicAI.jcell_AI_VISITOR)
-(define (BasicAI.jsetstatic_AI_VISITOR value) (set! BasicAI.jcell_AI_VISITOR value))
+(define (BasicAI.jsetstatic_AI_VISITOR value)
+  (JR.clinitChain ArtificialIntelligence%) (set! BasicAI.jcell_AI_VISITOR value))
 
 (define BasicAI.jcell_ID 'jnone)
 (define (BasicAI.jstatic_ID)
+  (JR.clinitChain ArtificialIntelligence%)
   (when (eq? BasicAI.jcell_ID 'jnone) (set! BasicAI.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 1)))
   BasicAI.jcell_ID)
-(define (BasicAI.jsetstatic_ID value) (set! BasicAI.jcell_ID value))
+(define (BasicAI.jsetstatic_ID value)
+  (JR.clinitChain ArtificialIntelligence%) (set! BasicAI.jcell_ID value))
 
 (define (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
   (ArtificialIntelligence.jinit_0 this)
@@ -109,6 +115,7 @@
         (set-field! f_ownerLayerInterface this _ownerLayerInterface)
         (set-field! f_gameInput this _gameInput))))
 (define (BasicAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain ArtificialIntelligence%)
   (define this (new BasicAI% [jclass "BasicAI"]))
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

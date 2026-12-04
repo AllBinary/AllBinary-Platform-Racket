@@ -50,12 +50,15 @@
         (jreturn #f))))))
 (define (J2MEGameInputMapping.jclassValue) J2MEGameInputMapping%)
 
+(JR.registerClass! J2MEGameInputMapping% PersistentInputMapping% #f)
+
 (define (J2MEGameInputMapping.jinit_0 this)
   (PersistentInputMapping.jinit_1 this (get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))
 (define (J2MEGameInputMapping.jnew_0)
+  (JR.clinitChain PersistentInputMapping%)
   (define this (new J2MEGameInputMapping% [jclass "J2MEGameInputMapping"]))
   (J2MEGameInputMapping.jinit_0 this)
   this)

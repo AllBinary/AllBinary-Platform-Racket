@@ -98,11 +98,12 @@
 
 (define (SWTJOGLProcessor.jinit_0 this)
     (set-field! f_glHolder this (let* (
-      [janon_m1 (lambda (_renderer)
+      [janon_m1 (lambda (janonSelf _renderer)
     (let ()
       (let/ec jreturn (void))))]
       [janon (new (class (GLHolder.jclassValue) (super-new)
-        (define/override (jm_run_1 _renderer) (janon_m1 _renderer))) [jclass "GLHolder"])])
+        (define/override (jm_run_1 _renderer) (janon_m1 this _renderer))) [jclass "GLHolder"])])
+    (JR.clinitChain (GLHolder.jclassValue))
     (GLHolder.jinit_0 janon)
     janon))
   (void))

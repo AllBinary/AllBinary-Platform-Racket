@@ -50,11 +50,15 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (TrueTypeFontUtil.jclassValue) TrueTypeFontUtil%)
 
+(JR.registerClass! TrueTypeFontUtil% TrueTypeFontUtilBase% #f)
+
 (define TrueTypeFontUtil.jcell_instance 'jnone)
 (define (TrueTypeFontUtil.jstatic_instance)
+  (JR.clinitChain TrueTypeFontUtilBase%)
   (when (eq? TrueTypeFontUtil.jcell_instance 'jnone) (set! TrueTypeFontUtil.jcell_instance (TrueTypeFontUtil.jnew_0)))
   TrueTypeFontUtil.jcell_instance)
-(define (TrueTypeFontUtil.jsetstatic_instance value) (set! TrueTypeFontUtil.jcell_instance value))
+(define (TrueTypeFontUtil.jsetstatic_instance value)
+  (JR.clinitChain TrueTypeFontUtilBase%) (set! TrueTypeFontUtil.jcell_instance value))
 
 (define (TrueTypeFontUtil.jinit_0 this)
   (TrueTypeFontUtilBase.jinit_1 this 1)
@@ -63,11 +67,13 @@
       (let/ec jreturn
         (void))))
 (define (TrueTypeFontUtil.jnew_0)
+  (JR.clinitChain TrueTypeFontUtilBase%)
   (define this (new TrueTypeFontUtil% [jclass "TrueTypeFontUtil"]))
   (TrueTypeFontUtil.jinit_0 this)
   this)
 
 (define (TrueTypeFontUtil.jm_getInstance_0)
+  (JR.clinitChain TrueTypeFontUtilBase%)
     (let ()
       (let/ec jreturn
         (jreturn (TrueTypeFontUtil.jstatic_instance)))))

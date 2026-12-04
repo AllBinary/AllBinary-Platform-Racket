@@ -30,22 +30,28 @@
         (send _baseMotionGestureEventListener jm_onScrolledMotionGestureEvent_1 _eventObject))))))
 (define (ScrolledMotionGesturesHandler.jclassValue) ScrolledMotionGesturesHandler%)
 
+(JR.registerClass! ScrolledMotionGesturesHandler% BasicEventHandler% #f)
+
 (define ScrolledMotionGesturesHandler.jcell_SINGLETON 'jnone)
 (define (ScrolledMotionGesturesHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? ScrolledMotionGesturesHandler.jcell_SINGLETON 'jnone) (set! ScrolledMotionGesturesHandler.jcell_SINGLETON (ScrolledMotionGesturesHandler.jnew_0)))
   ScrolledMotionGesturesHandler.jcell_SINGLETON)
-(define (ScrolledMotionGesturesHandler.jsetstatic_SINGLETON value) (set! ScrolledMotionGesturesHandler.jcell_SINGLETON value))
+(define (ScrolledMotionGesturesHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! ScrolledMotionGesturesHandler.jcell_SINGLETON value))
 
 (define (ScrolledMotionGesturesHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (ScrolledMotionGesturesHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new ScrolledMotionGesturesHandler% [jclass "ScrolledMotionGesturesHandler"]))
   (ScrolledMotionGesturesHandler.jinit_0 this)
   this)
 
 (define (ScrolledMotionGesturesHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (ScrolledMotionGesturesHandler.jstatic_SINGLETON)))))

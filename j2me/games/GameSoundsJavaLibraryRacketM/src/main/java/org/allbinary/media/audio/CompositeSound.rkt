@@ -31,12 +31,15 @@
         (send this jm_setPlayerP_1 (PlayerComposite.jnew_2 (AllBinaryMediaManager.jm_createPlayer_1 (send this jm_getResource_0)) 570)))))))
 (define (CompositeSound.jclassValue) CompositeSound%)
 
+(JR.registerClass! CompositeSound% Sound% #f)
+
 (define (CompositeSound.jinit_1 this _resource)
   (Sound.jinit_1 this _resource)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CompositeSound.jnew_1 _resource)
+  (JR.clinitChain Sound%)
   (define this (new CompositeSound% [jclass "CompositeSound"]))
   (CompositeSound.jinit_1 this _resource)
   this)

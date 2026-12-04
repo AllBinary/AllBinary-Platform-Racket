@@ -80,10 +80,13 @@
         (jreturn #f))))))
 (define (InGameFeatures.jclassValue) InGameFeatures%)
 
+(JR.registerClass! InGameFeatures% Init% #f)
+
 (define (InGameFeatures.jinit_0 this)
   (Init.jinit_0 this)
   (void))
 (define (InGameFeatures.jnew_0)
+  (JR.clinitChain Init%)
   (define this (new InGameFeatures% [jclass "InGameFeatures"]))
   (InGameFeatures.jinit_0 this)
   this)

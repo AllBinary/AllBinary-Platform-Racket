@@ -25,21 +25,27 @@
     (super-new)))
 (define (LayerManagerNoDebug.jclassValue) LayerManagerNoDebug%)
 
+(JR.registerClass! LayerManagerNoDebug% LayerManagerLoggingBase% #f)
+
 (define LayerManagerNoDebug.jcell_instance 'jnone)
 (define (LayerManagerNoDebug.jstatic_instance)
+  (JR.clinitChain LayerManagerLoggingBase%)
   (when (eq? LayerManagerNoDebug.jcell_instance 'jnone) (set! LayerManagerNoDebug.jcell_instance (LayerManagerNoDebug.jnew_0)))
   LayerManagerNoDebug.jcell_instance)
-(define (LayerManagerNoDebug.jsetstatic_instance value) (set! LayerManagerNoDebug.jcell_instance value))
+(define (LayerManagerNoDebug.jsetstatic_instance value)
+  (JR.clinitChain LayerManagerLoggingBase%) (set! LayerManagerNoDebug.jcell_instance value))
 
 (define (LayerManagerNoDebug.jinit_0 this)
   (LayerManagerLoggingBase.jinit_0 this)
   (void))
 (define (LayerManagerNoDebug.jnew_0)
+  (JR.clinitChain LayerManagerLoggingBase%)
   (define this (new LayerManagerNoDebug% [jclass "LayerManagerNoDebug"]))
   (LayerManagerNoDebug.jinit_0 this)
   this)
 
 (define (LayerManagerNoDebug.jm_getInstance_0)
+  (JR.clinitChain LayerManagerLoggingBase%)
     (let ()
       (let/ec jreturn
         (jreturn (LayerManagerNoDebug.jstatic_instance)))))

@@ -30,7 +30,6 @@
   (class OpenGLESImage%
     (super-new)
     (inherit/super jm_initTexture_1)
-    (field [f_logUtil JR.null])
     (field [f_a 0])
     (field [f_rectangle JR.null])
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
@@ -61,8 +60,10 @@
         (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D)))))))
 (define (OpenGLESGL11ExtImage.jclassValue) OpenGLESGL11ExtImage%)
 
+(JR.registerClass! OpenGLESGL11ExtImage% OpenGLESImage% #f)
+
 (define (OpenGLESGL11ExtImage.jinit_3 this _image _bitmapFactory _textureFactory)
-  (JR.superInit this 'jsuper_3 _image _bitmapFactory _textureFactory)
+  (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -72,6 +73,7 @@
         (send this jm_onDisplayChangeEvent_1 (get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
         (set-field! f_rectangle this (JR.typedArray #\I (vector 0 (send this jm_getHeight_0) (send this jm_getWidth_0) (JR.i32 (- (send this jm_getHeight_0)))))))))
 (define (OpenGLESGL11ExtImage.jnew_3 _image _bitmapFactory _textureFactory)
+  (JR.clinitChain OpenGLESImage%)
   (define this (new OpenGLESGL11ExtImage% [jclass "OpenGLESGL11ExtImage"]))
   (OpenGLESGL11ExtImage.jinit_3 this _image _bitmapFactory _textureFactory)
   this)

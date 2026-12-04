@@ -30,6 +30,8 @@
         (jreturn (send (get-field f_scrollSelectionForm this) jm_paintItemVertical_5 _graphics _index _item _dx _dy)))))))
 (define (ScrollSelectionFormVerticalPaintable.jclassValue) ScrollSelectionFormVerticalPaintable%)
 
+(JR.registerClass! ScrollSelectionFormVerticalPaintable% ItemIndexPaintable% #f)
+
 (define (ScrollSelectionFormVerticalPaintable.jinit_1 this _scrollSelectionForm)
   (ItemIndexPaintable.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_scrollSelectionForm this _scrollSelectionForm))))
 (define (ScrollSelectionFormVerticalPaintable.jnew_1 _scrollSelectionForm)
+  (JR.clinitChain ItemIndexPaintable%)
   (define this (new ScrollSelectionFormVerticalPaintable% [jclass "ScrollSelectionFormVerticalPaintable"]))
   (ScrollSelectionFormVerticalPaintable.jinit_1 this _scrollSelectionForm)
   this)

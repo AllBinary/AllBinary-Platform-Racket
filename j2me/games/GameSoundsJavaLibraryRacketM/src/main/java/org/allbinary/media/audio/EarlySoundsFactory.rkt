@@ -35,21 +35,27 @@
         (jreturn _soundInterfaceArray))))))
 (define (EarlySoundsFactory.jclassValue) EarlySoundsFactory%)
 
+(JR.registerClass! EarlySoundsFactory% BaseSoundsFactory% #f)
+
 (define EarlySoundsFactory.jcell_instance 'jnone)
 (define (EarlySoundsFactory.jstatic_instance)
+  (JR.clinitChain BaseSoundsFactory%)
   (when (eq? EarlySoundsFactory.jcell_instance 'jnone) (set! EarlySoundsFactory.jcell_instance (EarlySoundsFactory.jnew_0)))
   EarlySoundsFactory.jcell_instance)
-(define (EarlySoundsFactory.jsetstatic_instance value) (set! EarlySoundsFactory.jcell_instance value))
+(define (EarlySoundsFactory.jsetstatic_instance value)
+  (JR.clinitChain BaseSoundsFactory%) (set! EarlySoundsFactory.jcell_instance value))
 
 (define (EarlySoundsFactory.jinit_0 this)
   (BaseSoundsFactory.jinit_0 this)
   (void))
 (define (EarlySoundsFactory.jnew_0)
+  (JR.clinitChain BaseSoundsFactory%)
   (define this (new EarlySoundsFactory% [jclass "EarlySoundsFactory"]))
   (EarlySoundsFactory.jinit_0 this)
   this)
 
 (define (EarlySoundsFactory.jm_getInstance_0)
+  (JR.clinitChain BaseSoundsFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (EarlySoundsFactory.jstatic_instance)))))

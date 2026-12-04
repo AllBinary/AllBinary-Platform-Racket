@@ -46,6 +46,8 @@
         (jreturn (get-field f_id this)))))))
 (define (CellPosition.jclassValue) CellPosition%)
 
+(JR.registerClass! CellPosition% V% #f)
+
 (define (CellPosition.jinit_4 this _column _row _columns _rows)
   (V.jinit_0 this)
     
@@ -57,16 +59,19 @@
         (set-field! f_row this _row)
         (set-field! f_id this (JR.i32 (+ (JR.i32 (* _row _columns)) _column))))))
 (define (CellPosition.jnew_4 _column _row _columns _rows)
+  (JR.clinitChain V%)
   (define this (new CellPosition% [jclass "CellPosition"]))
   (CellPosition.jinit_4 this _column _row _columns _rows)
   this)
 
 (define (CellPosition.jm_toStringCellPosition_1 _basicGeographicMapCellPosition)
+  (JR.clinitChain V%)
     (let ()
       (let/ec jreturn
         (jreturn (CellPosition.jm_toStringColRow_2 (send _basicGeographicMapCellPosition jm_getColumn_0) (send _basicGeographicMapCellPosition jm_getRow_0))))))
 
 (define (CellPosition.jm_toStringColRow_2 _i_column _i_row)
+  (JR.clinitChain V%)
     (let ([_stringBuffer JR.null][_commonSeps JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))

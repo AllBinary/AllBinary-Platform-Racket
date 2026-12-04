@@ -48,7 +48,7 @@
     (field [f_name JR.null])
     (field [f_animationInterface JR.null])
     (field [f_backgroundColor 0])
-    (define/override (jm_updateMeasurement_1 _graphics)
+    (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_commonButtons JR.null][_font JR.null])
       (let/ec jreturn
         (set! _commonButtons (CommonButtons.jm_getInstance_0))
@@ -135,7 +135,10 @@
         (send _graphics jm_drawString_4 (send this jm_getName_0) (get-field f_textX this) (get-field f_y this) 0))))))
 (define (SelectionHudPaintable.jclassValue) SelectionHudPaintable%)
 
+(JR.registerClass! SelectionHudPaintable% InitUpdatePaintable% #f)
+
 (define (SelectionHudPaintable.jinit_0 this)
+  (InitUpdatePaintable.jinit_0 this)
     (set-field! f_y this (JR.i32 (+ (get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0)) 17)))
     
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -155,6 +158,7 @@
         (send this jm_update_0)
         (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 10000)))))
 (define (SelectionHudPaintable.jnew_0)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new SelectionHudPaintable% [jclass "SelectionHudPaintable"]))
   (SelectionHudPaintable.jinit_0 this)
   this)

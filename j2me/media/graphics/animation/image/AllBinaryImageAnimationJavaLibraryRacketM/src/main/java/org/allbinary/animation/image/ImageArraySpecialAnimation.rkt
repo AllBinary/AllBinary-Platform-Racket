@@ -71,6 +71,8 @@
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ImageArraySpecialAnimation.jclassValue) ImageArraySpecialAnimation%)
 
+(JR.registerClass! ImageArraySpecialAnimation% ImageArrayAnimation% #f)
+
 (define (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
   (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
@@ -81,6 +83,7 @@
         (void)
         (send this jm_reset_0))))
 (define (ImageArraySpecialAnimation.jnew_2 _imageArray _animationBehavior)
+  (JR.clinitChain ImageArrayAnimation%)
   (define this (new ImageArraySpecialAnimation% [jclass "ImageArraySpecialAnimation"]))
   (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
   this)

@@ -52,6 +52,8 @@
             (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Special Name: ") jm_append_1 (send this jm_getSpecialName_0)) jm_toString_0) this (get-field f_CONSTRUCTOR _commonStrings))))))))
 (define (AbeClientInformation.jclassValue) AbeClientInformation%)
 
+(JR.registerClass! AbeClientInformation% ClientInformation% #f)
+
 (define (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
   (ClientInformation.jinit_4 this _name _version _specialName _shortName)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -59,6 +61,7 @@
       (let/ec jreturn
         (void))))
 (define (AbeClientInformation.jnew_4 _name _version _specialName _shortName)
+  (JR.clinitChain ClientInformation%)
   (define this (new AbeClientInformation% [jclass "AbeClientInformation"]))
   (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
   this)

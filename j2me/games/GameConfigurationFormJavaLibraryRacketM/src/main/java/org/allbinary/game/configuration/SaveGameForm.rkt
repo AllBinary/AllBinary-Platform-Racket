@@ -39,11 +39,15 @@
         (send this jm_setCommandListener_1 _cmdListener))))))
 (define (SaveGameForm.jclassValue) SaveGameForm%)
 
+(JR.registerClass! SaveGameForm% CommandForm% #f)
+
 (define SaveGameForm.jcell_FORM 'jnone)
 (define (SaveGameForm.jstatic_FORM)
+  (JR.clinitChain CommandForm%)
   (when (eq? SaveGameForm.jcell_FORM 'jnone) (set! SaveGameForm.jcell_FORM (CommandForm.jm_getNullCommandForm_0)))
   SaveGameForm.jcell_FORM)
-(define (SaveGameForm.jsetstatic_FORM value) (set! SaveGameForm.jcell_FORM value))
+(define (SaveGameForm.jsetstatic_FORM value)
+  (JR.clinitChain CommandForm%) (set! SaveGameForm.jcell_FORM value))
 
 (define (SaveGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
@@ -56,17 +60,20 @@
         (send (get-field f_meUtil this) jm_appendItem_2 this (TextField.jnew_4 "Name: " _timeString 30 (TextField.jstatic_ANY)))
         (send this jm_initCommands_1 _commandListener))))
 (define (SaveGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CommandForm%)
   (define this (new SaveGameForm% [jclass "SaveGameForm"]))
   (SaveGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)
 
 (define (SaveGameForm.jm_createForm_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CommandForm%)
     (let ()
       (let/ec jreturn
         (set! SaveGameForm.jcell_FORM (SaveGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor))
         (jreturn (SaveGameForm.jstatic_FORM)))))
 
 (define (SaveGameForm.jm_getInstance_0)
+  (JR.clinitChain CommandForm%)
     (let ()
       (let/ec jreturn
         (jreturn (SaveGameForm.jstatic_FORM)))))

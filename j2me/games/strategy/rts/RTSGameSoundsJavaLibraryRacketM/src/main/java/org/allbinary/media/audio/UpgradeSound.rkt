@@ -24,23 +24,29 @@
     (super-new)))
 (define (UpgradeSound.jclassValue) UpgradeSound%)
 
+(JR.registerClass! UpgradeSound% CompositeSound% #f)
+
 (define UpgradeSound.jcell_soundInterface 'jnone)
 (define (UpgradeSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? UpgradeSound.jcell_soundInterface 'jnone) (set! UpgradeSound.jcell_soundInterface (UpgradeSound.jnew_0)))
   UpgradeSound.jcell_soundInterface)
-(define (UpgradeSound.jsetstatic_soundInterface value) (set! UpgradeSound.jcell_soundInterface value))
+(define (UpgradeSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! UpgradeSound.jcell_soundInterface value))
 
 (define (UpgradeSound.jinit_0 this)
-  (JR.superInit this 'jsuper_1 "resource:/wav/upgrade.wav")
+  (CompositeSound.jinit_1 this "resource:/wav/upgrade.wav")
     (let ()
       (let/ec jreturn
         (void))))
 (define (UpgradeSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new UpgradeSound% [jclass "UpgradeSound"]))
   (UpgradeSound.jinit_0 this)
   this)
 
 (define (UpgradeSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (UpgradeSound.jstatic_soundInterface)))))

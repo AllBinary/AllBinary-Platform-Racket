@@ -102,11 +102,15 @@
                 (set! _column (JR.i32 (+ _column 1))) (jloop))))))))))
 (define (PathFindingInfoFactory.jclassValue) PathFindingInfoFactory%)
 
+(JR.registerClass! PathFindingInfoFactory% BasePathFindingInfoFactory% #f)
+
 (define PathFindingInfoFactory.jcell_instance 'jnone)
 (define (PathFindingInfoFactory.jstatic_instance)
+  (JR.clinitChain BasePathFindingInfoFactory%)
   (when (eq? PathFindingInfoFactory.jcell_instance 'jnone) (set! PathFindingInfoFactory.jcell_instance JR.null))
   PathFindingInfoFactory.jcell_instance)
-(define (PathFindingInfoFactory.jsetstatic_instance value) (set! PathFindingInfoFactory.jcell_instance value))
+(define (PathFindingInfoFactory.jsetstatic_instance value)
+  (JR.clinitChain BasePathFindingInfoFactory%) (set! PathFindingInfoFactory.jcell_instance value))
 
 (define (PathFindingInfoFactory.jinit_2 this _pathFinderGraphVisitorFactoryInterface _max)
   (BasePathFindingInfoFactory.jinit_0 this)
@@ -124,16 +128,19 @@
         (set-field! f_basicGeographicMapGraph this (BasicGeographicMapGraph.jnew_1 (send (get-field f_pathFindingInfo this) jm_getPathFindingNodeCostInfoFactoryInterface_0)))
         (set-field! f_pathFinderGraphVisitorFactoryInterface this _pathFinderGraphVisitorFactoryInterface))))
 (define (PathFindingInfoFactory.jnew_2 _pathFinderGraphVisitorFactoryInterface _max)
+  (JR.clinitChain BasePathFindingInfoFactory%)
   (define this (new PathFindingInfoFactory% [jclass "PathFindingInfoFactory"]))
   (PathFindingInfoFactory.jinit_2 this _pathFinderGraphVisitorFactoryInterface _max)
   this)
 
 (define (PathFindingInfoFactory.jm_getInstance_0)
+  (JR.clinitChain BasePathFindingInfoFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (PathFindingInfoFactory.jstatic_instance)))))
 
 (define (PathFindingInfoFactory.jm_initMax_1 _max)
+  (JR.clinitChain BasePathFindingInfoFactory%)
     (let ()
       (let/ec jreturn
         (set! PathFindingInfoFactory.jcell_instance (PathFindingInfoFactory.jnew_2 (SimplePathFinderGraphVisitorFactory.jnew_3 1 1 (Integer.jstatic_MAX_VALUE)) _max)))))

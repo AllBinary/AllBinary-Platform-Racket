@@ -81,6 +81,8 @@
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (TweenedImageAnimation.jclassValue) TweenedImageAnimation%)
 
+(JR.registerClass! TweenedImageAnimation% IndexedAnimation% #f)
+
 (define (TweenedImageAnimation.jinit_5 this _image _dx _dy _totalFrames _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -98,6 +100,7 @@
         (set-field! f_totalFrames this _totalFrames)
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this))))))
 (define (TweenedImageAnimation.jnew_5 _image _dx _dy _totalFrames _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new TweenedImageAnimation% [jclass "TweenedImageAnimation"]))
   (TweenedImageAnimation.jinit_5 this _image _dx _dy _totalFrames _animationBehavior)
   this)

@@ -40,8 +40,10 @@
             (JR.className (vector-ref (get-field f_animationArray this) _index))) (jloop))))))))))
 (define (LayerInterfaceFactoryImageItem.jclassValue) LayerInterfaceFactoryImageItem%)
 
+(JR.registerClass! LayerInterfaceFactoryImageItem% ABCustomImageItem% #f)
+
 (define (LayerInterfaceFactoryImageItem.jinit_7 this _label _img _layout _altText _basicColor _animationArray _layerInterfaceFactoryInterface)
-  (JR.superInit this 'jsuper_6 _label _img _layout _altText _basicColor 0)
+  (ABCustomImageItem.jinit_6 this _label _img _layout _altText _basicColor 0)
     
     
     (let ()
@@ -50,6 +52,7 @@
         (set-field! f_animationArray this _animationArray)
         (set-field! f_layerInterfaceFactoryInterface this _layerInterfaceFactoryInterface))))
 (define (LayerInterfaceFactoryImageItem.jnew_7 _label _img _layout _altText _basicColor _animationArray _layerInterfaceFactoryInterface)
+  (JR.clinitChain ABCustomImageItem%)
   (define this (new LayerInterfaceFactoryImageItem% [jclass "LayerInterfaceFactoryImageItem"]))
   (LayerInterfaceFactoryImageItem.jinit_7 this _label _img _layout _altText _basicColor _animationArray _layerInterfaceFactoryInterface)
   this)

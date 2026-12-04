@@ -26,12 +26,16 @@
     (field [f_selectedRTSLayersPlayerGameInput JR.null])))
 (define (SelectedRTSLayersPlayerGameInputProcessor.jclassValue) SelectedRTSLayersPlayerGameInputProcessor%)
 
+(JR.registerClass! SelectedRTSLayersPlayerGameInputProcessor% GameInputProcessor% #f)
+
 (define (SelectedRTSLayersPlayerGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
+  (GameInputProcessor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
         (set-field! f_selectedRTSLayersPlayerGameInput this _selectedRTSLayersPlayerGameInput))))
 (define (SelectedRTSLayersPlayerGameInputProcessor.jnew_1 _selectedRTSLayersPlayerGameInput)
+  (JR.clinitChain GameInputProcessor%)
   (define this (new SelectedRTSLayersPlayerGameInputProcessor% [jclass "SelectedRTSLayersPlayerGameInputProcessor"]))
   (SelectedRTSLayersPlayerGameInputProcessor.jinit_1 this _selectedRTSLayersPlayerGameInput)
   this)

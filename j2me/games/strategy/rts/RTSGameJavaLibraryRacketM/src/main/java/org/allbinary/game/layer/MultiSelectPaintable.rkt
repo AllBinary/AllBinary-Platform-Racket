@@ -85,6 +85,8 @@
         (send _graphics jm_drawString_4 (get-field f_rootNamesString this) (get-field f_textX this) (get-field f_textLine2Y this) 0))))))
 (define (MultiSelectPaintable.jclassValue) MultiSelectPaintable%)
 
+(JR.registerClass! MultiSelectPaintable% SelectionHudPaintable% #f)
+
 (define (MultiSelectPaintable.jinit_0 this)
   (SelectionHudPaintable.jinit_0 this)
     (set-field! f_rootNameList this (BasicArrayListD.jnew_0))
@@ -97,6 +99,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (MultiSelectPaintable.jnew_0)
+  (JR.clinitChain SelectionHudPaintable%)
   (define this (new MultiSelectPaintable% [jclass "MultiSelectPaintable"]))
   (MultiSelectPaintable.jinit_0 this)
   this)

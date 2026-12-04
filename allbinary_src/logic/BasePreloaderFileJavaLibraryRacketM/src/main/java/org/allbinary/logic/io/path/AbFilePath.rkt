@@ -28,6 +28,8 @@
     (super-new)))
 (define (AbFilePath.jclassValue) AbFilePath%)
 
+(JR.registerClass! AbFilePath% AbPath% #f)
+
 (define (AbFilePath.jinit_1 this _aPath)
   (AbPath.jinit_2 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ([_pathData JR.null][_abPathUtil JR.null])
@@ -39,6 +41,7 @@
         (send this jm_setName_1 (send _pathData jm_getNameFromPath_1 _aPath))
         (send this jm_setPath_1 (send _abPathUtil jm_adjust_1 (send this jm_getPathFromPath_1 (JR.toString (send _abPathUtil jm_removeNameFromPath_1 _aPath))))))))
 (define (AbFilePath.jnew_1 _aPath)
+  (JR.clinitChain AbPath%)
   (define this (new AbFilePath% [jclass "AbFilePath"]))
   (AbFilePath.jinit_1 this _aPath)
   this)

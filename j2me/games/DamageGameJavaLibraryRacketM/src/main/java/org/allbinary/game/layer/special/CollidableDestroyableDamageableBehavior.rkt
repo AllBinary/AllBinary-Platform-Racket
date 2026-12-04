@@ -50,6 +50,8 @@
         (ForcedLogUtil.jm_log_2 "No Longer Used" this))))))
 (define (CollidableDestroyableDamageableBehavior.jclassValue) CollidableDestroyableDamageableBehavior%)
 
+(JR.registerClass! CollidableDestroyableDamageableBehavior% CollidableBaseBehavior% #f)
+
 (define (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
   (CollidableBaseBehavior.jinit_1 this _collidable)
     (set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
@@ -57,6 +59,7 @@
       (let/ec jreturn
         (void))))
 (define (CollidableDestroyableDamageableBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableBaseBehavior%)
   (define this (new CollidableDestroyableDamageableBehavior% [jclass "CollidableDestroyableDamageableBehavior"]))
   (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
   this)

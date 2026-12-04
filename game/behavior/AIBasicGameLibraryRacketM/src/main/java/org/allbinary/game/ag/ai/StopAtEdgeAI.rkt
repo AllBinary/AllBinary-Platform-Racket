@@ -55,12 +55,15 @@
             (JR.className (send _velocityProperties jm_getVelocityXBasicDecimalP_0)))))))))
 (define (StopAtEdgeAI.jclassValue) StopAtEdgeAI%)
 
+(JR.registerClass! StopAtEdgeAI% BasicAI% #f)
+
 (define (StopAtEdgeAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (StopAtEdgeAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new StopAtEdgeAI% [jclass "StopAtEdgeAI"]))
   (StopAtEdgeAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

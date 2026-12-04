@@ -36,11 +36,14 @@
         (jreturn (JR.i64 (+ (send _raceTrackGeographicMapCellType jm_getTravelCost_0) (send _raceTrackGeographicMapCellType2 jm_getTravelCost_0)))))))))
 (define (PathFindingNodeCostInfoFactory.jclassValue) PathFindingNodeCostInfoFactory%)
 
+(JR.registerClass! PathFindingNodeCostInfoFactory% PathFindingNodeCostInfoFactoryBase% #f)
+
 (define (PathFindingNodeCostInfoFactory.jinit_1 this _max)
   (PathFindingNodeCostInfoFactoryBase.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (PathFindingNodeCostInfoFactory.jnew_1 _max)
+  (JR.clinitChain PathFindingNodeCostInfoFactoryBase%)
   (define this (new PathFindingNodeCostInfoFactory% [jclass "PathFindingNodeCostInfoFactory"]))
   (PathFindingNodeCostInfoFactory.jinit_1 this _max)
   this)

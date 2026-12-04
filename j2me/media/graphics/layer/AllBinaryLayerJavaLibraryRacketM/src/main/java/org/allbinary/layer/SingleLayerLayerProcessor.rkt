@@ -31,12 +31,15 @@
         (send this jm_processAt_3 _allBinaryLayerManager (send _layerManager jm_getLayerAt_1 0) 0))))))
 (define (SingleLayerLayerProcessor.jclassValue) SingleLayerLayerProcessor%)
 
+(JR.registerClass! SingleLayerLayerProcessor% LayerProcessor% #f)
+
 (define (SingleLayerLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (SingleLayerLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (SingleLayerLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new SingleLayerLayerProcessor% [jclass "SingleLayerLayerProcessor"]))
   (SingleLayerLayerProcessor.jinit_0 this)
   this)

@@ -105,11 +105,15 @@
                 (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_noMoneyGameNotificationEvent this)))))))))))
 (define (UnitRTSFormInput.jclassValue) UnitRTSFormInput%)
 
+(JR.registerClass! UnitRTSFormInput% RTSFormInput% #f)
+
 (define UnitRTSFormInput.jcell_DECAL_ID 'jnone)
 (define (UnitRTSFormInput.jstatic_DECAL_ID)
+  (JR.clinitChain RTSFormInput%)
   (when (eq? UnitRTSFormInput.jcell_DECAL_ID 'jnone) (set! UnitRTSFormInput.jcell_DECAL_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 23)))
   UnitRTSFormInput.jcell_DECAL_ID)
-(define (UnitRTSFormInput.jsetstatic_DECAL_ID value) (set! UnitRTSFormInput.jcell_DECAL_ID value))
+(define (UnitRTSFormInput.jsetstatic_DECAL_ID value)
+  (JR.clinitChain RTSFormInput%) (set! UnitRTSFormInput.jcell_DECAL_ID value))
 
 (define (UnitRTSFormInput.jinit_1 this _groupInterface)
   (RTSFormInput.jinit_1 this _groupInterface)
@@ -124,6 +128,7 @@
         (set-field! f_newUnitGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NEW_UNIT (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
         (JR.className (send this jm_getHashtable_0)))))
 (define (UnitRTSFormInput.jnew_1 _groupInterface)
+  (JR.clinitChain RTSFormInput%)
   (define this (new UnitRTSFormInput% [jclass "UnitRTSFormInput"]))
   (UnitRTSFormInput.jinit_1 this _groupInterface)
   this)

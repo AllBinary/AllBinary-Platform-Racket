@@ -43,6 +43,8 @@
         (jreturn (get-field f_TRUE this)))))))
 (define (LastKeyAIVisitor.jclassValue) LastKeyAIVisitor%)
 
+(JR.registerClass! LastKeyAIVisitor% Visitor% #f)
+
 (define (LastKeyAIVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -50,6 +52,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (LastKeyAIVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new LastKeyAIVisitor% [jclass "LastKeyAIVisitor"]))
   (LastKeyAIVisitor.jinit_0 this)
   this)

@@ -47,12 +47,15 @@
             (send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (send _displayInfo jm_getLastHeight_0) _height)) (send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverAtEndAI.jclassValue) ScrollOverAtEndAI%)
 
+(JR.registerClass! ScrollOverAtEndAI% BasicAI% #f)
+
 (define (ScrollOverAtEndAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ScrollOverAtEndAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new ScrollOverAtEndAI% [jclass "ScrollOverAtEndAI"]))
   (ScrollOverAtEndAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

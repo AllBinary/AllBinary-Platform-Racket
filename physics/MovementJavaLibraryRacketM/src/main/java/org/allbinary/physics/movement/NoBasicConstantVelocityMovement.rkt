@@ -30,12 +30,15 @@
       (let/ec jreturn (void))))))
 (define (NoBasicConstantVelocityMovement.jclassValue) NoBasicConstantVelocityMovement%)
 
+(JR.registerClass! NoBasicConstantVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (NoBasicConstantVelocityMovement.jinit_0 this)
   (BasicConstantVelocityMovement.jinit_2 this (BasicDecimal.jstatic_ZERO_BIGDECIMAL) (BasicVelocityProperties.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (NoBasicConstantVelocityMovement.jnew_0)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new NoBasicConstantVelocityMovement% [jclass "NoBasicConstantVelocityMovement"]))
   (NoBasicConstantVelocityMovement.jinit_0 this)
   this)

@@ -27,6 +27,8 @@
     (super-new)))
 (define (GPointCircularPool.jclassValue) GPointCircularPool%)
 
+(JR.registerClass! GPointCircularPool% BaseCircularPool% #f)
+
 (define (GPointCircularPool.jinit_1 this _size)
   (BaseCircularPool.jinit_0 this)
     (let ([_index JR.null])
@@ -40,6 +42,7 @@
             (vector-set! (get-field f_OBJECT_ARRAY this) _index (CustomGPoint.jm_getInstance3_2 0 0)))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
 (define (GPointCircularPool.jnew_1 _size)
+  (JR.clinitChain BaseCircularPool%)
   (define this (new GPointCircularPool% [jclass "GPointCircularPool"]))
   (GPointCircularPool.jinit_1 this _size)
   this)

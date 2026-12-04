@@ -26,12 +26,16 @@
     (field [f_unitLayer JR.null])))
 (define (UnitGameInputProcessor.jclassValue) UnitGameInputProcessor%)
 
+(JR.registerClass! UnitGameInputProcessor% GameInputProcessor% #f)
+
 (define (UnitGameInputProcessor.jinit_1 this _unitLayer)
+  (GameInputProcessor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
         (set-field! f_unitLayer this _unitLayer))))
 (define (UnitGameInputProcessor.jnew_1 _unitLayer)
+  (JR.clinitChain GameInputProcessor%)
   (define this (new UnitGameInputProcessor% [jclass "UnitGameInputProcessor"]))
   (UnitGameInputProcessor.jinit_1 this _unitLayer)
   this)

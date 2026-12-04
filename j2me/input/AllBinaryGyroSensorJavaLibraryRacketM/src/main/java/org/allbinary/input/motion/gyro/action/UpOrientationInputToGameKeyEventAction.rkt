@@ -28,11 +28,15 @@
     (super-new)))
 (define (UpOrientationInputToGameKeyEventAction.jclassValue) UpOrientationInputToGameKeyEventAction%)
 
+(JR.registerClass! UpOrientationInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define UpOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (UpOrientationInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? UpOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! UpOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   UpOrientationInputToGameKeyEventAction.jcell_instance)
-(define (UpOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! UpOrientationInputToGameKeyEventAction.jcell_instance value))
+(define (UpOrientationInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! UpOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (UpOrientationInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (UpOrientationInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new UpOrientationInputToGameKeyEventAction% [jclass "UpOrientationInputToGameKeyEventAction"]))
   (UpOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (UpOrientationInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (UpOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

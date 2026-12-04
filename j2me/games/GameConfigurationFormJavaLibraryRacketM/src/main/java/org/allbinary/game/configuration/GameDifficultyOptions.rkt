@@ -104,6 +104,8 @@
         (jreturn _value))))))
 (define (GameDifficultyOptions.jclassValue) GameDifficultyOptions%)
 
+(JR.registerClass! GameDifficultyOptions% CommandForm% #f)
+
 (define (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
@@ -118,6 +120,7 @@
         (set! _gameDifficultyFactory (GameDifficultyFactory.jm_getInstance_0))
         (send this jm_setSelectedId_1 (send _gameDifficultyFactory jm_getLevel_0)))))
 (define (GameDifficultyOptions.jnew_5 _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CommandForm%)
   (define this (new GameDifficultyOptions% [jclass "GameDifficultyOptions"]))
   (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
   this)

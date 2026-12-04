@@ -31,22 +31,28 @@
         (jreturn (OpenGLBitmap.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
 (define (OpenGLBitmapFactory.jclassValue) OpenGLBitmapFactory%)
 
+(JR.registerClass! OpenGLBitmapFactory% PlatformBitmapBaseFactory% #f)
+
 (define OpenGLBitmapFactory.jcell_instance 'jnone)
 (define (OpenGLBitmapFactory.jstatic_instance)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
   (when (eq? OpenGLBitmapFactory.jcell_instance 'jnone) (set! OpenGLBitmapFactory.jcell_instance (OpenGLBitmapFactory.jnew_0)))
   OpenGLBitmapFactory.jcell_instance)
-(define (OpenGLBitmapFactory.jsetstatic_instance value) (set! OpenGLBitmapFactory.jcell_instance value))
+(define (OpenGLBitmapFactory.jsetstatic_instance value)
+  (JR.clinitChain PlatformBitmapBaseFactory%) (set! OpenGLBitmapFactory.jcell_instance value))
 
 (define (OpenGLBitmapFactory.jinit_0 this)
   (PlatformBitmapBaseFactory.jinit_0 this)
     (set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   (void))
 (define (OpenGLBitmapFactory.jnew_0)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
   (define this (new OpenGLBitmapFactory% [jclass "OpenGLBitmapFactory"]))
   (OpenGLBitmapFactory.jinit_0 this)
   this)
 
 (define (OpenGLBitmapFactory.jm_getInstance_0)
+  (JR.clinitChain PlatformBitmapBaseFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLBitmapFactory.jstatic_instance)))))

@@ -44,10 +44,14 @@
             (jreturn _list)))))))
 (define (RTSTouchButtonsBuilder.jclassValue) RTSTouchButtonsBuilder%)
 
+(JR.registerClass! RTSTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define (RTSTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (RTSTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new RTSTouchButtonsBuilder% [jclass "RTSTouchButtonsBuilder"]))
   (RTSTouchButtonsBuilder.jinit_0 this)
   this)

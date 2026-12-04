@@ -47,11 +47,14 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (DynamicRaceTracksPathPrinter.jclassValue) DynamicRaceTracksPathPrinter%)
 
+(JR.registerClass! DynamicRaceTracksPathPrinter% RaceTracksPathPrinter% #f)
+
 (define (DynamicRaceTracksPathPrinter.jinit_0 this)
   (RaceTracksPathPrinter.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (DynamicRaceTracksPathPrinter.jnew_0)
+  (JR.clinitChain RaceTracksPathPrinter%)
   (define this (new DynamicRaceTracksPathPrinter% [jclass "DynamicRaceTracksPathPrinter"]))
   (DynamicRaceTracksPathPrinter.jinit_0 this)
   this)

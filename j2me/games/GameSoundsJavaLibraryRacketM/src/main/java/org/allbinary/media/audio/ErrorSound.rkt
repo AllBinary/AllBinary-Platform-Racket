@@ -25,11 +25,15 @@
     (super-new)))
 (define (ErrorSound.jclassValue) ErrorSound%)
 
+(JR.registerClass! ErrorSound% CompositeSound% #f)
+
 (define ErrorSound.jcell_soundInterface 'jnone)
 (define (ErrorSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? ErrorSound.jcell_soundInterface 'jnone) (set! ErrorSound.jcell_soundInterface (ErrorSound.jnew_0)))
   ErrorSound.jcell_soundInterface)
-(define (ErrorSound.jsetstatic_soundInterface value) (set! ErrorSound.jcell_soundInterface value))
+(define (ErrorSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! ErrorSound.jcell_soundInterface value))
 
 (define (ErrorSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/error.wav")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (ErrorSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new ErrorSound% [jclass "ErrorSound"]))
   (ErrorSound.jinit_0 this)
   this)
 
 (define (ErrorSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (ErrorSound.jstatic_soundInterface)))))

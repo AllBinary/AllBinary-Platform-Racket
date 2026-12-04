@@ -82,21 +82,27 @@
         (send _allBinaryGameCanvas jm_setHighScore2_5 _abeClientInformation _name _score _autoSubmit _isLast))))))
 (define (BaseGameBehavior.jclassValue) BaseGameBehavior%)
 
+(JR.registerClass! BaseGameBehavior% DemoGameBehavior% #f)
+
 (define BaseGameBehavior.jcell_instanceC 'jnone)
 (define (BaseGameBehavior.jstatic_instanceC)
+  (JR.clinitChain DemoGameBehavior%)
   (when (eq? BaseGameBehavior.jcell_instanceC 'jnone) (set! BaseGameBehavior.jcell_instanceC (BaseGameBehavior.jnew_0)))
   BaseGameBehavior.jcell_instanceC)
-(define (BaseGameBehavior.jsetstatic_instanceC value) (set! BaseGameBehavior.jcell_instanceC value))
+(define (BaseGameBehavior.jsetstatic_instanceC value)
+  (JR.clinitChain DemoGameBehavior%) (set! BaseGameBehavior.jcell_instanceC value))
 
 (define (BaseGameBehavior.jinit_0 this)
   (DemoGameBehavior.jinit_0 this)
   (void))
 (define (BaseGameBehavior.jnew_0)
+  (JR.clinitChain DemoGameBehavior%)
   (define this (new BaseGameBehavior% [jclass "BaseGameBehavior"]))
   (BaseGameBehavior.jinit_0 this)
   this)
 
 (define (BaseGameBehavior.jm_getInstance_0)
+  (JR.clinitChain DemoGameBehavior%)
     (let ()
       (let/ec jreturn
         (jreturn (BaseGameBehavior.jstatic_instanceC)))))

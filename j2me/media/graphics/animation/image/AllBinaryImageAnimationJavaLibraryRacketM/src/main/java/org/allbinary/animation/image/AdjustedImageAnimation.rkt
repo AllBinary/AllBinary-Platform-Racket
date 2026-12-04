@@ -52,6 +52,8 @@
         (jreturn (get-field f_dy this)))))))
 (define (AdjustedImageAnimation.jclassValue) AdjustedImageAnimation%)
 
+(JR.registerClass! AdjustedImageAnimation% ImageAnimation% #f)
+
 (define (AdjustedImageAnimation.jinit_4 this _image _dx _dy _animationBehavior)
   (ImageAnimation.jinit_2 this _image _animationBehavior)
     
@@ -61,6 +63,7 @@
         (void)
         (send this jm_init_2 _dx _dy))))
 (define (AdjustedImageAnimation.jnew_4 _image _dx _dy _animationBehavior)
+  (JR.clinitChain ImageAnimation%)
   (define this (new AdjustedImageAnimation% [jclass "AdjustedImageAnimation"]))
   (AdjustedImageAnimation.jinit_4 this _image _dx _dy _animationBehavior)
   this)

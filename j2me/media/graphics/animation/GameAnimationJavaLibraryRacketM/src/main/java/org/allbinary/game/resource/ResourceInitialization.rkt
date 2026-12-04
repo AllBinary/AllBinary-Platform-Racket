@@ -25,10 +25,13 @@
     (super-new)))
 (define (ResourceInitialization.jclassValue) ResourceInitialization%)
 
+(JR.registerClass! ResourceInitialization% Init% #f)
+
 (define (ResourceInitialization.jinit_0 this)
   (Init.jinit_0 this)
   (void))
 (define (ResourceInitialization.jnew_0)
+  (JR.clinitChain Init%)
   (define this (new ResourceInitialization% [jclass "ResourceInitialization"]))
   (ResourceInitialization.jinit_0 this)
   this)

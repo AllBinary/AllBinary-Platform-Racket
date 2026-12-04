@@ -264,8 +264,10 @@
         (jreturn (get-field f_preSelectedRTSLayersList this)))))))
 (define (SelectedRTSLayersPlayerGameInput.jclassValue) SelectedRTSLayersPlayerGameInput%)
 
+(JR.registerClass! SelectedRTSLayersPlayerGameInput% PlayerGameInput% #f)
+
 (define (SelectedRTSLayersPlayerGameInput.jinit_5 this _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
-  (JR.superInit this 'jsuper_3 _list (BasicArrayListD.jnew_0) _playerInputId)
+  (PlayerGameInput.jinit_3 this _list (BasicArrayListD.jnew_0) _playerInputId)
     (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     
     (set-field! f_isSingleKeyProcessing this (or (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))) (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_PRESS (InputFeatureFactory.jm_getInstance_0)))))
@@ -290,6 +292,7 @@
         (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
         (set-field! f_downgradeGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_DOWNGRADE (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (SelectedRTSLayersPlayerGameInput.jnew_5 _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new SelectedRTSLayersPlayerGameInput% [jclass "SelectedRTSLayersPlayerGameInput"]))
   (SelectedRTSLayersPlayerGameInput.jinit_5 this _towerInfoPaintable _rtsPlayerLayerInterface _list _playerInputId _selectRTSLayerVisitorFactoryInterface)
   this)

@@ -35,6 +35,8 @@
         (jreturn (get-field f_scrollSelectionForm this)))))))
 (define (AdvancedRTSLayerFormFactory.jclassValue) AdvancedRTSLayerFormFactory%)
 
+(JR.registerClass! AdvancedRTSLayerFormFactory% RTSLayerFormFactory% #f)
+
 (define (AdvancedRTSLayerFormFactory.jinit_2 this _label _itemArrayFactoryInterface)
   (RTSLayerFormFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -49,6 +51,7 @@
             (set! _scrollSelectionForm (RTSScrollSelectionFormFactory.jm_getInstance_2 _label _items)))
         (set-field! f_scrollSelectionForm this _scrollSelectionForm))))
 (define (AdvancedRTSLayerFormFactory.jnew_2 _label _itemArrayFactoryInterface)
+  (JR.clinitChain RTSLayerFormFactory%)
   (define this (new AdvancedRTSLayerFormFactory% [jclass "AdvancedRTSLayerFormFactory"]))
   (AdvancedRTSLayerFormFactory.jinit_2 this _label _itemArrayFactoryInterface)
   this)

@@ -43,11 +43,15 @@
         (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (HealPickedUpLayerInterfaceFactory.jclassValue) HealPickedUpLayerInterfaceFactory%)
 
+(JR.registerClass! HealPickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
+
 (define HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone)
 (define (HealPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (when (eq? HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone) (set! HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)))
   HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
-(define (HealPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
+(define (HealPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (HealPickedUpLayerInterfaceFactory.jinit_0 this)
   (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_HEAL (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (HealthResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (HealthResources.jm_getInstance_0)))))
@@ -56,16 +60,19 @@
       (let/ec jreturn
         (void))))
 (define (HealPickedUpLayerInterfaceFactory.jnew_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (define this (new HealPickedUpLayerInterfaceFactory% [jclass "HealPickedUpLayerInterfaceFactory"]))
   (HealPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (HealPickedUpLayerInterfaceFactory.jm_init_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (set! HealPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (HealPickedUpLayerInterfaceFactory.jnew_0)))))
 
 (define (HealPickedUpLayerInterfaceFactory.jm_getInstance_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (HealPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)))))

@@ -32,6 +32,8 @@
         (send _graphics jm_fillRect_4 0 0 (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0) (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0)))))))
 (define (ColorFillPaintable.jclassValue) ColorFillPaintable%)
 
+(JR.registerClass! ColorFillPaintable% ColorFillBasePaintable% #f)
+
 (define (ColorFillPaintable.jinit_1 this _basicColor)
   (ColorFillBasePaintable.jinit_1 this _basicColor)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -39,6 +41,7 @@
       (let/ec jreturn
         (void))))
 (define (ColorFillPaintable.jnew_1 _basicColor)
+  (JR.clinitChain ColorFillBasePaintable%)
   (define this (new ColorFillPaintable% [jclass "ColorFillPaintable"]))
   (ColorFillPaintable.jinit_1 this _basicColor)
   this)

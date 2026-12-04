@@ -43,11 +43,15 @@
       (let/ec jreturn (void))))))
 (define (CompositeShaderUpdater.jclassValue) CompositeShaderUpdater%)
 
+(JR.registerClass! CompositeShaderUpdater% ShaderUpdater% #f)
+
 (define CompositeShaderUpdater.jcell_instanceC 'jnone)
 (define (CompositeShaderUpdater.jstatic_instanceC)
+  (JR.clinitChain ShaderUpdater%)
   (when (eq? CompositeShaderUpdater.jcell_instanceC 'jnone) (set! CompositeShaderUpdater.jcell_instanceC (CompositeShaderUpdater.jnew_4 (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0) (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0) (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0) (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))))
   CompositeShaderUpdater.jcell_instanceC)
-(define (CompositeShaderUpdater.jsetstatic_instanceC value) (set! CompositeShaderUpdater.jcell_instanceC value))
+(define (CompositeShaderUpdater.jsetstatic_instanceC value)
+  (JR.clinitChain ShaderUpdater%) (set! CompositeShaderUpdater.jcell_instanceC value))
 
 (define (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   (ShaderUpdater.jinit_0 this)
@@ -68,11 +72,13 @@
         (set-field! f_attributeArray this _attributeArray)
         (set-field! f_attributeHandleArray this _attributeHandleArray))))
 (define (CompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (JR.clinitChain ShaderUpdater%)
   (define this (new CompositeShaderUpdater% [jclass "CompositeShaderUpdater"]))
   (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   this)
 
 (define (CompositeShaderUpdater.jm_getInstance_0)
+  (JR.clinitChain ShaderUpdater%)
     (let ()
       (let/ec jreturn
         (jreturn (CompositeShaderUpdater.jstatic_instanceC)))))

@@ -48,6 +48,8 @@
       (let/ec jreturn (void))))))
 (define (PlayerGameInputGameLayer.jclassValue) PlayerGameInputGameLayer%)
 
+(JR.registerClass! PlayerGameInputGameLayer% AllBinaryGameLayer% #f)
+
 (define (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
   (AllBinaryGameLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (StaticViewPosition.jnew_3 0 0 0))
     
@@ -58,6 +60,7 @@
         (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
         (JR.className (get-field f_logUtil this)))))
 (define (PlayerGameInputGameLayer.jnew_1 _playerInputId)
+  (JR.clinitChain AllBinaryGameLayer%)
   (define this (new PlayerGameInputGameLayer% [jclass "PlayerGameInputGameLayer"]))
   (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
   this)

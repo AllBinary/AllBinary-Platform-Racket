@@ -25,17 +25,22 @@
     (super-new)))
 (define (NoOperatingSystem.jclassValue) NoOperatingSystem%)
 
+(JR.registerClass! NoOperatingSystem% GenericOperatingSystem% #f)
+
 (define NoOperatingSystem.jcell_NO_OPERATING_SYSTEM 'jnone)
 (define (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)
+  (JR.clinitChain GenericOperatingSystem%)
   (when (eq? NoOperatingSystem.jcell_NO_OPERATING_SYSTEM 'jnone) (set! NoOperatingSystem.jcell_NO_OPERATING_SYSTEM (GenericOperatingSystem.jnew_0)))
   NoOperatingSystem.jcell_NO_OPERATING_SYSTEM)
-(define (NoOperatingSystem.jsetstatic_NO_OPERATING_SYSTEM value) (set! NoOperatingSystem.jcell_NO_OPERATING_SYSTEM value))
+(define (NoOperatingSystem.jsetstatic_NO_OPERATING_SYSTEM value)
+  (JR.clinitChain GenericOperatingSystem%) (set! NoOperatingSystem.jcell_NO_OPERATING_SYSTEM value))
 
 (define (NoOperatingSystem.jinit_0 this)
   (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NoOperatingSystem.jnew_0)
+  (JR.clinitChain GenericOperatingSystem%)
   (define this (new NoOperatingSystem% [jclass "NoOperatingSystem"]))
   (NoOperatingSystem.jinit_0 this)
   this)

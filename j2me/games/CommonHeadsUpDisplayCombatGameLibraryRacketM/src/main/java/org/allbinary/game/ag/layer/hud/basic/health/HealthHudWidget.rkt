@@ -90,6 +90,8 @@
       (let/ec jreturn (void))))))
 (define (HealthHudWidget.jclassValue) HealthHudWidget%)
 
+(JR.registerClass! HealthHudWidget% BasicHud% #f)
+
 (define (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
   (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
@@ -115,6 +117,7 @@
         (set-field! f_xArray this (JR.newTypedArray #\I 0 30))
         (send this jm_update_0))))
 (define (HealthHudWidget.jnew_4 _animationInterface _healthInterface _location _direction)
+  (JR.clinitChain BasicHud%)
   (define this (new HealthHudWidget% [jclass "HealthHudWidget"]))
   (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
   this)

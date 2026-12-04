@@ -102,6 +102,8 @@
         (set-field! f_animationInterfaceArray this _animationInterfaceArray))))))
 (define (SimultaneousCompoundIndexAnimation.jclassValue) SimultaneousCompoundIndexAnimation%)
 
+(JR.registerClass! SimultaneousCompoundIndexAnimation% IndexedAnimation% #f)
+
 (define (SimultaneousCompoundIndexAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -110,6 +112,7 @@
         (void)
         (set-field! f_animationInterfaceArray this _animationInterfaceArray))))
 (define (SimultaneousCompoundIndexAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new SimultaneousCompoundIndexAnimation% [jclass "SimultaneousCompoundIndexAnimation"]))
   (SimultaneousCompoundIndexAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)

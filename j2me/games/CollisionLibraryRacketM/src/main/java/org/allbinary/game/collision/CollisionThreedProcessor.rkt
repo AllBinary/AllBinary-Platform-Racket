@@ -21,10 +21,13 @@
             (jreturn #t))))))))
 (define (CollisionThreedProcessor.jclassValue) CollisionThreedProcessor%)
 
+(JR.registerClass! CollisionThreedProcessor% CollisionProcessor% #f)
+
 (define (CollisionThreedProcessor.jinit_0 this)
   (CollisionProcessor.jinit_0 this)
   (void))
 (define (CollisionThreedProcessor.jnew_0)
+  (JR.clinitChain CollisionProcessor%)
   (define this (new CollisionThreedProcessor% [jclass "CollisionThreedProcessor"]))
   (CollisionThreedProcessor.jinit_0 this)
   this)

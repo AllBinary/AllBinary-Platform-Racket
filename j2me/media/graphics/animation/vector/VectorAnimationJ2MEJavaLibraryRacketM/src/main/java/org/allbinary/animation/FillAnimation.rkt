@@ -62,6 +62,8 @@
         (send _g jm_drawRGB_8 (get-field f_pixelBuffer this) 0 (get-field f_width this) 0 0 (get-field f_width this) (get-field f_height this) #t))))))
 (define (FillAnimation.jclassValue) FillAnimation%)
 
+(JR.registerClass! FillAnimation% IndexedAnimation% #f)
+
 (define (FillAnimation.jinit_4 this _pixelBuffer _width _height _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -74,6 +76,7 @@
         (set-field! f_height this 100)
         (set-field! f_pixelBuffer this _pixelBuffer))))
 (define (FillAnimation.jnew_4 _pixelBuffer _width _height _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new FillAnimation% [jclass "FillAnimation"]))
   (FillAnimation.jinit_4 this _pixelBuffer _width _height _animationBehavior)
   this)

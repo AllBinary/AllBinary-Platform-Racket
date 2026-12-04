@@ -26,12 +26,15 @@
     (super-new)))
 (define (CollidableInterfaceLayerManager.jclassValue) CollidableInterfaceLayerManager%)
 
+(JR.registerClass! CollidableInterfaceLayerManager% LayerManager% #f)
+
 (define (CollidableInterfaceLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableInterfaceLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new CollidableInterfaceLayerManager% [jclass "CollidableInterfaceLayerManager"]))
   (CollidableInterfaceLayerManager.jinit_0 this)
   this)

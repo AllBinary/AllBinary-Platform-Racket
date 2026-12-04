@@ -43,6 +43,8 @@
         (super jm_paint_1 _g))))))
 (define (AdjustedSpriteIndexedAnimation.jclassValue) AdjustedSpriteIndexedAnimation%)
 
+(JR.registerClass! AdjustedSpriteIndexedAnimation% SpriteIndexedAnimation% #f)
+
 (define (AdjustedSpriteIndexedAnimation.jinit_6 this _sprite _image _basicColorArray _dx _dy _animationBehavior)
   (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
     
@@ -53,6 +55,7 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy))))
 (define (AdjustedSpriteIndexedAnimation.jnew_6 _sprite _image _basicColorArray _dx _dy _animationBehavior)
+  (JR.clinitChain SpriteIndexedAnimation%)
   (define this (new AdjustedSpriteIndexedAnimation% [jclass "AdjustedSpriteIndexedAnimation"]))
   (AdjustedSpriteIndexedAnimation.jinit_6 this _sprite _image _basicColorArray _dx _dy _animationBehavior)
   this)

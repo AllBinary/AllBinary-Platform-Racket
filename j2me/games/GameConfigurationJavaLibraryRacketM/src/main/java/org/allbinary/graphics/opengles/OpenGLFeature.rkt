@@ -25,12 +25,15 @@
     (super-new)))
 (define (OpenGLFeature.jclassValue) OpenGLFeature%)
 
+(JR.registerClass! OpenGLFeature% Feature% #f)
+
 (define (OpenGLFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (OpenGLFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new OpenGLFeature% [jclass "OpenGLFeature"]))
   (OpenGLFeature.jinit_1 this _name)
   this)

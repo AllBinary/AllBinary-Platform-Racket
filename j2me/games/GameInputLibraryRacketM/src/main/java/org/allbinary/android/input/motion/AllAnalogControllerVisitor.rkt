@@ -38,10 +38,13 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (AllAnalogControllerVisitor.jclassValue) AllAnalogControllerVisitor%)
 
+(JR.registerClass! AllAnalogControllerVisitor% AnalogControllerVisitor% #f)
+
 (define (AllAnalogControllerVisitor.jinit_0 this)
   (AnalogControllerVisitor.jinit_0 this)
   (void))
 (define (AllAnalogControllerVisitor.jnew_0)
+  (JR.clinitChain AnalogControllerVisitor%)
   (define this (new AllAnalogControllerVisitor% [jclass "AllAnalogControllerVisitor"]))
   (AllAnalogControllerVisitor.jinit_0 this)
   this)

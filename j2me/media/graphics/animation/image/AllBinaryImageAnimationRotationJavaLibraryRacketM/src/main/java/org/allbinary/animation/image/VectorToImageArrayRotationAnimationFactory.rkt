@@ -57,6 +57,8 @@
       (let/ec jreturn (void))))))
 (define (VectorToImageArrayRotationAnimationFactory.jclassValue) VectorToImageArrayRotationAnimationFactory%)
 
+(JR.registerClass! VectorToImageArrayRotationAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (VectorToImageArrayRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this (send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceTranslate_3 (send _vectorInfo jm_getWidth_0) (send _vectorInfo jm_getHeight_0) (VectorAnimation.jm_createVectorAnimation_3 (send _vectorInfo jm_getPoints_0) _basicColor (send _animationBehaviorFactory jm_getOrCreateInstance_0))) (PrimitiveIntUtil.jm_getArrayInstance_0) 0 0 0 0 _animationBehaviorFactory)
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
@@ -66,6 +68,7 @@
         (void)
         (send this jm_init_0))))
 (define (VectorToImageArrayRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new VectorToImageArrayRotationAnimationFactory% [jclass "VectorToImageArrayRotationAnimationFactory"]))
   (VectorToImageArrayRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _animationBehaviorFactory)
   this)

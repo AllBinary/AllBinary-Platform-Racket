@@ -118,6 +118,8 @@
         (set-field! f_firingDistance this _firingDistance))))))
 (define (PacePatrolAI.jclassValue) PacePatrolAI%)
 
+(JR.registerClass! PacePatrolAI% BasePatrolAI% #f)
+
 (define (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     
@@ -129,6 +131,7 @@
         (send (TrackingEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this)
         (set-field! f_trackingList this (BasicArrayListD.jnew_0)))))
 (define (PacePatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasePatrolAI%)
   (define this (new PacePatrolAI% [jclass "PacePatrolAI"]))
   (PacePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

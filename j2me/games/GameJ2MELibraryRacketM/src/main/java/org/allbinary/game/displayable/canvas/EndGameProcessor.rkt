@@ -52,6 +52,8 @@
                     (send (get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (NullPaintable.jm_getInstance_0))))))))))))))
 (define (EndGameProcessor.jclassValue) EndGameProcessor%)
 
+(JR.registerClass! EndGameProcessor% Processor% #f)
+
 (define (EndGameProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
     (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
@@ -61,6 +63,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (EndGameProcessor.jnew_1 _gameCanvas)
+  (JR.clinitChain Processor%)
   (define this (new EndGameProcessor% [jclass "EndGameProcessor"]))
   (EndGameProcessor.jinit_1 this _gameCanvas)
   this)

@@ -29,21 +29,27 @@
         (jreturn #f))))))
 (define (NullABRunnable.jclassValue) NullABRunnable%)
 
+(JR.registerClass! NullABRunnable% ABRunnable% #f)
+
 (define NullABRunnable.jcell_instance 'jnone)
 (define (NullABRunnable.jstatic_instance)
+  (JR.clinitChain ABRunnable%)
   (when (eq? NullABRunnable.jcell_instance 'jnone) (set! NullABRunnable.jcell_instance (NullABRunnable.jnew_0)))
   NullABRunnable.jcell_instance)
-(define (NullABRunnable.jsetstatic_instance value) (set! NullABRunnable.jcell_instance value))
+(define (NullABRunnable.jsetstatic_instance value)
+  (JR.clinitChain ABRunnable%) (set! NullABRunnable.jcell_instance value))
 
 (define (NullABRunnable.jinit_0 this)
   (ABRunnable.jinit_0 this)
   (void))
 (define (NullABRunnable.jnew_0)
+  (JR.clinitChain ABRunnable%)
   (define this (new NullABRunnable% [jclass "NullABRunnable"]))
   (NullABRunnable.jinit_0 this)
   this)
 
 (define (NullABRunnable.jm_getInstance_0)
+  (JR.clinitChain ABRunnable%)
     (let ()
       (let/ec jreturn
         (jreturn (NullABRunnable.jstatic_instance)))))

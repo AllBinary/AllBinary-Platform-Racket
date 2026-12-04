@@ -28,12 +28,15 @@
     (super-new)))
 (define (ImageAnimationSingletonInterfaceFactory.jclassValue) ImageAnimationSingletonInterfaceFactory%)
 
+(JR.registerClass! ImageAnimationSingletonInterfaceFactory% SingletonAnimationInterfaceFactory% #f)
+
 (define (ImageAnimationSingletonInterfaceFactory.jinit_3 this _animationInterface _width _height)
   (SingletonAnimationInterfaceFactory.jinit_1 this (ImageAnimation.jnew_2 (send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceWH_3 _width _height _animationInterface) (AnimationBehavior.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))
 (define (ImageAnimationSingletonInterfaceFactory.jnew_3 _animationInterface _width _height)
+  (JR.clinitChain SingletonAnimationInterfaceFactory%)
   (define this (new ImageAnimationSingletonInterfaceFactory% [jclass "ImageAnimationSingletonInterfaceFactory"]))
   (ImageAnimationSingletonInterfaceFactory.jinit_3 this _animationInterface _width _height)
   this)

@@ -41,13 +41,18 @@
             (jreturn (super jm_getString_0)))))))))
 (define (Unit2DecalGameResources.jclassValue) Unit2DecalGameResources%)
 
+(JR.registerClass! Unit2DecalGameResources% BasicGameResources% #f)
+
 (define Unit2DecalGameResources.jcell_instance 'jnone)
 (define (Unit2DecalGameResources.jstatic_instance)
+  (JR.clinitChain BasicGameResources%)
   (when (eq? Unit2DecalGameResources.jcell_instance 'jnone) (set! Unit2DecalGameResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   Unit2DecalGameResources.jcell_instance)
-(define (Unit2DecalGameResources.jsetstatic_instance value) (set! Unit2DecalGameResources.jcell_instance value))
+(define (Unit2DecalGameResources.jsetstatic_instance value)
+  (JR.clinitChain BasicGameResources%) (set! Unit2DecalGameResources.jcell_instance value))
 
 (define (Unit2DecalGameResources.jinit_0 this)
+  (BasicGameResources.jinit_0 this)
     (let ([_ROOT JR.null][_SMALL JR.null][_MEDIUM JR.null][_SIZE_FOUR JR.null][_SIZE_FIVE JR.null][_SIZE_SIX JR.null][_SIZE JR.null])
       (let/ec jreturn
         (set! _ROOT "/unit_decal")
@@ -59,11 +64,13 @@
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
         (send this jm_init_2 _ROOT _SIZE))))
 (define (Unit2DecalGameResources.jnew_0)
+  (JR.clinitChain BasicGameResources%)
   (define this (new Unit2DecalGameResources% [jclass "Unit2DecalGameResources"]))
   (Unit2DecalGameResources.jinit_0 this)
   this)
 
 (define (Unit2DecalGameResources.jm_getInstance_0)
+  (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
         (when (eq? (Unit2DecalGameResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

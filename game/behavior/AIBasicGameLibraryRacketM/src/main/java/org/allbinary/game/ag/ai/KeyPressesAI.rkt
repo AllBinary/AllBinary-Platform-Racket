@@ -65,6 +65,8 @@
         (jreturn (get-field f_on this)))))))
 (define (KeyPressesAI.jclassValue) KeyPressesAI%)
 
+(JR.registerClass! KeyPressesAI% BasicAI% #f)
+
 (define (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_on this #t)
@@ -82,6 +84,7 @@
             (vector-set! (get-field f_keys this) _index (send _hashtable jm_get_1 (vector-ref _objectArray _index))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
 (define (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new KeyPressesAI% [jclass "KeyPressesAI"]))
   (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

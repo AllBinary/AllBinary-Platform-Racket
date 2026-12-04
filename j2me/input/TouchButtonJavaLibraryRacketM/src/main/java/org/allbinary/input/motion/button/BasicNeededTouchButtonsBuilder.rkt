@@ -56,11 +56,14 @@
             (jreturn _list)))))))
 (define (BasicNeededTouchButtonsBuilder.jclassValue) BasicNeededTouchButtonsBuilder%)
 
+(JR.registerClass! BasicNeededTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define (BasicNeededTouchButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BasicNeededTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new BasicNeededTouchButtonsBuilder% [jclass "BasicNeededTouchButtonsBuilder"]))
   (BasicNeededTouchButtonsBuilder.jinit_0 this)
   this)

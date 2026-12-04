@@ -629,6 +629,8 @@
         (jreturn #f))))))
 (define (GameMidlet.jclassValue) GameMidlet%)
 
+(JR.registerClass! GameMidlet% ProgressMidlet% #f)
+
 (define (GameMidlet.jinit_1 this _clientInformationFactory)
   (ProgressMidlet.jinit_1 this _clientInformationFactory)
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
@@ -671,6 +673,7 @@
         (set-field! f_debugInterface this (DebugFactory.jm_getInstance_0))
         (send this jm_init_0))))
 (define (GameMidlet.jnew_1 _clientInformationFactory)
+  (JR.clinitChain ProgressMidlet%)
   (define this (new GameMidlet% [jclass "GameMidlet"]))
   (GameMidlet.jinit_1 this _clientInformationFactory)
   this)

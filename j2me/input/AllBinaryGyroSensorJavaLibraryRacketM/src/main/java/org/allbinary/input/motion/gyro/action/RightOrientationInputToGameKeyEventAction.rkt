@@ -28,11 +28,15 @@
     (super-new)))
 (define (RightOrientationInputToGameKeyEventAction.jclassValue) RightOrientationInputToGameKeyEventAction%)
 
+(JR.registerClass! RightOrientationInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define RightOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (RightOrientationInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? RightOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! RightOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   RightOrientationInputToGameKeyEventAction.jcell_instance)
-(define (RightOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! RightOrientationInputToGameKeyEventAction.jcell_instance value))
+(define (RightOrientationInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RightOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (RightOrientationInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (RightOrientationInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new RightOrientationInputToGameKeyEventAction% [jclass "RightOrientationInputToGameKeyEventAction"]))
   (RightOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (RightOrientationInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (RightOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

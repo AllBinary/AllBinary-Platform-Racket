@@ -38,6 +38,8 @@
             (JR.className (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0)))))))))
 (define (StartIntermissionProcessor.jclassValue) StartIntermissionProcessor%)
 
+(JR.registerClass! StartIntermissionProcessor% Processor% #f)
+
 (define (StartIntermissionProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -48,6 +50,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (StartIntermissionProcessor.jnew_1 _gameCanvas)
+  (JR.clinitChain Processor%)
   (define this (new StartIntermissionProcessor% [jclass "StartIntermissionProcessor"]))
   (StartIntermissionProcessor.jinit_1 this _gameCanvas)
   this)

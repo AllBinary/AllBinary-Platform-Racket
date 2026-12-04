@@ -27,12 +27,15 @@
     (super-new)))
 (define (AbFileLocalInputStream.jclassValue) AbFileLocalInputStream%)
 
+(JR.registerClass! AbFileLocalInputStream% AbFileInputStream% #f)
+
 (define (AbFileLocalInputStream.jinit_1 this _file)
   (AbFileInputStream.jinit_1 this (JR.className (AbFileNativeUtil.jm_get_1 _file)))
     (let ()
       (let/ec jreturn
         (void))))
 (define (AbFileLocalInputStream.jnew_1 _file)
+  (JR.clinitChain AbFileInputStream%)
   (define this (new AbFileLocalInputStream% [jclass "AbFileLocalInputStream"]))
   (AbFileLocalInputStream.jinit_1 this _file)
   this)

@@ -25,11 +25,15 @@
     (super-new)))
 (define (DropWeaponSound.jclassValue) DropWeaponSound%)
 
+(JR.registerClass! DropWeaponSound% CompositeSound% #f)
+
 (define DropWeaponSound.jcell_soundInterface 'jnone)
 (define (DropWeaponSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? DropWeaponSound.jcell_soundInterface 'jnone) (set! DropWeaponSound.jcell_soundInterface (DropWeaponSound.jnew_0)))
   DropWeaponSound.jcell_soundInterface)
-(define (DropWeaponSound.jsetstatic_soundInterface value) (set! DropWeaponSound.jcell_soundInterface value))
+(define (DropWeaponSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! DropWeaponSound.jcell_soundInterface value))
 
 (define (DropWeaponSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/mine.wav")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (DropWeaponSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new DropWeaponSound% [jclass "DropWeaponSound"]))
   (DropWeaponSound.jinit_0 this)
   this)
 
 (define (DropWeaponSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (DropWeaponSound.jstatic_soundInterface)))))

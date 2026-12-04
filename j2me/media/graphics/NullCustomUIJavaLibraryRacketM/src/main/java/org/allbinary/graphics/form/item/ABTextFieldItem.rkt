@@ -42,6 +42,8 @@
       (let/ec jreturn (void))))))
 (define (ABTextFieldItem.jclassValue) ABTextFieldItem%)
 
+(JR.registerClass! ABTextFieldItem% ABTextItem% #f)
+
 (define (ABTextFieldItem.jinit_10 this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
   (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
@@ -50,6 +52,7 @@
         (void)
         (set-field! f_font this _font))))
 (define (ABTextFieldItem.jnew_10 _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABTextItem%)
   (define this (new ABTextFieldItem% [jclass "ABTextFieldItem"]))
   (ABTextFieldItem.jinit_10 this _canvas _visitor _label _value _maxSize _layout _altText _font _backgroundBasicColor _foregroundBasicColor)
   this)

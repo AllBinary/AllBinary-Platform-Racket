@@ -52,6 +52,8 @@
         (jreturn (get-field f_gameKeyEvent this)))))))
 (define (TouchButtonInput.jclassValue) TouchButtonInput%)
 
+(JR.registerClass! TouchButtonInput% Input% #f)
+
 (define (TouchButtonInput.jinit_2 this _id _name)
   (Input.jinit_2 this _id _name)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -64,6 +66,7 @@
         (set! _inputFactory (InputFactory.jm_getInstance_0))
         (send _inputFactory jm_add_2 (send this jm_getId_0) this))))
 (define (TouchButtonInput.jnew_2 _id _name)
+  (JR.clinitChain Input%)
   (define this (new TouchButtonInput% [jclass "TouchButtonInput"]))
   (TouchButtonInput.jinit_2 this _id _name)
   this)

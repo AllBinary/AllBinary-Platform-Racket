@@ -29,6 +29,8 @@
     (super-new)))
 (define (SimpleWeaponLayer.jclassValue) SimpleWeaponLayer%)
 
+(JR.registerClass! SimpleWeaponLayer% WeaponLayer% #f)
+
 (define (SimpleWeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
     (let ()
@@ -36,11 +38,13 @@
         (void)
         (send this jm_setCollidableInferface_1 (CollidableWeaponBehavior.jnew_1 #t)))))
 (define (SimpleWeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (JR.clinitChain WeaponLayer%)
   (define this (new SimpleWeaponLayer% [jclass "SimpleWeaponLayer"]))
   (SimpleWeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   this)
 
 (define (SimpleWeaponLayer.jm_createDestroyed_0)
+  (JR.clinitChain WeaponLayer%)
     (let ()
       (let/ec jreturn
         (jreturn (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_getProcedural_1 (get-field f_THIRD_EXPLOSION_RESOURCE (ExplosionResources.jm_getInstance_0))))))))

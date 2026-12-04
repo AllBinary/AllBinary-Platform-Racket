@@ -14,12 +14,15 @@
     (super-new)))
 (define (AppNameLicensingAdConfiguration.jclassValue) AppNameLicensingAdConfiguration%)
 
+(JR.registerClass! AppNameLicensingAdConfiguration% AdConfiguration% #f)
+
 (define (AppNameLicensingAdConfiguration.jinit_0 this)
   (AdConfiguration.jinit_1 this (vector (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
     (let ()
       (let/ec jreturn
         (void))))
 (define (AppNameLicensingAdConfiguration.jnew_0)
+  (JR.clinitChain AdConfiguration%)
   (define this (new AppNameLicensingAdConfiguration% [jclass "AppNameLicensingAdConfiguration"]))
   (AppNameLicensingAdConfiguration.jinit_0 this)
   this)

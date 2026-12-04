@@ -57,6 +57,8 @@
             (send _graphics jm_drawString_4 (get-field f_VIBRATING this) (JR.i32 (- (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0) (arithmetic-shift (get-field f_width this) (- (bitwise-and 1 31))))) 0 (get-field f_anchor this)))))))))
 (define (AllBinaryVisualDebugVibration.jclassValue) AllBinaryVisualDebugVibration%)
 
+(JR.registerClass! AllBinaryVisualDebugVibration% AllBinaryVibrationME% #f)
+
 (define (AllBinaryVisualDebugVibration.jinit_0 this)
   (AllBinaryVibrationME.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -67,6 +69,7 @@
     
   (void))
 (define (AllBinaryVisualDebugVibration.jnew_0)
+  (JR.clinitChain AllBinaryVibrationME%)
   (define this (new AllBinaryVisualDebugVibration% [jclass "AllBinaryVisualDebugVibration"]))
   (AllBinaryVisualDebugVibration.jinit_0 this)
   this)

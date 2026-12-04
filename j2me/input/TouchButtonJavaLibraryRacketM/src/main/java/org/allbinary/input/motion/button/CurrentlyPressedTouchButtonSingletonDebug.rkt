@@ -105,11 +105,15 @@
         (jreturn (get-field f_string this)))))))
 (define (CurrentlyPressedTouchButtonSingletonDebug.jclassValue) CurrentlyPressedTouchButtonSingletonDebug%)
 
+(JR.registerClass! CurrentlyPressedTouchButtonSingletonDebug% CurrentlyPressedTouchButtonSingleton% #f)
+
 (define CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC 'jnone)
 (define (CurrentlyPressedTouchButtonSingletonDebug.jstatic_instanceC)
+  (JR.clinitChain CurrentlyPressedTouchButtonSingleton%)
   (when (eq? CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC 'jnone) (set! CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC (CurrentlyPressedTouchButtonSingletonDebug.jnew_0)))
   CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC)
-(define (CurrentlyPressedTouchButtonSingletonDebug.jsetstatic_instanceC value) (set! CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC value))
+(define (CurrentlyPressedTouchButtonSingletonDebug.jsetstatic_instanceC value)
+  (JR.clinitChain CurrentlyPressedTouchButtonSingleton%) (set! CurrentlyPressedTouchButtonSingletonDebug.jcell_instanceC value))
 
 (define (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
   (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
@@ -124,11 +128,13 @@
     (set-field! f_RELEASED_AND_NOT_FIRED this "rel & not fired")
   (void))
 (define (CurrentlyPressedTouchButtonSingletonDebug.jnew_0)
+  (JR.clinitChain CurrentlyPressedTouchButtonSingleton%)
   (define this (new CurrentlyPressedTouchButtonSingletonDebug% [jclass "CurrentlyPressedTouchButtonSingletonDebug"]))
   (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
   this)
 
 (define (CurrentlyPressedTouchButtonSingletonDebug.jm_getInstance_0)
+  (JR.clinitChain CurrentlyPressedTouchButtonSingleton%)
     (let ()
       (let/ec jreturn
         (jreturn (CurrentlyPressedTouchButtonSingletonDebug.jstatic_instanceC)))))

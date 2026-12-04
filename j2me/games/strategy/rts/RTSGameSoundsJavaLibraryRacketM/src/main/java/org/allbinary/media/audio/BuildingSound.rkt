@@ -24,23 +24,29 @@
     (super-new)))
 (define (BuildingSound.jclassValue) BuildingSound%)
 
+(JR.registerClass! BuildingSound% CompositeSound% #f)
+
 (define BuildingSound.jcell_soundInterface 'jnone)
 (define (BuildingSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? BuildingSound.jcell_soundInterface 'jnone) (set! BuildingSound.jcell_soundInterface (BuildingSound.jnew_0)))
   BuildingSound.jcell_soundInterface)
-(define (BuildingSound.jsetstatic_soundInterface value) (set! BuildingSound.jcell_soundInterface value))
+(define (BuildingSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! BuildingSound.jcell_soundInterface value))
 
 (define (BuildingSound.jinit_0 this)
-  (JR.superInit this 'jsuper_1 "resource:/wav/building.wav")
+  (CompositeSound.jinit_1 this "resource:/wav/building.wav")
     (let ()
       (let/ec jreturn
         (void))))
 (define (BuildingSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new BuildingSound% [jclass "BuildingSound"]))
   (BuildingSound.jinit_0 this)
   this)
 
 (define (BuildingSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (BuildingSound.jstatic_soundInterface)))))

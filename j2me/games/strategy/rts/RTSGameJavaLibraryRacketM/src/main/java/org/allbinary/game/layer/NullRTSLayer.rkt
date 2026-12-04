@@ -92,16 +92,21 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (NullRTSLayer.jclassValue) NullRTSLayer%)
 
+(JR.registerClass! NullRTSLayer% NullPathFindingLayer% #f)
+
 (define NullRTSLayer.jcell_NULL_RTS_LAYER 'jnone)
 (define (NullRTSLayer.jstatic_NULL_RTS_LAYER)
+  (JR.clinitChain NullPathFindingLayer%)
   (when (eq? NullRTSLayer.jcell_NULL_RTS_LAYER 'jnone) (set! NullRTSLayer.jcell_NULL_RTS_LAYER (NullRTSLayer.jnew_0)))
   NullRTSLayer.jcell_NULL_RTS_LAYER)
-(define (NullRTSLayer.jsetstatic_NULL_RTS_LAYER value) (set! NullRTSLayer.jcell_NULL_RTS_LAYER value))
+(define (NullRTSLayer.jsetstatic_NULL_RTS_LAYER value)
+  (JR.clinitChain NullPathFindingLayer%) (set! NullRTSLayer.jcell_NULL_RTS_LAYER value))
 
 (define (NullRTSLayer.jinit_0 this)
   (NullPathFindingLayer.jinit_0 this)
   (void))
 (define (NullRTSLayer.jnew_0)
+  (JR.clinitChain NullPathFindingLayer%)
   (define this (new NullRTSLayer% [jclass "NullRTSLayer"]))
   (NullRTSLayer.jinit_0 this)
   this)

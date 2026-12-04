@@ -29,21 +29,28 @@
         (send _buildingEventListenerInterface jm_onBuildingEvent_1 _eventObject))))))
 (define (LocalPlayerBuildingEventHandler.jclassValue) LocalPlayerBuildingEventHandler%)
 
+(JR.registerClass! LocalPlayerBuildingEventHandler% BasicEventHandler% #f)
+
 (define LocalPlayerBuildingEventHandler.jcell_eventHandler 'jnone)
 (define (LocalPlayerBuildingEventHandler.jstatic_eventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? LocalPlayerBuildingEventHandler.jcell_eventHandler 'jnone) (set! LocalPlayerBuildingEventHandler.jcell_eventHandler (LocalPlayerBuildingEventHandler.jnew_0)))
   LocalPlayerBuildingEventHandler.jcell_eventHandler)
-(define (LocalPlayerBuildingEventHandler.jsetstatic_eventHandler value) (set! LocalPlayerBuildingEventHandler.jcell_eventHandler value))
+(define (LocalPlayerBuildingEventHandler.jsetstatic_eventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! LocalPlayerBuildingEventHandler.jcell_eventHandler value))
 
 (define (LocalPlayerBuildingEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (LocalPlayerBuildingEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new LocalPlayerBuildingEventHandler% [jclass "LocalPlayerBuildingEventHandler"]))
   (LocalPlayerBuildingEventHandler.jinit_0 this)
   this)
 
 (define (LocalPlayerBuildingEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (LocalPlayerBuildingEventHandler.jstatic_eventHandler)))))

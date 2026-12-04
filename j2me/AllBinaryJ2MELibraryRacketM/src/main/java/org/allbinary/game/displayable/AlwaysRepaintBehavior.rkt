@@ -44,22 +44,28 @@
       (let/ec jreturn (void))))))
 (define (AlwaysRepaintBehavior.jclassValue) AlwaysRepaintBehavior%)
 
+(JR.registerClass! AlwaysRepaintBehavior% RepaintBehavior% #f)
+
 (define AlwaysRepaintBehavior.jcell_instanceC 'jnone)
 (define (AlwaysRepaintBehavior.jstatic_instanceC)
+  (JR.clinitChain RepaintBehavior%)
   (when (eq? AlwaysRepaintBehavior.jcell_instanceC 'jnone) (set! AlwaysRepaintBehavior.jcell_instanceC (AlwaysRepaintBehavior.jnew_0)))
   AlwaysRepaintBehavior.jcell_instanceC)
-(define (AlwaysRepaintBehavior.jsetstatic_instanceC value) (set! AlwaysRepaintBehavior.jcell_instanceC value))
+(define (AlwaysRepaintBehavior.jsetstatic_instanceC value)
+  (JR.clinitChain RepaintBehavior%) (set! AlwaysRepaintBehavior.jcell_instanceC value))
 
 (define (AlwaysRepaintBehavior.jinit_0 this)
   (RepaintBehavior.jinit_0 this)
     (set-field! f_NAME this "AlwaysRepaintBehavior")
   (void))
 (define (AlwaysRepaintBehavior.jnew_0)
+  (JR.clinitChain RepaintBehavior%)
   (define this (new AlwaysRepaintBehavior% [jclass "AlwaysRepaintBehavior"]))
   (AlwaysRepaintBehavior.jinit_0 this)
   this)
 
 (define (AlwaysRepaintBehavior.jm_getInstance_0)
+  (JR.clinitChain RepaintBehavior%)
     (let ()
       (let/ec jreturn
         (jreturn (AlwaysRepaintBehavior.jstatic_instanceC)))))

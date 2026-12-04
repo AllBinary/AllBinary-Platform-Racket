@@ -40,6 +40,8 @@
         (send (get-field f_capitalGraphic this) jm_add_1 _points))))))
 (define (HudCapital.jclassValue) HudCapital%)
 
+(JR.registerClass! HudCapital% Capital% #f)
+
 (define (HudCapital.jinit_1 this _moneyGraphic)
   (Capital.jinit_0 this)
     
@@ -47,6 +49,7 @@
       (let/ec jreturn
         (set-field! f_capitalGraphic this _moneyGraphic))))
 (define (HudCapital.jnew_1 _moneyGraphic)
+  (JR.clinitChain Capital%)
   (define this (new HudCapital% [jclass "HudCapital"]))
   (HudCapital.jinit_1 this _moneyGraphic)
   this)

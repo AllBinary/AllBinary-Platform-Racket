@@ -47,6 +47,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (CircleAnimation.jclassValue) CircleAnimation%)
 
+(JR.registerClass! CircleAnimation% Animation% #f)
+
 (define (CircleAnimation.jinit_3 this _width _height _basicColor)
   (Animation.jinit_0 this)
     (set-field! f_TOTAL_ANGLE this (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
@@ -58,6 +60,7 @@
         (set-field! f_height this _height)
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (CircleAnimation.jnew_3 _width _height _basicColor)
+  (JR.clinitChain Animation%)
   (define this (new CircleAnimation% [jclass "CircleAnimation"]))
   (CircleAnimation.jinit_3 this _width _height _basicColor)
   this)

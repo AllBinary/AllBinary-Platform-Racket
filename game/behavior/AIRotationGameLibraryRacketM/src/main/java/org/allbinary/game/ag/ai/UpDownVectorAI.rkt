@@ -46,6 +46,8 @@
             (send this jm_processAI_1 _allBinaryLayerManager)))))))))
 (define (UpDownVectorAI.jclassValue) UpDownVectorAI%)
 
+(JR.registerClass! UpDownVectorAI% BasicAI% #f)
+
 (define (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
@@ -57,6 +59,7 @@
         (set-field! f_velocityInterface this (send _velocityInterfaceCompositeInterface jm_getVelocityProperties_0))
         (JR.className (send (get-field f_velocityInterface this) jm_getVelocityYBasicDecimalP_0)))))
 (define (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new UpDownVectorAI% [jclass "UpDownVectorAI"]))
   (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

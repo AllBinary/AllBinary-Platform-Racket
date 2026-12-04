@@ -41,6 +41,8 @@
         (jreturn (send this jm_getInstance_1 0)))))))
 (define (ColorCompositeSpriteIndexedAnimationFactory.jclassValue) ColorCompositeSpriteIndexedAnimationFactory%)
 
+(JR.registerClass! ColorCompositeSpriteIndexedAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (ColorCompositeSpriteIndexedAnimationFactory.jinit_5 this _image _basicColorArray _width _height _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
@@ -50,6 +52,7 @@
         (void)
         (set-field! f_basicColorArray this _basicColorArray))))
 (define (ColorCompositeSpriteIndexedAnimationFactory.jnew_5 _image _basicColorArray _width _height _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new ColorCompositeSpriteIndexedAnimationFactory% [jclass "ColorCompositeSpriteIndexedAnimationFactory"]))
   (ColorCompositeSpriteIndexedAnimationFactory.jinit_5 this _image _basicColorArray _width _height _animationBehaviorFactory)
   this)

@@ -37,13 +37,17 @@
         (JR.className (get-field f_imageProcessor _openGLESImage)))))))
 (define (OpenGLESDeviceImageTranslate.jclassValue) OpenGLESDeviceImageTranslate%)
 
+(JR.registerClass! OpenGLESDeviceImageTranslate% OpenGLESImageTranslate% #f)
+
 (define (OpenGLESDeviceImageTranslate.jinit_0 this)
+  (OpenGLESImageTranslate.jinit_0 this)
     (set-field! f_translateX this 0.0)
     (set-field! f_translateY this 0.0)
     (set-field! f_translateX2 this 0.0)
     (set-field! f_translateY2 this 0.0)
   (void))
 (define (OpenGLESDeviceImageTranslate.jnew_0)
+  (JR.clinitChain OpenGLESImageTranslate%)
   (define this (new OpenGLESDeviceImageTranslate% [jclass "OpenGLESDeviceImageTranslate"]))
   (OpenGLESDeviceImageTranslate.jinit_0 this)
   this)

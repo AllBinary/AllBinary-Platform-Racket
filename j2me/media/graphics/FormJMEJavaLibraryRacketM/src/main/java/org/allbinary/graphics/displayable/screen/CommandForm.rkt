@@ -75,11 +75,15 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CommandForm.jclassValue) CommandForm%)
 
+(JR.registerClass! CommandForm% Form% #f)
+
 (define CommandForm.jcell_NULL_COMMAND_FORM 'jnone)
 (define (CommandForm.jstatic_NULL_COMMAND_FORM)
+  (JR.clinitChain Form%)
   (when (eq? CommandForm.jcell_NULL_COMMAND_FORM 'jnone) (set! CommandForm.jcell_NULL_COMMAND_FORM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CommandForm.jcell_NULL_COMMAND_FORM)
-(define (CommandForm.jsetstatic_NULL_COMMAND_FORM value) (set! CommandForm.jcell_NULL_COMMAND_FORM value))
+(define (CommandForm.jsetstatic_NULL_COMMAND_FORM value)
+  (JR.clinitChain Form%) (set! CommandForm.jcell_NULL_COMMAND_FORM value))
 
 (define (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (Form.jinit_1 this _formTitle)
@@ -95,11 +99,13 @@
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
             (send (get-field f_repaintProcessor this) jm_process_0)))))
 (define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain Form%)
   (define this (new CommandForm% [jclass "CommandForm"]))
   (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   this)
 
 (define (CommandForm.jm_getNullCommandForm_0)
+  (JR.clinitChain Form%)
     (let ()
       (let/ec jreturn
         (when (eq? (CommandForm.jstatic_NULL_COMMAND_FORM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

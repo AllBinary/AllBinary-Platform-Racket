@@ -29,21 +29,27 @@
         (send _graphics jm_drawLine_4 (JR.i32 (- (send _nextPoint jm_getX_0) (send _tiledLayer jm_getXP_0))) (JR.i32 (- (send _nextPoint jm_getY_0) (send _tiledLayer jm_getYP_0))) (JR.i32 (- (send _point jm_getX_0) (send _tiledLayer jm_getXP_0))) (JR.i32 (- (send _point jm_getY_0) (send _tiledLayer jm_getYP_0)))))))))
 (define (LinePathRelativeAnimation.jclassValue) LinePathRelativeAnimation%)
 
+(JR.registerClass! LinePathRelativeAnimation% LinePathAnimation% #f)
+
 (define LinePathRelativeAnimation.jcell_instanceC 'jnone)
 (define (LinePathRelativeAnimation.jstatic_instanceC)
+  (JR.clinitChain LinePathAnimation%)
   (when (eq? LinePathRelativeAnimation.jcell_instanceC 'jnone) (set! LinePathRelativeAnimation.jcell_instanceC (LinePathRelativeAnimation.jnew_0)))
   LinePathRelativeAnimation.jcell_instanceC)
-(define (LinePathRelativeAnimation.jsetstatic_instanceC value) (set! LinePathRelativeAnimation.jcell_instanceC value))
+(define (LinePathRelativeAnimation.jsetstatic_instanceC value)
+  (JR.clinitChain LinePathAnimation%) (set! LinePathRelativeAnimation.jcell_instanceC value))
 
 (define (LinePathRelativeAnimation.jinit_0 this)
   (LinePathAnimation.jinit_0 this)
   (void))
 (define (LinePathRelativeAnimation.jnew_0)
+  (JR.clinitChain LinePathAnimation%)
   (define this (new LinePathRelativeAnimation% [jclass "LinePathRelativeAnimation"]))
   (LinePathRelativeAnimation.jinit_0 this)
   this)
 
 (define (LinePathRelativeAnimation.jm_getInstance_0)
+  (JR.clinitChain LinePathAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (LinePathRelativeAnimation.jstatic_instanceC)))))

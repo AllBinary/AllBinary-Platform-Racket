@@ -40,11 +40,15 @@
         (jreturn #t))))))
 (define (FallingPickupLayer.jclassValue) FallingPickupLayer%)
 
+(JR.registerClass! FallingPickupLayer% PickupLayer% #f)
+
 (define FallingPickupLayer.jcell_NAME 'jnone)
 (define (FallingPickupLayer.jstatic_NAME)
+  (JR.clinitChain PickupLayer%)
   (when (eq? FallingPickupLayer.jcell_NAME 'jnone) (set! FallingPickupLayer.jcell_NAME "FallingPickupLayer"))
   FallingPickupLayer.jcell_NAME)
-(define (FallingPickupLayer.jsetstatic_NAME value) (set! FallingPickupLayer.jcell_NAME value))
+(define (FallingPickupLayer.jsetstatic_NAME value)
+  (JR.clinitChain PickupLayer%) (set! FallingPickupLayer.jcell_NAME value))
 
 (define (FallingPickupLayer.jinit_1 this _remoteInfo)
   (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
@@ -52,6 +56,7 @@
       (let/ec jreturn
         (void))))
 (define (FallingPickupLayer.jnew_1 _remoteInfo)
+  (JR.clinitChain PickupLayer%)
   (define this (new FallingPickupLayer% [jclass "FallingPickupLayer"]))
   (FallingPickupLayer.jinit_1 this _remoteInfo)
   this)

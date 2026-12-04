@@ -45,12 +45,15 @@
         (jreturn _size))))))
 (define (DemoCanvasBasicStartInputProcessor.jclassValue) DemoCanvasBasicStartInputProcessor%)
 
+(JR.registerClass! DemoCanvasBasicStartInputProcessor% BasicMenuInputProcessor% #f)
+
 (define (DemoCanvasBasicStartInputProcessor.jinit_2 this _gameKeyEventList _gameCanvas)
   (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList (JR.i32 (- 1)) _gameCanvas)
     (let ()
       (let/ec jreturn
         (void))))
 (define (DemoCanvasBasicStartInputProcessor.jnew_2 _gameKeyEventList _gameCanvas)
+  (JR.clinitChain BasicMenuInputProcessor%)
   (define this (new DemoCanvasBasicStartInputProcessor% [jclass "DemoCanvasBasicStartInputProcessor"]))
   (DemoCanvasBasicStartInputProcessor.jinit_2 this _gameKeyEventList _gameCanvas)
   this)

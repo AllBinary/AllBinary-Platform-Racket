@@ -25,11 +25,15 @@
     (super-new)))
 (define (ExplosionBasicSound.jclassValue) ExplosionBasicSound%)
 
+(JR.registerClass! ExplosionBasicSound% CompositeSound% #f)
+
 (define ExplosionBasicSound.jcell_soundInterface 'jnone)
 (define (ExplosionBasicSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? ExplosionBasicSound.jcell_soundInterface 'jnone) (set! ExplosionBasicSound.jcell_soundInterface (ExplosionBasicSound.jnew_0)))
   ExplosionBasicSound.jcell_soundInterface)
-(define (ExplosionBasicSound.jsetstatic_soundInterface value) (set! ExplosionBasicSound.jcell_soundInterface value))
+(define (ExplosionBasicSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! ExplosionBasicSound.jcell_soundInterface value))
 
 (define (ExplosionBasicSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/explosion.wav")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (ExplosionBasicSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new ExplosionBasicSound% [jclass "ExplosionBasicSound"]))
   (ExplosionBasicSound.jinit_0 this)
   this)
 
 (define (ExplosionBasicSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (ExplosionBasicSound.jstatic_soundInterface)))))

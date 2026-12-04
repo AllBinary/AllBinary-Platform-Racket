@@ -26,6 +26,8 @@
     (field [f_collidableDestroyableDamageableLayer JR.null])))
 (define (SpecialGameInputProcessor.jclassValue) SpecialGameInputProcessor%)
 
+(JR.registerClass! SpecialGameInputProcessor% GameInputProcessor% #f)
+
 (define (SpecialGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   (GameInputProcessor.jinit_0 this)
     
@@ -33,6 +35,7 @@
       (let/ec jreturn
         (set-field! f_collidableDestroyableDamageableLayer this _collidableDestroyableDamageableLayer))))
 (define (SpecialGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)
+  (JR.clinitChain GameInputProcessor%)
   (define this (new SpecialGameInputProcessor% [jclass "SpecialGameInputProcessor"]))
   (SpecialGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   this)

@@ -54,16 +54,21 @@
             (send _basicDecimal jm_divideint_1 _denominator))))))))
 (define (DragVelocityBehavior.jclassValue) DragVelocityBehavior%)
 
+(JR.registerClass! DragVelocityBehavior% VelocityBehaviorBase% #f)
+
 (define DragVelocityBehavior.jcell_instance 'jnone)
 (define (DragVelocityBehavior.jstatic_instance)
+  (JR.clinitChain VelocityBehaviorBase%)
   (when (eq? DragVelocityBehavior.jcell_instance 'jnone) (set! DragVelocityBehavior.jcell_instance (DragVelocityBehavior.jnew_0)))
   DragVelocityBehavior.jcell_instance)
-(define (DragVelocityBehavior.jsetstatic_instance value) (set! DragVelocityBehavior.jcell_instance value))
+(define (DragVelocityBehavior.jsetstatic_instance value)
+  (JR.clinitChain VelocityBehaviorBase%) (set! DragVelocityBehavior.jcell_instance value))
 
 (define (DragVelocityBehavior.jinit_0 this)
   (VelocityBehaviorBase.jinit_0 this)
   (void))
 (define (DragVelocityBehavior.jnew_0)
+  (JR.clinitChain VelocityBehaviorBase%)
   (define this (new DragVelocityBehavior% [jclass "DragVelocityBehavior"]))
   (DragVelocityBehavior.jinit_0 this)
   this)

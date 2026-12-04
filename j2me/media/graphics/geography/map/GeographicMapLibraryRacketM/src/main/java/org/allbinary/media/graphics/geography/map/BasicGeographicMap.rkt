@@ -219,11 +219,15 @@
         (jreturn (super jm_getBackgroundBasicColor_0)))))))
 (define (BasicGeographicMap.jclassValue) BasicGeographicMap%)
 
+(JR.registerClass! BasicGeographicMap% SimpleGeographicMap% #f)
+
 (define BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY 'jnone)
 (define (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)
+  (JR.clinitChain SimpleGeographicMap%)
   (when (eq? BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY 'jnone) (set! BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY (JR.newArray JR.null 0)))
   BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY)
-(define (BasicGeographicMap.jsetstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY value) (set! BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY value))
+(define (BasicGeographicMap.jsetstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY value)
+  (JR.clinitChain SimpleGeographicMap%) (set! BasicGeographicMap.jcell_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY value))
 
 (define (BasicGeographicMap.jinit_9 this _id _name _cellTypeIdToGeographicMapCellType _tiledLayer _foregroundBasicColor _backgroundBasicColor _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
   (SimpleGeographicMap.jinit_6 this _id _name _cellTypeIdToGeographicMapCellType _tiledLayer _foregroundBasicColor _backgroundBasicColor)
@@ -238,6 +242,7 @@
         (set-field! f_geographicMapCellPositionFactory this (send _geographicMapCellPositionBaseFactory jm_getInstance_1 this))
         (set-field! f_geographicMapCellTypeFactory this _geographicMapCellTypeFactory))))
 (define (BasicGeographicMap.jnew_9 _id _name _cellTypeIdToGeographicMapCellType _tiledLayer _foregroundBasicColor _backgroundBasicColor _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+  (JR.clinitChain SimpleGeographicMap%)
   (define this (new BasicGeographicMap% [jclass "BasicGeographicMap"]))
   (BasicGeographicMap.jinit_9 this _id _name _cellTypeIdToGeographicMapCellType _tiledLayer _foregroundBasicColor _backgroundBasicColor _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
   this)

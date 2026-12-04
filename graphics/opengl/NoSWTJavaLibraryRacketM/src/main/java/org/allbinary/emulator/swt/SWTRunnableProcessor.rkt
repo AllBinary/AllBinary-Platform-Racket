@@ -28,21 +28,27 @@
       (let/ec jreturn (void))))))
 (define (SWTRunnableProcessor.jclassValue) SWTRunnableProcessor%)
 
+(JR.registerClass! SWTRunnableProcessor% SWTProcessor% #f)
+
 (define SWTRunnableProcessor.jcell_instanceR 'jnone)
 (define (SWTRunnableProcessor.jstatic_instanceR)
+  (JR.clinitChain SWTProcessor%)
   (when (eq? SWTRunnableProcessor.jcell_instanceR 'jnone) (set! SWTRunnableProcessor.jcell_instanceR (SWTRunnableProcessor.jnew_0)))
   SWTRunnableProcessor.jcell_instanceR)
-(define (SWTRunnableProcessor.jsetstatic_instanceR value) (set! SWTRunnableProcessor.jcell_instanceR value))
+(define (SWTRunnableProcessor.jsetstatic_instanceR value)
+  (JR.clinitChain SWTProcessor%) (set! SWTRunnableProcessor.jcell_instanceR value))
 
 (define (SWTRunnableProcessor.jinit_0 this)
   (SWTProcessor.jinit_0 this)
   (void))
 (define (SWTRunnableProcessor.jnew_0)
+  (JR.clinitChain SWTProcessor%)
   (define this (new SWTRunnableProcessor% [jclass "SWTRunnableProcessor"]))
   (SWTRunnableProcessor.jinit_0 this)
   this)
 
 (define (SWTRunnableProcessor.jm_getInstance_0)
+  (JR.clinitChain SWTProcessor%)
     (let ()
       (let/ec jreturn
         (jreturn (SWTRunnableProcessor.jstatic_instanceR)))))

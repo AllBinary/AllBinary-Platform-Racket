@@ -37,12 +37,15 @@
         (jreturn _rtsLayerHudPaintable))))))
 (define (VisualWaypointLayer.jclassValue) VisualWaypointLayer%)
 
+(JR.registerClass! VisualWaypointLayer% WaypointLayer% #f)
+
 (define (VisualWaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   (WaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
     (let ()
       (let/ec jreturn
         (void))))
 (define (VisualWaypointLayer.jnew_10 _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
+  (JR.clinitChain WaypointLayer%)
   (define this (new VisualWaypointLayer% [jclass "VisualWaypointLayer"]))
   (VisualWaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   this)

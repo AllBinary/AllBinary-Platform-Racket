@@ -25,21 +25,27 @@
     (super-new)))
 (define (NullLocationPaintable.jclassValue) NullLocationPaintable%)
 
+(JR.registerClass! NullLocationPaintable% LocationPaintable% #f)
+
 (define NullLocationPaintable.jcell_instanceC 'jnone)
 (define (NullLocationPaintable.jstatic_instanceC)
+  (JR.clinitChain LocationPaintable%)
   (when (eq? NullLocationPaintable.jcell_instanceC 'jnone) (set! NullLocationPaintable.jcell_instanceC (NullLocationPaintable.jnew_0)))
   NullLocationPaintable.jcell_instanceC)
-(define (NullLocationPaintable.jsetstatic_instanceC value) (set! NullLocationPaintable.jcell_instanceC value))
+(define (NullLocationPaintable.jsetstatic_instanceC value)
+  (JR.clinitChain LocationPaintable%) (set! NullLocationPaintable.jcell_instanceC value))
 
 (define (NullLocationPaintable.jinit_0 this)
   (LocationPaintable.jinit_0 this)
   (void))
 (define (NullLocationPaintable.jnew_0)
+  (JR.clinitChain LocationPaintable%)
   (define this (new NullLocationPaintable% [jclass "NullLocationPaintable"]))
   (NullLocationPaintable.jinit_0 this)
   this)
 
 (define (NullLocationPaintable.jm_getInstance_0)
+  (JR.clinitChain LocationPaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (NullLocationPaintable.jstatic_instanceC)))))

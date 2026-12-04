@@ -149,6 +149,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (GameOptionsForm.jclassValue) GameOptionsForm%)
 
+(JR.registerClass! GameOptionsForm% CommandForm% #f)
+
 (define (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
@@ -164,6 +166,7 @@
         (send this jm_setItemStateListener_1 (GameFeatureItemStateListener.jnew_1 this))
         (send this jm_addTextFieldsIfSimulated_0))))
 (define (GameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CommandForm%)
   (define this (new GameOptionsForm% [jclass "GameOptionsForm"]))
   (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)

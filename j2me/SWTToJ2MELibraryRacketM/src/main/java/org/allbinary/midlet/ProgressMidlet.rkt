@@ -29,7 +29,6 @@
 (define ProgressMidlet%
   (class AllBinaryMidlet%
     (super-new)
-    (field [f_logUtil JR.null])
     (field [f_abeClientInformation JR.null])
     (define/public (jm_preInit_0)
     (let ()
@@ -48,7 +47,10 @@
             (send _primaryThreadPool jm_runTask_1 _runnable)))))))
 (define (ProgressMidlet.jclassValue) ProgressMidlet%)
 
+(JR.registerClass! ProgressMidlet% AllBinaryMidlet% #f)
+
 (define (ProgressMidlet.jinit_1 this _clientInformationFactory)
+  (AllBinaryMidlet.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
@@ -56,6 +58,7 @@
         (send this jm_preInit_0)
         (set-field! f_abeClientInformation this (send _clientInformationFactory jm_getInstance_0)))))
 (define (ProgressMidlet.jnew_1 _clientInformationFactory)
+  (JR.clinitChain AllBinaryMidlet%)
   (define this (new ProgressMidlet% [jclass "ProgressMidlet"]))
   (ProgressMidlet.jinit_1 this _clientInformationFactory)
   this)

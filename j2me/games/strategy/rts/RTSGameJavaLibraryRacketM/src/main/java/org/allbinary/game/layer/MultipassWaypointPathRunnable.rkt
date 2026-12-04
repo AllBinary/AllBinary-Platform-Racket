@@ -130,6 +130,8 @@
         (send this jm_finish_0))))))
 (define (MultipassWaypointPathRunnable.jclassValue) MultipassWaypointPathRunnable%)
 
+(JR.registerClass! MultipassWaypointPathRunnable% WaypointPathRunnableBase% #f)
+
 (define (MultipassWaypointPathRunnable.jinit_0 this)
   (WaypointPathRunnableBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -142,17 +144,20 @@
     (set-field! f_SECOND_RUNNABLE this (MultipassWaypointPathRunnable_SecondRunnable.jnew_1 this))
     (set-field! f_END_RUNNABLE this (MultipassWaypointPathRunnable_EndRunnable.jnew_1 this))
     (set-field! f_ALREADY_ENDED_RUNNABLE this (let* (
-      [janon_m1 (lambda ()
+      [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
             (raise (JR.newException "RuntimeException")))))]
       [janon (new (class ARunnable% (super-new)
-        (define/override (jm_run_0) (janon_m1))) [jclass "ARunnable"])])
+        (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
+    (JR.clinitChain ARunnable%)
+    (ARunnable.jinit_0 janon)
     janon))
     (set-field! f_currentPassRunnable this (get-field f_FIRST_RUNNABLE this))
     (let ()
       (let/ec jreturn (void))))
 (define (MultipassWaypointPathRunnable.jnew_0)
+  (JR.clinitChain WaypointPathRunnableBase%)
   (define this (new MultipassWaypointPathRunnable% [jclass "MultipassWaypointPathRunnable"]))
   (MultipassWaypointPathRunnable.jinit_0 this)
   this)
@@ -167,12 +172,16 @@
             (send (get-field f_multipassWaypointPathRunnable this) jm_processFirstRunnable_0))))))
 (define (MultipassWaypointPathRunnable_FirstRunnable.jclassValue) MultipassWaypointPathRunnable_FirstRunnable%)
 
+(JR.registerClass! MultipassWaypointPathRunnable_FirstRunnable% ARunnable% #f)
+
 (define (MultipassWaypointPathRunnable_FirstRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  (ARunnable.jinit_0 this)
         
     (let ()
       (let/ec jreturn
             (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
 (define (MultipassWaypointPathRunnable_FirstRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (JR.clinitChain ARunnable%)
   (define this (new MultipassWaypointPathRunnable_FirstRunnable% [jclass "MultipassWaypointPathRunnable_FirstRunnable"]))
   (MultipassWaypointPathRunnable_FirstRunnable.jinit_1 this _multipassWaypointPathRunnable)
   this)
@@ -189,12 +198,16 @@
             (send (get-field f_multipassWaypointPathRunnable this) jm_processSecondRunnable_0))))))
 (define (MultipassWaypointPathRunnable_SecondRunnable.jclassValue) MultipassWaypointPathRunnable_SecondRunnable%)
 
+(JR.registerClass! MultipassWaypointPathRunnable_SecondRunnable% ARunnable% #f)
+
 (define (MultipassWaypointPathRunnable_SecondRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  (ARunnable.jinit_0 this)
         
     (let ()
       (let/ec jreturn
             (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
 (define (MultipassWaypointPathRunnable_SecondRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (JR.clinitChain ARunnable%)
   (define this (new MultipassWaypointPathRunnable_SecondRunnable% [jclass "MultipassWaypointPathRunnable_SecondRunnable"]))
   (MultipassWaypointPathRunnable_SecondRunnable.jinit_1 this _multipassWaypointPathRunnable)
   this)
@@ -210,12 +223,16 @@
             (send (get-field f_multipassWaypointPathRunnable this) jm_processEndRunnable_0))))))
 (define (MultipassWaypointPathRunnable_EndRunnable.jclassValue) MultipassWaypointPathRunnable_EndRunnable%)
 
+(JR.registerClass! MultipassWaypointPathRunnable_EndRunnable% ARunnable% #f)
+
 (define (MultipassWaypointPathRunnable_EndRunnable.jinit_1 this _multipassWaypointPathRunnable)
+  (ARunnable.jinit_0 this)
         
     (let ()
       (let/ec jreturn
             (set-field! f_multipassWaypointPathRunnable this _multipassWaypointPathRunnable))))
 (define (MultipassWaypointPathRunnable_EndRunnable.jnew_1 _multipassWaypointPathRunnable)
+  (JR.clinitChain ARunnable%)
   (define this (new MultipassWaypointPathRunnable_EndRunnable% [jclass "MultipassWaypointPathRunnable_EndRunnable"]))
   (MultipassWaypointPathRunnable_EndRunnable.jinit_1 this _multipassWaypointPathRunnable)
   this)

@@ -31,10 +31,13 @@
       (let/ec jreturn (void))))))
 (define (SingleSensorGameUpdateProcessor.jclassValue) SingleSensorGameUpdateProcessor%)
 
+(JR.registerClass! SingleSensorGameUpdateProcessor% SensorGameUpdateProcessor% #f)
+
 (define (SingleSensorGameUpdateProcessor.jinit_0 this)
   (SensorGameUpdateProcessor.jinit_0 this)
   (void))
 (define (SingleSensorGameUpdateProcessor.jnew_0)
+  (JR.clinitChain SensorGameUpdateProcessor%)
   (define this (new SingleSensorGameUpdateProcessor% [jclass "SingleSensorGameUpdateProcessor"]))
   (SingleSensorGameUpdateProcessor.jinit_0 this)
   this)

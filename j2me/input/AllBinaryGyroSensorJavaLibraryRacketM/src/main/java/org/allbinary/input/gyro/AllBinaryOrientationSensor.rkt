@@ -37,11 +37,15 @@
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
 (define (AllBinaryOrientationSensor.jclassValue) AllBinaryOrientationSensor%)
 
+(JR.registerClass! AllBinaryOrientationSensor% AllBinarySensor% #f)
+
 (define AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR 'jnone)
 (define (AllBinaryOrientationSensor.jstatic_NULL_ALLBINARY_ORIENTATION_SENSOR)
+  (JR.clinitChain AllBinarySensor%)
   (when (eq? AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR 'jnone) (set! AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR (AllBinaryOrientationSensor.jnew_0)))
   AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR)
-(define (AllBinaryOrientationSensor.jsetstatic_NULL_ALLBINARY_ORIENTATION_SENSOR value) (set! AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR value))
+(define (AllBinaryOrientationSensor.jsetstatic_NULL_ALLBINARY_ORIENTATION_SENSOR value)
+  (JR.clinitChain AllBinarySensor%) (set! AllBinaryOrientationSensor.jcell_NULL_ALLBINARY_ORIENTATION_SENSOR value))
 
 (define (AllBinaryOrientationSensor.jinit_0 this)
   (AllBinarySensor.jinit_0 this)
@@ -50,6 +54,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinaryOrientationSensor.jnew_0)
+  (JR.clinitChain AllBinarySensor%)
   (define this (new AllBinaryOrientationSensor% [jclass "AllBinaryOrientationSensor"]))
   (AllBinaryOrientationSensor.jinit_0 this)
   this)

@@ -39,12 +39,15 @@
         (jreturn #f))))))
 (define (CollidableNeverCollideBehavior.jclassValue) CollidableNeverCollideBehavior%)
 
+(JR.registerClass! CollidableNeverCollideBehavior% CollidableBaseBehavior% #f)
+
 (define (CollidableNeverCollideBehavior.jinit_1 this _isCollidable)
   (CollidableBaseBehavior.jinit_1 this _isCollidable)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableNeverCollideBehavior.jnew_1 _isCollidable)
+  (JR.clinitChain CollidableBaseBehavior%)
   (define this (new CollidableNeverCollideBehavior% [jclass "CollidableNeverCollideBehavior"]))
   (CollidableNeverCollideBehavior.jinit_1 this _isCollidable)
   this)

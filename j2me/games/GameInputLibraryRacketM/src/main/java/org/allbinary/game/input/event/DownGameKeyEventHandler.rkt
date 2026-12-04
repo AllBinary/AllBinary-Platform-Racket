@@ -66,17 +66,23 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (DownGameKeyEventHandler.jclassValue) DownGameKeyEventHandler%)
 
+(JR.registerClass! DownGameKeyEventHandler% DownGameKeyEventHandlerBase% #f)
+
 (define DownGameKeyEventHandler.jcell_instance 'jnone)
 (define (DownGameKeyEventHandler.jstatic_instance)
+  (JR.clinitChain DownGameKeyEventHandlerBase%)
   (when (eq? DownGameKeyEventHandler.jcell_instance 'jnone) (set! DownGameKeyEventHandler.jcell_instance (DownGameKeyEventHandler.jnew_0)))
   DownGameKeyEventHandler.jcell_instance)
-(define (DownGameKeyEventHandler.jsetstatic_instance value) (set! DownGameKeyEventHandler.jcell_instance value))
+(define (DownGameKeyEventHandler.jsetstatic_instance value)
+  (JR.clinitChain DownGameKeyEventHandlerBase%) (set! DownGameKeyEventHandler.jcell_instance value))
 
 (define DownGameKeyEventHandler.jcell_instanceArray 'jnone)
 (define (DownGameKeyEventHandler.jstatic_instanceArray)
+  (JR.clinitChain DownGameKeyEventHandlerBase%)
   (when (eq? DownGameKeyEventHandler.jcell_instanceArray 'jnone) (set! DownGameKeyEventHandler.jcell_instanceArray (vector (DownGameKeyEventHandlerBase.jnew_0) (DownGameKeyEventHandlerBase.jnew_0) (DownGameKeyEventHandlerBase.jnew_0) (DownGameKeyEventHandlerBase.jnew_0) (DownGameKeyEventHandlerBase.jnew_0) (DownGameKeyEventHandlerBase.jnew_0))))
   DownGameKeyEventHandler.jcell_instanceArray)
-(define (DownGameKeyEventHandler.jsetstatic_instanceArray value) (set! DownGameKeyEventHandler.jcell_instanceArray value))
+(define (DownGameKeyEventHandler.jsetstatic_instanceArray value)
+  (JR.clinitChain DownGameKeyEventHandlerBase%) (set! DownGameKeyEventHandler.jcell_instanceArray value))
 
 (define (DownGameKeyEventHandler.jinit_0 this)
   (DownGameKeyEventHandlerBase.jinit_0 this)
@@ -84,11 +90,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (DownGameKeyEventHandler.jnew_0)
+  (JR.clinitChain DownGameKeyEventHandlerBase%)
   (define this (new DownGameKeyEventHandler% [jclass "DownGameKeyEventHandler"]))
   (DownGameKeyEventHandler.jinit_0 this)
   this)
 
 (define (DownGameKeyEventHandler.jm_getInstance_0)
+  (JR.clinitChain DownGameKeyEventHandlerBase%)
     (let ()
       (let/ec jreturn
         (jreturn (DownGameKeyEventHandler.jstatic_instance)))))

@@ -41,11 +41,15 @@
             (set-field! f_delay (get-field f_maxFireDelayTimeHelper this) (get-field f_delay this)))))))))
 (define (TimedFireAI.jclassValue) TimedFireAI%)
 
+(JR.registerClass! TimedFireAI% BasicAI% #f)
+
 (define TimedFireAI.jcell_TIME 'jnone)
 (define (TimedFireAI.jstatic_TIME)
+  (JR.clinitChain BasicAI%)
   (when (eq? TimedFireAI.jcell_TIME 'jnone) (set! TimedFireAI.jcell_TIME (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 1)))
   TimedFireAI.jcell_TIME)
-(define (TimedFireAI.jsetstatic_TIME value) (set! TimedFireAI.jcell_TIME value))
+(define (TimedFireAI.jsetstatic_TIME value)
+  (JR.clinitChain BasicAI%) (set! TimedFireAI.jcell_TIME value))
 
 (define (TimedFireAI.jinit_3 this _delay _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
@@ -56,6 +60,7 @@
         (void)
         (set-field! f_delay this _delay))))
 (define (TimedFireAI.jnew_3 _delay _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new TimedFireAI% [jclass "TimedFireAI"]))
   (TimedFireAI.jinit_3 this _delay _ownerLayerInterface _gameInput)
   this)

@@ -13,20 +13,27 @@
     (super-new)))
 (define (OpenGLImageUtil.jclassValue) OpenGLImageUtil%)
 
+(JR.registerClass! OpenGLImageUtil% OpenGLImageUtilBase% #f)
+
 (define OpenGLImageUtil.jcell_instance 'jnone)
 (define (OpenGLImageUtil.jstatic_instance)
+  (JR.clinitChain OpenGLImageUtilBase%)
   (when (eq? OpenGLImageUtil.jcell_instance 'jnone) (set! OpenGLImageUtil.jcell_instance (OpenGLImageUtil.jnew_0)))
   OpenGLImageUtil.jcell_instance)
-(define (OpenGLImageUtil.jsetstatic_instance value) (set! OpenGLImageUtil.jcell_instance value))
+(define (OpenGLImageUtil.jsetstatic_instance value)
+  (JR.clinitChain OpenGLImageUtilBase%) (set! OpenGLImageUtil.jcell_instance value))
 
 (define (OpenGLImageUtil.jinit_0 this)
+  (OpenGLImageUtilBase.jinit_0 this)
   (void))
 (define (OpenGLImageUtil.jnew_0)
+  (JR.clinitChain OpenGLImageUtilBase%)
   (define this (new OpenGLImageUtil% [jclass "OpenGLImageUtil"]))
   (OpenGLImageUtil.jinit_0 this)
   this)
 
 (define (OpenGLImageUtil.jm_getInstance_0)
+  (JR.clinitChain OpenGLImageUtilBase%)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLImageUtil.jstatic_instance)))))

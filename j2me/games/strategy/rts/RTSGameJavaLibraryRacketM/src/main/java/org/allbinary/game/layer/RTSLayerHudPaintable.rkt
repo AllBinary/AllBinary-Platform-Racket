@@ -73,11 +73,15 @@
         (jreturn (get-field f_rtsLayer this)))))))
 (define (RTSLayerHudPaintable.jclassValue) RTSLayerHudPaintable%)
 
+(JR.registerClass! RTSLayerHudPaintable% SelectionHudPaintable% #f)
+
 (define RTSLayerHudPaintable.jcell_instance 'jnone)
 (define (RTSLayerHudPaintable.jstatic_instance)
+  (JR.clinitChain SelectionHudPaintable%)
   (when (eq? RTSLayerHudPaintable.jcell_instance 'jnone) (set! RTSLayerHudPaintable.jcell_instance (RTSLayerHudPaintable.jnew_0)))
   RTSLayerHudPaintable.jcell_instance)
-(define (RTSLayerHudPaintable.jsetstatic_instance value) (set! RTSLayerHudPaintable.jcell_instance value))
+(define (RTSLayerHudPaintable.jsetstatic_instance value)
+  (JR.clinitChain SelectionHudPaintable%) (set! RTSLayerHudPaintable.jcell_instance value))
 
 (define (RTSLayerHudPaintable.jinit_0 this)
   (SelectionHudPaintable.jinit_0 this)
@@ -89,11 +93,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (RTSLayerHudPaintable.jnew_0)
+  (JR.clinitChain SelectionHudPaintable%)
   (define this (new RTSLayerHudPaintable% [jclass "RTSLayerHudPaintable"]))
   (RTSLayerHudPaintable.jinit_0 this)
   this)
 
 (define (RTSLayerHudPaintable.jm_getInstance_0)
+  (JR.clinitChain SelectionHudPaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (RTSLayerHudPaintable.jstatic_instance)))))

@@ -73,6 +73,8 @@
         (jreturn (get-field f_angleIncrement this)))))))
 (define (AllBinaryArrayImageRotationAnimationFactory.jclassValue) AllBinaryArrayImageRotationAnimationFactory%)
 
+(JR.registerClass! AllBinaryArrayImageRotationAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (AllBinaryArrayImageRotationAnimationFactory.jinit_5 this _image _width _height _angleIncrement _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
@@ -83,11 +85,13 @@
         (set-field! f_angleIncrement this _angleIncrement)
         (send this jm_init_0))))
 (define (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image _width _height _angleIncrement _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new AllBinaryArrayImageRotationAnimationFactory% [jclass "AllBinaryArrayImageRotationAnimationFactory"]))
   (AllBinaryArrayImageRotationAnimationFactory.jinit_5 this _image _width _height _angleIncrement _animationBehaviorFactory)
   this)
 
 (define (AllBinaryArrayImageRotationAnimationFactory.jm_createFactory_3 _image _dx _dy)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_arrayImageRotationAnimationFactory JR.null])
       (let/ec jreturn
         (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) (JR.idiv (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0)) (AnimationBehaviorFactory.jm_getInstance_0)))
@@ -95,6 +99,7 @@
         (jreturn _arrayImageRotationAnimationFactory))))
 
 (define (AllBinaryArrayImageRotationAnimationFactory.jm_createFactoryA_4 _image _dx _dy _angleIncrement)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_arrayImageRotationAnimationFactory JR.null])
       (let/ec jreturn
         (set! _arrayImageRotationAnimationFactory (AllBinaryArrayImageRotationAnimationFactory.jnew_5 _image (send _image jm_getWidth_0) (send _image jm_getHeight_0) _angleIncrement (AnimationBehaviorFactory.jm_getInstance_0)))

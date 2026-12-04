@@ -77,6 +77,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (HelpPaintable.jclassValue) HelpPaintable%)
 
+(JR.registerClass! HelpPaintable% Paintable% #f)
+
 (define (HelpPaintable.jinit_3 this _title _backgroundBasicColor _basicColor)
   (Paintable.jinit_0 this)
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
@@ -94,6 +96,7 @@
         (set-field! f_title this _title)
         (set-field! f_basicColor this _basicColor))))
 (define (HelpPaintable.jnew_3 _title _backgroundBasicColor _basicColor)
+  (JR.clinitChain Paintable%)
   (define this (new HelpPaintable% [jclass "HelpPaintable"]))
   (HelpPaintable.jinit_3 this _title _backgroundBasicColor _basicColor)
   this)

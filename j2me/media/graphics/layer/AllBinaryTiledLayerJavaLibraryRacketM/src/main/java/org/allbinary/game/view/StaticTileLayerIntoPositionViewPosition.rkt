@@ -39,29 +39,37 @@
         (jreturn (JR.i32 (- (super jm_getZ_0) (JR.className (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer))))))))))
 (define (StaticTileLayerIntoPositionViewPosition.jclassValue) StaticTileLayerIntoPositionViewPosition%)
 
+(JR.registerClass! StaticTileLayerIntoPositionViewPosition% ViewPosition% #f)
+
 (define StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer 'jnone)
 (define (StaticTileLayerIntoPositionViewPosition.jstatic_tiledLayer)
+  (JR.clinitChain ViewPosition%)
   (when (eq? StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer 'jnone) (set! StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer (NullLayer.jm_getInstance_0)))
   StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer)
-(define (StaticTileLayerIntoPositionViewPosition.jsetstatic_tiledLayer value) (set! StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer value))
+(define (StaticTileLayerIntoPositionViewPosition.jsetstatic_tiledLayer value)
+  (JR.clinitChain ViewPosition%) (set! StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer value))
 
 (define StaticTileLayerIntoPositionViewPosition.jcell_layer 'jnone)
 (define (StaticTileLayerIntoPositionViewPosition.jstatic_layer)
+  (JR.clinitChain ViewPosition%)
   (when (eq? StaticTileLayerIntoPositionViewPosition.jcell_layer 'jnone) (set! StaticTileLayerIntoPositionViewPosition.jcell_layer (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER)))
   StaticTileLayerIntoPositionViewPosition.jcell_layer)
-(define (StaticTileLayerIntoPositionViewPosition.jsetstatic_layer value) (set! StaticTileLayerIntoPositionViewPosition.jcell_layer value))
+(define (StaticTileLayerIntoPositionViewPosition.jsetstatic_layer value)
+  (JR.clinitChain ViewPosition%) (set! StaticTileLayerIntoPositionViewPosition.jcell_layer value))
 
 (define (StaticTileLayerIntoPositionViewPosition.jinit_0 this)
-  (JR.superInit this 'jsuper_3 0 0 0)
+  (ViewPosition.jinit_3 this 0 0 0)
     (let ()
       (let/ec jreturn
         (void))))
 (define (StaticTileLayerIntoPositionViewPosition.jnew_0)
+  (JR.clinitChain ViewPosition%)
   (define this (new StaticTileLayerIntoPositionViewPosition% [jclass "StaticTileLayerIntoPositionViewPosition"]))
   (StaticTileLayerIntoPositionViewPosition.jinit_0 this)
   this)
 
 (define (StaticTileLayerIntoPositionViewPosition.jm_setTiledLayer_1 _tiledLayer)
+  (JR.clinitChain ViewPosition%)
     (let ()
       (let/ec jreturn
         (set! StaticTileLayerIntoPositionViewPosition.jcell_tiledLayer _tiledLayer))))

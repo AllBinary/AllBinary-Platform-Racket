@@ -52,27 +52,34 @@
         (send _list jm_clear_0))))))
 (define (DestroyedLayerProcessor.jclassValue) DestroyedLayerProcessor%)
 
+(JR.registerClass! DestroyedLayerProcessor% BasicLayerProcessor% #f)
+
 (define DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR 'jnone)
 (define (DestroyedLayerProcessor.jstatic_DESTROYED_LAYER_PROCESSOR)
+  (JR.clinitChain BasicLayerProcessor%)
   (when (eq? DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR 'jnone) (set! DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR (BasicLayerProcessor.jstatic_NULL_LAYER_PROCESSOR)))
   DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR)
-(define (DestroyedLayerProcessor.jsetstatic_DESTROYED_LAYER_PROCESSOR value) (set! DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR value))
+(define (DestroyedLayerProcessor.jsetstatic_DESTROYED_LAYER_PROCESSOR value)
+  (JR.clinitChain BasicLayerProcessor%) (set! DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR value))
 
 (define (DestroyedLayerProcessor.jinit_0 this)
   (BasicLayerProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (DestroyedLayerProcessor.jnew_0)
+  (JR.clinitChain BasicLayerProcessor%)
   (define this (new DestroyedLayerProcessor% [jclass "DestroyedLayerProcessor"]))
   (DestroyedLayerProcessor.jinit_0 this)
   this)
 
 (define (DestroyedLayerProcessor.jm_init_0)
+  (JR.clinitChain BasicLayerProcessor%)
     (let ()
       (let/ec jreturn
         (set! DestroyedLayerProcessor.jcell_DESTROYED_LAYER_PROCESSOR (DestroyedLayerProcessor.jnew_0)))))
 
 (define (DestroyedLayerProcessor.jm_getInstance_0)
+  (JR.clinitChain BasicLayerProcessor%)
     (let ()
       (let/ec jreturn
         (jreturn (DestroyedLayerProcessor.jstatic_DESTROYED_LAYER_PROCESSOR)))))

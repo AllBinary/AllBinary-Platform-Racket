@@ -238,17 +238,23 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (CollidableDestroyableDamageableLayer.jclassValue) CollidableDestroyableDamageableLayer%)
 
+(JR.registerClass! CollidableDestroyableDamageableLayer% CollidableCompositeLayer% #f)
+
 (define CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER 'jnone)
 (define (CollidableDestroyableDamageableLayer.jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
+  (JR.clinitChain CollidableCompositeLayer%)
   (when (eq? CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER 'jnone) (set! CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
-(define (CollidableDestroyableDamageableLayer.jsetstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER value) (set! CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER value))
+(define (CollidableDestroyableDamageableLayer.jsetstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER value)
+  (JR.clinitChain CollidableCompositeLayer%) (set! CollidableDestroyableDamageableLayer.jcell_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER value))
 
 (define CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION 'jnone)
 (define (CollidableDestroyableDamageableLayer.jstatic_READYFOREXPLOSION)
+  (JR.clinitChain CollidableCompositeLayer%)
   (when (eq? CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION 'jnone) (set! CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION "ReadyForExplosion: "))
   CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION)
-(define (CollidableDestroyableDamageableLayer.jsetstatic_READYFOREXPLOSION value) (set! CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION value))
+(define (CollidableDestroyableDamageableLayer.jsetstatic_READYFOREXPLOSION value)
+  (JR.clinitChain CollidableCompositeLayer%) (set! CollidableDestroyableDamageableLayer.jcell_READYFOREXPLOSION value))
 
 (define (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
   (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition (CollidableNeverCollideBehaviorFactory.jm_getInstance_0))
@@ -273,11 +279,13 @@
         (set-field! f_groupInterface this _groupInterface)
         (set-field! f_pickupBehavior this (PickupBehavior.jm_getNullInstance_0)))))
 (define (CollidableDestroyableDamageableLayer.jnew_4 _groupInterface _name _layerInfo _viewPosition)
+  (JR.clinitChain CollidableCompositeLayer%)
   (define this (new CollidableDestroyableDamageableLayer% [jclass "CollidableDestroyableDamageableLayer"]))
   (CollidableDestroyableDamageableLayer.jinit_4 this _groupInterface _name _layerInfo _viewPosition)
   this)
 
 (define (CollidableDestroyableDamageableLayer.jm_getNullInstance_0)
+  (JR.clinitChain CollidableCompositeLayer%)
     (let ()
       (let/ec jreturn
         (when (eq? (CollidableDestroyableDamageableLayer.jstatic_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

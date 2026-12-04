@@ -153,6 +153,8 @@
             (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
 (define (SimultaneousCompoundRotationAnimation.jclassValue) SimultaneousCompoundRotationAnimation%)
 
+(JR.registerClass! SimultaneousCompoundRotationAnimation% RotationAnimation% #f)
+
 (define (SimultaneousCompoundRotationAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   (RotationAnimation.jinit_3 this (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)
     
@@ -161,6 +163,7 @@
         (void)
         (set-field! f_animationInterfaceArray this _animationInterfaceArray))))
 (define (SimultaneousCompoundRotationAnimation.jnew_2 _animationInterfaceArray _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new SimultaneousCompoundRotationAnimation% [jclass "SimultaneousCompoundRotationAnimation"]))
   (SimultaneousCompoundRotationAnimation.jinit_2 this _animationInterfaceArray _animationBehavior)
   this)

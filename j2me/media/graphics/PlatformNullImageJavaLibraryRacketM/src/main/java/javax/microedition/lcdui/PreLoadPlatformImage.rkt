@@ -26,21 +26,27 @@
     (super-new)))
 (define (PreLoadPlatformImage.jclassValue) PreLoadPlatformImage%)
 
+(JR.registerClass! PreLoadPlatformImage% PlatformImage% #f)
+
 (define PreLoadPlatformImage.jcell_instance 'jnone)
 (define (PreLoadPlatformImage.jstatic_instance)
+  (JR.clinitChain PlatformImage%)
   (when (eq? PreLoadPlatformImage.jcell_instance 'jnone) (set! PreLoadPlatformImage.jcell_instance (PreLoadPlatformImage.jnew_0)))
   PreLoadPlatformImage.jcell_instance)
-(define (PreLoadPlatformImage.jsetstatic_instance value) (set! PreLoadPlatformImage.jcell_instance value))
+(define (PreLoadPlatformImage.jsetstatic_instance value)
+  (JR.clinitChain PlatformImage%) (set! PreLoadPlatformImage.jcell_instance value))
 
 (define (PreLoadPlatformImage.jinit_0 this)
   (PlatformImage.jinit_0 this)
   (void))
 (define (PreLoadPlatformImage.jnew_0)
+  (JR.clinitChain PlatformImage%)
   (define this (new PreLoadPlatformImage% [jclass "PreLoadPlatformImage"]))
   (PreLoadPlatformImage.jinit_0 this)
   this)
 
 (define (PreLoadPlatformImage.jm_getInstance_0)
+  (JR.clinitChain PlatformImage%)
     (let ()
       (let/ec jreturn
         (jreturn (PreLoadPlatformImage.jstatic_instance)))))

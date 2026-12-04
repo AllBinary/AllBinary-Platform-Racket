@@ -33,6 +33,8 @@
         (send (get-field f_gameCanvas this) jm_draw_1 _graphics))))))
 (define (GameCanvasPaintHelper.jclassValue) GameCanvasPaintHelper%)
 
+(JR.registerClass! GameCanvasPaintHelper% ProcessPaintable% #f)
+
 (define (GameCanvasPaintHelper.jinit_1 this _gameCanvas)
   (ProcessPaintable.jinit_0 this)
     
@@ -40,6 +42,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (GameCanvasPaintHelper.jnew_1 _gameCanvas)
+  (JR.clinitChain ProcessPaintable%)
   (define this (new GameCanvasPaintHelper% [jclass "GameCanvasPaintHelper"]))
   (GameCanvasPaintHelper.jinit_1 this _gameCanvas)
   this)

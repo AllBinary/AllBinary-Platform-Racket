@@ -31,6 +31,8 @@
         (jreturn (get-field f_travelCost this)))))))
 (define (RaceTrackGeographicMapCellType.jclassValue) RaceTrackGeographicMapCellType%)
 
+(JR.registerClass! RaceTrackGeographicMapCellType% GeographicMapCellType% #f)
+
 (define (RaceTrackGeographicMapCellType.jinit_4 this _name _type _travelCost _reset)
   (GeographicMapCellType.jinit_2 this _type _reset)
     
@@ -41,6 +43,7 @@
         (set-field! f_name this _name)
         (set-field! f_travelCost this _travelCost))))
 (define (RaceTrackGeographicMapCellType.jnew_4 _name _type _travelCost _reset)
+  (JR.clinitChain GeographicMapCellType%)
   (define this (new RaceTrackGeographicMapCellType% [jclass "RaceTrackGeographicMapCellType"]))
   (RaceTrackGeographicMapCellType.jinit_4 this _name _type _travelCost _reset)
   this)

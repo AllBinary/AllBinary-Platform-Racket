@@ -30,22 +30,28 @@
         (send _trackingEventListenerInterface jm_onMovement_1 _eventObject))))))
 (define (TrackingEventHandler.jclassValue) TrackingEventHandler%)
 
+(JR.registerClass! TrackingEventHandler% BasicEventHandler% #f)
+
 (define TrackingEventHandler.jcell_instance 'jnone)
 (define (TrackingEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? TrackingEventHandler.jcell_instance 'jnone) (set! TrackingEventHandler.jcell_instance (TrackingEventHandler.jnew_0)))
   TrackingEventHandler.jcell_instance)
-(define (TrackingEventHandler.jsetstatic_instance value) (set! TrackingEventHandler.jcell_instance value))
+(define (TrackingEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! TrackingEventHandler.jcell_instance value))
 
 (define (TrackingEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (TrackingEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new TrackingEventHandler% [jclass "TrackingEventHandler"]))
   (TrackingEventHandler.jinit_0 this)
   this)
 
 (define (TrackingEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (TrackingEventHandler.jstatic_instance)))))

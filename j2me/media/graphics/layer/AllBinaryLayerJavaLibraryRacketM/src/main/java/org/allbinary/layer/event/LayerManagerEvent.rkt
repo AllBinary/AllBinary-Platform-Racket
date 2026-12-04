@@ -47,6 +47,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (LayerManagerEvent.jclassValue) LayerManagerEvent%)
 
+(JR.registerClass! LayerManagerEvent% AllBinaryEventObject% #f)
+
 (define (LayerManagerEvent.jinit_2 this _layerManager _crud)
   (AllBinaryEventObject.jinit_1 this _layerManager)
     (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
@@ -56,6 +58,7 @@
         (void)
         (set-field! f_crud this _crud))))
 (define (LayerManagerEvent.jnew_2 _layerManager _crud)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new LayerManagerEvent% [jclass "LayerManagerEvent"]))
   (LayerManagerEvent.jinit_2 this _layerManager _crud)
   this)

@@ -26,11 +26,15 @@
     (super-new)))
 (define (GameBeginSound.jclassValue) GameBeginSound%)
 
+(JR.registerClass! GameBeginSound% CompositeSound% #f)
+
 (define GameBeginSound.jcell_soundInterface 'jnone)
 (define (GameBeginSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? GameBeginSound.jcell_soundInterface 'jnone) (set! GameBeginSound.jcell_soundInterface (GameBeginSound.jnew_0)))
   GameBeginSound.jcell_soundInterface)
-(define (GameBeginSound.jsetstatic_soundInterface value) (set! GameBeginSound.jcell_soundInterface value))
+(define (GameBeginSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! GameBeginSound.jcell_soundInterface value))
 
 (define (GameBeginSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/begin.wav")
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (GameBeginSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new GameBeginSound% [jclass "GameBeginSound"]))
   (GameBeginSound.jinit_0 this)
   this)
 
 (define (GameBeginSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (GameBeginSound.jstatic_soundInterface)))))

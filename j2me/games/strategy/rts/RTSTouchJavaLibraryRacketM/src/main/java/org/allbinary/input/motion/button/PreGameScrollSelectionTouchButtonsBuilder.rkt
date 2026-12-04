@@ -55,10 +55,14 @@
             (jreturn _list)))))))
 (define (PreGameScrollSelectionTouchButtonsBuilder.jclassValue) PreGameScrollSelectionTouchButtonsBuilder%)
 
+(JR.registerClass! PreGameScrollSelectionTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define (PreGameScrollSelectionTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (PreGameScrollSelectionTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new PreGameScrollSelectionTouchButtonsBuilder% [jclass "PreGameScrollSelectionTouchButtonsBuilder"]))
   (PreGameScrollSelectionTouchButtonsBuilder.jinit_0 this)
   this)

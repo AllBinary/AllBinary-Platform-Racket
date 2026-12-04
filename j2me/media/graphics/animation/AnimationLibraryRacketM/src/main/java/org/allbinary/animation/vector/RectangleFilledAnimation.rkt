@@ -53,6 +53,8 @@
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (RectangleFilledAnimation.jclassValue) RectangleFilledAnimation%)
 
+(JR.registerClass! RectangleFilledAnimation% Animation% #f)
+
 (define (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
   (Animation.jinit_0 this)
     
@@ -63,6 +65,7 @@
         (set-field! f_heightP this _height)
         (send this jm_setBasicColorP_1 _basicColor))))
 (define (RectangleFilledAnimation.jnew_3 _width _height _basicColor)
+  (JR.clinitChain Animation%)
   (define this (new RectangleFilledAnimation% [jclass "RectangleFilledAnimation"]))
   (RectangleFilledAnimation.jinit_3 this _width _height _basicColor)
   this)

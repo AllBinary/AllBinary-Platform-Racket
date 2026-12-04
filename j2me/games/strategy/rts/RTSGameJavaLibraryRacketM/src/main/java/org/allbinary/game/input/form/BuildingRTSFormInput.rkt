@@ -254,6 +254,8 @@
             (jreturn #f))))))))
 (define (BuildingRTSFormInput.jclassValue) BuildingRTSFormInput%)
 
+(JR.registerClass! BuildingRTSFormInput% RTSFormInput% #f)
+
 (define (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
   (RTSFormInput.jinit_1 this _groupInterface)
     
@@ -283,6 +285,7 @@
         (set-field! f_buildingGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_BUILDING (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
         (set-field! f_mapEdgeGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_MAP_EDGE (RTSGameStrings.jm_getInstance_0)) (send _smallIntegerSingletonFactory jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (BuildingRTSFormInput.jnew_2 _groupInterface _isUnitProducer)
+  (JR.clinitChain RTSFormInput%)
   (define this (new BuildingRTSFormInput% [jclass "BuildingRTSFormInput"]))
   (BuildingRTSFormInput.jinit_2 this _groupInterface _isUnitProducer)
   this)

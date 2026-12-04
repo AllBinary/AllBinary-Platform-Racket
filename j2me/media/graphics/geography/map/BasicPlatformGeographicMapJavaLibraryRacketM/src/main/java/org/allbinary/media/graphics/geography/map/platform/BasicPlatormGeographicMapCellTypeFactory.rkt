@@ -54,6 +54,8 @@
         (jreturn #f))))))
 (define (BasicPlatormGeographicMapCellTypeFactory.jclassValue) BasicPlatormGeographicMapCellTypeFactory%)
 
+(JR.registerClass! BasicPlatormGeographicMapCellTypeFactory% GeographicMapCellTypeFactory% #f)
+
 (define (BasicPlatormGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
   (GeographicMapCellTypeFactory.jinit_0 this)
     (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
@@ -98,6 +100,7 @@
         (GeographicMapCellType.jnew_2 (JR.i32 (- (get-field f_maxTileId this) 1)) 0)
         (GeographicMapCellType.jnew_2 (JR.i32 (- (get-field f_maxTileId this) 2)) 0))))
 (define (BasicPlatormGeographicMapCellTypeFactory.jnew_2 _tileTypeToTileIdsMap _maxTileId)
+  (JR.clinitChain GeographicMapCellTypeFactory%)
   (define this (new BasicPlatormGeographicMapCellTypeFactory% [jclass "BasicPlatormGeographicMapCellTypeFactory"]))
   (BasicPlatormGeographicMapCellTypeFactory.jinit_2 this _tileTypeToTileIdsMap _maxTileId)
   this)

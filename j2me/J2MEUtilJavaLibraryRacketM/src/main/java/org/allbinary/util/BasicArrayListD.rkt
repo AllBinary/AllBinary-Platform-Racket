@@ -25,12 +25,15 @@
     (super-new)))
 (define (BasicArrayListD.jclassValue) BasicArrayListD%)
 
+(JR.registerClass! BasicArrayListD% BasicArrayListS% #f)
+
 (define (BasicArrayListD.jinit_0 this)
   (BasicArrayListS.jinit_1 this 7)
     (let ()
       (let/ec jreturn
         (void))))
 (define (BasicArrayListD.jnew_0)
+  (JR.clinitChain BasicArrayListS%)
   (define this (new BasicArrayListD% [jclass "BasicArrayListD"]))
   (BasicArrayListD.jinit_0 this)
   this)

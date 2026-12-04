@@ -32,10 +32,13 @@
         (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (BasicArrayListCacheable.jclassValue) BasicArrayListCacheable%)
 
+(JR.registerClass! BasicArrayListCacheable% BasicArrayListD% #f)
+
 (define (BasicArrayListCacheable.jinit_0 this)
   (BasicArrayListD.jinit_0 this)
   (void))
 (define (BasicArrayListCacheable.jnew_0)
+  (JR.clinitChain BasicArrayListD%)
   (define this (new BasicArrayListCacheable% [jclass "BasicArrayListCacheable"]))
   (BasicArrayListCacheable.jinit_0 this)
   this)

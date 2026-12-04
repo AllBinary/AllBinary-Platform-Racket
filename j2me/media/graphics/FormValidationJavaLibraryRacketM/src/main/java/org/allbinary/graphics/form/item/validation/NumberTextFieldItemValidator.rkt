@@ -96,6 +96,8 @@
         (jreturn _list))))))
 (define (NumberTextFieldItemValidator.jclassValue) NumberTextFieldItemValidator%)
 
+(JR.registerClass! NumberTextFieldItemValidator% ValidatorBase% #f)
+
 (define (NumberTextFieldItemValidator.jinit_4 this _textFieldItem _maxChars _min _max)
   (ValidatorBase.jinit_0 this)
     
@@ -109,6 +111,7 @@
         (set-field! f_max this _max)
         (set-field! f_maxChars this _maxChars))))
 (define (NumberTextFieldItemValidator.jnew_4 _textFieldItem _maxChars _min _max)
+  (JR.clinitChain ValidatorBase%)
   (define this (new NumberTextFieldItemValidator% [jclass "NumberTextFieldItemValidator"]))
   (NumberTextFieldItemValidator.jinit_4 this _textFieldItem _maxChars _min _max)
   this)

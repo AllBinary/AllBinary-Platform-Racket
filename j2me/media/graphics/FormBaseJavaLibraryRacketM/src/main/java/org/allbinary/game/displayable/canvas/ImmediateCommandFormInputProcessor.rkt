@@ -68,6 +68,8 @@
                 (JR.className (get-field f_repaintBehavior (get-field f_gameCommandCanvas this)))))))))))
 (define (ImmediateCommandFormInputProcessor.jclassValue) ImmediateCommandFormInputProcessor%)
 
+(JR.registerClass! ImmediateCommandFormInputProcessor% CommandFormInputProcessor% #f)
+
 (define (ImmediateCommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
   (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
     (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 25))
@@ -77,6 +79,7 @@
         (void)
         (set-field! f_gameCommandCanvas this _gameCommandCanvas))))
 (define (ImmediateCommandFormInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCommandCanvas _form)
+  (JR.clinitChain CommandFormInputProcessor%)
   (define this (new ImmediateCommandFormInputProcessor% [jclass "ImmediateCommandFormInputProcessor"]))
   (ImmediateCommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
   this)

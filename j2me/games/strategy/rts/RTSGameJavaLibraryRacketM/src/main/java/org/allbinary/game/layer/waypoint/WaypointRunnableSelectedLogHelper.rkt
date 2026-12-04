@@ -38,11 +38,15 @@
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 (get-field f_END_RUNNABLE (get-field f_commonStrings this))) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this))))))))
 (define (WaypointRunnableSelectedLogHelper.jclassValue) WaypointRunnableSelectedLogHelper%)
 
+(JR.registerClass! WaypointRunnableSelectedLogHelper% WaypointRunnableLogHelper% #f)
+
 (define WaypointRunnableSelectedLogHelper.jcell_instanceC 'jnone)
 (define (WaypointRunnableSelectedLogHelper.jstatic_instanceC)
+  (JR.clinitChain WaypointRunnableLogHelper%)
   (when (eq? WaypointRunnableSelectedLogHelper.jcell_instanceC 'jnone) (set! WaypointRunnableSelectedLogHelper.jcell_instanceC (WaypointRunnableSelectedLogHelper.jnew_0)))
   WaypointRunnableSelectedLogHelper.jcell_instanceC)
-(define (WaypointRunnableSelectedLogHelper.jsetstatic_instanceC value) (set! WaypointRunnableSelectedLogHelper.jcell_instanceC value))
+(define (WaypointRunnableSelectedLogHelper.jsetstatic_instanceC value)
+  (JR.clinitChain WaypointRunnableLogHelper%) (set! WaypointRunnableSelectedLogHelper.jcell_instanceC value))
 
 (define (WaypointRunnableSelectedLogHelper.jinit_0 this)
   (WaypointRunnableLogHelper.jinit_0 this)
@@ -50,11 +54,13 @@
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (WaypointRunnableSelectedLogHelper.jnew_0)
+  (JR.clinitChain WaypointRunnableLogHelper%)
   (define this (new WaypointRunnableSelectedLogHelper% [jclass "WaypointRunnableSelectedLogHelper"]))
   (WaypointRunnableSelectedLogHelper.jinit_0 this)
   this)
 
 (define (WaypointRunnableSelectedLogHelper.jm_getInstance_0)
+  (JR.clinitChain WaypointRunnableLogHelper%)
     (let ()
       (let/ec jreturn
         (jreturn (WaypointRunnableSelectedLogHelper.jstatic_instanceC)))))

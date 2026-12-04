@@ -25,21 +25,27 @@
     (super-new)))
 (define (SimpleShaderInitializer.jclassValue) SimpleShaderInitializer%)
 
+(JR.registerClass! SimpleShaderInitializer% ShaderInitializer% #f)
+
 (define SimpleShaderInitializer.jcell_instanceC 'jnone)
 (define (SimpleShaderInitializer.jstatic_instanceC)
+  (JR.clinitChain ShaderInitializer%)
   (when (eq? SimpleShaderInitializer.jcell_instanceC 'jnone) (set! SimpleShaderInitializer.jcell_instanceC (SimpleShaderInitializer.jnew_0)))
   SimpleShaderInitializer.jcell_instanceC)
-(define (SimpleShaderInitializer.jsetstatic_instanceC value) (set! SimpleShaderInitializer.jcell_instanceC value))
+(define (SimpleShaderInitializer.jsetstatic_instanceC value)
+  (JR.clinitChain ShaderInitializer%) (set! SimpleShaderInitializer.jcell_instanceC value))
 
 (define (SimpleShaderInitializer.jinit_0 this)
   (ShaderInitializer.jinit_0 this)
   (void))
 (define (SimpleShaderInitializer.jnew_0)
+  (JR.clinitChain ShaderInitializer%)
   (define this (new SimpleShaderInitializer% [jclass "SimpleShaderInitializer"]))
   (SimpleShaderInitializer.jinit_0 this)
   this)
 
 (define (SimpleShaderInitializer.jm_getInstance_0)
+  (JR.clinitChain ShaderInitializer%)
     (let ()
       (let/ec jreturn
         (jreturn (SimpleShaderInitializer.jstatic_instanceC)))))

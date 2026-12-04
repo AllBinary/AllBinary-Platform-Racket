@@ -78,8 +78,10 @@
         (JR.className (JR.className (send _vehiclePropertiesCompositeInterface jm_getVehicleProperties_0))))))))
 (define (CollidableVehicleBehavior.jclassValue) CollidableVehicleBehavior%)
 
+(JR.registerClass! CollidableVehicleBehavior% CollidableDestroyableDamageableBehavior% #f)
+
 (define (CollidableVehicleBehavior.jinit_1 this _collidable)
-  (JR.superInit this 'jsuper_1 _collidable)
+  (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     (set-field! f_totalImpactVelocity this 0)
     
     
@@ -87,6 +89,7 @@
       (let/ec jreturn
         (void))))
 (define (CollidableVehicleBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableVehicleBehavior% [jclass "CollidableVehicleBehavior"]))
   (CollidableVehicleBehavior.jinit_1 this _collidable)
   this)

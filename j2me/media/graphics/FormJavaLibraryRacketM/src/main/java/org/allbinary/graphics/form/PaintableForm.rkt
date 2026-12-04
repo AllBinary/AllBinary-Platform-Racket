@@ -36,11 +36,15 @@
         (jreturn (send (get-field f_rectangle this) jm_getWidth_0)))))))
 (define (PaintableForm.jclassValue) PaintableForm%)
 
+(JR.registerClass! PaintableForm% ABCustomForm% #f)
+
 (define PaintableForm.jcell_NULL_PAINTABLE_FORM 'jnone)
 (define (PaintableForm.jstatic_NULL_PAINTABLE_FORM)
+  (JR.clinitChain ABCustomForm%)
   (when (eq? PaintableForm.jcell_NULL_PAINTABLE_FORM 'jnone) (set! PaintableForm.jcell_NULL_PAINTABLE_FORM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   PaintableForm.jcell_NULL_PAINTABLE_FORM)
-(define (PaintableForm.jsetstatic_NULL_PAINTABLE_FORM value) (set! PaintableForm.jcell_NULL_PAINTABLE_FORM value))
+(define (PaintableForm.jsetstatic_NULL_PAINTABLE_FORM value)
+  (JR.clinitChain ABCustomForm%) (set! PaintableForm.jcell_NULL_PAINTABLE_FORM value))
 
 (define (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
@@ -54,11 +58,13 @@
         (void)
         (send this jm_setSelectedIndex_1 0))))
 (define (PaintableForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABCustomForm%)
   (define this (new PaintableForm% [jclass "PaintableForm"]))
   (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (PaintableForm.jm_getNullPaintableForm_0)
+  (JR.clinitChain ABCustomForm%)
     (let ()
       (let/ec jreturn
         (when (eq? (PaintableForm.jstatic_NULL_PAINTABLE_FORM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

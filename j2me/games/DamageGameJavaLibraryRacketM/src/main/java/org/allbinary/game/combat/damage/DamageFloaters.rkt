@@ -28,21 +28,27 @@
       (let/ec jreturn (void))))))
 (define (DamageFloaters.jclassValue) DamageFloaters%)
 
+(JR.registerClass! DamageFloaters% Paintable% #f)
+
 (define DamageFloaters.jcell_SINGLETON 'jnone)
 (define (DamageFloaters.jstatic_SINGLETON)
+  (JR.clinitChain Paintable%)
   (when (eq? DamageFloaters.jcell_SINGLETON 'jnone) (set! DamageFloaters.jcell_SINGLETON (DamageFloaters.jnew_0)))
   DamageFloaters.jcell_SINGLETON)
-(define (DamageFloaters.jsetstatic_SINGLETON value) (set! DamageFloaters.jcell_SINGLETON value))
+(define (DamageFloaters.jsetstatic_SINGLETON value)
+  (JR.clinitChain Paintable%) (set! DamageFloaters.jcell_SINGLETON value))
 
 (define (DamageFloaters.jinit_0 this)
   (Paintable.jinit_0 this)
   (void))
 (define (DamageFloaters.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new DamageFloaters% [jclass "DamageFloaters"]))
   (DamageFloaters.jinit_0 this)
   this)
 
 (define (DamageFloaters.jm_getInstance_0)
+  (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
         (jreturn (DamageFloaters.jstatic_SINGLETON)))))

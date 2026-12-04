@@ -63,11 +63,15 @@
         (jreturn _newList))))))
 (define (FeaturedResourceRelativeRelationshipFactory.jclassValue) FeaturedResourceRelativeRelationshipFactory%)
 
+(JR.registerClass! FeaturedResourceRelativeRelationshipFactory% FeaturedResourceFactory% #f)
+
 (define FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE 'jnone)
 (define (FeaturedResourceRelativeRelationshipFactory.jstatic_INSTANCE)
+  (JR.clinitChain FeaturedResourceFactory%)
   (when (eq? FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE 'jnone) (set! FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE (FeaturedResourceRelativeRelationshipFactory.jnew_0)))
   FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE)
-(define (FeaturedResourceRelativeRelationshipFactory.jsetstatic_INSTANCE value) (set! FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE value))
+(define (FeaturedResourceRelativeRelationshipFactory.jsetstatic_INSTANCE value)
+  (JR.clinitChain FeaturedResourceFactory%) (set! FeaturedResourceRelativeRelationshipFactory.jcell_INSTANCE value))
 
 (define (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
   (FeaturedResourceFactory.jinit_0 this)
@@ -75,11 +79,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (FeaturedResourceRelativeRelationshipFactory.jnew_0)
+  (JR.clinitChain FeaturedResourceFactory%)
   (define this (new FeaturedResourceRelativeRelationshipFactory% [jclass "FeaturedResourceRelativeRelationshipFactory"]))
   (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
   this)
 
 (define (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0)
+  (JR.clinitChain FeaturedResourceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (FeaturedResourceRelativeRelationshipFactory.jstatic_INSTANCE)))))

@@ -122,14 +122,14 @@
         (when (not (eq? (get-field f_parentLayer this) (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER)))
             (begin
             (set! _parentAdvancedRTSGameLayer (get-field f_parentLayer this))
-            (when (not (= (send _parentAdvancedRTSGameLayer jm_getType_0) 1))
+            (when (not (eq? (send _parentAdvancedRTSGameLayer jm_getType_0) 1))
                 (begin
                 (jreturn #t)))))
         (jreturn #f))))
     (define/override (jm_isWaypointListEmptyOrOnlyTargets_0)
     (let ()
       (let/ec jreturn
-        (when (not (eq? (send this jm_getType_0) 1))
+        (when (not (= (send this jm_getType_0) 1))
             (begin
             (jreturn #t)))
         (jreturn #f))))
@@ -243,6 +243,8 @@
                 (send _waypoint jm_reset_0)))))))))
 (define (AdvancedRTSGameLayer.jclassValue) AdvancedRTSGameLayer%)
 
+(JR.registerClass! AdvancedRTSGameLayer% RTSLayer% #f)
+
 (define (AdvancedRTSGameLayer.jinit_18 this _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   (RTSLayer.jinit_16 this _remoteInfo _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
     
@@ -260,11 +262,13 @@
         (set-field! f_duration this (get-field f_duration _advancedRTSProperties))
         (send this jm_setParentLayer_1 _parentLayer))))
 (define (AdvancedRTSGameLayer.jnew_18 _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
+  (JR.clinitChain RTSLayer%)
   (define this (new AdvancedRTSGameLayer% [jclass "AdvancedRTSGameLayer"]))
   (AdvancedRTSGameLayer.jinit_18 this _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
   this)
 
 (define (AdvancedRTSGameLayer.jm_createSimulated_0)
+  (JR.clinitChain RTSLayer%)
     (let ([_nullAnimationInterfaceFactoryInterface JR.null][_nullIndexedAnimationInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _nullAnimationInterfaceFactoryInterface (NullAnimationFactory.jm_getFactoryInstance_0))

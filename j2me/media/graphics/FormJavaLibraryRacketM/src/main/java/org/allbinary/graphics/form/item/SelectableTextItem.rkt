@@ -38,12 +38,15 @@
         (send _graphics jm_drawString_4 (send this jm_getLabel_0) (JR.i32 (+ _x 2)) _y 0))))))
 (define (SelectableTextItem.jclassValue) SelectableTextItem%)
 
+(JR.registerClass! SelectableTextItem% ABTextItem% #f)
+
 (define (SelectableTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (ABTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SelectableTextItem.jnew_5 _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABTextItem%)
   (define this (new SelectableTextItem% [jclass "SelectableTextItem"]))
   (SelectableTextItem.jinit_5 this _label _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)

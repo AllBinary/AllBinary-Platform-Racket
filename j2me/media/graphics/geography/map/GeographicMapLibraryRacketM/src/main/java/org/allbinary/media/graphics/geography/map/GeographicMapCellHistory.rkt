@@ -200,7 +200,7 @@
     (let ([_size JR.null][_numberRequired JR.null][_numberNotVisited JR.null])
       (let/ec jreturn
         (set! _size (send this jm_getSize_0))
-        (set! _numberRequired (JR.idiv (JR.i32 (arithmetic-shift _size (bitwise-and (send _basicDecimal jm_getScaledFactor_0) 31))) (send _basicDecimal jm_getUnscaled_0)))
+        (set! _numberRequired (JR.idiv (JR.i32 (arithmetic-shift _size (bitwise-and (send _basicDecimal jm_getScaledFactor_0) 31))) (JR.i32 (send _basicDecimal jm_getUnscaled_0))))
         (set! _numberNotVisited (JR.i32 (- (JR.i32 (- (send this jm_getSize_0) 1)) (get-field f_totalVisited this))))
         (if (> (JR.i32 (- _size _numberNotVisited)) _numberRequired)
             (begin

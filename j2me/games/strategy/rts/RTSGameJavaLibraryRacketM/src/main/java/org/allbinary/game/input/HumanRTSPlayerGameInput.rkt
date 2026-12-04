@@ -307,11 +307,11 @@
                 (set! _rectY2 _rectY1)
                 (set! _rectY1 (send (get-field f_endPoint this) jm_getY_0))))
             (send _graphics jm_drawRect_4 _rectX1 _rectY1 (JR.i32 (- _rectX2 _rectX1)) (JR.i32 (- _rectY2 _rectY1))))))))
-    (define/override (jm_onMotionGestureEvent_1 _motionGestureEvent)
+    (define/public (jm_onMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn
         (JR.className (send this jm_getMotionGestureInputList_0)))))
-    (define/override (jm_onScrolledMotionGestureEvent_1 _motionGestureEvent)
+    (define/public (jm_onScrolledMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getSelectedRtsLayer_0)
@@ -323,6 +323,8 @@
       (let/ec jreturn
         (set-field! f_selectedRtsLayer this _selectedRtsLayer))))))
 (define (HumanRTSPlayerGameInput.jclassValue) HumanRTSPlayerGameInput%)
+
+(JR.registerClass! HumanRTSPlayerGameInput% RTSPlayerGameInput% #f)
 
 (define (HumanRTSPlayerGameInput.jinit_8 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface _touchButtonsBuilderFactory)
   (RTSPlayerGameInput.jinit_7 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
@@ -351,6 +353,7 @@
         (set-field! f_notYoursGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NOT_YOURS (RTSGameStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_PINK _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
         (send (BasicMotionGesturesHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (HumanRTSPlayerGameInput.jnew_8 _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface _touchButtonsBuilderFactory)
+  (JR.clinitChain RTSPlayerGameInput%)
   (define this (new HumanRTSPlayerGameInput% [jclass "HumanRTSPlayerGameInput"]))
   (HumanRTSPlayerGameInput.jinit_8 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface _touchButtonsBuilderFactory)
   this)

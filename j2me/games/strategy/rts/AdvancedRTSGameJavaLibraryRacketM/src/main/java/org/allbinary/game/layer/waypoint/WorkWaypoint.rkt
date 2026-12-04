@@ -74,11 +74,15 @@
         (jreturn 2))))))
 (define (WorkWaypoint.jclassValue) WorkWaypoint%)
 
+(JR.registerClass! WorkWaypoint% Waypoint% #f)
+
 (define WorkWaypoint.jcell_ID 'jnone)
 (define (WorkWaypoint.jstatic_ID)
+  (JR.clinitChain Waypoint%)
   (when (eq? WorkWaypoint.jcell_ID 'jnone) (set! WorkWaypoint.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 25)))
   WorkWaypoint.jcell_ID)
-(define (WorkWaypoint.jsetstatic_ID value) (set! WorkWaypoint.jcell_ID value))
+(define (WorkWaypoint.jsetstatic_ID value)
+  (JR.clinitChain Waypoint%) (set! WorkWaypoint.jcell_ID value))
 
 (define (WorkWaypoint.jinit_1 this _ownerLayer)
   (Waypoint.jinit_2 this _ownerLayer (WorkSound.jm_getInstance_0))
@@ -86,6 +90,7 @@
       (let/ec jreturn
         (void))))
 (define (WorkWaypoint.jnew_1 _ownerLayer)
+  (JR.clinitChain Waypoint%)
   (define this (new WorkWaypoint% [jclass "WorkWaypoint"]))
   (WorkWaypoint.jinit_1 this _ownerLayer)
   this)

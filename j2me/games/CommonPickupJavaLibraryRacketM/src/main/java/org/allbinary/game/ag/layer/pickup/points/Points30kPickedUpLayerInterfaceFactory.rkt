@@ -44,11 +44,15 @@
         (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (Points30kPickedUpLayerInterfaceFactory.jclassValue) Points30kPickedUpLayerInterfaceFactory%)
 
+(JR.registerClass! Points30kPickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
+
 (define Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone)
 (define (Points30kPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (when (eq? Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone) (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)))
   Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
-(define (Points30kPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
+(define (Points30kPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (Points30kPickedUpLayerInterfaceFactory.jinit_0 this)
   (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0)))))
@@ -57,16 +61,19 @@
       (let/ec jreturn
         (void))))
 (define (Points30kPickedUpLayerInterfaceFactory.jnew_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (define this (new Points30kPickedUpLayerInterfaceFactory% [jclass "Points30kPickedUpLayerInterfaceFactory"]))
   (Points30kPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (Points30kPickedUpLayerInterfaceFactory.jm_init_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (Points30kPickedUpLayerInterfaceFactory.jnew_0)))))
 
 (define (Points30kPickedUpLayerInterfaceFactory.jm_getInstance_0)
+  (JR.clinitChain PickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (Points30kPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)))))

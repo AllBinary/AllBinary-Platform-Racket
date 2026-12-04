@@ -37,11 +37,14 @@
                 (set! _localIndex (JR.i32 (+ _localIndex 1))) (jloop))))))))))
 (define (AllBinaryLayerCircularPool.jclassValue) AllBinaryLayerCircularPool%)
 
+(JR.registerClass! AllBinaryLayerCircularPool% BaseCircularPool% #f)
+
 (define (AllBinaryLayerCircularPool.jinit_0 this)
   (BaseCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinaryLayerCircularPool.jnew_0)
+  (JR.clinitChain BaseCircularPool%)
   (define this (new AllBinaryLayerCircularPool% [jclass "AllBinaryLayerCircularPool"]))
   (AllBinaryLayerCircularPool.jinit_0 this)
   this)

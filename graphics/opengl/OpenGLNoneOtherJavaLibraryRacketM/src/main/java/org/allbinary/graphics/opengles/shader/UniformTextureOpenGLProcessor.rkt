@@ -28,11 +28,14 @@
       (let/ec jreturn (void))))))
 (define (UniformTextureOpenGLProcessor.jclassValue) UniformTextureOpenGLProcessor%)
 
+(JR.registerClass! UniformTextureOpenGLProcessor% OpenGLObject3dProcessor% #f)
+
 (define (UniformTextureOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   (OpenGLObject3dProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (UniformTextureOpenGLProcessor.jnew_2 _shaderComposite _handleIndex)
+  (JR.clinitChain OpenGLObject3dProcessor%)
   (define this (new UniformTextureOpenGLProcessor% [jclass "UniformTextureOpenGLProcessor"]))
   (UniformTextureOpenGLProcessor.jinit_2 this _shaderComposite _handleIndex)
   this)

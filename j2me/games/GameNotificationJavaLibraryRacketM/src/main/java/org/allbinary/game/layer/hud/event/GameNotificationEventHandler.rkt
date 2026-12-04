@@ -47,11 +47,15 @@
         (send _gameNotificationListenerInterface jm_onGameNotificationEvent_1 _eventObject))))))
 (define (GameNotificationEventHandler.jclassValue) GameNotificationEventHandler%)
 
+(JR.registerClass! GameNotificationEventHandler% BasicEventHandler% #f)
+
 (define GameNotificationEventHandler.jcell_instance 'jnone)
 (define (GameNotificationEventHandler.jstatic_instance)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? GameNotificationEventHandler.jcell_instance 'jnone) (set! GameNotificationEventHandler.jcell_instance (GameNotificationEventHandler.jnew_0)))
   GameNotificationEventHandler.jcell_instance)
-(define (GameNotificationEventHandler.jsetstatic_instance value) (set! GameNotificationEventHandler.jcell_instance value))
+(define (GameNotificationEventHandler.jsetstatic_instance value)
+  (JR.clinitChain BasicEventHandler%) (set! GameNotificationEventHandler.jcell_instance value))
 
 (define (GameNotificationEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -59,11 +63,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (GameNotificationEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new GameNotificationEventHandler% [jclass "GameNotificationEventHandler"]))
   (GameNotificationEventHandler.jinit_0 this)
   this)
 
 (define (GameNotificationEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (GameNotificationEventHandler.jstatic_instance)))))

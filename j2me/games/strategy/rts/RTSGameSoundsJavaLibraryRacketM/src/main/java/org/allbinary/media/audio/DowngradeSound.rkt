@@ -24,23 +24,29 @@
     (super-new)))
 (define (DowngradeSound.jclassValue) DowngradeSound%)
 
+(JR.registerClass! DowngradeSound% CompositeSound% #f)
+
 (define DowngradeSound.jcell_soundInterface 'jnone)
 (define (DowngradeSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? DowngradeSound.jcell_soundInterface 'jnone) (set! DowngradeSound.jcell_soundInterface (DowngradeSound.jnew_0)))
   DowngradeSound.jcell_soundInterface)
-(define (DowngradeSound.jsetstatic_soundInterface value) (set! DowngradeSound.jcell_soundInterface value))
+(define (DowngradeSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! DowngradeSound.jcell_soundInterface value))
 
 (define (DowngradeSound.jinit_0 this)
-  (JR.superInit this 'jsuper_1 "resource:/wav/downgrade.wav")
+  (CompositeSound.jinit_1 this "resource:/wav/downgrade.wav")
     (let ()
       (let/ec jreturn
         (void))))
 (define (DowngradeSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new DowngradeSound% [jclass "DowngradeSound"]))
   (DowngradeSound.jinit_0 this)
   this)
 
 (define (DowngradeSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (DowngradeSound.jstatic_soundInterface)))))

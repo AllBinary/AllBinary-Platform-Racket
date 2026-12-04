@@ -155,6 +155,8 @@
         (super jm_paintString_2 _graphics (get-field f_string this)))))))
 (define (PlayerGameNotificationHud.jclassValue) PlayerGameNotificationHud%)
 
+(JR.registerClass! PlayerGameNotificationHud% GameNotificationHud% #f)
+
 (define (PlayerGameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
@@ -180,6 +182,7 @@
         (send _gameNotificationEventHandler jm_removeAllListeners_0)
         (send _gameNotificationEventHandler jm_addListenerInterface_1 this))))
 (define (PlayerGameNotificationHud.jnew_4 _location _direction _bufferZone _basicColor)
+  (JR.clinitChain GameNotificationHud%)
   (define this (new PlayerGameNotificationHud% [jclass "PlayerGameNotificationHud"]))
   (PlayerGameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   this)

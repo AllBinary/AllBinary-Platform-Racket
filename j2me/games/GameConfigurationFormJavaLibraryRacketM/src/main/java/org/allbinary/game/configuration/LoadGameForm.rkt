@@ -103,6 +103,8 @@
             (jreturn (JR.i32 (- 1))))))))))
 (define (LoadGameForm.jclassValue) LoadGameForm%)
 
+(JR.registerClass! LoadGameForm% CommandForm% #f)
+
 (define (LoadGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
@@ -114,6 +116,7 @@
         (send this jm_update_0)
         (send this jm_initCommands_1 _commandListener))))
 (define (LoadGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CommandForm%)
   (define this (new LoadGameForm% [jclass "LoadGameForm"]))
   (LoadGameForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   this)

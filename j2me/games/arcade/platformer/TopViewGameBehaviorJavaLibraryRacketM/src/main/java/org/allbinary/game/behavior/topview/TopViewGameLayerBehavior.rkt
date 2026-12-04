@@ -74,7 +74,10 @@
             (set-field! f_isJumpOver this #t))))))))
 (define (TopViewGameLayerBehavior.jclassValue) TopViewGameLayerBehavior%)
 
+(JR.registerClass! TopViewGameLayerBehavior% GameLayerBehavior% #f)
+
 (define (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
+  (GameLayerBehavior.jinit_0 this)
     
     (set-field! f_isJumpAction this #t)
     (set-field! f_isJumpOver this #f)
@@ -84,6 +87,7 @@
       (let/ec jreturn
         (set-field! f_maxGravityActionIndex this _maxGravityActionIndex))))
 (define (TopViewGameLayerBehavior.jnew_1 _maxGravityActionIndex)
+  (JR.clinitChain GameLayerBehavior%)
   (define this (new TopViewGameLayerBehavior% [jclass "TopViewGameLayerBehavior"]))
   (TopViewGameLayerBehavior.jinit_1 this _maxGravityActionIndex)
   this)

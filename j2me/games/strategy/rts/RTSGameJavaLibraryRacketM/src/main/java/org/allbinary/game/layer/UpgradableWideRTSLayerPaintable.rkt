@@ -46,6 +46,8 @@
         (jreturn (get-field f_cost this)))))))
 (define (UpgradableWideRTSLayerPaintable.jclassValue) UpgradableWideRTSLayerPaintable%)
 
+(JR.registerClass! UpgradableWideRTSLayerPaintable% RTSLayerCompositePaintable% #f)
+
 (define (UpgradableWideRTSLayerPaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
   (RTSLayerCompositePaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
     (set-field! f_cost this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
@@ -53,6 +55,7 @@
       (let/ec jreturn
         (void))))
 (define (UpgradableWideRTSLayerPaintable.jnew_1 _upgradableRTSLayerHudPaintable)
+  (JR.clinitChain RTSLayerCompositePaintable%)
   (define this (new UpgradableWideRTSLayerPaintable% [jclass "UpgradableWideRTSLayerPaintable"]))
   (UpgradableWideRTSLayerPaintable.jinit_1 this _upgradableRTSLayerHudPaintable)
   this)

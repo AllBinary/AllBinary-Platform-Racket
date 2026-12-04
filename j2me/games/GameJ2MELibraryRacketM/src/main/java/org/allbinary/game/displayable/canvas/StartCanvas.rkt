@@ -586,17 +586,23 @@
         (jreturn (super jm_getType_0)))))))
 (define (StartCanvas.jclassValue) StartCanvas%)
 
+(JR.registerClass! StartCanvas% RunnableCanvas% #f)
+
 (define StartCanvas.jcell_id 'jnone)
 (define (StartCanvas.jstatic_id)
+  (JR.clinitChain RunnableCanvas%)
   (when (eq? StartCanvas.jcell_id 'jnone) (set! StartCanvas.jcell_id 0))
   StartCanvas.jcell_id)
-(define (StartCanvas.jsetstatic_id value) (set! StartCanvas.jcell_id value))
+(define (StartCanvas.jsetstatic_id value)
+  (JR.clinitChain RunnableCanvas%) (set! StartCanvas.jcell_id value))
 
 (define StartCanvas.jcell_BOT_GAME_STATS 'jnone)
 (define (StartCanvas.jstatic_BOT_GAME_STATS)
+  (JR.clinitChain RunnableCanvas%)
   (when (eq? StartCanvas.jcell_BOT_GAME_STATS 'jnone) (set! StartCanvas.jcell_BOT_GAME_STATS "Bot Game Statistics: "))
   StartCanvas.jcell_BOT_GAME_STATS)
-(define (StartCanvas.jsetstatic_BOT_GAME_STATS value) (set! StartCanvas.jcell_BOT_GAME_STATS value))
+(define (StartCanvas.jsetstatic_BOT_GAME_STATS value)
+  (JR.clinitChain RunnableCanvas%) (set! StartCanvas.jcell_BOT_GAME_STATS value))
 
 (define (StartCanvas.jinit_7 this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
   (RunnableCanvas.jinit_3 this _commandListener (get-field f_DEFAULT_CHILD_NAME_LIST (CurrentDisplayableFactory.jm_getInstance_0)) #t)
@@ -653,6 +659,7 @@
             (send this jm_mediaInit_0)))
         (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (StartCanvas.jnew_7 _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
+  (JR.clinitChain RunnableCanvas%)
   (define this (new StartCanvas% [jclass "StartCanvas"]))
   (StartCanvas.jinit_7 this _abeClientInformation _commandListener _highScoresFactoryInterface _paintable _overlayPaintable _gameInitializationInterfaceFactoryInterface _isContinue)
   this)

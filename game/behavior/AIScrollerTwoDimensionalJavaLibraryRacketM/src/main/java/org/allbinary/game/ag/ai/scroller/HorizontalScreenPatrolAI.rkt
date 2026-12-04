@@ -72,11 +72,15 @@
       (let/ec jreturn (void))))))
 (define (HorizontalScreenPatrolAI.jclassValue) HorizontalScreenPatrolAI%)
 
+(JR.registerClass! HorizontalScreenPatrolAI% BasicAI% #f)
+
 (define HorizontalScreenPatrolAI.jcell_SOUND 'jnone)
 (define (HorizontalScreenPatrolAI.jstatic_SOUND)
+  (JR.clinitChain BasicAI%)
   (when (eq? HorizontalScreenPatrolAI.jcell_SOUND 'jnone) (set! HorizontalScreenPatrolAI.jcell_SOUND (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 433)))
   HorizontalScreenPatrolAI.jcell_SOUND)
-(define (HorizontalScreenPatrolAI.jsetstatic_SOUND value) (set! HorizontalScreenPatrolAI.jcell_SOUND value))
+(define (HorizontalScreenPatrolAI.jsetstatic_SOUND value)
+  (JR.clinitChain BasicAI%) (set! HorizontalScreenPatrolAI.jcell_SOUND value))
 
 (define (HorizontalScreenPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
@@ -96,6 +100,7 @@
             (begin
             (raise (JR.newException "Exception" "No Sound Provided!!")))))))
 (define (HorizontalScreenPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new HorizontalScreenPatrolAI% [jclass "HorizontalScreenPatrolAI"]))
   (HorizontalScreenPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

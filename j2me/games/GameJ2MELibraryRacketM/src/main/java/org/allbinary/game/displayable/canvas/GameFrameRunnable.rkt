@@ -46,6 +46,8 @@
                 (send _allBinaryGameCanvas jm_notifyDonePainting_0)))))))))
 (define (GameFrameRunnable.jclassValue) GameFrameRunnable%)
 
+(JR.registerClass! GameFrameRunnable% GameRunnable% #f)
+
 (define (GameFrameRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -56,6 +58,7 @@
       (let/ec jreturn
         (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
 (define (GameFrameRunnable.jnew_1 _allBinaryGameCanvas)
+  (JR.clinitChain GameRunnable%)
   (define this (new GameFrameRunnable% [jclass "GameFrameRunnable"]))
   (GameFrameRunnable.jinit_1 this _allBinaryGameCanvas)
   this)

@@ -274,35 +274,47 @@
         (jreturn (get-field f_buttonBasicColor this)))))))
 (define (ScrollSelectionForm.jclassValue) ScrollSelectionForm%)
 
+(JR.registerClass! ScrollSelectionForm% PaintableForm% #f)
+
 (define ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_NULL_SCROLL_SELECTION_FORM)
+  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM 'jnone) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM)
-(define (ScrollSelectionForm.jsetstatic_NULL_SCROLL_SELECTION_FORM value) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM value))
+(define (ScrollSelectionForm.jsetstatic_NULL_SCROLL_SELECTION_FORM value)
+  (JR.clinitChain PaintableForm%) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_FORM value))
 
 (define ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM)
+  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM 'jnone) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM)
-(define (ScrollSelectionForm.jsetstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM value) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM value))
+(define (ScrollSelectionForm.jsetstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM value)
+  (JR.clinitChain PaintableForm%) (set! ScrollSelectionForm.jcell_NULL_SCROLL_SELECTION_HORIZONTAL_FORM value))
 
 (define ScrollSelectionForm.jcell_INSIDE_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_INSIDE_FORM)
+  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_INSIDE_FORM 'jnone) (set! ScrollSelectionForm.jcell_INSIDE_FORM " inside form"))
   ScrollSelectionForm.jcell_INSIDE_FORM)
-(define (ScrollSelectionForm.jsetstatic_INSIDE_FORM value) (set! ScrollSelectionForm.jcell_INSIDE_FORM value))
+(define (ScrollSelectionForm.jsetstatic_INSIDE_FORM value)
+  (JR.clinitChain PaintableForm%) (set! ScrollSelectionForm.jcell_INSIDE_FORM value))
 
 (define ScrollSelectionForm.jcell_IS_IN_FORM 'jnone)
 (define (ScrollSelectionForm.jstatic_IS_IN_FORM)
+  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_IS_IN_FORM 'jnone) (set! ScrollSelectionForm.jcell_IS_IN_FORM "isInForm"))
   ScrollSelectionForm.jcell_IS_IN_FORM)
-(define (ScrollSelectionForm.jsetstatic_IS_IN_FORM value) (set! ScrollSelectionForm.jcell_IS_IN_FORM value))
+(define (ScrollSelectionForm.jsetstatic_IS_IN_FORM value)
+  (JR.clinitChain PaintableForm%) (set! ScrollSelectionForm.jcell_IS_IN_FORM value))
 
 (define ScrollSelectionForm.jcell_GET_SELECTED_INDEX 'jnone)
 (define (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX)
+  (JR.clinitChain PaintableForm%)
   (when (eq? ScrollSelectionForm.jcell_GET_SELECTED_INDEX 'jnone) (set! ScrollSelectionForm.jcell_GET_SELECTED_INDEX "getSelectedIndexForPoint"))
   ScrollSelectionForm.jcell_GET_SELECTED_INDEX)
-(define (ScrollSelectionForm.jsetstatic_GET_SELECTED_INDEX value) (set! ScrollSelectionForm.jcell_GET_SELECTED_INDEX value))
+(define (ScrollSelectionForm.jsetstatic_GET_SELECTED_INDEX value)
+  (JR.clinitChain PaintableForm%) (set! ScrollSelectionForm.jcell_GET_SELECTED_INDEX value))
 
 (define (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
   (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
@@ -323,11 +335,13 @@
         (set-field! f_halfBorder this (arithmetic-shift _border (- (bitwise-and 1 31))))
         (set-field! f_paintable this (send _formPaintableFactory jm_getInstanceItemPaintable_1 this)))))
 (define (ScrollSelectionForm.jnew_7 _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain PaintableForm%)
   (define this (new ScrollSelectionForm% [jclass "ScrollSelectionForm"]))
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
   this)
 
 (define (ScrollSelectionForm.jm_createForm_6 _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain PaintableForm%)
     (let ([_commonStrings JR.null][_logUtil JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
@@ -345,6 +359,7 @@
                 (jreturn (PaintableForm.jm_getNullPaintableForm_0))))))))
 
 (define (ScrollSelectionForm.jm_getNullScrollSelectionForm_0)
+  (JR.clinitChain PaintableForm%)
     (let ()
       (let/ec jreturn
         (when (eq? (ScrollSelectionForm.jstatic_NULL_SCROLL_SELECTION_FORM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
@@ -353,6 +368,7 @@
         (jreturn (ScrollSelectionForm.jstatic_NULL_SCROLL_SELECTION_FORM)))))
 
 (define (ScrollSelectionForm.jm_getNullScrollSelectionFormHorizontal_0)
+  (JR.clinitChain PaintableForm%)
     (let ()
       (let/ec jreturn
         (when (eq? (ScrollSelectionForm.jstatic_NULL_SCROLL_SELECTION_HORIZONTAL_FORM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

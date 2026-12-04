@@ -53,6 +53,8 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TrackingEvent.jclassValue) TrackingEvent%)
 
+(JR.registerClass! TrackingEvent% AllBinaryEventObject% #f)
+
 (define (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
   (AllBinaryEventObject.jinit_1 this _allBinaryLayerInterface)
     (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
@@ -63,6 +65,7 @@
             (begin
             (send this jm_setLayerInterface_1 _allBinaryLayerInterface))))))
 (define (TrackingEvent.jnew_1 _allBinaryLayerInterface)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new TrackingEvent% [jclass "TrackingEvent"]))
   (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
   this)

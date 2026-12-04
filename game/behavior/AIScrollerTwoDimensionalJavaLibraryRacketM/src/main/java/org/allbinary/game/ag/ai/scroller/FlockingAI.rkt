@@ -86,6 +86,8 @@
         (jreturn _totalDistance))))))
 (define (FlockingAI.jclassValue) FlockingAI%)
 
+(JR.registerClass! FlockingAI% BasicAI% #f)
+
 (define (FlockingAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
@@ -95,6 +97,7 @@
         (set! _allowedDistance (send _hashtable jm_get_1 (BasePatrolAI.jstatic_MAX_DISTANCE)))
         (set-field! f_allowedDistance this (JR.i32 (JR.toIntegral _allowedDistance))))))
 (define (FlockingAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new FlockingAI% [jclass "FlockingAI"]))
   (FlockingAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

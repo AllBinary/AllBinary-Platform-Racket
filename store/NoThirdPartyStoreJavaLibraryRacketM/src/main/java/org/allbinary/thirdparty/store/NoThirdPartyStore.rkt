@@ -30,12 +30,15 @@
         (send this jm_setAuthorized_1 #t))))))
 (define (NoThirdPartyStore.jclassValue) NoThirdPartyStore%)
 
+(JR.registerClass! NoThirdPartyStore% ThirdPartyStore% #f)
+
 (define (NoThirdPartyStore.jinit_0 this)
   (ThirdPartyStore.jinit_1 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))
 (define (NoThirdPartyStore.jnew_0)
+  (JR.clinitChain ThirdPartyStore%)
   (define this (new NoThirdPartyStore% [jclass "NoThirdPartyStore"]))
   (NoThirdPartyStore.jinit_0 this)
   this)

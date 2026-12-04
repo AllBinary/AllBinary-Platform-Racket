@@ -52,7 +52,7 @@
     (let ()
       (let/ec jreturn
         (send (send this jm_getPlayerGameInput_0) jm_update_0))))
-    (define/override (jm_onInput_1 _list)
+    (define/public (jm_onInput_1 _list)
     (let ([_size JR.null][_anyType JR.null][_key JR.null][_selectedIndex JR.null][_index JR.null])
       (let/ec jreturn
         (set! _size (send _list jm_size_0))
@@ -83,23 +83,26 @@
                     (send (LockedFeatureNotificationUtil.jm_getInstance_0) jm_fire_0))))))
             (send _list jm_clear_0))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
-    (define/override (jm_processInput_1 _layerManager)
+    (define/public (jm_processInput_1 _layerManager)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_initInputProcessors_0)
+    (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn (void))))
-    (define/override (jm_getName_0)
+    (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
         (jreturn (send this jm_toString_0)))))
-    (define/override (jm_getPlayerGameInput_0)
+    (define/public (jm_getPlayerGameInput_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_playerGameInput this)))))))
 (define (MapSelectionGameInputProcessor.jclassValue) MapSelectionGameInputProcessor%)
 
+(JR.registerClass! MapSelectionGameInputProcessor% Processor% #f)
+
 (define (MapSelectionGameInputProcessor.jinit_4 this _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
+  (Processor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
@@ -116,6 +119,7 @@
         (set-field! f_playerGameInput this (GameInputProcessorComposite.jnew_2 "Map Selection" this))
         (set-field! f_lockedIndex this _lockedIndex))))
 (define (MapSelectionGameInputProcessor.jnew_4 _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
+  (JR.clinitChain Processor%)
   (define this (new MapSelectionGameInputProcessor% [jclass "MapSelectionGameInputProcessor"]))
   (MapSelectionGameInputProcessor.jinit_4 this _gameCanvas _raceTrackGeographicMapInterfaceFactoryInterface _mapSelectorPaintable _lockedIndex)
   this)
@@ -142,12 +146,16 @@
                 (send this jm_setRunning_1 #f)))))))
 (define (MapSelectionGameInputProcessor_MapSelectionRunnable.jclassValue) MapSelectionGameInputProcessor_MapSelectionRunnable%)
 
+(JR.registerClass! MapSelectionGameInputProcessor_MapSelectionRunnable% ABRunnable% #f)
+
 (define (MapSelectionGameInputProcessor_MapSelectionRunnable.jinit_1 this _inputProcessor)
+  (ABRunnable.jinit_0 this)
         
     (let ()
       (let/ec jreturn
             (set-field! f_inputProcessor this _inputProcessor))))
 (define (MapSelectionGameInputProcessor_MapSelectionRunnable.jnew_1 _inputProcessor)
+  (JR.clinitChain ABRunnable%)
   (define this (new MapSelectionGameInputProcessor_MapSelectionRunnable% [jclass "MapSelectionGameInputProcessor_MapSelectionRunnable"]))
   (MapSelectionGameInputProcessor_MapSelectionRunnable.jinit_1 this _inputProcessor)
   this)

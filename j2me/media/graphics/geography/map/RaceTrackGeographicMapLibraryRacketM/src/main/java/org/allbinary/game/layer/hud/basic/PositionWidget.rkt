@@ -45,8 +45,10 @@
         (super jm_paintString_2 _graphics (get-field f_positionString this)))))))
 (define (PositionWidget.jclassValue) PositionWidget%)
 
+(JR.registerClass! PositionWidget% BasicHud% #f)
+
 (define (PositionWidget.jinit_4 this _position _location _direction _basicColor)
-  (JR.superInit this 'jsuper_4 _location _direction 2 _basicColor)
+  (BasicHud.jinit_4 this _location _direction 2 _basicColor)
     
     (set-field! f_positionString this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
@@ -55,11 +57,13 @@
         (set-field! f_updateMaxHeight this 10)
         (set-field! f_updateMaxWidth this 40))))
 (define (PositionWidget.jnew_4 _position _location _direction _basicColor)
+  (JR.clinitChain BasicHud%)
   (define this (new PositionWidget% [jclass "PositionWidget"]))
   (PositionWidget.jinit_4 this _position _location _direction _basicColor)
   this)
 
 (define (PositionWidget.jm_toString_1 _position)
+  (JR.clinitChain BasicHud%)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))

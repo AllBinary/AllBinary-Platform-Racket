@@ -92,6 +92,8 @@
         (send _openGLSurfaceChangedInterface jm_set_1 _gl))))))
 (define (PickupLayer.jclassValue) PickupLayer%)
 
+(JR.registerClass! PickupLayer% MultiPlayerGameLayer% #f)
+
 (define (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
     (set-field! f_pickedUpLayerInterfaceFactoryInterface this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
@@ -105,6 +107,7 @@
         (send this jm_setLayerHeight_1 10)
         (send this jm_init_2 _pickedUpLayerInterfaceFactoryInterface _animationInterface))))
 (define (PickupLayer.jnew_7 _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (define this (new PickupLayer% [jclass "PickupLayer"]))
   (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
   this)

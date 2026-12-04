@@ -280,7 +280,7 @@
         (set! _sensorRange (JR.i32 (* (get-field f_weaponRange this) (UnitLayer.jstatic_SENSOR_RANGE_MULTIPLIER))))
         (set-field! f_initSensorRangeAnimation this (AdjustedCircleAnimation.jm_createW_4 _sensorRange _sensorRange (send this jm_getWidth_0) (get-field f_RED (get-field f_basicColorFactory this))))
         (send (send this jm_getUnitWaypointBehavior_0) jm_initRange_1 (get-field f_weaponRange this))
-        (set-field! f_delay (get-field f_fireTimeHelper this) (send _weaponProperties jm_getReloadTime_0)))))
+        (set-field! f_delay (get-field f_fireTimeHelper this) (JR.i32 (send _weaponProperties jm_getReloadTime_0))))))
     (define/override (jm_processBuiltTick_1 _allBinaryLayerManager)
     (let ([_currentFrame JR.null][_size JR.null])
       (let/ec jreturn
@@ -735,23 +735,31 @@
         (jreturn (get-field f_maxResourceLoad this)))))))
 (define (UnitLayer.jclassValue) UnitLayer%)
 
+(JR.registerClass! UnitLayer% AdvancedRTSGameLayer% #f)
+
 (define UnitLayer.jcell_partialPositionList 'jnone)
 (define (UnitLayer.jstatic_partialPositionList)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (when (eq? UnitLayer.jcell_partialPositionList 'jnone) (set! UnitLayer.jcell_partialPositionList (BasicArrayListS.jnew_1 4)))
   UnitLayer.jcell_partialPositionList)
-(define (UnitLayer.jsetstatic_partialPositionList value) (set! UnitLayer.jcell_partialPositionList value))
+(define (UnitLayer.jsetstatic_partialPositionList value)
+  (JR.clinitChain AdvancedRTSGameLayer%) (set! UnitLayer.jcell_partialPositionList value))
 
 (define UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER 'jnone)
 (define (UnitLayer.jstatic_SENSOR_RANGE_MULTIPLIER)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (when (eq? UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER 'jnone) (set! UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER 6))
   UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER)
-(define (UnitLayer.jsetstatic_SENSOR_RANGE_MULTIPLIER value) (set! UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER value))
+(define (UnitLayer.jsetstatic_SENSOR_RANGE_MULTIPLIER value)
+  (JR.clinitChain AdvancedRTSGameLayer%) (set! UnitLayer.jcell_SENSOR_RANGE_MULTIPLIER value))
 
 (define UnitLayer.jcell_MOVE 'jnone)
 (define (UnitLayer.jstatic_MOVE)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (when (eq? UnitLayer.jcell_MOVE 'jnone) (set! UnitLayer.jcell_MOVE "Moving"))
   UnitLayer.jcell_MOVE)
-(define (UnitLayer.jsetstatic_MOVE value) (set! UnitLayer.jcell_MOVE value))
+(define (UnitLayer.jsetstatic_MOVE value)
+  (JR.clinitChain AdvancedRTSGameLayer%) (set! UnitLayer.jcell_MOVE value))
 
 (define (UnitLayer.jinit_25 this _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _vehicleProperties _healthInterface _maxResourceLoad _moveSoundInterface _waypointLayerInterfaceFactoryInterface _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _decalAnimationInterfaceFactoryInterface _resourceAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _direction _x _y _z _viewPosition)
   (AdvancedRTSGameLayer.jinit_18 this _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _healthInterface (WaypointRTSFormInput.jnew_2 _groupInterface #t) _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y _viewPosition)
@@ -815,16 +823,19 @@
         (set-field! f_trackingEvent this (TrackingEvent.jnew_1 this))
         (set-field! f_initPathAnimation this (PathAnimation.jnew_2 this (LinePathRelativeAnimation.jm_getInstance_0))))))
 (define (UnitLayer.jnew_25 _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _vehicleProperties _healthInterface _maxResourceLoad _moveSoundInterface _waypointLayerInterfaceFactoryInterface _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _decalAnimationInterfaceFactoryInterface _resourceAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _direction _x _y _z _viewPosition)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (define this (new UnitLayer% [jclass "UnitLayer"]))
   (UnitLayer.jinit_25 this _remoteInfo _parentLayer _advancedRTSProperties _groupInterface _rootName _name _vehicleProperties _healthInterface _maxResourceLoad _moveSoundInterface _waypointLayerInterfaceFactoryInterface _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _decalAnimationInterfaceFactoryInterface _resourceAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _direction _x _y _z _viewPosition)
   this)
 
 (define (UnitLayer.jm_getStaticType_0)
+  (JR.clinitChain AdvancedRTSGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 1))))
 
 (define (UnitLayer.jm_getPartialpositionlist_0)
+  (JR.clinitChain AdvancedRTSGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn (UnitLayer.jstatic_partialPositionList)))))

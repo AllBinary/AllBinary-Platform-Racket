@@ -80,6 +80,8 @@
         (send _graphics jm_drawString_4 (get-field f_INSTRUCTIONS this) (JR.i32 (- (arithmetic-shift _width (- (bitwise-and 1 31))) _topScoresWidth)) (JR.i32 (* (get-field f_fontHeight this) 2)) (get-field f_anchor this)))))))
 (define (HighScoresCanvasLevelChangeInputProcessor.jclassValue) HighScoresCanvasLevelChangeInputProcessor%)
 
+(JR.registerClass! HighScoresCanvasLevelChangeInputProcessor% HighScoresCanvasInputProcessor% #f)
+
 (define (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
   (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -91,6 +93,7 @@
       (let/ec jreturn
         (void))))
 (define (HighScoresCanvasLevelChangeInputProcessor.jnew_1 _highScoresCanvas)
+  (JR.clinitChain HighScoresCanvasInputProcessor%)
   (define this (new HighScoresCanvasLevelChangeInputProcessor% [jclass "HighScoresCanvasLevelChangeInputProcessor"]))
   (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
   this)

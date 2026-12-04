@@ -44,6 +44,8 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PaintableComposite.jclassValue) PaintableComposite%)
 
+(JR.registerClass! PaintableComposite% Paintable% #f)
+
 (define (PaintableComposite.jinit_1 this _paintableArray)
   (Paintable.jinit_0 this)
     
@@ -51,6 +53,7 @@
       (let/ec jreturn
         (set-field! f_paintableArray this _paintableArray))))
 (define (PaintableComposite.jnew_1 _paintableArray)
+  (JR.clinitChain Paintable%)
   (define this (new PaintableComposite% [jclass "PaintableComposite"]))
   (PaintableComposite.jinit_1 this _paintableArray)
   this)

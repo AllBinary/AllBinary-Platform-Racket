@@ -25,12 +25,15 @@
     (super-new)))
 (define (AnalogControllerConfigurationEvent.jclassValue) AnalogControllerConfigurationEvent%)
 
+(JR.registerClass! AnalogControllerConfigurationEvent% AllBinaryEventObject% #f)
+
 (define (AnalogControllerConfigurationEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
         (void))))
 (define (AnalogControllerConfigurationEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new AnalogControllerConfigurationEvent% [jclass "AnalogControllerConfigurationEvent"]))
   (AnalogControllerConfigurationEvent.jinit_1 this _anyType)
   this)

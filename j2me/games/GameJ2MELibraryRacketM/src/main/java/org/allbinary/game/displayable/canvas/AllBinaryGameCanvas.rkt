@@ -1353,17 +1353,23 @@
         (jreturn (super jm_isPaused_0)))))))
 (define (AllBinaryGameCanvas.jclassValue) AllBinaryGameCanvas%)
 
+(JR.registerClass! AllBinaryGameCanvas% RunnableCanvas% #f)
+
 (define AllBinaryGameCanvas.jcell_id 'jnone)
 (define (AllBinaryGameCanvas.jstatic_id)
+  (JR.clinitChain RunnableCanvas%)
   (when (eq? AllBinaryGameCanvas.jcell_id 'jnone) (set! AllBinaryGameCanvas.jcell_id 0))
   AllBinaryGameCanvas.jcell_id)
-(define (AllBinaryGameCanvas.jsetstatic_id value) (set! AllBinaryGameCanvas.jcell_id value))
+(define (AllBinaryGameCanvas.jsetstatic_id value)
+  (JR.clinitChain RunnableCanvas%) (set! AllBinaryGameCanvas.jcell_id value))
 
 (define AllBinaryGameCanvas.jcell_TYPE 'jnone)
 (define (AllBinaryGameCanvas.jstatic_TYPE)
+  (JR.clinitChain RunnableCanvas%)
   (when (eq? AllBinaryGameCanvas.jcell_TYPE 'jnone) (set! AllBinaryGameCanvas.jcell_TYPE 2))
   AllBinaryGameCanvas.jcell_TYPE)
-(define (AllBinaryGameCanvas.jsetstatic_TYPE value) (set! AllBinaryGameCanvas.jcell_TYPE value))
+(define (AllBinaryGameCanvas.jsetstatic_TYPE value)
+  (JR.clinitChain RunnableCanvas%) (set! AllBinaryGameCanvas.jcell_TYPE value))
 
 (define (AllBinaryGameCanvas.jinit_5 this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   (RunnableCanvas.jinit_3 this _commandListener (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)) #t)
@@ -1465,6 +1471,7 @@
         (send this jm_initSpecialPaint_0)
         (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (AllBinaryGameCanvas.jnew_5 _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (JR.clinitChain RunnableCanvas%)
   (define this (new AllBinaryGameCanvas% [jclass "AllBinaryGameCanvas"]))
   (AllBinaryGameCanvas.jinit_5 this _commandListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   this)

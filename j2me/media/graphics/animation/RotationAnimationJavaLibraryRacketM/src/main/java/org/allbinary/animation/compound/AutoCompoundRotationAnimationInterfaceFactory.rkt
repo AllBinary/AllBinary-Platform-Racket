@@ -34,12 +34,15 @@
         (jreturn (AutoCompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (AutoCompoundRotationAnimationInterfaceFactory.jclassValue) AutoCompoundRotationAnimationInterfaceFactory%)
 
+(JR.registerClass! AutoCompoundRotationAnimationInterfaceFactory% CompoundAnimationInterfaceFactory% #f)
+
 (define (AutoCompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))
 (define (AutoCompoundRotationAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (JR.clinitChain CompoundAnimationInterfaceFactory%)
   (define this (new AutoCompoundRotationAnimationInterfaceFactory% [jclass "AutoCompoundRotationAnimationInterfaceFactory"]))
   (AutoCompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)

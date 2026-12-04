@@ -26,12 +26,15 @@
     (super-new)))
 (define (SingleLayerLayerManager.jclassValue) SingleLayerLayerManager%)
 
+(JR.registerClass! SingleLayerLayerManager% LayerManager% #f)
+
 (define (SingleLayerLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (SingleLayerLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new SingleLayerLayerManager% [jclass "SingleLayerLayerManager"]))
   (SingleLayerLayerManager.jinit_0 this)
   this)

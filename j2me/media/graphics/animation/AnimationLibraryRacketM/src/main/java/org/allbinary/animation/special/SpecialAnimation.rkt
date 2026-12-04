@@ -49,11 +49,15 @@
       (let/ec jreturn (void))))))
 (define (SpecialAnimation.jclassValue) SpecialAnimation%)
 
+(JR.registerClass! SpecialAnimation% IndexedAnimation% #f)
+
 (define SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION 'jnone)
 (define (SpecialAnimation.jstatic_NULL_SPECIAL_ANIMATION)
+  (JR.clinitChain IndexedAnimation%)
   (when (eq? SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION 'jnone) (set! SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION (SpecialAnimation.jnew_1 (IndexedAnimationBehavior.jnew_2 1 250))))
   SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION)
-(define (SpecialAnimation.jsetstatic_NULL_SPECIAL_ANIMATION value) (set! SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION value))
+(define (SpecialAnimation.jsetstatic_NULL_SPECIAL_ANIMATION value)
+  (JR.clinitChain IndexedAnimation%) (set! SpecialAnimation.jcell_NULL_SPECIAL_ANIMATION value))
 
 (define (SpecialAnimation.jinit_1 this _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
@@ -61,11 +65,13 @@
       (let/ec jreturn
         (void))))
 (define (SpecialAnimation.jnew_1 _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new SpecialAnimation% [jclass "SpecialAnimation"]))
   (SpecialAnimation.jinit_1 this _animationBehavior)
   this)
 
 (define (SpecialAnimation.jm_getInstance_0)
+  (JR.clinitChain IndexedAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (SpecialAnimation.jstatic_NULL_SPECIAL_ANIMATION)))))

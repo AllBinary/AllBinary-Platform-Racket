@@ -38,6 +38,8 @@
         (jreturn (get-field f_demoGameMidletState this)))))))
 (define (DemoGameMidletEvent.jclassValue) DemoGameMidletEvent%)
 
+(JR.registerClass! DemoGameMidletEvent% AllBinaryEventObject% #f)
+
 (define (DemoGameMidletEvent.jinit_2 this _anyType _demoGameMidletState)
   (AllBinaryEventObject.jinit_1 this _anyType)
     
@@ -46,6 +48,7 @@
         (void)
         (set-field! f_demoGameMidletState this _demoGameMidletState))))
 (define (DemoGameMidletEvent.jnew_2 _anyType _demoGameMidletState)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new DemoGameMidletEvent% [jclass "DemoGameMidletEvent"]))
   (DemoGameMidletEvent.jinit_2 this _anyType _demoGameMidletState)
   this)

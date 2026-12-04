@@ -26,11 +26,15 @@
     (super-new)))
 (define (GamePersistanceSingleton.jclassValue) GamePersistanceSingleton%)
 
+(JR.registerClass! GamePersistanceSingleton% KeyValuePersistance% #f)
+
 (define GamePersistanceSingleton.jcell_GAME_PERSISTANCE 'jnone)
 (define (GamePersistanceSingleton.jstatic_GAME_PERSISTANCE)
+  (JR.clinitChain KeyValuePersistance%)
   (when (eq? GamePersistanceSingleton.jcell_GAME_PERSISTANCE 'jnone) (set! GamePersistanceSingleton.jcell_GAME_PERSISTANCE (GamePersistanceSingleton.jnew_0)))
   GamePersistanceSingleton.jcell_GAME_PERSISTANCE)
-(define (GamePersistanceSingleton.jsetstatic_GAME_PERSISTANCE value) (set! GamePersistanceSingleton.jcell_GAME_PERSISTANCE value))
+(define (GamePersistanceSingleton.jsetstatic_GAME_PERSISTANCE value)
+  (JR.clinitChain KeyValuePersistance%) (set! GamePersistanceSingleton.jcell_GAME_PERSISTANCE value))
 
 (define (GamePersistanceSingleton.jinit_0 this)
   (KeyValuePersistance.jinit_1 this (get-field f_SAVED_GAME_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (GamePersistanceSingleton.jnew_0)
+  (JR.clinitChain KeyValuePersistance%)
   (define this (new GamePersistanceSingleton% [jclass "GamePersistanceSingleton"]))
   (GamePersistanceSingleton.jinit_0 this)
   this)
 
 (define (GamePersistanceSingleton.jm_getInstance_0)
+  (JR.clinitChain KeyValuePersistance%)
     (let ()
       (let/ec jreturn
         (jreturn (GamePersistanceSingleton.jstatic_GAME_PERSISTANCE)))))

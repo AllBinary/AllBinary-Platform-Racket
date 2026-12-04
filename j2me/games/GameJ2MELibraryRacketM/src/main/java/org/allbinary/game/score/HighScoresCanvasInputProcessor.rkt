@@ -55,6 +55,8 @@
         (jreturn (get-field f_highScoresCanvas this)))))))
 (define (HighScoresCanvasInputProcessor.jclassValue) HighScoresCanvasInputProcessor%)
 
+(JR.registerClass! HighScoresCanvasInputProcessor% PlayerGameInput% #f)
+
 (define (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
   (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     
@@ -63,6 +65,7 @@
         (void)
         (set-field! f_highScoresCanvas this _highScoresCanvas))))
 (define (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new HighScoresCanvasInputProcessor% [jclass "HighScoresCanvasInputProcessor"]))
   (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
   this)

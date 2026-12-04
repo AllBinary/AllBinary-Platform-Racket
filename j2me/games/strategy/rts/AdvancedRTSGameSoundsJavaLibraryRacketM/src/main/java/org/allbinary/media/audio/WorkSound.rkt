@@ -24,23 +24,29 @@
     (super-new)))
 (define (WorkSound.jclassValue) WorkSound%)
 
+(JR.registerClass! WorkSound% CompositeSound% #f)
+
 (define WorkSound.jcell_soundInterface 'jnone)
 (define (WorkSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? WorkSound.jcell_soundInterface 'jnone) (set! WorkSound.jcell_soundInterface (WorkSound.jnew_0)))
   WorkSound.jcell_soundInterface)
-(define (WorkSound.jsetstatic_soundInterface value) (set! WorkSound.jcell_soundInterface value))
+(define (WorkSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! WorkSound.jcell_soundInterface value))
 
 (define (WorkSound.jinit_0 this)
-  (JR.superInit this 'jsuper_1 "resource:/wav/work.wav")
+  (CompositeSound.jinit_1 this "resource:/wav/work.wav")
     (let ()
       (let/ec jreturn
         (void))))
 (define (WorkSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new WorkSound% [jclass "WorkSound"]))
   (WorkSound.jinit_0 this)
   this)
 
 (define (WorkSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (WorkSound.jstatic_soundInterface)))))

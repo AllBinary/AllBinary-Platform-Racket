@@ -49,14 +49,17 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (GeographicMapCellPositionEvent.jclassValue) GeographicMapCellPositionEvent%)
 
+(JR.registerClass! GeographicMapCellPositionEvent% AllBinaryEventObject% #f)
+
 (define (GeographicMapCellPositionEvent.jinit_2 this _anyType _geographicMapCellPosition)
-  (JR.superInit this 'jsuper_1 _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_geographicMapCellPosition this (get-field f_NONE (CellPositionFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
         (set-field! f_geographicMapCellPosition this _geographicMapCellPosition))))
 (define (GeographicMapCellPositionEvent.jnew_2 _anyType _geographicMapCellPosition)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new GeographicMapCellPositionEvent% [jclass "GeographicMapCellPositionEvent"]))
   (GeographicMapCellPositionEvent.jinit_2 this _anyType _geographicMapCellPosition)
   this)

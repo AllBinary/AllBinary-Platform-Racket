@@ -30,22 +30,28 @@
         (send _inputMappingEventListenerInterface jm_onInputMappingEvent_1 _eventObject))))))
 (define (InputMappingEventHandler.jclassValue) InputMappingEventHandler%)
 
+(JR.registerClass! InputMappingEventHandler% BasicEventHandler% #f)
+
 (define InputMappingEventHandler.jcell_gameKeyEventHandler 'jnone)
 (define (InputMappingEventHandler.jstatic_gameKeyEventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? InputMappingEventHandler.jcell_gameKeyEventHandler 'jnone) (set! InputMappingEventHandler.jcell_gameKeyEventHandler (InputMappingEventHandler.jnew_0)))
   InputMappingEventHandler.jcell_gameKeyEventHandler)
-(define (InputMappingEventHandler.jsetstatic_gameKeyEventHandler value) (set! InputMappingEventHandler.jcell_gameKeyEventHandler value))
+(define (InputMappingEventHandler.jsetstatic_gameKeyEventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! InputMappingEventHandler.jcell_gameKeyEventHandler value))
 
 (define (InputMappingEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (InputMappingEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new InputMappingEventHandler% [jclass "InputMappingEventHandler"]))
   (InputMappingEventHandler.jinit_0 this)
   this)
 
 (define (InputMappingEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (InputMappingEventHandler.jstatic_gameKeyEventHandler)))))

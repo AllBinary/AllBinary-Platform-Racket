@@ -48,6 +48,8 @@
         (set-field! f_dy this _dy))))))
 (define (ScrollMapEvent.jclassValue) ScrollMapEvent%)
 
+(JR.registerClass! ScrollMapEvent% AllBinaryEventObject% #f)
+
 (define (ScrollMapEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     
@@ -56,6 +58,7 @@
       (let/ec jreturn
         (void))))
 (define (ScrollMapEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new ScrollMapEvent% [jclass "ScrollMapEvent"]))
   (ScrollMapEvent.jinit_1 this _anyType)
   this)

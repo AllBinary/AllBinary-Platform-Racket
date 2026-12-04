@@ -33,11 +33,14 @@
         (jreturn _weaponLayer))))))
 (define (WeaponLayerCircularPool.jclassValue) WeaponLayerCircularPool%)
 
+(JR.registerClass! WeaponLayerCircularPool% AllBinaryLayerCircularPool% #f)
+
 (define (WeaponLayerCircularPool.jinit_0 this)
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (WeaponLayerCircularPool.jnew_0)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new WeaponLayerCircularPool% [jclass "WeaponLayerCircularPool"]))
   (WeaponLayerCircularPool.jinit_0 this)
   this)

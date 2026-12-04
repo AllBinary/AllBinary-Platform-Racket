@@ -27,12 +27,15 @@
     (super-new)))
 (define (MiddleRelativeLayerRelationship.jclassValue) MiddleRelativeLayerRelationship%)
 
+(JR.registerClass! MiddleRelativeLayerRelationship% RelativeLayerRelationship% #f)
+
 (define (MiddleRelativeLayerRelationship.jinit_1 this _layer)
   (RelativeLayerRelationship.jinit_3 this _layer (send (PointFactory.jm_getInstance_0) jm_createXY_2 (send _layer jm_getHalfWidth_0) (send _layer jm_getHalfHeight_0)) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (MiddleRelativeLayerRelationship.jnew_1 _layer)
+  (JR.clinitChain RelativeLayerRelationship%)
   (define this (new MiddleRelativeLayerRelationship% [jclass "MiddleRelativeLayerRelationship"]))
   (MiddleRelativeLayerRelationship.jinit_1 this _layer)
   this)

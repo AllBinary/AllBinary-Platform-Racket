@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (ArtificialIntelligenceLayerProcessor.jclassValue) ArtificialIntelligenceLayerProcessor%)
 
+(JR.registerClass! ArtificialIntelligenceLayerProcessor% LayerProcessor% #f)
+
 (define (ArtificialIntelligenceLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (ArtificialIntelligenceLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (ArtificialIntelligenceLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new ArtificialIntelligenceLayerProcessor% [jclass "ArtificialIntelligenceLayerProcessor"]))
   (ArtificialIntelligenceLayerProcessor.jinit_0 this)
   this)

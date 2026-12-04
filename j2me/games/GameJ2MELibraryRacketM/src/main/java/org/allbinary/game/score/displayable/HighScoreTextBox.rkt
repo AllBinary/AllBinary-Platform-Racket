@@ -88,6 +88,8 @@
         (send (get-field f_highScoreUtil this) jm_submit_1 this))))))
 (define (HighScoreTextBox.jclassValue) HighScoreTextBox%)
 
+(JR.registerClass! HighScoreTextBox% CustomTextBox% #f)
+
 (define (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   (CustomTextBox.jinit_8 this _cmdListener "New High Score Enter Name:" _name 12 (TextField.jstatic_ANY) (Font.jm_getDefaultFont_0) _backgrounBasicColor _foregroundBasicColor)
     (set-field! f_virtualKeyboardEventHandler this (VirtualKeyboardEventHandler.jm_getInstance_0))
@@ -105,6 +107,7 @@
             (set! _username (send (InApplicationPurchaseFactory.jm_getInstance_0) jm_getUserName_0))
             (JR.className (send this jm_getTextFieldItem_0)))))))
 (define (HighScoreTextBox.jnew_9 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
+  (JR.clinitChain CustomTextBox%)
   (define this (new HighScoreTextBox% [jclass "HighScoreTextBox"]))
   (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   this)

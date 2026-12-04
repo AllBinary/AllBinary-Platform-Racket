@@ -188,11 +188,15 @@
             (jreturn (get-field f_NONE (get-field f_gameKeyFactory this)))))))))))
 (define (InputToGameKeyMapping.jclassValue) InputToGameKeyMapping%)
 
+(JR.registerClass! InputToGameKeyMapping% InputMapping% #f)
+
 (define InputToGameKeyMapping.jcell_instance 'jnone)
 (define (InputToGameKeyMapping.jstatic_instance)
+  (JR.clinitChain InputMapping%)
   (when (eq? InputToGameKeyMapping.jcell_instance 'jnone) (set! InputToGameKeyMapping.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   InputToGameKeyMapping.jcell_instance)
-(define (InputToGameKeyMapping.jsetstatic_instance value) (set! InputToGameKeyMapping.jcell_instance value))
+(define (InputToGameKeyMapping.jsetstatic_instance value)
+  (JR.clinitChain InputMapping%) (set! InputToGameKeyMapping.jcell_instance value))
 
 (define (InputToGameKeyMapping.jinit_0 this)
   (InputMapping.jinit_0 this)
@@ -205,11 +209,13 @@
         (JR.className (get-field f_logUtil this))
         (send this jm_clear_0))))
 (define (InputToGameKeyMapping.jnew_0)
+  (JR.clinitChain InputMapping%)
   (define this (new InputToGameKeyMapping% [jclass "InputToGameKeyMapping"]))
   (InputToGameKeyMapping.jinit_0 this)
   this)
 
 (define (InputToGameKeyMapping.jm_getNullInstance_0)
+  (JR.clinitChain InputMapping%)
     (let ()
       (let/ec jreturn
         (when (eq? (InputToGameKeyMapping.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

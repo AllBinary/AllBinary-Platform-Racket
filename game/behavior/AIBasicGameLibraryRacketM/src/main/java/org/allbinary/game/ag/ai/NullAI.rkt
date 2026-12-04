@@ -28,11 +28,14 @@
       (let/ec jreturn (void))))))
 (define (NullAI.jclassValue) NullAI%)
 
+(JR.registerClass! NullAI% ArtificialIntelligence% #f)
+
 (define (NullAI.jinit_0 this)
   (ArtificialIntelligence.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NullAI.jnew_0)
+  (JR.clinitChain ArtificialIntelligence%)
   (define this (new NullAI% [jclass "NullAI"]))
   (NullAI.jinit_0 this)
   this)

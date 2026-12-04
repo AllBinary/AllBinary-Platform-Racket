@@ -30,22 +30,28 @@
         (send _gameMidletEventListener jm_onGameEnd_1 _eventObject))))))
 (define (GameMidletEventHandler.jclassValue) GameMidletEventHandler%)
 
+(JR.registerClass! GameMidletEventHandler% BasicEventHandler% #f)
+
 (define GameMidletEventHandler.jcell_gameKeyEventHandler 'jnone)
 (define (GameMidletEventHandler.jstatic_gameKeyEventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? GameMidletEventHandler.jcell_gameKeyEventHandler 'jnone) (set! GameMidletEventHandler.jcell_gameKeyEventHandler (GameMidletEventHandler.jnew_0)))
   GameMidletEventHandler.jcell_gameKeyEventHandler)
-(define (GameMidletEventHandler.jsetstatic_gameKeyEventHandler value) (set! GameMidletEventHandler.jcell_gameKeyEventHandler value))
+(define (GameMidletEventHandler.jsetstatic_gameKeyEventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! GameMidletEventHandler.jcell_gameKeyEventHandler value))
 
 (define (GameMidletEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (GameMidletEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new GameMidletEventHandler% [jclass "GameMidletEventHandler"]))
   (GameMidletEventHandler.jinit_0 this)
   this)
 
 (define (GameMidletEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (GameMidletEventHandler.jstatic_gameKeyEventHandler)))))

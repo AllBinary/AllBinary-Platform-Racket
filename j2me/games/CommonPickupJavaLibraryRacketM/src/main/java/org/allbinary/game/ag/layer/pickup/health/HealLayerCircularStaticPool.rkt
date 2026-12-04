@@ -32,12 +32,15 @@
         (send _healLayer jm_visit_1 _healthInterface))))))
 (define (HealLayerCircularStaticPool.jclassValue) HealLayerCircularStaticPool%)
 
+(JR.registerClass! HealLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
+
 (define (HealLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
         (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
 (define (HealLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new HealLayerCircularStaticPool% [jclass "HealLayerCircularStaticPool"]))
   (HealLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   this)

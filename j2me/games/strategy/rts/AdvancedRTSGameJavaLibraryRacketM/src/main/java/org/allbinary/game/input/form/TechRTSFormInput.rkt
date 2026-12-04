@@ -74,6 +74,8 @@
                     (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_noMoneyGameNotificationEvent this)))))))))))))
 (define (TechRTSFormInput.jclassValue) TechRTSFormInput%)
 
+(JR.registerClass! TechRTSFormInput% RTSFormInput% #f)
+
 (define (TechRTSFormInput.jinit_1 this _groupInterface)
   (RTSFormInput.jinit_1 this _groupInterface)
     (set-field! f_EVENT this (AllBinaryEventObject.jnew_1 this))
@@ -84,6 +86,7 @@
         (set! _basicColorFactory (BasicColorFactory.jm_getInstance_0))
         (set-field! f_noMoneyGameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_NO_MONEY (RTSGameStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2) (get-field f_WHITE _basicColorFactory) (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
 (define (TechRTSFormInput.jnew_1 _groupInterface)
+  (JR.clinitChain RTSFormInput%)
   (define this (new TechRTSFormInput% [jclass "TechRTSFormInput"]))
   (TechRTSFormInput.jinit_1 this _groupInterface)
   this)

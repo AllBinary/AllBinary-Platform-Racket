@@ -34,6 +34,8 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (AnimationCompositePaintable.jclassValue) AnimationCompositePaintable%)
 
+(JR.registerClass! AnimationCompositePaintable% InitUpdatePaintable% #f)
+
 (define (AnimationCompositePaintable.jinit_1 this _animationInterface)
   (InitUpdatePaintable.jinit_0 this)
     
@@ -41,6 +43,7 @@
       (let/ec jreturn
         (set-field! f_animationInterface this _animationInterface))))
 (define (AnimationCompositePaintable.jnew_1 _animationInterface)
+  (JR.clinitChain InitUpdatePaintable%)
   (define this (new AnimationCompositePaintable% [jclass "AnimationCompositePaintable"]))
   (AnimationCompositePaintable.jinit_1 this _animationInterface)
   this)

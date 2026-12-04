@@ -29,10 +29,14 @@
         (send _waypointEventListenerInterface jm_onWaypointEvent_1 _eventObject))))))
 (define (WaypointEventHandler.jclassValue) WaypointEventHandler%)
 
+(JR.registerClass! WaypointEventHandler% BasicEventHandler% #f)
+
 (define (WaypointEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (WaypointEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new WaypointEventHandler% [jclass "WaypointEventHandler"]))
   (WaypointEventHandler.jinit_0 this)
   this)

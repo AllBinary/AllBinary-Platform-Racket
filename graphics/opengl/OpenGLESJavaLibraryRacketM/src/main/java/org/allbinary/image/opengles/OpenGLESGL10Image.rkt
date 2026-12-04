@@ -67,11 +67,21 @@
         (send (get-field f_openGLESImageDraw this) jm_draw_4 _gl _x _y _z))))))
 (define (OpenGLESGL10Image.jclassValue) OpenGLESGL10Image%)
 
+(JR.registerClass! OpenGLESGL10Image% OpenGLESImage% #f)
+
 (define (OpenGLESGL10Image.jinit_3 this _image _bitmapFactory _textureFactory)
-  (JR.superInit this 'jsuper_3 _image _bitmapFactory _textureFactory)
+  (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
     (set-field! f_textureVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))))))
     (set-field! f_realOpenGLESImageDraw this (let* (
-      [janon_m1 (lambda (_gl _viewHeight _x_src _y_src _width _height _x _y _z)
+      [_glUtil (GLUtil.jm_getInstance_0)]
+      [_displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0)]
+      [_textureVertexFloatBuffer (get-field f_textureVertexFloatBuffer this)]
+      [_regionTextureRectangleFloatArray (JR.newTypedArray #\F 0.0 8)]
+      [_regionTextureVertexFloatBuffer (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2)))))]
+      [_regionRectangleFloatArray (JR.typedArray #\F (vector 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0))]
+      [_regionRectangleVertexFloatBuffer (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3)))))]
+      [_openGLESImageProperties (get-field f_openGLESImageProperties this)]
+      [janon_m1 (lambda (janonSelf _gl _viewHeight _x_src _y_src _width _height _x _y _z)
     (let ([_imageWidth JR.null][_imageHeight JR.null][_u_center JR.null][_v_center JR.null][_imageProcessor JR.null])
       (let/ec jreturn
             (set! _imageWidth (send this jm_getWidth_0))
@@ -114,7 +124,7 @@
             (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
             (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send _gl jm_glPopMatrix_0))))]
-      [janon_m2 (lambda (_gl _x _y _z)
+      [janon_m2 (lambda (janonSelf _gl _x _y _z)
     (let ([_width JR.null][_height JR.null][_imageProcessor JR.null])
       (let/ec jreturn
             (set! _width (send this jm_getWidth_0))
@@ -156,9 +166,10 @@
             (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
             (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send _gl jm_glPopMatrix_0))))]
-      [janon (new (class (OpenGLESImageDraw.jclassValue) (super-new) (field [f_glUtil JR.null]) (field [f_displayInfoSingleton JR.null]) (field [f_textureVertexFloatBuffer JR.null]) (field [f_regionTextureRectangleFloatArray JR.null]) (field [f_regionTextureVertexFloatBuffer JR.null]) (field [f_regionRectangleFloatArray JR.null]) (field [f_regionRectangleVertexFloatBuffer JR.null]) (field [f_openGLESImageProperties JR.null])
-        (define/override (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z) (janon_m1 _gl _viewHeight _x_src _y_src _width _height _x _y _z))
-        (define/override (jm_draw_4 _gl _x _y _z) (janon_m2 _gl _x _y _z))) [jclass "OpenGLESImageDraw"])])
+      [janon (new (class (OpenGLESImageDraw.jclassValue) (super-new)
+        (define/override (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z) (janon_m1 this _gl _viewHeight _x_src _y_src _width _height _x _y _z))
+        (define/override (jm_draw_4 _gl _x _y _z) (janon_m2 this _gl _x _y _z))) [jclass "OpenGLESImageDraw"])])
+    (JR.clinitChain (OpenGLESImageDraw.jclassValue))
     (OpenGLESImageDraw.jinit_0 janon)
     janon))
     (set-field! f_openGLESImageDraw this (OpenGLESImageDraw.jm_getInstance_0))
@@ -167,6 +178,7 @@
         (void)
         (send this jm_initVertices_0))))
 (define (OpenGLESGL10Image.jnew_3 _image _bitmapFactory _textureFactory)
+  (JR.clinitChain OpenGLESImage%)
   (define this (new OpenGLESGL10Image% [jclass "OpenGLESGL10Image"]))
   (OpenGLESGL10Image.jinit_3 this _image _bitmapFactory _textureFactory)
   this)

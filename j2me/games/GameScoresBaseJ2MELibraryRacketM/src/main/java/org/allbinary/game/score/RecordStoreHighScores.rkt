@@ -215,11 +215,15 @@
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (RecordStoreHighScores.jclassValue) RecordStoreHighScores%)
 
+(JR.registerClass! RecordStoreHighScores% HighScores% #f)
+
 (define RecordStoreHighScores.jcell_hashTable 'jnone)
 (define (RecordStoreHighScores.jstatic_hashTable)
+  (JR.clinitChain HighScores%)
   (when (eq? RecordStoreHighScores.jcell_hashTable 'jnone) (set! RecordStoreHighScores.jcell_hashTable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
   RecordStoreHighScores.jcell_hashTable)
-(define (RecordStoreHighScores.jsetstatic_hashTable value) (set! RecordStoreHighScores.jcell_hashTable value))
+(define (RecordStoreHighScores.jsetstatic_hashTable value)
+  (JR.clinitChain HighScores%) (set! RecordStoreHighScores.jcell_hashTable value))
 
 (define (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
   (HighScores.jinit_3 this _name _heading _columnTwoHeading)
@@ -240,11 +244,13 @@
         (set-field! f_recordComparatorInterface this _recordComparatorInterface)
         (send this jm_load_0))))
 (define (RecordStoreHighScores.jnew_6 _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
+  (JR.clinitChain HighScores%)
   (define this (new RecordStoreHighScores% [jclass "RecordStoreHighScores"]))
   (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
   this)
 
 (define (RecordStoreHighScores.jm_getInstance_6 _abeClientInformation _gameInfo _highScoreName _heading _columnTwoHeading _recordComparatorInterface)
+  (JR.clinitChain HighScores%)
     (let ([_highScoresCanBeNull JR.null][_highScores JR.null])
       (let/ec jreturn
         (set! _highScoresCanBeNull (JR.className (RecordStoreHighScores.jstatic_hashTable)))

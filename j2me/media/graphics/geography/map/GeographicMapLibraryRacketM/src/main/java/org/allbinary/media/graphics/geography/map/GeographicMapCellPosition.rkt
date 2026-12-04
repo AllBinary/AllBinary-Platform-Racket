@@ -40,8 +40,10 @@
         (set-field! f_midPoint this _midPoint))))))
 (define (GeographicMapCellPosition.jclassValue) GeographicMapCellPosition%)
 
+(JR.registerClass! GeographicMapCellPosition% CellPosition% #f)
+
 (define (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
-  (JR.superInit this 'jsuper_4 _column _row _columns _rows)
+  (CellPosition.jinit_4 this _column _row _columns _rows)
     
     
     (let ([_x JR.null][_y JR.null][_pointFactory JR.null])
@@ -53,6 +55,7 @@
         (set-field! f_point this (send _pointFactory jm_createXY_2 _x _y))
         (set-field! f_midPoint this (send _pointFactory jm_createXY_2 (JR.i32 (+ _x (arithmetic-shift _width (- (bitwise-and 1 31))))) (JR.i32 (+ _y (arithmetic-shift _height (- (bitwise-and 1 31))))))))))
 (define (GeographicMapCellPosition.jnew_6 _column _row _columns _rows _width _height)
+  (JR.clinitChain CellPosition%)
   (define this (new GeographicMapCellPosition% [jclass "GeographicMapCellPosition"]))
   (GeographicMapCellPosition.jinit_6 this _column _row _columns _rows _width _height)
   this)

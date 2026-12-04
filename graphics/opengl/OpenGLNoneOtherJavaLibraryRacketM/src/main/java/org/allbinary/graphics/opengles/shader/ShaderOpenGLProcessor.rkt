@@ -28,11 +28,14 @@
       (let/ec jreturn (void))))))
 (define (ShaderOpenGLProcessor.jclassValue) ShaderOpenGLProcessor%)
 
+(JR.registerClass! ShaderOpenGLProcessor% OpenGLProcessor% #f)
+
 (define (ShaderOpenGLProcessor.jinit_0 this)
   (OpenGLProcessor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (ShaderOpenGLProcessor.jnew_0)
+  (JR.clinitChain OpenGLProcessor%)
   (define this (new ShaderOpenGLProcessor% [jclass "ShaderOpenGLProcessor"]))
   (ShaderOpenGLProcessor.jinit_0 this)
   this)

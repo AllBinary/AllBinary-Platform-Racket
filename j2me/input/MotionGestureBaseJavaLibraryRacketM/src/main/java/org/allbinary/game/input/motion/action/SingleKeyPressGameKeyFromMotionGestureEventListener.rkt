@@ -44,11 +44,14 @@
             (send (PressGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jclassValue) SingleKeyPressGameKeyFromMotionGestureEventListener%)
 
+(JR.registerClass! SingleKeyPressGameKeyFromMotionGestureEventListener% CompleteMotionGestureInputEventListener% #f)
+
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
   (CompleteMotionGestureInputEventListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%)
   (define this (new SingleKeyPressGameKeyFromMotionGestureEventListener% [jclass "SingleKeyPressGameKeyFromMotionGestureEventListener"]))
   (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
   this)

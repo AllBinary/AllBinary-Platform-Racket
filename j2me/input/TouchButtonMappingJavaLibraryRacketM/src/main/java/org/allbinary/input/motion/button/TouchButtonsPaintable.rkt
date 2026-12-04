@@ -49,6 +49,8 @@
             (send _touchButton jm_paintHint_1 _graphics)) (jloop))))))))))
 (define (TouchButtonsPaintable.jclassValue) TouchButtonsPaintable%)
 
+(JR.registerClass! TouchButtonsPaintable% Paintable% #f)
+
 (define (TouchButtonsPaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
     
@@ -60,6 +62,7 @@
         (set-field! f_foregroundBasicColor this _basicColor)
         (set-field! f_foregroundColor this (send _basicColor jm_intValue_0)))))
 (define (TouchButtonsPaintable.jnew_1 _basicColor)
+  (JR.clinitChain Paintable%)
   (define this (new TouchButtonsPaintable% [jclass "TouchButtonsPaintable"]))
   (TouchButtonsPaintable.jinit_1 this _basicColor)
   this)

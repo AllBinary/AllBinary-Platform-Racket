@@ -25,11 +25,15 @@
     (super-new)))
 (define (TouchButtonUpResource.jclassValue) TouchButtonUpResource%)
 
+(JR.registerClass! TouchButtonUpResource% TouchButtonResource% #f)
+
 (define TouchButtonUpResource.jcell_instance 'jnone)
 (define (TouchButtonUpResource.jstatic_instance)
+  (JR.clinitChain TouchButtonResource%)
   (when (eq? TouchButtonUpResource.jcell_instance 'jnone) (set! TouchButtonUpResource.jcell_instance (TouchButtonUpResource.jnew_0)))
   TouchButtonUpResource.jcell_instance)
-(define (TouchButtonUpResource.jsetstatic_instance value) (set! TouchButtonUpResource.jcell_instance value))
+(define (TouchButtonUpResource.jsetstatic_instance value)
+  (JR.clinitChain TouchButtonResource%) (set! TouchButtonUpResource.jcell_instance value))
 
 (define (TouchButtonUpResource.jinit_0 this)
   (TouchButtonResource.jinit_2 this "/touch_button_up_arrow_64_by_64.png" "/touch_button_up_arrow_hint_64_by_64.png")
@@ -37,11 +41,13 @@
       (let/ec jreturn
         (void))))
 (define (TouchButtonUpResource.jnew_0)
+  (JR.clinitChain TouchButtonResource%)
   (define this (new TouchButtonUpResource% [jclass "TouchButtonUpResource"]))
   (TouchButtonUpResource.jinit_0 this)
   this)
 
 (define (TouchButtonUpResource.jm_getInstance_0)
+  (JR.clinitChain TouchButtonResource%)
     (let ()
       (let/ec jreturn
         (jreturn (TouchButtonUpResource.jstatic_instance)))))

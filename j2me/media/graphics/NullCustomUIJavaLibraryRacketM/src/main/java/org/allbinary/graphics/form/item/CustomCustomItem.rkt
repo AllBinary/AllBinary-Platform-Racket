@@ -21,6 +21,8 @@
       (let/ec jreturn (void))))))
 (define (CustomCustomItem.jclassValue) CustomCustomItem%)
 
+(JR.registerClass! CustomCustomItem% ABCustomItem% #f)
+
 (define (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
   (ABCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -29,6 +31,7 @@
       (let/ec jreturn
         (void))))
 (define (CustomCustomItem.jnew_3 _label _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABCustomItem%)
   (define this (new CustomCustomItem% [jclass "CustomCustomItem"]))
   (CustomCustomItem.jinit_3 this _label _backgroundBasicColor _foregroundBasicColor)
   this)

@@ -41,11 +41,15 @@
       (let/ec jreturn (void))))))
 (define (PathFindingThreadPool.jclassValue) PathFindingThreadPool%)
 
+(JR.registerClass! PathFindingThreadPool% ThreadPool% #f)
+
 (define PathFindingThreadPool.jcell_instance 'jnone)
 (define (PathFindingThreadPool.jstatic_instance)
+  (JR.clinitChain ThreadPool%)
   (when (eq? PathFindingThreadPool.jcell_instance 'jnone) (set! PathFindingThreadPool.jcell_instance (PathFindingThreadPool.jnew_3 "PathFinding" 1 1)))
   PathFindingThreadPool.jcell_instance)
-(define (PathFindingThreadPool.jsetstatic_instance value) (set! PathFindingThreadPool.jcell_instance value))
+(define (PathFindingThreadPool.jsetstatic_instance value)
+  (JR.clinitChain ThreadPool%) (set! PathFindingThreadPool.jcell_instance value))
 
 (define (PathFindingThreadPool.jinit_3 this _poolName _numThreads _priority)
   (ThreadPool.jinit_3 this _poolName _numThreads (ThreadPool.jstatic_NORMAL_PRIORITY))
@@ -53,11 +57,13 @@
       (let/ec jreturn
         (void))))
 (define (PathFindingThreadPool.jnew_3 _poolName _numThreads _priority)
+  (JR.clinitChain ThreadPool%)
   (define this (new PathFindingThreadPool% [jclass "PathFindingThreadPool"]))
   (PathFindingThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (PathFindingThreadPool.jm_getInstance_0)
+  (JR.clinitChain ThreadPool%)
     (let ()
       (let/ec jreturn
         (jreturn (PathFindingThreadPool.jstatic_instance)))))

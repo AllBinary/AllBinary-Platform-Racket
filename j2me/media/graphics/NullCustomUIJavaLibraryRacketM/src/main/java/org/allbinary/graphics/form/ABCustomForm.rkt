@@ -65,6 +65,8 @@
         (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 (define (ABCustomForm.jclassValue) ABCustomForm%)
 
+(JR.registerClass! ABCustomForm% CustomScreen% #f)
+
 (define (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   (CustomScreen.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -72,6 +74,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (ABCustomForm.jnew_4 _title _items _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain CustomScreen%)
   (define this (new ABCustomForm% [jclass "ABCustomForm"]))
   (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   this)

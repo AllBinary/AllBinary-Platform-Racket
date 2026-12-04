@@ -20,22 +20,27 @@
         (jreturn 0))))))
 (define (NullRotationAnimation.jclassValue) NullRotationAnimation%)
 
+(JR.registerClass! NullRotationAnimation% RotationAnimation% #f)
+
 (define (NullRotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
     (let ()
       (let/ec jreturn
         (void))))
 (define (NullRotationAnimation.jnew_3 _angleInfo _circularIndexUtil _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new NullRotationAnimation% [jclass "NullRotationAnimation"]))
   (NullRotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
   this)
 
 (define (NullRotationAnimation.jm_createTotalAngle_3 _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (NullRotationAnimation.jnew_3 _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)))))
 
 (define (NullRotationAnimation.jm_createQuarter_1 _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (NullRotationAnimation.jnew_3 (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)))))

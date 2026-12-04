@@ -38,12 +38,15 @@
         (jreturn _rtsLayerHudPaintable))))))
 (define (ResourceWaypointLayer.jclassValue) ResourceWaypointLayer%)
 
+(JR.registerClass! ResourceWaypointLayer% WaypointLayer% #f)
+
 (define (ResourceWaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   (WaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ResourceWaypointLayer.jnew_10 _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
+  (JR.clinitChain WaypointLayer%)
   (define this (new ResourceWaypointLayer% [jclass "ResourceWaypointLayer"]))
   (ResourceWaypointLayer.jinit_10 this _remoteInfo _parentLayer _groupInterface _rootName _name _animationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   this)

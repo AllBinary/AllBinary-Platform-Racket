@@ -25,12 +25,15 @@
     (super-new)))
 (define (SimpleCompositeShaderUpdater.jclassValue) SimpleCompositeShaderUpdater%)
 
+(JR.registerClass! SimpleCompositeShaderUpdater% CompositeShaderUpdater% #f)
+
 (define (SimpleCompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SimpleCompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
+  (JR.clinitChain CompositeShaderUpdater%)
   (define this (new SimpleCompositeShaderUpdater% [jclass "SimpleCompositeShaderUpdater"]))
   (SimpleCompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   this)

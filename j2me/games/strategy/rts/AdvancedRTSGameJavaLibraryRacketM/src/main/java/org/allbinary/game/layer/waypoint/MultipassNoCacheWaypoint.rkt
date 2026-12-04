@@ -139,6 +139,8 @@
                     (jbreak (void))))) (jloop)))))))))))
 (define (MultipassNoCacheWaypoint.jclassValue) MultipassNoCacheWaypoint%)
 
+(JR.registerClass! MultipassNoCacheWaypoint% WaypointBase% #f)
+
 (define (MultipassNoCacheWaypoint.jinit_2 this _ownerLayer _sound)
   (WaypointBase.jinit_1 this _sound)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -148,6 +150,7 @@
         (void)
         (set-field! f_ownerLayer this _ownerLayer))))
 (define (MultipassNoCacheWaypoint.jnew_2 _ownerLayer _sound)
+  (JR.clinitChain WaypointBase%)
   (define this (new MultipassNoCacheWaypoint% [jclass "MultipassNoCacheWaypoint"]))
   (MultipassNoCacheWaypoint.jinit_2 this _ownerLayer _sound)
   this)

@@ -70,6 +70,8 @@
         (jreturn _list))))))
 (define (TextFieldItemValidator.jclassValue) TextFieldItemValidator%)
 
+(JR.registerClass! TextFieldItemValidator% ValidatorBase% #f)
+
 (define (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   (ValidatorBase.jinit_0 this)
     
@@ -83,6 +85,7 @@
         (set-field! f_max this _max)
         (set-field! f_allowOnEmpty this _allowOnEmpty))))
 (define (TextFieldItemValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
+  (JR.clinitChain ValidatorBase%)
   (define this (new TextFieldItemValidator% [jclass "TextFieldItemValidator"]))
   (TextFieldItemValidator.jinit_4 this _textFieldItem _min _max _allowOnEmpty)
   this)

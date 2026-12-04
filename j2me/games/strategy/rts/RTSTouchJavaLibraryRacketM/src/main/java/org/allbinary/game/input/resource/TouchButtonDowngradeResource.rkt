@@ -25,23 +25,29 @@
     (super-new)))
 (define (TouchButtonDowngradeResource.jclassValue) TouchButtonDowngradeResource%)
 
+(JR.registerClass! TouchButtonDowngradeResource% TouchButtonResource% #f)
+
 (define TouchButtonDowngradeResource.jcell_instance 'jnone)
 (define (TouchButtonDowngradeResource.jstatic_instance)
+  (JR.clinitChain TouchButtonResource%)
   (when (eq? TouchButtonDowngradeResource.jcell_instance 'jnone) (set! TouchButtonDowngradeResource.jcell_instance (TouchButtonDowngradeResource.jnew_0)))
   TouchButtonDowngradeResource.jcell_instance)
-(define (TouchButtonDowngradeResource.jsetstatic_instance value) (set! TouchButtonDowngradeResource.jcell_instance value))
+(define (TouchButtonDowngradeResource.jsetstatic_instance value)
+  (JR.clinitChain TouchButtonResource%) (set! TouchButtonDowngradeResource.jcell_instance value))
 
 (define (TouchButtonDowngradeResource.jinit_0 this)
-  (JR.superInit this 'jsuper_2 "/touch_button_downgrade_64_by_64.png" "/touch_button_downgrade_hint_64_by_64.png")
+  (TouchButtonResource.jinit_2 this "/touch_button_downgrade_64_by_64.png" "/touch_button_downgrade_hint_64_by_64.png")
     (let ()
       (let/ec jreturn
         (void))))
 (define (TouchButtonDowngradeResource.jnew_0)
+  (JR.clinitChain TouchButtonResource%)
   (define this (new TouchButtonDowngradeResource% [jclass "TouchButtonDowngradeResource"]))
   (TouchButtonDowngradeResource.jinit_0 this)
   this)
 
 (define (TouchButtonDowngradeResource.jm_getInstance_0)
+  (JR.clinitChain TouchButtonResource%)
     (let ()
       (let/ec jreturn
         (jreturn (TouchButtonDowngradeResource.jstatic_instance)))))

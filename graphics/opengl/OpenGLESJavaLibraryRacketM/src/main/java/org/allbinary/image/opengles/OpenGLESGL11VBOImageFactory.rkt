@@ -30,9 +30,13 @@
         (jreturn (OpenGLESGL10Image.jnew_3 _image _bitmapFactory _textureFactory)))))))
 (define (OpenGLESGL11VBOImageFactory.jclassValue) OpenGLESGL11VBOImageFactory%)
 
+(JR.registerClass! OpenGLESGL11VBOImageFactory% OpenGLImageFactory% #f)
+
 (define (OpenGLESGL11VBOImageFactory.jinit_0 this)
+  (OpenGLImageFactory.jinit_0 this)
   (void))
 (define (OpenGLESGL11VBOImageFactory.jnew_0)
+  (JR.clinitChain OpenGLImageFactory%)
   (define this (new OpenGLESGL11VBOImageFactory% [jclass "OpenGLESGL11VBOImageFactory"]))
   (OpenGLESGL11VBOImageFactory.jinit_0 this)
   this)

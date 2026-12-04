@@ -47,12 +47,15 @@
             (send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (send _displayInfo jm_getLastHeight_0) _halfHeight)) (send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverAtHalfAI.jclassValue) ScrollOverAtHalfAI%)
 
+(JR.registerClass! ScrollOverAtHalfAI% BasicAI% #f)
+
 (define (ScrollOverAtHalfAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ScrollOverAtHalfAI.jnew_2 _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new ScrollOverAtHalfAI% [jclass "ScrollOverAtHalfAI"]))
   (ScrollOverAtHalfAI.jinit_2 this _ownerLayerInterface _gameInput)
   this)

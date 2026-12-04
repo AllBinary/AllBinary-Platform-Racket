@@ -40,11 +40,15 @@
       (let/ec jreturn (void))))))
 (define (ViewPositionBase.jclassValue) ViewPositionBase%)
 
+(JR.registerClass! ViewPositionBase% GPoint% #f)
+
 (define ViewPositionBase.jcell_NULL_VIEW_POSITION 'jnone)
 (define (ViewPositionBase.jstatic_NULL_VIEW_POSITION)
+  (JR.clinitChain GPoint%)
   (when (eq? ViewPositionBase.jcell_NULL_VIEW_POSITION 'jnone) (set! ViewPositionBase.jcell_NULL_VIEW_POSITION (ViewPositionBase.jnew_3 0 0 0)))
   ViewPositionBase.jcell_NULL_VIEW_POSITION)
-(define (ViewPositionBase.jsetstatic_NULL_VIEW_POSITION value) (set! ViewPositionBase.jcell_NULL_VIEW_POSITION value))
+(define (ViewPositionBase.jsetstatic_NULL_VIEW_POSITION value)
+  (JR.clinitChain GPoint%) (set! ViewPositionBase.jcell_NULL_VIEW_POSITION value))
 
 (define (ViewPositionBase.jinit_3 this _x _y _z)
   (GPoint.jinit_3 this _x _y _z)
@@ -52,6 +56,7 @@
       (let/ec jreturn
         (void))))
 (define (ViewPositionBase.jnew_3 _x _y _z)
+  (JR.clinitChain GPoint%)
   (define this (new ViewPositionBase% [jclass "ViewPositionBase"]))
   (ViewPositionBase.jinit_3 this _x _y _z)
   this)

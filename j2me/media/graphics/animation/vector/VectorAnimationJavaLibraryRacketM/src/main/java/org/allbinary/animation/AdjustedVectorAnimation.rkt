@@ -31,6 +31,8 @@
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
 (define (AdjustedVectorAnimation.jclassValue) AdjustedVectorAnimation%)
 
+(JR.registerClass! AdjustedVectorAnimation% VectorAnimation% #f)
+
 (define (AdjustedVectorAnimation.jinit_5 this _currentPoints _basicColor _dx _dy _animationBehavior)
   (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
     
@@ -41,6 +43,7 @@
         (set-field! f_dx this _dx)
         (set-field! f_dy this _dy))))
 (define (AdjustedVectorAnimation.jnew_5 _currentPoints _basicColor _dx _dy _animationBehavior)
+  (JR.clinitChain VectorAnimation%)
   (define this (new AdjustedVectorAnimation% [jclass "AdjustedVectorAnimation"]))
   (AdjustedVectorAnimation.jinit_5 this _currentPoints _basicColor _dx _dy _animationBehavior)
   this)

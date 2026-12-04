@@ -29,12 +29,15 @@
       (let/ec jreturn (void))))))
 (define (NullIndexedAnimationInner.jclassValue) NullIndexedAnimationInner%)
 
+(JR.registerClass! NullIndexedAnimationInner% NullIndexedAnimation% #f)
+
 (define (NullIndexedAnimationInner.jinit_0 this)
   (NullIndexedAnimation.jinit_1 this (IndexedAnimationBehavior.jnew_2 1 250))
     (let ()
       (let/ec jreturn
         (void))))
 (define (NullIndexedAnimationInner.jnew_0)
+  (JR.clinitChain NullIndexedAnimation%)
   (define this (new NullIndexedAnimationInner% [jclass "NullIndexedAnimationInner"]))
   (NullIndexedAnimationInner.jinit_0 this)
   this)

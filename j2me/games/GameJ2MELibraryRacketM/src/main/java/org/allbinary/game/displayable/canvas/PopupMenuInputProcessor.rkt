@@ -105,6 +105,8 @@
                     (send _gameCanvas jm_toggleMenu_0))))))))))))
 (define (PopupMenuInputProcessor.jclassValue) PopupMenuInputProcessor%)
 
+(JR.registerClass! PopupMenuInputProcessor% BasicMenuInputProcessor% #f)
+
 (define (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
   (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
     (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
@@ -116,6 +118,7 @@
         (void)
         (set-field! f_rectangle this _rectangle))))
 (define (PopupMenuInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _rectangle)
+  (JR.clinitChain BasicMenuInputProcessor%)
   (define this (new PopupMenuInputProcessor% [jclass "PopupMenuInputProcessor"]))
   (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
   this)

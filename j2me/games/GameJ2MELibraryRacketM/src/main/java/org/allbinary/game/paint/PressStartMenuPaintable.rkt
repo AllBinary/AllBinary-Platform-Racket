@@ -75,6 +75,8 @@
         (jreturn (get-field f_flash this)))))))
 (define (PressStartMenuPaintable.jclassValue) PressStartMenuPaintable%)
 
+(JR.registerClass! PressStartMenuPaintable% Paintable% #f)
+
 (define (PressStartMenuPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
@@ -99,6 +101,7 @@
             (begin
             (set-field! f_startString this (get-field f_MENU_START this))))))))
 (define (PressStartMenuPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new PressStartMenuPaintable% [jclass "PressStartMenuPaintable"]))
   (PressStartMenuPaintable.jinit_0 this)
   this)

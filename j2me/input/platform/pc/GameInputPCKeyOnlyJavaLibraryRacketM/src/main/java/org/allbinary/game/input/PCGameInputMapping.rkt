@@ -49,12 +49,15 @@
         (jreturn #f))))))
 (define (PCGameInputMapping.jclassValue) PCGameInputMapping%)
 
+(JR.registerClass! PCGameInputMapping% PersistentInputMapping% #f)
+
 (define (PCGameInputMapping.jinit_0 this)
   (PersistentInputMapping.jinit_1 this (get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))
 (define (PCGameInputMapping.jnew_0)
+  (JR.clinitChain PersistentInputMapping%)
   (define this (new PCGameInputMapping% [jclass "PCGameInputMapping"]))
   (PCGameInputMapping.jinit_0 this)
   this)

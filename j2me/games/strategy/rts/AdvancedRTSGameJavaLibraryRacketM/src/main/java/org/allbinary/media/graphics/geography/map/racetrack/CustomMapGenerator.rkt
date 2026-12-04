@@ -69,6 +69,8 @@
         (jreturn (get-field f_customMapArray this)))))))
 (define (CustomMapGenerator.jclassValue) CustomMapGenerator%)
 
+(JR.registerClass! CustomMapGenerator% CustomMapGeneratorBase% #f)
+
 (define (CustomMapGenerator.jinit_1 this _raceTrackGeographicMap)
   (CustomMapGeneratorBase.jinit_0 this)
     
@@ -86,6 +88,7 @@
             (begin
             (raise (JR.newException "Exception" "Array Incorrect")))))))
 (define (CustomMapGenerator.jnew_1 _raceTrackGeographicMap)
+  (JR.clinitChain CustomMapGeneratorBase%)
   (define this (new CustomMapGenerator% [jclass "CustomMapGenerator"]))
   (CustomMapGenerator.jinit_1 this _raceTrackGeographicMap)
   this)

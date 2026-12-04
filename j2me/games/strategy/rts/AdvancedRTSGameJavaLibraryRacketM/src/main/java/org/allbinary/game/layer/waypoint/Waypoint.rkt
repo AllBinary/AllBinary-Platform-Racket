@@ -173,6 +173,8 @@
                     (jbreak (void))))) (jloop)))))))))))
 (define (Waypoint.jclassValue) Waypoint%)
 
+(JR.registerClass! Waypoint% WaypointBase% #f)
+
 (define (Waypoint.jinit_2 this _ownerLayer _sound)
   (WaypointBase.jinit_1 this _sound)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -185,6 +187,7 @@
         (void)
         (set-field! f_ownerLayer this _ownerLayer))))
 (define (Waypoint.jnew_2 _ownerLayer _sound)
+  (JR.clinitChain WaypointBase%)
   (define this (new Waypoint% [jclass "Waypoint"]))
   (Waypoint.jinit_2 this _ownerLayer _sound)
   this)

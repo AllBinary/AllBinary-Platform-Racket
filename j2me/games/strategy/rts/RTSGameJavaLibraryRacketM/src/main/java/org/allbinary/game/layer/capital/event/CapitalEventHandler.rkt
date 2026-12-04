@@ -29,10 +29,14 @@
         (send _capitalEventListenerInterface jm_onCapitalChangeEvent_1 _eventObject))))))
 (define (CapitalEventHandler.jclassValue) CapitalEventHandler%)
 
+(JR.registerClass! CapitalEventHandler% BasicEventHandler% #f)
+
 (define (CapitalEventHandler.jinit_0 this)
+  (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (CapitalEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new CapitalEventHandler% [jclass "CapitalEventHandler"]))
   (CapitalEventHandler.jinit_0 this)
   this)

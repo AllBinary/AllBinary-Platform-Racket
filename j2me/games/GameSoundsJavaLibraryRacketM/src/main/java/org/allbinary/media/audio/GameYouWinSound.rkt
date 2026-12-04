@@ -26,11 +26,15 @@
     (super-new)))
 (define (GameYouWinSound.jclassValue) GameYouWinSound%)
 
+(JR.registerClass! GameYouWinSound% CompositeSound% #f)
+
 (define GameYouWinSound.jcell_soundInterface 'jnone)
 (define (GameYouWinSound.jstatic_soundInterface)
+  (JR.clinitChain CompositeSound%)
   (when (eq? GameYouWinSound.jcell_soundInterface 'jnone) (set! GameYouWinSound.jcell_soundInterface (GameYouWinSound.jnew_0)))
   GameYouWinSound.jcell_soundInterface)
-(define (GameYouWinSound.jsetstatic_soundInterface value) (set! GameYouWinSound.jcell_soundInterface value))
+(define (GameYouWinSound.jsetstatic_soundInterface value)
+  (JR.clinitChain CompositeSound%) (set! GameYouWinSound.jcell_soundInterface value))
 
 (define (GameYouWinSound.jinit_0 this)
   (CompositeSound.jinit_1 this "resource:/wav/youwin.wav")
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (GameYouWinSound.jnew_0)
+  (JR.clinitChain CompositeSound%)
   (define this (new GameYouWinSound% [jclass "GameYouWinSound"]))
   (GameYouWinSound.jinit_0 this)
   this)
 
 (define (GameYouWinSound.jm_getInstance_0)
+  (JR.clinitChain CompositeSound%)
     (let ()
       (let/ec jreturn
         (jreturn (GameYouWinSound.jstatic_soundInterface)))))

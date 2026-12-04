@@ -26,12 +26,15 @@
     (super-new)))
 (define (PlatformShaderComposite.jclassValue) PlatformShaderComposite%)
 
+(JR.registerClass! PlatformShaderComposite% ShaderComposite% #f)
+
 (define (PlatformShaderComposite.jinit_7 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
   (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor (NullOpenGLProcessorFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (PlatformShaderComposite.jnew_7 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
+  (JR.clinitChain ShaderComposite%)
   (define this (new PlatformShaderComposite% [jclass "PlatformShaderComposite"]))
   (PlatformShaderComposite.jinit_7 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor)
   this)

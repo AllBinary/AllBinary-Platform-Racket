@@ -25,12 +25,15 @@
     (super-new)))
 (define (GameFeature.jclassValue) GameFeature%)
 
+(JR.registerClass! GameFeature% Feature% #f)
+
 (define (GameFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (GameFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new GameFeature% [jclass "GameFeature"]))
   (GameFeature.jinit_1 this _name)
   this)

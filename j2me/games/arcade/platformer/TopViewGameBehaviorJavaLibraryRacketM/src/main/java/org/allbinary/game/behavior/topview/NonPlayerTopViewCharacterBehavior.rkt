@@ -58,12 +58,15 @@
         (send _layer jm_moveDXY_2 _x _y))))))
 (define (NonPlayerTopViewCharacterBehavior.jclassValue) NonPlayerTopViewCharacterBehavior%)
 
+(JR.registerClass! NonPlayerTopViewCharacterBehavior% TopViewCharacterBehavior% #f)
+
 (define (NonPlayerTopViewCharacterBehavior.jinit_0 this)
   (TopViewCharacterBehavior.jinit_0 this)
     (set-field! f_geographicMapBehavior this (MultiGeographicMapBehavior.jnew_0))
     (set-field! f_CLIFF this (BasicTerrainInfo.jnew_1 (get-field f_DOWN (AngleFactory.jm_getInstance_0))))
   (void))
 (define (NonPlayerTopViewCharacterBehavior.jnew_0)
+  (JR.clinitChain TopViewCharacterBehavior%)
   (define this (new NonPlayerTopViewCharacterBehavior% [jclass "NonPlayerTopViewCharacterBehavior"]))
   (NonPlayerTopViewCharacterBehavior.jinit_0 this)
   this)

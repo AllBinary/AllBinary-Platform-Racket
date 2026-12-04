@@ -41,11 +41,15 @@
         (jreturn #t))))))
 (define (NoTimeDelayHelper.jclassValue) NoTimeDelayHelper%)
 
+(JR.registerClass! NoTimeDelayHelper% TimeDelayHelper% #f)
+
 (define NoTimeDelayHelper.jcell_SINGLETON 'jnone)
 (define (NoTimeDelayHelper.jstatic_SINGLETON)
+  (JR.clinitChain TimeDelayHelper%)
   (when (eq? NoTimeDelayHelper.jcell_SINGLETON 'jnone) (set! NoTimeDelayHelper.jcell_SINGLETON (NoTimeDelayHelper.jnew_0)))
   NoTimeDelayHelper.jcell_SINGLETON)
-(define (NoTimeDelayHelper.jsetstatic_SINGLETON value) (set! NoTimeDelayHelper.jcell_SINGLETON value))
+(define (NoTimeDelayHelper.jsetstatic_SINGLETON value)
+  (JR.clinitChain TimeDelayHelper%) (set! NoTimeDelayHelper.jcell_SINGLETON value))
 
 (define (NoTimeDelayHelper.jinit_0 this)
   (TimeDelayHelper.jinit_1 this 0)
@@ -53,6 +57,7 @@
       (let/ec jreturn
         (void))))
 (define (NoTimeDelayHelper.jnew_0)
+  (JR.clinitChain TimeDelayHelper%)
   (define this (new NoTimeDelayHelper% [jclass "NoTimeDelayHelper"]))
   (NoTimeDelayHelper.jinit_0 this)
   this)

@@ -43,11 +43,15 @@
         (jreturn (get-field f_animationInterface this)))))))
 (define (IconLayer.jclassValue) IconLayer%)
 
+(JR.registerClass! IconLayer% AllBinaryLayer% #f)
+
 (define IconLayer.jcell_NULL_ICON_LAYER 'jnone)
 (define (IconLayer.jstatic_NULL_ICON_LAYER)
+  (JR.clinitChain AllBinaryLayer%)
   (when (eq? IconLayer.jcell_NULL_ICON_LAYER 'jnone) (set! IconLayer.jcell_NULL_ICON_LAYER (IconLayer.jnew_3 (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) 0 0)))
   IconLayer.jcell_NULL_ICON_LAYER)
-(define (IconLayer.jsetstatic_NULL_ICON_LAYER value) (set! IconLayer.jcell_NULL_ICON_LAYER value))
+(define (IconLayer.jsetstatic_NULL_ICON_LAYER value)
+  (JR.clinitChain AllBinaryLayer%) (set! IconLayer.jcell_NULL_ICON_LAYER value))
 
 (define (IconLayer.jinit_3 this _animationInterface _width _height)
   (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) _width _height) (ViewPosition.jm_getInstanceD_0))
@@ -57,6 +61,7 @@
         (void)
         (set-field! f_animationInterface this _animationInterface))))
 (define (IconLayer.jnew_3 _animationInterface _width _height)
+  (JR.clinitChain AllBinaryLayer%)
   (define this (new IconLayer% [jclass "IconLayer"]))
   (IconLayer.jinit_3 this _animationInterface _width _height)
   this)

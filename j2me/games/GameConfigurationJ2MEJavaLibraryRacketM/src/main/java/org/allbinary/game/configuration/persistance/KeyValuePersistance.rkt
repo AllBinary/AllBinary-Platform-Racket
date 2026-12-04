@@ -127,6 +127,8 @@
         (jreturn _hashtable))))))
 (define (KeyValuePersistance.jclassValue) KeyValuePersistance%)
 
+(JR.registerClass! KeyValuePersistance% BasicPersitance% #f)
+
 (define (KeyValuePersistance.jinit_1 this _recordId)
   (BasicPersitance.jinit_1 this _recordId)
     (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
@@ -134,6 +136,7 @@
       (let/ec jreturn
         (void))))
 (define (KeyValuePersistance.jnew_1 _recordId)
+  (JR.clinitChain BasicPersitance%)
   (define this (new KeyValuePersistance% [jclass "KeyValuePersistance"]))
   (KeyValuePersistance.jinit_1 this _recordId)
   this)

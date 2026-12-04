@@ -31,22 +31,28 @@
         (jreturn (get-field f_instance this)))))))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jclassValue) CollidableAlwaysPickupNeverCollideBehaviorFactory%)
 
+(JR.registerClass! CollidableAlwaysPickupNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
+
 (define CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC 'jnone)
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jstatic_instanceC)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
   (when (eq? CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC 'jnone) (set! CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC (CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew_0)))
   CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC)
-(define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jsetstatic_instanceC value) (set! CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC value))
+(define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jsetstatic_instanceC value)
+  (JR.clinitChain CollidableBaseBehaviorFactory%) (set! CollidableAlwaysPickupNeverCollideBehaviorFactory.jcell_instanceC value))
 
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
     (set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
   (void))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew_0)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
   (define this (new CollidableAlwaysPickupNeverCollideBehaviorFactory% [jclass "CollidableAlwaysPickupNeverCollideBehaviorFactory"]))
   (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
   this)
 
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jm_getInstance_0)
+  (JR.clinitChain CollidableBaseBehaviorFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (CollidableAlwaysPickupNeverCollideBehaviorFactory.jstatic_instanceC)))))

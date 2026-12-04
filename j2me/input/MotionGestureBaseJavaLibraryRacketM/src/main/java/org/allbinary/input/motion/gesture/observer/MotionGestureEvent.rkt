@@ -77,17 +77,23 @@
         (jreturn (get-field f_id this)))))))
 (define (MotionGestureEvent.jclassValue) MotionGestureEvent%)
 
+(JR.registerClass! MotionGestureEvent% AllBinaryEventObject% #f)
+
 (define MotionGestureEvent.jcell_PREVIOUS 'jnone)
 (define (MotionGestureEvent.jstatic_PREVIOUS)
+  (JR.clinitChain AllBinaryEventObject%)
   (when (eq? MotionGestureEvent.jcell_PREVIOUS 'jnone) (set! MotionGestureEvent.jcell_PREVIOUS " Previous: "))
   MotionGestureEvent.jcell_PREVIOUS)
-(define (MotionGestureEvent.jsetstatic_PREVIOUS value) (set! MotionGestureEvent.jcell_PREVIOUS value))
+(define (MotionGestureEvent.jsetstatic_PREVIOUS value)
+  (JR.clinitChain AllBinaryEventObject%) (set! MotionGestureEvent.jcell_PREVIOUS value))
 
 (define MotionGestureEvent.jcell_HASHCODE 'jnone)
 (define (MotionGestureEvent.jstatic_HASHCODE)
+  (JR.clinitChain AllBinaryEventObject%)
   (when (eq? MotionGestureEvent.jcell_HASHCODE 'jnone) (set! MotionGestureEvent.jcell_HASHCODE " hashcode: "))
   MotionGestureEvent.jcell_HASHCODE)
-(define (MotionGestureEvent.jsetstatic_HASHCODE value) (set! MotionGestureEvent.jcell_HASHCODE value))
+(define (MotionGestureEvent.jsetstatic_HASHCODE value)
+  (JR.clinitChain AllBinaryEventObject%) (set! MotionGestureEvent.jcell_HASHCODE value))
 
 (define (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
   (AllBinaryEventObject.jinit_1 this _source)
@@ -102,6 +108,7 @@
         (set-field! f_id this _id)
         (send this jm_setMotionGesture_1 _motionGesture))))
 (define (MotionGestureEvent.jnew_3 _source _id _motionGesture)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new MotionGestureEvent% [jclass "MotionGestureEvent"]))
   (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
   this)

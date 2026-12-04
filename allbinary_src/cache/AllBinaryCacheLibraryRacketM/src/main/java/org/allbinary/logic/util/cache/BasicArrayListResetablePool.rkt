@@ -37,12 +37,15 @@
             (jreturn (JR.className (get-field f_cacheableInterfaceFactoryInterface this))))))))))
 (define (BasicArrayListResetablePool.jclassValue) BasicArrayListResetablePool%)
 
+(JR.registerClass! BasicArrayListResetablePool% AbstractArrayListPool% #f)
+
 (define (BasicArrayListResetablePool.jinit_1 this _cacheableInterfaceFactoryInterface)
   (AbstractArrayListPool.jinit_1 this _cacheableInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
         (void))))
 (define (BasicArrayListResetablePool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (JR.clinitChain AbstractArrayListPool%)
   (define this (new BasicArrayListResetablePool% [jclass "BasicArrayListResetablePool"]))
   (BasicArrayListResetablePool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)

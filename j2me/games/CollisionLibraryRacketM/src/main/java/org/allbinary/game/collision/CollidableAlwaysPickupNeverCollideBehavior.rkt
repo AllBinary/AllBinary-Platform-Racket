@@ -30,12 +30,15 @@
         (jreturn (get-field f_PICKUP (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableAlwaysPickupNeverCollideBehavior.jclassValue) CollidableAlwaysPickupNeverCollideBehavior%)
 
+(JR.registerClass! CollidableAlwaysPickupNeverCollideBehavior% CollidableNeverCollideBehavior% #f)
+
 (define (CollidableAlwaysPickupNeverCollideBehavior.jinit_0 this)
   (CollidableNeverCollideBehavior.jinit_1 this #t)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableAlwaysPickupNeverCollideBehavior.jnew_0)
+  (JR.clinitChain CollidableNeverCollideBehavior%)
   (define this (new CollidableAlwaysPickupNeverCollideBehavior% [jclass "CollidableAlwaysPickupNeverCollideBehavior"]))
   (CollidableAlwaysPickupNeverCollideBehavior.jinit_0 this)
   this)

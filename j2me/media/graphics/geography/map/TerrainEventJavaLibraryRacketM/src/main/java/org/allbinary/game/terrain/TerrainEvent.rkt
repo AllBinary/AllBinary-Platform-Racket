@@ -48,6 +48,8 @@
         (set-field! f_basicTerrainInfo this _basicTerrainInfo))))))
 (define (TerrainEvent.jclassValue) TerrainEvent%)
 
+(JR.registerClass! TerrainEvent% AllBinaryEventObject% #f)
+
 (define (TerrainEvent.jinit_1 this _basicTerrainInfo)
   (AllBinaryEventObject.jinit_1 this _basicTerrainInfo)
     (set-field! f_basicTerrainInfo this (BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO))
@@ -56,6 +58,7 @@
         (void)
         (send this jm_setBasicTerrainInfo_1 (get-field f_basicTerrainInfo this)))))
 (define (TerrainEvent.jnew_1 _basicTerrainInfo)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new TerrainEvent% [jclass "TerrainEvent"]))
   (TerrainEvent.jinit_1 this _basicTerrainInfo)
   this)

@@ -47,11 +47,15 @@
         (send _graphics jm_drawImage_4 (get-field f_previousImage this) 0 0 (get-field f_anchor this)))))))
 (define (BufferedGameCanvasPaintHelper.jclassValue) BufferedGameCanvasPaintHelper%)
 
+(JR.registerClass! BufferedGameCanvasPaintHelper% ProcessPaintable% #f)
+
 (define BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 'jnone)
 (define (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)
+  (JR.clinitChain ProcessPaintable%)
   (when (eq? BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 'jnone) (set! BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES 4))
   BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES)
-(define (BufferedGameCanvasPaintHelper.jsetstatic_MAX_IMAGES value) (set! BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES value))
+(define (BufferedGameCanvasPaintHelper.jsetstatic_MAX_IMAGES value)
+  (JR.clinitChain ProcessPaintable%) (set! BufferedGameCanvasPaintHelper.jcell_MAX_IMAGES value))
 
 (define (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
   (ProcessPaintable.jinit_0 this)
@@ -65,6 +69,7 @@
       (let/ec jreturn
         (raise (JR.newException "Exception" "No Longer Used")))))
 (define (BufferedGameCanvasPaintHelper.jnew_1 _gameCanvas)
+  (JR.clinitChain ProcessPaintable%)
   (define this (new BufferedGameCanvasPaintHelper% [jclass "BufferedGameCanvasPaintHelper"]))
   (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
   this)

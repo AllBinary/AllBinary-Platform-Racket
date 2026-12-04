@@ -29,21 +29,27 @@
         (jreturn (ItemPaintableFactory.jstatic_instance)))))))
 (define (ItemPaintableFactory.jclassValue) ItemPaintableFactory%)
 
+(JR.registerClass! ItemPaintableFactory% ItemPaintable% #f)
+
 (define ItemPaintableFactory.jcell_instance 'jnone)
 (define (ItemPaintableFactory.jstatic_instance)
+  (JR.clinitChain ItemPaintable%)
   (when (eq? ItemPaintableFactory.jcell_instance 'jnone) (set! ItemPaintableFactory.jcell_instance (ItemPaintableFactory.jnew_0)))
   ItemPaintableFactory.jcell_instance)
-(define (ItemPaintableFactory.jsetstatic_instance value) (set! ItemPaintableFactory.jcell_instance value))
+(define (ItemPaintableFactory.jsetstatic_instance value)
+  (JR.clinitChain ItemPaintable%) (set! ItemPaintableFactory.jcell_instance value))
 
 (define (ItemPaintableFactory.jinit_0 this)
   (ItemPaintable.jinit_0 this)
   (void))
 (define (ItemPaintableFactory.jnew_0)
+  (JR.clinitChain ItemPaintable%)
   (define this (new ItemPaintableFactory% [jclass "ItemPaintableFactory"]))
   (ItemPaintableFactory.jinit_0 this)
   this)
 
 (define (ItemPaintableFactory.jm_getInstance_0)
+  (JR.clinitChain ItemPaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (ItemPaintableFactory.jstatic_instance)))))

@@ -44,14 +44,17 @@
         (jreturn (get-field f_cachedGeographicMapCellTypes this)))))))
 (define (FakeLayerManager.jclassValue) FakeLayerManager%)
 
+(JR.registerClass! FakeLayerManager% AllBinaryGameLayerManager% #f)
+
 (define (FakeLayerManager.jinit_1 this _gameInfo)
-  (JR.superInit this 'jsuper_3 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _gameInfo)
+  (AllBinaryGameLayerManager.jinit_3 this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _gameInfo)
     (set-field! f_geographicMapInterfaceArray this (BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY))
     (set-field! f_cachedGeographicMapCellTypes this (GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY))
     (let ()
       (let/ec jreturn
         (void))))
 (define (FakeLayerManager.jnew_1 _gameInfo)
+  (JR.clinitChain AllBinaryGameLayerManager%)
   (define this (new FakeLayerManager% [jclass "FakeLayerManager"]))
   (FakeLayerManager.jinit_1 this _gameInfo)
   this)

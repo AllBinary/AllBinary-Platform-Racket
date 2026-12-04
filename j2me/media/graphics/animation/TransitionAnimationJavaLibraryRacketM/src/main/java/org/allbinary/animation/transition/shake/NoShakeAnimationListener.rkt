@@ -25,16 +25,21 @@
     (super-new)))
 (define (NoShakeAnimationListener.jclassValue) NoShakeAnimationListener%)
 
+(JR.registerClass! NoShakeAnimationListener% ShakeAnimationListener% #f)
+
 (define NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER 'jnone)
 (define (NoShakeAnimationListener.jstatic_NO_SHAKE_ANIMATION_LISTENER)
+  (JR.clinitChain ShakeAnimationListener%)
   (when (eq? NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER 'jnone) (set! NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER (NoShakeAnimationListener.jnew_0)))
   NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER)
-(define (NoShakeAnimationListener.jsetstatic_NO_SHAKE_ANIMATION_LISTENER value) (set! NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER value))
+(define (NoShakeAnimationListener.jsetstatic_NO_SHAKE_ANIMATION_LISTENER value)
+  (JR.clinitChain ShakeAnimationListener%) (set! NoShakeAnimationListener.jcell_NO_SHAKE_ANIMATION_LISTENER value))
 
 (define (NoShakeAnimationListener.jinit_0 this)
   (ShakeAnimationListener.jinit_0 this)
   (void))
 (define (NoShakeAnimationListener.jnew_0)
+  (JR.clinitChain ShakeAnimationListener%)
   (define this (new NoShakeAnimationListener% [jclass "NoShakeAnimationListener"]))
   (NoShakeAnimationListener.jinit_0 this)
   this)

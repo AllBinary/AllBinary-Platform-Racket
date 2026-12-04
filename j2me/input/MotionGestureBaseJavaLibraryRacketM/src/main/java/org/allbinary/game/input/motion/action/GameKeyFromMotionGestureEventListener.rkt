@@ -55,12 +55,15 @@
                     (send (DownGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))))))
 (define (GameKeyFromMotionGestureEventListener.jclassValue) GameKeyFromMotionGestureEventListener%)
 
+(JR.registerClass! GameKeyFromMotionGestureEventListener% CompleteMotionGestureInputEventListener% #f)
+
 (define (GameKeyFromMotionGestureEventListener.jinit_0 this)
   (CompleteMotionGestureInputEventListener.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_previousGameKeyEvent this (GameKeyEvent.jstatic_NONE))
   (void))
 (define (GameKeyFromMotionGestureEventListener.jnew_0)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%)
   (define this (new GameKeyFromMotionGestureEventListener% [jclass "GameKeyFromMotionGestureEventListener"]))
   (GameKeyFromMotionGestureEventListener.jinit_0 this)
   this)

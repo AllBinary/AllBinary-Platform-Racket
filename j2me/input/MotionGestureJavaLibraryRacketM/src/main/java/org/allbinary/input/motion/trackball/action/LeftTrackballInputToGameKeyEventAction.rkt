@@ -28,11 +28,15 @@
     (super-new)))
 (define (LeftTrackballInputToGameKeyEventAction.jclassValue) LeftTrackballInputToGameKeyEventAction%)
 
+(JR.registerClass! LeftTrackballInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define LeftTrackballInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (LeftTrackballInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? LeftTrackballInputToGameKeyEventAction.jcell_instance 'jnone) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   LeftTrackballInputToGameKeyEventAction.jcell_instance)
-(define (LeftTrackballInputToGameKeyEventAction.jsetstatic_instance value) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance value))
+(define (LeftTrackballInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance value))
 
 (define (LeftTrackballInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (TrackballMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (LeftTrackballInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new LeftTrackballInputToGameKeyEventAction% [jclass "LeftTrackballInputToGameKeyEventAction"]))
   (LeftTrackballInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (LeftTrackballInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (LeftTrackballInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

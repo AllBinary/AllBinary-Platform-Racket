@@ -47,11 +47,15 @@
         (jreturn (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z (JR.i32 (JR.toIntegral _angle)) 0 (get-field f_weaponProperties this) _scoreableInterface)))))))
 (define (MineCountedPickedUpLayerInterfaceFactory.jclassValue) MineCountedPickedUpLayerInterfaceFactory%)
 
+(JR.registerClass! MineCountedPickedUpLayerInterfaceFactory% CountedPickedUpLayerInterfaceFactory% #f)
+
 (define MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone)
 (define (MineCountedPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)
+  (JR.clinitChain CountedPickedUpLayerInterfaceFactory%)
   (when (eq? MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface 'jnone) (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)))
   MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface)
-(define (MineCountedPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value) (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
+(define (MineCountedPickedUpLayerInterfaceFactory.jsetstatic_pickedUpLayerInterfaceFactoryInterface value)
+  (JR.clinitChain CountedPickedUpLayerInterfaceFactory%) (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
   (CountedPickedUpLayerInterfaceFactory.jinit_3 this (get-field f_MINE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_ICON_RESOURCE (MineWeaponResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_RESOURCE (MineWeaponResources.jm_getInstance_0)))))
@@ -62,16 +66,19 @@
       (let/ec jreturn
         (void))))
 (define (MineCountedPickedUpLayerInterfaceFactory.jnew_0)
+  (JR.clinitChain CountedPickedUpLayerInterfaceFactory%)
   (define this (new MineCountedPickedUpLayerInterfaceFactory% [jclass "MineCountedPickedUpLayerInterfaceFactory"]))
   (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
   this)
 
 (define (MineCountedPickedUpLayerInterfaceFactory.jm_init_0)
+  (JR.clinitChain CountedPickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface (MineCountedPickedUpLayerInterfaceFactory.jnew_0)))))
 
 (define (MineCountedPickedUpLayerInterfaceFactory.jm_getInstance_0)
+  (JR.clinitChain CountedPickedUpLayerInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (MineCountedPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface)))))

@@ -31,7 +31,7 @@
     (field [f_text JR.null])
     (field [f_myFontProcessor JR.null])
     (field [f_fontHeight 0])
-    (define/override (jm_updateMeasurement_1 _graphics)
+    (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
         (set! _font (send _graphics jm_getFont_0))
@@ -46,7 +46,10 @@
         (send _graphics jm_drawString_4 (get-field f_text this) _x (JR.i32 (+ _y _adjustedCostY)) 0))))))
 (define (RTSLayerTextAnimation.jclassValue) RTSLayerTextAnimation%)
 
+(JR.registerClass! RTSLayerTextAnimation% Animation% #f)
+
 (define (RTSLayerTextAnimation.jinit_2 this _text _image)
+  (Animation.jinit_0 this)
     
     
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
@@ -56,6 +59,7 @@
         (set-field! f_text this _text)
         (set-field! f_image this _image))))
 (define (RTSLayerTextAnimation.jnew_2 _text _image)
+  (JR.clinitChain Animation%)
   (define this (new RTSLayerTextAnimation% [jclass "RTSLayerTextAnimation"]))
   (RTSLayerTextAnimation.jinit_2 this _text _image)
   this)

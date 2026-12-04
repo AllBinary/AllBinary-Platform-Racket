@@ -144,17 +144,21 @@
             (jreturn #f))))))))
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
 
+(JR.registerClass! TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% BaseResourceAnimationInterfaceFactoryInterfaceFactory% #f)
+
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
   (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0) (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew_1 _name)
+  (JR.clinitChain BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
   (define this (new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory"]))
   (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this _name)
   this)
 
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jm_createFactory_0)
+  (JR.clinitChain BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew_1 "TouchButton Animations")))))

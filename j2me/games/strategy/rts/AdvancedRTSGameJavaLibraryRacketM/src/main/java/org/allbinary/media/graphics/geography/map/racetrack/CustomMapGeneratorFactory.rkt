@@ -30,10 +30,13 @@
         (jreturn (CustomMapGenerator.jnew_1 _raceTrackGeographicMap)))))))
 (define (CustomMapGeneratorFactory.jclassValue) CustomMapGeneratorFactory%)
 
+(JR.registerClass! CustomMapGeneratorFactory% CustomMapGeneratorBaseFactory% #f)
+
 (define (CustomMapGeneratorFactory.jinit_0 this)
   (CustomMapGeneratorBaseFactory.jinit_0 this)
   (void))
 (define (CustomMapGeneratorFactory.jnew_0)
+  (JR.clinitChain CustomMapGeneratorBaseFactory%)
   (define this (new CustomMapGeneratorFactory% [jclass "CustomMapGeneratorFactory"]))
   (CustomMapGeneratorFactory.jinit_0 this)
   this)

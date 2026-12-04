@@ -52,11 +52,15 @@
         (jreturn (get-field f_cz this)))))))
 (define (CustomGPoint.jclassValue) CustomGPoint%)
 
+(JR.registerClass! CustomGPoint% GPoint% #f)
+
 (define CustomGPoint.jcell_NULL_CUSTOM_POINT 'jnone)
 (define (CustomGPoint.jstatic_NULL_CUSTOM_POINT)
+  (JR.clinitChain GPoint%)
   (when (eq? CustomGPoint.jcell_NULL_CUSTOM_POINT 'jnone) (set! CustomGPoint.jcell_NULL_CUSTOM_POINT (CustomGPoint.jnew_3 0 0 0)))
   CustomGPoint.jcell_NULL_CUSTOM_POINT)
-(define (CustomGPoint.jsetstatic_NULL_CUSTOM_POINT value) (set! CustomGPoint.jcell_NULL_CUSTOM_POINT value))
+(define (CustomGPoint.jsetstatic_NULL_CUSTOM_POINT value)
+  (JR.clinitChain GPoint%) (set! CustomGPoint.jcell_NULL_CUSTOM_POINT value))
 
 (define (CustomGPoint.jinit_3 this _x _y _z)
   (GPoint.jinit_3 this _x _y _z)
@@ -67,16 +71,19 @@
       (let/ec jreturn
         (void))))
 (define (CustomGPoint.jnew_3 _x _y _z)
+  (JR.clinitChain GPoint%)
   (define this (new CustomGPoint% [jclass "CustomGPoint"]))
   (CustomGPoint.jinit_3 this _x _y _z)
   this)
 
 (define (CustomGPoint.jm_getInstance_1 _point)
+  (JR.clinitChain GPoint%)
     (let ()
       (let/ec jreturn
         (jreturn (CustomGPoint.jnew_3 (send _point jm_getX_0) (send _point jm_getY_0) (send _point jm_getZ_0))))))
 
 (define (CustomGPoint.jm_getInstance3_2 _x _y)
+  (JR.clinitChain GPoint%)
     (let ()
       (let/ec jreturn
         (jreturn (CustomGPoint.jnew_3 _x _y 3)))))

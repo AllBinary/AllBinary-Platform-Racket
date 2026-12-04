@@ -30,6 +30,8 @@
         (send (get-field f_gameCanvas this) jm_paintGameOver_1 _graphics))))))
 (define (EndGamePaintable.jclassValue) EndGamePaintable%)
 
+(JR.registerClass! EndGamePaintable% Paintable% #f)
+
 (define (EndGamePaintable.jinit_1 this _gameCanvas)
   (Paintable.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (EndGamePaintable.jnew_1 _gameCanvas)
+  (JR.clinitChain Paintable%)
   (define this (new EndGamePaintable% [jclass "EndGamePaintable"]))
   (EndGamePaintable.jinit_1 this _gameCanvas)
   this)

@@ -60,6 +60,8 @@
         (send (get-field f_basicVelocityProperties this) jm_zero_0))))))
 (define (ConstantVelocityNotifyViewChangeMovement.jclassValue) ConstantVelocityNotifyViewChangeMovement%)
 
+(JR.registerClass! ConstantVelocityNotifyViewChangeMovement% Movement% #f)
+
 (define (ConstantVelocityNotifyViewChangeMovement.jinit_0 this)
   (Movement.jinit_0 this)
     
@@ -70,6 +72,7 @@
         (set-field! f_speedBasicDecimal this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
         (set-field! f_basicVelocityProperties this (BasicVelocityProperties.jnew_0)))))
 (define (ConstantVelocityNotifyViewChangeMovement.jnew_0)
+  (JR.clinitChain Movement%)
   (define this (new ConstantVelocityNotifyViewChangeMovement% [jclass "ConstantVelocityNotifyViewChangeMovement"]))
   (ConstantVelocityNotifyViewChangeMovement.jinit_0 this)
   this)

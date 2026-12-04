@@ -34,6 +34,8 @@
         (jreturn (get-field f_command this)))))))
 (define (CommandTextItem.jclassValue) CommandTextItem%)
 
+(JR.registerClass! CommandTextItem% ABTextItem% #f)
+
 (define (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (ABTextItem.jinit_5 this (send _command jm_getLabel_0) _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
@@ -42,6 +44,7 @@
         (void)
         (set-field! f_command this _command))))
 (define (CommandTextItem.jnew_5 _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain ABTextItem%)
   (define this (new CommandTextItem% [jclass "CommandTextItem"]))
   (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
   this)

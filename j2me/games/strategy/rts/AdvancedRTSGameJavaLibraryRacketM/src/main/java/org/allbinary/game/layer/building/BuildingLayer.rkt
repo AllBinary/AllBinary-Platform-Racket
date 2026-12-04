@@ -310,6 +310,8 @@
         (super jm_setFrame_1 _index))))))
 (define (BuildingLayer.jclassValue) BuildingLayer%)
 
+(JR.registerClass! BuildingLayer% AdvancedRTSGameLayer% #f)
+
 (define (BuildingLayer.jinit_17 this _remoteInfo _buildingPropertiesFactory _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   (AdvancedRTSGameLayer.jinit_18 this _remoteInfo (NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER) _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y (TileLayerPositionIntoViewPosition.jnew_0))
     
@@ -340,11 +342,13 @@
         (send this jm_generateMoveOutOfBuildAreaPaths_0)
         (set-field! f_trackingEvent this (send _buildingPropertiesFactory jm_getTrackingEvent_1 this)))))
 (define (BuildingLayer.jnew_17 _remoteInfo _buildingPropertiesFactory _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
+  (JR.clinitChain AdvancedRTSGameLayer%)
   (define this (new BuildingLayer% [jclass "BuildingLayer"]))
   (BuildingLayer.jinit_17 this _remoteInfo _buildingPropertiesFactory _advancedRTSProperties _groupInterface _rootName _name _healthInterface _rtsFormInput _animationInterfaceFactoryInterface _emptyAnimationInterfaceFactoryInterface _baseAnimationInterfaceFactoryInterface _buildAnimationInterfaceFactoryInterface _verticleBuildAnimationInterfaceFactoryInterface _proceduralAnimationInterfaceFactoryInterface _rectangle _x _y)
   this)
 
 (define (BuildingLayer.jm_createSimulated_0)
+  (JR.clinitChain AdvancedRTSGameLayer%)
     (let ([_nullAnimationInterfaceFactoryInterface JR.null][_nullIndexedAnimationInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _nullAnimationInterfaceFactoryInterface (NullAnimationFactory.jm_getFactoryInstance_0))
@@ -352,6 +356,7 @@
         (jreturn (BuildingLayer.jnew_17 (RemoteInfo.jstatic_REMOTE_INFO) (SimulatedBuildingPropertiesFactory.jm_getInstance_0) (AdvancedRTSProperties.jm_createPropertiesSimulated_0) (get-field f_NULL_GROUP_ARRAY (GroupFactory.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Health.jstatic_NULL_HEALTH) (NullRTSFormInputFactory.jm_getInstance_0) _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullAnimationInterfaceFactoryInterface _nullIndexedAnimationInterfaceFactoryInterface (NullIndexedAnimationFactory.jm_getFactoryInstance_0) (RectangleFactory.jstatic_SINGLETON) 0 0)))))
 
 (define (BuildingLayer.jm_getStaticType_0)
+  (JR.clinitChain AdvancedRTSGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 2))))

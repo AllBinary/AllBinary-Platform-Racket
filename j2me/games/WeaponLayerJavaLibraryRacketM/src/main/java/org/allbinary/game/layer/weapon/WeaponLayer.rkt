@@ -219,6 +219,8 @@
         (send (get-field f_initAnimationInterface this) jm_set_1 _gl))))))
 (define (WeaponLayer.jclassValue) WeaponLayer%)
 
+(JR.registerClass! WeaponLayer% MultiPlayerGameLayer% #f)
+
 (define (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
     (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
@@ -242,11 +244,13 @@
         (set-field! f_movement this _movement)
         (set-field! f_multiPlayerType this _multiPlayerType))))
 (define (WeaponLayer.jnew_8 _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
+  (JR.clinitChain MultiPlayerGameLayer%)
   (define this (new WeaponLayer% [jclass "WeaponLayer"]))
   (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   this)
 
 (define (WeaponLayer.jm_getStaticType_0)
+  (JR.clinitChain MultiPlayerGameLayer%)
     (let ()
       (let/ec jreturn
         (jreturn 0))))

@@ -23,6 +23,8 @@
       (let/ec jreturn (void))))))
 (define (OpenGLBitmap.jclassValue) OpenGLBitmap%)
 
+(JR.registerClass! OpenGLBitmap% PlatformBitmapBase% #f)
+
 (define (OpenGLBitmap.jinit_1 this _bitmap)
   (PlatformBitmapBase.jinit_0 this)
     
@@ -30,6 +32,7 @@
       (let/ec jreturn
         (set-field! f_bitmap this _bitmap))))
 (define (OpenGLBitmap.jnew_1 _bitmap)
+  (JR.clinitChain PlatformBitmapBase%)
   (define this (new OpenGLBitmap% [jclass "OpenGLBitmap"]))
   (OpenGLBitmap.jinit_1 this _bitmap)
   this)

@@ -29,12 +29,15 @@
         (JR.className (get-field f_scrollMapPlayerGameInput this)))))))
 (define (ScrollMapDownGameInputProcessor.jclassValue) ScrollMapDownGameInputProcessor%)
 
+(JR.registerClass! ScrollMapDownGameInputProcessor% ScrollMapGameInputProcessor% #f)
+
 (define (ScrollMapDownGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
   (ScrollMapGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (ScrollMapDownGameInputProcessor.jnew_1 _scrollMapPlayerGameInput)
+  (JR.clinitChain ScrollMapGameInputProcessor%)
   (define this (new ScrollMapDownGameInputProcessor% [jclass "ScrollMapDownGameInputProcessor"]))
   (ScrollMapDownGameInputProcessor.jinit_1 this _scrollMapPlayerGameInput)
   this)

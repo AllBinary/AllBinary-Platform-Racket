@@ -41,12 +41,15 @@
             (jreturn #f))))))))
 (define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%)
 
+(JR.registerClass! TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory% TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% #f)
+
 (define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinit_1 this "OpenGL TouchButton Animations")
     (let ()
       (let/ec jreturn
         (void))))
 (define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jnew_0)
+  (JR.clinitChain TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
   (define this (new TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory% [jclass "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory"]))
   (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jinit_0 this)
   this)

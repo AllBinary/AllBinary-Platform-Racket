@@ -121,11 +121,15 @@
         (jreturn #f))))))
 (define (ImageCache.jclassValue) ImageCache%)
 
+(JR.registerClass! ImageCache% ImageCacheBase% #f)
+
 (define ImageCache.jcell_NULL_IMAGE_CACHE 'jnone)
 (define (ImageCache.jstatic_NULL_IMAGE_CACHE)
+  (JR.clinitChain ImageCacheBase%)
   (when (eq? ImageCache.jcell_NULL_IMAGE_CACHE 'jnone) (set! ImageCache.jcell_NULL_IMAGE_CACHE (ImageCache.jnew_0)))
   ImageCache.jcell_NULL_IMAGE_CACHE)
-(define (ImageCache.jsetstatic_NULL_IMAGE_CACHE value) (set! ImageCache.jcell_NULL_IMAGE_CACHE value))
+(define (ImageCache.jsetstatic_NULL_IMAGE_CACHE value)
+  (JR.clinitChain ImageCacheBase%) (set! ImageCache.jcell_NULL_IMAGE_CACHE value))
 
 (define (ImageCache.jinit_0 this)
   (ImageCacheBase.jinit_0 this)
@@ -134,6 +138,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (ImageCache.jnew_0)
+  (JR.clinitChain ImageCacheBase%)
   (define this (new ImageCache% [jclass "ImageCache"]))
   (ImageCache.jinit_0 this)
   this)

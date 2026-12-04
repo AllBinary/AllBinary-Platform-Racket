@@ -210,8 +210,10 @@
             (jreturn #t))))))))
 (define (ScrollMapPlayerGameInput.jclassValue) ScrollMapPlayerGameInput%)
 
+(JR.registerClass! ScrollMapPlayerGameInput% PlayerGameInput% #f)
+
 (define (ScrollMapPlayerGameInput.jinit_3 this _geographicMapInterface _list _playerInputId)
-  (JR.superInit this 'jsuper_3 _list (BasicArrayListD.jnew_0) _playerInputId)
+  (PlayerGameInput.jinit_3 this _list (BasicArrayListD.jnew_0) _playerInputId)
     (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     (set-field! f_border this 150)
     
@@ -228,6 +230,7 @@
         (set-field! f_inputList this _list)
         (send this jm_init_0))))
 (define (ScrollMapPlayerGameInput.jnew_3 _geographicMapInterface _list _playerInputId)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new ScrollMapPlayerGameInput% [jclass "ScrollMapPlayerGameInput"]))
   (ScrollMapPlayerGameInput.jinit_3 this _geographicMapInterface _list _playerInputId)
   this)

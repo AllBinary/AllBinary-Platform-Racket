@@ -70,6 +70,8 @@
         (jreturn (get-field f_text this)))))))
 (define (SimpleTextPaintable.jclassValue) SimpleTextPaintable%)
 
+(JR.registerClass! SimpleTextPaintable% Paintable% #f)
+
 (define (SimpleTextPaintable.jinit_2 this _text _basicColor)
   (Paintable.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -85,6 +87,7 @@
         (set-field! f_text this _text)
         (set-field! f_basicColor this _basicColor))))
 (define (SimpleTextPaintable.jnew_2 _text _basicColor)
+  (JR.clinitChain Paintable%)
   (define this (new SimpleTextPaintable% [jclass "SimpleTextPaintable"]))
   (SimpleTextPaintable.jinit_2 this _text _basicColor)
   this)

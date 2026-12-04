@@ -124,11 +124,15 @@
             (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " nextUnvisitedPathGeographicMapCellPosition: ") jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 _nextUnvisitedPathGeographicMapCellPosition)) jm_toString_0) this "setNextUnvisitedPathGeographicMapCellPosition"))))))))
 (define (WaypointSelectedLogHelper.jclassValue) WaypointSelectedLogHelper%)
 
+(JR.registerClass! WaypointSelectedLogHelper% WaypointLogHelper% #f)
+
 (define WaypointSelectedLogHelper.jcell_instanceC 'jnone)
 (define (WaypointSelectedLogHelper.jstatic_instanceC)
+  (JR.clinitChain WaypointLogHelper%)
   (when (eq? WaypointSelectedLogHelper.jcell_instanceC 'jnone) (set! WaypointSelectedLogHelper.jcell_instanceC (WaypointSelectedLogHelper.jnew_0)))
   WaypointSelectedLogHelper.jcell_instanceC)
-(define (WaypointSelectedLogHelper.jsetstatic_instanceC value) (set! WaypointSelectedLogHelper.jcell_instanceC value))
+(define (WaypointSelectedLogHelper.jsetstatic_instanceC value)
+  (JR.clinitChain WaypointLogHelper%) (set! WaypointSelectedLogHelper.jcell_instanceC value))
 
 (define (WaypointSelectedLogHelper.jinit_0 this)
   (WaypointLogHelper.jinit_0 this)
@@ -137,11 +141,13 @@
     (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
   (void))
 (define (WaypointSelectedLogHelper.jnew_0)
+  (JR.clinitChain WaypointLogHelper%)
   (define this (new WaypointSelectedLogHelper% [jclass "WaypointSelectedLogHelper"]))
   (WaypointSelectedLogHelper.jinit_0 this)
   this)
 
 (define (WaypointSelectedLogHelper.jm_getInstance_0)
+  (JR.clinitChain WaypointLogHelper%)
     (let ()
       (let/ec jreturn
         (jreturn (WaypointSelectedLogHelper.jstatic_instanceC)))))

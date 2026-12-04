@@ -42,6 +42,8 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthBar.jclassValue) HealthBar%)
 
+(JR.registerClass! HealthBar% Paintable% #f)
+
 (define (HealthBar.jinit_4 this _layerInterface _healthInterface _animationInterface _direction)
   (Paintable.jinit_0 this)
     
@@ -55,6 +57,7 @@
         (send (get-field f_healthInterface this) jm_addListener_1 this)
         (send this jm_onHealthChange_0))))
 (define (HealthBar.jnew_4 _layerInterface _healthInterface _animationInterface _direction)
+  (JR.clinitChain Paintable%)
   (define this (new HealthBar% [jclass "HealthBar"]))
   (HealthBar.jinit_4 this _layerInterface _healthInterface _animationInterface _direction)
   this)

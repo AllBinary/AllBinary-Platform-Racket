@@ -105,11 +105,15 @@
         (send _graphics jm_drawRect_4 _x _y _width _height))))))
 (define (BasicPopupMenuPaintable.jclassValue) BasicPopupMenuPaintable%)
 
+(JR.registerClass! BasicPopupMenuPaintable% Paintable% #f)
+
 (define BasicPopupMenuPaintable.jcell_NAME 'jnone)
 (define (BasicPopupMenuPaintable.jstatic_NAME)
+  (JR.clinitChain Paintable%)
   (when (eq? BasicPopupMenuPaintable.jcell_NAME 'jnone) (set! BasicPopupMenuPaintable.jcell_NAME "MENU"))
   BasicPopupMenuPaintable.jcell_NAME)
-(define (BasicPopupMenuPaintable.jsetstatic_NAME value) (set! BasicPopupMenuPaintable.jcell_NAME value))
+(define (BasicPopupMenuPaintable.jsetstatic_NAME value)
+  (JR.clinitChain Paintable%) (set! BasicPopupMenuPaintable.jcell_NAME value))
 
 (define (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
   (Paintable.jinit_0 this)
@@ -135,6 +139,7 @@
             (set-field! f_animationInterface this (RectangleFilledAnimation.jnew_3 (send (get-field f_rectangle this) jm_getWidth_0) (send (get-field f_rectangle this) jm_getHeight_0) (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))))
         (send this jm_init_1 _rectangle))))
 (define (BasicPopupMenuPaintable.jnew_3 _rectangle _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain Paintable%)
   (define this (new BasicPopupMenuPaintable% [jclass "BasicPopupMenuPaintable"]))
   (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
   this)

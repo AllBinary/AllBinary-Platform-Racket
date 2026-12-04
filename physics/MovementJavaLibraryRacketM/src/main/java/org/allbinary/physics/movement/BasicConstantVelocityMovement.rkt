@@ -75,6 +75,8 @@
         (jreturn (get-field f_speedBasicDecimal this)))))))
 (define (BasicConstantVelocityMovement.jclassValue) BasicConstantVelocityMovement%)
 
+(JR.registerClass! BasicConstantVelocityMovement% Movement% #f)
+
 (define (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (Movement.jinit_0 this)
     
@@ -85,6 +87,7 @@
         (send this jm_setSpeedBasicDecimal_1 _basicDecimal)
         (set-field! f_velocityProperties this _velocityProperties))))
 (define (BasicConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (JR.clinitChain Movement%)
   (define this (new BasicConstantVelocityMovement% [jclass "BasicConstantVelocityMovement"]))
   (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)

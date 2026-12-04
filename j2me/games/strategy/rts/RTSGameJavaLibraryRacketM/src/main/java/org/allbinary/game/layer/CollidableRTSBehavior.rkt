@@ -60,12 +60,15 @@
       (let/ec jreturn (void))))))
 (define (CollidableRTSBehavior.jclassValue) CollidableRTSBehavior%)
 
+(JR.registerClass! CollidableRTSBehavior% CollidableDestroyableDamageableBehavior% #f)
+
 (define (CollidableRTSBehavior.jinit_1 this _collidable)
-  (JR.superInit this 'jsuper_1 _collidable)
+  (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CollidableRTSBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableRTSBehavior% [jclass "CollidableRTSBehavior"]))
   (CollidableRTSBehavior.jinit_1 this _collidable)
   this)

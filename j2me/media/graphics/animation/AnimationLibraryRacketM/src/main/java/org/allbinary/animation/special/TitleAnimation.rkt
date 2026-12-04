@@ -135,6 +135,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TitleAnimation.jclassValue) TitleAnimation%)
 
+(JR.registerClass! TitleAnimation% SpecialAnimation% #f)
+
 (define (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   (SpecialAnimation.jinit_1 this _animationBehavior)
     (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
@@ -164,11 +166,13 @@
         (set-field! f_widthP this _width)
         (send this jm_reset_0))))
 (define (TitleAnimation.jnew_7 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
+  (JR.clinitChain SpecialAnimation%)
   (define this (new TitleAnimation% [jclass "TitleAnimation"]))
   (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   this)
 
 (define (TitleAnimation.jm_createAnimation_6 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width)
+  (JR.clinitChain SpecialAnimation%)
     (let ()
       (let/ec jreturn
         (jreturn (TitleAnimation.jnew_7 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width (IndexedAnimationBehavior.jnew_2 1 250))))))

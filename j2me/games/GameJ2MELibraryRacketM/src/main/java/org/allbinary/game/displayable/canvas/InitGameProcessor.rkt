@@ -33,6 +33,8 @@
             (send (get-field f_gameCanvas this) jm_setProcessGameProcessorInit_0))))))))
 (define (InitGameProcessor.jclassValue) InitGameProcessor%)
 
+(JR.registerClass! InitGameProcessor% Processor% #f)
+
 (define (InitGameProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
     
@@ -40,6 +42,7 @@
       (let/ec jreturn
         (set-field! f_gameCanvas this _gameCanvas))))
 (define (InitGameProcessor.jnew_1 _gameCanvas)
+  (JR.clinitChain Processor%)
   (define this (new InitGameProcessor% [jclass "InitGameProcessor"]))
   (InitGameProcessor.jinit_1 this _gameCanvas)
   this)

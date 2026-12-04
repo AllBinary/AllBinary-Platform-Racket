@@ -37,12 +37,15 @@
             (send _boundsVisitorInterface jm_minY_0))))))))
 (define (TopULayerBounds.jclassValue) TopULayerBounds%)
 
+(JR.registerClass! TopULayerBounds% LayerBounds% #f)
+
 (define (TopULayerBounds.jinit_1 this _rectangle)
   (LayerBounds.jinit_1 this _rectangle)
     (let ()
       (let/ec jreturn
         (void))))
 (define (TopULayerBounds.jnew_1 _rectangle)
+  (JR.clinitChain LayerBounds%)
   (define this (new TopULayerBounds% [jclass "TopULayerBounds"]))
   (TopULayerBounds.jinit_1 this _rectangle)
   this)

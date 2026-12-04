@@ -39,12 +39,15 @@
             (jreturn #f))))))))
 (define (TickableLayerProcessor.jclassValue) TickableLayerProcessor%)
 
+(JR.registerClass! TickableLayerProcessor% LayerProcessor% #f)
+
 (define (TickableLayerProcessor.jinit_0 this)
   (LayerProcessor.jinit_1 this (TickableLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (TickableLayerProcessor.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new TickableLayerProcessor% [jclass "TickableLayerProcessor"]))
   (TickableLayerProcessor.jinit_0 this)
   this)

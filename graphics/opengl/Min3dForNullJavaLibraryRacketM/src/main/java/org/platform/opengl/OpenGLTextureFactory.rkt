@@ -19,22 +19,29 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLTextureFactory.jclassValue) OpenGLTextureFactory%)
 
+(JR.registerClass! OpenGLTextureFactory% PlatformTextureBaseFactory% #f)
+
 (define OpenGLTextureFactory.jcell_instance 'jnone)
 (define (OpenGLTextureFactory.jstatic_instance)
+  (JR.clinitChain PlatformTextureBaseFactory%)
   (when (eq? OpenGLTextureFactory.jcell_instance 'jnone) (set! OpenGLTextureFactory.jcell_instance (OpenGLTextureFactory.jnew_0)))
   OpenGLTextureFactory.jcell_instance)
-(define (OpenGLTextureFactory.jsetstatic_instance value) (set! OpenGLTextureFactory.jcell_instance value))
+(define (OpenGLTextureFactory.jsetstatic_instance value)
+  (JR.clinitChain PlatformTextureBaseFactory%) (set! OpenGLTextureFactory.jcell_instance value))
 
 (define (OpenGLTextureFactory.jinit_0 this)
+  (PlatformTextureBaseFactory.jinit_0 this)
     (set-field! f_gluUtils this (OpenGLGLUUtils.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLTextureFactory.jnew_0)
+  (JR.clinitChain PlatformTextureBaseFactory%)
   (define this (new OpenGLTextureFactory% [jclass "OpenGLTextureFactory"]))
   (OpenGLTextureFactory.jinit_0 this)
   this)
 
 (define (OpenGLTextureFactory.jm_getInstance_0)
+  (JR.clinitChain PlatformTextureBaseFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLTextureFactory.jstatic_instance)))))

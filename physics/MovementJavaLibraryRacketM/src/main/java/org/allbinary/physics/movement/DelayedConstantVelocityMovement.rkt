@@ -37,6 +37,8 @@
             (super jm_process_1 _layer))))))))
 (define (DelayedConstantVelocityMovement.jclassValue) DelayedConstantVelocityMovement%)
 
+(JR.registerClass! DelayedConstantVelocityMovement% BasicConstantVelocityMovement% #f)
+
 (define (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
     (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
@@ -44,6 +46,7 @@
       (let/ec jreturn
         (void))))
 (define (DelayedConstantVelocityMovement.jnew_2 _basicDecimal _velocityProperties)
+  (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new DelayedConstantVelocityMovement% [jclass "DelayedConstantVelocityMovement"]))
   (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   this)

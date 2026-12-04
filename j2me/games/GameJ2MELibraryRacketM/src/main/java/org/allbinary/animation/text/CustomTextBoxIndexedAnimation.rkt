@@ -88,6 +88,8 @@
         (jreturn (super jm_getWidth_0)))))))
 (define (CustomTextBoxIndexedAnimation.jclassValue) CustomTextBoxIndexedAnimation%)
 
+(JR.registerClass! CustomTextBoxIndexedAnimation% IndexedAnimation% #f)
+
 (define (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
   (IndexedAnimation.jinit_1 this (AnimationBehavior.jm_getInstance_0))
     
@@ -99,6 +101,7 @@
         (void)
         (set-field! f_customTextBox this _customTextBox))))
 (define (CustomTextBoxIndexedAnimation.jnew_1 _customTextBox)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new CustomTextBoxIndexedAnimation% [jclass "CustomTextBoxIndexedAnimation"]))
   (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
   this)

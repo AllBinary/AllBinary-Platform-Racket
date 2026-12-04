@@ -25,10 +25,14 @@
     (super-new)))
 (define (SelectRTSLayerVisitor.jclassValue) SelectRTSLayerVisitor%)
 
+(JR.registerClass! SelectRTSLayerVisitor% Visitor% #f)
+
 (define (SelectRTSLayerVisitor.jinit_0 this)
+  (Visitor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (SelectRTSLayerVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new SelectRTSLayerVisitor% [jclass "SelectRTSLayerVisitor"]))
   (SelectRTSLayerVisitor.jinit_0 this)
   this)

@@ -25,12 +25,15 @@
     (super-new)))
 (define (GraphicsFeature.jclassValue) GraphicsFeature%)
 
+(JR.registerClass! GraphicsFeature% Feature% #f)
+
 (define (GraphicsFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (GraphicsFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new GraphicsFeature% [jclass "GraphicsFeature"]))
   (GraphicsFeature.jinit_1 this _name)
   this)

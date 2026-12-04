@@ -70,11 +70,15 @@
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _pathFindingLayerInterface jm_getName_0)) jm_append_1 " Building Right") jm_toString_0) this (get-field f_BUILDING_CHASE this)))))))
 (define (RTSLayer2SelectedLogHelper.jclassValue) RTSLayer2SelectedLogHelper%)
 
+(JR.registerClass! RTSLayer2SelectedLogHelper% RTSLayer2LogHelper% #f)
+
 (define RTSLayer2SelectedLogHelper.jcell_instanceC 'jnone)
 (define (RTSLayer2SelectedLogHelper.jstatic_instanceC)
+  (JR.clinitChain RTSLayer2LogHelper%)
   (when (eq? RTSLayer2SelectedLogHelper.jcell_instanceC 'jnone) (set! RTSLayer2SelectedLogHelper.jcell_instanceC (RTSLayer2SelectedLogHelper.jnew_0)))
   RTSLayer2SelectedLogHelper.jcell_instanceC)
-(define (RTSLayer2SelectedLogHelper.jsetstatic_instanceC value) (set! RTSLayer2SelectedLogHelper.jcell_instanceC value))
+(define (RTSLayer2SelectedLogHelper.jsetstatic_instanceC value)
+  (JR.clinitChain RTSLayer2LogHelper%) (set! RTSLayer2SelectedLogHelper.jcell_instanceC value))
 
 (define (RTSLayer2SelectedLogHelper.jinit_0 this)
   (RTSLayer2LogHelper.jinit_0 this)
@@ -83,11 +87,13 @@
     (set-field! f_BUILDING_CHASE this "buildingChase")
   (void))
 (define (RTSLayer2SelectedLogHelper.jnew_0)
+  (JR.clinitChain RTSLayer2LogHelper%)
   (define this (new RTSLayer2SelectedLogHelper% [jclass "RTSLayer2SelectedLogHelper"]))
   (RTSLayer2SelectedLogHelper.jinit_0 this)
   this)
 
 (define (RTSLayer2SelectedLogHelper.jm_getInstance_0)
+  (JR.clinitChain RTSLayer2LogHelper%)
     (let ()
       (let/ec jreturn
         (jreturn (RTSLayer2SelectedLogHelper.jstatic_instanceC)))))

@@ -30,6 +30,8 @@
         (send (get-field f_updateMeasurementProcessor this) jm_updateMeasurement_1 _graphics))))))
 (define (UpdateMyFontProcessor.jclassValue) UpdateMyFontProcessor%)
 
+(JR.registerClass! UpdateMyFontProcessor% MyFontProcessor% #f)
+
 (define (UpdateMyFontProcessor.jinit_1 this _keyValueDrawCharArray)
   (MyFontProcessor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_updateMeasurementProcessor this _keyValueDrawCharArray))))
 (define (UpdateMyFontProcessor.jnew_1 _keyValueDrawCharArray)
+  (JR.clinitChain MyFontProcessor%)
   (define this (new UpdateMyFontProcessor% [jclass "UpdateMyFontProcessor"]))
   (UpdateMyFontProcessor.jinit_1 this _keyValueDrawCharArray)
   this)

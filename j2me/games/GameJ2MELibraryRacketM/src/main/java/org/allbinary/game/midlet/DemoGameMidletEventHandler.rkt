@@ -30,22 +30,28 @@
         (send _demoGameMidletEventListener jm_onDemoGameMidletEvent_1 _eventObject))))))
 (define (DemoGameMidletEventHandler.jclassValue) DemoGameMidletEventHandler%)
 
+(JR.registerClass! DemoGameMidletEventHandler% BasicEventHandler% #f)
+
 (define DemoGameMidletEventHandler.jcell_gameKeyEventHandler 'jnone)
 (define (DemoGameMidletEventHandler.jstatic_gameKeyEventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? DemoGameMidletEventHandler.jcell_gameKeyEventHandler 'jnone) (set! DemoGameMidletEventHandler.jcell_gameKeyEventHandler (DemoGameMidletEventHandler.jnew_0)))
   DemoGameMidletEventHandler.jcell_gameKeyEventHandler)
-(define (DemoGameMidletEventHandler.jsetstatic_gameKeyEventHandler value) (set! DemoGameMidletEventHandler.jcell_gameKeyEventHandler value))
+(define (DemoGameMidletEventHandler.jsetstatic_gameKeyEventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! DemoGameMidletEventHandler.jcell_gameKeyEventHandler value))
 
 (define (DemoGameMidletEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (DemoGameMidletEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new DemoGameMidletEventHandler% [jclass "DemoGameMidletEventHandler"]))
   (DemoGameMidletEventHandler.jinit_0 this)
   this)
 
 (define (DemoGameMidletEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (DemoGameMidletEventHandler.jstatic_gameKeyEventHandler)))))

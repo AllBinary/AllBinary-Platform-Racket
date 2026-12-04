@@ -137,11 +137,15 @@
         (JR.className (get-field f_repaintBehavior this)))))))
 (define (HighScoresCanvas.jclassValue) HighScoresCanvas%)
 
+(JR.registerClass! HighScoresCanvas% GameCommandCanvas% #f)
+
 (define HighScoresCanvas.jcell_NAME 'jnone)
 (define (HighScoresCanvas.jstatic_NAME)
+  (JR.clinitChain GameCommandCanvas%)
   (when (eq? HighScoresCanvas.jcell_NAME 'jnone) (set! HighScoresCanvas.jcell_NAME "HighScoresCanvas"))
   HighScoresCanvas.jcell_NAME)
-(define (HighScoresCanvas.jsetstatic_NAME value) (set! HighScoresCanvas.jcell_NAME value))
+(define (HighScoresCanvas.jsetstatic_NAME value)
+  (JR.clinitChain GameCommandCanvas%) (set! HighScoresCanvas.jcell_NAME value))
 
 (define (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
   (GameCommandCanvas.jinit_4 this _commandListener (HighScoresCanvas.jstatic_NAME) (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
@@ -176,6 +180,7 @@
             (send this jm_setPaintable_1 (send this jm_getHighScoresPaintable_0))))
         (send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (HighScoreRunnable.jnew_1 this)))))
 (define (HighScoresCanvas.jnew_6 _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
+  (JR.clinitChain GameCommandCanvas%)
   (define this (new HighScoresCanvas% [jclass "HighScoresCanvas"]))
   (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
   this)

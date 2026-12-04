@@ -141,7 +141,7 @@
     (set-field! f_TRYING this "Trying Server #")
     (set-field! f_SEP this (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0)))
     (set-field! f_CLIENT_INFO this "Client Info: \n")
-    (set-field! f_RESULT this (JR.i32 (+ (get-field f_RESULT_ (CommonLabels.jm_getInstance_0)) (get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))))
+    (set-field! f_RESULT this (JR.concat (get-field f_RESULT_ (CommonLabels.jm_getInstance_0)) (get-field f_NEW_LINE (CommonSeps.jm_getInstance_0))))
     (set-field! f_INVALID this "License data is Invalid Trying Other Servers")
     (set-field! f_EXCEPTION_IN_CLIENT this "Exception in client")
     (set-field! f_SERVER_REPORTED_ERROR this "Server reported error")
@@ -158,7 +158,7 @@
             (begin
             (set-field! f_maxServers this (JR.i32 (- (send _clientInfo jm_getNumberOfLicenseServers_0) 2)))
             (set-field! f_start this (JR.i32 (+ (send (get-field f_myRandomFactory this) jm_getAbsoluteNextInt_1 (get-field f_maxServers this)) 1))))
-            (when (eq? (send _clientInfo jm_getNumberOfLicenseServers_0) 1)
+            (when (= (send _clientInfo jm_getNumberOfLicenseServers_0) 1)
             (begin
             (set-field! f_maxServers this 0)
             (set-field! f_start this 0))))

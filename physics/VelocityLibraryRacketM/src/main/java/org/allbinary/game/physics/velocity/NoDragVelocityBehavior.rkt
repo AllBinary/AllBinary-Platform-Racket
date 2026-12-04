@@ -25,16 +25,21 @@
     (super-new)))
 (define (NoDragVelocityBehavior.jclassValue) NoDragVelocityBehavior%)
 
+(JR.registerClass! NoDragVelocityBehavior% VelocityBehaviorBase% #f)
+
 (define NoDragVelocityBehavior.jcell_instance 'jnone)
 (define (NoDragVelocityBehavior.jstatic_instance)
+  (JR.clinitChain VelocityBehaviorBase%)
   (when (eq? NoDragVelocityBehavior.jcell_instance 'jnone) (set! NoDragVelocityBehavior.jcell_instance (NoDragVelocityBehavior.jnew_0)))
   NoDragVelocityBehavior.jcell_instance)
-(define (NoDragVelocityBehavior.jsetstatic_instance value) (set! NoDragVelocityBehavior.jcell_instance value))
+(define (NoDragVelocityBehavior.jsetstatic_instance value)
+  (JR.clinitChain VelocityBehaviorBase%) (set! NoDragVelocityBehavior.jcell_instance value))
 
 (define (NoDragVelocityBehavior.jinit_0 this)
   (VelocityBehaviorBase.jinit_0 this)
   (void))
 (define (NoDragVelocityBehavior.jnew_0)
+  (JR.clinitChain VelocityBehaviorBase%)
   (define this (new NoDragVelocityBehavior% [jclass "NoDragVelocityBehavior"]))
   (NoDragVelocityBehavior.jinit_0 this)
   this)

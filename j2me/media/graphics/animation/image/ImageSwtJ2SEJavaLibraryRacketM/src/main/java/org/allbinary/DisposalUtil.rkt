@@ -41,7 +41,7 @@
       (let/ec jreturn
         (when (not (send _resource jm_isDisposed_0))
             (begin
-            (JR.println (JR.str (get-field f_CLOSE (get-field f_commonStrings this))))
+            (JR.println (get-field f_CLOSE (get-field f_commonStrings this)))
             (send _resource jm_dispose_0))))))))
 (define (DisposalUtil.jclassValue) DisposalUtil%)
 

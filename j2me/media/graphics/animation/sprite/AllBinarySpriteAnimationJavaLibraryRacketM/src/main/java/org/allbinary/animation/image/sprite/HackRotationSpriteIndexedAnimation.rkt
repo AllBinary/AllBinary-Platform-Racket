@@ -74,6 +74,8 @@
         (jreturn (PrimitiveIntUtil.jm_getArrayInstance_0)))))))
 (define (HackRotationSpriteIndexedAnimation.jclassValue) HackRotationSpriteIndexedAnimation%)
 
+(JR.registerClass! HackRotationSpriteIndexedAnimation% RotationAnimation% #f)
+
 (define (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     
@@ -84,6 +86,7 @@
         (set-field! f_sprite this _sprite)
         (set-field! f_image this _image))))
 (define (HackRotationSpriteIndexedAnimation.jnew_4 _sprite _image _angleInfo _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new HackRotationSpriteIndexedAnimation% [jclass "HackRotationSpriteIndexedAnimation"]))
   (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
   this)

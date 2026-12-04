@@ -34,11 +34,15 @@
         (jreturn _cacheableInterface))))))
 (define (ImageArrayRotationAnimationPool.jclassValue) ImageArrayRotationAnimationPool%)
 
+(JR.registerClass! ImageArrayRotationAnimationPool% BasicArrayListResetablePool% #f)
+
 (define ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL 'jnone)
 (define (ImageArrayRotationAnimationPool.jstatic_IMAGE_ROTATION_ANIMATION_POOL)
+  (JR.clinitChain BasicArrayListResetablePool%)
   (when (eq? ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL 'jnone) (set! ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL (ImageArrayRotationAnimationPool.jnew_1 (ImageArrayRotationAnimationCacheableInterfaceFactory.jnew_0))))
   ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL)
-(define (ImageArrayRotationAnimationPool.jsetstatic_IMAGE_ROTATION_ANIMATION_POOL value) (set! ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL value))
+(define (ImageArrayRotationAnimationPool.jsetstatic_IMAGE_ROTATION_ANIMATION_POOL value)
+  (JR.clinitChain BasicArrayListResetablePool%) (set! ImageArrayRotationAnimationPool.jcell_IMAGE_ROTATION_ANIMATION_POOL value))
 
 (define (ImageArrayRotationAnimationPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   (BasicArrayListResetablePool.jinit_1 this _cacheableInterfaceFactoryInterface)
@@ -46,11 +50,13 @@
       (let/ec jreturn
         (void))))
 (define (ImageArrayRotationAnimationPool.jnew_1 _cacheableInterfaceFactoryInterface)
+  (JR.clinitChain BasicArrayListResetablePool%)
   (define this (new ImageArrayRotationAnimationPool% [jclass "ImageArrayRotationAnimationPool"]))
   (ImageArrayRotationAnimationPool.jinit_1 this _cacheableInterfaceFactoryInterface)
   this)
 
 (define (ImageArrayRotationAnimationPool.jm_getInstance_0)
+  (JR.clinitChain BasicArrayListResetablePool%)
     (let ()
       (let/ec jreturn
         (jreturn (ImageArrayRotationAnimationPool.jstatic_IMAGE_ROTATION_ANIMATION_POOL)))))

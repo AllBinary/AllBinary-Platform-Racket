@@ -77,6 +77,8 @@
         (set-field! f_collided this _collided))))))
 (define (CollidableDamageWeaponBehavior.jclassValue) CollidableDamageWeaponBehavior%)
 
+(JR.registerClass! CollidableDamageWeaponBehavior% CollidableDestroyableDamageableBehavior% #f)
+
 (define (CollidableDamageWeaponBehavior.jinit_1 this _collidable)
   (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
     
@@ -88,6 +90,7 @@
         (send this jm_setCollidable_1 #t)
         (set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0)))))
 (define (CollidableDamageWeaponBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableDamageWeaponBehavior% [jclass "CollidableDamageWeaponBehavior"]))
   (CollidableDamageWeaponBehavior.jinit_1 this _collidable)
   this)

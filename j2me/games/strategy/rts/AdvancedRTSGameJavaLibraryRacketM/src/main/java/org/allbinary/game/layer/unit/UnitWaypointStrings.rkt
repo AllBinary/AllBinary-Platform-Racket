@@ -62,7 +62,7 @@
     (set-field! f_ALL_VISITED this "All Visited")
     (set-field! f_ALREADY_THERE_SHORT this "Again?")
     (set-field! f_ALREADY_THERE this "Already There")
-    (set-field! f_NEXT_PATH_NODE this (JR.concat (JR.str (get-field f_NEXT (CommonLabels.jm_getInstance_0))) " Path Node"))
+    (set-field! f_NEXT_PATH_NODE this (JR.concat (get-field f_NEXT (CommonLabels.jm_getInstance_0)) " Path Node"))
     (set-field! f__ALL_VISITED_SHORT this " Arrived")
     (set-field! f__ALREADY_THERE_SHORT this " Again?")
     (set-field! f_VISITED_MOST_OF_THE_PATH this " visited most of the path")

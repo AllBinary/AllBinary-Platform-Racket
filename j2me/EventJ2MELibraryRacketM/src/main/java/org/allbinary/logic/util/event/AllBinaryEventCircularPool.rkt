@@ -37,6 +37,8 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllBinaryEventCircularPool.jclassValue) AllBinaryEventCircularPool%)
 
+(JR.registerClass! AllBinaryEventCircularPool% BaseCircularPool% #f)
+
 (define (AllBinaryEventCircularPool.jinit_1 this _max)
   (BaseCircularPool.jinit_0 this)
     (let ()
@@ -44,6 +46,7 @@
         (set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _max))
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _max)))))
 (define (AllBinaryEventCircularPool.jnew_1 _max)
+  (JR.clinitChain BaseCircularPool%)
   (define this (new AllBinaryEventCircularPool% [jclass "AllBinaryEventCircularPool"]))
   (AllBinaryEventCircularPool.jinit_1 this _max)
   this)

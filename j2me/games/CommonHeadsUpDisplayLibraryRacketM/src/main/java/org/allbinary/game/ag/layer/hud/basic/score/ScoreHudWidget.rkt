@@ -32,6 +32,8 @@
         (super jm_updateMeasurement_1 _graphics))))))
 (define (ScoreHudWidget.jclassValue) ScoreHudWidget%)
 
+(JR.registerClass! ScoreHudWidget% NumberStringHud% #f)
+
 (define (ScoreHudWidget.jinit_5 this _maxscore _location _direction _bufferZone _basicColor)
   (NumberStringHud.jinit_6 this "Pts " _maxscore _location _direction _bufferZone _basicColor)
     (let ()
@@ -39,11 +41,13 @@
         (void)
         (set-field! f_updateMaxHeight this 14))))
 (define (ScoreHudWidget.jnew_5 _maxscore _location _direction _bufferZone _basicColor)
+  (JR.clinitChain NumberStringHud%)
   (define this (new ScoreHudWidget% [jclass "ScoreHudWidget"]))
   (ScoreHudWidget.jinit_5 this _maxscore _location _direction _bufferZone _basicColor)
   this)
 
 (define (ScoreHudWidget.jm_getInstance_3 _maxscore _location _direction)
+  (JR.clinitChain NumberStringHud%)
     (let ()
       (let/ec jreturn
         (jreturn (ScoreHudWidget.jnew_5 _maxscore _location _direction 2 (get-field f_GREY (BasicColorFactory.jm_getInstance_0)))))))

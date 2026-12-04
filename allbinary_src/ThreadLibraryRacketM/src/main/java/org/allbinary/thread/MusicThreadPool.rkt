@@ -42,11 +42,15 @@
         (JR.className (get-field f_logUtil this)))))))
 (define (MusicThreadPool.jclassValue) MusicThreadPool%)
 
+(JR.registerClass! MusicThreadPool% ThreadPool% #f)
+
 (define MusicThreadPool.jcell_THREAD_POOL 'jnone)
 (define (MusicThreadPool.jstatic_THREAD_POOL)
+  (JR.clinitChain ThreadPool%)
   (when (eq? MusicThreadPool.jcell_THREAD_POOL 'jnone) (set! MusicThreadPool.jcell_THREAD_POOL (ThreadPool.jnew_3 "Music" 2 (ThreadPool.jstatic_NORMAL_PRIORITY))))
   MusicThreadPool.jcell_THREAD_POOL)
-(define (MusicThreadPool.jsetstatic_THREAD_POOL value) (set! MusicThreadPool.jcell_THREAD_POOL value))
+(define (MusicThreadPool.jsetstatic_THREAD_POOL value)
+  (JR.clinitChain ThreadPool%) (set! MusicThreadPool.jcell_THREAD_POOL value))
 
 (define (MusicThreadPool.jinit_3 this _poolName _numThreads _priority)
   (ThreadPool.jinit_3 this _poolName _numThreads _priority)
@@ -54,11 +58,13 @@
       (let/ec jreturn
         (void))))
 (define (MusicThreadPool.jnew_3 _poolName _numThreads _priority)
+  (JR.clinitChain ThreadPool%)
   (define this (new MusicThreadPool% [jclass "MusicThreadPool"]))
   (MusicThreadPool.jinit_3 this _poolName _numThreads _priority)
   this)
 
 (define (MusicThreadPool.jm_getInstance_0)
+  (JR.clinitChain ThreadPool%)
     (let ()
       (let/ec jreturn
         (jreturn (MusicThreadPool.jstatic_THREAD_POOL)))))

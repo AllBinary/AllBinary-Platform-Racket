@@ -29,12 +29,15 @@
         (JR.className (get-field f_collidableDestroyableDamageableLayer this)))))))
 (define (SpecialStrafeRightGameInputProcessor.jclassValue) SpecialStrafeRightGameInputProcessor%)
 
+(JR.registerClass! SpecialStrafeRightGameInputProcessor% SpecialGameInputProcessor% #f)
+
 (define (SpecialStrafeRightGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   (SpecialGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
     (let ()
       (let/ec jreturn
         (void))))
 (define (SpecialStrafeRightGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)
+  (JR.clinitChain SpecialGameInputProcessor%)
   (define this (new SpecialStrafeRightGameInputProcessor% [jclass "SpecialStrafeRightGameInputProcessor"]))
   (SpecialStrafeRightGameInputProcessor.jinit_1 this _collidableDestroyableDamageableLayer)
   this)

@@ -84,11 +84,15 @@
         (JR.className (get-field f_gameLayerManager this)))))))
 (define (CombatGameCanvas.jclassValue) CombatGameCanvas%)
 
+(JR.registerClass! CombatGameCanvas% AllBinaryGameCanvas% #f)
+
 (define CombatGameCanvas.jcell_basicLayerProcessor 'jnone)
 (define (CombatGameCanvas.jstatic_basicLayerProcessor)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (when (eq? CombatGameCanvas.jcell_basicLayerProcessor 'jnone) (set! CombatGameCanvas.jcell_basicLayerProcessor (JR.newArray JR.null 0)))
   CombatGameCanvas.jcell_basicLayerProcessor)
-(define (CombatGameCanvas.jsetstatic_basicLayerProcessor value) (set! CombatGameCanvas.jcell_basicLayerProcessor value))
+(define (CombatGameCanvas.jsetstatic_basicLayerProcessor value)
+  (JR.clinitChain AllBinaryGameCanvas%) (set! CombatGameCanvas.jcell_basicLayerProcessor value))
 
 (define (CombatGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   (AllBinaryGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
@@ -96,6 +100,7 @@
       (let/ec jreturn
         (void))))
 (define (CombatGameCanvas.jnew_5 _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
+  (JR.clinitChain AllBinaryGameCanvas%)
   (define this (new CombatGameCanvas% [jclass "CombatGameCanvas"]))
   (CombatGameCanvas.jinit_5 this _cmdListener _gameLayerManager _highScoresFactoryInterface _gameInitializationInterfaceFactoryInterface _buffered)
   this)

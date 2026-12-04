@@ -35,7 +35,6 @@
     (field [f_LEVEL JR.null])
     (field [f_COST JR.null])
     (field [f_DOLLAR JR.null])
-    (field [f_myFontProcessor JR.null])
     (field [f_costString JR.null])
     (field [f_costLength 0])
     (field [f_levelString JR.null])
@@ -83,8 +82,10 @@
         (send _graphics jm_drawChars_6 (get-field f_levelString this) 0 (get-field f_levelLength this) (JR.i32 (+ _x (get-field f_adjustedLevelX this))) (JR.i32 (+ _y (get-field f_adjustedLevelY this))) 0))))))
 (define (TechnologyRTSInterfaceImageItem.jclassValue) TechnologyRTSInterfaceImageItem%)
 
+(JR.registerClass! TechnologyRTSInterfaceImageItem% ABCustomImageItem% #f)
+
 (define (TechnologyRTSInterfaceImageItem.jinit_6 this _label _img _layout _altText _basicColor _rtsInterface)
-  (JR.superInit this 'jsuper_6 _label _img _layout _altText _basicColor 0)
+  (ABCustomImageItem.jinit_6 this _label _img _layout _altText _basicColor 0)
     
     (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 10000))
     (set-field! f_LEVEL this "Level")
@@ -106,6 +107,7 @@
         (set-field! f_rtsInterface this _rtsInterface)
         (send this jm_update_0))))
 (define (TechnologyRTSInterfaceImageItem.jnew_6 _label _img _layout _altText _basicColor _rtsInterface)
+  (JR.clinitChain ABCustomImageItem%)
   (define this (new TechnologyRTSInterfaceImageItem% [jclass "TechnologyRTSInterfaceImageItem"]))
   (TechnologyRTSInterfaceImageItem.jinit_6 this _label _img _layout _altText _basicColor _rtsInterface)
   this)

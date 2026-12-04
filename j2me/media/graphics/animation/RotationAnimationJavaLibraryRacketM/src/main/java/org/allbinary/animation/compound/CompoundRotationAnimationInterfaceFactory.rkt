@@ -36,6 +36,8 @@
         (jreturn (CompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
 (define (CompoundRotationAnimationInterfaceFactory.jclassValue) CompoundRotationAnimationInterfaceFactory%)
 
+(JR.registerClass! CompoundRotationAnimationInterfaceFactory% CompoundAnimationInterfaceFactory% #f)
+
 (define (CompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     (let ()
@@ -45,6 +47,7 @@
             (begin
             (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this))))))
 (define (CompoundRotationAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
+  (JR.clinitChain CompoundAnimationInterfaceFactory%)
   (define this (new CompoundRotationAnimationInterfaceFactory% [jclass "CompoundRotationAnimationInterfaceFactory"]))
   (CompoundRotationAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   this)

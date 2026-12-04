@@ -65,6 +65,8 @@
             (send (get-field f_visitor this) jm_visit_1 this))))))))
 (define (BasicRandomAI.jclassValue) BasicRandomAI%)
 
+(JR.registerClass! BasicRandomAI% BasicAI% #f)
+
 (define (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     (set-field! f_i_random this 0)
@@ -78,6 +80,7 @@
         (set-field! f_inputProbability this _inputProbability)
         (set-field! f_visitor this _visitor))))
 (define (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)
+  (JR.clinitChain BasicAI%)
   (define this (new BasicRandomAI% [jclass "BasicRandomAI"]))
   (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
   this)

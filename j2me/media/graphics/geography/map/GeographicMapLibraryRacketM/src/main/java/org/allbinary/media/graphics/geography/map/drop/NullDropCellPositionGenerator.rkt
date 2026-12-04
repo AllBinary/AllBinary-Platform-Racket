@@ -25,21 +25,27 @@
     (super-new)))
 (define (NullDropCellPositionGenerator.jclassValue) NullDropCellPositionGenerator%)
 
+(JR.registerClass! NullDropCellPositionGenerator% BaseDropCellPositionGenerator% #f)
+
 (define NullDropCellPositionGenerator.jcell_instance 'jnone)
 (define (NullDropCellPositionGenerator.jstatic_instance)
+  (JR.clinitChain BaseDropCellPositionGenerator%)
   (when (eq? NullDropCellPositionGenerator.jcell_instance 'jnone) (set! NullDropCellPositionGenerator.jcell_instance (NullDropCellPositionGenerator.jnew_0)))
   NullDropCellPositionGenerator.jcell_instance)
-(define (NullDropCellPositionGenerator.jsetstatic_instance value) (set! NullDropCellPositionGenerator.jcell_instance value))
+(define (NullDropCellPositionGenerator.jsetstatic_instance value)
+  (JR.clinitChain BaseDropCellPositionGenerator%) (set! NullDropCellPositionGenerator.jcell_instance value))
 
 (define (NullDropCellPositionGenerator.jinit_0 this)
   (BaseDropCellPositionGenerator.jinit_0 this)
   (void))
 (define (NullDropCellPositionGenerator.jnew_0)
+  (JR.clinitChain BaseDropCellPositionGenerator%)
   (define this (new NullDropCellPositionGenerator% [jclass "NullDropCellPositionGenerator"]))
   (NullDropCellPositionGenerator.jinit_0 this)
   this)
 
 (define (NullDropCellPositionGenerator.jm_getInstance_0)
+  (JR.clinitChain BaseDropCellPositionGenerator%)
     (let ()
       (let/ec jreturn
         (jreturn (NullDropCellPositionGenerator.jstatic_instance)))))

@@ -30,10 +30,13 @@
         (jreturn (send (NormalJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (NormalJ2MEGameInputMapping.jclassValue) NormalJ2MEGameInputMapping%)
 
+(JR.registerClass! NormalJ2MEGameInputMapping% J2MEGameInputMapping% #f)
+
 (define (NormalJ2MEGameInputMapping.jinit_0 this)
   (J2MEGameInputMapping.jinit_0 this)
   (void))
 (define (NormalJ2MEGameInputMapping.jnew_0)
+  (JR.clinitChain J2MEGameInputMapping%)
   (define this (new NormalJ2MEGameInputMapping% [jclass "NormalJ2MEGameInputMapping"]))
   (NormalJ2MEGameInputMapping.jinit_0 this)
   this)

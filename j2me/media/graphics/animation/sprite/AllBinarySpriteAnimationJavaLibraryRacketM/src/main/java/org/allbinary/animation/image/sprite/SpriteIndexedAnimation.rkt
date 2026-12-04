@@ -118,6 +118,8 @@
       (let/ec jreturn (void))))))
 (define (SpriteIndexedAnimation.jclassValue) SpriteIndexedAnimation%)
 
+(JR.registerClass! SpriteIndexedAnimation% IndexedAnimation% #f)
+
 (define (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -133,6 +135,7 @@
             (begin
             (raise (JR.newException "Exception" (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (send this jm_getSize_0)) jm_append_1 "!=") jm_appendint_1 (JR.length (get-field f_basicColorArray this))) jm_toString_0))))))))
 (define (SpriteIndexedAnimation.jnew_4 _sprite _image _basicColorArray _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new SpriteIndexedAnimation% [jclass "SpriteIndexedAnimation"]))
   (SpriteIndexedAnimation.jinit_4 this _sprite _image _basicColorArray _animationBehavior)
   this)

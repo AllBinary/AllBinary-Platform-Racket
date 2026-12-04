@@ -26,12 +26,15 @@
     (super-new)))
 (define (OptimizedAllBinaryCollisionLayerManager.jclassValue) OptimizedAllBinaryCollisionLayerManager%)
 
+(JR.registerClass! OptimizedAllBinaryCollisionLayerManager% LayerManager% #f)
+
 (define (OptimizedAllBinaryCollisionLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedAllBinaryCollisionLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new OptimizedAllBinaryCollisionLayerManager% [jclass "OptimizedAllBinaryCollisionLayerManager"]))
   (OptimizedAllBinaryCollisionLayerManager.jinit_0 this)
   this)

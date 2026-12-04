@@ -202,11 +202,15 @@
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "log"))))))
 (define (GroupLayerManagerListener.jclassValue) GroupLayerManagerListener%)
 
+(JR.registerClass! GroupLayerManagerListener% LayerManagerEventListener% #f)
+
 (define GroupLayerManagerListener.jcell_SINGLETON 'jnone)
 (define (GroupLayerManagerListener.jstatic_SINGLETON)
+  (JR.clinitChain LayerManagerEventListener%)
   (when (eq? GroupLayerManagerListener.jcell_SINGLETON 'jnone) (set! GroupLayerManagerListener.jcell_SINGLETON (GroupLayerManagerListener.jnew_0)))
   GroupLayerManagerListener.jcell_SINGLETON)
-(define (GroupLayerManagerListener.jsetstatic_SINGLETON value) (set! GroupLayerManagerListener.jcell_SINGLETON value))
+(define (GroupLayerManagerListener.jsetstatic_SINGLETON value)
+  (JR.clinitChain LayerManagerEventListener%) (set! GroupLayerManagerListener.jcell_SINGLETON value))
 
 (define (GroupLayerManagerListener.jinit_0 this)
   (LayerManagerEventListener.jinit_0 this)
@@ -216,11 +220,13 @@
       (let/ec jreturn
         (send (LayerManagerEventHandler.jm_getInstance_0) jm_addListener_1 this))))
 (define (GroupLayerManagerListener.jnew_0)
+  (JR.clinitChain LayerManagerEventListener%)
   (define this (new GroupLayerManagerListener% [jclass "GroupLayerManagerListener"]))
   (GroupLayerManagerListener.jinit_0 this)
   this)
 
 (define (GroupLayerManagerListener.jm_getInstance_0)
+  (JR.clinitChain LayerManagerEventListener%)
     (let ()
       (let/ec jreturn
         (jreturn (GroupLayerManagerListener.jstatic_SINGLETON)))))

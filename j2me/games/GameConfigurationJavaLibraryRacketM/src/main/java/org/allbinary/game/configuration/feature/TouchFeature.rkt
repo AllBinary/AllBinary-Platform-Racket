@@ -25,12 +25,15 @@
     (super-new)))
 (define (TouchFeature.jclassValue) TouchFeature%)
 
+(JR.registerClass! TouchFeature% Feature% #f)
+
 (define (TouchFeature.jinit_1 this _name)
   (Feature.jinit_1 this _name)
     (let ()
       (let/ec jreturn
         (void))))
 (define (TouchFeature.jnew_1 _name)
+  (JR.clinitChain Feature%)
   (define this (new TouchFeature% [jclass "TouchFeature"]))
   (TouchFeature.jinit_1 this _name)
   this)

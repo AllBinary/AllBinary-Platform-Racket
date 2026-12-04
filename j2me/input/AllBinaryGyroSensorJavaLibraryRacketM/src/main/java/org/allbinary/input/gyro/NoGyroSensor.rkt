@@ -35,12 +35,15 @@
       (let/ec jreturn (void))))))
 (define (NoGyroSensor.jclassValue) NoGyroSensor%)
 
+(JR.registerClass! NoGyroSensor% AllBinaryOrientationSensor% #f)
+
 (define (NoGyroSensor.jinit_0 this)
   (AllBinaryOrientationSensor.jinit_0 this)
     (let ()
       (let/ec jreturn
         (JR.className (get-field f_logUtil this)))))
 (define (NoGyroSensor.jnew_0)
+  (JR.clinitChain AllBinaryOrientationSensor%)
   (define this (new NoGyroSensor% [jclass "NoGyroSensor"]))
   (NoGyroSensor.jinit_0 this)
   this)

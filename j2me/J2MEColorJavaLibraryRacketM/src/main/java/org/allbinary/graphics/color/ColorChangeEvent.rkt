@@ -35,6 +35,8 @@
         (jreturn (get-field f_basicColor this)))))))
 (define (ColorChangeEvent.jclassValue) ColorChangeEvent%)
 
+(JR.registerClass! ColorChangeEvent% AllBinaryEventObject% #f)
+
 (define (ColorChangeEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
@@ -42,6 +44,7 @@
       (let/ec jreturn
         (void))))
 (define (ColorChangeEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new ColorChangeEvent% [jclass "ColorChangeEvent"]))
   (ColorChangeEvent.jinit_1 this _anyType)
   this)

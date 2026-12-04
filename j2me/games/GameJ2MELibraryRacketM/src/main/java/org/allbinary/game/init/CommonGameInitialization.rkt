@@ -55,6 +55,8 @@
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
 (define (CommonGameInitialization.jclassValue) CommonGameInitialization%)
 
+(JR.registerClass! CommonGameInitialization% BaseGameInitialization% #f)
+
 (define (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -62,6 +64,7 @@
       (let/ec jreturn
         (void))))
 (define (CommonGameInitialization.jnew_2 _resourceInitializationArray _portion)
+  (JR.clinitChain BaseGameInitialization%)
   (define this (new CommonGameInitialization% [jclass "CommonGameInitialization"]))
   (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   this)

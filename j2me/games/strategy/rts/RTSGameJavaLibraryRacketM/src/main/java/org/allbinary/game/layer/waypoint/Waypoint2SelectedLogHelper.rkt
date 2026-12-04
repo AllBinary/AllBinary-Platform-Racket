@@ -238,11 +238,15 @@
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send _associatedAdvancedRTSGameLayer jm_getName_0)) jm_append_1 " - target moved so retargeting") jm_toString_0) this "turnTo"))))))
 (define (Waypoint2SelectedLogHelper.jclassValue) Waypoint2SelectedLogHelper%)
 
+(JR.registerClass! Waypoint2SelectedLogHelper% Waypoint2LogHelper% #f)
+
 (define Waypoint2SelectedLogHelper.jcell_instanceC 'jnone)
 (define (Waypoint2SelectedLogHelper.jstatic_instanceC)
+  (JR.clinitChain Waypoint2LogHelper%)
   (when (eq? Waypoint2SelectedLogHelper.jcell_instanceC 'jnone) (set! Waypoint2SelectedLogHelper.jcell_instanceC (Waypoint2SelectedLogHelper.jnew_0)))
   Waypoint2SelectedLogHelper.jcell_instanceC)
-(define (Waypoint2SelectedLogHelper.jsetstatic_instanceC value) (set! Waypoint2SelectedLogHelper.jcell_instanceC value))
+(define (Waypoint2SelectedLogHelper.jsetstatic_instanceC value)
+  (JR.clinitChain Waypoint2LogHelper%) (set! Waypoint2SelectedLogHelper.jcell_instanceC value))
 
 (define (Waypoint2SelectedLogHelper.jinit_0 this)
   (Waypoint2LogHelper.jinit_0 this)
@@ -260,11 +264,13 @@
     (set-field! f_PROCESS_POSSIBLE_TARGET this "selected: processPossibleTarget1")
   (void))
 (define (Waypoint2SelectedLogHelper.jnew_0)
+  (JR.clinitChain Waypoint2LogHelper%)
   (define this (new Waypoint2SelectedLogHelper% [jclass "Waypoint2SelectedLogHelper"]))
   (Waypoint2SelectedLogHelper.jinit_0 this)
   this)
 
 (define (Waypoint2SelectedLogHelper.jm_getInstance_0)
+  (JR.clinitChain Waypoint2LogHelper%)
     (let ()
       (let/ec jreturn
         (jreturn (Waypoint2SelectedLogHelper.jstatic_instanceC)))))

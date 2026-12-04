@@ -30,6 +30,8 @@
         (send (get-field f_updateMeasurementProcessor this) jm_setNextUnremoveableProcess_0))))))
 (define (NextUnremoveableProcessor.jclassValue) NextUnremoveableProcessor%)
 
+(JR.registerClass! NextUnremoveableProcessor% Processor% #f)
+
 (define (NextUnremoveableProcessor.jinit_1 this _updateMeasurementProcessor)
   (Processor.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_updateMeasurementProcessor this _updateMeasurementProcessor))))
 (define (NextUnremoveableProcessor.jnew_1 _updateMeasurementProcessor)
+  (JR.clinitChain Processor%)
   (define this (new NextUnremoveableProcessor% [jclass "NextUnremoveableProcessor"]))
   (NextUnremoveableProcessor.jinit_1 this _updateMeasurementProcessor)
   this)

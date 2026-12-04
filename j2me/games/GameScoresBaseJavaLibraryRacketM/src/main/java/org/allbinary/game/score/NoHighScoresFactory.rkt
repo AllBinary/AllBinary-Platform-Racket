@@ -38,11 +38,15 @@
         (jreturn (HighScoresHelperBase.jnew_0)))))))
 (define (NoHighScoresFactory.jclassValue) NoHighScoresFactory%)
 
+(JR.registerClass! NoHighScoresFactory% HighScoresBase% #f)
+
 (define NoHighScoresFactory.jcell_instance 'jnone)
 (define (NoHighScoresFactory.jstatic_instance)
+  (JR.clinitChain HighScoresBase%)
   (when (eq? NoHighScoresFactory.jcell_instance 'jnone) (set! NoHighScoresFactory.jcell_instance (NoHighScoresFactory.jnew_0)))
   NoHighScoresFactory.jcell_instance)
-(define (NoHighScoresFactory.jsetstatic_instance value) (set! NoHighScoresFactory.jcell_instance value))
+(define (NoHighScoresFactory.jsetstatic_instance value)
+  (JR.clinitChain HighScoresBase%) (set! NoHighScoresFactory.jcell_instance value))
 
 (define (NoHighScoresFactory.jinit_0 this)
   (HighScoresBase.jinit_0 this)
@@ -51,11 +55,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (NoHighScoresFactory.jnew_0)
+  (JR.clinitChain HighScoresBase%)
   (define this (new NoHighScoresFactory% [jclass "NoHighScoresFactory"]))
   (NoHighScoresFactory.jinit_0 this)
   this)
 
 (define (NoHighScoresFactory.jm_getInstance_0)
+  (JR.clinitChain HighScoresBase%)
     (let ()
       (let/ec jreturn
         (jreturn (NoHighScoresFactory.jstatic_instance)))))

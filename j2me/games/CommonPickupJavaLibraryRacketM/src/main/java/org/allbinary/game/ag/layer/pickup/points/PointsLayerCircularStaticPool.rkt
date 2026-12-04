@@ -31,12 +31,15 @@
         (send _pointsLayer jm_visit_1 _scoreableInterface))))))
 (define (PointsLayerCircularStaticPool.jclassValue) PointsLayerCircularStaticPool%)
 
+(JR.registerClass! PointsLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
+
 (define (PointsLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
         (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
 (define (PointsLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new PointsLayerCircularStaticPool% [jclass "PointsLayerCircularStaticPool"]))
   (PointsLayerCircularStaticPool.jinit_2 this _allbinaryLayerFactoryInterface _total)
   this)

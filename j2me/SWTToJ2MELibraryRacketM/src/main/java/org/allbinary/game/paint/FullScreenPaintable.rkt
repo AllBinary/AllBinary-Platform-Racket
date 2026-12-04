@@ -36,7 +36,7 @@
     (field [f_anchor 0])
     (field [f_Y 0])
     (field [f_beginWidth 0])
-    (define/override (jm_updateMeasurement_1 _graphics)
+    (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
         (set! _font (send _graphics jm_getFont_0))
@@ -52,7 +52,10 @@
         (send _graphics jm_drawString_4 (get-field f_FULLSCREEN_TEXT this) (JR.i32 (- _halfWidth (get-field f_beginWidth this))) (JR.i32 (- _height (get-field f_Y this))) (get-field f_anchor this)))))))
 (define (FullScreenPaintable.jclassValue) FullScreenPaintable%)
 
+(JR.registerClass! FullScreenPaintable% Paintable% #f)
+
 (define (FullScreenPaintable.jinit_0 this)
+  (Paintable.jinit_0 this)
     (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_FULLSCREEN_TEXT this "F11 - Toggle Fullscreen")
@@ -62,11 +65,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (FullScreenPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new FullScreenPaintable% [jclass "FullScreenPaintable"]))
   (FullScreenPaintable.jinit_0 this)
   this)
 
 (define (FullScreenPaintable.jm_getInstance_0)
+  (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
         (jreturn (FullScreenPaintable.jnew_0)))))

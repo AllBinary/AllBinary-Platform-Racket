@@ -54,12 +54,16 @@
         (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
 (define (SelectAdvancedRTSLayerVisitor.jclassValue) SelectAdvancedRTSLayerVisitor%)
 
+(JR.registerClass! SelectAdvancedRTSLayerVisitor% Visitor% #f)
+
 (define (SelectAdvancedRTSLayerVisitor.jinit_1 this _selectedRTSLayersPlayerGameInput)
+  (Visitor.jinit_0 this)
     
     (let ()
       (let/ec jreturn
         (set-field! f_selectedRTSLayersPlayerGameInput this _selectedRTSLayersPlayerGameInput))))
 (define (SelectAdvancedRTSLayerVisitor.jnew_1 _selectedRTSLayersPlayerGameInput)
+  (JR.clinitChain Visitor%)
   (define this (new SelectAdvancedRTSLayerVisitor% [jclass "SelectAdvancedRTSLayerVisitor"]))
   (SelectAdvancedRTSLayerVisitor.jinit_1 this _selectedRTSLayersPlayerGameInput)
   this)

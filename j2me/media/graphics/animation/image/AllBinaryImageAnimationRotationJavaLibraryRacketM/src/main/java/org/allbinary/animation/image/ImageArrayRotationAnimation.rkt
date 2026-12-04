@@ -39,6 +39,8 @@
         (JR.className (get-field f_angleInfo this)))))))
 (define (ImageArrayRotationAnimation.jclassValue) ImageArrayRotationAnimation%)
 
+(JR.registerClass! ImageArrayRotationAnimation% ImageArrayBaseRotationAnimation% #f)
+
 (define (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
   (ImageArrayBaseRotationAnimation.jinit_3 this _imageArray _angleInfo _animationBehavior)
     
@@ -47,11 +49,13 @@
         (void)
         (send this jm_initImageArray_3 _imageArray _angleInfo _totalAngle))))
 (define (ImageArrayRotationAnimation.jnew_4 _imageArray _angleInfo _totalAngle _animationBehavior)
+  (JR.clinitChain ImageArrayBaseRotationAnimation%)
   (define this (new ImageArrayRotationAnimation% [jclass "ImageArrayRotationAnimation"]))
   (ImageArrayRotationAnimation.jinit_4 this _imageArray _angleInfo _totalAngle _animationBehavior)
   this)
 
 (define (ImageArrayRotationAnimation.jm_createAnimation_2 _anyType _animationBehavior)
+  (JR.clinitChain ImageArrayBaseRotationAnimation%)
     (let ([_imageRotationAnimationInfo JR.null])
       (let/ec jreturn
         (set! _imageRotationAnimationInfo _anyType)

@@ -102,7 +102,7 @@
     (define/public (jm_getZ2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (get-field f_z this) (send this jm_getDepth_0)))))))
+        (jreturn (JR.i64 (+ (get-field f_z this) (send this jm_getDepth_0)))))))
     (define/public (jm_getCellWidth_0)
     (let ()
       (let/ec jreturn
@@ -160,6 +160,8 @@
         (jreturn _animationTileIndex))))))
 (define (AllBinaryTiledLayer.jclassValue) AllBinaryTiledLayer%)
 
+(JR.registerClass! AllBinaryTiledLayer% Layer% #f)
+
 (define (AllBinaryTiledLayer.jinit_5 this _dataId _width _height _cellWidth _cellHeight)
   (Layer.jinit_2 this 0 0)
     
@@ -183,6 +185,7 @@
         (set-field! f_halfCellWidth this (arithmetic-shift _cellWidth (- (bitwise-and 1 31))))
         (set-field! f_halfCellHeight this (arithmetic-shift _cellHeight (- (bitwise-and 1 31)))))))
 (define (AllBinaryTiledLayer.jnew_5 _dataId _width _height _cellWidth _cellHeight)
+  (JR.clinitChain Layer%)
   (define this (new AllBinaryTiledLayer% [jclass "AllBinaryTiledLayer"]))
   (AllBinaryTiledLayer.jinit_5 this _dataId _width _height _cellWidth _cellHeight)
   this)

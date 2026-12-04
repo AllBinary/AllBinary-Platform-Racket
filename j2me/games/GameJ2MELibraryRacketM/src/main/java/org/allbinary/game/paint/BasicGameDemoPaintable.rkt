@@ -61,6 +61,8 @@
         (jreturn (get-field f_mainDemoStatePaintable this)))))))
 (define (BasicGameDemoPaintable.jclassValue) BasicGameDemoPaintable%)
 
+(JR.registerClass! BasicGameDemoPaintable% StatePaintable% #f)
+
 (define (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
   (StatePaintable.jinit_0 this)
     
@@ -74,6 +76,7 @@
         (set-field! f_ownershipPaintable this _ownershipPaintable)
         (set-field! f_helpPaintableInterface this _helpPaintableInterface))))
 (define (BasicGameDemoPaintable.jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
+  (JR.clinitChain StatePaintable%)
   (define this (new BasicGameDemoPaintable% [jclass "BasicGameDemoPaintable"]))
   (BasicGameDemoPaintable.jinit_3 this _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
   this)

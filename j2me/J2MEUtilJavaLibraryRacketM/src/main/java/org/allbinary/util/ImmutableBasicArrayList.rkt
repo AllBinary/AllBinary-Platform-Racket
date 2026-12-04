@@ -40,6 +40,8 @@
         (jreturn (get-field f_name this)))))))
 (define (ImmutableBasicArrayList.jclassValue) ImmutableBasicArrayList%)
 
+(JR.registerClass! ImmutableBasicArrayList% BasicArrayListS% #f)
+
 (define (ImmutableBasicArrayList.jinit_2 this _name _size)
   (BasicArrayListS.jinit_1 this _size)
     
@@ -48,6 +50,7 @@
         (void)
         (set-field! f_name this _name))))
 (define (ImmutableBasicArrayList.jnew_2 _name _size)
+  (JR.clinitChain BasicArrayListS%)
   (define this (new ImmutableBasicArrayList% [jclass "ImmutableBasicArrayList"]))
   (ImmutableBasicArrayList.jinit_2 this _name _size)
   this)

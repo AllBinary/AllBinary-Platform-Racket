@@ -28,11 +28,15 @@
     (super-new)))
 (define (DownOrientationInputToGameKeyEventAction.jclassValue) DownOrientationInputToGameKeyEventAction%)
 
+(JR.registerClass! DownOrientationInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
+
 (define DownOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DownOrientationInputToGameKeyEventAction.jstatic_instance)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (when (eq? DownOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! DownOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DownOrientationInputToGameKeyEventAction.jcell_instance)
-(define (DownOrientationInputToGameKeyEventAction.jsetstatic_instance value) (set! DownOrientationInputToGameKeyEventAction.jcell_instance value))
+(define (DownOrientationInputToGameKeyEventAction.jsetstatic_instance value)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DownOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (DownOrientationInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (get-field f_DOWN (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
@@ -40,11 +44,13 @@
       (let/ec jreturn
         (void))))
 (define (DownOrientationInputToGameKeyEventAction.jnew_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
   (define this (new DownOrientationInputToGameKeyEventAction% [jclass "DownOrientationInputToGameKeyEventAction"]))
   (DownOrientationInputToGameKeyEventAction.jinit_0 this)
   this)
 
 (define (DownOrientationInputToGameKeyEventAction.jm_getInstance_0)
+  (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
         (when (eq? (DownOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))

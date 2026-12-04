@@ -26,11 +26,15 @@
     (super-new)))
 (define (HighScoreCommandsFactory.jclassValue) HighScoreCommandsFactory%)
 
+(JR.registerClass! HighScoreCommandsFactory% HighScoreCommandsBaseFactory% #f)
+
 (define HighScoreCommandsFactory.jcell_instance 'jnone)
 (define (HighScoreCommandsFactory.jstatic_instance)
+  (JR.clinitChain HighScoreCommandsBaseFactory%)
   (when (eq? HighScoreCommandsFactory.jcell_instance 'jnone) (set! HighScoreCommandsFactory.jcell_instance (HighScoreCommandsFactory.jnew_0)))
   HighScoreCommandsFactory.jcell_instance)
-(define (HighScoreCommandsFactory.jsetstatic_instance value) (set! HighScoreCommandsFactory.jcell_instance value))
+(define (HighScoreCommandsFactory.jsetstatic_instance value)
+  (JR.clinitChain HighScoreCommandsBaseFactory%) (set! HighScoreCommandsFactory.jcell_instance value))
 
 (define (HighScoreCommandsFactory.jinit_0 this)
   (HighScoreCommandsBaseFactory.jinit_1 this (vector (get-field f_PERSONAL (HighScoreCommands.jm_getInstance_0)) (get-field f_WORLD (HighScoreCommands.jm_getInstance_0))))
@@ -38,11 +42,13 @@
       (let/ec jreturn
         (void))))
 (define (HighScoreCommandsFactory.jnew_0)
+  (JR.clinitChain HighScoreCommandsBaseFactory%)
   (define this (new HighScoreCommandsFactory% [jclass "HighScoreCommandsFactory"]))
   (HighScoreCommandsFactory.jinit_0 this)
   this)
 
 (define (HighScoreCommandsFactory.jm_getInstance_0)
+  (JR.clinitChain HighScoreCommandsBaseFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (HighScoreCommandsFactory.jstatic_instance)))))

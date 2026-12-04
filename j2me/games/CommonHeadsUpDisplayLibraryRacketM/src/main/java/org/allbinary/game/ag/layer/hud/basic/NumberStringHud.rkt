@@ -85,6 +85,8 @@
       (let/ec jreturn (void))))))
 (define (NumberStringHud.jclassValue) NumberStringHud%)
 
+(JR.registerClass! NumberStringHud% BasicHud% #f)
+
 (define (NumberStringHud.jinit_6 this _prependString _max _location _direction _bufferZone _basicColor)
   (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
     
@@ -108,6 +110,7 @@
             (begin
             (raise (JR.newException "RuntimeException" (get-field f_DIRECTION_EXCEPTION (BasicHudFactory.jm_getInstance_0)))))))))
 (define (NumberStringHud.jnew_6 _prependString _max _location _direction _bufferZone _basicColor)
+  (JR.clinitChain BasicHud%)
   (define this (new NumberStringHud% [jclass "NumberStringHud"]))
   (NumberStringHud.jinit_6 this _prependString _max _location _direction _bufferZone _basicColor)
   this)

@@ -32,22 +32,28 @@
         (jreturn _pickupLayer))))))
 (define (PickupLayerCircularStaticPool.jclassValue) PickupLayerCircularStaticPool%)
 
+(JR.registerClass! PickupLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
+
 (define PickupLayerCircularStaticPool.jcell_SINGLETON 'jnone)
 (define (PickupLayerCircularStaticPool.jstatic_SINGLETON)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (when (eq? PickupLayerCircularStaticPool.jcell_SINGLETON 'jnone) (set! PickupLayerCircularStaticPool.jcell_SINGLETON (PickupLayerCircularStaticPool.jnew_0)))
   PickupLayerCircularStaticPool.jcell_SINGLETON)
-(define (PickupLayerCircularStaticPool.jsetstatic_SINGLETON value) (set! PickupLayerCircularStaticPool.jcell_SINGLETON value))
+(define (PickupLayerCircularStaticPool.jsetstatic_SINGLETON value)
+  (JR.clinitChain AllBinaryLayerCircularPool%) (set! PickupLayerCircularStaticPool.jcell_SINGLETON value))
 
 (define (PickupLayerCircularStaticPool.jinit_0 this)
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (PickupLayerCircularStaticPool.jnew_0)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new PickupLayerCircularStaticPool% [jclass "PickupLayerCircularStaticPool"]))
   (PickupLayerCircularStaticPool.jinit_0 this)
   this)
 
 (define (PickupLayerCircularStaticPool.jm_getInstance_0)
+  (JR.clinitChain AllBinaryLayerCircularPool%)
     (let ()
       (let/ec jreturn
         (jreturn (PickupLayerCircularStaticPool.jstatic_SINGLETON)))))

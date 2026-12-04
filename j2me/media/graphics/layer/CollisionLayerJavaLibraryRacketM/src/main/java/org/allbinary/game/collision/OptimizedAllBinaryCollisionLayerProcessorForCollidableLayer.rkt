@@ -56,12 +56,15 @@
             (jreturn #f))))))))
 (define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jclassValue) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%)
 
+(JR.registerClass! OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer% LayerProcessor% #f)
+
 (define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jinit_0 this)
   (LayerProcessor.jinit_1 this (OptimizedAllBinaryCollisionLayerManager.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jnew_0)
+  (JR.clinitChain LayerProcessor%)
   (define this (new OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer% [jclass "OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer"]))
   (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jinit_0 this)
   this)

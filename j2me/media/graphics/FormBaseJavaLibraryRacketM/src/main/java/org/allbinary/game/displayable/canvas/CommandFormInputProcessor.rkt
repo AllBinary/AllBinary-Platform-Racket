@@ -160,6 +160,8 @@
         (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (send (get-field f_form this) jm_toString_0)) jm_toString_0)))))))
 (define (CommandFormInputProcessor.jclassValue) CommandFormInputProcessor%)
 
+(JR.registerClass! CommandFormInputProcessor% BasicMenuInputProcessor% #f)
+
 (define (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
   (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
     (set-field! f_MOTION_GESTURE_SOURCE_ID this (get-field f_MOTION_GESTURE_SOURCE_ID (GameKeyEventFactory.jm_getInstance_0)))
@@ -177,6 +179,7 @@
         (void)
         (set-field! f_form this _form))))
 (define (CommandFormInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCanvas _form)
+  (JR.clinitChain BasicMenuInputProcessor%)
   (define this (new CommandFormInputProcessor% [jclass "CommandFormInputProcessor"]))
   (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _form)
   this)

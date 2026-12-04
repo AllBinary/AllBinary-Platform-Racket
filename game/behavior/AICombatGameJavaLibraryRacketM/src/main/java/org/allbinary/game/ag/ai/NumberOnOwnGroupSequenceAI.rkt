@@ -40,6 +40,8 @@
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberOnOwnGroupSequenceAI.jclassValue) NumberOnOwnGroupSequenceAI%)
 
+(JR.registerClass! NumberOnOwnGroupSequenceAI% SequenceAI% #f)
+
 (define (NumberOnOwnGroupSequenceAI.jinit_4 this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (SequenceAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     
@@ -48,6 +50,7 @@
         (void)
         (set-field! f_numberOnSameTeam this _numberOnSameTeam))))
 (define (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (JR.clinitChain SequenceAI%)
   (define this (new NumberOnOwnGroupSequenceAI% [jclass "NumberOnOwnGroupSequenceAI"]))
   (NumberOnOwnGroupSequenceAI.jinit_4 this _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)

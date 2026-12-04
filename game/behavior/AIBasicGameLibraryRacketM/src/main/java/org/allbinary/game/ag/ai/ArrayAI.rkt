@@ -40,6 +40,8 @@
         (jreturn (get-field f_artificialIntelligenceInterfaceArray this)))))))
 (define (ArrayAI.jclassValue) ArrayAI%)
 
+(JR.registerClass! ArrayAI% BasicAI% #f)
+
 (define (ArrayAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
@@ -48,6 +50,7 @@
         (void)
         (set-field! f_artificialIntelligenceInterfaceArray this _artificialIntelligenceInterface))))
 (define (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasicAI%)
   (define this (new ArrayAI% [jclass "ArrayAI"]))
   (ArrayAI.jinit_3 this _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   this)

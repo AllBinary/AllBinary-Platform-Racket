@@ -54,12 +54,15 @@
       (let/ec jreturn (void))))))
 (define (AnyRandomDropCellPositionGenerator.jclassValue) AnyRandomDropCellPositionGenerator%)
 
+(JR.registerClass! AnyRandomDropCellPositionGenerator% BaseDropCellPositionGenerator% #f)
+
 (define (AnyRandomDropCellPositionGenerator.jinit_0 this)
   (BaseDropCellPositionGenerator.jinit_0 this)
     (set-field! f_list this (BasicArrayListD.jnew_0))
     (set-field! f_geographicMapInterface this (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
   (void))
 (define (AnyRandomDropCellPositionGenerator.jnew_0)
+  (JR.clinitChain BaseDropCellPositionGenerator%)
   (define this (new AnyRandomDropCellPositionGenerator% [jclass "AnyRandomDropCellPositionGenerator"]))
   (AnyRandomDropCellPositionGenerator.jinit_0 this)
   this)

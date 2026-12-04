@@ -46,6 +46,8 @@
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLESGraphics.jclassValue) OpenGLESGraphics%)
 
+(JR.registerClass! OpenGLESGraphics% Graphics% #f)
+
 (define (OpenGLESGraphics.jinit_0 this)
   (Graphics.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -53,6 +55,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLESGraphics.jnew_0)
+  (JR.clinitChain Graphics%)
   (define this (new OpenGLESGraphics% [jclass "OpenGLESGraphics"]))
   (OpenGLESGraphics.jinit_0 this)
   this)

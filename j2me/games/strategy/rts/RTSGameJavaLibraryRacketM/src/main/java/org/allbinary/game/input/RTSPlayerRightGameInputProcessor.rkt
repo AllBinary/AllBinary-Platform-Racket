@@ -29,12 +29,15 @@
         (JR.className (get-field f_rtsPlayerGameInput this)))))))
 (define (RTSPlayerRightGameInputProcessor.jclassValue) RTSPlayerRightGameInputProcessor%)
 
+(JR.registerClass! RTSPlayerRightGameInputProcessor% RTSPlayerGameInputProcessor% #f)
+
 (define (RTSPlayerRightGameInputProcessor.jinit_1 this _rtsPlayerGameInput)
   (RTSPlayerGameInputProcessor.jinit_1 this _rtsPlayerGameInput)
     (let ()
       (let/ec jreturn
         (void))))
 (define (RTSPlayerRightGameInputProcessor.jnew_1 _rtsPlayerGameInput)
+  (JR.clinitChain RTSPlayerGameInputProcessor%)
   (define this (new RTSPlayerRightGameInputProcessor% [jclass "RTSPlayerRightGameInputProcessor"]))
   (RTSPlayerRightGameInputProcessor.jinit_1 this _rtsPlayerGameInput)
   this)

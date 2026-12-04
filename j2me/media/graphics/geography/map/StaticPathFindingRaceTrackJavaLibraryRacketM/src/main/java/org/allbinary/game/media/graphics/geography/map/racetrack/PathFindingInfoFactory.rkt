@@ -40,22 +40,28 @@
         (jreturn _pathFindingInfo))))))
 (define (PathFindingInfoFactory.jclassValue) PathFindingInfoFactory%)
 
+(JR.registerClass! PathFindingInfoFactory% BasePathFindingInfoFactory% #f)
+
 (define PathFindingInfoFactory.jcell_instance 'jnone)
 (define (PathFindingInfoFactory.jstatic_instance)
+  (JR.clinitChain BasePathFindingInfoFactory%)
   (when (eq? PathFindingInfoFactory.jcell_instance 'jnone) (set! PathFindingInfoFactory.jcell_instance (PathFindingInfoFactory.jnew_0)))
   PathFindingInfoFactory.jcell_instance)
-(define (PathFindingInfoFactory.jsetstatic_instance value) (set! PathFindingInfoFactory.jcell_instance value))
+(define (PathFindingInfoFactory.jsetstatic_instance value)
+  (JR.clinitChain BasePathFindingInfoFactory%) (set! PathFindingInfoFactory.jcell_instance value))
 
 (define (PathFindingInfoFactory.jinit_0 this)
   (BasePathFindingInfoFactory.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (PathFindingInfoFactory.jnew_0)
+  (JR.clinitChain BasePathFindingInfoFactory%)
   (define this (new PathFindingInfoFactory% [jclass "PathFindingInfoFactory"]))
   (PathFindingInfoFactory.jinit_0 this)
   this)
 
 (define (PathFindingInfoFactory.jm_getInstance_0)
+  (JR.clinitChain BasePathFindingInfoFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (PathFindingInfoFactory.jstatic_instance)))))

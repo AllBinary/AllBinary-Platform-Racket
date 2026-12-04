@@ -42,17 +42,22 @@
         (jreturn (JR.newArray JR.null 0)))))))
 (define (NoPlayer.jclassValue) NoPlayer%)
 
+(JR.registerClass! NoPlayer% BasicPlayer% #f)
+
 (define NoPlayer.jcell_NO_PLAYER 'jnone)
 (define (NoPlayer.jstatic_NO_PLAYER)
+  (JR.clinitChain BasicPlayer%)
   (when (eq? NoPlayer.jcell_NO_PLAYER 'jnone) (set! NoPlayer.jcell_NO_PLAYER (NoPlayer.jnew_0)))
   NoPlayer.jcell_NO_PLAYER)
-(define (NoPlayer.jsetstatic_NO_PLAYER value) (set! NoPlayer.jcell_NO_PLAYER value))
+(define (NoPlayer.jsetstatic_NO_PLAYER value)
+  (JR.clinitChain BasicPlayer%) (set! NoPlayer.jcell_NO_PLAYER value))
 
 (define (NoPlayer.jinit_0 this)
   (BasicPlayer.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NoPlayer.jnew_0)
+  (JR.clinitChain BasicPlayer%)
   (define this (new NoPlayer% [jclass "NoPlayer"]))
   (NoPlayer.jinit_0 this)
   this)

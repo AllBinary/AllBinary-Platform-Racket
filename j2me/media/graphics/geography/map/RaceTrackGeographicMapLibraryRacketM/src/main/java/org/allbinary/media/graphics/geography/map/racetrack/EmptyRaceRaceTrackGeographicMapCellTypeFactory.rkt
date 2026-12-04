@@ -28,11 +28,15 @@
     (super-new)))
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jclassValue) EmptyRaceRaceTrackGeographicMapCellTypeFactory%)
 
+(JR.registerClass! EmptyRaceRaceTrackGeographicMapCellTypeFactory% RaceTrackGeographicMapCellTypeFactory% #f)
+
 (define EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone)
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (when (eq? EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC 'jnone) (set! EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jnew_0)))
   EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC)
-(define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value) (set! EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
+(define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jsetstatic_instanceC value)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%) (set! EmptyRaceRaceTrackGeographicMapCellTypeFactory.jcell_instanceC value))
 
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   (RaceTrackGeographicMapCellTypeFactory.jinit_0 this)
@@ -43,11 +47,13 @@
         (set-field! f_EASY_CELL_TYPE this (RaceTrackGeographicMapCellType.jnew_4 "Easy" 19 1 0))
         (set-field! f_FINISH_LINE_ROAD_CELL_TYPE this (get-field f_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE this)))))
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jnew_0)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
   (define this (new EmptyRaceRaceTrackGeographicMapCellTypeFactory% [jclass "EmptyRaceRaceTrackGeographicMapCellTypeFactory"]))
   (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jinit_0 this)
   this)
 
 (define (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance_0)
+  (JR.clinitChain RaceTrackGeographicMapCellTypeFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (EmptyRaceRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC)))))

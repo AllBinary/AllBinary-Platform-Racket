@@ -41,13 +41,16 @@
         (set-field! f_value this _value))))))
 (define (CapitalEvent.jclassValue) CapitalEvent%)
 
+(JR.registerClass! CapitalEvent% AllBinaryEventObject% #f)
+
 (define (CapitalEvent.jinit_1 this _anyType)
-  (JR.superInit this 'jsuper_1 _anyType)
+  (AllBinaryEventObject.jinit_1 this _anyType)
     
     (let ()
       (let/ec jreturn
         (void))))
 (define (CapitalEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new CapitalEvent% [jclass "CapitalEvent"]))
   (CapitalEvent.jinit_1 this _anyType)
   this)

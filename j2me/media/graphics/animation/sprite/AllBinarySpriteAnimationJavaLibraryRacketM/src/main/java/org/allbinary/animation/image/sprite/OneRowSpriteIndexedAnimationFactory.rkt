@@ -50,6 +50,8 @@
             (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (JR.className (get-field f_animationBehaviorFactory this)))))))))))
 (define (OneRowSpriteIndexedAnimationFactory.jclassValue) OneRowSpriteIndexedAnimationFactory%)
 
+(JR.registerClass! OneRowSpriteIndexedAnimationFactory% BaseImageAnimationFactory% #f)
+
 (define (OneRowSpriteIndexedAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
@@ -57,11 +59,13 @@
       (let/ec jreturn
         (void))))
 (define (OneRowSpriteIndexedAnimationFactory.jnew_7 _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
   (define this (new OneRowSpriteIndexedAnimationFactory% [jclass "OneRowSpriteIndexedAnimationFactory"]))
   (OneRowSpriteIndexedAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   this)
 
 (define (OneRowSpriteIndexedAnimationFactory.jm_createFactoryDX_3 _image _dx _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_oneRowSpriteIndexedAnimationFactory JR.null])
       (let/ec jreturn
         (set! _oneRowSpriteIndexedAnimationFactory (OneRowSpriteIndexedAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory))
@@ -69,6 +73,7 @@
         (jreturn _oneRowSpriteIndexedAnimationFactory))))
 
 (define (OneRowSpriteIndexedAnimationFactory.jm_createFactoryDXY_4 _image _dx _dy _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_oneRowSpriteIndexedAnimationFactory JR.null])
       (let/ec jreturn
         (set! _oneRowSpriteIndexedAnimationFactory (OneRowSpriteIndexedAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory))
@@ -76,11 +81,13 @@
         (jreturn _oneRowSpriteIndexedAnimationFactory))))
 
 (define (OneRowSpriteIndexedAnimationFactory.jm_createFactoryWH_4 _image _width _height _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (OneRowSpriteIndexedAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) _width _height 0 0 _animationBehaviorFactory)))))
 
 (define (OneRowSpriteIndexedAnimationFactory.jm_createFactory_2 _image _animationBehaviorFactory)
+  (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (OneRowSpriteIndexedAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)))))

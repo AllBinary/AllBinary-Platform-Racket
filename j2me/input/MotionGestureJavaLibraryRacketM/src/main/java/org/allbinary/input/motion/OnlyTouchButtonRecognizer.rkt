@@ -49,6 +49,8 @@
             (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId))))))))
 (define (OnlyTouchButtonRecognizer.jclassValue) OnlyTouchButtonRecognizer%)
 
+(JR.registerClass! OnlyTouchButtonRecognizer% MotionRecognizer% #f)
+
 (define (OnlyTouchButtonRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
     
@@ -57,6 +59,7 @@
       (let/ec jreturn
         (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
 (define (OnlyTouchButtonRecognizer.jnew_0)
+  (JR.clinitChain MotionRecognizer%)
   (define this (new OnlyTouchButtonRecognizer% [jclass "OnlyTouchButtonRecognizer"]))
   (OnlyTouchButtonRecognizer.jinit_0 this)
   this)

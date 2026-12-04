@@ -41,6 +41,8 @@
         (jreturn (get-field f_TRUE this)))))))
 (define (ThrustAIVisitor.jclassValue) ThrustAIVisitor%)
 
+(JR.registerClass! ThrustAIVisitor% Visitor% #f)
+
 (define (ThrustAIVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -48,6 +50,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (ThrustAIVisitor.jnew_0)
+  (JR.clinitChain Visitor%)
   (define this (new ThrustAIVisitor% [jclass "ThrustAIVisitor"]))
   (ThrustAIVisitor.jinit_0 this)
   this)

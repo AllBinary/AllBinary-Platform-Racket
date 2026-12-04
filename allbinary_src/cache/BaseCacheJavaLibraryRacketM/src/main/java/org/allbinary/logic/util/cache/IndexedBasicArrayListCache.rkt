@@ -67,6 +67,8 @@
         (set-field! f_index this 0))))))
 (define (IndexedBasicArrayListCache.jclassValue) IndexedBasicArrayListCache%)
 
+(JR.registerClass! IndexedBasicArrayListCache% BaseBasicArrayListCache% #f)
+
 (define (IndexedBasicArrayListCache.jinit_0 this)
   (BaseBasicArrayListCache.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
@@ -75,11 +77,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (IndexedBasicArrayListCache.jnew_0)
+  (JR.clinitChain BaseBasicArrayListCache%)
   (define this (new IndexedBasicArrayListCache% [jclass "IndexedBasicArrayListCache"]))
   (IndexedBasicArrayListCache.jinit_0 this)
   this)
 
 (define (IndexedBasicArrayListCache.jm_createCache_1 _size)
+  (JR.clinitChain BaseBasicArrayListCache%)
     (let ([_indexedBasicArrayListCache JR.null])
       (let/ec jreturn
         (set! _indexedBasicArrayListCache (IndexedBasicArrayListCache.jnew_0))

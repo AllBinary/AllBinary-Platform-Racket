@@ -33,11 +33,14 @@
       (let/ec jreturn (void))))))
 (define (InitUpdatePaintable.jclassValue) InitUpdatePaintable%)
 
+(JR.registerClass! InitUpdatePaintable% Paintable% #f)
+
 (define (InitUpdatePaintable.jinit_0 this)
   (Paintable.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (InitUpdatePaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new InitUpdatePaintable% [jclass "InitUpdatePaintable"]))
   (InitUpdatePaintable.jinit_0 this)
   this)

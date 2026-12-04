@@ -50,17 +50,23 @@
         (send (get-field f_motionGestureRecognizer this) jm_processDraggedMotionEvent_3 _point _deviceId _modifiers))))))
 (define (GestureOnlyMotionRecognizer.jclassValue) GestureOnlyMotionRecognizer%)
 
+(JR.registerClass! GestureOnlyMotionRecognizer% MotionRecognizer% #f)
+
 (define GestureOnlyMotionRecognizer.jcell_index 'jnone)
 (define (GestureOnlyMotionRecognizer.jstatic_index)
+  (JR.clinitChain MotionRecognizer%)
   (when (eq? GestureOnlyMotionRecognizer.jcell_index 'jnone) (set! GestureOnlyMotionRecognizer.jcell_index 0))
   GestureOnlyMotionRecognizer.jcell_index)
-(define (GestureOnlyMotionRecognizer.jsetstatic_index value) (set! GestureOnlyMotionRecognizer.jcell_index value))
+(define (GestureOnlyMotionRecognizer.jsetstatic_index value)
+  (JR.clinitChain MotionRecognizer%) (set! GestureOnlyMotionRecognizer.jcell_index value))
 
 (define GestureOnlyMotionRecognizer.jcell_pointCircularPool 'jnone)
 (define (GestureOnlyMotionRecognizer.jstatic_pointCircularPool)
+  (JR.clinitChain MotionRecognizer%)
   (when (eq? GestureOnlyMotionRecognizer.jcell_pointCircularPool 'jnone) (set! GestureOnlyMotionRecognizer.jcell_pointCircularPool (GPointCircularPool.jnew_1 40)))
   GestureOnlyMotionRecognizer.jcell_pointCircularPool)
-(define (GestureOnlyMotionRecognizer.jsetstatic_pointCircularPool value) (set! GestureOnlyMotionRecognizer.jcell_pointCircularPool value))
+(define (GestureOnlyMotionRecognizer.jsetstatic_pointCircularPool value)
+  (JR.clinitChain MotionRecognizer%) (set! GestureOnlyMotionRecognizer.jcell_pointCircularPool value))
 
 (define (GestureOnlyMotionRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
@@ -71,6 +77,7 @@
         (set-field! f_id this (let ([jvalue (GestureOnlyMotionRecognizer.jstatic_index)]) (set! GestureOnlyMotionRecognizer.jcell_index (JR.i32 (+ (GestureOnlyMotionRecognizer.jstatic_index) 1))) jvalue))
         (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this))))))
 (define (GestureOnlyMotionRecognizer.jnew_0)
+  (JR.clinitChain MotionRecognizer%)
   (define this (new GestureOnlyMotionRecognizer% [jclass "GestureOnlyMotionRecognizer"]))
   (GestureOnlyMotionRecognizer.jinit_0 this)
   this)

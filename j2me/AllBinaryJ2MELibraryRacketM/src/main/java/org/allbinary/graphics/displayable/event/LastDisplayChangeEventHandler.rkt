@@ -30,22 +30,28 @@
         (send _displayChangeEventListener jm_onDisplayChangeEvent_1 _eventObject))))))
 (define (LastDisplayChangeEventHandler.jclassValue) LastDisplayChangeEventHandler%)
 
+(JR.registerClass! LastDisplayChangeEventHandler% BasicEventHandler% #f)
+
 (define LastDisplayChangeEventHandler.jcell_SINGLETON 'jnone)
 (define (LastDisplayChangeEventHandler.jstatic_SINGLETON)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? LastDisplayChangeEventHandler.jcell_SINGLETON 'jnone) (set! LastDisplayChangeEventHandler.jcell_SINGLETON (LastDisplayChangeEventHandler.jnew_0)))
   LastDisplayChangeEventHandler.jcell_SINGLETON)
-(define (LastDisplayChangeEventHandler.jsetstatic_SINGLETON value) (set! LastDisplayChangeEventHandler.jcell_SINGLETON value))
+(define (LastDisplayChangeEventHandler.jsetstatic_SINGLETON value)
+  (JR.clinitChain BasicEventHandler%) (set! LastDisplayChangeEventHandler.jcell_SINGLETON value))
 
 (define (LastDisplayChangeEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (LastDisplayChangeEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new LastDisplayChangeEventHandler% [jclass "LastDisplayChangeEventHandler"]))
   (LastDisplayChangeEventHandler.jinit_0 this)
   this)
 
 (define (LastDisplayChangeEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (LastDisplayChangeEventHandler.jstatic_SINGLETON)))))

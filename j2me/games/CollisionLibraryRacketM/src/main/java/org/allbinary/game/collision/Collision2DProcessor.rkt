@@ -21,10 +21,13 @@
             (jreturn #t))))))))
 (define (Collision2DProcessor.jclassValue) Collision2DProcessor%)
 
+(JR.registerClass! Collision2DProcessor% CollisionProcessor% #f)
+
 (define (Collision2DProcessor.jinit_0 this)
   (CollisionProcessor.jinit_0 this)
   (void))
 (define (Collision2DProcessor.jnew_0)
+  (JR.clinitChain CollisionProcessor%)
   (define this (new Collision2DProcessor% [jclass "Collision2DProcessor"]))
   (Collision2DProcessor.jinit_0 this)
   this)

@@ -26,6 +26,8 @@
     (super-new)))
 (define (MotionGestureInput.jclassValue) MotionGestureInput%)
 
+(JR.registerClass! MotionGestureInput% Input% #f)
+
 (define (MotionGestureInput.jinit_2 this _id _name)
   (Input.jinit_2 this _id _name)
     (let ([_inputFactory JR.null])
@@ -34,6 +36,7 @@
         (set! _inputFactory (InputFactory.jm_getInstance_0))
         (send _inputFactory jm_add_2 (send this jm_getId_0) this))))
 (define (MotionGestureInput.jnew_2 _id _name)
+  (JR.clinitChain Input%)
   (define this (new MotionGestureInput% [jclass "MotionGestureInput"]))
   (MotionGestureInput.jinit_2 this _id _name)
   this)

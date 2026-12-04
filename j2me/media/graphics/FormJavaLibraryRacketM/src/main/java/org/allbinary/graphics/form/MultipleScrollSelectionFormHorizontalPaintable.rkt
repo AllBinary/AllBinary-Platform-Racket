@@ -30,6 +30,8 @@
         (jreturn (send (get-field f_multipleScrollSelectionForm this) jm_paintHorizontal_5 _graphics _index _item _dx _dy)))))))
 (define (MultipleScrollSelectionFormHorizontalPaintable.jclassValue) MultipleScrollSelectionFormHorizontalPaintable%)
 
+(JR.registerClass! MultipleScrollSelectionFormHorizontalPaintable% ItemIndexPaintable% #f)
+
 (define (MultipleScrollSelectionFormHorizontalPaintable.jinit_1 this _multipleScrollSelectionForm)
   (ItemIndexPaintable.jinit_0 this)
     
@@ -37,6 +39,7 @@
       (let/ec jreturn
         (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
 (define (MultipleScrollSelectionFormHorizontalPaintable.jnew_1 _multipleScrollSelectionForm)
+  (JR.clinitChain ItemIndexPaintable%)
   (define this (new MultipleScrollSelectionFormHorizontalPaintable% [jclass "MultipleScrollSelectionFormHorizontalPaintable"]))
   (MultipleScrollSelectionFormHorizontalPaintable.jinit_1 this _multipleScrollSelectionForm)
   this)

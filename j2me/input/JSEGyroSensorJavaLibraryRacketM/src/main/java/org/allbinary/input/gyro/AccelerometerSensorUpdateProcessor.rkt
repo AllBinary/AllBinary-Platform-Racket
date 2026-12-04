@@ -45,10 +45,13 @@
             (raise (JR.newException "Exception" "Sensor Feature Not Set")))))))))))
 (define (AccelerometerSensorUpdateProcessor.jclassValue) AccelerometerSensorUpdateProcessor%)
 
+(JR.registerClass! AccelerometerSensorUpdateProcessor% Processor% #f)
+
 (define (AccelerometerSensorUpdateProcessor.jinit_0 this)
   (Processor.jinit_0 this)
   (void))
 (define (AccelerometerSensorUpdateProcessor.jnew_0)
+  (JR.clinitChain Processor%)
   (define this (new AccelerometerSensorUpdateProcessor% [jclass "AccelerometerSensorUpdateProcessor"]))
   (AccelerometerSensorUpdateProcessor.jinit_0 this)
   this)

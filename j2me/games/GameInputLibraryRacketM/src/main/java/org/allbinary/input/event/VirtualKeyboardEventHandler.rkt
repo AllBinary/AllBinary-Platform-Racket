@@ -49,11 +49,15 @@
             (send this jm_fireEvent_1 (get-field f_HIDE_EVENT this))))))))
 (define (VirtualKeyboardEventHandler.jclassValue) VirtualKeyboardEventHandler%)
 
+(JR.registerClass! VirtualKeyboardEventHandler% BasicEventHandler% #f)
+
 (define VirtualKeyboardEventHandler.jcell_gameKeyEventHandler 'jnone)
 (define (VirtualKeyboardEventHandler.jstatic_gameKeyEventHandler)
+  (JR.clinitChain BasicEventHandler%)
   (when (eq? VirtualKeyboardEventHandler.jcell_gameKeyEventHandler 'jnone) (set! VirtualKeyboardEventHandler.jcell_gameKeyEventHandler (VirtualKeyboardEventHandler.jnew_0)))
   VirtualKeyboardEventHandler.jcell_gameKeyEventHandler)
-(define (VirtualKeyboardEventHandler.jsetstatic_gameKeyEventHandler value) (set! VirtualKeyboardEventHandler.jcell_gameKeyEventHandler value))
+(define (VirtualKeyboardEventHandler.jsetstatic_gameKeyEventHandler value)
+  (JR.clinitChain BasicEventHandler%) (set! VirtualKeyboardEventHandler.jcell_gameKeyEventHandler value))
 
 (define (VirtualKeyboardEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
@@ -62,11 +66,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (VirtualKeyboardEventHandler.jnew_0)
+  (JR.clinitChain BasicEventHandler%)
   (define this (new VirtualKeyboardEventHandler% [jclass "VirtualKeyboardEventHandler"]))
   (VirtualKeyboardEventHandler.jinit_0 this)
   this)
 
 (define (VirtualKeyboardEventHandler.jm_getInstance_0)
+  (JR.clinitChain BasicEventHandler%)
     (let ()
       (let/ec jreturn
         (jreturn (VirtualKeyboardEventHandler.jstatic_gameKeyEventHandler)))))

@@ -92,6 +92,8 @@
         (jreturn (get-field f_textFieldItem this)))))))
 (define (CustomTextBox.jclassValue) CustomTextBox%)
 
+(JR.registerClass! CustomTextBox% GameCommandCanvas% #f)
+
 (define (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (GameCommandCanvas.jinit_4 this _cmdListener _label _backgroundBasicColor _foregroundBasicColor)
     
@@ -105,6 +107,7 @@
         (set-field! f_textFieldItem this _textFieldItem)
         (send this jm_setTitle_1 _label))))
 (define (CustomTextBox.jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain GameCommandCanvas%)
   (define this (new CustomTextBox% [jclass "CustomTextBox"]))
   (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   this)

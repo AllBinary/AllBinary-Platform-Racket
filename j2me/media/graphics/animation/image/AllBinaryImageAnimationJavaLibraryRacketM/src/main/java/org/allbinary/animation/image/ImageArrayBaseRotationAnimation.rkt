@@ -126,6 +126,8 @@
         (send _disposalUtil jm_disposeImage_1 (get-field f_currentImage this)))))))
 (define (ImageArrayBaseRotationAnimation.jclassValue) ImageArrayBaseRotationAnimation%)
 
+(JR.registerClass! ImageArrayBaseRotationAnimation% RotationAnimation% #f)
+
 (define (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
     (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
@@ -141,6 +143,7 @@
         (send this jm_setImageArray_1 (send (get-field f_imageModifierUtil this) jm_getImageArray_1 _originalImageArray))
         (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) (JR.className (get-field f_circularIndexUtil this)))))))
 (define (ImageArrayBaseRotationAnimation.jnew_3 _originalImageArray _angleInfo _animationBehavior)
+  (JR.clinitChain RotationAnimation%)
   (define this (new ImageArrayBaseRotationAnimation% [jclass "ImageArrayBaseRotationAnimation"]))
   (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
   this)

@@ -103,11 +103,15 @@
         (jreturn (get-field f_rtsLayer this)))))))
 (define (UpgradableRTSLayerHudPaintable.jclassValue) UpgradableRTSLayerHudPaintable%)
 
+(JR.registerClass! UpgradableRTSLayerHudPaintable% SelectionHudPaintable% #f)
+
 (define UpgradableRTSLayerHudPaintable.jcell_instance 'jnone)
 (define (UpgradableRTSLayerHudPaintable.jstatic_instance)
+  (JR.clinitChain SelectionHudPaintable%)
   (when (eq? UpgradableRTSLayerHudPaintable.jcell_instance 'jnone) (set! UpgradableRTSLayerHudPaintable.jcell_instance (UpgradableRTSLayerHudPaintable.jnew_0)))
   UpgradableRTSLayerHudPaintable.jcell_instance)
-(define (UpgradableRTSLayerHudPaintable.jsetstatic_instance value) (set! UpgradableRTSLayerHudPaintable.jcell_instance value))
+(define (UpgradableRTSLayerHudPaintable.jsetstatic_instance value)
+  (JR.clinitChain SelectionHudPaintable%) (set! UpgradableRTSLayerHudPaintable.jcell_instance value))
 
 (define (UpgradableRTSLayerHudPaintable.jinit_0 this)
   (SelectionHudPaintable.jinit_0 this)
@@ -126,11 +130,13 @@
     (let ()
       (let/ec jreturn (void))))
 (define (UpgradableRTSLayerHudPaintable.jnew_0)
+  (JR.clinitChain SelectionHudPaintable%)
   (define this (new UpgradableRTSLayerHudPaintable% [jclass "UpgradableRTSLayerHudPaintable"]))
   (UpgradableRTSLayerHudPaintable.jinit_0 this)
   this)
 
 (define (UpgradableRTSLayerHudPaintable.jm_getInstance_0)
+  (JR.clinitChain SelectionHudPaintable%)
     (let ()
       (let/ec jreturn
         (jreturn (UpgradableRTSLayerHudPaintable.jstatic_instance)))))

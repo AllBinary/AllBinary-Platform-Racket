@@ -34,22 +34,28 @@
       (let/ec jreturn (void))))))
 (define (NoCompleteMotionGestureInputEventListener.jclassValue) NoCompleteMotionGestureInputEventListener%)
 
+(JR.registerClass! NoCompleteMotionGestureInputEventListener% CompleteMotionGestureInputEventListener% #f)
+
 (define NoCompleteMotionGestureInputEventListener.jcell_instance 'jnone)
 (define (NoCompleteMotionGestureInputEventListener.jstatic_instance)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%)
   (when (eq? NoCompleteMotionGestureInputEventListener.jcell_instance 'jnone) (set! NoCompleteMotionGestureInputEventListener.jcell_instance (NoCompleteMotionGestureInputEventListener.jnew_0)))
   NoCompleteMotionGestureInputEventListener.jcell_instance)
-(define (NoCompleteMotionGestureInputEventListener.jsetstatic_instance value) (set! NoCompleteMotionGestureInputEventListener.jcell_instance value))
+(define (NoCompleteMotionGestureInputEventListener.jsetstatic_instance value)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%) (set! NoCompleteMotionGestureInputEventListener.jcell_instance value))
 
 (define (NoCompleteMotionGestureInputEventListener.jinit_0 this)
   (CompleteMotionGestureInputEventListener.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NoCompleteMotionGestureInputEventListener.jnew_0)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%)
   (define this (new NoCompleteMotionGestureInputEventListener% [jclass "NoCompleteMotionGestureInputEventListener"]))
   (NoCompleteMotionGestureInputEventListener.jinit_0 this)
   this)
 
 (define (NoCompleteMotionGestureInputEventListener.jm_getInstance_0)
+  (JR.clinitChain CompleteMotionGestureInputEventListener%)
     (let ()
       (let/ec jreturn
         (jreturn (NoCompleteMotionGestureInputEventListener.jstatic_instance)))))

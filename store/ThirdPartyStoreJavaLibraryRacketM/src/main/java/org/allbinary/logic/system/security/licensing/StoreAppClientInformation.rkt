@@ -32,6 +32,8 @@
         (jreturn (get-field f_longArrayIdentifier this)))))))
 (define (StoreAppClientInformation.jclassValue) StoreAppClientInformation%)
 
+(JR.registerClass! StoreAppClientInformation% AbeClientInformation% #f)
+
 (define (StoreAppClientInformation.jinit_5 this _name _version _specialName _shortName _longArrayIdentifier)
   (AbeClientInformation.jinit_4 this _name _version _specialName _shortName)
     
@@ -40,6 +42,7 @@
         (void)
         (set-field! f_longArrayIdentifier this _longArrayIdentifier))))
 (define (StoreAppClientInformation.jnew_5 _name _version _specialName _shortName _longArrayIdentifier)
+  (JR.clinitChain AbeClientInformation%)
   (define this (new StoreAppClientInformation% [jclass "StoreAppClientInformation"]))
   (StoreAppClientInformation.jinit_5 this _name _version _specialName _shortName _longArrayIdentifier)
   this)

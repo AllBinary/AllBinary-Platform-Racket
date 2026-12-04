@@ -91,6 +91,8 @@
         (jreturn (super jm_getBackgroundBasicColor_0)))))))
 (define (BaseRaceTrackGeographicMap.jclassValue) BaseRaceTrackGeographicMap%)
 
+(JR.registerClass! BaseRaceTrackGeographicMap% BasicGeographicMap% #f)
+
 (define (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
   (BasicGeographicMap.jinit_9 this (send _raceTrackInfo jm_getId_0) (send _raceTrackInfo jm_getName_0) (send _raceTrackData jm_getCellTypeIdToGeographicMapCellTypeArray_0) _tiledLayer (send _raceTrackInfo jm_getForegroundBasicColor_0) (send _raceTrackInfo jm_getBackgroundBasicColor_0) _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -117,6 +119,7 @@
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings))
             (raise (JR.newException "Exception" _error)))))))
 (define (BaseRaceTrackGeographicMap.jnew_7 _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
+  (JR.clinitChain BasicGeographicMap%)
   (define this (new BaseRaceTrackGeographicMap% [jclass "BaseRaceTrackGeographicMap"]))
   (BaseRaceTrackGeographicMap.jinit_7 this _raceTrackInfo _raceTrackData _tiledLayer _miniGeographicMap _geographicMapCellPositionFactoryInterface _geographicMapCellPositionBaseFactory _geographicMapCellTypeFactory)
   this)

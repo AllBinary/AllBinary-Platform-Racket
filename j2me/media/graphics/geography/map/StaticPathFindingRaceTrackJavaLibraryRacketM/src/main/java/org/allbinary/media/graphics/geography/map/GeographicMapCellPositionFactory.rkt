@@ -46,22 +46,28 @@
             (jreturn _geographicMapCellPositionFactoryCanBeNull))))))))
 (define (GeographicMapCellPositionFactory.jclassValue) GeographicMapCellPositionFactory%)
 
+(JR.registerClass! GeographicMapCellPositionFactory% GeographicMapCellPositionBaseFactory% #f)
+
 (define GeographicMapCellPositionFactory.jcell_hashtable 'jnone)
 (define (GeographicMapCellPositionFactory.jstatic_hashtable)
+  (JR.clinitChain GeographicMapCellPositionBaseFactory%)
   (when (eq? GeographicMapCellPositionFactory.jcell_hashtable 'jnone) (set! GeographicMapCellPositionFactory.jcell_hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
   GeographicMapCellPositionFactory.jcell_hashtable)
-(define (GeographicMapCellPositionFactory.jsetstatic_hashtable value) (set! GeographicMapCellPositionFactory.jcell_hashtable value))
+(define (GeographicMapCellPositionFactory.jsetstatic_hashtable value)
+  (JR.clinitChain GeographicMapCellPositionBaseFactory%) (set! GeographicMapCellPositionFactory.jcell_hashtable value))
 
 (define (GeographicMapCellPositionFactory.jinit_0 this)
   (GeographicMapCellPositionBaseFactory.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (GeographicMapCellPositionFactory.jnew_0)
+  (JR.clinitChain GeographicMapCellPositionBaseFactory%)
   (define this (new GeographicMapCellPositionFactory% [jclass "GeographicMapCellPositionFactory"]))
   (GeographicMapCellPositionFactory.jinit_0 this)
   this)
 
 (define (GeographicMapCellPositionFactory.jm_getHashtable_0)
+  (JR.clinitChain GeographicMapCellPositionBaseFactory%)
     (let ()
       (let/ec jreturn
         (jreturn (GeographicMapCellPositionFactory.jstatic_hashtable)))))

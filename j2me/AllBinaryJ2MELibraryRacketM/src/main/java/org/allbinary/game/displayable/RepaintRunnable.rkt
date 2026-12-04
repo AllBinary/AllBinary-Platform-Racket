@@ -38,6 +38,8 @@
             (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0)))))))
 (define (RepaintRunnable.jclassValue) RepaintRunnable%)
 
+(JR.registerClass! RepaintRunnable% ARunnable% #f)
+
 (define (RepaintRunnable.jinit_1 this _canvas)
   (ARunnable.jinit_0 this)
     
@@ -45,6 +47,7 @@
       (let/ec jreturn
         (set-field! f_canvas this _canvas))))
 (define (RepaintRunnable.jnew_1 _canvas)
+  (JR.clinitChain ARunnable%)
   (define this (new RepaintRunnable% [jclass "RepaintRunnable"]))
   (RepaintRunnable.jinit_1 this _canvas)
   this)

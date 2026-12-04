@@ -74,6 +74,8 @@
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (ImageAnimation.jclassValue) ImageAnimation%)
 
+(JR.registerClass! ImageAnimation% IndexedAnimation% #f)
+
 (define (ImageAnimation.jinit_2 this _image _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
@@ -83,6 +85,7 @@
         (void)
         (set-field! f_image this _image))))
 (define (ImageAnimation.jnew_2 _image _animationBehavior)
+  (JR.clinitChain IndexedAnimation%)
   (define this (new ImageAnimation% [jclass "ImageAnimation"]))
   (ImageAnimation.jinit_2 this _image _animationBehavior)
   this)

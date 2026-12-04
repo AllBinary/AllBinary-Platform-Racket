@@ -48,6 +48,8 @@
         (set-field! f_changedDirection this #t))))))
 (define (RandomPatrolAI.jclassValue) RandomPatrolAI%)
 
+(JR.registerClass! RandomPatrolAI% BasePatrolAI% #f)
+
 (define (RandomPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasePatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
     (set-field! f_changedDirection this #t)
@@ -56,6 +58,7 @@
         (void)
         (send this jm_updateRandomDistance_0))))
 (define (RandomPatrolAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
+  (JR.clinitChain BasePatrolAI%)
   (define this (new RandomPatrolAI% [jclass "RandomPatrolAI"]))
   (RandomPatrolAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   this)

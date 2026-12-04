@@ -125,6 +125,8 @@
                 (send _unitLayer jm_setPosition_3 _x _y (send _unitLayer jm_getZP_0)))))))))))
 (define (CollidableUnitBehavior.jclassValue) CollidableUnitBehavior%)
 
+(JR.registerClass! CollidableUnitBehavior% CollidableRTSBehavior% #f)
+
 (define (CollidableUnitBehavior.jinit_1 this _collidable)
   (CollidableRTSBehavior.jinit_1 this _collidable)
     (set-field! f_layerPartialCellPositionsUtil this (LayerPartialCellPositionsUtil.jm_getInstance_0))
@@ -133,6 +135,7 @@
       (let/ec jreturn
         (void))))
 (define (CollidableUnitBehavior.jnew_1 _collidable)
+  (JR.clinitChain CollidableRTSBehavior%)
   (define this (new CollidableUnitBehavior% [jclass "CollidableUnitBehavior"]))
   (CollidableUnitBehavior.jinit_1 this _collidable)
   this)
@@ -161,10 +164,13 @@
                 (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
 (define (CollidableUnitBehavior_SimpleSteeringVisitor.jclassValue) CollidableUnitBehavior_SimpleSteeringVisitor%)
 
+(JR.registerClass! CollidableUnitBehavior_SimpleSteeringVisitor% SteeringVisitor% #f)
+
 (define (CollidableUnitBehavior_SimpleSteeringVisitor.jinit_0 this)
   (SteeringVisitor.jinit_0 this)
   (void))
 (define (CollidableUnitBehavior_SimpleSteeringVisitor.jnew_0)
+  (JR.clinitChain SteeringVisitor%)
   (define this (new CollidableUnitBehavior_SimpleSteeringVisitor% [jclass "CollidableUnitBehavior_SimpleSteeringVisitor"]))
   (CollidableUnitBehavior_SimpleSteeringVisitor.jinit_0 this)
   this)

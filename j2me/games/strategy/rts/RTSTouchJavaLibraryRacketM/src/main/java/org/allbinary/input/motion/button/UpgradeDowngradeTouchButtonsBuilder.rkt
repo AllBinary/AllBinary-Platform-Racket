@@ -56,10 +56,14 @@
             (jreturn _list)))))))
 (define (UpgradeDowngradeTouchButtonsBuilder.jclassValue) UpgradeDowngradeTouchButtonsBuilder%)
 
+(JR.registerClass! UpgradeDowngradeTouchButtonsBuilder% BaseTouchInput% #f)
+
 (define (UpgradeDowngradeTouchButtonsBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (UpgradeDowngradeTouchButtonsBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new UpgradeDowngradeTouchButtonsBuilder% [jclass "UpgradeDowngradeTouchButtonsBuilder"]))
   (UpgradeDowngradeTouchButtonsBuilder.jinit_0 this)
   this)

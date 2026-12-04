@@ -59,6 +59,8 @@
             (send _highScoresCanvas jm_executeUpdate_0)))))))
 (define (HighScoreRunnable.jclassValue) HighScoreRunnable%)
 
+(JR.registerClass! HighScoreRunnable% ARunnable% #f)
+
 (define (HighScoreRunnable.jinit_1 this _highScoresCanvas)
   (ARunnable.jinit_0 this)
     
@@ -66,6 +68,7 @@
       (let/ec jreturn
         (set-field! f_highScoresCanvas this _highScoresCanvas))))
 (define (HighScoreRunnable.jnew_1 _highScoresCanvas)
+  (JR.clinitChain ARunnable%)
   (define this (new HighScoreRunnable% [jclass "HighScoreRunnable"]))
   (HighScoreRunnable.jinit_1 this _highScoresCanvas)
   this)

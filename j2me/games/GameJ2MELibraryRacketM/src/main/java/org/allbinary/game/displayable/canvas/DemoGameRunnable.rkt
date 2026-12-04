@@ -43,6 +43,8 @@
         (send (get-field f_demoCanvas this) jm_processLoopSleep_0))))))
 (define (DemoGameRunnable.jclassValue) DemoGameRunnable%)
 
+(JR.registerClass! DemoGameRunnable% GameRunnable% #f)
+
 (define (DemoGameRunnable.jinit_1 this _demoCanvas)
   (GameRunnable.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -52,6 +54,7 @@
       (let/ec jreturn
         (set-field! f_demoCanvas this _demoCanvas))))
 (define (DemoGameRunnable.jnew_1 _demoCanvas)
+  (JR.clinitChain GameRunnable%)
   (define this (new DemoGameRunnable% [jclass "DemoGameRunnable"]))
   (DemoGameRunnable.jinit_1 this _demoCanvas)
   this)

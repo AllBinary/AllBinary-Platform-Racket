@@ -43,10 +43,14 @@
         (send (get-field f_baseTouchInputList this) jm_add_1 _baseTouchInput))))))
 (define (TouchButtonsListBuilder.jclassValue) TouchButtonsListBuilder%)
 
+(JR.registerClass! TouchButtonsListBuilder% BaseTouchInput% #f)
+
 (define (TouchButtonsListBuilder.jinit_0 this)
+  (BaseTouchInput.jinit_0 this)
     (set-field! f_baseTouchInputList this (BasicArrayListD.jnew_0))
   (void))
 (define (TouchButtonsListBuilder.jnew_0)
+  (JR.clinitChain BaseTouchInput%)
   (define this (new TouchButtonsListBuilder% [jclass "TouchButtonsListBuilder"]))
   (TouchButtonsListBuilder.jinit_0 this)
   this)

@@ -29,21 +29,27 @@
         (jreturn (JR.className (get-field f_list this))))))))
 (define (ChangedGameFeatureListener.jclassValue) ChangedGameFeatureListener%)
 
+(JR.registerClass! ChangedGameFeatureListener% BaseChangedGameFeatureListener% #f)
+
 (define ChangedGameFeatureListener.jcell_gameFeatureListener 'jnone)
 (define (ChangedGameFeatureListener.jstatic_gameFeatureListener)
+  (JR.clinitChain BaseChangedGameFeatureListener%)
   (when (eq? ChangedGameFeatureListener.jcell_gameFeatureListener 'jnone) (set! ChangedGameFeatureListener.jcell_gameFeatureListener (ChangedGameFeatureListener.jnew_0)))
   ChangedGameFeatureListener.jcell_gameFeatureListener)
-(define (ChangedGameFeatureListener.jsetstatic_gameFeatureListener value) (set! ChangedGameFeatureListener.jcell_gameFeatureListener value))
+(define (ChangedGameFeatureListener.jsetstatic_gameFeatureListener value)
+  (JR.clinitChain BaseChangedGameFeatureListener%) (set! ChangedGameFeatureListener.jcell_gameFeatureListener value))
 
 (define (ChangedGameFeatureListener.jinit_0 this)
   (BaseChangedGameFeatureListener.jinit_0 this)
   (void))
 (define (ChangedGameFeatureListener.jnew_0)
+  (JR.clinitChain BaseChangedGameFeatureListener%)
   (define this (new ChangedGameFeatureListener% [jclass "ChangedGameFeatureListener"]))
   (ChangedGameFeatureListener.jinit_0 this)
   this)
 
 (define (ChangedGameFeatureListener.jm_getInstance_0)
+  (JR.clinitChain BaseChangedGameFeatureListener%)
     (let ()
       (let/ec jreturn
         (jreturn (ChangedGameFeatureListener.jstatic_gameFeatureListener)))))

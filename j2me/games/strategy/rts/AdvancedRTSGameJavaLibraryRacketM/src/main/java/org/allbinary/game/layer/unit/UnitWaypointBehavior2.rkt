@@ -250,7 +250,7 @@
             (set! _point (send _geographicMapCellPosition jm_getMidPoint_0))
             (set! _afterNextPoint (send (get-field f_afterNextUnvisitedPathGeographicMapCellPosition this) jm_getMidPoint_0))
             (set! _beyondMidPoint #t)
-            (if (eq? (send _geographicMapCellPosition jm_getColumn_0) (send (get-field f_afterNextUnvisitedPathGeographicMapCellPosition this) jm_getColumn_0))
+            (if (= (send _geographicMapCellPosition jm_getColumn_0) (send (get-field f_afterNextUnvisitedPathGeographicMapCellPosition this) jm_getColumn_0))
                 (begin
                 (void))
                 (if (< (send _point jm_getX_0) (send _afterNextPoint jm_getX_0))
@@ -262,7 +262,7 @@
                 (when (> (JR.i32 (+ (send _unitLayer jm_getXP_0) (send _unitLayer jm_getHalfWidth_0))) (send _point jm_getX_0))
                     (begin
                     (set! _beyondMidPoint #f))))))
-            (if (eq? (send _geographicMapCellPosition jm_getRow_0) (send (get-field f_afterNextUnvisitedPathGeographicMapCellPosition this) jm_getRow_0))
+            (if (= (send _geographicMapCellPosition jm_getRow_0) (send (get-field f_afterNextUnvisitedPathGeographicMapCellPosition this) jm_getRow_0))
                 (begin
                 (void))
                 (if (< (send _point jm_getY_0) (send _afterNextPoint jm_getY_0))
@@ -451,23 +451,31 @@
         (jreturn (JR.className (get-field f_associatedAdvancedRTSGameLayer this))))))))
 (define (UnitWaypointBehavior2.jclassValue) UnitWaypointBehavior2%)
 
+(JR.registerClass! UnitWaypointBehavior2% UnitWaypointBehavior% #f)
+
 (define UnitWaypointBehavior2.jcell_runningWaypointPathList 'jnone)
 (define (UnitWaypointBehavior2.jstatic_runningWaypointPathList)
+  (JR.clinitChain UnitWaypointBehavior%)
   (when (eq? UnitWaypointBehavior2.jcell_runningWaypointPathList 'jnone) (set! UnitWaypointBehavior2.jcell_runningWaypointPathList (BasicArrayListD.jnew_0)))
   UnitWaypointBehavior2.jcell_runningWaypointPathList)
-(define (UnitWaypointBehavior2.jsetstatic_runningWaypointPathList value) (set! UnitWaypointBehavior2.jcell_runningWaypointPathList value))
+(define (UnitWaypointBehavior2.jsetstatic_runningWaypointPathList value)
+  (JR.clinitChain UnitWaypointBehavior%) (set! UnitWaypointBehavior2.jcell_runningWaypointPathList value))
 
 (define UnitWaypointBehavior2.jcell_TARGET_DISTANCE 'jnone)
 (define (UnitWaypointBehavior2.jstatic_TARGET_DISTANCE)
+  (JR.clinitChain UnitWaypointBehavior%)
   (when (eq? UnitWaypointBehavior2.jcell_TARGET_DISTANCE 'jnone) (set! UnitWaypointBehavior2.jcell_TARGET_DISTANCE "Target Distance"))
   UnitWaypointBehavior2.jcell_TARGET_DISTANCE)
-(define (UnitWaypointBehavior2.jsetstatic_TARGET_DISTANCE value) (set! UnitWaypointBehavior2.jcell_TARGET_DISTANCE value))
+(define (UnitWaypointBehavior2.jsetstatic_TARGET_DISTANCE value)
+  (JR.clinitChain UnitWaypointBehavior%) (set! UnitWaypointBehavior2.jcell_TARGET_DISTANCE value))
 
 (define UnitWaypointBehavior2.jcell_TARGET_LAYER 'jnone)
 (define (UnitWaypointBehavior2.jstatic_TARGET_LAYER)
+  (JR.clinitChain UnitWaypointBehavior%)
   (when (eq? UnitWaypointBehavior2.jcell_TARGET_LAYER 'jnone) (set! UnitWaypointBehavior2.jcell_TARGET_LAYER "Target Layer"))
   UnitWaypointBehavior2.jcell_TARGET_LAYER)
-(define (UnitWaypointBehavior2.jsetstatic_TARGET_LAYER value) (set! UnitWaypointBehavior2.jcell_TARGET_LAYER value))
+(define (UnitWaypointBehavior2.jsetstatic_TARGET_LAYER value)
+  (JR.clinitChain UnitWaypointBehavior%) (set! UnitWaypointBehavior2.jcell_TARGET_LAYER value))
 
 (define (UnitWaypointBehavior2.jinit_2 this _ownerAdvancedRTSGameLayer _fakeWaypoint)
   (UnitWaypointBehavior.jinit_2 this _ownerAdvancedRTSGameLayer _fakeWaypoint)
@@ -495,6 +503,7 @@
         (set! _features (Features.jm_getInstance_0))
         (set-field! f_waypointPathRunnable this (if (J2MEUtil.jm_isHTML_0) (MultipassWaypointPathRunnable.jnew_0) (WaypointPathRunnable.jnew_0))))))
 (define (UnitWaypointBehavior2.jnew_2 _ownerAdvancedRTSGameLayer _fakeWaypoint)
+  (JR.clinitChain UnitWaypointBehavior%)
   (define this (new UnitWaypointBehavior2% [jclass "UnitWaypointBehavior2"]))
   (UnitWaypointBehavior2.jinit_2 this _ownerAdvancedRTSGameLayer _fakeWaypoint)
   this)
@@ -529,11 +538,14 @@
             (jreturn (get-field f_positionList this)))))))
 (define (UnitWaypointBehavior2_BuildingSteeringVisitor.jclassValue) UnitWaypointBehavior2_BuildingSteeringVisitor%)
 
+(JR.registerClass! UnitWaypointBehavior2_BuildingSteeringVisitor% SteeringVisitor% #f)
+
 (define (UnitWaypointBehavior2_BuildingSteeringVisitor.jinit_0 this)
   (SteeringVisitor.jinit_0 this)
         (set-field! f_positionList this (BasicArrayListD.jnew_0))
   (void))
 (define (UnitWaypointBehavior2_BuildingSteeringVisitor.jnew_0)
+  (JR.clinitChain SteeringVisitor%)
   (define this (new UnitWaypointBehavior2_BuildingSteeringVisitor% [jclass "UnitWaypointBehavior2_BuildingSteeringVisitor"]))
   (UnitWaypointBehavior2_BuildingSteeringVisitor.jinit_0 this)
   this)

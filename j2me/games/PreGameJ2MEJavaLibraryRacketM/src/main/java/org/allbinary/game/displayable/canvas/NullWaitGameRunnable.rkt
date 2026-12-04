@@ -25,21 +25,27 @@
     (super-new)))
 (define (NullWaitGameRunnable.jclassValue) NullWaitGameRunnable%)
 
+(JR.registerClass! NullWaitGameRunnable% GameRunnable% #f)
+
 (define NullWaitGameRunnable.jcell_instance 'jnone)
 (define (NullWaitGameRunnable.jstatic_instance)
+  (JR.clinitChain GameRunnable%)
   (when (eq? NullWaitGameRunnable.jcell_instance 'jnone) (set! NullWaitGameRunnable.jcell_instance (NullWaitGameRunnable.jnew_0)))
   NullWaitGameRunnable.jcell_instance)
-(define (NullWaitGameRunnable.jsetstatic_instance value) (set! NullWaitGameRunnable.jcell_instance value))
+(define (NullWaitGameRunnable.jsetstatic_instance value)
+  (JR.clinitChain GameRunnable%) (set! NullWaitGameRunnable.jcell_instance value))
 
 (define (NullWaitGameRunnable.jinit_0 this)
   (GameRunnable.jinit_0 this)
   (void))
 (define (NullWaitGameRunnable.jnew_0)
+  (JR.clinitChain GameRunnable%)
   (define this (new NullWaitGameRunnable% [jclass "NullWaitGameRunnable"]))
   (NullWaitGameRunnable.jinit_0 this)
   this)
 
 (define (NullWaitGameRunnable.jm_getInstance_0)
+  (JR.clinitChain GameRunnable%)
     (let ()
       (let/ec jreturn
         (jreturn (NullWaitGameRunnable.jstatic_instance)))))

@@ -137,12 +137,15 @@
                 (set! _index4 (JR.i32 (- _index4 1))) (jloop))))))))))
 (define (PropsTileMapPlacementVisitor.jclassValue) PropsTileMapPlacementVisitor%)
 
+(JR.registerClass! PropsTileMapPlacementVisitor% TileMapPlacementVisitor% #f)
+
 (define (PropsTileMapPlacementVisitor.jinit_0 this)
   (TileMapPlacementVisitor.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_randomFactory this (MyRandomFactory.jm_getInstance_0))
   (void))
 (define (PropsTileMapPlacementVisitor.jnew_0)
+  (JR.clinitChain TileMapPlacementVisitor%)
   (define this (new PropsTileMapPlacementVisitor% [jclass "PropsTileMapPlacementVisitor"]))
   (PropsTileMapPlacementVisitor.jinit_0 this)
   this)

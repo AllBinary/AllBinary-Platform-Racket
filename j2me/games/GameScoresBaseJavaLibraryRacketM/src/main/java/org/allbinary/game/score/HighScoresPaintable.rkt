@@ -101,6 +101,8 @@
         (set-field! f_highScores this _highScores))))))
 (define (HighScoresPaintable.jclassValue) HighScoresPaintable%)
 
+(JR.registerClass! HighScoresPaintable% Paintable% #f)
+
 (define (HighScoresPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
     (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
@@ -112,6 +114,7 @@
     (let ()
       (let/ec jreturn (void))))
 (define (HighScoresPaintable.jnew_0)
+  (JR.clinitChain Paintable%)
   (define this (new HighScoresPaintable% [jclass "HighScoresPaintable"]))
   (HighScoresPaintable.jinit_0 this)
   this)

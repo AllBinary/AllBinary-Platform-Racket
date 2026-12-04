@@ -44,6 +44,8 @@
         (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthIncludingLifeBar.jclassValue) HealthIncludingLifeBar%)
 
+(JR.registerClass! HealthIncludingLifeBar% Paintable% #f)
+
 (define (HealthIncludingLifeBar.jinit_5 this _layerInterface _life _healthInterface _animationInterface _direction)
   (Paintable.jinit_0 this)
     
@@ -59,11 +61,13 @@
         (send (get-field f_healthInterface this) jm_addListener_1 this)
         (send this jm_onHealthChange_0))))
 (define (HealthIncludingLifeBar.jnew_5 _layerInterface _life _healthInterface _animationInterface _direction)
+  (JR.clinitChain Paintable%)
   (define this (new HealthIncludingLifeBar% [jclass "HealthIncludingLifeBar"]))
   (HealthIncludingLifeBar.jinit_5 this _layerInterface _life _healthInterface _animationInterface _direction)
   this)
 
 (define (HealthIncludingLifeBar.jm_createHealthIncludingLifeBar_5 _layerInterface _life _healthInterface _location _direction)
+  (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
         (jreturn (HealthIncludingLifeBar.jnew_5 _layerInterface _life _healthInterface (HealthBarTwodAnimation.jnew_2 _layerInterface _location) _direction)))))

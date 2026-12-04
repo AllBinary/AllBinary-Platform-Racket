@@ -33,11 +33,14 @@
       (let/ec jreturn (void))))))
 (define (NoAccelerometerSensor.jclassValue) NoAccelerometerSensor%)
 
+(JR.registerClass! NoAccelerometerSensor% AllBinaryOrientationSensor% #f)
+
 (define (NoAccelerometerSensor.jinit_0 this)
   (AllBinaryOrientationSensor.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NoAccelerometerSensor.jnew_0)
+  (JR.clinitChain AllBinaryOrientationSensor%)
   (define this (new NoAccelerometerSensor% [jclass "NoAccelerometerSensor"]))
   (NoAccelerometerSensor.jinit_0 this)
   this)

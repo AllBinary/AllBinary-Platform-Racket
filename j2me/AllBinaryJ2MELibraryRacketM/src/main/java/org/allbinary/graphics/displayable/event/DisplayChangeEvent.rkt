@@ -25,12 +25,15 @@
     (super-new)))
 (define (DisplayChangeEvent.jclassValue) DisplayChangeEvent%)
 
+(JR.registerClass! DisplayChangeEvent% AllBinaryEventObject% #f)
+
 (define (DisplayChangeEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
     (let ()
       (let/ec jreturn
         (void))))
 (define (DisplayChangeEvent.jnew_1 _anyType)
+  (JR.clinitChain AllBinaryEventObject%)
   (define this (new DisplayChangeEvent% [jclass "DisplayChangeEvent"]))
   (DisplayChangeEvent.jinit_1 this _anyType)
   this)

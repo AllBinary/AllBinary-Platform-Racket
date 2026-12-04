@@ -28,10 +28,13 @@
       (let/ec jreturn (void))))))
 (define (TouchButtonAndroidResources.jclassValue) TouchButtonAndroidResources%)
 
+(JR.registerClass! TouchButtonAndroidResources% Init% #f)
+
 (define (TouchButtonAndroidResources.jinit_0 this)
   (Init.jinit_0 this)
   (void))
 (define (TouchButtonAndroidResources.jnew_0)
+  (JR.clinitChain Init%)
   (define this (new TouchButtonAndroidResources% [jclass "TouchButtonAndroidResources"]))
   (TouchButtonAndroidResources.jinit_0 this)
   this)

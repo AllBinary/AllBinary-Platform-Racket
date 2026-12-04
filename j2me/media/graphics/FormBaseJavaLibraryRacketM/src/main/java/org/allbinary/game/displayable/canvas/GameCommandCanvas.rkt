@@ -227,11 +227,15 @@
         (jreturn (get-field f_menuInputProcessor this)))))))
 (define (GameCommandCanvas.jclassValue) GameCommandCanvas%)
 
+(JR.registerClass! GameCommandCanvas% MyCanvas% #f)
+
 (define GameCommandCanvas.jcell_id 'jnone)
 (define (GameCommandCanvas.jstatic_id)
+  (JR.clinitChain MyCanvas%)
   (when (eq? GameCommandCanvas.jcell_id 'jnone) (set! GameCommandCanvas.jcell_id 0))
   GameCommandCanvas.jcell_id)
-(define (GameCommandCanvas.jsetstatic_id value) (set! GameCommandCanvas.jcell_id value))
+(define (GameCommandCanvas.jsetstatic_id value)
+  (JR.clinitChain MyCanvas%) (set! GameCommandCanvas.jcell_id value))
 
 (define (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
   (MyCanvas.jinit_2 this _name (get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)))
@@ -270,6 +274,7 @@
                 (send this jm_initMenu_0)
                 (send (get-field f_repaintProcessor this) jm_process_0)))))))
 (define (GameCommandCanvas.jnew_4 _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
+  (JR.clinitChain MyCanvas%)
   (define this (new GameCommandCanvas% [jclass "GameCommandCanvas"]))
   (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
   this)

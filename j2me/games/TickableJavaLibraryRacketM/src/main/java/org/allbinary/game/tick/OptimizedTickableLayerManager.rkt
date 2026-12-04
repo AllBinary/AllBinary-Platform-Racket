@@ -26,12 +26,15 @@
     (super-new)))
 (define (OptimizedTickableLayerManager.jclassValue) OptimizedTickableLayerManager%)
 
+(JR.registerClass! OptimizedTickableLayerManager% LayerManager% #f)
+
 (define (OptimizedTickableLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))
 (define (OptimizedTickableLayerManager.jnew_0)
+  (JR.clinitChain LayerManager%)
   (define this (new OptimizedTickableLayerManager% [jclass "OptimizedTickableLayerManager"]))
   (OptimizedTickableLayerManager.jinit_0 this)
   this)

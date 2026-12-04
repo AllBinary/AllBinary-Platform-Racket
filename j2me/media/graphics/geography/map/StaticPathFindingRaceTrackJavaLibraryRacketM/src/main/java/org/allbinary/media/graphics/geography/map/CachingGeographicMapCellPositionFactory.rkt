@@ -39,12 +39,15 @@
         (jreturn _cellPositionCanBeNull))))))
 (define (CachingGeographicMapCellPositionFactory.jclassValue) CachingGeographicMapCellPositionFactory%)
 
+(JR.registerClass! CachingGeographicMapCellPositionFactory% BasicGeographicMapCellPositionFactory% #f)
+
 (define (CachingGeographicMapCellPositionFactory.jinit_1 this _geographicMapInterface)
   (BasicGeographicMapCellPositionFactory.jinit_1 this _geographicMapInterface)
     (let ()
       (let/ec jreturn
         (void))))
 (define (CachingGeographicMapCellPositionFactory.jnew_1 _geographicMapInterface)
+  (JR.clinitChain BasicGeographicMapCellPositionFactory%)
   (define this (new CachingGeographicMapCellPositionFactory% [jclass "CachingGeographicMapCellPositionFactory"]))
   (CachingGeographicMapCellPositionFactory.jinit_1 this _geographicMapInterface)
   this)

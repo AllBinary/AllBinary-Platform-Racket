@@ -220,8 +220,10 @@
         (jreturn (get-field f_scrollPlayerGameInput this)))))))
 (define (RTSPlayerGameInput.jclassValue) RTSPlayerGameInput%)
 
+(JR.registerClass! RTSPlayerGameInput% PlayerGameInput% #f)
+
 (define (RTSPlayerGameInput.jinit_7 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
-  (JR.superInit this 'jsuper_3 _inputList (BasicArrayListD.jnew_0) _playerInputId)
+  (PlayerGameInput.jinit_3 this _inputList (BasicArrayListD.jnew_0) _playerInputId)
     (set-field! f_inputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     (set-field! f_removeInputProcessorArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
     
@@ -251,6 +253,7 @@
         (set-field! f_scrollPlayerGameInput this (ScrollMapPlayerGameInput.jnew_3 _geographicMapInterface (get-field f_inputList this) _playerInputId))
         (set-field! f_layerPositionFinderInterface this _layerPositionFinderInterface))))
 (define (RTSPlayerGameInput.jnew_7 _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
+  (JR.clinitChain PlayerGameInput%)
   (define this (new RTSPlayerGameInput% [jclass "RTSPlayerGameInput"]))
   (RTSPlayerGameInput.jinit_7 this _gameCanvas _inputList _playerInputId _towerInfoPaintable _rtsPlayerLayerInterface _layerPositionFinderInterface _selectRTSLayerVisitorFactoryInterface)
   this)

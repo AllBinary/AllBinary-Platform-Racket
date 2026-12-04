@@ -51,17 +51,22 @@
         (jreturn (get-field f_path this)))))))
 (define (AppUrlGlobals.jclassValue) AppUrlGlobals%)
 
+(JR.registerClass! AppUrlGlobals% UrlGlobalsInterface% #f)
+
 (define AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS 'jnone)
 (define (AppUrlGlobals.jstatic_NULL_APP_URL_GLOBALS)
+  (JR.clinitChain UrlGlobalsInterface%)
   (when (eq? AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS 'jnone) (set! AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS (AppUrlGlobals.jnew_0)))
   AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS)
-(define (AppUrlGlobals.jsetstatic_NULL_APP_URL_GLOBALS value) (set! AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS value))
+(define (AppUrlGlobals.jsetstatic_NULL_APP_URL_GLOBALS value)
+  (JR.clinitChain UrlGlobalsInterface%) (set! AppUrlGlobals.jcell_NULL_APP_URL_GLOBALS value))
 
 (define (AppUrlGlobals.jinit_0 this)
   (UrlGlobalsInterface.jinit_0 this)
     (set-field! f_path this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
   (void))
 (define (AppUrlGlobals.jnew_0)
+  (JR.clinitChain UrlGlobalsInterface%)
   (define this (new AppUrlGlobals% [jclass "AppUrlGlobals"]))
   (AppUrlGlobals.jinit_0 this)
   this)
