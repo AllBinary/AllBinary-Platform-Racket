@@ -22,17 +22,19 @@
 (define ImageCreationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCreationUtil")
     (define/public (jm_createImageWH_2 _width _height)
     (let ([_image JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.className this) _width _height))
+        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass this) _width _height))
         (jreturn _image))))
     (define/public (jm_createImage_4 _width _height _maxScaleX _maxScaleY)
     (let ([_image JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.className this) (JR.i32 (+ (JR.d2i (* (JR.toDouble _width) _maxScaleX)) 1)) (JR.i32 (+ (JR.d2i (* (JR.toDouble _height) _maxScaleY)) 1))))
+        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass this) (JR.i32 (+ (JR.d2i (* (JR.toDouble _width) _maxScaleX)) 1)) (JR.i32 (+ (JR.d2i (* (JR.toDouble _height) _maxScaleY)) 1))))
         (jreturn _image))))))
 (define (ImageCreationUtil.jclassValue) ImageCreationUtil%)
+(JR.registerType "ImageCreationUtil" ImageCreationUtil%)
 
 (define ImageCreationUtil.jcell_instance 'jnone)
 (define (ImageCreationUtil.jstatic_instance)

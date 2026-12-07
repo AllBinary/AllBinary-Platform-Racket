@@ -28,6 +28,7 @@
 (define ProgressMidlet%
   (class AllBinaryMidlet%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.ProgressMidlet")
     (field [f_abeClientInformation JR.null])
     (define/public (jm_preInit_0)
     (let ()
@@ -36,15 +37,16 @@
     (let ([_processor JR.null][_primaryThreadPool JR.null][_runnable JR.null])
       (let/ec jreturn
         (set! _processor (send (MidletExitProcessorFactory.jm_getInstance_0) jm_getExitInstance_1 this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this))
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e2)
-                (JR.className (get-field f_logUtil this)))])
-                (send _processor jm_process_0)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "exit" _e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "exit" _e)))])
+                (send _processor jm_process_0))))])
             (set! _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))
             (set! _runnable (ExitRunnable.jnew_3 this _processor _isProgress))
             (send _primaryThreadPool jm_runTask_1 _runnable)))))))
 (define (ProgressMidlet.jclassValue) ProgressMidlet%)
+(JR.registerType "ProgressMidlet" ProgressMidlet%)
 
 (JR.registerClass! ProgressMidlet% AllBinaryMidlet% #f)
 

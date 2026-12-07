@@ -32,6 +32,7 @@
 (define GameNotificationHud%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHud")
     (field [f_METHOD_NAME JR.null])
     (field [f_lastGameNotificationEvent JR.null])
     (define/override (jm_onEvent_1 _eventObject)
@@ -44,7 +45,7 @@
         (when (not (eq? (get-field f_lastGameNotificationEvent this) _gameNotificationEvent))
             (begin
             (set-field! f_lastGameNotificationEvent this _gameNotificationEvent)
-            (JR.className (get-field f_logUtil this))))
+            (send (get-field f_logUtil this) jm_putF_3 (send _gameNotificationEvent jm_getString_0) this (get-field f_METHOD_NAME this))))
         (send this jm_add_4 (send _gameNotificationEvent jm_getString_0) (send _gameNotificationEvent jm_getSeconds_0) (send _gameNotificationEvent jm_getBasicColorP_0) (send _gameNotificationEvent jm_getPermanent_0)))))
     (define/public (jm_add_4 _string _seconds _basicColor _permanent)
     (let ()
@@ -59,6 +60,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (GameNotificationHud.jclassValue) GameNotificationHud%)
+(JR.registerType "GameNotificationHud" GameNotificationHud%)
 
 (JR.registerClass! GameNotificationHud% BasicHud% #f)
 

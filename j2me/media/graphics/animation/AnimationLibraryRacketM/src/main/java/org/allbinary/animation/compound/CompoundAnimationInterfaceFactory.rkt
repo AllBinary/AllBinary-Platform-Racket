@@ -24,6 +24,7 @@
 (define CompoundAnimationInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.CompoundAnimationInterfaceFactory")
     (field [f_basicAnimationInterfaceFactoryInterfaceArrayP JR.null])
     (field [f_animationBehaviorFactory JR.null])
     (define/public (jm_getInstance_1 _instanceId)
@@ -35,7 +36,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! _animationInterfaceArray _index (JR.className (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index))))
+            (vector-set! _animationInterfaceArray _index (send (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_getInstance_1 _instanceId)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (send this jm_createAnimation_1 _animationInterfaceArray)))))
     (define/public (jm_createArray_1 _size)
@@ -45,7 +46,7 @@
     (define/public (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (NullAnimationFactory.jm_getFactoryInstance_0))))))
+        (jreturn (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
     (define/public (jm_getBasicAnimationInterfaceFactoryInterfaceArray_0)
     (let ()
       (let/ec jreturn
@@ -58,9 +59,10 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index)))
+            (send (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_setInitialScale_1 _scaleProperties))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CompoundAnimationInterfaceFactory.jclassValue) CompoundAnimationInterfaceFactory%)
+(JR.registerType "CompoundAnimationInterfaceFactory" CompoundAnimationInterfaceFactory%)
 
 (define (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
     

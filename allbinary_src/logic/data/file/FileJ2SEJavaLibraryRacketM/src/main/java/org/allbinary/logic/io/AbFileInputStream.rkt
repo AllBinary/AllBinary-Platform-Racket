@@ -24,8 +24,10 @@
 
 (define AbFileInputStream%
   (class FileInputStream%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.AbFileInputStream")))
 (define (AbFileInputStream.jclassValue) AbFileInputStream%)
+(JR.registerType "AbFileInputStream" AbFileInputStream%)
 
 (define (AbFileInputStream.jinit_1 this _name)
   (JR.superInit this 'jsuper_1 _name)
@@ -40,7 +42,7 @@
 (define (AbFileInputStream.jm_createFromAbFile_1 _file)
     (let ()
       (let/ec jreturn
-        (jreturn (AbFileInputStream.jnew_1 (JR.className (AbFileNativeUtil.jm_get_1 _file)))))))
+        (jreturn (AbFileInputStream.jnew_1 (send (AbFileNativeUtil.jm_get_1 _file) jm_getPath_0))))))
 
 (define (AbFileInputStream.jm_createFromFile_1 _file)
     (let ()

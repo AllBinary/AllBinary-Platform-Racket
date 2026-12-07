@@ -27,6 +27,7 @@
 (define TsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.TsUtil")
     (define/public (jm_longBitsToDouble_1 _bits)
     (let ()
       (let/ec jreturn
@@ -38,12 +39,12 @@
     (define/public (jm_hashCode_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className _anyType)))))
+        (jreturn (JR.valueCall _anyType 'jm_hashCode_0)))))
     (define/public (jm_waitFor_2 _any _timeoutMillis)
     (let ([_anyType JR.null])
       (let/ec jreturn
         (set! _anyType _any)
-        (JR.className _anyType))))
+        (send _anyType jm_wait_1 _timeoutMillis))))
     (define/public (jm_getRecord_2 _anyType _recordId)
     (let ([_recordStore JR.null][_data JR.null])
       (let/ec jreturn
@@ -64,11 +65,11 @@
     (define/public (jm_equalsNotstring_2 _anyType _object2)
     (let ()
       (let/ec jreturn
-        (jreturn (eq? _anyType _object2)))))
+        (jreturn (JR.equals _anyType _object2)))))
     (define/public (jm_getClassClassLoader_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (JR.className _anyType))))))
+        (jreturn (JR.classCall (JR.javaClass _anyType) 'jm_getClassLoader_0)))))
     (define/public (jm_toNumberFromChar_1 _value)
     (let ()
       (let/ec jreturn
@@ -94,6 +95,7 @@
       (let/ec jreturn
         (System.jm_gc_0))))))
 (define (TsUtil.jclassValue) TsUtil%)
+(JR.registerType "TsUtil" TsUtil%)
 
 (define TsUtil.jcell_instance 'jnone)
 (define (TsUtil.jstatic_instance)

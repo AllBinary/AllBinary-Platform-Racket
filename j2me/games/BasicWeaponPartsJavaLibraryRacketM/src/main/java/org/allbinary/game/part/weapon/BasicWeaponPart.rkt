@@ -31,6 +31,7 @@
 (define BasicWeaponPart%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.BasicWeaponPart")
     (field [f_animationInterface JR.null])
     (field [f_ownerLayerInterface JR.null])
     (field [f_weaponProperties JR.null])
@@ -86,15 +87,16 @@
       (let/ec jreturn
         (set-field! f_weaponProperties this _weaponProperties))))))
 (define (BasicWeaponPart.jclassValue) BasicWeaponPart%)
+(JR.registerType "BasicWeaponPart" BasicWeaponPart%)
 
 (define BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART 'jnone)
 (define (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART)
-  (when (eq? BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART 'jnone) (set! BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART (BasicWeaponPart.jm_createBasicWeaponPart_1 (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))))
+  (when (eq? BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART 'jnone) (set! BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART (BasicWeaponPart.jm_createBasicWeaponPart_1 (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))))
   BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART)
 (define (BasicWeaponPart.jsetstatic_NULL_BASIC_WEAPON_PART value) (set! BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART value))
 
 (define (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
-    (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+    (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     (set-field! f_ownerLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
     (set-field! f_scoreableInterface this (NoScoreable.jm_getInstance_0))

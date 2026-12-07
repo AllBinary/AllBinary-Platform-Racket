@@ -14,11 +14,13 @@
 (define NullRotationAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullRotationAnimation")
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (NullRotationAnimation.jclassValue) NullRotationAnimation%)
+(JR.registerType "NullRotationAnimation" NullRotationAnimation%)
 
 (JR.registerClass! NullRotationAnimation% RotationAnimation% #f)
 
@@ -37,7 +39,7 @@
   (JR.clinitChain RotationAnimation%)
     (let ()
       (let/ec jreturn
-        (jreturn (NullRotationAnimation.jnew_3 _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)))))
+        (jreturn (NullRotationAnimation.jnew_3 _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)))))
 
 (define (NullRotationAnimation.jm_createQuarter_1 _animationBehavior)
   (JR.clinitChain RotationAnimation%)

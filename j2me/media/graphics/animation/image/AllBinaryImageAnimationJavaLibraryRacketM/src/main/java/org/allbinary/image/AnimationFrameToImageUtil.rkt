@@ -22,10 +22,11 @@
 (define AnimationFrameToImageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.AnimationFrameToImageUtil")
     (define/public (jm_getInstanceTranslate_3 _width _height _animationInterface)
     (let ([_image JR.null][_graphics JR.null][_tranlateX JR.null][_tranlateY JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.className (AnimationFrameToImageUtil.jstatic_instance)) (arithmetic-shift (JR.i32 (* _width 3)) (- (bitwise-and 1 31))) (arithmetic-shift (JR.i32 (* _height 3)) (- (bitwise-and 1 31)))))
+        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass (AnimationFrameToImageUtil.jstatic_instance)) (arithmetic-shift (JR.i32 (* _width 3)) (- (bitwise-and 1 31))) (arithmetic-shift (JR.i32 (* _height 3)) (- (bitwise-and 1 31)))))
         (set! _graphics (send _image jm_getGraphics_0))
         (set! _tranlateX (arithmetic-shift _width (- (bitwise-and 2 31))))
         (set! _tranlateY (arithmetic-shift _height (- (bitwise-and 2 31))))
@@ -36,11 +37,12 @@
     (define/public (jm_getInstanceWH_3 _width _height _animationInterface)
     (let ([_image JR.null][_graphics JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.className (AnimationFrameToImageUtil.jstatic_instance)) _width _height))
+        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass (AnimationFrameToImageUtil.jstatic_instance)) _width _height))
         (set! _graphics (send _image jm_getGraphics_0))
         (send _animationInterface jm_paintXY_3 _graphics 0 0)
         (jreturn _image))))))
 (define (AnimationFrameToImageUtil.jclassValue) AnimationFrameToImageUtil%)
+(JR.registerType "AnimationFrameToImageUtil" AnimationFrameToImageUtil%)
 
 (define AnimationFrameToImageUtil.jcell_instance 'jnone)
 (define (AnimationFrameToImageUtil.jstatic_instance)

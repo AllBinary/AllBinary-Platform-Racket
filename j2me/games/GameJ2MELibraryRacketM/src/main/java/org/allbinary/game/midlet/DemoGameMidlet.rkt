@@ -29,6 +29,7 @@
 (define DemoGameMidlet%
   (class GameMidlet%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoGameMidlet")
     (define/public (jm_isContinue_0)
     (let ([_hashtable JR.null])
       (let/ec jreturn
@@ -45,7 +46,7 @@
     (define/public (jm_createDemoGameCanvasRunnableInterface_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this (get-field f_CREATE (get-field f_commonStrings this)))
         (jreturn (NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE)))))
     (define/public (jm_createGameCanvasRunnable_1 _allBinaryGameLayerManager)
     (let ()
@@ -64,7 +65,7 @@
     (define/override (jm_setDemo_0)
     (let ([_progressCanvas JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "setDemo")
         (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
         (send _progressCanvas jm_start_0)
         (send (PrimaryThreadPool.jm_getInstance_0) jm_runTask_1 (DemoRunnable.jnew_1 this)))))
@@ -72,18 +73,19 @@
     (let ([_CREATE_GAME JR.null][_progressCanvas JR.null][_hashtable JR.null])
       (let/ec jreturn
         (set! _CREATE_GAME "createGame")
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this _CREATE_GAME)
         (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
         (send _progressCanvas jm_start_0)
         (set! _hashtable (send this jm_getStartStateHashtable_0))
         (send this jm_setStartStateHashtable_1 (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0)))
         (send (PrimaryThreadPool.jm_getInstance_0) jm_runTask_1 (CreateGameRunnable.jnew_2 this _hashtable))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_END (get-field f_commonStrings this)) this _CREATE_GAME))))
     (define/public (jm_isReady_0)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (DemoGameMidlet.jclassValue) DemoGameMidlet%)
+(JR.registerType "DemoGameMidlet" DemoGameMidlet%)
 
 (JR.registerClass! DemoGameMidlet% GameMidlet% #f)
 

@@ -32,6 +32,7 @@
 (define CustomTextBoxIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.CustomTextBoxIndexedAnimation")
     (field [f_customTextBox JR.null])
     (field [f_lastText JR.null])
     (field [f_hasChanged #f])
@@ -39,11 +40,11 @@
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (JR.className (send (get-field f_customTextBox this) jm_getTextFieldItem_0)))))
+        (send (send (get-field f_customTextBox this) jm_getTextFieldItem_0) jm_setForegroundBasicColorP_1 _basicColor))))
     (define/override (jm_setBackgroundBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (JR.className (send (get-field f_customTextBox this) jm_getTextFieldItem_0)))))
+        (send (send (get-field f_customTextBox this) jm_getTextFieldItem_0) jm_setBackgroundBasicColorP_1 _basicColor))))
     (define/public (jm_setTextWithOnMeasure_2 _text _textChangeListener)
     (let ()
       (let/ec jreturn
@@ -62,11 +63,11 @@
             (begin
             (set-field! f_hasChanged this #t)
             (set-field! f_lastText this _text)
-            (JR.className (send (get-field f_customTextBox this) jm_getTextFieldItem_0)))))))
+            (send (send (get-field f_customTextBox this) jm_getTextFieldItem_0) jm_setString_1 _text))))))
     (define/public (jm_getText_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (send (get-field f_customTextBox this) jm_getTextFieldItem_0))))))
+        (jreturn (send (send (get-field f_customTextBox this) jm_getTextFieldItem_0) jm_getString_0)))))
     (define/public (jm_onEventRaw_3 _keyCode _deviceId _repeated)
     (let ()
       (let/ec jreturn
@@ -74,7 +75,7 @@
     (define/public (jm_getFontHeight_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (send (get-field f_customTextBox this) jm_getTextFieldItem_0))))))
+        (jreturn (send (send (get-field f_customTextBox this) jm_getTextFieldItem_0) jm_getFontHeight_0)))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
@@ -87,6 +88,7 @@
       (let/ec jreturn
         (jreturn (super jm_getWidth_0)))))))
 (define (CustomTextBoxIndexedAnimation.jclassValue) CustomTextBoxIndexedAnimation%)
+(JR.registerType "CustomTextBoxIndexedAnimation" CustomTextBoxIndexedAnimation%)
 
 (JR.registerClass! CustomTextBoxIndexedAnimation% IndexedAnimation% #f)
 

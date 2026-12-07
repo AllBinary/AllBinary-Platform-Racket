@@ -23,11 +23,13 @@
 (define ChangedGameFeatureListener%
   (class BaseChangedGameFeatureListener%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.ChangedGameFeatureListener")
     (define/public (jm_isChangedGameConfiguration_1 _gameConfiguration)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (get-field f_list this))))))))
+        (jreturn (send (get-field f_list this) jm_contains_1 _gameConfiguration)))))))
 (define (ChangedGameFeatureListener.jclassValue) ChangedGameFeatureListener%)
+(JR.registerType "ChangedGameFeatureListener" ChangedGameFeatureListener%)
 
 (JR.registerClass! ChangedGameFeatureListener% BaseChangedGameFeatureListener% #f)
 

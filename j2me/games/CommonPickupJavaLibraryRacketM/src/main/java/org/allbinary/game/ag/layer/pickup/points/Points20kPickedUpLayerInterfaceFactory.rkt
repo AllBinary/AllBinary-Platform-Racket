@@ -33,6 +33,7 @@
 (define Points20kPickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.points.Points20kPickedUpLayerInterfaceFactory")
     (field [f_pool JR.null])
     (define/public (jm_getTotal_0)
     (let ()
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (Points20kPickedUpLayerInterfaceFactory.jclassValue) Points20kPickedUpLayerInterfaceFactory%)
+(JR.registerType "Points20kPickedUpLayerInterfaceFactory" Points20kPickedUpLayerInterfaceFactory%)
 
 (JR.registerClass! Points20kPickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
 
@@ -55,7 +57,7 @@
   (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! Points20kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (Points20kPickedUpLayerInterfaceFactory.jinit_0 this)
-  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0)))))
+  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0))
     (set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 20000))) 1))
     (let ()
       (let/ec jreturn

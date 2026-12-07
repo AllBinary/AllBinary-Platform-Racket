@@ -26,6 +26,7 @@
 (define KeyValueDrawCharArray%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.draw.KeyValueDrawCharArray")
     (field [f_myFontProcessor JR.null])
     (field [f_LABEL JR.null])
     (field [f_labelX 0])
@@ -35,7 +36,7 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_labelWidth JR.null])
       (let/ec jreturn
-        (set! _labelWidth (JR.i32 (- (JR.className (send _graphics jm_getFont_0)) (string-length (get-field f_LABEL this)))))
+        (set! _labelWidth (JR.i32 (- (send (send _graphics jm_getFont_0) jm_stringWidth_1 (get-field f_LABEL this)) (string-length (get-field f_LABEL this)))))
         (set-field! f_valueX this (JR.i32 (+ _labelWidth (get-field f_labelX this))))
         (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_paint_2 _graphics _y)
@@ -50,6 +51,7 @@
         (set-field! f_value this _value)
         (set-field! f_len this _len))))))
 (define (KeyValueDrawCharArray.jclassValue) KeyValueDrawCharArray%)
+(JR.registerType "KeyValueDrawCharArray" KeyValueDrawCharArray%)
 
 (define (KeyValueDrawCharArray.jinit_2 this _label _x)
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))

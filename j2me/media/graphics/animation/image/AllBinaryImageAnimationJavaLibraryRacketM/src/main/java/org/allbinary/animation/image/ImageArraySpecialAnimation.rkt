@@ -28,6 +28,7 @@
 (define ImageArraySpecialAnimation%
   (class ImageArrayAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArraySpecialAnimation")
     (field [f_timeDelayHelper JR.null])
     (field [f_loopCount 0])
     (field [f_loopCountTotal 0])
@@ -38,7 +39,7 @@
     (define/public (jm_setLastFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_circularIndexUtil this)))))
+        (send (get-field f_circularIndexUtil this) jm_setIndex_1 (JR.i32 (- (send (get-field f_circularIndexUtil this) jm_getSize_0) 1))))))
     (define/override (jm_reset_0)
     (let ()
       (let/ec jreturn
@@ -66,10 +67,11 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (set! _x (JR.i32 (- (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfWidth_0) (arithmetic-shift (JR.className (send this jm_getImage_1 (JR.className (get-field f_circularIndexUtil this)))) (- (bitwise-and 1 31))))))
+        (set! _x (JR.i32 (- (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfWidth_0) (arithmetic-shift (send (send this jm_getImage_1 (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getWidth_0) (- (bitwise-and 1 31))))))
         (set! _y 5)
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ImageArraySpecialAnimation.jclassValue) ImageArraySpecialAnimation%)
+(JR.registerType "ImageArraySpecialAnimation" ImageArraySpecialAnimation%)
 
 (JR.registerClass! ImageArraySpecialAnimation% ImageArrayAnimation% #f)
 

@@ -23,8 +23,10 @@
 
 (define MineLayerCircularStaticPool%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.weapon.mine.MineLayerCircularStaticPool")))
 (define (MineLayerCircularStaticPool.jclassValue) MineLayerCircularStaticPool%)
+(JR.registerType "MineLayerCircularStaticPool" MineLayerCircularStaticPool%)
 
 (define MineLayerCircularStaticPool.jcell_WEAPON_LAYER_CIRCULAR_STATIC_POOL 'jnone)
 (define (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL)
@@ -43,7 +45,7 @@
     (let ()
       (let/ec jreturn
         (MineCountedPickedUpLayerInterfaceFactory.jm_init_0)
-        (JR.className (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL)))))
+        (send (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) jm_initAllBinaryLayerCircularPool_2 (MineLayerFactory.jnew_1 _viewPositionFactoryInterface) 20))))
 
 (define (MineLayerCircularStaticPool.jm_getInstance_0)
     (let ()

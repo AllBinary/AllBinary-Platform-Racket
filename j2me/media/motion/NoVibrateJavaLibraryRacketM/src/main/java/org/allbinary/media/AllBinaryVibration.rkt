@@ -25,10 +25,12 @@
 (define AllBinaryVibration%
   (class AllBinaryVibrationME%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.AllBinaryVibration")
     (define/override (jm_vibrate_3 _duration _type _volume)
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinaryVibration.jclassValue) AllBinaryVibration%)
+(JR.registerType "AllBinaryVibration" AllBinaryVibration%)
 
 (JR.registerClass! AllBinaryVibration% AllBinaryVibrationME% #f)
 
@@ -60,7 +62,7 @@
   (JR.clinitChain AllBinaryVibrationME%)
     (let ()
       (let/ec jreturn
-        (if (eq? (JR.className (JR.className (get-field f_VIBRATION (GameConfigurationCentral.jm_getInstance_0)))) 0)
+        (if (eq? (JR.valueCall (send (get-field f_VIBRATION (GameConfigurationCentral.jm_getInstance_0)) jm_getValue_0) 'jm_intValue_0) 0)
             (begin
             (set! AllBinaryVibration.jcell_VIBRATION (AllBinaryNoVibration.jstatic_NO_VIBRATION)))
             (begin

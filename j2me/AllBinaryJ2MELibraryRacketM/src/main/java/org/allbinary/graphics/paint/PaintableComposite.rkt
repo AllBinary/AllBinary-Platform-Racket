@@ -23,6 +23,7 @@
 (define PaintableComposite%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.PaintableComposite")
     (field [f_paintableArray JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ([_index JR.null])
@@ -31,7 +32,7 @@
             (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_paintableArray this) _index)))
+            (send (vector-ref (get-field f_paintableArray this) _index) jm_paint_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_paintThreed_1 _graphics)
     (let ([_index JR.null])
@@ -40,9 +41,10 @@
             (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_paintableArray this) _index)))
+            (send (vector-ref (get-field f_paintableArray this) _index) jm_paintThreed_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PaintableComposite.jclassValue) PaintableComposite%)
+(JR.registerType "PaintableComposite" PaintableComposite%)
 
 (JR.registerClass! PaintableComposite% Paintable% #f)
 

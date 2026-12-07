@@ -28,6 +28,7 @@
 (define StraightMultiProjectileWeaponPart%
   (class BasicWeaponPart%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.StraightMultiProjectileWeaponPart")
     (field [f_weaponLayerCircularStaticPool JR.null])
     (field [f_total 0])
     (field [f_noDecimalTrigTable JR.null])
@@ -37,8 +38,8 @@
         (set! _sourceLayerInterface (send this jm_getOwnerLayerInterface_0))
         (set! _reducedWidth (JR.idiv (JR.i32 (* (send _sourceLayerInterface jm_getWidth_0) 8)) 10))
         (set! _halfWidth (arithmetic-shift _reducedWidth (- (bitwise-and 1 31))))
-        (set! _x (JR.className (get-field f_relativeRelationship this)))
-        (set! _y (JR.className (get-field f_relativeRelationship this)))
+        (set! _x (send (get-field f_relativeRelationship this) jm_getX_0))
+        (set! _y (send (get-field f_relativeRelationship this) jm_getY_0))
         (set! _sine 0)
         (set! _beamX 0)
         (set! _cosine 0)
@@ -59,6 +60,7 @@
             (set! _next (JR.i32 (+ _next _increment))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (StraightMultiProjectileWeaponPart.jclassValue) StraightMultiProjectileWeaponPart%)
+(JR.registerType "StraightMultiProjectileWeaponPart" StraightMultiProjectileWeaponPart%)
 
 (JR.registerClass! StraightMultiProjectileWeaponPart% BasicWeaponPart% #f)
 

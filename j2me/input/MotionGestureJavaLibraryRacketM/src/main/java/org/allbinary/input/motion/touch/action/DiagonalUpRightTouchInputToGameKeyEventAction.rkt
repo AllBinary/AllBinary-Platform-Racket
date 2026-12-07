@@ -25,8 +25,10 @@
 
 (define DiagonalUpRightTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.touch.action.DiagonalUpRightTouchInputToGameKeyEventAction")))
 (define (DiagonalUpRightTouchInputToGameKeyEventAction.jclassValue) DiagonalUpRightTouchInputToGameKeyEventAction%)
+(JR.registerType "DiagonalUpRightTouchInputToGameKeyEventAction" DiagonalUpRightTouchInputToGameKeyEventAction%)
 
 (JR.registerClass! DiagonalUpRightTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -39,7 +41,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DiagonalUpRightTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (DiagonalUpRightTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Right Action" (get-field f_DIAGONAL_UP_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Right Action" (get-field f_DIAGONAL_UP_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))

@@ -23,6 +23,7 @@
 (define ResourceLoadingLevelFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.ResourceLoadingLevelFactory")
     (field [f_LOAD_EARLY JR.null])
     (field [f_LOAD_TOUCH JR.null])
     (field [f_LOAD_GAME JR.null])
@@ -37,12 +38,13 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this)))
                 (let/ec jcontinue
-            (when (= _level (JR.className (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index)))
+            (when (= _level (send (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getLevel_0))
                 (begin
-                (jreturn (JR.className (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index))))))
+                (jreturn (send (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getName_0)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (JR.str _level)))))))
 (define (ResourceLoadingLevelFactory.jclassValue) ResourceLoadingLevelFactory%)
+(JR.registerType "ResourceLoadingLevelFactory" ResourceLoadingLevelFactory%)
 
 (define ResourceLoadingLevelFactory.jcell_instance 'jnone)
 (define (ResourceLoadingLevelFactory.jstatic_instance)

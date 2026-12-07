@@ -32,6 +32,7 @@
 (define FeaturedAnimationInterfaceFactoryInterfaceFactory%
   (class FeaturedResourceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.FeaturedAnimationInterfaceFactoryInterfaceFactory")
     (define/public (jm_getRectangle_1 _resource)
     (let ()
       (let/ec jreturn
@@ -41,8 +42,8 @@
       (let/ec jreturn
         (set! _pointFactory (PointFactory.jm_getInstance_0))
         (set! _list (send this jm_getList_0))
-        (set! _scale (JR.className (JR.className (get-field f_SCALE (GameConfigurationCentral.jm_getInstance_0)))))
-        (set! _size (JR.className (send this jm_getList_0)))
+        (set! _scale (JR.valueCall (send (get-field f_SCALE (GameConfigurationCentral.jm_getInstance_0)) jm_getValue_0) 'jm_intValue_0))
+        (set! _size (send (send this jm_getList_0) jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -69,7 +70,7 @@
       (let/ec jreturn
         (set! _list (send this jm_getList_0))
         (set! _resourceTypeAvailableList (BasicArrayListD.jnew_0))
-        (set! _size (JR.className (send this jm_getList_0)))
+        (set! _size (send (send this jm_getList_0) jm_size_0))
         (set! _featureInterface JR.null)
         (set! _animationInterfaceFactoryInterface JR.null)
         (begin
@@ -118,7 +119,7 @@
                     (begin
                     (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _featureInterface))
                     (send _stringBuffer jm_append_1 _HAS_KEY)
-                    (send _stringBuffer jm_appendint_1 (JR.className (send _featureInterface jm_getHashtable_0)))
+                    (send _stringBuffer jm_appendint_1 (send (send _featureInterface jm_getHashtable_0) jm_size_0))
                     (send _stringBuffer jm_append_1 _RESOURCES_LABEL))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
             (raise (JR.newException "Exception" (send _stringBuffer jm_toString_0))))
@@ -133,9 +134,10 @@
                 (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
             (set! _result (send _stringBuffer jm_toString_0))
-            (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
+            (send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (raise (JR.newException "Exception" (send (send (send (send (send _stringBuffer jm_append_1 "No feature resource type available for Resource: ") jm_append_1 _resource) jm_append_1 " Resource Factories Available: ") jm_append_1 _result) jm_toString_0))))))))))
 (define (FeaturedAnimationInterfaceFactoryInterfaceFactory.jclassValue) FeaturedAnimationInterfaceFactoryInterfaceFactory%)
+(JR.registerType "FeaturedAnimationInterfaceFactoryInterfaceFactory" FeaturedAnimationInterfaceFactoryInterfaceFactory%)
 
 (JR.registerClass! FeaturedAnimationInterfaceFactoryInterfaceFactory% FeaturedResourceFactory% #f)
 

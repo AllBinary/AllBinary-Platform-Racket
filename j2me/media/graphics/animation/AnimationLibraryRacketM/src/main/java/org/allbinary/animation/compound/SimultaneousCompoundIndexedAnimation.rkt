@@ -24,6 +24,7 @@
 (define SimultaneousCompoundIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimation")
     (field [f_animationInterfaceArray JR.null])
     (define/override (jm_setFrame_1 _frameIndex)
     (let ([_indexedAnimation JR.null][_index JR.null])
@@ -69,7 +70,7 @@
             (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))
+            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_nextFrame_0)) (jloop))))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
@@ -78,7 +79,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index)))
+            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_paintXY_3 _graphics _x _y))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ([_size JR.null][_index JR.null])
@@ -88,7 +89,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index)))
+            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_paintThreedXYZ_4 _graphics _x _y _z))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_getAnimationInterfaceArray_0)
     (let ()
@@ -99,6 +100,7 @@
       (let/ec jreturn
         (set-field! f_animationInterfaceArray this _animationInterfaceArray))))))
 (define (SimultaneousCompoundIndexedAnimation.jclassValue) SimultaneousCompoundIndexedAnimation%)
+(JR.registerType "SimultaneousCompoundIndexedAnimation" SimultaneousCompoundIndexedAnimation%)
 
 (JR.registerClass! SimultaneousCompoundIndexedAnimation% IndexedAnimation% #f)
 

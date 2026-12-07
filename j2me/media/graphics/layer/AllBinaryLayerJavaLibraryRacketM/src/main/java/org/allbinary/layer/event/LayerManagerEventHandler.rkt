@@ -25,6 +25,7 @@
 (define LayerManagerEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.LayerManagerEventHandler")
     (field [f_list JR.null])
     (field [f_CREATE JR.null])
     (field [f_DELETE JR.null])
@@ -51,8 +52,8 @@
             (set! _index (send (get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _layerManagerEventListener (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
                 (send _layerManagerEventListener jm_onCreateLayerManagerEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
@@ -63,8 +64,8 @@
             (set! _index (send (get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _layerManagerEventListener (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
                 (send _layerManagerEventListener jm_onDeleteLayerManagerEvent_1 _eventObject))) (jloop)))))
         (set! _eventListenerInterfaceList (get-field f_eventListenerInterfaceList this))
@@ -73,8 +74,8 @@
         (set! _listenerIndex 0)
         (let/ec jbreak (let jloop () (when (< _listenerIndex (send _eventListenerInterfaceList jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _eventListenerInterface (vector-ref (get-field f_objectArray _eventListenerInterfaceList) _listenerIndex))
                 (set! _layerManagerEventListenerInterface _eventListenerInterface)
                 (send _layerManagerEventListenerInterface jm_onDeleteLayerManagerEvent_1 _eventObject))
@@ -85,6 +86,7 @@
         (set! _layerManagerEventListenerInterface _eventListenerInterface)
         (send _layerManagerEventListenerInterface jm_onCreateLayerManagerEvent_1 _eventObject))))))
 (define (LayerManagerEventHandler.jclassValue) LayerManagerEventHandler%)
+(JR.registerType "LayerManagerEventHandler" LayerManagerEventHandler%)
 
 (JR.registerClass! LayerManagerEventHandler% BasicEventHandler% #f)
 

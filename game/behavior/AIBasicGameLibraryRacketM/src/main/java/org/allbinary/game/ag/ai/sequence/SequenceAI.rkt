@@ -26,11 +26,12 @@
 (define SequenceAI%
   (class ArrayAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.sequence.SequenceAI")
     (field [f_index 0])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (send this jm_getArtificialIntelligenceInterface_0) (get-field f_index this))))))
+        (send (vector-ref (send this jm_getArtificialIntelligenceInterface_0) (get-field f_index this)) jm_processAI_1 _allBinaryLayerManager))))
     (define/public (jm_next_0)
     (let ([_artificialIntelligenceInterface JR.null][_artificialIntelligenceTransitionInterface JR.null])
       (let/ec jreturn
@@ -65,6 +66,7 @@
         (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (send this jm_getSelectedArtificialIntelligenceInterface_0)))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (SequenceAI.jclassValue) SequenceAI%)
+(JR.registerType "SequenceAI" SequenceAI%)
 
 (JR.registerClass! SequenceAI% ArrayAI% #f)
 

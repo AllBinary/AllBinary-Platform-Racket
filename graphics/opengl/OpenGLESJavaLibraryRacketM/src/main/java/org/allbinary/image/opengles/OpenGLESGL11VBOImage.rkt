@@ -31,6 +31,7 @@
 (define OpenGLESGL11VBOImage%
   (class OpenGLESImage%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESGL11VBOImage")
     (inherit/super jm_initTexture_1)
     (field [f_glUtil JR.null])
     (field [f_textureVertexFloatBuffer JR.null])
@@ -56,7 +57,7 @@
         (set! _gl10 _gl)
         (when (super jm_initTexture_1 _gl10)
             (begin
-            (JR.className (get-field f_textureFactory this))
+            (send (get-field f_textureFactory this) jm_load_6 _gl10 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 #t)
             (send _gl10 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl10 this))))))
     (define/override (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z)
@@ -114,17 +115,18 @@
         (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
         (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D)))))))
 (define (OpenGLESGL11VBOImage.jclassValue) OpenGLESGL11VBOImage%)
+(JR.registerType "OpenGLESGL11VBOImage" OpenGLESGL11VBOImage%)
 
 (JR.registerClass! OpenGLESGL11VBOImage% OpenGLESImage% #f)
 
 (define (OpenGLESGL11VBOImage.jinit_3 this _image _bitmapFactory _textureFactory)
   (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
     (set-field! f_glUtil this (GLUtil.jm_getInstance_0))
-    (set-field! f_textureVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))))))
+    (set-field! f_textureVertexFloatBuffer this (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
     (set-field! f_regionRectangleFloatArray this (JR.typedArray #\F (vector 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)))
-    (set-field! f_regionRectangleVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3))))))
+    (set-field! f_regionRectangleVertexFloatBuffer this (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
     (set-field! f_regionTextureRectangleFloatArray this (JR.newTypedArray #\F 0.0 8))
-    (set-field! f_regionTextureVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))))))
+    (set-field! f_regionTextureVertexFloatBuffer this (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
     (let ()
       (let/ec jreturn
         (void)

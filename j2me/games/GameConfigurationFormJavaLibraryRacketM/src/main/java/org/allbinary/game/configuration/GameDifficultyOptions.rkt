@@ -32,6 +32,7 @@
 (define GameDifficultyOptions%
   (class CommandForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameDifficultyOptions")
     (field [f_meUtil JR.null])
     (field [f_list JR.null])
     (define/override (jm_open_0)
@@ -82,7 +83,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _anyType (vector-ref (get-field f_objectArray _list) _index))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 _NAME) jm_append_1 (JR.toString _anyType)) jm_toString_0) this _METHOD_NAME)
             (send _choiceGroup jm_append_2 (JR.toString _anyType) (NullImage.jstatic_NULL_IMAGE)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _choiceGroup))))
@@ -100,9 +101,10 @@
     (let ([_choiceGroup JR.null][_value JR.null])
       (let/ec jreturn
         (set! _choiceGroup (send this jm_get_1 0))
-        (set! _value (JR.className (send _choiceGroup jm_getString_1 (send _choiceGroup jm_getSelectedIndex_0))))
+        (set! _value (JR.valueCall (send _choiceGroup jm_getString_1 (send _choiceGroup jm_getSelectedIndex_0)) 'jm_intValue_0))
         (jreturn _value))))))
 (define (GameDifficultyOptions.jclassValue) GameDifficultyOptions%)
+(JR.registerType "GameDifficultyOptions" GameDifficultyOptions%)
 
 (JR.registerClass! GameDifficultyOptions% CommandForm% #f)
 
@@ -113,7 +115,7 @@
     (let ([_gameDifficultyFactory JR.null])
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set-field! f_list this _list)
         (send this jm_update_0)
         (send this jm_initCommands_1 _commandListener)

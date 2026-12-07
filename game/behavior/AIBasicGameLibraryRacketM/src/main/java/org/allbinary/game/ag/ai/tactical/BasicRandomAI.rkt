@@ -27,6 +27,7 @@
 (define BasicRandomAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.tactical.BasicRandomAI")
     (field [f_i_random 0])
     (field [f_inputProbability JR.null])
     (field [f_visitor JR.null])
@@ -35,12 +36,12 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_repeat JR.null][_repeatLikelyhoodIntegerArray JR.null][_likelyhoodIntegerArray JR.null][_size JR.null][_likelyhoodIntegerKeyArray JR.null][_key JR.null][_index JR.null])
       (let/ec jreturn
-        (when (JR.className (send (get-field f_inputProbability this) jm_getTimeDelayHelper_0))
+        (when (send (send (get-field f_inputProbability this) jm_getTimeDelayHelper_0) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
             (set-field! f_i_random this (send (get-field f_myRandomFactory this) jm_getAbsoluteNextInt_1 (send (get-field f_inputProbability this) jm_getMax_0)))
             (set! _repeat #f)
             (set! _repeatLikelyhoodIntegerArray (send (get-field f_inputProbability this) jm_getRepeatLikelyhoodIntegerArray_0))
-            (when (and (not (= (send this jm_getLastKey_0) (JR.i32 (- 1)))) (>= (JR.className (vector-ref _repeatLikelyhoodIntegerArray (send this jm_getLastKey_0))) (get-field f_i_random this)))
+            (when (and (not (= (send this jm_getLastKey_0) (JR.i32 (- 1)))) (>= (JR.valueCall (vector-ref _repeatLikelyhoodIntegerArray (send this jm_getLastKey_0)) 'jm_intValue_0) (get-field f_i_random this)))
                 (begin
                 (set! _repeat #t)))
             (when (not _repeat)
@@ -57,13 +58,14 @@
                     (set! _likelyhoodIntegerKeyArray (vector-ref _likelyhoodIntegerArray _key))
                     (when (and (>= (JR.length _likelyhoodIntegerArray) _key) (not (JR.null? (vector-ref _likelyhoodIntegerKeyArray 0))))
                         (begin
-                        (when (and (>= (get-field f_i_random this) (JR.className (vector-ref _likelyhoodIntegerKeyArray 0))) (< (get-field f_i_random this) (JR.className (vector-ref _likelyhoodIntegerKeyArray 1))))
+                        (when (and (>= (get-field f_i_random this) (JR.valueCall (vector-ref _likelyhoodIntegerKeyArray 0) 'jm_intValue_0)) (< (get-field f_i_random this) (JR.valueCall (vector-ref _likelyhoodIntegerKeyArray 1) 'jm_intValue_0)))
                             (begin
                             (send this jm_setLastKey_1 _key)
                             (jbreak (void)))))))
                         (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
             (send (get-field f_visitor this) jm_visit_1 this))))))))
 (define (BasicRandomAI.jclassValue) BasicRandomAI%)
+(JR.registerType "BasicRandomAI" BasicRandomAI%)
 
 (JR.registerClass! BasicRandomAI% BasicAI% #f)
 

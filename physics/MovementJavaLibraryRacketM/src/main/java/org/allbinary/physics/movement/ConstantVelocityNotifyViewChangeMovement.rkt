@@ -27,6 +27,7 @@
 (define ConstantVelocityNotifyViewChangeMovement%
   (class Movement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.ConstantVelocityNotifyViewChangeMovement")
     (field [f_basicVelocityProperties JR.null])
     (field [f_speedBasicDecimal JR.null])
     (field [f_axisMathVectorUtil JR.null])
@@ -47,9 +48,9 @@
     (define/override (jm_process_1 _layer)
     (let ([_x JR.null][_y JR.null][_z JR.null])
       (let/ec jreturn
-        (set! _x (JR.className (send (get-field f_basicVelocityProperties this) jm_getVelocityXBasicDecimalP_0)))
-        (set! _y (JR.className (send (get-field f_basicVelocityProperties this) jm_getVelocityYBasicDecimalP_0)))
-        (set! _z (JR.className (send (get-field f_basicVelocityProperties this) jm_getVelocityZBasicDecimalP_0)))
+        (set! _x (send (send (get-field f_basicVelocityProperties this) jm_getVelocityXBasicDecimalP_0) jm_getScaled_0))
+        (set! _y (send (send (get-field f_basicVelocityProperties this) jm_getVelocityYBasicDecimalP_0) jm_getScaled_0))
+        (set! _z (send (send (get-field f_basicVelocityProperties this) jm_getVelocityZBasicDecimalP_0) jm_getScaled_0))
         (send _layer jm_moveDXYZ_3 _x _y _z)
         (when (or (or (not (= _x 0)) (not (= _y 0))) (not (= _z 0)))
             (begin
@@ -59,6 +60,7 @@
       (let/ec jreturn
         (send (get-field f_basicVelocityProperties this) jm_zero_0))))))
 (define (ConstantVelocityNotifyViewChangeMovement.jclassValue) ConstantVelocityNotifyViewChangeMovement%)
+(JR.registerType "ConstantVelocityNotifyViewChangeMovement" ConstantVelocityNotifyViewChangeMovement%)
 
 (JR.registerClass! ConstantVelocityNotifyViewChangeMovement% Movement% #f)
 

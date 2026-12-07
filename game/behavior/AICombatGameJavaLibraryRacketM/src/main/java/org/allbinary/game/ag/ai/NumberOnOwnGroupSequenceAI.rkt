@@ -25,6 +25,7 @@
 (define NumberOnOwnGroupSequenceAI%
   (class SequenceAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAI")
     (field [f_numberOnSameTeam JR.null])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_layerInterface JR.null][_index JR.null][_size JR.null])
@@ -34,11 +35,12 @@
         (when (> (JR.length (get-field f_numberOnSameTeam this)) _index)
             (begin
             (set! _size (send (GroupLayerManagerListener.jm_getInstance_0) jm_getGroupSizeFromInterface_1 _layerInterface))
-            (when (> (JR.className (vector-ref (get-field f_numberOnSameTeam this) _index)) _size)
+            (when (> (JR.valueCall (vector-ref (get-field f_numberOnSameTeam this) _index) 'jm_intValue_0) _size)
                 (begin
                 (send this jm_next_0)))))
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberOnOwnGroupSequenceAI.jclassValue) NumberOnOwnGroupSequenceAI%)
+(JR.registerType "NumberOnOwnGroupSequenceAI" NumberOnOwnGroupSequenceAI%)
 
 (JR.registerClass! NumberOnOwnGroupSequenceAI% SequenceAI% #f)
 

@@ -23,12 +23,14 @@
 (define OverScanColorFillPaintable%
   (class ColorFillPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.OverScanColorFillPaintable")
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
         (send _graphics jm_setColor_1 (get-field f_colorP this))
-        (send _graphics jm_fillRect_4 (JR.i32 (- (send _graphics jm_getClipX_0))) (JR.i32 (- (send _graphics jm_getClipY_0))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipX_0) 2)))) (JR.i32 (+ (JR.className (get-field f_displayInfoSingleton this)) (JR.i32 (* (send _graphics jm_getClipY_0) 2))))))))))
+        (send _graphics jm_fillRect_4 (JR.i32 (- (send _graphics jm_getClipX_0))) (JR.i32 (- (send _graphics jm_getClipY_0))) (JR.i32 (+ (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0) (JR.i32 (* (send _graphics jm_getClipX_0) 2)))) (JR.i32 (+ (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0) (JR.i32 (* (send _graphics jm_getClipY_0) 2))))))))))
 (define (OverScanColorFillPaintable.jclassValue) OverScanColorFillPaintable%)
+(JR.registerType "OverScanColorFillPaintable" OverScanColorFillPaintable%)
 
 (JR.registerClass! OverScanColorFillPaintable% ColorFillPaintable% #f)
 

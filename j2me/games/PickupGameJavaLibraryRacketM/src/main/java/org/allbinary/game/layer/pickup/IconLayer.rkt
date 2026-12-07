@@ -28,6 +28,7 @@
 (define IconLayer%
   (class AllBinaryLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.IconLayer")
     (field [f_animationInterface JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
@@ -42,13 +43,14 @@
       (let/ec jreturn
         (jreturn (get-field f_animationInterface this)))))))
 (define (IconLayer.jclassValue) IconLayer%)
+(JR.registerType "IconLayer" IconLayer%)
 
 (JR.registerClass! IconLayer% AllBinaryLayer% #f)
 
 (define IconLayer.jcell_NULL_ICON_LAYER 'jnone)
 (define (IconLayer.jstatic_NULL_ICON_LAYER)
   (JR.clinitChain AllBinaryLayer%)
-  (when (eq? IconLayer.jcell_NULL_ICON_LAYER 'jnone) (set! IconLayer.jcell_NULL_ICON_LAYER (IconLayer.jnew_3 (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) 0 0)))
+  (when (eq? IconLayer.jcell_NULL_ICON_LAYER 'jnone) (set! IconLayer.jcell_NULL_ICON_LAYER (IconLayer.jnew_3 (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0) 0 0)))
   IconLayer.jcell_NULL_ICON_LAYER)
 (define (IconLayer.jsetstatic_NULL_ICON_LAYER value)
   (JR.clinitChain AllBinaryLayer%) (set! IconLayer.jcell_NULL_ICON_LAYER value))

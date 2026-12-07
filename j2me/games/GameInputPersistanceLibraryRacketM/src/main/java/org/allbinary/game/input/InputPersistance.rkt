@@ -43,14 +43,15 @@
 (define InputPersistance%
   (class BasicPersitance%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.InputPersistance")
     (field [f_tsUtil JR.null])
     (field [f_hashtableUtil JR.null])
     (define/public (jm_loadAll_1 _abeClientInformation)
     (let ([_recordStore JR.null][_recordEnum JR.null][_gameActionInputId JR.null][_inputId JR.null][_gameActionInput JR.null][_input JR.null][_hashtable JR.null][_gameKeyFactory JR.null][_stringBuffer JR.null][_inputFactory JR.null][_smallIntegerSingletonFactory JR.null][_stdUtil JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null][_value JR.null][_gameActionInputIdAsString JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (send this jm_getRecordId_1 _abeClientInformation) #t))
             (set! _recordEnum (send _recordStore jm_enumerateRecords_3 (NullRecordFilter.jstatic_NULL_RECORD_FILTER) (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR) #t))
             (set! _gameActionInputId 0)
@@ -70,7 +71,7 @@
                     (let/ec jcontinue
                 (set! _id (send _recordEnum jm_nextRecordId_0))
                 (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringBuffer jm_append_1 (get-field f_LOADING_ID (get-field f_persistanceStrings this))) jm_appendint_1 _id) jm_toString_0) this (get-field f_LOAD_ALL (get-field f_persistanceStrings this)))
                 (set! _recordAsBytes (send (get-field f_tsUtil this) jm_getRecord_2 _recordStore _id))
                 (if (not (JR.null? _recordAsBytes))
                     (begin
@@ -109,8 +110,8 @@
                             (begin
                             (void)))
                         (send _hashtable jm_put_2 _input _gameActionInput)) (jloop))))
-                    (JR.className (get-field f_valueList this))
-                    (JR.className (get-field f_idList this)))
+                    (send (get-field f_valueList this) jm_add_1 _hashtable)
+                    (send (get-field f_idList this) jm_add_1 (send _smallIntegerSingletonFactory jm_getAt_1 _id)))
                     (begin
                     (void)))) (jloop))))))
             (lambda ()
@@ -122,8 +123,8 @@
     (let ([_recordStore JR.null][_stringBuffer JR.null][_byteArrayOutputStream JR.null][_outputStream JR.null][_gameActionInput JR.null][_list JR.null][_input JR.null][_savedGameBytes JR.null][_commonSeps JR.null][_smallIntegerSingletonFactory JR.null][_inputObjectArray JR.null][_size JR.null][_gameActionInputIdAsString JR.null][_inputIdAsString JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (set! _stringBuffer (StringMaker.jnew_0))
             (PreLogUtil.jm_put_3 (send (send (send _stringBuffer jm_append_1 (get-field f_SAVING (get-field f_persistanceStrings this))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable)) jm_toString_0) this (get-field f_SAVE (get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (send this jm_getRecordId_1 _abeClientInformation) #t))
@@ -163,6 +164,7 @@
                 (PreLogUtil.jm_put_3 (get-field f_CLOSING_RECORDSTORE (get-field f_persistanceStrings this)) this (get-field f_SAVE (get-field f_commonStrings this)))
                 (send _recordStore jm_closeRecordStore_0))))))))))
 (define (InputPersistance.jclassValue) InputPersistance%)
+(JR.registerType "InputPersistance" InputPersistance%)
 
 (JR.registerClass! InputPersistance% BasicPersitance% #f)
 

@@ -27,13 +27,15 @@
 (define BasicProjectileWeaponPart%
   (class BasicWeaponPart%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.BasicProjectileWeaponPart")
     (field [f_weaponLayerCircularStaticPool JR.null])
     (define/override (jm_processScore_5 _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface)
     (let ([_weaponLayer JR.null])
       (let/ec jreturn
-        (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) _angle _otherAngle _weaponProperties _scoreableInterface))
+        (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (send (get-field f_relativeRelationship this) jm_getX_0) (send (get-field f_relativeRelationship this) jm_getY_0) (send (get-field f_relativeRelationship this) jm_getZ_0) _angle _otherAngle _weaponProperties _scoreableInterface))
         (send _allbinaryLayerManager jm_append_1 _weaponLayer))))))
 (define (BasicProjectileWeaponPart.jclassValue) BasicProjectileWeaponPart%)
+(JR.registerType "BasicProjectileWeaponPart" BasicProjectileWeaponPart%)
 
 (JR.registerClass! BasicProjectileWeaponPart% BasicWeaponPart% #f)
 

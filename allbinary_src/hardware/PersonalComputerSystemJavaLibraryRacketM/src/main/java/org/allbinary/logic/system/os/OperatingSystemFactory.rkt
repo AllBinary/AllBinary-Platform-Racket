@@ -35,6 +35,7 @@
 (define OperatingSystemFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.OperatingSystemFactory")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_genericOperatingSystem JR.null])
@@ -42,11 +43,11 @@
     (define/public (jm_getOperatingSystemInstance_0)
     (let ([_operatingSystems JR.null][_systemProperties JR.null][_osName JR.null][_osArch JR.null][_osVersion JR.null][_log JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (when (JR.className (LogConfigTypes.jstatic_LOGGING))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                 (begin
                 (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_GET_INSTANCE (get-field f_commonStrings this)) _e)))
-            (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)))])
+            (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
             (set! _systemProperties (SystemProperties.jm_getInstance_0))
             (set! _osName (send _systemProperties jm_getName_0))
@@ -58,19 +59,19 @@
                 (set-field! f_hasDetected this #t)
                 (if (>= (JR.indexOf _osName (get-field f_LINUX _operatingSystems)) 0)
                     (begin
-                    (when (JR.className (LogConfigTypes.jstatic_LOGGING))
+                    (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                         (begin
                         (send (get-field f_logUtil this) jm_putF_3 "Found a Linux OS" this (get-field f_GET_INSTANCE (get-field f_commonStrings this)))))
                     (set-field! f_genericOperatingSystem this (send (LinuxOperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0)))
                     (if (>= (JR.indexOf _osName (get-field f_WINDOWS _operatingSystems)) 0)
                     (begin
-                    (when (JR.className (LogConfigTypes.jstatic_LOGGING))
+                    (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                         (begin
                         (send (get-field f_logUtil this) jm_putF_3 "Found a Windows OS" this (get-field f_GET_INSTANCE (get-field f_commonStrings this)))))
                     (set-field! f_genericOperatingSystem this (send (WindowsOperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0)))
                     (if (>= (JR.indexOf _osName (get-field f_SOLARIS _operatingSystems)) 0)
                     (begin
-                    (when (JR.className (LogConfigTypes.jstatic_LOGGING))
+                    (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                         (begin
                         (send (get-field f_logUtil this) jm_putF_3 "Found a Solaris OS" this (get-field f_GET_INSTANCE (get-field f_commonStrings this)))))
                     (set-field! f_genericOperatingSystem this (send (SolarisOperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0)))
@@ -81,6 +82,7 @@
                 (send (get-field f_logUtil this) jm_putL_1 _log)))
             (jreturn (get-field f_genericOperatingSystem this))))))))
 (define (OperatingSystemFactory.jclassValue) OperatingSystemFactory%)
+(JR.registerType "OperatingSystemFactory" OperatingSystemFactory%)
 
 (define OperatingSystemFactory.jcell_instance 'jnone)
 (define (OperatingSystemFactory.jstatic_instance)

@@ -30,6 +30,7 @@
 (define ImageCacheBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.ImageCacheBase")
     (field [f_logUtil JR.null])
     (field [f_imageFactory JR.null])
     (field [f_hashtable JR.null])
@@ -55,8 +56,8 @@
             (set! _index (JR.i32 (- (JR.length (get-field f_listOfList this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_availableListOfList this) _index))
-            (JR.className (vector-ref (get-field f_availableListOfList this) _index)))
+            (send (vector-ref (get-field f_availableListOfList this) _index) jm_clear_0)
+            (send (vector-ref (get-field f_availableListOfList this) _index) jm_addAllList_1 (vector-ref (get-field f_listOfList this) _index)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "ImageCache: ") jm_append_1 (send this jm_toString_0)) jm_toString_0) this "releaseAll"))))
     (define/public (jm_getIndexWH_2 _width _height)
@@ -79,7 +80,7 @@
       (let/ec jreturn
         (when (not (= _foundIndex (JR.i32 (- 1))))
             (begin
-            (when (> (JR.className (vector-ref (get-field f_availableListOfList this) _foundIndex)) 0)
+            (when (> (send (vector-ref (get-field f_availableListOfList this) _foundIndex) jm_size_0) 0)
                 (begin
                 (set! _list (vector-ref (get-field f_availableListOfList this) _foundIndex))
                 (jreturn (send _list jm_removeAt_1 (JR.i32 (- (send _list jm_size_0) 1))))))))
@@ -110,8 +111,8 @@
                 (let/ec jcontinue
             (set! _width (vector-ref (get-field f_widths this) _index))
             (set! _height (vector-ref (get-field f_heights this) _index))
-            (set! _total (JR.className (vector-ref (get-field f_listOfList this) _index)))
-            (set! _totalAvailable (JR.className (vector-ref (get-field f_availableListOfList this) _index)))
+            (set! _total (send (vector-ref (get-field f_listOfList this) _index) jm_size_0))
+            (set! _totalAvailable (send (vector-ref (get-field f_availableListOfList this) _index) jm_size_0))
             (send _stringBuffer jm_append_1 " w: ")
             (send _stringBuffer jm_appendint_1 _width)
             (send _stringBuffer jm_append_1 " h: ")
@@ -134,6 +135,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ImageCacheBase.jclassValue) ImageCacheBase%)
+(JR.registerType "ImageCacheBase" ImageCacheBase%)
 
 (define (ImageCacheBase.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

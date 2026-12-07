@@ -39,6 +39,7 @@
 (define KeyValuePersistance%
   (class BasicPersitance%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.KeyValuePersistance")
     (field [f_tsUtil JR.null])
     (define/public (jm_loadAll_1 _abeClientInformation)
     (let ()
@@ -48,8 +49,8 @@
     (let ([_recordStore JR.null][_recordEnum JR.null][_hashtable JR.null][_name JR.null][_value JR.null][_smallIntegerSingletonFactory JR.null][_stringBuffer JR.null][_recordAsBytes JR.null][_byteArrayInputStream JR.null][_inputStream JR.null][_id JR.null][_index JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (send this jm_getRecordId_1 _abeClientInformation) #t))
             (set! _recordEnum (send _recordStore jm_enumerateRecords_3 (NullRecordFilter.jstatic_NULL_RECORD_FILTER) (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR) #t))
             (set! _hashtable JR.null)
@@ -64,7 +65,7 @@
                     (let/ec jcontinue
                 (set! _id (send _recordEnum jm_nextRecordId_0))
                 (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringBuffer jm_append_1 (get-field f_LOADING_ID (get-field f_persistanceStrings this))) jm_appendint_1 _id) jm_toString_0) this (get-field f_LOAD_ALL (get-field f_persistanceStrings this)))
                 (set! _recordAsBytes (send (get-field f_tsUtil this) jm_getRecord_2 _recordStore _id))
                 (when (not (JR.null? _recordAsBytes))
                     (begin
@@ -80,8 +81,8 @@
                         (set! _value (send _inputStream jm_readUTF_0))
                         (send _hashtable jm_put_2 _name _value))
                             (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-                    (JR.className (get-field f_valueList this))
-                    (JR.className (get-field f_idList this))))) (jloop))))))
+                    (send (get-field f_valueList this) jm_add_1 _hashtable)
+                    (send (get-field f_idList this) jm_add_1 (send _smallIntegerSingletonFactory jm_getAt_1 _id))))) (jloop))))))
             (lambda ()
             (when (not (JR.null? _recordStore))
                 (begin
@@ -91,9 +92,9 @@
     (let ([_recordStore JR.null][_byteArrayOutputStream JR.null][_outputStream JR.null][_value JR.null][_commonSeps JR.null][_objectArray JR.null][_anyType JR.null][_size JR.null][_index JR.null][_tsUtil JR.null][_savedGameBytes JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
-            (JR.className (get-field f_logUtil this))
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_SAVING (get-field f_persistanceStrings this))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable)) jm_toString_0) this (get-field f_SAVE (get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (send this jm_getRecordId_1 _abeClientInformation) #t))
             (set! _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
             (set! _outputStream (DataOutputStream.jnew_1 _byteArrayOutputStream))
@@ -126,6 +127,7 @@
         (set! _hashtable (vector-ref (get-field f_objectArray (get-field f_valueList this)) _index))
         (jreturn _hashtable))))))
 (define (KeyValuePersistance.jclassValue) KeyValuePersistance%)
+(JR.registerType "KeyValuePersistance" KeyValuePersistance%)
 
 (JR.registerClass! KeyValuePersistance% BasicPersitance% #f)
 

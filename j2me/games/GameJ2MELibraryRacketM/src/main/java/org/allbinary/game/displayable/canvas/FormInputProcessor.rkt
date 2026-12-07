@@ -34,6 +34,7 @@
 (define FormInputProcessor%
   (class InputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.FormInputProcessor")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_gameKeyEventFactory JR.null])
@@ -45,8 +46,8 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ([_input JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (PreLogUtil.jm_put_3 (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_KEY_CODE_LABEL (get-field f_inputFactory this))) jm_appendint_1 _keyCode) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_DEVICE_ID_LABEL (get-field f_inputFactory this))) jm_appendint_1 _deviceId) jm_toString_0) this (get-field f_KEY_PRESSED (get-field f_gameInputStrings this)))
             (set! _input (send (get-field f_inputFactory this) jm_getInstanceById_1 _keyCode))
             (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 (get-field f_allBinaryGameCanvas this) _input))
@@ -54,8 +55,8 @@
     (define/override (jm_keyReleasedByDevice_3 _canvas _keyCode _deviceId)
     (let ([_input JR.null][_gameKey JR.null][_gameKeyEventSourceInterface JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _input (send (get-field f_inputFactory this) jm_getInstanceById_1 _keyCode))
             (when (send (get-field f_platformKeyFactory this) jm_isEnter_1 _input)
                 (begin
@@ -64,8 +65,9 @@
                 (set! _gameKeyEventSourceInterface _canvas)
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 _gameKeyEventSourceInterface _gameKey))
                 (send (get-field f_upGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))))))))))
+                (send (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent)))))))))
 (define (FormInputProcessor.jclassValue) FormInputProcessor%)
+(JR.registerType "FormInputProcessor" FormInputProcessor%)
 
 (JR.registerClass! FormInputProcessor% InputProcessor% #f)
 

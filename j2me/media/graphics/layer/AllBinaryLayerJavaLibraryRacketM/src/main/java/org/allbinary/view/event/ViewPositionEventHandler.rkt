@@ -25,6 +25,7 @@
 (define ViewPositionEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.event.ViewPositionEventHandler")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _layerInterface)
     (let ()
@@ -49,8 +50,8 @@
             (set! _index (send (get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _layerInterface (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
                 (send _layerInterface jm_onChangeEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
@@ -60,6 +61,7 @@
         (set! _viewPositionEventListenerInterface _eventListenerInterface)
         (send _viewPositionEventListenerInterface jm_onChangeEvent_1 _eventObject))))))
 (define (ViewPositionEventHandler.jclassValue) ViewPositionEventHandler%)
+(JR.registerType "ViewPositionEventHandler" ViewPositionEventHandler%)
 
 (JR.registerClass! ViewPositionEventHandler% BasicEventHandler% #f)
 

@@ -29,6 +29,7 @@
 (define NumberStringHud%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.NumberStringHud")
     (inherit/super jm_paintDX_8)
     (field [f_primitiveLongUtil JR.null])
     (field [f_prependString JR.null])
@@ -72,18 +73,19 @@
     (define/public (jm_paintXY_3 _graphics _x _y)
     (let ([_charArray JR.null][_len JR.null][_charArray2 JR.null][_len2 JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _charArray (get-field f_PREPEND_STRING this))
         (set! _len (JR.length (get-field f_PREPEND_STRING this)))
         (set! _charArray2 (get-field f_valueString this))
         (set! _len2 (get-field f_valueTotalDigits this))
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (send this jm_getBasicColorP_0))
         (send _graphics jm_drawChars_6 _charArray 0 _len _x _y 0)
         (send _graphics jm_drawChars_6 _charArray2 0 _len2 (JR.i32 (- _x (get-field f_offset this))) _y 0))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (NumberStringHud.jclassValue) NumberStringHud%)
+(JR.registerType "NumberStringHud" NumberStringHud%)
 
 (JR.registerClass! NumberStringHud% BasicHud% #f)
 

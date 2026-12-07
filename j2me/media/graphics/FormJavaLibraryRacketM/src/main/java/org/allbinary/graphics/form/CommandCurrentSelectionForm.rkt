@@ -31,6 +31,7 @@
 (define CommandCurrentSelectionForm%
   (class ScrollCurrentSelectionForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.CommandCurrentSelectionForm")
     (inherit/super jm_getSelectedIndex_0)
     (field [f_selectedAnimationArray JR.null])
     (field [f_unSelectedAnimationArray JR.null])
@@ -42,7 +43,7 @@
     (define/public (jm_initAnimations_0)
     (let ([_nullAnimation JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _nullAnimation (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+        (set! _nullAnimation (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
         (begin
             (set! _index (JR.length (get-field f_selectedAnimationArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
@@ -91,7 +92,7 @@
             (set! _index (JR.length _items))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref _items _index))
+            (send (vector-ref _items _index) jm_preMeasurement_1 _graphics)
             (send this jm_updateAt_2 _index (vector-ref _items _index))) (jloop))))))))
     (define/public (jm_updateAt_2 _index _item)
     (let ([_basicColorFactory JR.null][_buttonColor JR.null][_selectedButtonColor JR.null][_width JR.null][_height JR.null][_adjustedBorder JR.null][_offset JR.null][_rectWidth JR.null][_rectHeight JR.null][_rectangleAdjustedAnimation JR.null])
@@ -168,19 +169,20 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (super jm_paint_1 _graphics))))
     (define/override (jm_paintItem_5 _graphics _index _item _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_selectedAnimationArray this) _index))
+        (send (vector-ref (get-field f_selectedAnimationArray this) _index) jm_paintXY_3 _graphics _x _y)
         (jreturn (super jm_paintItem_5 _graphics _index _item _x _y)))))
     (define/override (jm_paintUnselectedItem_5 _graphics _index _item _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_unSelectedAnimationArray this) _index))
+        (send (vector-ref (get-field f_unSelectedAnimationArray this) _index) jm_paintXY_3 _graphics _x _y)
         (jreturn (super jm_paintUnselectedItem_5 _graphics _index _item _x _y)))))))
 (define (CommandCurrentSelectionForm.jclassValue) CommandCurrentSelectionForm%)
+(JR.registerType "CommandCurrentSelectionForm" CommandCurrentSelectionForm%)
 
 (JR.registerClass! CommandCurrentSelectionForm% ScrollCurrentSelectionForm% #f)
 

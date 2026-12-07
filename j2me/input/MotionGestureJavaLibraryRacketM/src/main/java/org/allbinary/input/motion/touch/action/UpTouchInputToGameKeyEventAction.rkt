@@ -25,8 +25,10 @@
 
 (define UpTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.touch.action.UpTouchInputToGameKeyEventAction")))
 (define (UpTouchInputToGameKeyEventAction.jclassValue) UpTouchInputToGameKeyEventAction%)
+(JR.registerType "UpTouchInputToGameKeyEventAction" UpTouchInputToGameKeyEventAction%)
 
 (JR.registerClass! UpTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -39,7 +41,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! UpTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (UpTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))

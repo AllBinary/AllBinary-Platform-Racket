@@ -33,6 +33,7 @@
 (define WeaponLayer%
   (class MultiPlayerGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.WeaponLayer")
     (field [f_animationInterface JR.null])
     (field [f_initAnimationInterface JR.null])
     (field [f_destroyedAnimationInterface JR.null])
@@ -218,12 +219,13 @@
       (let/ec jreturn
         (send (get-field f_initAnimationInterface this) jm_set_1 _gl))))))
 (define (WeaponLayer.jclassValue) WeaponLayer%)
+(JR.registerType "WeaponLayer" WeaponLayer%)
 
 (JR.registerClass! WeaponLayer% MultiPlayerGameLayer% #f)
 
 (define (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
-    (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+    (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     
     
     (set-field! f_sourceLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))

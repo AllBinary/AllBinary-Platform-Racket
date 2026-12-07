@@ -23,25 +23,27 @@
 (define AdjustedSpriteIndexedAnimation%
   (class SpriteIndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.AdjustedSpriteIndexedAnimation")
     (field [f_dx 0])
     (field [f_dy 0])
     (define/override (jm_paintFrame_4 _graphics _frame _x _y)
     (let ()
       (let/ec jreturn
         (send this jm_setFrame_1 _frame)
-        (JR.className (get-field f_sprite this))
+        (send (get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this))))
         (super jm_paint_1 _graphics))))
     (define/override (jm_paintXY_3 _g _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_sprite this))
+        (send (get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this))))
         (super jm_paint_1 _g))))
     (define/override (jm_paint_1 _g)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_sprite this))
+        (send (get-field f_sprite this) jm_setPosition_2 (get-field f_dx this) (get-field f_dy this))
         (super jm_paint_1 _g))))))
 (define (AdjustedSpriteIndexedAnimation.jclassValue) AdjustedSpriteIndexedAnimation%)
+(JR.registerType "AdjustedSpriteIndexedAnimation" AdjustedSpriteIndexedAnimation%)
 
 (JR.registerClass! AdjustedSpriteIndexedAnimation% SpriteIndexedAnimation% #f)
 

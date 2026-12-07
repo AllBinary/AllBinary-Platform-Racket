@@ -33,6 +33,7 @@
 (define GameCanvasInputProcessor%
   (class InputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCanvasInputProcessor")
     (field [f_logUtil JR.null])
     (field [f_allBinaryGameCanvas JR.null])
     (field [f_downGameKeyEventHandler JR.null])
@@ -45,19 +46,19 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null][_keyCodeAsInteger JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 (get-field f_allBinaryGameCanvas this) _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE this)))
                 (begin
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 (get-field f_allBinaryGameCanvas this) _gameKey))
                 (send (get-field f_downGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                (JR.className (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId)))
+                (send (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent))
                 (begin
                 (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)))))
             (set! _keyCodeAsInteger (send (get-field f_smallIntegerSingletonFactory this) jm_getAtNoThrow_1 _keyCode))
             (send (get-field f_downKeyEventHandler this) jm_fireEventI_1 _keyCodeAsInteger)
-            (JR.className (send (get-field f_downKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))))))
+            (send (send (get-field f_downKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEventI_1 _keyCodeAsInteger)))))
     (define/override (jm_keyReleasedByDevice_3 _canvas _keyCode _deviceId)
     (let ()
       (let/ec jreturn
@@ -65,18 +66,19 @@
     (define/public (jm_removeGameKeyEvent_4 _canvas _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEventSourceInterface JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 _canvas _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE this)))
                 (begin
                 (set! _gameKeyEventSourceInterface _canvas)
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 _gameKeyEventSourceInterface _gameKey))
                 (send (get-field f_upGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId)))
+                (send (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent))
                 (begin
                 (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)))))))))))
 (define (GameCanvasInputProcessor.jclassValue) GameCanvasInputProcessor%)
+(JR.registerType "GameCanvasInputProcessor" GameCanvasInputProcessor%)
 
 (JR.registerClass! GameCanvasInputProcessor% InputProcessor% #f)
 
@@ -88,7 +90,7 @@
     (set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
     (set-field! f_downKeyEventHandler this (DownKeyEventHandler.jm_getInstance_0))
     (set-field! f_smallIntegerSingletonFactory this (SmallIntegerSingletonFactory.jm_getInstance_0))
-    (set-field! f_inputToGameKeyMapping this (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+    (set-field! f_inputToGameKeyMapping this (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (set-field! f_NONE this (get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     (let ()

@@ -24,6 +24,7 @@
 (define ImageSegmentAnimation%
   (class ImageAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageSegmentAnimation")
     (field [f_startX 0])
     (field [f_startY 0])
     (field [f_drawWidth 0])
@@ -94,6 +95,7 @@
       (let/ec jreturn
         (set-field! f_drawHeight this _drawHeight))))))
 (define (ImageSegmentAnimation.jclassValue) ImageSegmentAnimation%)
+(JR.registerType "ImageSegmentAnimation" ImageSegmentAnimation%)
 
 (JR.registerClass! ImageSegmentAnimation% ImageAnimation% #f)
 
@@ -110,8 +112,8 @@
         (void)
         (set-field! f_startX this 0)
         (set-field! f_startY this 0)
-        (set-field! f_drawWidth this (JR.className (send this jm_getImage_0)))
-        (set-field! f_drawHeight this (JR.className (send this jm_getImage_0)))
+        (set-field! f_drawWidth this (send (send this jm_getImage_0) jm_getWidth_0))
+        (set-field! f_drawHeight this (send (send this jm_getImage_0) jm_getHeight_0))
         (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_drawHeight this)))
         (set-field! f_sequenceArray this _sequenceArray))))
 (define (ImageSegmentAnimation.jnew_3 _image _sequenceArray _animationBehavior)

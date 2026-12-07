@@ -32,6 +32,7 @@
 (define HighScoresCanvasLevelChangeInputProcessor%
   (class HighScoresCanvasInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresCanvasLevelChangeInputProcessor")
     (field [f_displayInfoSingleton JR.null])
     (field [f_INSTRUCTIONS JR.null])
     (field [f_myFontProcessor JR.null])
@@ -64,11 +65,11 @@
             (set! _key (GameKeyEventUtil.jm_getKey_1 _anyType))
             (if (= _key (Canvas.jstatic_RIGHT))
                 (begin
-                (JR.className (JR.className (send this jm_getHighScoresCanvas_0))))
+                (send (send (send this jm_getHighScoresCanvas_0) jm_getGameInfo_0) jm_nextGameLevel_0))
                 (when (= _key (Canvas.jstatic_LEFT))
                 (begin
-                (JR.className (JR.className (send this jm_getHighScoresCanvas_0))))))
-            (JR.className (send this jm_getHighScoresCanvas_0)))
+                (send (send (send this jm_getHighScoresCanvas_0) jm_getGameInfo_0) jm_previousGameLevel_0))))
+            (send (send this jm_getHighScoresCanvas_0) jm_executeUpdate_0))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (send _list jm_clear_0))))
     (define/override (jm_paint_1 _graphics)
@@ -76,9 +77,10 @@
       (let/ec jreturn
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _width (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0))
-        (set! _topScoresWidth (arithmetic-shift (JR.className (send _graphics jm_getFont_0)) (- (bitwise-and 1 31))))
+        (set! _topScoresWidth (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 (get-field f_INSTRUCTIONS this)) (- (bitwise-and 1 31))))
         (send _graphics jm_drawString_4 (get-field f_INSTRUCTIONS this) (JR.i32 (- (arithmetic-shift _width (- (bitwise-and 1 31))) _topScoresWidth)) (JR.i32 (* (get-field f_fontHeight this) 2)) (get-field f_anchor this)))))))
 (define (HighScoresCanvasLevelChangeInputProcessor.jclassValue) HighScoresCanvasLevelChangeInputProcessor%)
+(JR.registerType "HighScoresCanvasLevelChangeInputProcessor" HighScoresCanvasLevelChangeInputProcessor%)
 
 (JR.registerClass! HighScoresCanvasLevelChangeInputProcessor% HighScoresCanvasInputProcessor% #f)
 

@@ -29,6 +29,7 @@
 (define LogFormatUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFormatUtil")
     (field [f_timeStampUtil JR.null])
     (field [f_commonSeps JR.null])
     (field [f_NONE JR.null])

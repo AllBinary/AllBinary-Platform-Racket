@@ -31,6 +31,7 @@
 (define HealthHudWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.health.HealthHudWidget")
     (field [f_healthScale 0])
     (field [f_animationInterface JR.null])
     (field [f_healthInterface JR.null])
@@ -76,7 +77,7 @@
     (define/public (jm_paint_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (get-field f_max this))
@@ -89,6 +90,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (HealthHudWidget.jclassValue) HealthHudWidget%)
+(JR.registerType "HealthHudWidget" HealthHudWidget%)
 
 (JR.registerClass! HealthHudWidget% BasicHud% #f)
 

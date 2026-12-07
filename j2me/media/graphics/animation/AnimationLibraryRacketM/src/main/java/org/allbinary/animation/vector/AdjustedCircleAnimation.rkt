@@ -24,6 +24,7 @@
 (define AdjustedCircleAnimation%
   (class CircleAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.AdjustedCircleAnimation")
     (field [f_xAdjustment 0])
     (field [f_yAdjustment 0])
     (define/public (jm_initXY_2 _xAdjustment _yAdjustment)
@@ -45,9 +46,10 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (send _graphics jm_drawArc_6 (JR.i32 (+ _x (get-field f_xAdjustment this))) (JR.i32 (+ _y (get-field f_yAdjustment this))) (get-field f_width this) (get-field f_height this) 0 (get-field f_TOTAL_ANGLE this)))))))
 (define (AdjustedCircleAnimation.jclassValue) AdjustedCircleAnimation%)
+(JR.registerType "AdjustedCircleAnimation" AdjustedCircleAnimation%)
 
 (JR.registerClass! AdjustedCircleAnimation% CircleAnimation% #f)
 

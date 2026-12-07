@@ -21,10 +21,11 @@
 (define J2SEMath%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.J2SEMath")
     (define/public (jm_round_1 _value)
     (let ()
       (let/ec jreturn
-        (jreturn (round _value)))))
+        (jreturn (JR.round JR.d2i _value)))))
     (define/public (jm_abs_1 _value)
     (let ()
       (let/ec jreturn
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (jreturn (if (< _value 0.0) (- _value) _value)))))))
 (define (J2SEMath.jclassValue) J2SEMath%)
+(JR.registerType "J2SEMath" J2SEMath%)
 
 (define J2SEMath.jcell_instance 'jnone)
 (define (J2SEMath.jstatic_instance)

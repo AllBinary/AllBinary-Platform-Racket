@@ -27,6 +27,7 @@
 (define AllMotionRecognizer%
   (class MotionRecognizer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.AllMotionRecognizer")
     (field [f_logUtil JR.null])
     (field [f_motionGestureRecognizer JR.null])
     (field [f_touchButtonProcessing #f])
@@ -42,7 +43,7 @@
             (set-field! f_touchButtonProcessing this #t)))
         (when (not (get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (JR.className (AllMotionRecognizer.jstatic_pointCircularPool)))
+            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
             (send _point jm_setX_1 _x)
             (send _point jm_setY_1 _y)
             (send (get-field f_motionGestureRecognizer this) jm_processPressedMotionEvent_3 _point _deviceId _modifiers))))))
@@ -54,7 +55,7 @@
             (void)))
         (when (not (get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (JR.className (AllMotionRecognizer.jstatic_pointCircularPool)))
+            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
             (send _point jm_setX_1 _x)
             (send _point jm_setY_1 _y)
             (send (get-field f_motionGestureRecognizer this) jm_processReleasedMotionEvent_3 _point _deviceId _modifiers)))
@@ -69,7 +70,7 @@
             (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)))
         (when (not (get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (JR.className (AllMotionRecognizer.jstatic_pointCircularPool)))
+            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
             (send _point jm_setX_1 _x)
             (send _point jm_setY_1 _y)
             (send (get-field f_motionGestureRecognizer this) jm_processDraggedMotionEvent_3 _point _deviceId _modifiers))))))
@@ -80,14 +81,14 @@
             (begin
             (set-field! f_lastX this _x)
             (set-field! f_lastY this _y)
-            (set! _point (JR.className (AllMotionRecognizer.jstatic_pointCircularPool)))
+            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
             (send _point jm_setX_1 _x)
             (send _point jm_setY_1 _y)
             (send (get-field f_motionGestureRecognizer this) jm_processMovedMotionEvent_3 _point _deviceId _modifiers))))))
     (define/public (jm_processScrolledMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (set! _point (JR.className (AllMotionRecognizer.jstatic_pointCircularPool)))
+        (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
         (send _point jm_setX_1 _x)
         (send _point jm_setY_1 _y)
         (send (get-field f_motionGestureRecognizer this) jm_processScrolledMotionEvent_3 _point _deviceId _modifiers))))
@@ -96,6 +97,7 @@
       (let/ec jreturn
         (jreturn (get-field f_motionGestureRecognizer this)))))))
 (define (AllMotionRecognizer.jclassValue) AllMotionRecognizer%)
+(JR.registerType "AllMotionRecognizer" AllMotionRecognizer%)
 
 (JR.registerClass! AllMotionRecognizer% MotionRecognizer% #f)
 

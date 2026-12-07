@@ -26,6 +26,7 @@
 (define CollidableWeaponBehavior%
   (class CollidableDestroyableDamageableBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.CollidableWeaponBehavior")
     (field [f_collided #f])
     (field [f_collisionHelper JR.null])
     (define/public (jm_init_1 _sourceLayerInterface)
@@ -55,7 +56,7 @@
             (set! _layerInterface _collidableInterfaceCompositeInterface)
             (when (not (eq? (vector-ref (send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (send _layerInterface jm_getGroupInterface_0) 0)))
                 (begin
-                (when (JR.className (get-field f_layerCollisionUtil this))
+                (when (send (get-field f_layerCollisionUtil this) jm_isCollision_2 _ownerLayer _layerInterface)
                     (begin
                     (jreturn #t)))))))
         (jreturn #f))))
@@ -64,7 +65,7 @@
       (let/ec jreturn
         (set! _ownerDamageableInterface _ownerLayer)
         (set! _damageableInterface _collidableInterfaceCompositeInterface)
-        (JR.className (get-field f_damageUtil this))
+        (send (get-field f_damageUtil this) jm_process_2 _ownerDamageableInterface _damageableInterface)
         (set-field! f_collided this #t))))
     (define/override (jm_getCollisionTypeWith_1 _layerInterface)
     (let ()
@@ -79,6 +80,7 @@
       (let/ec jreturn
         (set-field! f_collided this _collided))))))
 (define (CollidableWeaponBehavior.jclassValue) CollidableWeaponBehavior%)
+(JR.registerType "CollidableWeaponBehavior" CollidableWeaponBehavior%)
 
 (JR.registerClass! CollidableWeaponBehavior% CollidableDestroyableDamageableBehavior% #f)
 

@@ -30,6 +30,7 @@
 (define CountedPickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactory")
     (field [f_id 0])
     (define/public (jm_getNextInstance_4 _hashtable _x _y _z)
     (let ()
@@ -44,13 +45,14 @@
       (let/ec jreturn
         (jreturn (get-field f_id this)))))))
 (define (CountedPickedUpLayerInterfaceFactory.jclassValue) CountedPickedUpLayerInterfaceFactory%)
+(JR.registerType "CountedPickedUpLayerInterfaceFactory" CountedPickedUpLayerInterfaceFactory%)
 
 (JR.registerClass! CountedPickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
 
 (define CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone)
 (define (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)
   (JR.clinitChain PickedUpLayerInterfaceFactory%)
-  (when (eq? CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (CountedPickedUpLayerInterfaceFactory.jnew_3 (get-field f_NONE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayer.jstatic_NULL_ICON_LAYER) (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))))
+  (when (eq? CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (CountedPickedUpLayerInterfaceFactory.jnew_3 (get-field f_NONE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayer.jstatic_NULL_ICON_LAYER) (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))))
   CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY)
 (define (CountedPickedUpLayerInterfaceFactory.jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY value)
   (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY value))

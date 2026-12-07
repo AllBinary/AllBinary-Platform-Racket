@@ -30,6 +30,7 @@
 (define PtsDamageFloaters%
   (class DamageFloaters%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.PtsDamageFloaters")
     (field [f_basicSetColorUtil JR.null])
     (field [f_layerInterface JR.null])
     (field [f_lastDamage JR.null])
@@ -59,12 +60,13 @@
             (when (not (= (vector-ref (get-field f_lastDamage this) _index) 0))
                 (begin
                 (set! _delta (JR.i32 (* 10 (JR.i32 (+ _index 2)))))
-                (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (JR.className (PtsDamageFloaters.jstatic_basicColorArrayIndexer)))
+                (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (send (PtsDamageFloaters.jstatic_basicColorArrayIndexer) jm_get_0))
                 (send _graphics jm_drawChars_6 (vector-ref (get-field f_lastDamageString this) _index) 0 (vector-ref (get-field f_lastDamageStringSizeArray this) _index) (JR.i32 (- _x (send (get-field f_myRandomFactory this) jm_getNextInt_1 _delta))) (JR.i32 (- _y _delta)) 0)
-                (JR.className (PtsDamageFloaters.jstatic_basicColorArrayIndexer))))
+                (send (PtsDamageFloaters.jstatic_basicColorArrayIndexer) jm_next_0)))
             (vector-set! (get-field f_lastDamage this) _index 0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PtsDamageFloaters.jclassValue) PtsDamageFloaters%)
+(JR.registerType "PtsDamageFloaters" PtsDamageFloaters%)
 
 (JR.registerClass! PtsDamageFloaters% DamageFloaters% #f)
 

@@ -24,11 +24,12 @@
 (define ArtificialIntelligenceLayerProcessor%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligenceLayerProcessor")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ([_artificialIntelligenceCompositeInterface JR.null])
       (let/ec jreturn
         (set! _artificialIntelligenceCompositeInterface _layerInterface)
-        (JR.className (send _artificialIntelligenceCompositeInterface jm_getArtificialIntelligenceInterface_0)))))
+        (send (send _artificialIntelligenceCompositeInterface jm_getArtificialIntelligenceInterface_0) jm_processAI_1 _allBinaryLayerManager))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
             (begin
             (jreturn #f))))))))
 (define (ArtificialIntelligenceLayerProcessor.jclassValue) ArtificialIntelligenceLayerProcessor%)
+(JR.registerType "ArtificialIntelligenceLayerProcessor" ArtificialIntelligenceLayerProcessor%)
 
 (JR.registerClass! ArtificialIntelligenceLayerProcessor% LayerProcessor% #f)
 

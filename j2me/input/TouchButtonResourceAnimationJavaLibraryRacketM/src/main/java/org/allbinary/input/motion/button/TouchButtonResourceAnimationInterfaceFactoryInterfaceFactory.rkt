@@ -44,6 +44,7 @@
 (define TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%
   (class BaseResourceAnimationInterfaceFactoryInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory")
     (define/override (jm_init_1 _level)
     (let ()
       (let/ec jreturn
@@ -78,7 +79,7 @@
         (set! _touchButtonStrafeLeftResourceImage (send _imageCache jm_getWithKey_1 (get-field f_RESOURCE _touchButtonStrafeLeftResource)))
         (set! _touchButtonStrafeRightResourceImage (send _imageCache jm_getWithKey_1 (get-field f_RESOURCE _touchButtonStrafeRightResource)))
         (set! _nullAnimationFactory (NullAnimationFactory.jm_getFactoryInstance_0))
-        (when (JR.className (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0))
+        (when (send (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0)
             (begin
             (send _imageCache jm_getWithKey_1 (get-field f_HINT (TouchButtonStartResource.jm_getInstance_0)))))
         (send _progressCanvas jm_addPortion_3 _portion _loadingString (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue))
@@ -118,7 +119,7 @@
         (send _imageCompleteUtil jm_waitForImage_2 _touchButtonStrafeRightResourceImage (get-field f_RESOURCE _touchButtonStrafeRightResource))
         (send this jm_add_2 (get-field f_RESOURCE _touchButtonStrafeRightResource) (OneRowSpriteIndexedAnimationFactory.jm_createFactory_2 _touchButtonStrafeRightResourceImage (AnimationBehaviorFactory.jm_getInstance_0)))
         (send this jm_add_2 (get-field f_HINT _touchButtonStrafeRightResource) _nullAnimationFactory)
-        (if (JR.className (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0))
+        (if (send (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0)
             (begin
             (set! _touchButtonStartHintResource (send _imageCache jm_getWithKey_1 (get-field f_HINT (TouchButtonStartResource.jm_getInstance_0))))
             (send this jm_add_2 (get-field f_HINT _touchButtonStartResource) (OneRowSpriteIndexedAnimationFactory.jm_createFactory_2 _touchButtonStartHintResource (AnimationBehaviorFactory.jm_getInstance_0))))
@@ -129,7 +130,7 @@
     (let ([_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (if (= _level (JR.className (get-field f_LOAD_TOUCH _resourceLoadingLevelFactory)))
+        (if (= _level (send (get-field f_LOAD_TOUCH _resourceLoadingLevelFactory) jm_getLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -143,6 +144,7 @@
             (begin
             (jreturn #f))))))))
 (define (TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
+(JR.registerType "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory" TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%)
 
 (JR.registerClass! TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% BaseResourceAnimationInterfaceFactoryInterfaceFactory% #f)
 

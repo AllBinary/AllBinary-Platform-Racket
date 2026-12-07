@@ -28,12 +28,13 @@
 (define FeaturedResourceRelativeRelationshipFactory%
   (class FeaturedResourceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.FeaturedResourceRelativeRelationshipFactory")
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_getRelativeRelationshipList_2 _resource _layer)
     (let ([_featureReleaseList JR.null][_size JR.null][_featureInterface JR.null][_list JR.null][_index JR.null])
       (let/ec jreturn
         (set! _featureReleaseList (send this jm_getList_0))
-        (set! _size (JR.className (send this jm_getList_0)))
+        (set! _size (send (send this jm_getList_0) jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -62,6 +63,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _newList))))))
 (define (FeaturedResourceRelativeRelationshipFactory.jclassValue) FeaturedResourceRelativeRelationshipFactory%)
+(JR.registerType "FeaturedResourceRelativeRelationshipFactory" FeaturedResourceRelativeRelationshipFactory%)
 
 (JR.registerClass! FeaturedResourceRelativeRelationshipFactory% FeaturedResourceFactory% #f)
 

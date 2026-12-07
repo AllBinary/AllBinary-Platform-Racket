@@ -27,20 +27,22 @@
 (define MusicThreadPool%
   (class ThreadPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.MusicThreadPool")
     (define/override (jm_runTask_1 _task)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _task)) jm_appendlong_1 (JR.currentTimeMillis)) jm_toString_0) this (get-field f_ADD_TASK (get-field f_threadPoolStrings this)))
         (super jm_runTask_1 _task))))
     (define/override (jm_startTask_1 _task)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_TASK (get-field f_threadPoolStrings this))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _task)) jm_appendlong_1 (JR.currentTimeMillis)) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this))))))
     (define/override (jm_completedTask_1 _task)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_COMPLETE_TASK (get-field f_threadPoolStrings this))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _task)) jm_appendlong_1 (JR.currentTimeMillis)) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this))))))))
 (define (MusicThreadPool.jclassValue) MusicThreadPool%)
+(JR.registerType "MusicThreadPool" MusicThreadPool%)
 
 (JR.registerClass! MusicThreadPool% ThreadPool% #f)
 

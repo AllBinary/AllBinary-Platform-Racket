@@ -30,6 +30,7 @@
 (define GameKeyCompleteMotionGestureInputEvent%
   (class CompleteMotionGestureInputEvent%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent")
     (field [f_gameKeyEventFactory JR.null])
     (field [f_SOURCE_ID 0])
     (field [f_gameKey JR.null])
@@ -42,10 +43,10 @@
     (define/public (jm_update_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.className (get-field f_logUtil this)))])
-            (send this jm_setGameKey_1 (send (get-field f_inputToGameKeyMapping this) jm_getInstance_1 (JR.className (send this jm_getMotionGestureInput_0))))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_UPDATE _commonStrings) _e)))])
+            (send this jm_setGameKey_1 (send (get-field f_inputToGameKeyMapping this) jm_getInstance_1 (send (send this jm_getMotionGestureInput_0) jm_getId_0)))
             (send this jm_setGameKeyEvent_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 this (send this jm_getGameKey_0)))))))
     (define/public (jm_setGameKeyEvent_1 _gameKeyEvent)
     (let ()
@@ -64,6 +65,7 @@
       (let/ec jreturn
         (jreturn (get-field f_gameKey this)))))))
 (define (GameKeyCompleteMotionGestureInputEvent.jclassValue) GameKeyCompleteMotionGestureInputEvent%)
+(JR.registerType "GameKeyCompleteMotionGestureInputEvent" GameKeyCompleteMotionGestureInputEvent%)
 
 (JR.registerClass! GameKeyCompleteMotionGestureInputEvent% CompleteMotionGestureInputEvent% #f)
 

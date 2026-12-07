@@ -23,11 +23,13 @@
 (define SpecialAnalogUpGameInputProcessor%
   (class SpecialGameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialAnalogUpGameInputProcessor")
     (define/override (jm_processAnalog_3 _allbinaryLayerManager _gameKeyEvent _yAnalogValue)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_collidableDestroyableDamageableLayer this)))))))
+        (send (get-field f_collidableDestroyableDamageableLayer this) jm_upAnalog_1 _yAnalogValue))))))
 (define (SpecialAnalogUpGameInputProcessor.jclassValue) SpecialAnalogUpGameInputProcessor%)
+(JR.registerType "SpecialAnalogUpGameInputProcessor" SpecialAnalogUpGameInputProcessor%)
 
 (JR.registerClass! SpecialAnalogUpGameInputProcessor% SpecialGameInputProcessor% #f)
 

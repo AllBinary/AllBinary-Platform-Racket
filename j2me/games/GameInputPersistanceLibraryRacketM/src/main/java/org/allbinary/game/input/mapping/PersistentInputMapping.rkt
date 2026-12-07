@@ -34,6 +34,7 @@
 (define PersistentInputMapping%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.PersistentInputMapping")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_enumerationUtil JR.null])
@@ -44,7 +45,7 @@
     (define/public (jm_getTotalMapped_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (send (send this jm_getInputMapping_0) jm_getHashtable_0))))))
+        (jreturn (send (send (send this jm_getInputMapping_0) jm_getHashtable_0) jm_size_0)))))
     (define/public (jm_isDefaultNew_0)
     (let ()
       (let/ec jreturn
@@ -76,11 +77,11 @@
     (let ([_list JR.null][_totalMappedTo JR.null][_size JR.null][_hashtable JR.null][_enumeration JR.null][_mappedToInput JR.null][_gameActionInput JR.null][_index JR.null][_stringBuffer JR.null])
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _e)
             (send (get-field f_inputPersistance this) jm_deleteRecoreStore_1 _abeClientInformation)
             (send this jm_setDefault_1 _abeClientInformation)
-            (send (get-field f_inputPersistance this) jm_loadAll_1 _abeClientInformation))])
+            (send (get-field f_inputPersistance this) jm_loadAll_1 _abeClientInformation)))])
             (send (get-field f_inputPersistance this) jm_loadAll_1 _abeClientInformation))
         (set! _list (send (get-field f_inputPersistance this) jm_getList_0))
         (set! _totalMappedTo 0)
@@ -129,6 +130,7 @@
       (let/ec jreturn
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
 (define (PersistentInputMapping.jclassValue) PersistentInputMapping%)
+(JR.registerType "PersistentInputMapping" PersistentInputMapping%)
 
 (define PersistentInputMapping.jcell_instance 'jnone)
 (define (PersistentInputMapping.jstatic_instance)

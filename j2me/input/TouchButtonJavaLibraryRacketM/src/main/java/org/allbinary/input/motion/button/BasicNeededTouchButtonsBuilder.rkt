@@ -32,19 +32,20 @@
 (define BasicNeededTouchButtonsBuilder%
   (class BaseTouchInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.BasicNeededTouchButtonsBuilder")
     (field [f_logUtil JR.null])
     (define/override (jm_getList_0)
     (let ([_list JR.null][_touchButtonLocationHelper JR.null][_basicTouchButtonCellPositionFactory JR.null][_commonButtons JR.null][_animationInterface JR.null][_UP JR.null][_DOWN JR.null][_LEFT JR.null][_RIGHT JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_GET_LIST (get-field f_commonStrings this)) _e)
-            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
+            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))])
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
             (set! _list (BasicArrayListD.jnew_0))
             (set! _touchButtonLocationHelper (TouchButtonLocationHelper.jnew_0))
             (set! _basicTouchButtonCellPositionFactory (BasicTouchButtonCellPositionFactory.jnew_0))
             (set! _commonButtons (CommonButtons.jm_getInstance_0))
-            (set! _animationInterface (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+            (set! _animationInterface (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
             (set! _UP (TouchButton.jnew_7 (get-field f_UP (BasicTouchInputFactory.jm_getInstance_0)) _animationInterface _animationInterface (get-field f_NORMAL_BUTTON _commonButtons) (get-field f_SECOND_FROM_BOTTOM_LEFT _basicTouchButtonCellPositionFactory) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
             (set! _DOWN (TouchButton.jnew_7 (get-field f_DOWN (BasicTouchInputFactory.jm_getInstance_0)) _animationInterface _animationInterface (get-field f_NORMAL_BUTTON _commonButtons) (get-field f_BOTTOM_LEFT _basicTouchButtonCellPositionFactory) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
             (set! _LEFT (TouchButton.jnew_7 (get-field f_LEFT (BasicTouchInputFactory.jm_getInstance_0)) _animationInterface _animationInterface (get-field f_NORMAL_BUTTON _commonButtons) (get-field f_BOTTOM_SECOND_FROM_RIGHT _basicTouchButtonCellPositionFactory) (send _touchButtonLocationHelper jm_getColumnsRemainderHalf_0) (send _touchButtonLocationHelper jm_getRowsRemainderHalf_0)))
@@ -55,6 +56,7 @@
             (send _list jm_add_1 _RIGHT)
             (jreturn _list)))))))
 (define (BasicNeededTouchButtonsBuilder.jclassValue) BasicNeededTouchButtonsBuilder%)
+(JR.registerType "BasicNeededTouchButtonsBuilder" BasicNeededTouchButtonsBuilder%)
 
 (JR.registerClass! BasicNeededTouchButtonsBuilder% BaseTouchInput% #f)
 

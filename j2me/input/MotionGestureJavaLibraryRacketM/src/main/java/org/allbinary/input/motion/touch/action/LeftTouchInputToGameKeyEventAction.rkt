@@ -25,8 +25,10 @@
 
 (define LeftTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.touch.action.LeftTouchInputToGameKeyEventAction")))
 (define (LeftTouchInputToGameKeyEventAction.jclassValue) LeftTouchInputToGameKeyEventAction%)
+(JR.registerType "LeftTouchInputToGameKeyEventAction" LeftTouchInputToGameKeyEventAction%)
 
 (JR.registerClass! LeftTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -39,7 +41,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! LeftTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (LeftTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))

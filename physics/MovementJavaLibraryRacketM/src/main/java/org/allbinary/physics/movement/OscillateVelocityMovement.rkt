@@ -24,6 +24,7 @@
 (define OscillateVelocityMovement%
   (class BasicConstantVelocityMovement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.OscillateVelocityMovement")
     (field [f_oscillateMin 0])
     (field [f_oscillateMax 0])
     (field [f_oscillate 0])
@@ -41,11 +42,12 @@
         (if (get-field f_oscillatePositive this)
             (begin
             (set-field! f_oscillate this (JR.i32 (+ (get-field f_oscillate this) 1)))
-            (JR.className (JR.className (send this jm_getVelocityProperties_0))))
+            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_addint_1 2000))
             (begin
             (set-field! f_oscillate this (JR.i32 (- (get-field f_oscillate this) 1)))
-            (JR.className (JR.className (send this jm_getVelocityProperties_0))))))))))
+            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_subtractint_1 2000))))))))
 (define (OscillateVelocityMovement.jclassValue) OscillateVelocityMovement%)
+(JR.registerType "OscillateVelocityMovement" OscillateVelocityMovement%)
 
 (JR.registerClass! OscillateVelocityMovement% BasicConstantVelocityMovement% #f)
 

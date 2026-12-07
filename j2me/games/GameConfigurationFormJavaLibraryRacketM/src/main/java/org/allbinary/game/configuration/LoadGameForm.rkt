@@ -34,6 +34,7 @@
 (define LoadGameForm%
   (class CommandForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.LoadGameForm")
     (field [f_meUtil JR.null])
     (field [f_areChoices #f])
     (define/override (jm_initCommands_1 _cmdListener)
@@ -78,7 +79,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _anyType (vector-ref (get-field f_objectArray _list) _index))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 _ADDING_CHOICE) jm_append_1 (JR.toString _anyType)) jm_toString_0) this _METHOD_NAME)
             (send _choiceGroup jm_append_2 (JR.toString _anyType) (NullImage.jstatic_NULL_IMAGE)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _choiceGroup))))
@@ -97,11 +98,12 @@
         (if (get-field f_areChoices this)
             (begin
             (set! _choiceGroup (send this jm_get_1 0))
-            (set! _value (JR.className (send _choiceGroup jm_getString_1 (send _choiceGroup jm_getSelectedIndex_0))))
+            (set! _value (JR.valueCall (send _choiceGroup jm_getString_1 (send _choiceGroup jm_getSelectedIndex_0)) 'jm_intValue_0))
             (jreturn _value))
             (begin
             (jreturn (JR.i32 (- 1))))))))))
 (define (LoadGameForm.jclassValue) LoadGameForm%)
+(JR.registerType "LoadGameForm" LoadGameForm%)
 
 (JR.registerClass! LoadGameForm% CommandForm% #f)
 
@@ -112,7 +114,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (send this jm_update_0)
         (send this jm_initCommands_1 _commandListener))))
 (define (LoadGameForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)

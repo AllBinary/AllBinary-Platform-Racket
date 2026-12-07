@@ -32,6 +32,7 @@
 (define TextAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.TextAnimation")
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
     (field [f_textArrayP JR.null])
@@ -60,7 +61,7 @@
     (define/public (jm_paintXYNoUpdate_3 _graphics _x _y)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (set! _size (JR.length (get-field f_textArrayP this)))
         (begin
             (set! _index 0)
@@ -118,6 +119,7 @@
       (let/ec jreturn
         (jreturn (get-field f_fontHeight this)))))))
 (define (TextAnimation.jclassValue) TextAnimation%)
+(JR.registerType "TextAnimation" TextAnimation%)
 
 (JR.registerClass! TextAnimation% IndexedAnimation% #f)
 

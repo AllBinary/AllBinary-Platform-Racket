@@ -24,11 +24,12 @@
 (define BaseAnimationInterfaceFactoryInterfaceComposite%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.BaseAnimationInterfaceFactoryInterfaceComposite")
     (field [f_basicAnimationInterfaceFactoryInterfaceArray JR.null])
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (NullAnimationFactory.jm_getFactoryInstance_0))))))
+        (jreturn (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
     (define/public (jm_getBasicAnimationInterfaceFactoryInterfaceArray_0)
     (let ()
       (let/ec jreturn
@@ -41,6 +42,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (BaseAnimationInterfaceFactoryInterfaceComposite.jclassValue) BaseAnimationInterfaceFactoryInterfaceComposite%)
+(JR.registerType "BaseAnimationInterfaceFactoryInterfaceComposite" BaseAnimationInterfaceFactoryInterfaceComposite%)
 
 (define (BaseAnimationInterfaceFactoryInterfaceComposite.jinit_1 this _basicAnimationInterfaceFactoryInterfaceArray)
     

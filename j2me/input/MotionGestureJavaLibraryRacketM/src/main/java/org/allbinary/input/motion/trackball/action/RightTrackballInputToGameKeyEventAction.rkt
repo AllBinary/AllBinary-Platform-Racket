@@ -25,8 +25,10 @@
 
 (define RightTrackballInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction")))
 (define (RightTrackballInputToGameKeyEventAction.jclassValue) RightTrackballInputToGameKeyEventAction%)
+(JR.registerType "RightTrackballInputToGameKeyEventAction" RightTrackballInputToGameKeyEventAction%)
 
 (JR.registerClass! RightTrackballInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -39,7 +41,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RightTrackballInputToGameKeyEventAction.jcell_instance value))
 
 (define (RightTrackballInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (TrackballMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (TrackballMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))

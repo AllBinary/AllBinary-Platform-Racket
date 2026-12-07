@@ -23,14 +23,16 @@
 (define AllBinaryAdjustedSpriteRotationAnimation%
   (class AllBinarySpriteRotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.AllBinaryAdjustedSpriteRotationAnimation")
     (field [f_dx 0])
     (field [f_dy 0])
     (define/override (jm_paintXY_3 _g _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_sprite this))
+        (send (get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this))))
         (send this jm_paint_1 _g))))))
 (define (AllBinaryAdjustedSpriteRotationAnimation.jclassValue) AllBinaryAdjustedSpriteRotationAnimation%)
+(JR.registerType "AllBinaryAdjustedSpriteRotationAnimation" AllBinaryAdjustedSpriteRotationAnimation%)
 
 (JR.registerClass! AllBinaryAdjustedSpriteRotationAnimation% AllBinarySpriteRotationAnimation% #f)
 

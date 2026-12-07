@@ -37,6 +37,7 @@
 (define HighScoresCanvas%
   (class GameCommandCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.displayable.HighScoresCanvas")
     (inherit/super jm_initMenu_0)
     (field [f_paintable JR.null])
     (field [f_highScoreCommandsFactory JR.null])
@@ -78,8 +79,8 @@
     (define/public (jm_executeUpdate_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_UPDATE (get-field f_commonStrings this)) _e)))])
             (send (get-field f_highScoresFactoryInterface this) jm_fetchHighScores_2 (send this jm_getGameInfo_0) this)))))
     (define/public (jm_getHighScoresPaintable_0)
     (let ()
@@ -88,20 +89,20 @@
     (define/public (jm_setHighScoresArray_1 _highScoresArray)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_UPDATE (get-field f_commonStrings this)) _e)))])
             (if (not (JR.null? _highScoresArray))
                 (begin
-                (JR.className (get-field f_logUtil this)))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_appendint_1 (JR.length _highScoresArray)) jm_toString_0) this "setHighScoresArray"))
                 (begin
-                (JR.className (get-field f_logUtil this))))
+                (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "setHighScoresArray")))
             (send (get-field f_highScoresHelper this) jm_setHighScoresArray_1 _highScoresArray)
             (send this jm_updateCommand_1 (get-field f_currentCommand this))
             (send this jm_setPaintable_1 (send this jm_getHighScoresPaintable_0))))))
     (define/public (jm_updateCommand_1 _command)
     (let ([_gameCommandsFactory JR.null][_index JR.null][_nextIndex JR.null][_highScoresArray JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this (get-field f_UPDATE (get-field f_commonStrings this)))
         (set! _gameCommandsFactory (GameCommandsFactory.jm_getInstance_0))
         (when (send (get-field f_highScoreCommandsFactory this) jm_isHighScoreCommand_1 _command)
             (begin
@@ -125,7 +126,7 @@
         (send this jm_close_0)
         (super jm_initMenu_0)
         (send this jm_open_0)
-        (JR.className (get-field f_repaintBehavior this)))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))
     (define/public (jm_getGameInfo_0)
     (let ()
       (let/ec jreturn
@@ -134,8 +135,9 @@
     (let ()
       (let/ec jreturn
         (set-field! f_paintable this _paintable)
-        (JR.className (get-field f_repaintBehavior this)))))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))))
 (define (HighScoresCanvas.jclassValue) HighScoresCanvas%)
+(JR.registerType "HighScoresCanvas" HighScoresCanvas%)
 
 (JR.registerClass! HighScoresCanvas% GameCommandCanvas% #f)
 
@@ -163,7 +165,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set-field! f_highScoresPaintable this _paintable)
         (set-field! f_highScoresFactoryInterface this _highScoresFactoryInterface)
         (set-field! f_highScoresCanvasInputProcessor this (send _highScoresCanvasInputProcessorFactoryInterface jm_getInstance_1 this))
@@ -175,7 +177,7 @@
             (begin
             (send this jm_setPaintable_1 (get-field f_waitPaintable this)))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "Show HighScores that are already loaded" this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
             (send this jm_updateCommand_1 (get-field f_currentCommand this))
             (send this jm_setPaintable_1 (send this jm_getHighScoresPaintable_0))))
         (send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (HighScoreRunnable.jnew_1 this)))))

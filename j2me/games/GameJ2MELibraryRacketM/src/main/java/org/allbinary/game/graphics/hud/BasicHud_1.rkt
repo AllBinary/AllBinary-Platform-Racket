@@ -38,6 +38,7 @@
 (define BasicHud_1%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.graphics.hud.BasicHud_1")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_canvasStrings JR.null])
@@ -59,12 +60,12 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e)))])
             (set-field! f_hudGraphicsPosition this (send this jm_getHudGraphicsPositionWH_4 (send (get-field f_displayInfo this) jm_getLastWidth_0) (send (get-field f_displayInfo this) jm_getLastHeight_0) (get-field f_updateMaxWidth this) (get-field f_updateMaxHeight this)))
-            (set-field! f_x this (JR.className (send (get-field f_hudGraphicsPosition this) jm_getPoint_0)))
-            (send this jm_setY_1 (JR.className (send (get-field f_hudGraphicsPosition this) jm_getPoint_0))))
+            (set-field! f_x this (send (send (get-field f_hudGraphicsPosition this) jm_getPoint_0) jm_getX_0))
+            (send this jm_setY_1 (send (send (get-field f_hudGraphicsPosition this) jm_getPoint_0) jm_getY_0)))
         (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_getLocation_0)
     (let ()
@@ -222,6 +223,7 @@
         (set! _y (JR.i32 (+ (send this jm_getY_0) (get-field f_offsetY this))))
         (send _graphics jm_drawString_4 _string (get-field f_x this) _y (send (get-field f_hudGraphicsPosition this) jm_getAnchor_0)))))))
 (define (BasicHud_1.jclassValue) BasicHud_1%)
+(JR.registerType "BasicHud_1" BasicHud_1%)
 
 (define (BasicHud_1.jinit_4 this _location _direction _bufferZone _basicColor)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
@@ -249,7 +251,7 @@
         (send this jm_setBufferZone_1 _bufferZone)
         (send this jm_onDisplayChangeEvent_1 (get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
         (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_color this (send _basicColor jm_intValue_0)))))
+        (set-field! f_color this (JR.valueCall _basicColor 'jm_intValue_0)))))
 (define (BasicHud_1.jnew_4 _location _direction _bufferZone _basicColor)
   (define this (new BasicHud_1% [jclass "BasicHud_1"]))
   (BasicHud_1.jinit_4 this _location _direction _bufferZone _basicColor)

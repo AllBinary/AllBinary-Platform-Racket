@@ -14,11 +14,12 @@
 (define ArrayUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ArrayUtil")
     (field [f_mathUtil JR.null])
     (define/public (jm_copyOf_2 _original _newLength)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_copyOfType_3 _original _newLength (JR.className _original))))))
+        (jreturn (send this jm_copyOfType_3 _original _newLength (JR.javaClass _original))))))
     (define/public (jm_copyOfType_3 _original _newLength _newType)
     (let ([_copy JR.null])
       (let/ec jreturn
@@ -159,6 +160,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (ArrayUtil.jclassValue) ArrayUtil%)
+(JR.registerType "ArrayUtil" ArrayUtil%)
 
 (define ArrayUtil.jcell_instance 'jnone)
 (define (ArrayUtil.jstatic_instance)

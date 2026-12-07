@@ -21,8 +21,10 @@
 
 (define PaintableToImageUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.PaintableToImageUtil")))
 (define (PaintableToImageUtil.jclassValue) PaintableToImageUtil%)
+(JR.registerType "PaintableToImageUtil" PaintableToImageUtil%)
 
 (define PaintableToImageUtil.jcell_instance 'jnone)
 (define (PaintableToImageUtil.jstatic_instance)
@@ -40,7 +42,7 @@
 (define (PaintableToImageUtil.jm_getImage_3 _paintableInterface _width _height)
     (let ([_image JR.null][_graphics JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.className (PaintableToImageUtil.jstatic_instance)) _width _height))
+        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass (PaintableToImageUtil.jstatic_instance)) _width _height))
         (set! _graphics (send _image jm_getGraphics_0))
         (send _paintableInterface jm_paint_1 _graphics)
         (jreturn _image))))

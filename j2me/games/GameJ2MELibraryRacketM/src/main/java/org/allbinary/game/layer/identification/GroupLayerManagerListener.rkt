@@ -31,6 +31,7 @@
 (define GroupLayerManagerListener%
   (class LayerManagerEventListener%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.identification.GroupLayerManagerListener")
     (field [f_logUtil JR.null])
     (field [f_list JR.null])
     (define/public (jm_clear_0)
@@ -152,7 +153,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _id (JR.className (vector-ref _groupInterfaceArray _index)))
+            (set! _id (send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0))
             (set! _groupList (vector-ref (get-field f_objectArray (get-field f_list this)) _id))
             (when (JR.null? _groupList)
                 (begin
@@ -175,7 +176,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _id (JR.className (vector-ref _groupInterfaceArray _index)))
+            (set! _id (send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0))
             (set! _groupList (vector-ref (get-field f_objectArray (get-field f_list this)) _id))
             (send _groupList jm_remove_1 _layerInterface))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
@@ -201,6 +202,7 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "log"))))))
 (define (GroupLayerManagerListener.jclassValue) GroupLayerManagerListener%)
+(JR.registerType "GroupLayerManagerListener" GroupLayerManagerListener%)
 
 (JR.registerClass! GroupLayerManagerListener% LayerManagerEventListener% #f)
 

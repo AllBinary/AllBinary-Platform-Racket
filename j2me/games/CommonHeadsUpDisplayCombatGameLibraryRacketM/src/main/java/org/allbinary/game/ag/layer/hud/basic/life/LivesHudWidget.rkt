@@ -26,6 +26,7 @@
 (define LivesHudWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.life.LivesHudWidget")
     (field [f_lifeInterface JR.null])
     (field [f_xArray JR.null])
     (field [f_animationInterface JR.null])
@@ -53,7 +54,7 @@
     (define/public (jm_paint_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (begin
             (set! _index (send (send this jm_getLifeInterface_0) jm_get_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
@@ -67,6 +68,7 @@
       (let/ec jreturn
         (jreturn (get-field f_lifeInterface this)))))))
 (define (LivesHudWidget.jclassValue) LivesHudWidget%)
+(JR.registerType "LivesHudWidget" LivesHudWidget%)
 
 (JR.registerClass! LivesHudWidget% BasicHud% #f)
 

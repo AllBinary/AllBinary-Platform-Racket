@@ -26,6 +26,7 @@
 (define MultipleScrollSelectionHorizontalForm%
   (class ScrollSelectionForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.MultipleScrollSelectionHorizontalForm")
     (field [f_rectPaintable JR.null])
     (field [f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable JR.null])
     (field [f_backgroundColor 0])
@@ -36,7 +37,7 @@
     (let ()
       (let/ec jreturn
         (send _graphics jm_setColor_1 (get-field f_backgroundColor this))
-        (send _graphics jm_fillRect_4 (get-field f_x this) (get-field f_y this) (JR.className (get-field f_rectangle this)) (JR.className (get-field f_rectangle this))))))
+        (send _graphics jm_fillRect_4 (get-field f_x this) (get-field f_y this) (send (get-field f_rectangle this) jm_getWidth_0) (send (get-field f_rectangle this) jm_getHeight_0)))))
     (define/override (jm_init_2 _rectangle _formType)
     (let ([_formTypeFactory JR.null])
       (let/ec jreturn
@@ -63,14 +64,14 @@
     (let ([_dx2 JR.null])
       (let/ec jreturn
         (set! _dx2 (JR.i32 (+ (send this jm_paintItem_5 _graphics _index _item _dx _dy) (get-field f_border this))))
-        (JR.className (get-field f_paintable this))
+        (send (get-field f_paintable this) jm_paint_4 _graphics _index _dx _dy)
         (set! _dx _dx2)
         (jreturn _dx))))
     (define/public (jm_paintVertical_5 _graphics _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (send this jm_paintItem_5 _graphics _index _item _dx _dy)
-        (JR.className (get-field f_paintable this))
+        (send (get-field f_paintable this) jm_paint_4 _graphics _index _dx _dy)
         (jreturn _dx))))
     (define/override (jm_getStartIndex_0)
     (let ()
@@ -79,8 +80,8 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_start JR.null][_size JR.null][_dx JR.null][_dy JR.null][_item JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (PreLogUtil.jm_put_3 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PAINT (get-field f_canvasStrings this))))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_put_3 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PAINT (get-field f_canvasStrings this)))))])
             (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
             (set! _start (send this jm_getStartIndex_0))
             (set! _size (send this jm_size_0))
@@ -94,17 +95,18 @@
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
                 (set! _item (send this jm_get_1 _index))
-                (when (>= _dx (JR.className (get-field f_rectangle this)))
+                (when (>= _dx (send (get-field f_rectangle this) jm_getMaxX_0))
                     (begin
                     (if (get-field f_logged this)
                         (begin
                         (void))
                         (begin
                         (set-field! f_logged this #t)
-                        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "painting beyond maxx: ") jm_appendint_1 (JR.className (get-field f_rectangle this))) jm_toString_0) this (get-field f_PAINT (get-field f_canvasStrings this)))))))
+                        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "painting beyond maxx: ") jm_appendint_1 (send (get-field f_rectangle this) jm_getMaxX_0)) jm_toString_0) this (get-field f_PAINT (get-field f_canvasStrings this)))))))
                 (set! _dx (send (get-field f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this) jm_paint_5 _graphics _index _item _dx _dy)))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (MultipleScrollSelectionHorizontalForm.jclassValue) MultipleScrollSelectionHorizontalForm%)
+(JR.registerType "MultipleScrollSelectionHorizontalForm" MultipleScrollSelectionHorizontalForm%)
 
 (JR.registerClass! MultipleScrollSelectionHorizontalForm% ScrollSelectionForm% #f)
 
@@ -112,7 +114,7 @@
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border 3 _backgroundBasicColor _foregroundBasicColor)
     (set-field! f_rectPaintable this (NullPaintable.jm_getInstance_0))
     (set-field! f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
-    (set-field! f_backgroundColor this (JR.className (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))
+    (set-field! f_backgroundColor this (JR.valueCall (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_logged this #f)
     (set-field! f_fontHeight this 0)

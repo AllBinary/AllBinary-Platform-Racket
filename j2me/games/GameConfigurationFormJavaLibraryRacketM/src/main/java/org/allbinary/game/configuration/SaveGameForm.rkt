@@ -28,6 +28,7 @@
 (define SaveGameForm%
   (class CommandForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.SaveGameForm")
     (field [f_meUtil JR.null])
     (define/override (jm_initCommands_1 _cmdListener)
     (let ([_gameCommandsFactory JR.null])
@@ -38,6 +39,7 @@
         (send this jm_addCommand_1 (get-field f_CLOSE_AND_SHOW_GAME_CANVAS _gameCommandsFactory))
         (send this jm_setCommandListener_1 _cmdListener))))))
 (define (SaveGameForm.jclassValue) SaveGameForm%)
+(JR.registerType "SaveGameForm" SaveGameForm%)
 
 (JR.registerClass! SaveGameForm% CommandForm% #f)
 
@@ -55,7 +57,7 @@
     (let ([_timeString JR.null])
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set! _timeString (JR.str (send (ABSystemWrapper.jm_getInstance_0) jm_currentTimeMillis_0)))
         (send (get-field f_meUtil this) jm_appendItem_2 this (TextField.jnew_4 "Name: " _timeString 30 (TextField.jstatic_ANY)))
         (send this jm_initCommands_1 _commandListener))))

@@ -23,6 +23,7 @@
 (define J2MEKeyFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.J2MEKeyFactory")
     (field [f_gameKeyFactory JR.null])
     (define/public (jm_init_0)
     (let ([_gameKeyArray JR.null][_inputFactory JR.null][_index JR.null])
@@ -33,7 +34,7 @@
             (set! _index (JR.length _gameKeyArray))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (send _inputFactory jm_add_2 (JR.className (vector-ref _gameKeyArray _index)) (vector-ref _gameKeyArray _index))) (jloop))))))))
+            (send _inputFactory jm_add_2 (send (vector-ref _gameKeyArray _index) jm_getId_0) (vector-ref _gameKeyArray _index))) (jloop))))))))
     (define/public (jm_isSubmission_1 _input)
     (let ()
       (let/ec jreturn
@@ -88,6 +89,7 @@
             (jreturn #t)))
         (jreturn #f))))))
 (define (J2MEKeyFactory.jclassValue) J2MEKeyFactory%)
+(JR.registerType "J2MEKeyFactory" J2MEKeyFactory%)
 
 (define J2MEKeyFactory.jcell_instance 'jnone)
 (define (J2MEKeyFactory.jstatic_instance)

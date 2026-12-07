@@ -31,6 +31,7 @@
 (define OpenGLESGL10Image%
   (class OpenGLESImage%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESGL10Image")
     (inherit/super jm_initTexture_1)
     (field [f_textureVertexFloatBuffer JR.null])
     (field [f_realOpenGLESImageDraw JR.null])
@@ -53,7 +54,7 @@
         (set! _gl10 _gl)
         (when (super jm_initTexture_1 _gl10)
             (begin
-            (JR.className (get-field f_textureFactory this))
+            (send (get-field f_textureFactory this) jm_load_6 _gl10 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 #t)
             (send _gl10 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (set-field! f_openGLESImageDraw this (get-field f_realOpenGLESImageDraw this))
             (send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl10 this))))))
@@ -66,20 +67,21 @@
       (let/ec jreturn
         (send (get-field f_openGLESImageDraw this) jm_draw_4 _gl _x _y _z))))))
 (define (OpenGLESGL10Image.jclassValue) OpenGLESGL10Image%)
+(JR.registerType "OpenGLESGL10Image" OpenGLESGL10Image%)
 
 (JR.registerClass! OpenGLESGL10Image% OpenGLESImage% #f)
 
 (define (OpenGLESGL10Image.jinit_3 this _image _bitmapFactory _textureFactory)
   (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
-    (set-field! f_textureVertexFloatBuffer this (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))))))
+    (set-field! f_textureVertexFloatBuffer this (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
     (set-field! f_realOpenGLESImageDraw this (let* (
       [_glUtil (GLUtil.jm_getInstance_0)]
       [_displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0)]
       [_textureVertexFloatBuffer (get-field f_textureVertexFloatBuffer this)]
       [_regionTextureRectangleFloatArray (JR.newTypedArray #\F 0.0 8)]
-      [_regionTextureVertexFloatBuffer (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2)))))]
+      [_regionTextureVertexFloatBuffer (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0)]
       [_regionRectangleFloatArray (JR.typedArray #\F (vector 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0))]
-      [_regionRectangleVertexFloatBuffer (JR.className (JR.className (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3)))))]
+      [_regionRectangleVertexFloatBuffer (send (send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0)]
       [_openGLESImageProperties (get-field f_openGLESImageProperties this)]
       [janon_m1 (lambda (janonSelf _gl _viewHeight _x_src _y_src _width _height _x _y _z)
     (let ([_imageWidth JR.null][_imageHeight JR.null][_u_center JR.null][_v_center JR.null][_imageProcessor JR.null])
@@ -102,22 +104,22 @@
             (vector-set! (get-field f_regionTextureRectangleFloatArray this) 7 (vector-ref (get-field f_regionTextureRectangleFloatArray this) 5))
             (set! _u_center (/ (JR.i32 (+ (vector-ref (get-field f_regionTextureRectangleFloatArray this) 0) (vector-ref (get-field f_regionTextureRectangleFloatArray this) 2))) 2.0))
             (set! _v_center (/ (JR.i32 (+ (vector-ref (get-field f_regionTextureRectangleFloatArray this) 5) (vector-ref (get-field f_regionTextureRectangleFloatArray this) 1))) 2.0))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_glUtil this) jm_rotateUVs_4 (get-field f_regionTextureRectangleFloatArray this) (JR.toDouble (JR.i32 (- (get-field f_angle (get-field f_openGLESImageProperties this))))) _u_center _v_center)
             (send _gl jm_glPushMatrix_0)
             (set! _imageProcessor (get-field f_imageProcessor this))
-            (JR.className (get-field f_openGLESImageTranslate this))
+            (send (get-field f_openGLESImageTranslate this) jm_translate_4 _gl this (JR.toDouble _x) (JR.toDouble (JR.i32 (- _y))))
             (send _imageProcessor jm_scale_3 _gl (get-field f_scaleX (get-field f_openGLESImageProperties this)) (get-field f_scaleY (get-field f_openGLESImageProperties this)))
             (send _imageProcessor jm_colorMask_5 _gl (get-field f_redf (get-field f_openGLESImageProperties this)) (get-field f_greenf (get-field f_openGLESImageProperties this)) (get-field f_bluef (get-field f_openGLESImageProperties this)) (get-field f_alphaf (get-field f_openGLESImageProperties this)))
-            (JR.className (get-field f_openGLESImageTranslate this))
-            (JR.className (get-field f_regionRectangleVertexFloatBuffer this))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_openGLESImageTranslate this) jm_translate2_2 _gl this)
+            (send (get-field f_regionRectangleVertexFloatBuffer this) jm_put_1 (get-field f_regionRectangleFloatArray this))
+            (send (get-field f_glUtil this) jm_position_2 (get-field f_regionRectangleVertexFloatBuffer this) 0)
             (send _gl jm_glVertexPointer_4 3 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionRectangleVertexFloatBuffer this))
             (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
             (send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (get-field f_textureID (get-field f_openGLESImageProperties this)))
             (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
-            (JR.className (get-field f_regionTextureVertexFloatBuffer this))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_regionTextureVertexFloatBuffer this) jm_put_1 (get-field f_regionTextureRectangleFloatArray this))
+            (send (get-field f_glUtil this) jm_position_2 (get-field f_regionTextureVertexFloatBuffer this) 0)
             (send _gl jm_glTexCoordPointer_4 2 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionTextureVertexFloatBuffer this))
             (send _gl jm_glDrawArrays_3 (GL10.jstatic_GL_TRIANGLE_STRIP) 0 4)
             (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
@@ -129,7 +131,7 @@
       (let/ec jreturn
             (set! _width (send this jm_getWidth_0))
             (set! _height (send this jm_getHeight_0))
-            (vector-set! (get-field f_regionRectangleFloatArray this) 7 (JR.toDouble (JR.className (get-field f_displayInfoSingleton this))))
+            (vector-set! (get-field f_regionRectangleFloatArray this) 7 (JR.toDouble (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0)))
             (vector-set! (get-field f_regionRectangleFloatArray this) 1 (JR.i32 (- (vector-ref (get-field f_regionRectangleFloatArray this) 7) _height)))
             (vector-set! (get-field f_regionRectangleFloatArray this) 3 (JR.toDouble _width))
             (vector-set! (get-field f_regionRectangleFloatArray this) 4 (vector-ref (get-field f_regionRectangleFloatArray this) 1))
@@ -144,22 +146,22 @@
             (vector-set! (get-field f_regionTextureRectangleFloatArray this) 6 1.0)
             (vector-set! (get-field f_regionTextureRectangleFloatArray this) 7 0.0)
             (send _gl jm_glPushMatrix_0)
-            (JR.className (get-field f_openGLESImageTranslate this))
+            (send (get-field f_openGLESImageTranslate this) jm_translate_4 _gl this (JR.toDouble _x) (JR.toDouble (JR.i32 (- _y))))
             (set! _imageProcessor (get-field f_imageProcessor this))
             (send _imageProcessor jm_scale_3 _gl (get-field f_scaleX (get-field f_openGLESImageProperties this)) (get-field f_scaleY (get-field f_openGLESImageProperties this)))
             (send _imageProcessor jm_colorMask_5 _gl (get-field f_redf (get-field f_openGLESImageProperties this)) (get-field f_greenf (get-field f_openGLESImageProperties this)) (get-field f_bluef (get-field f_openGLESImageProperties this)) (get-field f_alphaf (get-field f_openGLESImageProperties this)))
-            (JR.className (get-field f_openGLESImageTranslate this))
-            (JR.className (get-field f_regionRectangleVertexFloatBuffer this))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_openGLESImageTranslate this) jm_translate2_2 _gl this)
+            (send (get-field f_regionRectangleVertexFloatBuffer this) jm_put_1 (get-field f_regionRectangleFloatArray this))
+            (send (get-field f_glUtil this) jm_position_2 (get-field f_regionRectangleVertexFloatBuffer this) 0)
             (send _gl jm_glVertexPointer_4 3 (GL10.jstatic_GL_FLOAT) 0 (get-field f_regionRectangleVertexFloatBuffer this))
             (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))
             (send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (get-field f_textureID (get-field f_openGLESImageProperties this)))
             (send _gl jm_glEnableClientState_1 (GL10.jstatic_GL_TEXTURE_COORD_ARRAY))
-            (JR.className (get-field f_glUtil this))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_glUtil this) jm_rotateUVs_4 (get-field f_regionTextureRectangleFloatArray this) (JR.toDouble (JR.i32 (- (get-field f_angle (get-field f_openGLESImageProperties this))))) 0.5 0.5)
+            (send (get-field f_glUtil this) jm_position_2 (get-field f_textureVertexFloatBuffer this) 0)
             (send (get-field f_textureVertexFloatBuffer this) jm_put_1 (get-field f_regionTextureRectangleFloatArray this))
-            (JR.className (get-field f_glUtil this))
+            (send (get-field f_glUtil this) jm_position_2 (get-field f_textureVertexFloatBuffer this) 0)
             (send _gl jm_glTexCoordPointer_4 2 (GL10.jstatic_GL_FLOAT) 0 (get-field f_textureVertexFloatBuffer this))
             (send _gl jm_glDrawArrays_3 (GL10.jstatic_GL_TRIANGLE_STRIP) 0 4)
             (send _gl jm_glDisableClientState_1 (GL10.jstatic_GL_VERTEX_ARRAY))

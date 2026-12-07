@@ -9,8 +9,10 @@
 ; Shares image operations between the SWT and OpenGL implementations. 
 (define SwtOpenGLESImageBridge%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.SwtOpenGLESImageBridge")))
 (define (SwtOpenGLESImageBridge.jclassValue) SwtOpenGLESImageBridge%)
+(JR.registerType "SwtOpenGLESImageBridge" SwtOpenGLESImageBridge%)
 
 (define (SwtOpenGLESImageBridge.jinit_0 this)
     (let ()
@@ -38,7 +40,7 @@
 (define (SwtOpenGLESImageBridge.jm_getBitmapImage_1 _image)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (get-field f_openGLBitmap _image))))))
+        (jreturn (send (get-field f_openGLBitmap _image) jm_getImage_0)))))
 
 (define (SwtOpenGLESImageBridge.jm_asImage_1 _image)
     (let ()

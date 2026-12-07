@@ -26,6 +26,7 @@
 (define VirtualKeyboardEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.event.VirtualKeyboardEventHandler")
     (field [f_SHOW_EVENT JR.null])
     (field [f_HIDE_EVENT JR.null])
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
@@ -36,18 +37,19 @@
     (define/public (jm_open_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "open" _e)))])
             (Thread.jm_sleep_1 120)
             (send this jm_fireEvent_1 (get-field f_SHOW_EVENT this))))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CLOSE (get-field f_commonStrings this)) _e)))])
             (Thread.jm_sleep_1 120)
             (send this jm_fireEvent_1 (get-field f_HIDE_EVENT this))))))))
 (define (VirtualKeyboardEventHandler.jclassValue) VirtualKeyboardEventHandler%)
+(JR.registerType "VirtualKeyboardEventHandler" VirtualKeyboardEventHandler%)
 
 (JR.registerClass! VirtualKeyboardEventHandler% BasicEventHandler% #f)
 

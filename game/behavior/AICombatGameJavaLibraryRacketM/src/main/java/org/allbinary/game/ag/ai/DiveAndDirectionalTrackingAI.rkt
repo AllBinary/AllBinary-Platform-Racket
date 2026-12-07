@@ -41,6 +41,7 @@
 (define DiveAndDirectionalTrackingAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAI")
     (inherit/super jm_processKeyAI_1)
     (field [f_mathUtil JR.null])
     (field [f_directionFactory JR.null])
@@ -203,28 +204,28 @@
       (let/ec jreturn
         (if (eq? (get-field f_directionOfTarget this) (get-field f_DOWN (get-field f_directionFactory this)))
             (begin
-            (if (> (JR.className (send this jm_getOwnerLayerInterface_0)) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getYP_0) (get-field f_MIN_DISTANCE this))))
+            (if (> (send (send this jm_getOwnerLayerInterface_0) jm_getYP_0) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getYP_0) (get-field f_MIN_DISTANCE this))))
                 (begin
                 (jreturn #t))
                 (begin
                 (jreturn #f))))
             (if (eq? (get-field f_directionOfTarget this) (get-field f_UP (get-field f_directionFactory this)))
             (begin
-            (if (< (JR.className (send this jm_getOwnerLayerInterface_0)) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getYP_0) (get-field f_MIN_DISTANCE this))))
+            (if (< (send (send this jm_getOwnerLayerInterface_0) jm_getYP_0) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getYP_0) (get-field f_MIN_DISTANCE this))))
                 (begin
                 (jreturn #t))
                 (begin
                 (jreturn #f))))
             (if (eq? (get-field f_directionOfTarget this) (get-field f_RIGHT (get-field f_directionFactory this)))
             (begin
-            (if (> (JR.className (send this jm_getOwnerLayerInterface_0)) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getXP_0) (get-field f_MIN_DISTANCE this))))
+            (if (> (send (send this jm_getOwnerLayerInterface_0) jm_getXP_0) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getXP_0) (get-field f_MIN_DISTANCE this))))
                 (begin
                 (jreturn #t))
                 (begin
                 (jreturn #f))))
             (if (eq? (get-field f_directionOfTarget this) (get-field f_LEFT (get-field f_directionFactory this)))
             (begin
-            (if (< (JR.className (send this jm_getOwnerLayerInterface_0)) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getXP_0) (get-field f_MIN_DISTANCE this))))
+            (if (< (send (send this jm_getOwnerLayerInterface_0) jm_getXP_0) (JR.i32 (+ (send (get-field f_lastTrackingLayerInterface this) jm_getXP_0) (get-field f_MIN_DISTANCE this))))
                 (begin
                 (jreturn #t))
                 (begin
@@ -283,6 +284,7 @@
         (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (send this jm_getLastDirection_0)))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (DiveAndDirectionalTrackingAI.jclassValue) DiveAndDirectionalTrackingAI%)
+(JR.registerType "DiveAndDirectionalTrackingAI" DiveAndDirectionalTrackingAI%)
 
 (JR.registerClass! DiveAndDirectionalTrackingAI% BasicAI% #f)
 

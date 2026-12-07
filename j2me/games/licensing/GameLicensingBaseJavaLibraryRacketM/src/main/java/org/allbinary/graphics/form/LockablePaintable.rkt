@@ -26,6 +26,7 @@
 (define LockablePaintable%
   (class ItemPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.LockablePaintable")
     (field [f_animation JR.null])
     (field [f_lockedIndex 0])
     (define/override (jm_paint_4 _graphics _currentIndex _x _y)
@@ -43,12 +44,13 @@
       (let/ec jreturn
         (jreturn (get-field f_animation this)))))))
 (define (LockablePaintable.jclassValue) LockablePaintable%)
+(JR.registerType "LockablePaintable" LockablePaintable%)
 
 (JR.registerClass! LockablePaintable% ItemPaintable% #f)
 
 (define (LockablePaintable.jinit_1 this _lockedIndex)
   (ItemPaintable.jinit_0 this)
-    (set-field! f_animation this (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0)))))
+    (set-field! f_animation this (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getInstance_1 0))
     
     (let ()
       (let/ec jreturn

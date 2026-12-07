@@ -13,15 +13,16 @@
 (define ThreadObjectUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadObjectUtil")
     (field [f_NULL_PRIORITY_RUNNABLE JR.null])
     (define/public (jm_notifyObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (JR.className _anyType))))
+        (send _anyType jm_notify_0))))
     (define/public (jm_waitObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (JR.className _anyType))))
+        (send _anyType jm_wait_0))))
     (define/public (jm_waitObjectFor_2 _anyType _delay)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
         (set! _thread (Thread.jnew_1 _runnable))
         (send _thread jm_start_0))))))
 (define (ThreadObjectUtil.jclassValue) ThreadObjectUtil%)
+(JR.registerType "ThreadObjectUtil" ThreadObjectUtil%)
 
 (define ThreadObjectUtil.jcell_instance 'jnone)
 (define (ThreadObjectUtil.jstatic_instance)

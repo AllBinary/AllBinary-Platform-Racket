@@ -32,6 +32,7 @@
 (define PickupLayer%
   (class MultiPlayerGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupLayer")
     (field [f_pickedUpLayerInterfaceFactoryInterface JR.null])
     (field [f_destroyed #f])
     (field [f_animationInterface JR.null])
@@ -91,6 +92,7 @@
         (set! _openGLSurfaceChangedInterface (get-field f_animationInterface this))
         (send _openGLSurfaceChangedInterface jm_set_1 _gl))))))
 (define (PickupLayer.jclassValue) PickupLayer%)
+(JR.registerType "PickupLayer" PickupLayer%)
 
 (JR.registerClass! PickupLayer% MultiPlayerGameLayer% #f)
 
@@ -98,7 +100,7 @@
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
     (set-field! f_pickedUpLayerInterfaceFactoryInterface this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
-    (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+    (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     (let ()
       (let/ec jreturn
         (void)

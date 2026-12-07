@@ -29,16 +29,17 @@
 (define LinuxOperatingSystemFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.linux.LinuxOperatingSystemFactory")
     (field [f_logUtil JR.null])
     (define/public (jm_getOperatingSystemInstance_0)
     (let ([_operatingSystems JR.null][_osName JR.null][_operatingSystemInterface JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (when (JR.className (LogConfigTypes.jstatic_LOGGING))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                 (begin
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
                 (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_GET_INSTANCE _commonStrings) _e)))
-            (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM)))])
+            (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
             (set! _osName (send (SystemProperties.jm_getInstance_0) jm_getName_0))
             (set! _operatingSystemInterface JR.null)
@@ -53,6 +54,7 @@
                     (raise (JR.newException "Exception" (JR.concat "Specific Linux OS Not Supported: " _osName)))))))
             (jreturn _operatingSystemInterface)))))))
 (define (LinuxOperatingSystemFactory.jclassValue) LinuxOperatingSystemFactory%)
+(JR.registerType "LinuxOperatingSystemFactory" LinuxOperatingSystemFactory%)
 
 (define LinuxOperatingSystemFactory.jcell_instance 'jnone)
 (define (LinuxOperatingSystemFactory.jstatic_instance)

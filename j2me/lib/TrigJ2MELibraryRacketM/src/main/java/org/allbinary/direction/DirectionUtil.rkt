@@ -23,6 +23,7 @@
 (define DirectionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.direction.DirectionUtil")
     (field [f_directionArray JR.null])
     (field [f_directionArray2 JR.null])
     (define/public (jm_getAngle_1 _direction)
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (jreturn (vector-ref (get-field f_directionArray this) (send _direction jm_getValue_0))))))))
 (define (DirectionUtil.jclassValue) DirectionUtil%)
+(JR.registerType "DirectionUtil" DirectionUtil%)
 
 (define DirectionUtil.jcell_instance 'jnone)
 (define (DirectionUtil.jstatic_instance)
@@ -48,14 +50,14 @@
       (let/ec jreturn
         (set! _angleFactory (AngleFactory.jm_getInstance_0))
         (set! _directionFactory (DirectionFactory.jm_getInstance_0))
-        (vector-set! (get-field f_directionArray this) (JR.className (get-field f_LEFT _directionFactory)) (get-field f_LEFT _angleFactory))
-        (vector-set! (get-field f_directionArray this) (JR.className (get-field f_RIGHT _directionFactory)) (get-field f_RIGHT _angleFactory))
-        (vector-set! (get-field f_directionArray this) (JR.className (get-field f_UP _directionFactory)) (get-field f_UP _angleFactory))
-        (vector-set! (get-field f_directionArray this) (JR.className (get-field f_DOWN _directionFactory)) (get-field f_DOWN _angleFactory))
-        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_LEFT _directionFactory)) (get-field f_LEFT _angleFactory))
-        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_RIGHT _directionFactory)) (get-field f_RIGHT _angleFactory))
-        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_UP _directionFactory)) (get-field f_UP _angleFactory))
-        (vector-set! (get-field f_directionArray2 this) (JR.className (get-field f_DOWN _directionFactory)) (get-field f_DOWN _angleFactory)))))
+        (vector-set! (get-field f_directionArray this) (send (get-field f_LEFT _directionFactory) jm_getValue_0) (get-field f_LEFT _angleFactory))
+        (vector-set! (get-field f_directionArray this) (send (get-field f_RIGHT _directionFactory) jm_getValue_0) (get-field f_RIGHT _angleFactory))
+        (vector-set! (get-field f_directionArray this) (send (get-field f_UP _directionFactory) jm_getValue_0) (get-field f_UP _angleFactory))
+        (vector-set! (get-field f_directionArray this) (send (get-field f_DOWN _directionFactory) jm_getValue_0) (get-field f_DOWN _angleFactory))
+        (vector-set! (get-field f_directionArray2 this) (send (get-field f_LEFT _directionFactory) jm_getValue_0) (get-field f_LEFT _angleFactory))
+        (vector-set! (get-field f_directionArray2 this) (send (get-field f_RIGHT _directionFactory) jm_getValue_0) (get-field f_RIGHT _angleFactory))
+        (vector-set! (get-field f_directionArray2 this) (send (get-field f_UP _directionFactory) jm_getValue_0) (get-field f_UP _angleFactory))
+        (vector-set! (get-field f_directionArray2 this) (send (get-field f_DOWN _directionFactory) jm_getValue_0) (get-field f_DOWN _angleFactory)))))
 (define (DirectionUtil.jnew_0)
   (define this (new DirectionUtil% [jclass "DirectionUtil"]))
   (DirectionUtil.jinit_0 this)

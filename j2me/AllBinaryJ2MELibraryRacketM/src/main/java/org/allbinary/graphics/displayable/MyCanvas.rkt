@@ -35,6 +35,7 @@
 (define MyCanvas%
   (class Canvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.MyCanvas")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_canvasStrings JR.null])
@@ -131,9 +132,10 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
-    (define/public (jm_draw_1 _graphics)
+    (define/override (jm_draw_1 _graphics)
+      (if (and (JR.namedInstance? _graphics "Graphics")) (let () 
     (let ()
-      (let/ec jreturn (void))))
+      (let/ec jreturn (void)))) (super jm_draw_1 _graphics)))
     (define/public (jm_hasChild_1 _displayable)
     (let ()
       (let/ec jreturn
@@ -171,8 +173,12 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (MyCanvas.jclassValue) MyCanvas%)
+(JR.registerType "MyCanvas" MyCanvas%)
+
+(JR.registerClass! MyCanvas% Canvas% #f)
 
 (define (MyCanvas.jinit_2 this _name _childNameList)
+  (Canvas.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
@@ -192,6 +198,7 @@
         (set-field! f_childNameList this _childNameList)
         (set-field! f_commandStack this (send (StdUtil.jm_getInstance_0) jm_createStack_0)))))
 (define (MyCanvas.jnew_2 _name _childNameList)
+  (JR.clinitChain Canvas%)
   (define this (new MyCanvas% [jclass "MyCanvas"]))
   (MyCanvas.jinit_2 this _name _childNameList)
   this)

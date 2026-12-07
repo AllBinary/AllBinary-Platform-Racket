@@ -29,6 +29,7 @@
 (define CollidableBaseBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableBaseBehavior")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_layerCollisionUtil JR.null])
@@ -39,7 +40,7 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/public (jm_setCollidable_1 _collidable)
     (let ()
       (let/ec jreturn
@@ -51,7 +52,7 @@
     (define/public (jm_collide_2 _ownerLayer _allbinaryCollidableLayer)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this))) jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.className this)) jm_toString_0))))))
+        (raise (JR.newException "Exception" (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this))) jm_append_1 (get-field f_COLON_SEP (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.javaClass this)) jm_toString_0))))))
     (define/public (jm_isCollision_2 _ownerLayer _collisionLayer)
     (let ()
       (let/ec jreturn
@@ -72,6 +73,7 @@
       (let/ec jreturn
         (jreturn (get-field f_NONE (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableBaseBehavior.jclassValue) CollidableBaseBehavior%)
+(JR.registerType "CollidableBaseBehavior" CollidableBaseBehavior%)
 
 (define (CollidableBaseBehavior.jinit_1 this _collidable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

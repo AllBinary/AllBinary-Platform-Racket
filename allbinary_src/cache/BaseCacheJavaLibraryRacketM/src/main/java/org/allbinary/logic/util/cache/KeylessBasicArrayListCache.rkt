@@ -26,15 +26,16 @@
 (define KeylessBasicArrayListCache%
   (class IndexedBasicArrayListCache%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.KeylessBasicArrayListCache")
     (field [f_logUtil JR.null])
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_get_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_GET (get-field f_commonStrings this)) _e)
-            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))])
-            (when (>= (get-field f_index this) (JR.className (get-field f_list this)))
+            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))])
+            (when (>= (get-field f_index this) (send (get-field f_list this) jm_size_0))
                 (begin
                 (send this jm_addDefault_0)))
             (set! _list (send this jm_getAt_1 (let ([jvalue (get-field f_index this)]) (set-field! f_index this (JR.i32 (+ (get-field f_index this) 1))) jvalue)))
@@ -45,7 +46,7 @@
         (super jm_clear_0)
         (set! _basicArrayList JR.null)
         (begin
-            (set! _index (JR.i32 (- (JR.className (get-field f_list this)) 1)))
+            (set! _index (JR.i32 (- (send (get-field f_list this) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (set! _basicArrayList (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
@@ -56,11 +57,11 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (send _stringBuffer jm_append_1 "S: ")
-        (send _stringBuffer jm_appendint_1 (JR.className (get-field f_list this)))
+        (send _stringBuffer jm_appendint_1 (send (get-field f_list this) jm_size_0))
         (set! _S_LABEL " s: ")
         (set! _basicArrayList JR.null)
         (begin
-            (set! _index (JR.i32 (- (JR.className (get-field f_list this)) 1)))
+            (set! _index (JR.i32 (- (send (get-field f_list this) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
             (send _stringBuffer jm_append_1 _S_LABEL)
@@ -69,6 +70,7 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (KeylessBasicArrayListCache.jclassValue) KeylessBasicArrayListCache%)
+(JR.registerType "KeylessBasicArrayListCache" KeylessBasicArrayListCache%)
 
 (JR.registerClass! KeylessBasicArrayListCache% IndexedBasicArrayListCache% #f)
 

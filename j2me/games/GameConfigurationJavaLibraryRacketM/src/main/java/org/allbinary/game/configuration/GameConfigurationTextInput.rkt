@@ -23,6 +23,7 @@
 (define GameConfigurationTextInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameConfigurationTextInput")
     (field [f_label JR.null])
     (field [f_text JR.null])
     (define/public (jm_setText_1 _text)
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (jreturn (get-field f_label this)))))))
 (define (GameConfigurationTextInput.jclassValue) GameConfigurationTextInput%)
+(JR.registerType "GameConfigurationTextInput" GameConfigurationTextInput%)
 
 (define GameConfigurationTextInput.jcell_hashtable 'jnone)
 (define (GameConfigurationTextInput.jstatic_hashtable)
@@ -68,7 +70,7 @@
       (let/ec jreturn
         (send this jm_setText_1 _text)
         (send this jm_setLabel_1 _label)
-        (JR.className (GameConfigurationTextInput.jstatic_hashtable)))))
+        (send (GameConfigurationTextInput.jstatic_hashtable) jm_put_2 (send this jm_getLabel_0) this))))
 (define (GameConfigurationTextInput.jnew_2 _label _text)
   (define this (new GameConfigurationTextInput% [jclass "GameConfigurationTextInput"]))
   (GameConfigurationTextInput.jinit_2 this _label _text)
@@ -78,7 +80,7 @@
     (let ([_anyType JR.null][_gameConfigurationTextInput JR.null])
       (let/ec jreturn
         (set! _anyType (send _textField jm_getLabel_0))
-        (set! _gameConfigurationTextInput (JR.className (GameConfigurationTextInput.jstatic_hashtable)))
+        (set! _gameConfigurationTextInput (send (GameConfigurationTextInput.jstatic_hashtable) jm_get_1 _anyType))
         (send _gameConfigurationTextInput jm_setText_1 (send _textField jm_getString_0)))))
 
 (define (GameConfigurationTextInput.jm_getHashtable_0)

@@ -23,6 +23,7 @@
 (define SmallBasicColorCacheFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.SmallBasicColorCacheFactory")
     (field [f_SIZE 0])
     (field [f_INDEX_TO_COLOR JR.null])
     (field [f_BASIC_COLOR_ARRAY JR.null])
@@ -31,7 +32,7 @@
     (let ()
       (let/ec jreturn
         (vector-set! (get-field f_BASIC_COLOR_ARRAY this) (get-field f_colorIndex this) _basicDefaultColor)
-        (vector-set! (get-field f_INDEX_TO_COLOR this) (get-field f_colorIndex this) (send _basicDefaultColor jm_intValue_0))
+        (vector-set! (get-field f_INDEX_TO_COLOR this) (get-field f_colorIndex this) (JR.valueCall _basicDefaultColor 'jm_intValue_0))
         (set-field! f_colorIndex this (JR.i32 (+ (get-field f_colorIndex this) 1))))))
     (define/public (jm_getAndOrCreate_1 _colorAsInt)
     (let ([_basicColor JR.null][_index JR.null][_ALPHA_MASK JR.null])
@@ -45,11 +46,12 @@
                 (begin
                 (jreturn (vector-ref (get-field f_BASIC_COLOR_ARRAY this) _index)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _ALPHA_MASK #xFF000000)
-        (set! _basicColor (send (BasicColorFactory.jm_getInstance_0) jm_createInstanceAN_3 (bitwise-and _colorAsInt _ALPHA_MASK) (bitwise-and _colorAsInt #x00FFFFFF) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+        (set! _ALPHA_MASK (JR.i32 #xFF000000))
+        (set! _basicColor (send (BasicColorFactory.jm_getInstance_0) jm_createInstanceAN_3 (bitwise-and _colorAsInt _ALPHA_MASK) (bitwise-and _colorAsInt (JR.i32 #x00FFFFFF)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
         (send this jm_add_1 _basicColor)
         (jreturn _basicColor))))))
 (define (SmallBasicColorCacheFactory.jclassValue) SmallBasicColorCacheFactory%)
+(JR.registerType "SmallBasicColorCacheFactory" SmallBasicColorCacheFactory%)
 
 (define SmallBasicColorCacheFactory.jcell_instance 'jnone)
 (define (SmallBasicColorCacheFactory.jstatic_instance)

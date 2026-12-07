@@ -26,6 +26,7 @@
 (define MotionEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.MotionEventFactory")
     (field [f_source JR.null])
     (field [f_id 0])
     (define/public (jm_getInstance_0)
@@ -39,6 +40,7 @@
             (begin
             (jreturn (MotionGestureEvent.jnew_3 (get-field f_source this) (get-field f_id this) _input)))))))))
 (define (MotionEventFactory.jclassValue) MotionEventFactory%)
+(JR.registerType "MotionEventFactory" MotionEventFactory%)
 
 (define MotionEventFactory.jcell_index 'jnone)
 (define (MotionEventFactory.jstatic_index)
@@ -53,7 +55,7 @@
       (let/ec jreturn
         (set-field! f_source this _source)
         (set-field! f_id this _id)
-        (set! MotionEventFactory.jcell_index (JR.className (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))))))
+        (set! MotionEventFactory.jcell_index (send (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0)) jm_getId_0)))))
 (define (MotionEventFactory.jnew_2 _source _id)
   (define this (new MotionEventFactory% [jclass "MotionEventFactory"]))
   (MotionEventFactory.jinit_2 this _source _id)

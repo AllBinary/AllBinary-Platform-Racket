@@ -25,14 +25,15 @@
 (define GameInputProcessorComposite%
   (class PlayerGameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputProcessorComposite")
     (field [f_name JR.null])
     (field [f_gameInputProcessorInterface JR.null])
     (field [f_NAME_LABEL JR.null])
     (define/override (jm_update_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_UPDATE (get-field f_commonStrings this)) _e)))])
             (set! _list (send this jm_getGameKeyEventList_0))
             (send (get-field f_gameInputProcessorInterface this) jm_onInput_1 _list)))))
     (define/override (jm_toString_0)
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (get-field f_name this)) jm_toString_0)))))))
 (define (GameInputProcessorComposite.jclassValue) GameInputProcessorComposite%)
+(JR.registerType "GameInputProcessorComposite" GameInputProcessorComposite%)
 
 (JR.registerClass! GameInputProcessorComposite% PlayerGameInput% #f)
 

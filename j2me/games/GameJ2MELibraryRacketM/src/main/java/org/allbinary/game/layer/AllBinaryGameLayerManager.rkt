@@ -30,6 +30,7 @@
 (define AllBinaryGameLayerManager%
   (class AllBinaryLayerManager%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.AllBinaryGameLayerManager")
     (field [f_backgroundBasicColor JR.null])
     (field [f_foregroundBasicColor JR.null])
     (field [f_gameInfo JR.null])
@@ -49,7 +50,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (set-field! f_INVERT_PAINT (ItemColorFactory.jm_getInstance_0) (send (get-field f_backgroundBasicColor this) jm_intValue_0)))))
+        (set-field! f_INVERT_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0)))))
     (define/public (jm_getForegroundBasicColor_0)
     (let ()
       (let/ec jreturn
@@ -58,7 +59,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_foregroundBasicColor this _foregroundBasicColor)
-        (set-field! f_PAINT (ItemColorFactory.jm_getInstance_0) (send (get-field f_foregroundBasicColor this) jm_intValue_0)))))
+        (set-field! f_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (get-field f_foregroundBasicColor this) 'jm_intValue_0)))))
     (define/public (jm_getGameInfo_0)
     (let ()
       (let/ec jreturn
@@ -88,6 +89,7 @@
       (let/ec jreturn
         (jreturn (get-field f_playerGameInputCompositeInterface this)))))))
 (define (AllBinaryGameLayerManager.jclassValue) AllBinaryGameLayerManager%)
+(JR.registerType "AllBinaryGameLayerManager" AllBinaryGameLayerManager%)
 
 (JR.registerClass! AllBinaryGameLayerManager% AllBinaryLayerManager% #f)
 
@@ -118,8 +120,8 @@
         (set-field! f_backgroundBasicColor this _backgroundBasicColor)
         (set-field! f_foregroundBasicColor this _foregroundBasicColor)
         (set! _itemColorFactory (ItemColorFactory.jm_getInstance_0))
-        (set-field! f_INVERT_PAINT _itemColorFactory (send (get-field f_backgroundBasicColor this) jm_intValue_0))
-        (set-field! f_PAINT _itemColorFactory (send (get-field f_foregroundBasicColor this) jm_intValue_0))
+        (set-field! f_INVERT_PAINT _itemColorFactory (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0))
+        (set-field! f_PAINT _itemColorFactory (JR.valueCall (get-field f_foregroundBasicColor this) 'jm_intValue_0))
         (set-field! f_gameInfo this _gameInfo))))
 (define (AllBinaryGameLayerManager.jnew_3 _backgroundBasicColor _foregroundBasicColor _gameInfo)
   (JR.clinitChain AllBinaryLayerManager%)

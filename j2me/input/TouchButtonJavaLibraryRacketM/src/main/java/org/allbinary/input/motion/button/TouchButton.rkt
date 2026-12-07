@@ -31,6 +31,7 @@
 (define TouchButton%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButton")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_touchButtonInput JR.null])
@@ -55,8 +56,8 @@
     (define/public (jm_updateRectangle_0)
     (let ([_pointFactory JR.null][_x JR.null][_y JR.null][_point JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "updateRectangle" _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "updateRectangle" _e)))])
             (set! _pointFactory (PointFactory.jm_getInstance_0))
             (set! _x (JR.i32 (* (send (get-field f_rawRectangle this) jm_getWidth_0) (send (get-field f_cellPositionP this) jm_getColumn_0))))
             (set! _y (JR.i32 (* (send (get-field f_rawRectangle this) jm_getHeight_0) (send (get-field f_cellPositionP this) jm_getRow_0))))
@@ -92,6 +93,7 @@
         (send _stringBuffer jm_appendint_1 (get-field f_yBorder this))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TouchButton.jclassValue) TouchButton%)
+(JR.registerType "TouchButton" TouchButton%)
 
 (JR.registerClass! TouchButton% Paintable% #f)
 
@@ -131,7 +133,7 @@
   (JR.clinitChain Paintable%)
     (let ()
       (let/ec jreturn
-        (jreturn (TouchButton.jnew_7 _touchButtonInput (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE _touchButtonResource))) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_HINT _touchButtonResource))) _rawRectangle _cellPosition _xBorder _yBorder)))))
+        (jreturn (TouchButton.jnew_7 _touchButtonInput (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE _touchButtonResource)) jm_getInstance_1 0) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_HINT _touchButtonResource)) jm_getInstance_1 0) _rawRectangle _cellPosition _xBorder _yBorder)))))
 
 
 

@@ -25,6 +25,7 @@
 (define RectangleFilledAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.RectangleFilledAnimation")
     (field [f_widthP 0])
     (field [f_heightP 0])
     (define/override (jm_nextFrame_0)
@@ -33,7 +34,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (send _graphics jm_fillRect_4 _x _y (get-field f_widthP this) (get-field f_heightP this)))))
     (define/public (jm_setWidth_1 _width)
     (let ()
@@ -52,6 +53,7 @@
       (let/ec jreturn
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (RectangleFilledAnimation.jclassValue) RectangleFilledAnimation%)
+(JR.registerType "RectangleFilledAnimation" RectangleFilledAnimation%)
 
 (JR.registerClass! RectangleFilledAnimation% Animation% #f)
 

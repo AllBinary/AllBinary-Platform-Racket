@@ -23,6 +23,7 @@
 (define Orientation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.Orientation")
     (field [f_yaw JR.null])
     (field [f_pitch JR.null])
     (field [f_roll JR.null])
@@ -38,6 +39,7 @@
         (send _stringBuffer jm_append_1 (send (get-field f_roll this) jm_toString_0))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (Orientation.jclassValue) Orientation%)
+(JR.registerType "Orientation" Orientation%)
 
 (define Orientation.jcell_NONE 'jnone)
 (define (Orientation.jstatic_NONE)
@@ -68,9 +70,9 @@
 (define (Orientation.jm_getInstance_3 _yaw _pitch _roll)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_yaw (Orientation.jstatic_SINGLETON)))
-        (JR.className (get-field f_pitch (Orientation.jstatic_SINGLETON)))
-        (JR.className (get-field f_roll (Orientation.jstatic_SINGLETON)))
+        (send (get-field f_yaw (Orientation.jstatic_SINGLETON)) jm_setint_1 _yaw)
+        (send (get-field f_pitch (Orientation.jstatic_SINGLETON)) jm_setint_1 _pitch)
+        (send (get-field f_roll (Orientation.jstatic_SINGLETON)) jm_setint_1 _roll)
         (jreturn (Orientation.jstatic_SINGLETON)))))
 
 

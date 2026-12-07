@@ -39,8 +39,10 @@
 ;J2SEMediaMIDPMinimalJavaLibrary
 (define AllBinaryMediaManager%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManager")))
 (define (AllBinaryMediaManager.jclassValue) AllBinaryMediaManager%)
+(JR.registerType "AllBinaryMediaManager" AllBinaryMediaManager%)
 
 (define AllBinaryMediaManager.jcell_THIS 'jnone)
 (define (AllBinaryMediaManager.jstatic_THIS)
@@ -97,15 +99,15 @@
       (let/ec jreturn
         (if (JR.startsWith _resource (Manager.jstatic_TONE_DEVICE_LOCATOR))
             (begin
-            (jreturn (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 (ByteArrayInputStream.jnew_1 (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (JR.className (get-field f_MIME_AUDIO_TONE (AudioContentTypeDataFactory.jm_getInstance_0))))))
+            (jreturn (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 (ByteArrayInputStream.jnew_1 (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (send (get-field f_MIME_AUDIO_TONE (AudioContentTypeDataFactory.jm_getInstance_0)) jm_getName_0))))
             (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (set! _commonString (CommonStrings.jm_getInstance_0))
                 (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonString) (AllBinaryMediaManager.jstatic_THIS) (AllBinaryMediaManager.jstatic_CREATE_PLAYER) _e)
-                (jreturn (NoPlayer.jstatic_NO_PLAYER)))])
-                (set! _inputStream (send (ResourceUtil.jm_getInstance_0) jm_getResourceAsStream_1 _resource))
+                (jreturn (NoPlayer.jstatic_NO_PLAYER))))])
+                (set! _inputStream (JR.classCall (ResourceUtil.jm_getInstance_0) 'jm_getResourceAsStream_1 _resource))
                 (set! _bufferedInputStream (BufferedInputStream.jnew_1 _inputStream))
                 (jreturn (PCClipWavPlayer.jnew_1 _bufferedInputStream))))
             (begin

@@ -24,6 +24,7 @@
 (define ArcedMultiBeamWeaponPart%
   (class BasicWeaponPart%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.ArcedMultiBeamWeaponPart")
     (field [f_weaponLayerCircularStaticPool JR.null])
     (field [f_total 0])
     (field [f_TOTAL_ANGLE 0])
@@ -38,11 +39,12 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (get-field f_total this))
                 (let/ec jcontinue
-            (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (JR.className (get-field f_relativeRelationship this)) (JR.className (get-field f_relativeRelationship this)) 0 (JR.i32 (+ _minAngle _increment)) _otherAngle _weaponProperties _scoreableInterface))
+            (set! _weaponLayer (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (send this jm_getOwnerLayerInterface_0) (send (get-field f_relativeRelationship this) jm_getX_0) (send (get-field f_relativeRelationship this) jm_getY_0) 0 (JR.i32 (+ _minAngle _increment)) _otherAngle _weaponProperties _scoreableInterface))
             (send _allbinaryLayerManager jm_append_1 _weaponLayer)
             (set! _next (JR.i32 (+ _next _increment))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ArcedMultiBeamWeaponPart.jclassValue) ArcedMultiBeamWeaponPart%)
+(JR.registerType "ArcedMultiBeamWeaponPart" ArcedMultiBeamWeaponPart%)
 
 (JR.registerClass! ArcedMultiBeamWeaponPart% BasicWeaponPart% #f)
 

@@ -31,6 +31,7 @@
 (define GameFeatureUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeatureUtil")
     (field [f_logUtil JR.null])
     (field [f_tsUtil JR.null])
     (field [f_enumerationUtil JR.null])
@@ -134,7 +135,7 @@
     (define/public (jm_isExclusive_1 _itemLabel)
     (let ([_enumeration JR.null][_name JR.null])
       (let/ec jreturn
-        (set! _enumeration (JR.className (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0))))
+        (set! _enumeration (send (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0) jm_keys_0))
         (set! _name JR.null)
         (let/ec jbreak (let jloop () (when (send (get-field f_enumerationUtil this) jm_hasMoreElements_1 _enumeration)
                 (let/ec jcontinue
@@ -148,7 +149,7 @@
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_ITEM_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 _selectedChoiceLabel) jm_toString_0) this "updateExclusive")
         (set! _gameFeature (Feature.jm_getInstance_1 _selectedChoiceLabel))
-        (set! _hashtable (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0)))
+        (set! _hashtable (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0))
         (set! _objectArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
         (set! _basicArrayList JR.null)
         (set! _anyType JR.null)
@@ -180,6 +181,7 @@
                     (send _features jm_add_1 (vector-ref (get-field f_objectArray _list) _index)))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))))
 (define (GameFeatureUtil.jclassValue) GameFeatureUtil%)
+(JR.registerType "GameFeatureUtil" GameFeatureUtil%)
 
 (define GameFeatureUtil.jcell_instance 'jnone)
 (define (GameFeatureUtil.jstatic_instance)

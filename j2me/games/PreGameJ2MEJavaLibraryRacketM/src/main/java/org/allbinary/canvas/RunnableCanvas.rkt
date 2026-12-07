@@ -40,6 +40,7 @@
 (define RunnableCanvas%
   (class MyCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.RunnableCanvas")
     (field [f_nullUtil JR.null])
     (field [f_stdUtil JR.null])
     (field [f_systemWrapper JR.null])
@@ -64,7 +65,7 @@
     (define/public (jm_initCommands_1 _cmdListener)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this "initCommands"))))
     (define/public (jm_isMainCanvas_0)
     (let ()
       (let/ec jreturn
@@ -86,7 +87,7 @@
             (set-field! f_thread this (NullThread.jstatic_NULL_THREAD))
             (begin
                 (send (get-field f_threadObjectUtil this) jm_notifyObject_1 this))))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_IS_RUNNING this)) jm_appendboolean_1 (get-field f_running this)) jm_toString_0) this (get-field f_SET_RUNNING this)))))
     (define/public (jm_isRunning_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
@@ -103,7 +104,7 @@
             (when (not (JR.null? (get-field f_currentThread this)))
                 (begin
                 (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (get-field f_currentThread this)))))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_IS_RUNNING this))
             (jreturn #f))))))
     (define/public (jm_getLoopTimeHelperP_0)
     (let ()
@@ -114,7 +115,7 @@
       (let/ec jreturn
         (set-field! f_delay (get-field f_loopTimeHelper this) _wait)
         (set-field! f_pauseWait this (JR.i64 (* _wait 3)))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "setWait - delay: ") jm_appendint_1 (get-field f_delay (get-field f_loopTimeHelper this))) jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
     (define/public (jm_getWait_0)
     (let ()
       (let/ec jreturn
@@ -130,8 +131,8 @@
     (define/override (jm_showNotify_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "showNotify" _e)))])
             (send this jm_stopWaiting_0)))))
     (define/public (jm_stopWaiting_0)
     (let ()
@@ -140,7 +141,8 @@
         (begin
             (send (get-field f_threadObjectUtil this) jm_notifyObject_1 this))
         (send this jm_repaint_0))))
-    (define/public (jm_waitOnNotify_1 _wait)
+    (define/override (jm_waitOnNotify_1 _wait)
+      (if (and (exact-integer? _wait)) (let () 
     (let ()
       (let/ec jreturn
         (when (not (get-field f_notified this))
@@ -149,7 +151,7 @@
                 (begin
                 (send (get-field f_threadObjectUtil this) jm_waitObjectFor_2 this _wait))
                 (begin
-                (send (get-field f_threadObjectUtil this) jm_waitObject_1 this))))))))
+                (send (get-field f_threadObjectUtil this) jm_waitObject_1 this)))))))) (super jm_waitOnNotify_1 _wait)))
     (define/public (jm_processSleep_0)
     (let ()
       (let/ec jreturn
@@ -173,14 +175,14 @@
                 (begin
                 (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
                 (set! _currentTimeMillis (send (get-field f_systemWrapper this) jm_currentTimeMillis_0))
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send _stringMaker jm_append_1 (get-field f_START_PAUSE this)) jm_appendlong_1 _currentTimeMillis) jm_append_1 (get-field f_PAUSE_SLEEP this)) jm_appendlong_1 (get-field f_pauseWait this)) jm_toString_0) this (get-field f_PROCESS_LOOP_SLEEP this))
                 (let/ec jbreak (let jloop () (when (and (and (send this jm_isPaused_0) (send this jm_isRunning_0)) (not (send this jm_isSingleThread_0)))
                         (let/ec jcontinue
                     (send this jm_processSleep_0)
                     (when (not (send this jm_isPausable_0))
                         (begin
                         (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
-                        (JR.className (get-field f_logUtil this))
+                        (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringMaker jm_append_1 (get-field f_END_PAUSE this)) jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (get-field f_PROCESS_LOOP_SLEEP this))
                         (jreturn (void))))) (jloop))))))))
         (set! _elapsedTime (send (get-field f_loopTimeHelper this) jm_getElapsedTNT_0))
         (set! _wait (get-field f_delay (get-field f_loopTimeHelper this)))
@@ -205,6 +207,7 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (RunnableCanvas.jclassValue) RunnableCanvas%)
+(JR.registerType "RunnableCanvas" RunnableCanvas%)
 
 (JR.registerClass! RunnableCanvas% MyCanvas% #f)
 
@@ -234,14 +237,14 @@
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "RunnableCanvas delay: ") jm_appendint_1 (get-field f_delay (get-field f_loopTimeHelper this))) jm_toString_0) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set-field! f_runnableCanvasRefreshHelper this (RunnableCanvasRefreshHelper.jnew_1 this))
         (if (not (JR.null? _commandListener))
             (begin
             (send this jm_initCommands_1 _commandListener))
             (when _hasParam
             (begin
-            (JR.className (get-field f_logUtil this))))))))
+            (send (get-field f_logUtil this) jm_putF_3 "commandListener was null" this "initCommands")))))))
 (define (RunnableCanvas.jnew_3 _commandListener _childNameList _hasParam)
   (JR.clinitChain MyCanvas%)
   (define this (new RunnableCanvas% [jclass "RunnableCanvas"]))

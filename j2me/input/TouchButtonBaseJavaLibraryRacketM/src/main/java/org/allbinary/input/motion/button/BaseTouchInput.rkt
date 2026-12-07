@@ -23,6 +23,7 @@
 (define BaseTouchInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.BaseTouchInput")
     (field [f_commonStrings JR.null])
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_getList_0)
@@ -32,8 +33,9 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))))
+        (jreturn (JR.javaClass this)))))))
 (define (BaseTouchInput.jclassValue) BaseTouchInput%)
+(JR.registerType "BaseTouchInput" BaseTouchInput%)
 
 (define (BaseTouchInput.jinit_0 this)
     (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))

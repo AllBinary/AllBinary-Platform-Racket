@@ -25,6 +25,7 @@
 (define RectangleAdjustedAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.RectangleAdjustedAnimation")
     (field [f_width 0])
     (field [f_height 0])
     (field [f_offsetX 0])
@@ -35,7 +36,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (send _graphics jm_drawRect_4 (JR.i32 (+ _x (get-field f_offsetX this))) (JR.i32 (+ _y (get-field f_offsetY this))) (get-field f_width this) (get-field f_height this)))))
     (define/public (jm_setWidth_1 _width)
     (let ()
@@ -62,6 +63,7 @@
       (let/ec jreturn
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (RectangleAdjustedAnimation.jclassValue) RectangleAdjustedAnimation%)
+(JR.registerType "RectangleAdjustedAnimation" RectangleAdjustedAnimation%)
 
 (JR.registerClass! RectangleAdjustedAnimation% Animation% #f)
 

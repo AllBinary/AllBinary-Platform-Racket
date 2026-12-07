@@ -28,13 +28,14 @@
 (define VectorAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimation")
     (field [f_currentPoints JR.null])
     (field [f_circularIndexUtil JR.null])
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getBasicColorP_0)) (not (= (send (send this jm_getBasicColorP_0) jm_intValue_0) (send _basicColor jm_intValue_0))))
+        (when (or (JR.null? (send this jm_getBasicColorP_0)) (not (= (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_setBasicColorP_1 _basicColor)
@@ -45,7 +46,7 @@
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getChangeBasicColor_0)) (not (= (JR.className (send this jm_getChangeBasicColor_0)) (send _basicColor jm_intValue_0))))
+        (when (or (JR.null? (send this jm_getChangeBasicColor_0)) (not (= (JR.valueCall (send this jm_getChangeBasicColor_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_changeBasicColor_1 _basicColor)
@@ -98,8 +99,8 @@
     (define/public (jm_paintVectors_3 _graphics _x _y)
     (let ([_nextPointX JR.null][_nextPointY JR.null][_nextPoint JR.null][_point JR.null][_currentPointsFrame JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "paintVectors" _e)))])
             (set! _nextPointX 0)
             (set! _nextPointY 0)
             (set! _nextPoint JR.null)
@@ -121,7 +122,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (get-field f_basicColor this))
         (send this jm_paintVectors_3 _graphics _x _y))))
     (define/override (jm_getFrame_0)
     (let ()
@@ -145,6 +146,7 @@
       (let/ec jreturn
         (jreturn (super jm_getBasicColorP_0)))))))
 (define (VectorAnimation.jclassValue) VectorAnimation%)
+(JR.registerType "VectorAnimation" VectorAnimation%)
 
 (JR.registerClass! VectorAnimation% IndexedAnimation% #f)
 

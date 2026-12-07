@@ -27,6 +27,7 @@
 (define BufferedGameCanvasPaintHelper%
   (class ProcessPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.BufferedGameCanvasPaintHelper")
     (field [f_gameCanvas JR.null])
     (field [f_offScreenImage JR.null])
     (field [f_previousImage JR.null])
@@ -37,7 +38,7 @@
     (let ([_myCanvas JR.null])
       (let/ec jreturn
         (set! _myCanvas (get-field f_gameCanvas this))
-        (send _myCanvas jm_draw_1 (JR.className (vector-ref (get-field f_offScreenImage this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))
+        (send _myCanvas jm_draw_1 (send (vector-ref (get-field f_offScreenImage this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getGraphics_0))
         (send (get-field f_circularIndexUtil this) jm_next_0)
         (send (get-field f_drawCircularIndexUtil this) jm_next_0))))
     (define/override (jm_paint_1 _graphics)
@@ -46,6 +47,7 @@
         (set-field! f_previousImage this (vector-ref (get-field f_offScreenImage this) (send (get-field f_drawCircularIndexUtil this) jm_getIndex_0)))
         (send _graphics jm_drawImage_4 (get-field f_previousImage this) 0 0 (get-field f_anchor this)))))))
 (define (BufferedGameCanvasPaintHelper.jclassValue) BufferedGameCanvasPaintHelper%)
+(JR.registerType "BufferedGameCanvasPaintHelper" BufferedGameCanvasPaintHelper%)
 
 (JR.registerClass! BufferedGameCanvasPaintHelper% ProcessPaintable% #f)
 

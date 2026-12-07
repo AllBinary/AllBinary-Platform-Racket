@@ -29,6 +29,7 @@
 (define HealLayer%
   (class AllBinaryLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.health.HealLayer")
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
@@ -39,8 +40,9 @@
             (begin
             (send _healthInterface jm_healMax_0))
             (begin
-            (JR.className (get-field f_logUtil this)))))))))
+            (send (get-field f_logUtil this) jm_putF_3 "Heal attempt on dead: Does not currently occur" this "visit"))))))))
 (define (HealLayer.jclassValue) HealLayer%)
+(JR.registerType "HealLayer" HealLayer%)
 
 (JR.registerClass! HealLayer% AllBinaryLayer% #f)
 

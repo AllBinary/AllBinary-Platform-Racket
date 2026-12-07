@@ -30,6 +30,7 @@
 (define BaseImageAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.BaseImageAnimationFactory")
     (field [f_animationFactoryImageScaleUtil JR.null])
     (field [f_image JR.null])
     (field [f_animationBehaviorFactory JR.null])
@@ -39,7 +40,7 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (NullAnimationFactory.jm_getFactoryInstance_0))))))
+        (jreturn (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 _instanceId)))))
     (define/public (jm_getImage_0)
     (let ()
       (let/ec jreturn
@@ -79,6 +80,7 @@
         (send _stringBuffer jm_append_1 (send (get-field f_animationFactoryInitializationVisitor this) jm_toString_0))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BaseImageAnimationFactory.jclassValue) BaseImageAnimationFactory%)
+(JR.registerType "BaseImageAnimationFactory" BaseImageAnimationFactory%)
 
 (define (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
     (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))

@@ -23,6 +23,7 @@
 (define SelectableTextItem%
   (class ABTextItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.SelectableTextItem")
     (define/override (jm_isFocusable_0)
     (let ()
       (let/ec jreturn
@@ -30,13 +31,14 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_stringComponent JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _stringComponent (send this jm_getLabelStringComponent_0))
         (when (not (JR.null? _stringComponent))
             (begin
-            (send _graphics jm_setColor_1 (JR.className (send _stringComponent jm_getForegroundBasicColor_0)))))
+            (send _graphics jm_setColor_1 (JR.valueCall (send _stringComponent jm_getForegroundBasicColor_0) 'jm_intValue_0))))
         (send _graphics jm_drawString_4 (send this jm_getLabel_0) (JR.i32 (+ _x 2)) _y 0))))))
 (define (SelectableTextItem.jclassValue) SelectableTextItem%)
+(JR.registerType "SelectableTextItem" SelectableTextItem%)
 
 (JR.registerClass! SelectableTextItem% ABTextItem% #f)
 

@@ -26,6 +26,7 @@
 (define GameKeyEventHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.GameKeyEventHandler")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_pressGameKeyEventHandler JR.null])
@@ -42,8 +43,8 @@
       (let/ec jreturn
         (send (get-field f_logUtil this) jm_putF_3 (send _eventListenerInterface jm_toString_0) this (get-field f_ADD_LISTENER (get-field f_commonStrings this)))
         (send (get-field f_pressGameKeyEventHandler this) jm_addListenerSingleThreaded_1 _eventListenerInterface)
-        (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForPlayer_1 _playerInputId))
-        (JR.className (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForPlayer_1 _playerInputId)))))
+        (send (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForPlayer_1 _playerInputId) jm_addListenerSingleThreaded_1 _eventListenerInterface)
+        (send (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForPlayer_1 _playerInputId) jm_addListenerSingleThreaded_1 _eventListenerInterface))))
     (define/public (jm_addListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
@@ -59,6 +60,7 @@
         (send (get-field f_upGameKeyEventHandler this) jm_removeListenerSingleThreaded_1 _eventListenerInterface)
         (send (get-field f_downGameKeyEventHandler this) jm_removeListenerSingleThreaded_1 _eventListenerInterface))))))
 (define (GameKeyEventHandler.jclassValue) GameKeyEventHandler%)
+(JR.registerType "GameKeyEventHandler" GameKeyEventHandler%)
 
 (define GameKeyEventHandler.jcell_instance 'jnone)
 (define (GameKeyEventHandler.jstatic_instance)

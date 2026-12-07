@@ -41,6 +41,7 @@
 (define PCClipWavPlayer%
   (class BasicPlayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.PCClipWavPlayer")
     (field [f_logUtil JR.null])
     (field [f_audioInputStream JR.null])
     (field [f_clip JR.null])
@@ -51,8 +52,8 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_close2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
@@ -76,8 +77,8 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_start2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
@@ -105,8 +106,8 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-                (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e))])
+                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
                     (send this jm_stop2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
@@ -150,17 +151,18 @@
     (define/public (jm_update_1 _event)
     (let ([_size JR.null][_listener JR.null][_index JR.null])
       (let/ec jreturn
-        (when (eq? (send _event jm_getType_0) (get-field f_STOP (LineEvent.jstatic_Type)))
+        (when (JR.equals (send _event jm_getType_0) (get-field f_STOP (LineEvent.jstatic_Type)))
             (begin
-            (set! _size (JR.className (get-field f_listenersList this)))
+            (set! _size (send (get-field f_listenersList this) jm_size_0))
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
-                (set! _listener (JR.className (get-field f_listenersList this)))
+                (set! _listener (send (get-field f_listenersList this) jm_get_1 _size))
                 (send _listener jm_playerUpdate_3 this (PlayerListener.jstatic_END_OF_MEDIA) JR.null))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))))
 (define (PCClipWavPlayer.jclassValue) PCClipWavPlayer%)
+(JR.registerType "PCClipWavPlayer" PCClipWavPlayer%)
 
 (JR.registerClass! PCClipWavPlayer% BasicPlayer% #f)
 
@@ -173,8 +175,8 @@
       (let/ec jreturn
         (set! _audioInputStream (AudioInputStream.jnew_3 (ByteArrayInputStream.jnew_1 (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT) 0))
         (set! _clip (NullClip.jnew_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)))])
             (set! _audioInputStream (AudioSystem.jm_getAudioInputStream_1 _inputStream))
             (set! _clip (send this jm_create_1 _audioInputStream))
             (when (JR.null? _clip)

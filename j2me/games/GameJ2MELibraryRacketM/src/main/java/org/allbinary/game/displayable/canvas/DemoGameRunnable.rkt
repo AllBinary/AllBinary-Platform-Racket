@@ -26,22 +26,24 @@
 (define DemoGameRunnable%
   (class GameRunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.DemoGameRunnable")
     (field [f_logUtil JR.null])
     (field [f_demoCanvas JR.null])
     (field [f_gameTickTimeDelayHelper JR.null])
     (define/override (jm_run_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
-            (JR.className (send (get-field f_demoCanvas this) jm_getLoopTimeHelperP_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)))])
+            (send (send (get-field f_demoCanvas this) jm_getLoopTimeHelperP_0) jm_setStartTime_1 (send (get-field f_gameTickTimeDelayHelper this) jm_setStartTime_0))
             (send (get-field f_demoCanvas this) jm_processGame_0)))))
     (define/override (jm_processLoopSleep_0)
     (let ()
       (let/ec jreturn
         (send (get-field f_demoCanvas this) jm_processLoopSleep_0))))))
 (define (DemoGameRunnable.jclassValue) DemoGameRunnable%)
+(JR.registerType "DemoGameRunnable" DemoGameRunnable%)
 
 (JR.registerClass! DemoGameRunnable% GameRunnable% #f)
 

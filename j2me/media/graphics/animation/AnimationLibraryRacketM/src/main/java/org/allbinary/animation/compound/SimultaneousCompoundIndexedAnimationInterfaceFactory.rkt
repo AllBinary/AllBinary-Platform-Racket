@@ -24,6 +24,7 @@
 (define SimultaneousCompoundIndexedAnimationInterfaceFactory%
   (class CompoundAnimationInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.SimultaneousCompoundIndexedAnimationInterfaceFactory")
     (define/override (jm_createArray_1 _size)
     (let ()
       (let/ec jreturn
@@ -31,8 +32,9 @@
     (define/override (jm_createAnimation_1 _animationArray)
     (let ()
       (let/ec jreturn
-        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
+        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jclassValue) SimultaneousCompoundIndexedAnimationInterfaceFactory%)
+(JR.registerType "SimultaneousCompoundIndexedAnimationInterfaceFactory" SimultaneousCompoundIndexedAnimationInterfaceFactory%)
 
 (JR.registerClass! SimultaneousCompoundIndexedAnimationInterfaceFactory% CompoundAnimationInterfaceFactory% #f)
 

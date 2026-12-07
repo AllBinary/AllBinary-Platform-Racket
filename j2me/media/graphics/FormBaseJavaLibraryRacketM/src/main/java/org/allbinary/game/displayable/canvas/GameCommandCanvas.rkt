@@ -66,6 +66,7 @@
 (define GameCommandCanvas%
   (class MyCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCommandCanvas")
     (field [f_repaintProcessor JR.null])
     (field [f_gameInputStrings JR.null])
     (field [f_foregroundBasicColor JR.null])
@@ -88,10 +89,10 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_rectangle JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e)))])
             (set! _font (send _graphics jm_getFont_0))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (get-field f_FD_WIDTH (get-field f_canvasStrings this))) jm_appendint_1 (MyFontProcessor.jm_defaultCharWidth_1 _font)) jm_append_1 (get-field f_FD_HEIGHT (get-field f_canvasStrings this))) jm_appendint_1 (send _font jm_getHeight_0)) jm_toString_0) this (get-field f_UPDATE_MEASUREMENT (get-field f_canvasStrings this)))
             (set-field! f_fontHeight this (send _font jm_getHeight_0))
             (set! _rectangle (send this jm_createRectangle_1 (send (get-field f_menuForm this) jm_size_0)))
             (send (get-field f_menuForm this) jm_init_2 _rectangle (get-field f_VERTICAL_CENTER_FORM (FormTypeFactory.jm_getInstance_0)))
@@ -104,7 +105,7 @@
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (send (DisplayInfoSingleton.jm_getInstance_0) jm_toString_0)) jm_toString_0) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)))
         (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
     (define/public (jm_initCommands_1 _cmdListener)
     (let ()
@@ -132,21 +133,21 @@
     (let ([_height JR.null][_startY JR.null][_pointFactory JR.null][_rectangle JR.null])
       (let/ec jreturn
         (set! _height (JR.i32 (* _size (get-field f_fontHeight this))))
-        (set! _startY (JR.i32 (- (JR.idiv (JR.i32 (* (JR.className (get-field f_displayInfo this)) 2)) 3) _height)))
+        (set! _startY (JR.i32 (- (JR.idiv (JR.i32 (* (send (get-field f_displayInfo this) jm_getLastHeight_0) 2)) 3) _height)))
         (set! _pointFactory (PointFactory.jm_getInstance_0))
-        (set! _rectangle (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 30 _startY) (JR.i32 (- (JR.className (get-field f_displayInfo this)) 30)) _startY))
+        (set! _rectangle (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 30 _startY) (JR.i32 (- (send (get-field f_displayInfo this) jm_getLastWidth_0) 30)) _startY))
         (jreturn _rectangle))))
     (define/public (jm_open_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "open")
         (send (BasicMotionGesturesHandler.jm_getInstance_0) jm_addListenerInterface_1 (send this jm_getMenuInputProcessor_0))
         (send (GameKeyEventHandler.jm_getInstance_0) jm_addListener_1 (send this jm_getMenuInputProcessor_0))
         (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CLOSE (get-field f_commonStrings this)))
         (send (BasicMotionGesturesHandler.jm_getInstance_0) jm_removeListener_1 (send this jm_getMenuInputProcessor_0))
         (send (GameKeyEventHandler.jm_getInstance_0) jm_removeListener_1 (send this jm_getMenuInputProcessor_0))
         (send (DisplayChangeEventHandler.jm_getInstance_0) jm_removeListener_1 this))))
@@ -173,7 +174,7 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_KEY_PRESSED (get-field f_gameInputStrings this)))
         (send this jm_addGameKeyEvent_3 _keyCode 0 #f))))
     (define/override (jm_keyReleasedByDevice_2 _keyCode _deviceId)
     (let ()
@@ -188,29 +189,29 @@
     (define/public (jm_addGameKeyEvent_3 _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE (get-field f_gameKeyFactory this))))
                 (begin
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 this _gameKey))
                 (send (get-field f_downGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                (JR.className (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId)))
+                (send (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent))
                 (begin
-                (JR.className (get-field f_logUtil this))))))))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)))))))))
     (define/public (jm_removeGameKeyEvent_3 _keyCode _deviceId _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE (get-field f_gameKeyFactory this))))
                 (begin
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 this _gameKey))
                 (send (get-field f_upGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId)))
+                (send (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent))
                 (begin
-                (JR.className (get-field f_logUtil this))))))))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)))))))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
@@ -226,6 +227,7 @@
       (let/ec jreturn
         (jreturn (get-field f_menuInputProcessor this)))))))
 (define (GameCommandCanvas.jclassValue) GameCommandCanvas%)
+(JR.registerType "GameCommandCanvas" GameCommandCanvas%)
 
 (JR.registerClass! GameCommandCanvas% MyCanvas% #f)
 
@@ -243,7 +245,7 @@
     (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
     
-    (set-field! f_inputToGameKeyMapping this (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+    (set-field! f_inputToGameKeyMapping this (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     (set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
@@ -264,13 +266,13 @@
         (set-field! f_repaintBehavior this (RepaintBehavior.jm_getInstance_0))
         (set-field! f_foregroundBasicColor this _foregroundBasicColor)
         (set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (set-field! f_foregroundColor this (send (get-field f_foregroundBasicColor this) jm_intValue_0))
-        (set-field! f_backgroundColor this (send (get-field f_backgroundBasicColor this) jm_intValue_0))
+        (set-field! f_foregroundColor this (JR.valueCall (get-field f_foregroundBasicColor this) 'jm_intValue_0))
+        (set-field! f_backgroundColor this (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0))
         (send this jm_initCommands_1 _cmdListener)
         (when (not (eq? _cmdListener (NullCommandListener.jstatic_NULL_COMMAND_LISTENER)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (raise (JR.newException "RuntimeException")))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (raise (JR.newException "RuntimeException"))))])
                 (send this jm_initMenu_0)
                 (send (get-field f_repaintProcessor this) jm_process_0)))))))
 (define (GameCommandCanvas.jnew_4 _cmdListener _name _backgroundBasicColor _foregroundBasicColor)

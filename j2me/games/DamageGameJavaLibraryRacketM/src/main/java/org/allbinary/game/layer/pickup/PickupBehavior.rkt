@@ -30,25 +30,26 @@
 (define PickupBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupBehavior")
     (field [f_logUtil JR.null])
     (field [f_countedIndex 0])
     (field [f_ownerLayerInterface JR.null])
     (define/public (jm_doPickup_1 _pickupProcessorInterface)
     (let ([_healthInterfaceCompositeInterface JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
             (set! _healthInterfaceCompositeInterface (get-field f_ownerLayerInterface this))
-            (when (JR.className (send _healthInterfaceCompositeInterface jm_getHealthInterface_0))
+            (when (send (send _healthInterfaceCompositeInterface jm_getHealthInterface_0) jm_isAlive_0)
                 (begin
                 (send _pickupProcessorInterface jm_process_1 (get-field f_ownerLayerInterface this))))))))
     (define/public (jm_doPickupLayer_1 _pickupLayerInterface)
     (let ([_pickedUpLayerInterfaceFactoryInterface JR.null][_pickedUpLayerType JR.null][_pickedUpLayerTypeFactory JR.null][_pickupProcessorInterface JR.null][_collidableDestroyableDamageableLayer JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e))])
+            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
             (set! _pickedUpLayerInterfaceFactoryInterface (send _pickupLayerInterface jm_getPickedUpLayerInterfaceFactoryInterface_0))
             (set! _pickedUpLayerType (send _pickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerType_0))
             (set! _pickedUpLayerTypeFactory (PickedUpLayerTypeFactory.jm_getInstance_0))
@@ -129,6 +130,7 @@
       (let/ec jreturn
         (jreturn (get-field f_countedIndex this)))))))
 (define (PickupBehavior.jclassValue) PickupBehavior%)
+(JR.registerType "PickupBehavior" PickupBehavior%)
 
 (define PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR 'jnone)
 (define (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR)

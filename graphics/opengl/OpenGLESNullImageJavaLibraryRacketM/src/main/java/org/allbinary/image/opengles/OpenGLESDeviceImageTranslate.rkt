@@ -23,6 +23,7 @@
 (define OpenGLESDeviceImageTranslate%
   (class OpenGLESImageTranslate%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESDeviceImageTranslate")
     (field [f_translateX 0.0])
     (field [f_translateY 0.0])
     (field [f_translateX2 0.0])
@@ -30,12 +31,13 @@
     (define/override (jm_translate_4 _gl _openGLESImage _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_imageProcessor _openGLESImage)))))
+        (send (get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (+ (get-field f_translateX this) (* (get-field f_scaleX (get-field f_openGLESImageProperties _openGLESImage)) _x)) (+ (get-field f_translateY this) (* (get-field f_scaleY (get-field f_openGLESImageProperties _openGLESImage)) _y))))))
     (define/override (jm_translate2_2 _gl _openGLESImage)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_imageProcessor _openGLESImage)))))))
+        (send (get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (get-field f_translateX2 this) (get-field f_translateY2 this)))))))
 (define (OpenGLESDeviceImageTranslate.jclassValue) OpenGLESDeviceImageTranslate%)
+(JR.registerType "OpenGLESDeviceImageTranslate" OpenGLESDeviceImageTranslate%)
 
 (JR.registerClass! OpenGLESDeviceImageTranslate% OpenGLESImageTranslate% #f)
 

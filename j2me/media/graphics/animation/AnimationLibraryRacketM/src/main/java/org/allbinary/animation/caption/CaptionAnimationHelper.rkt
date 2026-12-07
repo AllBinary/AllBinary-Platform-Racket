@@ -30,6 +30,7 @@
 (define CaptionAnimationHelper%
   (class CaptionAnimationHelperBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.caption.CaptionAnimationHelper")
     (field [f_timeHelper JR.null])
     (field [f_textAnimation JR.null])
     (field [f_captionAnimation JR.null])
@@ -47,7 +48,7 @@
       (let/ec jreturn
         (when (send (get-field f_timeHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
-            (set-field! f_animation this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0))))))))
+            (set-field! f_animation this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))))
     (define/override (jm_update_2 _message _basicColor)
     (let ()
       (let/ec jreturn
@@ -60,6 +61,7 @@
       (let/ec jreturn
         (send (get-field f_animation this) jm_paintXY_3 _graphics _x _y))))))
 (define (CaptionAnimationHelper.jclassValue) CaptionAnimationHelper%)
+(JR.registerType "CaptionAnimationHelper" CaptionAnimationHelper%)
 
 (JR.registerClass! CaptionAnimationHelper% CaptionAnimationHelperBase% #f)
 
@@ -68,7 +70,7 @@
     (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 620))
     (set-field! f_textAnimation this (TextAnimation.jnew_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (AnimationBehavior.jm_getInstance_0)))
     
-    (set-field! f_animation this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+    (set-field! f_animation this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     (let ()
       (let/ec jreturn
         (set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (get-field f_textAnimation this) _captionDx _captionDy _dx _dy)))))

@@ -25,8 +25,10 @@
 
 (define RightOrientationInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gyro.action.RightOrientationInputToGameKeyEventAction")))
 (define (RightOrientationInputToGameKeyEventAction.jclassValue) RightOrientationInputToGameKeyEventAction%)
+(JR.registerType "RightOrientationInputToGameKeyEventAction" RightOrientationInputToGameKeyEventAction%)
 
 (JR.registerClass! RightOrientationInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -39,7 +41,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RightOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (RightOrientationInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (OrientationMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))

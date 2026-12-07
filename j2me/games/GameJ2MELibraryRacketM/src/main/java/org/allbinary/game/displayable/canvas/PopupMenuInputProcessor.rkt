@@ -28,6 +28,7 @@
 (define PopupMenuInputProcessor%
   (class BasicMenuInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PopupMenuInputProcessor")
     (field [f_rectangleCollisionUtil JR.null])
     (field [f_CLICK_DELAY 0])
     (field [f_clickTimeHelper JR.null])
@@ -48,9 +49,9 @@
     (define/override (jm_processInputList_0)
     (let ([_motionInputsIndex JR.null][_list JR.null][_size JR.null][_key JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this))
-            (jreturn (JR.i32 (- 1))))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PROCESS_INPUT (GameInputStrings.jm_getInstance_0)) _e)
+            (jreturn (JR.i32 (- 1)))))])
             (set! _motionInputsIndex (send this jm_processMotionInputs_0))
             (set! _list (send this jm_getGameKeyEventList_0))
             (set! _size (send _list jm_size_0))
@@ -77,19 +78,19 @@
     (define/public (jm_processMotionInputs_0)
     (let ([_lastIndex JR.null][_motionGestureEvent JR.null])
       (let/ec jreturn
-        (set! _lastIndex (JR.i32 (- (JR.className (get-field f_motionGestureEventList this)) 1)))
+        (set! _lastIndex (JR.i32 (- (send (get-field f_motionGestureEventList this) jm_size_0) 1)))
         (when (>= _lastIndex 0)
             (begin
             (set! _motionGestureEvent (vector-ref (get-field f_objectArray (get-field f_motionGestureEventList this)) _lastIndex))
             (send this jm_processMotionInput_1 _motionGestureEvent)))
-        (JR.className (get-field f_motionGestureEventList this))
+        (send (get-field f_motionGestureEventList this) jm_clear_0)
         (jreturn _lastIndex))))
     (define/public (jm_processMotionInput_1 _motionGestureEvent)
     (let ([_touchMotionGestureFactory JR.null][_motionGestureInput JR.null][_point JR.null][_rectPoint JR.null][_gameCanvas JR.null])
       (let/ec jreturn
         (when (JR.null? _motionGestureEvent)
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "Exception: Bug" this (get-field f_PROCESS_MOTION_INPUT (get-field f_gameInputStrings this)))
             (jreturn (void))))
         (set! _touchMotionGestureFactory (TouchMotionGestureFactory.jm_getInstance_0))
         (set! _motionGestureInput (send _motionGestureEvent jm_getMotionGesture_0))
@@ -104,6 +105,7 @@
                     (set! _gameCanvas (send this jm_getCanvas_0))
                     (send _gameCanvas jm_toggleMenu_0))))))))))))
 (define (PopupMenuInputProcessor.jclassValue) PopupMenuInputProcessor%)
+(JR.registerType "PopupMenuInputProcessor" PopupMenuInputProcessor%)
 
 (JR.registerClass! PopupMenuInputProcessor% BasicMenuInputProcessor% #f)
 

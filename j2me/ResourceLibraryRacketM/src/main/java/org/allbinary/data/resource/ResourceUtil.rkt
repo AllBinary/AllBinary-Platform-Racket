@@ -30,6 +30,7 @@
 (define ResourceUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.resource.ResourceUtil")
     (field [f_logUtil JR.null])
     (define/public (jm_setLoadingPaths_2 _path _ext)
     (let ()
@@ -38,7 +39,7 @@
     (define/public (jm_setClassLoader_1 _classLoader)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Resource Loader: ") jm_append_1 (JR.className _classLoader)) jm_toString_0) this "setClassLoader")
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Resource Loader: ") jm_append_1 (JR.javaClass _classLoader)) jm_toString_0) this "setClassLoader")
         (set! ResourceUtil.jcell_classLoader _classLoader))))
     (define/public (jm_getResourceAsStream_1 _resource)
     (let ([_inputStream JR.null])
@@ -57,16 +58,16 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (set! _index (JR.indexOf _resource (get-field f_COLON _commonSeps)))
         (set! _resourcePath (JR.substring _resource (JR.i32 (+ _index _startIndex))))
-        (set! _inputStream (JR.className (JR.className _resource)))
+        (set! _inputStream (JR.classCall (JR.javaClass _resource) 'jm_getResourceAsStream_1 _resourcePath))
         (when (not (JR.null? _inputStream))
             (begin
             (jreturn _inputStream)))
         (set! _classLoader (ResourceUtil.jstatic_classLoader))
-        (set! _inputStream (send _classLoader jm_getResourceAsStream_1 _resourcePath))
+        (set! _inputStream (JR.classCall _classLoader 'jm_getResourceAsStream_1 _resourcePath))
         (when (not (JR.null? _inputStream))
             (begin
             (jreturn _inputStream)))
-        (set! _inputStream (JR.className (JR.className (Thread.jm_currentThread_0))))
+        (set! _inputStream (JR.classCall (send (Thread.jm_currentThread_0) jm_getContextClassLoader_0) 'jm_getResourceAsStream_1 _resourcePath))
         (when (not (JR.null? _inputStream))
             (begin
             (jreturn _inputStream)))
@@ -75,6 +76,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ResourceUtil.jclassValue) ResourceUtil%)
+(JR.registerType "ResourceUtil" ResourceUtil%)
 
 (define ResourceUtil.jcell_classLoader 'jnone)
 (define (ResourceUtil.jstatic_classLoader)

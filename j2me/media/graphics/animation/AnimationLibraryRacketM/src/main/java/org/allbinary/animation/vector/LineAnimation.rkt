@@ -28,6 +28,7 @@
 (define LineAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.LineAnimation")
     (field [f_newLine JR.null])
     (field [f_tempLine JR.null])
     (field [f_line JR.null])
@@ -55,7 +56,7 @@
     (let ([_currentLine JR.null])
       (let/ec jreturn
         (set! _currentLine (get-field f_line this))
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (send _graphics jm_drawLine_4 (vector-ref (vector-ref _currentLine 0) 0) (vector-ref (vector-ref _currentLine 0) 1) (vector-ref (vector-ref _currentLine 1) 0) (vector-ref (vector-ref _currentLine 1) 1)))))
     (define/override (jm_nextFrame_0)
     (let ()
@@ -69,6 +70,7 @@
       (let/ec jreturn
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (LineAnimation.jclassValue) LineAnimation%)
+(JR.registerType "LineAnimation" LineAnimation%)
 
 (JR.registerClass! LineAnimation% Animation% #f)
 

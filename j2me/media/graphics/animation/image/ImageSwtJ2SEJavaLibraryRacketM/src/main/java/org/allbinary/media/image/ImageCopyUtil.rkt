@@ -37,6 +37,7 @@
 (define ImageCopyUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCopyUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_gameFeatureFactory JR.null])
@@ -76,10 +77,10 @@
         (if (send _originalImage2 jm_isMutable_0)
             (begin
             (set! _originalMutableImage _originalImage2)
-            (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (JR.className (get-field f_image _originalMutableImage))))))
+            (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (send (get-field f_image _originalMutableImage) jm_getImageData_0)))))
             (begin
             (set! _originalImmutableImage _originalImage2)
-            (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (JR.className (get-field f_image _originalImmutableImage)))))))
+            (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 (send (get-field f_image _originalImmutableImage) jm_getImageData_0))))))
         (set! _image (SwtOpenGLESImageBridge.jm_addImage_2 (get-field f_openGLUtil this) _image))
         (jreturn _image))))
     (define/public (jm_createImageWH_4 _originalImage _width _height _mutable)
@@ -105,7 +106,7 @@
             (set! _originalMutableImage _originalImage2)
             (if (not (JR.null? (send _originalMutableImage jm_getImage_0)))
                 (begin
-                (set! _imageData2 (JR.className (get-field f_image _originalMutableImage)))
+                (set! _imageData2 (send (get-field f_image _originalMutableImage) jm_getImageData_0))
                 (set! _imageData (send _imageData2 jm_scaledTo_2 _width _height))
                 (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 _imageData))))
                 (begin
@@ -114,7 +115,7 @@
             (set! _originalImmutableImage _originalImage2)
             (if (not (JR.null? (send _originalImmutableImage jm_getImage_0)))
                 (begin
-                (set! _imageData2 (JR.className (get-field f_image _originalImmutableImage)))
+                (set! _imageData2 (send (get-field f_image _originalImmutableImage) jm_getImageData_0))
                 (if (and (> _width 0) (> _height 0))
                     (begin
                     (set! _imageData (send _imageData2 jm_scaledTo_2 _width _height))
@@ -142,8 +143,8 @@
                 (begin
                 (set! _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _originalImage))
                 (set! _openGLESImageProperties (get-field f_openGLESImageProperties _openGLESImage))
-                (set! _openGLWidth (JR.className (get-field f_openGLBitmap _openGLESImage)))
-                (set! _openGLHeight (JR.className (get-field f_openGLBitmap _openGLESImage)))
+                (set! _openGLWidth (send (get-field f_openGLBitmap _openGLESImage) jm_getWidth_0))
+                (set! _openGLHeight (send (get-field f_openGLBitmap _openGLESImage) jm_getHeight_0))
                 (set-field! f_scaleX2 _openGLESImageProperties (/ (JR.toDouble _width) (JR.toDouble _openGLWidth)))
                 (set-field! f_scaleX _openGLESImageProperties (get-field f_scaleX2 _openGLESImageProperties))
                 (set-field! f_scaleY2 _openGLESImageProperties (/ (JR.toDouble _height) (JR.toDouble _openGLHeight)))
@@ -163,7 +164,7 @@
                 (set-field! f_scaleX _openGLESImageProperties (get-field f_scaleX2 _openGLESImageProperties))
                 (set-field! f_scaleY2 _openGLESImageProperties (/ (JR.toDouble _height) (JR.toDouble (send _openGLESImage jm_getHeight_0))))
                 (set-field! f_scaleY _openGLESImageProperties (get-field f_scaleY2 _openGLESImageProperties))
-                (if (JR.className (send _image jm_getName_0))
+                (if (send (send _image jm_getName_0) jm_startsWith_1 (get-field f_INFORMATION this))
                     (begin
                     (set-field! f_openGLESImageTranslate _openGLESImage (OpenGLESDeviceImageTranslate.jnew_0))
                     (set! _openGLESDeviceImageTranslate (get-field f_openGLESImageTranslate _openGLESImage))
@@ -174,12 +175,12 @@
                     (begin
                     (set-field! f_scaleX _openGLESImageProperties (* (get-field f_scaleX _openGLESImageProperties) 0.75))
                     (set-field! f_scaleY _openGLESImageProperties (* (get-field f_scaleY _openGLESImageProperties) 0.75))
-                    (when (JR.className (send _image jm_getName_0))
+                    (when (send (send _image jm_getName_0) jm_startsWith_1 (get-field f_LEADERBOARD this))
                         (begin
                         (set-field! f_openGLESImageTranslate _openGLESImage (OpenGLESDeviceImageTranslate.jnew_0))
                         (set! _openGLESDeviceImageTranslate (get-field f_openGLESImageTranslate _openGLESImage))
                         (set-field! f_translateX _openGLESDeviceImageTranslate (/ (JR.toDouble (JR.idiv (JR.i32 (- (send _displayInfoSingleton jm_getLastWidth_0))) 40)) (get-field f_scaleX _openGLESImageProperties)))))
-                    (if (JR.className (send _image jm_getName_0))
+                    (if (send (send _image jm_getName_0) jm_startsWith_1 (get-field f_LEADERBOARD this))
                         (begin
                         (void))
                         (begin
@@ -192,7 +193,7 @@
                 (set! _originalMutableImage _originalImage2)
                 (if (not (JR.null? (send _originalMutableImage jm_getImage_0)))
                     (begin
-                    (set! _imageData2 (JR.className (get-field f_image _originalMutableImage)))
+                    (set! _imageData2 (send (get-field f_image _originalMutableImage) jm_getImageData_0))
                     (set! _imageData (send _imageData2 jm_scaledTo_2 _width _height))
                     (set! _image (SwtMutableImage.jnew_1 (SwtDeviceComponent.jm_createImage_1 _imageData))))
                     (begin
@@ -201,7 +202,7 @@
                 (set! _originalImmutableImage _originalImage2)
                 (if (not (JR.null? (send _originalImmutableImage jm_getImage_0)))
                     (begin
-                    (set! _imageData2 (JR.className (get-field f_image _originalImmutableImage)))
+                    (set! _imageData2 (send (get-field f_image _originalImmutableImage) jm_getImageData_0))
                     (set! _imageData (send _imageData2 jm_scaledTo_2 _width _height))
                     (set! _image (SwtImmutableImage.jnew_2 (send _originalImage jm_getName_0) (SwtDeviceComponent.jm_createImage_1 _imageData))))
                     (begin
@@ -253,7 +254,7 @@
                     (vector-set! _newPixelArray (JR.i32 (+ _index (JR.i32 (* _index2 _width)))) (vector-ref _originalPixelArray (JR.i32 (+ (JR.i32 (- _index _halfWidthDelta)) (JR.i32 (* (JR.i32 (- _index2 _halfHeightDelta)) _width)))))))
                         (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-            (JR.className (send (send _mutableImage2 jm_getImage_0) jm_getImageData_0))
+            (send (send (send _mutableImage2 jm_getImage_0) jm_getImageData_0) jm_setPixels_5 0 0 (send _image jm_getWidth_0) _newPixelArray 0)
             (jreturn _image))
             (begin
             (set! _originalImmutableImage _image)
@@ -281,9 +282,10 @@
                     (vector-set! _newPixelArray (JR.i32 (+ _index (JR.i32 (* _index2 _width)))) (vector-ref _originalPixelArray (JR.i32 (+ (JR.i32 (- _index _halfWidthDelta)) (JR.i32 (* (JR.i32 (- _index2 _halfHeightDelta)) _width)))))))
                         (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-            (JR.className (send (send _originalImmutableImage jm_getImage_0) jm_getImageData_0))
+            (send (send (send _originalImmutableImage jm_getImage_0) jm_getImageData_0) jm_setPixels_5 0 0 (send _image jm_getWidth_0) _newPixelArray 0)
             (jreturn _image))))))))
 (define (ImageCopyUtil.jclassValue) ImageCopyUtil%)
+(JR.registerType "ImageCopyUtil" ImageCopyUtil%)
 
 (define ImageCopyUtil.jcell_instance 'jnone)
 (define (ImageCopyUtil.jstatic_instance)

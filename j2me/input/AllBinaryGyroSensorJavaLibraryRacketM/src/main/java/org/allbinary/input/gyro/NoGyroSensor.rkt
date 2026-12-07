@@ -26,6 +26,7 @@
 (define NoGyroSensor%
   (class AllBinaryOrientationSensor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.NoGyroSensor")
     (define/override (jm_getOrientation_0)
     (let ()
       (let/ec jreturn
@@ -34,6 +35,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NoGyroSensor.jclassValue) NoGyroSensor%)
+(JR.registerType "NoGyroSensor" NoGyroSensor%)
 
 (JR.registerClass! NoGyroSensor% AllBinaryOrientationSensor% #f)
 
@@ -41,7 +43,7 @@
   (AllBinaryOrientationSensor.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
 (define (NoGyroSensor.jnew_0)
   (JR.clinitChain AllBinaryOrientationSensor%)
   (define this (new NoGyroSensor% [jclass "NoGyroSensor"]))

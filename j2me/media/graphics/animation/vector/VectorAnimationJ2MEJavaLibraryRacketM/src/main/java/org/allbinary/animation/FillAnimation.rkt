@@ -11,6 +11,7 @@
 (define FillAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.FillAnimation")
     (field [f_pixelBuffer JR.null])
     (field [f_width 0])
     (field [f_height 0])
@@ -18,7 +19,7 @@
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getBasicColorP_0)) (not (= (JR.className (send this jm_getBasicColorP_0)) (send _basicColor jm_intValue_0))))
+        (when (or (JR.null? (send this jm_getBasicColorP_0)) (not (= (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_setBasicColorP_1 _basicColor)
@@ -29,7 +30,7 @@
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getChangeBasicColor_0)) (not (= (JR.className (send this jm_getChangeBasicColor_0)) (send _basicColor jm_intValue_0))))
+        (when (or (JR.null? (send this jm_getChangeBasicColor_0)) (not (= (JR.valueCall (send this jm_getChangeBasicColor_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_changeBasicColor_1 _basicColor)
@@ -61,6 +62,7 @@
       (let/ec jreturn
         (send _g jm_drawRGB_8 (get-field f_pixelBuffer this) 0 (get-field f_width this) 0 0 (get-field f_width this) (get-field f_height this) #t))))))
 (define (FillAnimation.jclassValue) FillAnimation%)
+(JR.registerType "FillAnimation" FillAnimation%)
 
 (JR.registerClass! FillAnimation% IndexedAnimation% #f)
 

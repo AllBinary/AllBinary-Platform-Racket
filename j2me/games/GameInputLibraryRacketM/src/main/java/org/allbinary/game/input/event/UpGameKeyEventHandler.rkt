@@ -24,6 +24,7 @@
 (define UpGameKeyEventHandler%
   (class UpGameKeyEventHandlerBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.UpGameKeyEventHandler")
     (field [f_playerInputIdFactory JR.null])
     (define/public (jm_getInstanceForDevice_1 _deviceId)
     (let ([_playerInputId JR.null])
@@ -42,7 +43,7 @@
             (set! _index (JR.i32 (- (JR.length (UpGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index)))
+            (send (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeAllListeners_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_removeListenerSingleThreaded_1 _eventListenerInterface)
     (let ([_index JR.null])
@@ -52,7 +53,7 @@
             (set! _index (JR.i32 (- (JR.length (UpGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index)))
+            (send (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListenerSingleThreaded_1 _eventListenerInterface))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ([_index JR.null])
@@ -62,9 +63,10 @@
             (set! _index (JR.i32 (- (JR.length (UpGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index)))
+            (send (vector-ref (UpGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListener_1 _eventListenerInterface))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (UpGameKeyEventHandler.jclassValue) UpGameKeyEventHandler%)
+(JR.registerType "UpGameKeyEventHandler" UpGameKeyEventHandler%)
 
 (JR.registerClass! UpGameKeyEventHandler% UpGameKeyEventHandlerBase% #f)
 

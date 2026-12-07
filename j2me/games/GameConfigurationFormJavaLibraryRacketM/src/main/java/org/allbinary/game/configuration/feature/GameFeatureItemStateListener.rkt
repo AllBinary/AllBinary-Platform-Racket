@@ -32,14 +32,15 @@
 (define GameFeatureItemStateListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeatureItemStateListener")
     (field [f_logUtil JR.null])
     (field [f_gameOptionsForm JR.null])
     (define/public (jm_itemStateChanged_1 _item)
     (let ([_itemLabel JR.null][_gameFeatureUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "itemStateChanged" _e))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "itemStateChanged" _e)))])
             (set! _itemLabel (send _item jm_getLabel_0))
             (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_ITEM_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 _itemLabel) jm_toString_0) this "itemStateChanged")
             (if (is-a? _item (GameConfigurationGauge.jclassValue))
@@ -54,6 +55,7 @@
                     (begin
                     (send _gameFeatureUtil jm_updateMultiple_1 _item))))))))))))
 (define (GameFeatureItemStateListener.jclassValue) GameFeatureItemStateListener%)
+(JR.registerType "GameFeatureItemStateListener" GameFeatureItemStateListener%)
 
 (define GameFeatureItemStateListener.jcell_toggleList 'jnone)
 (define (GameFeatureItemStateListener.jstatic_toggleList)
@@ -84,9 +86,9 @@
 (define (GameFeatureItemStateListener.jm_add_1 _gameFeature)
     (let ()
       (let/ec jreturn
-        (when (not (JR.className (GameFeatureItemStateListener.jstatic_toggleList)))
+        (when (not (send (GameFeatureItemStateListener.jstatic_toggleList) jm_contains_1 _gameFeature))
             (begin
-            (JR.className (GameFeatureItemStateListener.jstatic_toggleList)))))))
+            (send (GameFeatureItemStateListener.jstatic_toggleList) jm_add_1 _gameFeature))))))
 
 
 

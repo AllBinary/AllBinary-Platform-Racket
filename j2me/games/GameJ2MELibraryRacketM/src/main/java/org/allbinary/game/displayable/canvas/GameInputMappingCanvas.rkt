@@ -36,6 +36,7 @@
 (define GameInputMappingCanvas%
   (class GameCommandCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameInputMappingCanvas")
     (field [f_paintable JR.null])
     (field [f_helpPaintable JR.null])
     (field [f_colorFillPaintable JR.null])
@@ -81,10 +82,10 @@
     (define/public (jm_addGameKey_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_input JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
-            (set! _gameKey (JR.className (get-field f_inputToGameKeyMapping this)))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Raw Device Key Code: ") jm_append_1 (Integer.jm_toHexString_1 _keyCode)) jm_toString_0) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)))
+            (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (set! _input (send (get-field f_inputFactory this) jm_getInstanceById_1 _keyCode))
             (send this jm_processInputMapping_2 _gameKey _input)))))
     (define/public (jm_processInputMapping_2 _gameKey _input)
@@ -95,7 +96,7 @@
         (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
         (send _stringBuffer jm_append_1 " Input: ")
         (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_PROCESS (get-field f_commonStrings this)))
         (if (not (eq? (get-field f_selectedGameKey this) (get-field f_NONE this)))
             (begin
             (send this jm_gameActionCrud_2 _gameKey _input))
@@ -104,11 +105,11 @@
     (define/public (jm_setSelectedAction_1 _gameKey)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Selected GameKey: ") jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this "setSelectedAction")
         (set-field! f_selectedGameKey this _gameKey)
         (set-field! f_selectedInput this (get-field f_NONE this))
         (send (get-field f_helpPaintable this) jm_update_2 (get-field f_selectedGameKey this) (get-field f_selectedInput this))
-        (JR.className (get-field f_repaintBehavior this)))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))
     (define/public (jm_gameActionCrud_2 _gameKey _input)
     (let ([_stringBuffer JR.null][_list JR.null][_isInputAlreadyMappedToSelectedAction JR.null])
       (let/ec jreturn
@@ -117,17 +118,17 @@
         (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
         (send _stringBuffer jm_append_1 " Input: ")
         (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this "gameActionCrud")
         (if (eq? (get-field f_selectedInput this) (get-field f_NONE this))
             (begin
-            (set! _list (JR.className (send (get-field f_inputMapping this) jm_getInputMapping_0)))
+            (set! _list (send (send (get-field f_inputMapping this) jm_getInputMapping_0) jm_getMappedInput_1 (get-field f_selectedGameKey this)))
             (set! _isInputAlreadyMappedToSelectedAction (send _list jm_contains_1 _input))
             (if _isInputAlreadyMappedToSelectedAction
                 (begin
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Already Mapped Input: ") jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this "gameActionCrud")
                 (set-field! f_selectedInput this _input)
                 (send (get-field f_helpPaintable this) jm_update_2 (get-field f_selectedGameKey this) (get-field f_selectedInput this))
-                (JR.className (get-field f_repaintBehavior this)))
+                (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))
                 (begin
                 (send this jm_addNewMapping_2 _gameKey _input))))
             (if (send (get-field f_inputMapping this) jm_isDelete_1 _input)
@@ -139,8 +140,8 @@
     (let ([_METHOD_NAME JR.null][_isInputAlreadyMapped JR.null][_stringBuffer JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "addNewMapping")
-        (JR.className (get-field f_logUtil this))
-        (set! _isInputAlreadyMapped (JR.className (send (get-field f_inputMapping this) jm_getInputMapping_0)))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this _METHOD_NAME)
+        (set! _isInputAlreadyMapped (send (send (get-field f_inputMapping this) jm_getInputMapping_0) jm_isMapped_1 _input))
         (if (and (not _isInputAlreadyMapped) (not (send (get-field f_inputMapping this) jm_isSystemInput_1 _input)))
             (begin
             (set! _stringBuffer (StringMaker.jnew_0))
@@ -148,18 +149,18 @@
             (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
             (send _stringBuffer jm_append_1 " Input: ")
             (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
-            (JR.className (get-field f_logUtil this))
-            (JR.className (send (get-field f_inputMapping this) jm_getInputMapping_0))
+            (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this _METHOD_NAME)
+            (send (send (get-field f_inputMapping this) jm_getInputMapping_0) jm_add_2 (get-field f_selectedGameKey this) _input)
             (set-field! f_selectedInput this _input)
             (send this jm_update_0))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "Unable to add Mapping since one already exists or is MENU, HOME, or BACK key and setting selected action to what it is already mapped to" this _METHOD_NAME)
             (send this jm_setSelectedAction_1 _gameKey))))))
     (define/public (jm_deleteCurrentMapping_0)
     (let ([_METHOD_NAME JR.null][_list JR.null][_stringBuffer JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "deleteCurrentMapping")
-        (set! _list (JR.className (send (get-field f_inputMapping this) jm_getInputMapping_0)))
+        (set! _list (send (send (get-field f_inputMapping this) jm_getInputMapping_0) jm_getMappedInput_1 (get-field f_selectedGameKey this)))
         (if (> (send _list jm_size_0) 1)
             (begin
             (set! _stringBuffer (StringMaker.jnew_0))
@@ -168,24 +169,24 @@
             (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
             (send _stringBuffer jm_append_1 " Input: ")
             (send _stringBuffer jm_append_1 (JR.toString (get-field f_stringUtil this)))
-            (JR.className (get-field f_logUtil this))
-            (JR.className (send (get-field f_inputMapping this) jm_getInputMapping_0))
+            (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this _METHOD_NAME)
+            (send (send (get-field f_inputMapping this) jm_getInputMapping_0) jm_remove_2 (get-field f_selectedGameKey this) (get-field f_selectedInput this))
             (set-field! f_selectedInput this (get-field f_NONE this))
             (send this jm_update_0))
             (begin
-            (JR.className (get-field f_logUtil this)))))))
+            (send (get-field f_logUtil this) jm_putF_3 "Can't Remove Last Key Mapping" this _METHOD_NAME))))))
     (define/public (jm_setDefault_0)
     (let ()
       (let/ec jreturn
         (send (get-field f_inputMapping this) jm_setDefault_1 (get-field f_abeClientInformation this))
         (send (get-field f_helpPaintable this) jm_update_2 (get-field f_NONE this) (get-field f_NONE this))
-        (JR.className (get-field f_repaintBehavior this)))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))
     (define/override (jm_update_0)
     (let ()
       (let/ec jreturn
         (send (get-field f_inputMapping this) jm_update_1 (get-field f_abeClientInformation this))
         (send (get-field f_helpPaintable this) jm_update_2 (get-field f_selectedGameKey this) (get-field f_selectedInput this))
-        (JR.className (get-field f_repaintBehavior this)))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
@@ -194,6 +195,7 @@
         (send (get-field f_paintable this) jm_paint_1 _graphics)
         (super jm_paint_1 _graphics))))))
 (define (GameInputMappingCanvas.jclassValue) GameInputMappingCanvas%)
+(JR.registerType "GameInputMappingCanvas" GameInputMappingCanvas%)
 
 (JR.registerClass! GameInputMappingCanvas% GameCommandCanvas% #f)
 
@@ -235,7 +237,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (when (JR.null? _helpPaintable)
             (begin
             (raise (JR.newException "Exception" "Help Paintable Exception"))))

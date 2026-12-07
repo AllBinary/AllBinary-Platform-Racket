@@ -35,6 +35,7 @@
 (define StartIntermissionPaintable%
   (class InitUpdatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.StartIntermissionPaintable")
     (field [f_fontDebugFactory JR.null])
     (field [f_basicSetColorUtil JR.null])
     (field [f_gameCanvas JR.null])
@@ -73,7 +74,7 @@
                 (let/ec jcontinue
             (when (get-field f_hasChanged this)
                 (begin
-                (vector-set! (get-field f_lastWidth this) _index (arithmetic-shift (JR.className (send _graphics jm_getFont_0)) (- (bitwise-and 1 31))))))
+                (vector-set! (get-field f_lastWidth this) _index (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 (vector-ref (get-field f_stringArray this) _index)) (- (bitwise-and 1 31))))))
             (set! _beginWidth (vector-ref (get-field f_lastWidth this) _index))
             (send _graphics jm_drawString_4 (vector-ref (get-field f_stringArray this) _index) (JR.i32 (- (send _displayInfo jm_getLastHalfWidth_0) _beginWidth)) (JR.i32 (- (send _displayInfo jm_getLastHalfHeight_0) (vector-ref (get-field f_lineYOffsetArray this) _index))) (get-field f_anchor this)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
@@ -82,7 +83,7 @@
     (define/override (jm_update_0)
     (let ([_level JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _level (JR.className (JR.className (send (get-field f_gameCanvas this) jm_getLayerManager_0))))
+        (set! _level (send (send (send (get-field f_gameCanvas this) jm_getLayerManager_0) jm_getGameInfo_0) jm_getCurrentLevel_0))
         (vector-set! (get-field f_stringArray this) 0 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_BEGIN_LEVEL this)) jm_appendint_1 _level) jm_toString_0))
         (begin
             (set! _index (JR.i32 (- (JR.length (get-field f_stringArray this)) 1)))
@@ -99,6 +100,7 @@
       (let/ec jreturn
         (jreturn (get-field f_basicColor this)))))))
 (define (StartIntermissionPaintable.jclassValue) StartIntermissionPaintable%)
+(JR.registerType "StartIntermissionPaintable" StartIntermissionPaintable%)
 
 (JR.registerClass! StartIntermissionPaintable% InitUpdatePaintable% #f)
 
@@ -127,7 +129,7 @@
         (set-field! f_stringArray this _stringArray)
         (set-field! f_lastWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_stringArray this))))
         (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_color this (send _basicColor jm_intValue_0))
+        (set-field! f_color this (JR.valueCall _basicColor 'jm_intValue_0))
         (set-field! f_fontSize this (send _font jm_getSize_0))
         (set-field! f_font this _font))))
 (define (StartIntermissionPaintable.jnew_4 _gameCanvas _stringArray _basicColor _font)

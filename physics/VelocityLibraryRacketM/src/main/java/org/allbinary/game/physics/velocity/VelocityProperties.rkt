@@ -25,6 +25,7 @@
 (define VelocityProperties%
   (class BasicVelocityProperties%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.VelocityProperties")
     (field [f_maxForwardVelocity 0])
     (field [f_maxReverseVelocity 0])
     (define/public (jm_getMaxForwardVelocity_0)
@@ -88,15 +89,15 @@
     (define/public (jm_limitMaxPositiveYVelocity_1 _maxVelocity)
     (let ()
       (let/ec jreturn
-        (when (> (JR.className (get-field f_velocityYBasicDecimal this)) _maxVelocity)
+        (when (> (send (get-field f_velocityYBasicDecimal this) jm_getUnscaled_0) _maxVelocity)
             (begin
-            (JR.className (get-field f_velocityYBasicDecimal this)))))))
+            (send (get-field f_velocityYBasicDecimal this) jm_setint_1 _maxVelocity))))))
     (define/public (jm_limitMaxNegativeYVelocity_1 _maxVelocity)
     (let ()
       (let/ec jreturn
-        (when (< (JR.className (get-field f_velocityYBasicDecimal this)) (JR.i32 (- _maxVelocity)))
+        (when (< (send (get-field f_velocityYBasicDecimal this) jm_getUnscaled_0) (JR.i32 (- _maxVelocity)))
             (begin
-            (JR.className (get-field f_velocityYBasicDecimal this)))))))
+            (send (get-field f_velocityYBasicDecimal this) jm_setint_1 (JR.i32 (- _maxVelocity))))))))
     (define/public (jm_limitMaxYVelocity_1 _maxVelocity)
     (let ()
       (let/ec jreturn
@@ -105,25 +106,25 @@
     (define/public (jm_limitMaxXVelocity_1 _maxVelocity)
     (let ()
       (let/ec jreturn
-        (when (> (JR.className (get-field f_velocityXBasicDecimal this)) _maxVelocity)
+        (when (> (send (get-field f_velocityXBasicDecimal this) jm_getUnscaled_0) _maxVelocity)
             (begin
-            (JR.className (get-field f_velocityXBasicDecimal this))))
-        (when (< (JR.className (get-field f_velocityXBasicDecimal this)) (JR.i32 (- _maxVelocity)))
+            (send (get-field f_velocityXBasicDecimal this) jm_setint_1 _maxVelocity)))
+        (when (< (send (get-field f_velocityXBasicDecimal this) jm_getUnscaled_0) (JR.i32 (- _maxVelocity)))
             (begin
-            (JR.className (get-field f_velocityXBasicDecimal this)))))))
+            (send (get-field f_velocityXBasicDecimal this) jm_setint_1 (JR.i32 (- _maxVelocity))))))))
     (define/public (jm_isOverXYMaxVelocity_1 _maxVelocity)
     (let ()
       (let/ec jreturn
-        (when (> (JR.className (get-field f_velocityXBasicDecimal this)) _maxVelocity)
+        (when (> (send (get-field f_velocityXBasicDecimal this) jm_getUnscaled_0) _maxVelocity)
             (begin
             (jreturn #t)))
-        (when (< (JR.className (get-field f_velocityXBasicDecimal this)) (JR.i32 (- _maxVelocity)))
+        (when (< (send (get-field f_velocityXBasicDecimal this) jm_getUnscaled_0) (JR.i32 (- _maxVelocity)))
             (begin
             (jreturn #t)))
-        (when (> (JR.className (get-field f_velocityYBasicDecimal this)) _maxVelocity)
+        (when (> (send (get-field f_velocityYBasicDecimal this) jm_getUnscaled_0) _maxVelocity)
             (begin
             (jreturn #t)))
-        (when (< (JR.className (get-field f_velocityYBasicDecimal this)) (JR.i32 (- _maxVelocity)))
+        (when (< (send (get-field f_velocityYBasicDecimal this) jm_getUnscaled_0) (JR.i32 (- _maxVelocity)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
@@ -138,6 +139,7 @@
         (super jm_addVelocityi_3 _magnitude _angle _otherAngle)
         (send this jm_limitXYToForwardAndReverseMaxVelocity_0))))))
 (define (VelocityProperties.jclassValue) VelocityProperties%)
+(JR.registerType "VelocityProperties" VelocityProperties%)
 
 (JR.registerClass! VelocityProperties% BasicVelocityProperties% #f)
 

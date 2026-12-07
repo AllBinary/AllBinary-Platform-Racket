@@ -25,11 +25,12 @@
 (define CollidableInterfaceLayerProcessor%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.layer.CollidableInterfaceLayerProcessor")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ([_collidableInterfaceCompositeInterface JR.null])
       (let/ec jreturn
         (set! _collidableInterfaceCompositeInterface _layerInterface)
-        (when (JR.className (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0))
+        (when (send (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_isCollidable_1 _collidableInterfaceCompositeInterface)
             (begin
             (send (AllBinaryCollisionManager.jm_getInstance_0) jm_process_3 (send this jm_getLayerManager_0) _collidableInterfaceCompositeInterface _index))))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
@@ -41,6 +42,7 @@
             (begin
             (jreturn #f))))))))
 (define (CollidableInterfaceLayerProcessor.jclassValue) CollidableInterfaceLayerProcessor%)
+(JR.registerType "CollidableInterfaceLayerProcessor" CollidableInterfaceLayerProcessor%)
 
 (JR.registerClass! CollidableInterfaceLayerProcessor% LayerProcessor% #f)
 

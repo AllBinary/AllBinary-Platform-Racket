@@ -30,6 +30,7 @@
 (define NullGameCanvas%
   (class AllBinaryGameCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.NullGameCanvas")
     (field [f_runningNull #f])
     (define/override (jm_isGameOver_0)
     (let ()
@@ -65,15 +66,16 @@
     (define/override (jm_run_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
-            (JR.className (get-field f_logUtil this))))))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))
     (define/override (jm_getType_0)
     (let ()
       (let/ec jreturn
         (jreturn (NullGameCanvas.jstatic_TYPE)))))))
 (define (NullGameCanvas.jclassValue) NullGameCanvas%)
+(JR.registerType "NullGameCanvas" NullGameCanvas%)
 
 (JR.registerClass! NullGameCanvas% AllBinaryGameCanvas% #f)
 
@@ -118,9 +120,9 @@
   (JR.clinitChain AllBinaryGameCanvas%)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (send (LogUtil.jm_getInstance_0) jm_put_4 (get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) "NullGameCanvas" (get-field f_GET_INSTANCE (CommonStrings.jm_getInstance_0)) _e)
-            (raise (JR.newException "RuntimeException")))])
+            (raise (JR.newException "RuntimeException"))))])
             (jreturn (NullGameCanvas.jnew_1 (AllBinaryGameLayerManager.jm_getNullInstance_0)))))))
 
 (define (NullGameCanvas.jm_getInstance_0)

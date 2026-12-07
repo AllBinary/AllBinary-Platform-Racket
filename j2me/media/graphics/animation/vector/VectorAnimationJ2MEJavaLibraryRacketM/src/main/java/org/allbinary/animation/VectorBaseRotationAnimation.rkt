@@ -28,6 +28,7 @@
 (define VectorBaseRotationAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorBaseRotationAnimation")
     (field [f_currentPoints JR.null])
     (define/override (jm_getAnimationSize_0)
     (let ()
@@ -36,19 +37,19 @@
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (get-field f_circularIndexUtil this))))))
+        (jreturn (send (get-field f_circularIndexUtil this) jm_getIndex_0)))))
     (define/override (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_circularIndexUtil this)))))
+        (send (get-field f_circularIndexUtil this) jm_setIndex_1 _index))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_circularIndexUtil this)))))
+        (send (get-field f_circularIndexUtil this) jm_next_0))))
     (define/override (jm_previousFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_circularIndexUtil this)))))
+        (send (get-field f_circularIndexUtil this) jm_previous_0))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
@@ -63,14 +64,14 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_nextPointX JR.null][_nextPointY JR.null][_nextPoint JR.null][_point JR.null][_currentPointsFrame JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (get-field f_basicColor this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "paintVectors" _e)))])
             (set! _nextPointX 0)
             (set! _nextPointY 0)
             (set! _nextPoint JR.null)
             (set! _point JR.null)
-            (set! _currentPointsFrame (vector-ref (get-field f_currentPoints this) (JR.className (get-field f_circularIndexUtil this))))
+            (set! _currentPointsFrame (vector-ref (get-field f_currentPoints this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)))
             (set! _size (JR.length _currentPointsFrame))
             (set! _index (JR.i32 (- _size 2)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
@@ -102,11 +103,12 @@
       (let/ec jreturn
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (VectorBaseRotationAnimation.jclassValue) VectorBaseRotationAnimation%)
+(JR.registerType "VectorBaseRotationAnimation" VectorBaseRotationAnimation%)
 
 (JR.registerClass! VectorBaseRotationAnimation% RotationAnimation% #f)
 
 (define (VectorBaseRotationAnimation.jinit_4 this _angleInfo _currentPoints _basicColor _animationBehavior)
-  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
     (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn

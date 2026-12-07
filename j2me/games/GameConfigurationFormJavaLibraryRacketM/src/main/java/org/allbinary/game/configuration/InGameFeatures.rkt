@@ -30,16 +30,17 @@
 (define InGameFeatures%
   (class Init%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.InGameFeatures")
     (define/override (jm_init_0)
     (let ([_LABEL JR.null][_orientationData JR.null][_exclusiveOrientationSensorVector JR.null][_inGameFeatureChoiceGroups JR.null][_inGameExclusiveOrientationSensorVectorCanBeNull JR.null][_inGameExclusiveOrientationSensorVector JR.null][_features JR.null][_exclusiveScreenButtonsVector JR.null][_touchFeatureFactory JR.null])
       (let/ec jreturn
         (set! _LABEL "Screen Buttons")
         (set! _orientationData (OrientationData.jm_getInstance_0))
-        (set! _exclusiveOrientationSensorVector (JR.className (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0))))
+        (set! _exclusiveOrientationSensorVector (send (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0) jm_get_1 (get-field f_ORIENTATION_SENSOR_INPUT _orientationData)))
         (set! _inGameFeatureChoiceGroups (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0))
         (when (not (JR.null? _exclusiveOrientationSensorVector))
             (begin
-            (set! _inGameExclusiveOrientationSensorVectorCanBeNull (JR.className (send _inGameFeatureChoiceGroups jm_get_0)))
+            (set! _inGameExclusiveOrientationSensorVectorCanBeNull (send (send _inGameFeatureChoiceGroups jm_get_0) jm_get_1 (get-field f_ORIENTATION_SENSOR_INPUT _orientationData)))
             (if (JR.null? _inGameExclusiveOrientationSensorVectorCanBeNull)
                 (begin
                 (send this jm_addToInGameMenu_0))
@@ -64,7 +65,7 @@
         (set! _inGameExclusiveOrientationSensorVector (BasicArrayListD.jnew_0))
         (send _inGameExclusiveOrientationSensorVector jm_add_1 (get-field f_ORIENTATION_SENSORS (SensorFeatureFactory.jm_getInstance_0)))
         (send _inGameExclusiveOrientationSensorVector jm_add_1 (get-field f_NO_ORIENTATION (SensorFeatureFactory.jm_getInstance_0)))
-        (JR.className (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0)))))
+        (send (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_add_2 (get-field f_ORIENTATION_SENSOR_INPUT _orientationData) _inGameExclusiveOrientationSensorVector))))
     (define/public (jm_isAny_0)
     (let ([_features JR.null][_touchFeatureFactory JR.null][_exclusiveOrientationSensorVector JR.null])
       (let/ec jreturn
@@ -73,12 +74,13 @@
         (when (or (or (send _features jm_isFeature_1 (get-field f_SHOW_SCREEN_BUTTONS _touchFeatureFactory)) (send _features jm_isFeature_1 (get-field f_AUTO_HIDE_SHOW_SCREEN_BUTTONS _touchFeatureFactory))) (send _features jm_isFeature_1 (get-field f_HIDE_SCREEN_BUTTONS _touchFeatureFactory)))
             (begin
             (jreturn #t)))
-        (set! _exclusiveOrientationSensorVector (JR.className (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0))))
+        (set! _exclusiveOrientationSensorVector (send (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0) jm_get_1 (get-field f_ORIENTATION_SENSOR_INPUT (OrientationData.jm_getInstance_0))))
         (when (not (JR.null? _exclusiveOrientationSensorVector))
             (begin
             (jreturn #t)))
         (jreturn #f))))))
 (define (InGameFeatures.jclassValue) InGameFeatures%)
+(JR.registerType "InGameFeatures" InGameFeatures%)
 
 (JR.registerClass! InGameFeatures% Init% #f)
 

@@ -31,6 +31,7 @@
 (define HelpPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.help.HelpPaintable")
     (field [f_displayInfo JR.null])
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
@@ -66,7 +67,7 @@
       (let/ec jreturn
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
-        (send _graphics jm_setColor_1 (send (get-field f_basicColor this) jm_intValue_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0))
         (send _graphics jm_drawString_4 (get-field f_title this) (JR.i32 (- _halfWidth (get-field f_titleBeginWidth this))) (get-field f_charHeight this) (get-field f_anchor this))
         (set! _size (JR.length (get-field f_inputInfo this)))
         (begin
@@ -76,6 +77,7 @@
             (send _graphics jm_drawString_4 (vector-ref (get-field f_inputInfo this) _index) (JR.i32 (- _halfWidth (vector-ref (get-field f_beginWidthArray this) _index))) (JR.i32 (* (JR.i32 (+ _index 3)) (get-field f_charHeight this))) (get-field f_anchor this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (HelpPaintable.jclassValue) HelpPaintable%)
+(JR.registerType "HelpPaintable" HelpPaintable%)
 
 (JR.registerClass! HelpPaintable% Paintable% #f)
 

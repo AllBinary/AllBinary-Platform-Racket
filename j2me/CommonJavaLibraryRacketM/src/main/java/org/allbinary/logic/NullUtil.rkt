@@ -22,6 +22,7 @@
 (define NullUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.NullUtil")
     (field [f_NULL_OBJECT JR.null])
     (field [f_NULL_CLASS JR.null])
     (field [f_NULL_OBJECT_ARRAY JR.null])
@@ -33,6 +34,7 @@
     (field [f_NULL_INT_ARRAY_ARRAY_ARRAY JR.null])
     (field [f_NULL_FLOAT_ARRAY JR.null])))
 (define (NullUtil.jclassValue) NullUtil%)
+(JR.registerType "NullUtil" NullUtil%)
 
 (define NullUtil.jcell_instance 'jnone)
 (define (NullUtil.jstatic_instance)
@@ -42,7 +44,7 @@
 
 (define (NullUtil.jinit_0 this)
     (set-field! f_NULL_OBJECT this (JR.newJObject "Object"))
-    (set-field! f_NULL_CLASS this (JR.className (get-field f_NULL_OBJECT this)))
+    (set-field! f_NULL_CLASS this (JR.javaClass (get-field f_NULL_OBJECT this)))
     (set-field! f_NULL_OBJECT_ARRAY this (JR.newArray JR.null 0))
     (set-field! f_NULL_CHAR_ARRAY this (JR.newTypedArray #\C 0 0))
     (set-field! f_NULL_BYTE_ARRAY this (JR.newTypedArray #\B 0 0))

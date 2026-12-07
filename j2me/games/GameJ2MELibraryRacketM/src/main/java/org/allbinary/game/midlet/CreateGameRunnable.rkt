@@ -29,6 +29,7 @@
 (define CreateGameRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.CreateGameRunnable")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_demoGameMidlet JR.null])
@@ -37,18 +38,19 @@
     (define/public (jm_run_0)
     (let ([_progressCanvas JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e)))])
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (send (get-field f_demoGameMidlet this) jm_commandAction_2 (get-field f_SET_DISPLAYABLE (MyCommandsFactory.jm_getInstance_0)) _progressCanvas)
             (send (get-field f_demoGameMidlet this) jm_stopGameCanvasRunnableInterface_0)
             (send (get-field f_demoGameMidlet this) jm_setGameCanvasRunnableInterface_1 (send (get-field f_demoGameMidlet this) jm_createGameCanvasRunnableInterface_0))
-            (JR.className (send (get-field f_demoGameMidlet this) jm_getGameCanvasRunnableInterface_0))
+            (send (send (get-field f_demoGameMidlet this) jm_getGameCanvasRunnableInterface_0) jm_setLoadStateHashtable_1 (get-field f_hashtable this))
             (send (get-field f_demoGameMidlet this) jm_startGameCanvasRunnableInterface_0)
             (send (DemoGameMidletEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_startGameMidletEvent this))
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))))
 (define (CreateGameRunnable.jclassValue) CreateGameRunnable%)
+(JR.registerType "CreateGameRunnable" CreateGameRunnable%)
 
 (define (CreateGameRunnable.jinit_2 this _demoGameMidlet _hashtable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

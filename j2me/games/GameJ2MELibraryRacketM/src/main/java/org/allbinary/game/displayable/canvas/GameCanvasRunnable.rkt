@@ -27,6 +27,7 @@
 (define GameCanvasRunnable%
   (class GameRunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCanvasRunnable")
     (field [f_logUtil JR.null])
     (field [f_gameTickDisplayInfoSingleton JR.null])
     (field [f_allBinaryGameCanvas JR.null])
@@ -34,10 +35,10 @@
     (define/override (jm_run_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
-            (JR.className (send (get-field f_allBinaryGameCanvas this) jm_getLoopTimeHelperP_0))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)))])
+            (send (send (get-field f_allBinaryGameCanvas this) jm_getLoopTimeHelperP_0) jm_setStartTime_1 (send (get-field f_gameTickTimeDelayHelper this) jm_setStartTime_0))
             (send (get-field f_gameTickDisplayInfoSingleton this) jm_update_0)
             (send (get-field f_allBinaryGameCanvas this) jm_processGame_0)))))
     (define/override (jm_processLoopSleep_0)
@@ -45,6 +46,7 @@
       (let/ec jreturn
         (send (get-field f_allBinaryGameCanvas this) jm_processLoopSleep_0))))))
 (define (GameCanvasRunnable.jclassValue) GameCanvasRunnable%)
+(JR.registerType "GameCanvasRunnable" GameCanvasRunnable%)
 
 (JR.registerClass! GameCanvasRunnable% GameRunnable% #f)
 

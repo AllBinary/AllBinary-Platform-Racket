@@ -26,6 +26,7 @@
 (define IndexedBasicArrayListCache%
   (class BaseBasicArrayListCache%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.IndexedBasicArrayListCache")
     (field [f_commonStrings JR.null])
     (field [f_size 0])
     (field [f_index 0])
@@ -34,7 +35,7 @@
       (let/ec jreturn
         (when (< (get-field f_size this) _size)
             (begin
-            (JR.className (get-field f_list this))
+            (send (get-field f_list this) jm_ensureCapacity_1 _size)
             (begin
                 (set! _index (JR.i32 (- _size 1)))
                 (let/ec jbreak (let jloop () (when (>= _index (get-field f_size this))
@@ -52,11 +53,11 @@
     (define/public (jm_addObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_list this)))))
+        (send (get-field f_list this) jm_add_1 _anyType))))
     (define/public (jm_add_1 _cacheableInterface)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_list this)))))
+        (send (get-field f_list this) jm_add_1 _cacheableInterface))))
     (define/public (jm_addArray_1 _cacheableInterfaces)
     (let ()
       (let/ec jreturn
@@ -66,6 +67,7 @@
       (let/ec jreturn
         (set-field! f_index this 0))))))
 (define (IndexedBasicArrayListCache.jclassValue) IndexedBasicArrayListCache%)
+(JR.registerType "IndexedBasicArrayListCache" IndexedBasicArrayListCache%)
 
 (JR.registerClass! IndexedBasicArrayListCache% BaseBasicArrayListCache% #f)
 

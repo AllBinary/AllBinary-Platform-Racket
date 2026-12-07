@@ -27,6 +27,7 @@
 (define ImageBaseRotationAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageBaseRotationAnimation")
     (field [f_image JR.null])
     (field [f_anchor 0])
     (define/override (jm_getAnimationSize_0)
@@ -65,11 +66,12 @@
       (let/ec jreturn
         (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
 (define (ImageBaseRotationAnimation.jclassValue) ImageBaseRotationAnimation%)
+(JR.registerType "ImageBaseRotationAnimation" ImageBaseRotationAnimation%)
 
 (JR.registerClass! ImageBaseRotationAnimation% RotationAnimation% #f)
 
 (define (ImageBaseRotationAnimation.jinit_4 this _image _angleInfo _totalAngle _animationBehavior)
-  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
     
     (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()

@@ -26,6 +26,7 @@
 (define AllBinaryLayerManager%
   (class LayerManager%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.AllBinaryLayerManager")
     (field [f_layerManagerEventHandler JR.null])
     (field [f_createLayerManagerEvent JR.null])
     (field [f_deleteLayerManagerEvent JR.null])
@@ -75,7 +76,7 @@
             (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
             (when (send _layerProcessorInterface jm_isProcessorLayer_1 _layerInterface)
                 (begin
-                (JR.className (send _layerProcessorInterface jm_getLayerManager_0))))) (jloop))))))))
+                (send (send _layerProcessorInterface jm_getLayerManager_0) jm_append_1 _layerInterface)))) (jloop))))))))
     (define/override (jm_remove_1 _layerInterface)
     (let ([_layerProcessorInterface JR.null][_index JR.null])
       (let/ec jreturn
@@ -87,7 +88,7 @@
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (JR.className (send _layerProcessorInterface jm_getLayerManager_0))) (jloop)))))
+            (send (send _layerProcessorInterface jm_getLayerManager_0) jm_remove_1 _layerInterface)) (jloop)))))
         (super jm_remove_1 _layerInterface))))
     (define/public (jm_process_0)
     (let ([_layerProcessorInterface JR.null][_size JR.null][_index JR.null])
@@ -111,10 +112,11 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (JR.className (send _layerProcessorInterface jm_getLayerManager_0)))
+            (send (send _layerProcessorInterface jm_getLayerManager_0) jm_cleanup_0))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (super jm_cleanup_0))))))
 (define (AllBinaryLayerManager.jclassValue) AllBinaryLayerManager%)
+(JR.registerType "AllBinaryLayerManager" AllBinaryLayerManager%)
 
 (JR.registerClass! AllBinaryLayerManager% LayerManager% #f)
 

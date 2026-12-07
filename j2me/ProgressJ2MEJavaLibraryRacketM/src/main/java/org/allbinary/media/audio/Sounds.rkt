@@ -29,6 +29,7 @@
 (define Sounds%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.Sounds")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_soundStrings JR.null])
@@ -53,12 +54,12 @@
             (when (not (JR.null? _soundInterface))
                 (begin
                 (set! _indexInteger (send _smallIntegerSingletonFactory jm_getAt_1 _i))
-                (set! _indexString (send _indexInteger jm_toString_0))
+                (set! _indexString (JR.str _indexInteger))
                 (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
                 (send _stringBuffer jm_append_1 (get-field f_INDEX_LABEL _commonLabels))
                 (send _stringBuffer jm_append_1 _indexString)
                 (send _stringBuffer jm_append_1 (get-field f_SOUND (get-field f_soundStrings this)))
-                (send _stringBuffer jm_append_1 (JR.className _soundInterface))
+                (send _stringBuffer jm_append_1 (JR.javaClass _soundInterface))
                 (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_INIT (get-field f_commonStrings this)))
                 (send _soundInterface jm_init_0)
                 (send _progressCanvas jm_addNormalPortion_2 100 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_INIT_SOUND (get-field f_soundStrings this))) jm_append_1 _indexString) jm_toString_0)))))
@@ -78,7 +79,7 @@
                 (let/ec jcontinue
             (when (not (JR.null? (vector-ref _soundInterfaceArray _index)))
                 (begin
-                (set! _player (JR.className (vector-ref _soundInterfaceArray _index)))
+                (set! _player (send (vector-ref _soundInterfaceArray _index) jm_getPlayerP_0))
                 (when (not (JR.null? _player))
                     (begin
                     (send _player jm_stop_0)
@@ -97,13 +98,14 @@
                 (let/ec jcontinue
             (when (not (JR.null? (vector-ref _soundInterfaceArray _index)))
                 (begin
-                (set! _player (JR.className (vector-ref _soundInterfaceArray _index)))
+                (set! _player (send (vector-ref _soundInterfaceArray _index) jm_getPlayerP_0))
                 (when (not (JR.null? _player))
                     (begin
                     (send _player jm_close_0)
                     (send _progressCanvas jm_addPortion_3 100 (get-field f_CLOSING_SOUND (get-field f_soundStrings this)) _index))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (Sounds.jclassValue) Sounds%)
+(JR.registerType "Sounds" Sounds%)
 
 (define (Sounds.jinit_1 this _soundsFactoryInterface)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

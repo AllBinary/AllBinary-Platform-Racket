@@ -24,10 +24,11 @@
 (define DestroyableBaseBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.DestroyableBaseBehavior")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/public (jm_isDestroyed_0)
     (let ()
       (let/ec jreturn
@@ -36,6 +37,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (DestroyableBaseBehavior.jclassValue) DestroyableBaseBehavior%)
+(JR.registerType "DestroyableBaseBehavior" DestroyableBaseBehavior%)
 
 (define DestroyableBaseBehavior.jcell_instance 'jnone)
 (define (DestroyableBaseBehavior.jstatic_instance)

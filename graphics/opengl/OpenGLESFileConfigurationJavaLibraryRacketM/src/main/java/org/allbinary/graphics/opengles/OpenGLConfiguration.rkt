@@ -41,6 +41,7 @@
 (define OpenGLConfiguration%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLConfiguration")
     (field [f_logUtil JR.null])
     (field [f_FILE JR.null])
     (field [f_commonStrings JR.null])
@@ -67,43 +68,43 @@
             (begin
             (raise (JR.newException "Exception" "Invalid OpenGL Setting")))))
         (set! _version (send _dataInputStream jm_readUTF_0))
-        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (JR.className (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory))) 0)
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (send (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setVersionSelector_1 (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (JR.className (get-field f_OPENGL_MINIMUM _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _version (send (get-field f_OPENGL_MINIMUM _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setVersionSelector_1 (get-field f_OPENGL_MINIMUM _openGLFeatureFactory)))
             (begin
             (raise (JR.newException "Exception" (JR.concat "OpenGLConfiguration: Error reading version selector: " _version))))))
         (set! _type (send _dataInputStream jm_readUTF_0))
-        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (JR.className (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory))) 0)
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (send (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setType_1 (get-field f_OPENGL_AS_GAME_THREAD _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (JR.className (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _type (send (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setType_1 (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS _openGLFeatureFactory)))
             (begin
             (raise (JR.newException "Exception" "OpenGLConfiguration: Error reading image color")))))
         (set! _imageColor (send _dataInputStream jm_readUTF_0))
-        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (send (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (send (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (JR.className (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _imageColor (send (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setImageColor_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory)))
             (begin
             (raise (JR.newException "Exception" (JR.concat "OpenGLConfiguration: Error reading image color: " _imageColor)))))))
         (set! _color (send _dataInputStream jm_readUTF_0))
-        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory))) 0)
+        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (send (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_4444 _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (send (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_565 _openGLFeatureFactory)))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (JR.className (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory))) 0)
+            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _color (send (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory) jm_getName_0)) 0)
             (begin
             (send this jm_setColor_1 (get-field f_OPENGL_COLOR_DEPTH_8888 _openGLFeatureFactory)))
             (begin
@@ -113,8 +114,8 @@
     (let ([_closeable JR.null][_fileInputStreamFactory JR.null][_fileOutputStream JR.null][_dataOutputStream JR.null])
       (let/ec jreturn
         (set! _closeable (NullCloseable.jstatic_NULL_CLOSEABLE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (PreLogUtil.jm_put_3 (JR.concat "Write Configuration: " (send this jm_toString_0)) this "write")
             (set! _fileInputStreamFactory (FileStreamFactory.jm_getInstance_0))
             (set! _fileOutputStream (send _fileInputStreamFactory jm_getFileOutputStreamInstance_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_FILE this)))
@@ -284,6 +285,7 @@
         (send _stringBuffer jm_append_1 (send _stringUtil jm_toString_1 (send this jm_getColor_0)))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (OpenGLConfiguration.jclassValue) OpenGLConfiguration%)
+(JR.registerType "OpenGLConfiguration" OpenGLConfiguration%)
 
 (define OpenGLConfiguration.jcell_instance 'jnone)
 (define (OpenGLConfiguration.jstatic_instance)
@@ -303,8 +305,8 @@
     (set-field! f_versionSelector this (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)))])
             (if (send (FileFactory.jm_getInstance_0) jm_isFile_1 (get-field f_FILE this))
                 (begin
                 (send this jm_read_0))

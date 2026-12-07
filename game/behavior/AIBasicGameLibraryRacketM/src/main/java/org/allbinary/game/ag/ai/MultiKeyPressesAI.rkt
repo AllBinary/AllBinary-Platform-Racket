@@ -26,6 +26,7 @@
 (define MultiKeyPressesAI%
   (class KeyPressesAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.MultiKeyPressesAI")
     (field [f_toggleTimeHelper JR.null])
     (field [f_gameTickTimeDelayHelper JR.null])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
@@ -43,20 +44,20 @@
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
-                (set! _key (JR.className (vector-ref _keys _index)))
+                (set! _key (JR.valueCall (vector-ref _keys _index) 'jm_intValue_0))
                 (when (not (= _key (JR.i32 (- 1))))
                     (begin
-                    (send _gameInput jm_add_1 (JR.className (get-field f_gameKeyEventFactory this))))))
+                    (send _gameInput jm_add_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))
             (begin
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index _size)
                     (let/ec jcontinue
-                (set! _key (JR.className (vector-ref _keys _index)))
+                (set! _key (JR.valueCall (vector-ref _keys _index) 'jm_intValue_0))
                 (when (not (= _key (JR.i32 (- 1))))
                     (begin
-                    (send _gameInput jm_addForRemoval_1 (JR.className (get-field f_gameKeyEventFactory this))))))
+                    (send _gameInput jm_addForRemoval_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/override (jm_toggle_0)
     (let ()
@@ -80,6 +81,7 @@
             (super jm_enable_0)
             (send this jm_update_0))))))))
 (define (MultiKeyPressesAI.jclassValue) MultiKeyPressesAI%)
+(JR.registerType "MultiKeyPressesAI" MultiKeyPressesAI%)
 
 (JR.registerClass! MultiKeyPressesAI% KeyPressesAI% #f)
 

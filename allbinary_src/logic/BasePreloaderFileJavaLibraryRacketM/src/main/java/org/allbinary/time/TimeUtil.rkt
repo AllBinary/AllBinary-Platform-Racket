@@ -23,6 +23,7 @@
 (define TimeUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeUtil")
     (define/public (jm_setCalendar_5 _calendar _yearString _monthString _dayString _hourString)
     (let ([_year JR.null][_month JR.null][_day JR.null][_hour JR.null])
       (let/ec jreturn
@@ -54,11 +55,12 @@
     (define/public (jm_getTotalTime_6 _yearString _monthString _dayString _hourString _minuteString _secondString)
     (let ([_time JR.null][_timeDelta JR.null])
       (let/ec jreturn
-        (set! _time (JR.className (TimeUtil.jstatic_calendar)))
+        (set! _time (send (TimeUtil.jstatic_calendar) jm_getTimeInMillis_0))
         (send this jm_setExpirationCalendar_7 (TimeUtil.jstatic_calendar) _yearString _monthString _dayString _hourString _minuteString _secondString)
-        (set! _timeDelta (JR.className (TimeUtil.jstatic_calendar)))
+        (set! _timeDelta (send (TimeUtil.jstatic_calendar) jm_getTimeInMillis_0))
         (jreturn (JR.i64 (- _timeDelta _time))))))))
 (define (TimeUtil.jclassValue) TimeUtil%)
+(JR.registerType "TimeUtil" TimeUtil%)
 
 (define TimeUtil.jcell_instance 'jnone)
 (define (TimeUtil.jstatic_instance)

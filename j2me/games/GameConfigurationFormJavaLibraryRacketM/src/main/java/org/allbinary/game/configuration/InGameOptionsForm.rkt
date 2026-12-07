@@ -29,6 +29,7 @@
 (define InGameOptionsForm%
   (class CommandForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.InGameOptionsForm")
     (define/override (jm_initCommands_1 _cmdListener)
     (let ()
       (let/ec jreturn
@@ -37,6 +38,7 @@
         (send this jm_addCommand_1 (InGameOptionsForm.jstatic_DEFAULT))
         (send this jm_setCommandListener_1 _cmdListener))))))
 (define (InGameOptionsForm.jclassValue) InGameOptionsForm%)
+(JR.registerType "InGameOptionsForm" InGameOptionsForm%)
 
 (JR.registerClass! InGameOptionsForm% CommandForm% #f)
 
@@ -69,10 +71,10 @@
     (let ([_gameFeatureFormUtil JR.null])
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set! _gameFeatureFormUtil (GameFeatureFormUtil.jm_getInstance_0))
-        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0)) (Choice.jstatic_EXCLUSIVE))
-        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (InGameFeatureChoiceGroups.jm_getMultipleInstance_0)) (Choice.jstatic_MULTIPLE))
+        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (send (InGameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0) (Choice.jstatic_EXCLUSIVE))
+        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (send (InGameFeatureChoiceGroups.jm_getMultipleInstance_0) jm_get_0) (Choice.jstatic_MULTIPLE))
         (send this jm_initCommands_1 _commandListener))))
 (define (InGameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (JR.clinitChain CommandForm%)

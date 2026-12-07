@@ -24,12 +24,14 @@
 (define CancelTouchButtonInputFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.CancelTouchButtonInputFactory")
     (field [f_cancelInputArray JR.null])
     (define/public (jm_getCancel_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
         (jreturn (vector-ref (get-field f_cancelInputArray this) (send _touchButtonInput jm_getSourceId_0))))))))
 (define (CancelTouchButtonInputFactory.jclassValue) CancelTouchButtonInputFactory%)
+(JR.registerType "CancelTouchButtonInputFactory" CancelTouchButtonInputFactory%)
 
 (define CancelTouchButtonInputFactory.jcell_instance 'jnone)
 (define (CancelTouchButtonInputFactory.jstatic_instance)
@@ -48,10 +50,10 @@
                 (let/ec jcontinue
             (vector-set! (get-field f_cancelInputArray this) _index (get-field f_NONE _basicTouchInputFactory)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_UP _basicTouchInputFactory)) (get-field f_DOWN _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_DOWN _basicTouchInputFactory)) (get-field f_UP _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_LEFT _basicTouchInputFactory)) (get-field f_RIGHT _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_RIGHT _basicTouchInputFactory)) (get-field f_LEFT _basicTouchInputFactory)))))
+        (vector-set! (get-field f_cancelInputArray this) (send (get-field f_UP _basicTouchInputFactory) jm_getSourceId_0) (get-field f_DOWN _basicTouchInputFactory))
+        (vector-set! (get-field f_cancelInputArray this) (send (get-field f_DOWN _basicTouchInputFactory) jm_getSourceId_0) (get-field f_UP _basicTouchInputFactory))
+        (vector-set! (get-field f_cancelInputArray this) (send (get-field f_LEFT _basicTouchInputFactory) jm_getSourceId_0) (get-field f_RIGHT _basicTouchInputFactory))
+        (vector-set! (get-field f_cancelInputArray this) (send (get-field f_RIGHT _basicTouchInputFactory) jm_getSourceId_0) (get-field f_LEFT _basicTouchInputFactory)))))
 (define (CancelTouchButtonInputFactory.jnew_0)
   (define this (new CancelTouchButtonInputFactory% [jclass "CancelTouchButtonInputFactory"]))
   (CancelTouchButtonInputFactory.jinit_0 this)

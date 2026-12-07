@@ -29,6 +29,7 @@
 (define Globals%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.Globals")
     (field [f_logUtil JR.null])
     (define/public (jm_init_2 _classLoader _pathString)
     (let ([_commonStrings JR.null][_appUrlGlobals JR.null][_stringBuffer JR.null][_stringValidationUtil JR.null])
@@ -42,7 +43,7 @@
         (send _stringBuffer jm_append_1 "Setting Up AllBinary System Configuration Args: ")
         (send _stringBuffer jm_append_1 _pathString)
         (send _stringBuffer jm_append_1 " ClassLoader: ")
-        (send _stringBuffer jm_append_1 (JR.className _classLoader))
+        (send _stringBuffer jm_append_1 (JR.javaClass _classLoader))
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_INIT _commonStrings))
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
         (when (send _stringValidationUtil jm_isEmpty_1 _pathString)
@@ -60,6 +61,7 @@
         (send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
         (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_INIT _commonStrings)))))))
 (define (Globals.jclassValue) Globals%)
+(JR.registerType "Globals" Globals%)
 
 (define Globals.jcell_instance 'jnone)
 (define (Globals.jstatic_instance)

@@ -28,6 +28,7 @@
 (define GameInputMappingInstructionsCanvas%
   (class GameCommandCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameInputMappingInstructionsCanvas")
     (field [f_drawStringUtil JR.null])
     (field [f_TITLE JR.null])
     (field [f_instructions JR.null])
@@ -42,15 +43,16 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_beginWidth JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (send (get-field f_colorFillPaintable this) jm_paint_1 _graphics)
-        (set! _halfWidth (JR.className (get-field f_displayInfo this)))
-        (set! _beginWidth (arithmetic-shift (JR.className (send _graphics jm_getFont_0)) (- (bitwise-and 1 31))))
+        (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
+        (set! _beginWidth (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 (get-field f_TITLE this)) (- (bitwise-and 1 31))))
         (send _graphics jm_setColor_1 (get-field f_foregroundColor this))
         (send _graphics jm_drawString_4 (get-field f_TITLE this) (JR.i32 (- _halfWidth _beginWidth)) (get-field f_fontHeight this) (get-field f_anchor this))
-        (send (get-field f_drawStringUtil this) jm_drawCenterStrings_6 _graphics (get-field f_instructions this) (JR.className (get-field f_displayInfo this)) (get-field f_fontHeight this) _halfWidth (JR.i32 (* 3 (get-field f_fontHeight this))))
+        (send (get-field f_drawStringUtil this) jm_drawCenterStrings_6 _graphics (get-field f_instructions this) (send (get-field f_displayInfo this) jm_getLastWidth_0) (get-field f_fontHeight this) _halfWidth (JR.i32 (* 3 (get-field f_fontHeight this))))
         (super jm_paint_1 _graphics))))))
 (define (GameInputMappingInstructionsCanvas.jclassValue) GameInputMappingInstructionsCanvas%)
+(JR.registerType "GameInputMappingInstructionsCanvas" GameInputMappingInstructionsCanvas%)
 
 (JR.registerClass! GameInputMappingInstructionsCanvas% GameCommandCanvas% #f)
 
@@ -88,7 +90,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
 (define (GameInputMappingInstructionsCanvas.jnew_2 _commandListener _allBinaryGameLayerManager)
   (JR.clinitChain GameCommandCanvas%)

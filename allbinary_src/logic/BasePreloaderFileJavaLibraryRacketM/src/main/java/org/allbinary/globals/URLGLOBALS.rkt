@@ -21,8 +21,10 @@
 
 (define URLGLOBALS%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.URLGLOBALS")))
 (define (URLGLOBALS.jclassValue) URLGLOBALS%)
+(JR.registerType "URLGLOBALS" URLGLOBALS%)
 
 (define URLGLOBALS.jcell_urlGlobalsInterface 'jnone)
 (define (URLGLOBALS.jstatic_urlGlobalsInterface)
@@ -45,22 +47,22 @@
 (define (URLGLOBALS.jm_isTestingMode_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (URLGLOBALS.jstatic_urlGlobalsInterface))))))
+        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_isTestingMode_0)))))
 
 (define (URLGLOBALS.jm_getWebappPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (URLGLOBALS.jstatic_urlGlobalsInterface))))))
+        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getWebappPath_0)))))
 
 (define (URLGLOBALS.jm_getTestHtmlPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (URLGLOBALS.jstatic_urlGlobalsInterface))))))
+        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getTestHtmlPath_0)))))
 
 (define (URLGLOBALS.jm_getMainPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (URLGLOBALS.jstatic_urlGlobalsInterface))))))
+        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getMainPath_0)))))
 
 
 

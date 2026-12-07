@@ -33,6 +33,7 @@
 (define ImageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_commonSeps JR.null])
@@ -41,7 +42,7 @@
     (define/public (jm_create_2 _width _height)
     (let ([_display JR.null])
       (let/ec jreturn
-        (set! _display (JR.className (BareMain.jstatic_shell)))
+        (set! _display (send (BareMain.jstatic_shell) jm_getDisplay_0))
         (jreturn (Image.jnew_3 _display _width _height)))))
     (define/public (jm_createBufferedImage_3 _bufferedImageArray _percent _scale)
     (let ([_size JR.null][_scaledBufferedImageArray JR.null][_bufferedImage JR.null][_imageData JR.null][_newWidth JR.null][_newHeight JR.null][_index JR.null])
@@ -123,7 +124,7 @@
             (set! _dx (/ (- (JR.toDouble _newWidth) _width) 2.0))
             (set! _dy (/ (- (JR.toDouble _newHeight) _height) 2.0))
             (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "Translate dx: ") jm_appendfloat_1 _dx) jm_append_1 " dy: ") jm_appendfloat_1 _dy) jm_toString_0) this (get-field f_CREATE_BUFFERED_IMAGE this))))
-        (set! _newBufferedImage (Image.jnew_3 (JR.className (BareMain.jstatic_shell)) _newWidth _newHeight))
+        (set! _newBufferedImage (Image.jnew_3 (send (BareMain.jstatic_shell) jm_getDisplay_0) _newWidth _newHeight))
         (set! _gc (GC.jnew_1 _newBufferedImage))
         (set! _affineTransform (Transform.jnew_1 (send _gc jm_getDevice_0)))
         (send _affineTransform jm_scale_2 _ratioX _ratioY)
@@ -149,7 +150,7 @@
                 (send _gc jm_setInterpolation_1 (SWT.jstatic_HIGH))
                 (send _gc jm_drawImage_9 _image 0 0 (get-field f_width (send _image jm_getBounds_0)) (get-field f_height (send _image jm_getBounds_0)) 0 0 _width _height))))]
       [janon (new (class (PaintListener.jclassValue) (super-new)
-        (define/public (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
+        (define/override (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
     janon))
         (jreturn _imageCanvas))))
     (define/public (jm_toString_1 _bufferedImage)
@@ -167,6 +168,7 @@
         (send _stringBuffer jm_appendint_1 (get-field f_type _imageData))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (ImageUtil.jclassValue) ImageUtil%)
+(JR.registerType "ImageUtil" ImageUtil%)
 
 (define ImageUtil.jcell_instance 'jnone)
 (define (ImageUtil.jstatic_instance)
@@ -182,8 +184,8 @@
     (set-field! f_CREATE_BUFFERED_IMAGE this "createBufferedImage")
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e)))])
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))))))
 (define (ImageUtil.jnew_0)
   (define this (new ImageUtil% [jclass "ImageUtil"]))

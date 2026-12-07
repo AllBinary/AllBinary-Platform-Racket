@@ -31,6 +31,7 @@
 (define SpriteIndexedAnimationFactory%
   (class BaseImageAnimationFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.SpriteIndexedAnimationFactory")
     (field [f_animationFactorySpriteScaleUtil JR.null])
     (field [f_basicColorArray JR.null])
     (define/public (jm_initHWH_0)
@@ -47,14 +48,15 @@
         (set! _sprite (send (get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (send this jm_getImage_0) (get-field f_width (get-field f_animationFactoryInitializationVisitor this)) (get-field f_height (get-field f_animationFactoryInitializationVisitor this)) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
         (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
-            (jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.className (get-field f_animationBehaviorFactory this)))))
+            (jreturn (AdjustedSpriteIndexedAnimation.jnew_6 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
             (begin
-            (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (JR.className (get-field f_animationBehaviorFactory this)))))))))
+            (jreturn (SpriteIndexedAnimation.jnew_4 _sprite (send this jm_getImage_0) (get-field f_basicColorArray this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
         (jreturn (send this jm_getInstance_1 0)))))))
 (define (SpriteIndexedAnimationFactory.jclassValue) SpriteIndexedAnimationFactory%)
+(JR.registerType "SpriteIndexedAnimationFactory" SpriteIndexedAnimationFactory%)
 
 (JR.registerClass! SpriteIndexedAnimationFactory% BaseImageAnimationFactory% #f)
 

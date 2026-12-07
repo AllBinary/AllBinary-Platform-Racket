@@ -15,16 +15,18 @@
 (define TempExplosionWeaponLayer%
   (class SimpleWeaponLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.TempExplosionWeaponLayer")
     (field [f_timeDelayHelper JR.null])
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
         (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
-            (JR.className (send this jm_getCollidableInferface_0))
+            (send (send this jm_getCollidableInferface_0) jm_collide_2 this this)
             (set-field! f_totalDamage this (JR.i32 (+ (send this jm_getInitDamage_0) 1)))))
         (super jm_processTick_1 _allBinaryLayerManager))))))
 (define (TempExplosionWeaponLayer.jclassValue) TempExplosionWeaponLayer%)
+(JR.registerType "TempExplosionWeaponLayer" TempExplosionWeaponLayer%)
 
 (JR.registerClass! TempExplosionWeaponLayer% SimpleWeaponLayer% #f)
 

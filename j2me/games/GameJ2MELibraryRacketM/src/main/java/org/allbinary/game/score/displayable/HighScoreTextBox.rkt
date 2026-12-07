@@ -33,6 +33,7 @@
 (define HighScoreTextBox%
   (class CustomTextBox%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.displayable.HighScoreTextBox")
     (field [f_virtualKeyboardEventHandler JR.null])
     (field [f_highScoreUtil JR.null])
     (field [f_pleaseWait JR.null])
@@ -56,7 +57,7 @@
       (let/ec jreturn
         (send (get-field f_virtualKeyboardEventHandler this) jm_close_0)
         (set-field! f_paintable this (get-field f_pleaseWait this))
-        (JR.className (get-field f_repaintBehavior this))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this)
         (super jm_close_0)
         (send this jm_removeCommand_1 (HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND))
         (send this jm_update_0)
@@ -66,11 +67,11 @@
             (begin
             (void)))
         (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
-        (JR.className (get-field f_repaintBehavior this)))))
+        (send (get-field f_repaintBehavior this) jm_onChangeRepaint_1 this))))
     (define/override (jm_update_0)
     (let ([_name JR.null])
       (let/ec jreturn
-        (set! _name (JR.className (send this jm_getTextFieldItem_0)))
+        (set! _name (send (send this jm_getTextFieldItem_0) jm_getString_0))
         (send (get-field f_highScoreUtil this) jm_update_1 _name)
         (super jm_update_0))))
     (define/override (jm_paint_1 _graphics)
@@ -87,6 +88,7 @@
       (let/ec jreturn
         (send (get-field f_highScoreUtil this) jm_submit_1 this))))))
 (define (HighScoreTextBox.jclassValue) HighScoreTextBox%)
+(JR.registerType "HighScoreTextBox" HighScoreTextBox%)
 
 (JR.registerClass! HighScoreTextBox% CustomTextBox% #f)
 
@@ -105,7 +107,7 @@
         (when (send _operatingSystemInterface jm_isOverScan_0)
             (begin
             (set! _username (send (InApplicationPurchaseFactory.jm_getInstance_0) jm_getUserName_0))
-            (JR.className (send this jm_getTextFieldItem_0)))))))
+            (send (send this jm_getTextFieldItem_0) jm_setString_1 _username))))))
 (define (HighScoreTextBox.jnew_9 _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   (JR.clinitChain CustomTextBox%)
   (define this (new HighScoreTextBox% [jclass "HighScoreTextBox"]))

@@ -30,6 +30,7 @@
 (define GameConfiguration%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameConfiguration")
     (field [f_name JR.null])
     (field [f_defaultValue JR.null])
     (field [f_value JR.null])
@@ -110,6 +111,7 @@
       (let/ec jreturn
         (jreturn (get-field f_modifiable this)))))))
 (define (GameConfiguration.jclassValue) GameConfiguration%)
+(JR.registerType "GameConfiguration" GameConfiguration%)
 
 (define GameConfiguration.jcell_MIN_VALUE 'jnone)
 (define (GameConfiguration.jstatic_MIN_VALUE)
@@ -131,7 +133,7 @@
         (set-field! f_value this (send this jm_getDefaultValue_0))
         (send this jm_setMinValue_1 _minValue)
         (send this jm_setMaxValue_1 _maxValue)
-        (JR.className (send (GameConfigurationSingleton.jm_getInstance_0) jm_getHashtable_0)))))
+        (send (send (GameConfigurationSingleton.jm_getInstance_0) jm_getHashtable_0) jm_put_2 (send this jm_getName_0) this))))
 (define (GameConfiguration.jnew_4 _name _defaultValue _minValue _maxValue)
   (define this (new GameConfiguration% [jclass "GameConfiguration"]))
   (GameConfiguration.jinit_4 this _name _defaultValue _minValue _maxValue)

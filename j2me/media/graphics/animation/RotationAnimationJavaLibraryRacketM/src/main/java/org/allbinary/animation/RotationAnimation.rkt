@@ -28,6 +28,7 @@
 (define RotationAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.RotationAnimation")
     (field [f_frameUtil JR.null])
     (field [f_directionUtil JR.null])
     (field [f_angleInfo JR.null])
@@ -74,7 +75,7 @@
     (define/public (jm_adjustFrame_1 _angle)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 (send (get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.className (send (get-field f_angleInfo this) jm_getAngleIncrementInfo_0)))))))
+        (send this jm_setFrame_1 (send (get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (send (send (get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
@@ -92,6 +93,7 @@
       (let/ec jreturn
         (jreturn (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 "circularIndexUtil: ") jm_append_1 (send (get-field f_circularIndexUtil this) jm_toString_0)) jm_append_1 "angleInfo: ") jm_append_1 (send (get-field f_angleInfo this) jm_toString_0)) jm_toString_0)))))))
 (define (RotationAnimation.jclassValue) RotationAnimation%)
+(JR.registerType "RotationAnimation" RotationAnimation%)
 
 (JR.registerClass! RotationAnimation% IndexedAnimation% #f)
 

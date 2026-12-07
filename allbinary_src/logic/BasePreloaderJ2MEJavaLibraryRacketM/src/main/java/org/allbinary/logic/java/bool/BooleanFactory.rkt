@@ -22,6 +22,7 @@
 (define BooleanFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.bool.BooleanFactory")
     (field [f_TRUE JR.null])
     (field [f_FALSE JR.null])
     (field [f_TRUE_STRING JR.null])
@@ -37,6 +38,7 @@
             (begin
             (jreturn (get-field f_FALSE_STRING this)))))))))
 (define (BooleanFactory.jclassValue) BooleanFactory%)
+(JR.registerType "BooleanFactory" BooleanFactory%)
 
 (define BooleanFactory.jcell_instance 'jnone)
 (define (BooleanFactory.jstatic_instance)
@@ -47,8 +49,8 @@
 (define (BooleanFactory.jinit_0 this)
     (set-field! f_TRUE this #t)
     (set-field! f_FALSE this #f)
-    (set-field! f_TRUE_STRING this (send (get-field f_TRUE this) jm_toString_0))
-    (set-field! f_FALSE_STRING this (send (get-field f_FALSE this) jm_toString_0))
+    (set-field! f_TRUE_STRING this (JR.str (get-field f_TRUE this)))
+    (set-field! f_FALSE_STRING this (JR.str (get-field f_FALSE this)))
     (set-field! f_YES this "yes")
     (set-field! f_NO this "no")
   (void))

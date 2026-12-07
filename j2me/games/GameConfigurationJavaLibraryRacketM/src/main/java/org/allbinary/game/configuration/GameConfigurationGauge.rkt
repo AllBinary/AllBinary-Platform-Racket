@@ -21,13 +21,15 @@
 
 (define GameConfigurationGauge%
   (class Gauge%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameConfigurationGauge")))
 (define (GameConfigurationGauge.jclassValue) GameConfigurationGauge%)
+(JR.registerType "GameConfigurationGauge" GameConfigurationGauge%)
 
 (JR.registerClass! GameConfigurationGauge% Gauge% #f)
 
 (define (GameConfigurationGauge.jinit_1 this _gameConfiguration)
-  (Gauge.jinit_4 this (send _gameConfiguration jm_getName_0) (JR.className (send _gameConfiguration jm_isModifiable_0)) (JR.i32 (- (JR.className (send _gameConfiguration jm_getMaxValue_0)) (JR.className (send _gameConfiguration jm_getMinValue_0)))) (JR.i32 (- (JR.className (send _gameConfiguration jm_getValue_0)) (JR.className (send _gameConfiguration jm_getMinValue_0)))))
+  (Gauge.jinit_4 this (send _gameConfiguration jm_getName_0) (JR.valueCall (send _gameConfiguration jm_isModifiable_0) 'jm_booleanValue_0) (JR.i32 (- (JR.valueCall (send _gameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))) (JR.i32 (- (JR.valueCall (send _gameConfiguration jm_getValue_0) 'jm_intValue_0) (JR.valueCall (send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))))
     (let ()
       (let/ec jreturn
         (void))))

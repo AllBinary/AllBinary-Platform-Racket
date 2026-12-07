@@ -29,6 +29,7 @@
 (define SimpleTextPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.SimpleTextPaintable")
     (field [f_displayInfoSingleton JR.null])
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
@@ -49,7 +50,7 @@
       (let/ec jreturn
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _width (vector-ref (send (get-field f_displayInfoSingleton this) jm_getLast_0) (get-field f_WIDTH (get-field f_displayInfoSingleton this))))
-        (send _graphics jm_setColor_1 (send (send this jm_getBasicColorP_0) jm_intValue_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0))
         (send _graphics jm_drawString_4 (get-field f_text this) (JR.i32 (- (arithmetic-shift _width (- (bitwise-and 1 31))) (get-field f_topScoresWidth this))) (get-field f_fontHeight this) (get-field f_anchor this)))))
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ()
@@ -69,6 +70,7 @@
       (let/ec jreturn
         (jreturn (get-field f_text this)))))))
 (define (SimpleTextPaintable.jclassValue) SimpleTextPaintable%)
+(JR.registerType "SimpleTextPaintable" SimpleTextPaintable%)
 
 (JR.registerClass! SimpleTextPaintable% Paintable% #f)
 

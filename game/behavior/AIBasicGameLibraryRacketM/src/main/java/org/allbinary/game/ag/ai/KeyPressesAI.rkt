@@ -25,6 +25,7 @@
 (define KeyPressesAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.KeyPressesAI")
     (inherit/super jm_processKeyAI_1)
     (field [f_on #f])
     (field [f_keys JR.null])
@@ -37,7 +38,7 @@
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_keys this)))
                     (let/ec jcontinue
-                (super jm_processKeyAI_1 (JR.className (vector-ref (get-field f_keys this) _index))))
+                (super jm_processKeyAI_1 (JR.valueCall (vector-ref (get-field f_keys this) _index) 'jm_intValue_0)))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/public (jm_toggle_0)
     (let ()
@@ -64,6 +65,7 @@
       (let/ec jreturn
         (jreturn (get-field f_on this)))))))
 (define (KeyPressesAI.jclassValue) KeyPressesAI%)
+(JR.registerType "KeyPressesAI" KeyPressesAI%)
 
 (JR.registerClass! KeyPressesAI% BasicAI% #f)
 

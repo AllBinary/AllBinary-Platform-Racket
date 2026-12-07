@@ -25,30 +25,32 @@
 (define GestureOnlyMotionRecognizer%
   (class MotionRecognizer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.GestureOnlyMotionRecognizer")
     (field [f_motionGestureRecognizer JR.null])
     (field [f_id 0])
     (define/override (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (set! _point (JR.className (GestureOnlyMotionRecognizer.jstatic_pointCircularPool)))
+        (set! _point (send (GestureOnlyMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
         (send _point jm_setX_1 _x)
         (send _point jm_setY_1 _y)
         (send (get-field f_motionGestureRecognizer this) jm_processPressedMotionEvent_3 _point _deviceId _modifiers))))
     (define/override (jm_processEndMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (set! _point (JR.className (GestureOnlyMotionRecognizer.jstatic_pointCircularPool)))
+        (set! _point (send (GestureOnlyMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
         (send _point jm_setX_1 _x)
         (send _point jm_setY_1 _y)
         (send (get-field f_motionGestureRecognizer this) jm_processReleasedMotionEvent_3 _point _deviceId _modifiers))))
     (define/override (jm_processDraggedMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (set! _point (JR.className (GestureOnlyMotionRecognizer.jstatic_pointCircularPool)))
+        (set! _point (send (GestureOnlyMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
         (send _point jm_setX_1 _x)
         (send _point jm_setY_1 _y)
         (send (get-field f_motionGestureRecognizer this) jm_processDraggedMotionEvent_3 _point _deviceId _modifiers))))))
 (define (GestureOnlyMotionRecognizer.jclassValue) GestureOnlyMotionRecognizer%)
+(JR.registerType "GestureOnlyMotionRecognizer" GestureOnlyMotionRecognizer%)
 
 (JR.registerClass! GestureOnlyMotionRecognizer% MotionRecognizer% #f)
 

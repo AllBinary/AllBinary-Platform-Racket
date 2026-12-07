@@ -29,6 +29,7 @@
 (define LogUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogUtil")
     (field [f_logFormatUtil JR.null])
     (field [f_LOG_SUCCESS JR.null])
     (define/public (jm_putL_1 _log)
@@ -43,9 +44,9 @@
     (let ([_className JR.null][_message JR.null])
       (let/ec jreturn
         (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (when (not (JR.null? (JR.className _anyType)))
+        (when (not (JR.null? (JR.javaClass _anyType)))
             (begin
-            (set! _className (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.className _anyType)) jm_append_1 (get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 (Integer.jm_toHexString_1 (send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))) jm_toString_0))))
+            (set! _className (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 (Integer.jm_toHexString_1 (send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))) jm_toString_0))))
         (set! _message (send (get-field f_logFormatUtil this) jm_getS_3 _className _functionName _specialMessage))
         (JR.print (get-field f_LOG_SUCCESS this))
         (JR.println _message))))
@@ -59,11 +60,11 @@
     (let ([_className JR.null][_hashCodeValue JR.null][_hexString JR.null][_message JR.null])
       (let/ec jreturn
         (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (when (not (JR.null? (JR.className _anyType)))
+        (when (not (JR.null? (JR.javaClass _anyType)))
             (begin
             (set! _hashCodeValue (send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
             (set! _hexString (Integer.jm_toHexString_1 _hashCodeValue))
-            (set! _className (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.className _anyType)) jm_append_1 (get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 _hexString) jm_toString_0))))
+            (set! _className (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 _hexString) jm_toString_0))))
         (set! _message (send (get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (get-field f_LOG_SUCCESS this))
         (JR.println _message))))))

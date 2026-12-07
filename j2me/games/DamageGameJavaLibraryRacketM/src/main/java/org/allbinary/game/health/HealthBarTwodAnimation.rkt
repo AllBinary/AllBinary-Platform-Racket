@@ -23,13 +23,15 @@
 (define HealthBarTwodAnimation%
   (class HealthBarAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthBarTwodAnimation")
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_ax JR.null])
       (let/ec jreturn
-        (set! _ax (JR.className (JR.className (get-field f_allbinaryLayer this))))
-        (JR.className (get-field f_basicSetColorUtil this))
+        (set! _ax (send (send (get-field f_allbinaryLayer this) jm_getViewPosition_0) jm_getX_0))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (get-field f_basicColor this) (get-field f_colorP this))
         (send _graphics jm_fillRect_4 _ax (JR.i32 (- (send this jm_getY_0) 1)) (get-field f_x2 this) (get-field f_thickness this)))))))
 (define (HealthBarTwodAnimation.jclassValue) HealthBarTwodAnimation%)
+(JR.registerType "HealthBarTwodAnimation" HealthBarTwodAnimation%)
 
 (JR.registerClass! HealthBarTwodAnimation% HealthBarAnimation% #f)
 

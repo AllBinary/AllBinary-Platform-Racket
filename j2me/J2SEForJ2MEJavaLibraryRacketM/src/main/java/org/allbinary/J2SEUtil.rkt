@@ -25,15 +25,16 @@
 (define J2SEUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.J2SEUtil")
     (define/public (jm_getHashMapAsArray_1 _hashMap)
     (let ([_objectArray JR.null])
       (let/ec jreturn
-        (set! _objectArray (JR.className (send _hashMap jm_keySet_0)))
+        (set! _objectArray (send (send _hashMap jm_keySet_0) jm_toArray_0))
         (jreturn _objectArray))))
     (define/public (jm_getMapAsArray_1 _map)
     (let ([_objectArray JR.null])
       (let/ec jreturn
-        (set! _objectArray (JR.className (send _map jm_keySet_0)))
+        (set! _objectArray (send (send _map jm_keySet_0) jm_toArray_0))
         (jreturn _objectArray))))
     (define/public (jm_getSetAsArray_1 _set)
     (let ([_objectArray JR.null])
@@ -41,6 +42,7 @@
         (set! _objectArray (send _set jm_toArray_0))
         (jreturn _objectArray))))))
 (define (J2SEUtil.jclassValue) J2SEUtil%)
+(JR.registerType "J2SEUtil" J2SEUtil%)
 
 (define J2SEUtil.jcell_instance 'jnone)
 (define (J2SEUtil.jstatic_instance)

@@ -28,6 +28,7 @@
 (define OnDemandLoader%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.resources.OnDemandLoader")
     (field [f_onDemandResourcesFactory JR.null])
     (field [f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory JR.null])
     (field [f_resourceAnimationInterfaceFactoryInterfaceFactory JR.null])
@@ -41,7 +42,7 @@
                 (begin
                 (jreturn (void))))
             (send this jm_initAll_2 _imageCache _loadingString))
-            (when (not (= _level (JR.className (get-field f_LOAD_ALL _resourceLoadingLevelFactory))))
+            (when (not (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)))
             (begin
             (set! _layerPlacementInterfaceBasicArrayListFactoryInterface (send (get-field f_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory this) jm_getInstance_1 _level))
             (send this jm_initLevel_4 _layerPlacementInterfaceBasicArrayListFactoryInterface _imageCache _level _loadingString)))))))
@@ -77,6 +78,7 @@
                 (begin
                 (set! _index (send _onDemandResources jm_initAt_5 _imageCache (get-field f_resourceAnimationInterfaceFactoryInterfaceFactory this) _portion _loadingString _index))))) (jloop))))))))))
 (define (OnDemandLoader.jclassValue) OnDemandLoader%)
+(JR.registerType "OnDemandLoader" OnDemandLoader%)
 
 (define (OnDemandLoader.jinit_3 this _onDemandResourcesFactory _gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory _resourceAnimationInterfaceFactoryInterfaceFactory)
     

@@ -24,16 +24,17 @@
 (define MirrorMotionGestureEventUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.MirrorMotionGestureEventUtil")
     (field [f_motionEventCircularPool JR.null])
     (define/public (jm_mirrorVerticle_2 _motionGestureEvent _halfWidth)
     (let ([_event JR.null][_previousNewX JR.null][_currentNewX JR.null][_pointFactory JR.null][_mirroredPreviousPoint JR.null][_mirroredCurrentPoint JR.null])
       (let/ec jreturn
         (set! _event (send (get-field f_motionEventCircularPool this) jm_getInstance_1 (send _motionGestureEvent jm_getMotionGesture_0)))
-        (set! _previousNewX (send this jm_getNewX_2 (JR.className (send _motionGestureEvent jm_getPreviousPoint_0)) _halfWidth))
-        (set! _currentNewX (send this jm_getNewX_2 (JR.className (send _motionGestureEvent jm_getCurrentPoint_0)) _halfWidth))
+        (set! _previousNewX (send this jm_getNewX_2 (send (send _motionGestureEvent jm_getPreviousPoint_0) jm_getX_0) _halfWidth))
+        (set! _currentNewX (send this jm_getNewX_2 (send (send _motionGestureEvent jm_getCurrentPoint_0) jm_getX_0) _halfWidth))
         (set! _pointFactory (PointFactory.jm_getInstance_0))
-        (set! _mirroredPreviousPoint (send _pointFactory jm_createXY_2 _previousNewX (JR.className (send _motionGestureEvent jm_getPreviousPoint_0))))
-        (set! _mirroredCurrentPoint (send _pointFactory jm_createXY_2 _currentNewX (JR.className (send _motionGestureEvent jm_getCurrentPoint_0))))
+        (set! _mirroredPreviousPoint (send _pointFactory jm_createXY_2 _previousNewX (send (send _motionGestureEvent jm_getPreviousPoint_0) jm_getY_0)))
+        (set! _mirroredCurrentPoint (send _pointFactory jm_createXY_2 _currentNewX (send (send _motionGestureEvent jm_getCurrentPoint_0) jm_getY_0)))
         (send _event jm_setPreviousPoint_1 _mirroredPreviousPoint)
         (send _event jm_setCurrentPoint_1 _mirroredCurrentPoint)
         (jreturn _event))))
@@ -48,6 +49,7 @@
             (set! _newX (JR.i32 (+ _halfWidth (JR.i32 (- _halfWidth _x)))))))
         (jreturn _newX))))))
 (define (MirrorMotionGestureEventUtil.jclassValue) MirrorMotionGestureEventUtil%)
+(JR.registerType "MirrorMotionGestureEventUtil" MirrorMotionGestureEventUtil%)
 
 (define MirrorMotionGestureEventUtil.jcell_instance 'jnone)
 (define (MirrorMotionGestureEventUtil.jstatic_instance)

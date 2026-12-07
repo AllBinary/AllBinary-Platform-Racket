@@ -27,6 +27,7 @@
 (define CompoundIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.CompoundIndexedAnimation")
     (field [f_circularIndexUtil JR.null])
     (field [f_animationInterfaceArray JR.null])
     (define/override (jm_setFrame_1 _index)
@@ -59,15 +60,15 @@
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_nextFrame_0))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_paintXY_3 _graphics _x _y))))
     (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_paintThreedXYZ_4 _graphics _x _y _z))))
     (define/public (jm_getCurrentAnimation_0)
     (let ()
       (let/ec jreturn
@@ -105,8 +106,9 @@
             (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
+            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_set_1 _gl)) (jloop))))))))))
 (define (CompoundIndexedAnimation.jclassValue) CompoundIndexedAnimation%)
+(JR.registerType "CompoundIndexedAnimation" CompoundIndexedAnimation%)
 
 (JR.registerClass! CompoundIndexedAnimation% IndexedAnimation% #f)
 

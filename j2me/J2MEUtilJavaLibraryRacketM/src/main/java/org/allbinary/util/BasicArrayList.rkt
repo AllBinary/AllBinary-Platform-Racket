@@ -16,6 +16,7 @@
 (define BasicArrayList%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.BasicArrayList")
     (field [f_arrayUtil JR.null])
     (field [f_objectArray JR.null])
     (field [f_currentIndex 0])
@@ -81,7 +82,7 @@
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index (get-field f_currentIndex this))
                     (let/ec jcontinue
-                (when (or (eq? _anyType (vector-ref (get-field f_objectArray this) _index)) (eq? _anyType (vector-ref (get-field f_objectArray this) _index)))
+                (when (or (eq? _anyType (vector-ref (get-field f_objectArray this) _index)) (JR.equals _anyType (vector-ref (get-field f_objectArray this) _index)))
                     (begin
                     (set! _numMoved (JR.i32 (- (JR.i32 (- (get-field f_currentIndex this) _index)) 1)))
                     (when (> _numMoved 0)
@@ -168,7 +169,7 @@
                 (set! _i 0)
                 (let/ec jbreak (let jloop () (when (< _i (get-field f_currentIndex this))
                     (let/ec jcontinue
-                (when (eq? _anyType (vector-ref (get-field f_objectArray this) _i))
+                (when (JR.equals _anyType (vector-ref (get-field f_objectArray this) _i))
                     (begin
                     (jreturn _i))))
                     (set! _i (JR.i32 (+ _i 1))) (jloop)))))))
@@ -191,7 +192,7 @@
                 (set! _i (JR.i32 (- (get-field f_currentIndex this) 1)))
                 (let/ec jbreak (let jloop () (when (>= _i 0)
                     (let/ec jcontinue
-                (when (eq? _anyType (vector-ref (get-field f_objectArray this) _i))
+                (when (JR.equals _anyType (vector-ref (get-field f_objectArray this) _i))
                     (begin
                     (jreturn _i))))
                     (set! _i (JR.i32 (- _i 1))) (jloop)))))))
@@ -253,7 +254,7 @@
       (let/ec jreturn
         (when (< (JR.length _objectArray) (get-field f_currentIndex this))
             (begin
-            (jreturn (send (get-field f_arrayUtil this) jm_copyOfType_3 (get-field f_objectArray this) (get-field f_currentIndex this) (JR.className _objectArray)))))
+            (jreturn (send (get-field f_arrayUtil this) jm_copyOfType_3 (get-field f_objectArray this) (get-field f_currentIndex this) (JR.javaClass _objectArray)))))
         (JR.arraycopy (get-field f_objectArray this) 0 _objectArray 0 (get-field f_currentIndex this))
         (when (> (JR.length _objectArray) (get-field f_currentIndex this))
             (begin
@@ -287,6 +288,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicArrayList.jclassValue) BasicArrayList%)
+(JR.registerType "BasicArrayList" BasicArrayList%)
 
 (define BasicArrayList.jcell_SIZE 'jnone)
 (define (BasicArrayList.jstatic_SIZE)

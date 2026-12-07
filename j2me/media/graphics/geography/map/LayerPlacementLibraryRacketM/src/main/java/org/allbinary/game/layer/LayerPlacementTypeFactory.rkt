@@ -24,12 +24,14 @@
 (define LayerPlacementTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerPlacementTypeFactory")
     (field [f_MAP JR.null])
     (field [f_LEFT JR.null])
     (field [f_DOWN JR.null])
     (field [f_UP JR.null])
     (field [f_RIGHT JR.null])))
 (define (LayerPlacementTypeFactory.jclassValue) LayerPlacementTypeFactory%)
+(JR.registerType "LayerPlacementTypeFactory" LayerPlacementTypeFactory%)
 
 (define LayerPlacementTypeFactory.jcell_instance 'jnone)
 (define (LayerPlacementTypeFactory.jstatic_instance)
@@ -39,10 +41,10 @@
 
 (define (LayerPlacementTypeFactory.jinit_0 this)
     (set-field! f_MAP this (LayerPlacementType.jnew_1 (Integer.jstatic_MAX_VALUE)))
-    (set-field! f_LEFT this (LayerPlacementType.jnew_1 (JR.className (get-field f_LEFT (DirectionFactory.jm_getInstance_0)))))
-    (set-field! f_DOWN this (LayerPlacementType.jnew_1 (JR.className (get-field f_DOWN (DirectionFactory.jm_getInstance_0)))))
-    (set-field! f_UP this (LayerPlacementType.jnew_1 (JR.className (get-field f_UP (DirectionFactory.jm_getInstance_0)))))
-    (set-field! f_RIGHT this (LayerPlacementType.jnew_1 (JR.className (get-field f_RIGHT (DirectionFactory.jm_getInstance_0)))))
+    (set-field! f_LEFT this (LayerPlacementType.jnew_1 (send (get-field f_LEFT (DirectionFactory.jm_getInstance_0)) jm_getValue_0)))
+    (set-field! f_DOWN this (LayerPlacementType.jnew_1 (send (get-field f_DOWN (DirectionFactory.jm_getInstance_0)) jm_getValue_0)))
+    (set-field! f_UP this (LayerPlacementType.jnew_1 (send (get-field f_UP (DirectionFactory.jm_getInstance_0)) jm_getValue_0)))
+    (set-field! f_RIGHT this (LayerPlacementType.jnew_1 (send (get-field f_RIGHT (DirectionFactory.jm_getInstance_0)) jm_getValue_0)))
   (void))
 (define (LayerPlacementTypeFactory.jnew_0)
   (define this (new LayerPlacementTypeFactory% [jclass "LayerPlacementTypeFactory"]))

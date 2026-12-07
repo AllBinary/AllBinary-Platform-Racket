@@ -29,11 +29,13 @@
 (define ReleaseTouchInputToGameKeyEventAction%
   (class GameKeyCompleteMotionGestureInputEvent%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.touch.action.ReleaseTouchInputToGameKeyEventAction")
     (field [f_NONE JR.null])
     (define/override (jm_update_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (ReleaseTouchInputToGameKeyEventAction.jclassValue) ReleaseTouchInputToGameKeyEventAction%)
+(JR.registerType "ReleaseTouchInputToGameKeyEventAction" ReleaseTouchInputToGameKeyEventAction%)
 
 (JR.registerClass! ReleaseTouchInputToGameKeyEventAction% GameKeyCompleteMotionGestureInputEvent% #f)
 
@@ -46,14 +48,14 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! ReleaseTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Release Action" (get-field f_RELEASED (TouchMotionGestureFactory.jm_getInstance_0)) (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Release Action" (get-field f_RELEASED (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (set-field! f_NONE this (get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (void)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.className (get-field f_logUtil this)))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (send this jm_setGameKey_1 (get-field f_NONE this))
             (send this jm_setGameKeyEvent_1 (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_NONE this)))))))
 (define (ReleaseTouchInputToGameKeyEventAction.jnew_0)

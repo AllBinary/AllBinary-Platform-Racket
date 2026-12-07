@@ -30,6 +30,7 @@
 (define DirectionalAnalogLocationInputProcessor%
   (class AnalogLocationInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.DirectionalAnalogLocationInputProcessor")
     (field [f_logUtil JR.null])
     (field [f_inputProcessorArray JR.null])
     (field [f_gameKeyFactory JR.null])
@@ -42,9 +43,9 @@
     (define/override (jm_process_2 _allbinaryLayerManager _analogLocationInput)
     (let ([_customGPoint JR.null][_x JR.null][_y JR.null][_leftTrigger JR.null][_rightTrigger JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 "Unable to process analog input" this (get-field f_PROCESS _commonStrings) _e))])
+            (send (get-field f_logUtil this) jm_put_4 "Unable to process analog input" this (get-field f_PROCESS _commonStrings) _e)))])
             (set! _customGPoint JR.null)
             (set! _customGPoint (send _analogLocationInput jm_getCustomGPoint_0))
             (set! _x (send _customGPoint jm_getX_0))
@@ -53,27 +54,28 @@
             (set! _rightTrigger (send _analogLocationInput jm_getRightTrigger_0))
             (if (< _x 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_leftGameKeyEvent this) jm_getKey_0))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_leftGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_leftGameKeyEvent this) _x))
                 (when (> _x 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_rightGameKeyEvent this) jm_getKey_0))))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_rightGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_rightGameKeyEvent this) _x))))
             (if (< _y 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_downGameKeyEvent this) jm_getKey_0))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_downGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_downGameKeyEvent this) _y))
                 (when (> _y 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_upGameKeyEvent this) jm_getKey_0))))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_upGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_upGameKeyEvent this) _y))))
             (when (> _leftTrigger 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_leftTriggerGameKeyEvent this) jm_getKey_0)))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_leftTriggerGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_leftTriggerGameKeyEvent this) _leftTrigger)))
             (when (> _rightTrigger 0)
                 (begin
-                (JR.className (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_rightTriggerGameKeyEvent this) jm_getKey_0)))))))))
+                (send (vector-ref (get-field f_inputProcessorArray this) (send (get-field f_rightTriggerGameKeyEvent this) jm_getKey_0)) jm_processAnalog_3 _allbinaryLayerManager (get-field f_rightTriggerGameKeyEvent this) _rightTrigger)))))))
     (define/public (jm_getSourceId_0)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (DirectionalAnalogLocationInputProcessor.jclassValue) DirectionalAnalogLocationInputProcessor%)
+(JR.registerType "DirectionalAnalogLocationInputProcessor" DirectionalAnalogLocationInputProcessor%)
 
 (JR.registerClass! DirectionalAnalogLocationInputProcessor% AnalogLocationInputProcessor% #f)
 
@@ -91,9 +93,9 @@
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set-field! f_inputProcessorArray this _inputProcessorArray)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (set-field! f_leftGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_LEFT (get-field f_gameKeyFactory this))))
             (set-field! f_rightGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_RIGHT (get-field f_gameKeyFactory this))))
             (set-field! f_upGameKeyEvent this (send (GameKeyEventFactory.jm_getInstance_0) jm_getInstanceForInput_2 this (get-field f_UP (get-field f_gameKeyFactory this))))

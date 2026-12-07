@@ -33,6 +33,7 @@
 (define HighScoresPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresPaintable")
     (field [f_displayInfoSingleton JR.null])
     (field [f_myFontProcessor JR.null])
     (field [f_basicColor JR.null])
@@ -56,14 +57,14 @@
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _width (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0))
         (set! _height (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0))
-        (send _graphics jm_setColor_1 (send (send this jm_getBasicColorP_0) jm_intValue_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0))
         (set! _heading (send (get-field f_highScores this) jm_getHeading_0))
-        (set! _topScoresWidth (arithmetic-shift (JR.className (send _graphics jm_getFont_0)) (- (bitwise-and 1 31))))
+        (set! _topScoresWidth (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 _heading) (- (bitwise-and 1 31))))
         (set! _charHeight (get-field f_charHeight this))
         (send _graphics jm_drawString_4 _heading (JR.i32 (- (arithmetic-shift _width (- (bitwise-and 1 31))) _topScoresWidth)) _charHeight (get-field f_anchor this))
         (send _graphics jm_drawString_4 (send (get-field f_highScores this) jm_getColumnOneHeading_0) 10 (JR.i32 (* _charHeight 3)) (get-field f_anchor this))
         (set! _columnTwoHeading (send (get-field f_highScores this) jm_getColumnTwoHeading_0))
-        (set! _columnTwoHeadingWidth (JR.className (send _graphics jm_getFont_0)))
+        (set! _columnTwoHeadingWidth (send (send _graphics jm_getFont_0) jm_stringWidth_1 _columnTwoHeading))
         (send _graphics jm_drawString_4 _columnTwoHeading (JR.i32 (- (JR.i32 (- _width 10)) _columnTwoHeadingWidth)) (JR.i32 (* _charHeight 3)) (get-field f_anchor this))
         (set! _index 4)
         (set! _largestSecondColumnWidth _columnTwoHeadingWidth)
@@ -74,7 +75,7 @@
         (let/ec jbreak (let jloop () (when (and (< _vectorIndex _size) (< (JR.i32 (* _charHeight _index)) (JR.i32 (- _height (JR.i32 (* _charHeight 2))))))
                 (let/ec jcontinue
             (set! _highScore (vector-ref (get-field f_objectArray _list) _vectorIndex))
-            (set! _nextScoreWidth (JR.className (send _graphics jm_getFont_0)))
+            (set! _nextScoreWidth (send (send _graphics jm_getFont_0) jm_stringWidth_1 (send _highScore jm_getScoreString_0)))
             (when (> _nextScoreWidth _largestSecondColumnWidth)
                 (begin
                 (set! _largestSecondColumnWidth _nextScoreWidth)))
@@ -100,6 +101,7 @@
       (let/ec jreturn
         (set-field! f_highScores this _highScores))))))
 (define (HighScoresPaintable.jclassValue) HighScoresPaintable%)
+(JR.registerType "HighScoresPaintable" HighScoresPaintable%)
 
 (JR.registerClass! HighScoresPaintable% Paintable% #f)
 

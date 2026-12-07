@@ -44,6 +44,7 @@
 (define ScrollSelectionForm%
   (class PaintableForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ScrollSelectionForm")
     (field [f_rectangleCollisionUtil JR.null])
     (field [f_border 0])
     (field [f_halfBorder 0])
@@ -147,7 +148,7 @@
         (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
         (send _stringBuffer jm_append_1 (get-field f_TOTAL_LABEL _commonLabels))
         (send _stringBuffer jm_appendint_1 _size)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX))
         (set! _item JR.null)
         (set! _width 0)
         (set! _height 0)
@@ -162,24 +163,24 @@
             (set! _diffX (send (get-field f_formTypeItemIndexDx this) jm_getDx_4 _index _item _dx _dy))
             (when (send (get-field f_rectangleCollisionUtil this) jm_isInside_6 _diffX (JR.i32 (- _dy (get-field f_halfBorder this))) (JR.i32 (+ (JR.i32 (+ _diffX _width)) (get-field f_border this))) (JR.i32 (+ (JR.i32 (+ (JR.i32 (+ _dy _height)) (get-field f_halfBorder this))) 1)) (send _point jm_getX_0) (send _point jm_getY_0))
                 (begin
-                (send _stringBuffer jm_delete_2 0 (send _stringBuffer jm_length_0))
+                (send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
                 (send _stringBuffer jm_append_1 (get-field f_ITEM_LABEL _commonLabels))
                 (send _stringBuffer jm_append_1 (send _item jm_getLabel_0))
                 (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
                 (send _stringBuffer jm_append_1 (get-field f_INDEX_LABEL _commonLabels))
                 (send _stringBuffer jm_appendint_1 _index)
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (ScrollSelectionForm.jstatic_GET_SELECTED_INDEX))
                 (jreturn _index)))
             (if (eq? (get-field f_formType this) (get-field f_HORIZONTAL_FORM _formTypeFactory))
                 (begin
                 (set! _dx (JR.i32 (+ (JR.i32 (+ _dx _width)) (get-field f_border this))))
-                (when (> _dx (JR.className (get-field f_rectangle this)))
+                (when (> _dx (send (get-field f_rectangle this) jm_getMaxX_0))
                     (begin
                     (jbreak (void)))))
                 (if (eq? (get-field f_formType this) (get-field f_VERTICAL_CENTER_FORM _formTypeFactory))
                 (begin
                 (set! _dy (JR.i32 (+ (JR.i32 (+ _dy _height)) (get-field f_border this))))
-                (when (> _dy (JR.className (get-field f_rectangle this)))
+                (when (> _dy (send (get-field f_rectangle this) jm_getMaxY_0))
                     (begin
                     (jbreak (void)))))
                 (if (eq? (get-field f_formType this) (get-field f_NULL_FORM_TYPE _formTypeFactory))
@@ -231,9 +232,9 @@
     (define/public (jm_isInForm_1 _point)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_rectangleCollisionUtil this) jm_isInside_6 (get-field f_x this) (JR.i32 (- (get-field f_y this) (get-field f_halfBorder this))) (JR.i32 (+ (JR.className (get-field f_rectangle this)) (get-field f_border this))) (JR.i32 (+ (JR.className (get-field f_rectangle this)) (get-field f_border this))) (send _point jm_getX_0) (send _point jm_getY_0))
+        (when (send (get-field f_rectangleCollisionUtil this) jm_isInside_6 (get-field f_x this) (JR.i32 (- (get-field f_y this) (get-field f_halfBorder this))) (JR.i32 (+ (send (get-field f_rectangle this) jm_getMaxX_0) (get-field f_border this))) (JR.i32 (+ (send (get-field f_rectangle this) jm_getMaxY_0) (get-field f_border this))) (send _point jm_getX_0) (send _point jm_getY_0))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _point)) jm_append_1 (ScrollSelectionForm.jstatic_INSIDE_FORM)) jm_toString_0) this (ScrollSelectionForm.jstatic_IS_IN_FORM))
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_paintItem_5 _graphics _index _item _x _y)
@@ -242,14 +243,14 @@
         (send _item jm_paintXY_3 _graphics _x _y)
         (set! _width (send _item jm_getMinimumWidth_0))
         (set! _height (send _item jm_getMinimumHeight_0))
-        (send _graphics jm_setColor_1 (send (send this jm_getButtonBasicColor_0) jm_intValue_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (send this jm_getButtonBasicColor_0) 'jm_intValue_0))
         (set! _adjustedBorder 3)
         (send _graphics jm_drawRect_4 (JR.i32 (- (JR.i32 (- _x (get-field f_halfBorder this))) _adjustedBorder)) (JR.i32 (- (JR.i32 (- _y (get-field f_halfBorder this))) _adjustedBorder)) (JR.i32 (+ (JR.i32 (+ _width (get-field f_border this))) (get-field f_adjustedExtraBorder this))) (JR.i32 (+ (JR.i32 (+ _height (get-field f_border this))) (get-field f_adjustedExtraBorder this))))
         (jreturn (send (get-field f_scrollSelectionFormFormTypeItemIndexPaintable this) jm_paint_5 _graphics _index _item _x _y)))))
     (define/public (jm_paintUnselectedItem_5 _graphics _index _item _x _y)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 (send (send this jm_getButtonBasicColor_0) jm_intValue_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (send this jm_getButtonBasicColor_0) 'jm_intValue_0))
         (send _item jm_paintUnselected_3 _graphics _x _y)
         (jreturn (send (get-field f_scrollSelectionFormFormTypeItemIndexPaintable this) jm_paint_5 _graphics _index _item _x _y)))))
     (define/public (jm_getDiffX_1 _item)
@@ -273,6 +274,7 @@
       (let/ec jreturn
         (jreturn (get-field f_buttonBasicColor this)))))))
 (define (ScrollSelectionForm.jclassValue) ScrollSelectionForm%)
+(JR.registerType "ScrollSelectionForm" ScrollSelectionForm%)
 
 (JR.registerClass! ScrollSelectionForm% PaintableForm% #f)
 
@@ -344,11 +346,11 @@
   (JR.clinitChain PaintableForm%)
     (let ([_commonStrings JR.null][_logUtil JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) _logUtil (get-field f_EXCEPTION _commonStrings) _e)
-            (jreturn (PaintableForm.jm_getNullPaintableForm_0)))])
+            (jreturn (PaintableForm.jm_getNullPaintableForm_0))))])
             (if (eq? _formPaintableFactory (ItemPaintableFactory.jm_getInstance_0))
                 (begin
                 (jreturn (ScrollSelectionForm.jnew_7 _title _items _formPaintableFactory _border (JR.i32 (- 3)) _backgroundBasicColor _foregroundBasicColor)))

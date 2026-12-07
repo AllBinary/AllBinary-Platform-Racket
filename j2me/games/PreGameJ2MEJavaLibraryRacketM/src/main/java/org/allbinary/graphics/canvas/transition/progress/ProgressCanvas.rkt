@@ -44,6 +44,7 @@
 (define ProgressCanvas%
   (class RunnableCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ProgressCanvas")
     (field [f_hasPainted #f])
     (field [f_backgroundBasicColor JR.null])
     (field [f_GAUGE_PAINTABLE JR.null])
@@ -88,7 +89,7 @@
     (define/public (jm_start_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_START_METHOD_NAME (get-field f_commonStrings this)))
         (send this jm_setBackground_1 #t)
         (send (get-field f_gauge this) jm_setHeight_1 30)
         (send (get-field f_gauge this) jm_setLabel_1 (get-field f_PLEASE_WAIT (get-field f_commonStrings this)))
@@ -100,7 +101,7 @@
     (define/public (jm_startBackground_1 _background)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_START_BACKGROUND this))
         (send this jm_setBackground_1 _background)
         (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
         (send (get-field f_gauge this) jm_setLabel_1 (get-field f_backgroundLabel this))
@@ -122,7 +123,7 @@
     (define/public (jm_end_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_END_METHOD_NAME (get-field f_commonStrings this)))
         (send (get-field f_gauge this) jm_setValue_1 (send this jm_getMaxValue_0))
         (send this jm_endActual_0)
         (set-field! f_paintable this (NullPaintable.jm_getInstance_0)))))
@@ -174,11 +175,11 @@
     (let ()
       (let/ec jreturn
         (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-        (send _graphics jm_setColor_1 (send (get-field f_backgroundBasicColor this) jm_intValue_0))
-        (send _graphics jm_fillRect_4 0 0 (JR.className (get-field f_displayInfo this)) (JR.className (get-field f_displayInfo this)))
+        (send _graphics jm_setColor_1 (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0))
+        (send _graphics jm_fillRect_4 0 0 (send (get-field f_displayInfo this) jm_getLastWidth_0) (send (get-field f_displayInfo this) jm_getLastHeight_0))
         (send (get-field f_gauge this) jm_paintXY_3 _graphics 0 0)
         (set-field! f_hasPainted this #t))))
-    (define/public (jm_paintThreed_1 _graphics)
+    (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getValue_0)
@@ -202,6 +203,7 @@
       (let/ec jreturn
         (jreturn (get-field f_background this)))))))
 (define (ProgressCanvas.jclassValue) ProgressCanvas%)
+(JR.registerType "ProgressCanvas" ProgressCanvas%)
 
 (JR.registerClass! ProgressCanvas% RunnableCanvas% #f)
 
@@ -226,7 +228,7 @@
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-            (JR.className (get-field f_pathFindingThreadPool this)))))]
+            (send (get-field f_pathFindingThreadPool this) jm_runAPriorityTask_0))))]
       [janon (new (class (Processor.jclassValue) (super-new)
         (define/override (jm_process_0) (janon_m1 this))) [jclass "Processor"])])
     (JR.clinitChain (Processor.jclassValue))

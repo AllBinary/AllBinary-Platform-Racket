@@ -28,6 +28,7 @@
 (define CustomTextAnimation%
   (class TextAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.CustomTextAnimation")
     (inherit/super jm_paintXYNoUpdate_3)
     (field [f_fontDebugFactory JR.null])
     (field [f_fontSize 0])
@@ -38,7 +39,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_existingFont JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (set! _existingFont (send _graphics jm_getFont_0))
         (send (get-field f_fontDebugFactory this) jm_setFont_2 (get-field f_font this) _graphics)
         (super jm_paintXYNoUpdate_3 _graphics _x _y)
@@ -80,6 +81,7 @@
       (let/ec jreturn
         (jreturn (send (get-field f_font this) jm_getHeight_0)))))))
 (define (CustomTextAnimation.jclassValue) CustomTextAnimation%)
+(JR.registerType "CustomTextAnimation" CustomTextAnimation%)
 
 (JR.registerClass! CustomTextAnimation% TextAnimation% #f)
 

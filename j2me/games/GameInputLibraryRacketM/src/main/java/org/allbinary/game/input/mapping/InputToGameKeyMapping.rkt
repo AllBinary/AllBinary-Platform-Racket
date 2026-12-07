@@ -32,6 +32,7 @@
 (define InputToGameKeyMapping%
   (class InputMapping%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.InputToGameKeyMapping")
     (field [f_gameKeyFactory JR.null])
     (field [f_mappedGameKeys JR.null])
     (field [f_platformToGameKeyMapping JR.null])
@@ -80,7 +81,7 @@
     (define/override (jm_remove_2 _input _mappedToInput)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _input)) jm_append_1 " == ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _mappedToInput)) jm_toString_0) this "InputToGameKeyMapping::remove")
         (super jm_remove_2 _input _mappedToInput)
         (send this jm_set_2 _input (get-field f_NONE (get-field f_gameKeyFactory this))))))
     (define/public (jm_set_2 _input _mappedToInput)
@@ -103,7 +104,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_platformToGameKeyMapping this)))
                 (let/ec jcontinue
-            (when (= (JR.className (vector-ref (get-field f_platformToGameKeyMapping this) _index)) _id)
+            (when (= (send (vector-ref (get-field f_platformToGameKeyMapping this) _index) jm_getId_0) _id)
                 (begin
                 (set! _input (send _inputFactory jm_getInstanceById_1 _index))
                 (when (not (JR.null? _input))
@@ -134,7 +135,7 @@
             (set! _index (JR.length (get-field f_mappedGameKeys this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _nextKey (send _canvas jm_getKeyCode_1 (JR.className (vector-ref (get-field f_mappedGameKeys this) _index))))
+            (set! _nextKey (send _canvas jm_getKeyCode_1 (send (vector-ref (get-field f_mappedGameKeys this) _index) jm_getId_0)))
             (when (< _nextKey _smallestKey)
                 (begin
                 (set! _smallestKey _nextKey)))) (jloop)))))
@@ -142,8 +143,8 @@
     (define/public (jm_init_1 _canvas)
     (let ([_negativePlatformToGameKeyMapping JR.null][_smallestKey JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_t)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_t (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _t)))])
             (set! _negativePlatformToGameKeyMapping (JR.newArray JR.null 0))
             (set! _smallestKey (send this jm_getSmallestCanvasGameKeyCode_1 _canvas))
             (when (< _smallestKey 0)
@@ -187,6 +188,7 @@
             (begin
             (jreturn (get-field f_NONE (get-field f_gameKeyFactory this)))))))))))
 (define (InputToGameKeyMapping.jclassValue) InputToGameKeyMapping%)
+(JR.registerType "InputToGameKeyMapping" InputToGameKeyMapping%)
 
 (JR.registerClass! InputToGameKeyMapping% InputMapping% #f)
 
@@ -206,7 +208,7 @@
     (set-field! f_negativePlatformToGameKeyMapping this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (send this jm_clear_0))))
 (define (InputToGameKeyMapping.jnew_0)
   (JR.clinitChain InputMapping%)

@@ -38,6 +38,7 @@
 (define CommandFormInputProcessor%
   (class BasicMenuInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.CommandFormInputProcessor")
     (field [f_MOTION_GESTURE_SOURCE_ID 0])
     (field [f_CLICK_DELAY 0])
     (field [f_clickTimeHelper JR.null])
@@ -66,7 +67,7 @@
       (let/ec jreturn
         (set! _commandCurrentSelectionForm (get-field f_form this))
         (set! _command (send _commandCurrentSelectionForm jm_getSelectedCommand_0))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send _command jm_toString_0) this (get-field f_PROCESS_COMMAND this))
         (set! _features (Features.jm_getInstance_0))
         (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
         (if (and (and (SWTUtil.jstatic_isSWT) (send _features jm_isFeature_1 (get-field f_OPENGL _openGLFeatureFactory))) (not (eq? _command (get-field f_EXIT_COMMAND (GameCommandsFactory.jm_getInstance_0)))))
@@ -82,9 +83,9 @@
     (define/override (jm_processInputList_0)
     (let ([_motionInputsIndex JR.null][_list JR.null][_size JR.null][_key JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this))
-            (jreturn (JR.i32 (- 1))))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PROCESS_INPUT (get-field f_gameInputStrings this)) _e)
+            (jreturn (JR.i32 (- 1)))))])
             (set! _motionInputsIndex (send this jm_processMotionInputs_0))
             (set! _list (send this jm_getGameKeyEventList_0))
             (set! _size (send _list jm_size_0))
@@ -111,12 +112,12 @@
     (define/public (jm_processMotionInputs_0)
     (let ([_lastIndex JR.null][_motionGestureEvent JR.null])
       (let/ec jreturn
-        (set! _lastIndex (JR.i32 (- (JR.className (get-field f_motionGestureEventList this)) 1)))
+        (set! _lastIndex (JR.i32 (- (send (get-field f_motionGestureEventList this) jm_size_0) 1)))
         (when (>= _lastIndex 0)
             (begin
             (set! _motionGestureEvent (vector-ref (get-field f_objectArray (get-field f_motionGestureEventList this)) _lastIndex))
             (send this jm_processMotionInput_1 _motionGestureEvent)))
-        (JR.className (get-field f_motionGestureEventList this))
+        (send (get-field f_motionGestureEventList this) jm_clear_0)
         (jreturn _lastIndex))))
     (define/public (jm_processMotionInput_1 _motionGestureEvent)
     (let ([_touchMotionGestureFactory JR.null][_motionGestureInput JR.null][_point JR.null][_index JR.null])
@@ -145,7 +146,7 @@
                 (begin
                 (when (not (send (get-field f_doubleClickTimeHelper this) jm_isTimeTNT_0))
                     (begin
-                    (JR.className (get-field f_logUtil this))
+                    (send (get-field f_logUtil this) jm_putF_3 "Double Press" this (get-field f_PROCESS_MOTION_INPUT (get-field f_gameInputStrings this)))
                     (send this jm_processCommand_0)))
                 (set-field! f_delay (get-field f_doubleClickTimeHelper this) (get-field f_DOUBLE_CLICK_DELAY this))
                 (send (get-field f_doubleClickTimeHelper this) jm_setStartTimeTNT_0)))
@@ -159,6 +160,7 @@
       (let/ec jreturn
         (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (send (get-field f_form this) jm_toString_0)) jm_toString_0)))))))
 (define (CommandFormInputProcessor.jclassValue) CommandFormInputProcessor%)
+(JR.registerType "CommandFormInputProcessor" CommandFormInputProcessor%)
 
 (JR.registerClass! CommandFormInputProcessor% BasicMenuInputProcessor% #f)
 

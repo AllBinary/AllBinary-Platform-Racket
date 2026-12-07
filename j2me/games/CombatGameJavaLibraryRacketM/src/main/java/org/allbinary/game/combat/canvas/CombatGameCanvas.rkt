@@ -31,6 +31,7 @@
 (define CombatGameCanvas%
   (class AllBinaryGameCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.canvas.CombatGameCanvas")
     (define/public (jm_CombatGameCanvas_init_0)
     (let ()
       (let/ec jreturn
@@ -64,7 +65,7 @@
             (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index))) (jloop))))))))
+            (send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_process_1 (get-field f_gameLayerManager this))) (jloop))))))))
     (define/override (jm_cleanupGame_0)
     (let ([_index JR.null])
       (let/ec jreturn
@@ -73,7 +74,7 @@
             (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (JR.className (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index)))) (jloop)))))
+            (send (send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_getList_0) jm_clear_0)) (jloop)))))
         (send (GroupLayerManagerListener.jm_getInstance_0) jm_clear_0)
         (send (GroupLayerManagerListener.jm_getInstance_0) jm_log_0)
         (send (DestroyedEventHandler.jm_getInstance_0) jm_removeAllListeners_0)
@@ -81,8 +82,9 @@
     (define/public (jm_cleanupManager_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_gameLayerManager this)))))))
+        (send (get-field f_gameLayerManager this) jm_cleanup_0))))))
 (define (CombatGameCanvas.jclassValue) CombatGameCanvas%)
+(JR.registerType "CombatGameCanvas" CombatGameCanvas%)
 
 (JR.registerClass! CombatGameCanvas% AllBinaryGameCanvas% #f)
 

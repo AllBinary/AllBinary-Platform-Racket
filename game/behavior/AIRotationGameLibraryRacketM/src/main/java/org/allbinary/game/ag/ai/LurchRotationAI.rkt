@@ -23,6 +23,7 @@
 (define LurchRotationAI%
   (class LurchAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.LurchRotationAI")
     (field [f_rotationAnimationInterface JR.null])
     (define/override (jm_reverse_0)
     (let ()
@@ -35,16 +36,17 @@
         (if (eq? (get-field f_currentRelativeAngle this) 0)
             (begin
             (set! _rotationAnimationInterface (get-field f_rotationAnimationInterface this))
-            (set! _angleIncrementInfo (JR.className (send _rotationAnimationInterface jm_getAngleInfoP_0)))
+            (set! _angleIncrementInfo (send (send _rotationAnimationInterface jm_getAngleInfoP_0) jm_getAngleIncrementInfo_0))
             (set! _rotationAnimationInterfaceCompositeInterface (send this jm_getOwnerLayerInterface_0))
-            (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_RIGHT_FRAME _angleIncrementInfo))))
+            (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.valueCall (get-field f_RIGHT_FRAME _angleIncrementInfo) 'jm_intValue_0)))
             (when (eq? (get-field f_currentRelativeAngle this) 180)
             (begin
             (set! _rotationAnimationInterface (get-field f_rotationAnimationInterface this))
-            (set! _angleIncrementInfo (JR.className (send _rotationAnimationInterface jm_getAngleInfoP_0)))
+            (set! _angleIncrementInfo (send (send _rotationAnimationInterface jm_getAngleInfoP_0) jm_getAngleIncrementInfo_0))
             (set! _rotationAnimationInterfaceCompositeInterface (send this jm_getOwnerLayerInterface_0))
-            (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.className (get-field f_LEFT_FRAME _angleIncrementInfo)))))))))))
+            (send _rotationAnimationInterfaceCompositeInterface jm_setFrame_1 (JR.valueCall (get-field f_LEFT_FRAME _angleIncrementInfo) 'jm_intValue_0))))))))))
 (define (LurchRotationAI.jclassValue) LurchRotationAI%)
+(JR.registerType "LurchRotationAI" LurchRotationAI%)
 
 (JR.registerClass! LurchRotationAI% LurchAI% #f)
 

@@ -26,13 +26,14 @@
 (define ColorFillBasePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.ColorFillBasePaintable")
     (field [f_basicColor JR.null])
     (field [f_colorP 0])
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
         (set-field! f_basicColor this _basicColor)
-        (send this jm_setColor_1 (send (send this jm_getBasicColorP_0) jm_intValue_0)))))
+        (send this jm_setColor_1 (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0)))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -49,6 +50,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ColorFillBasePaintable.jclassValue) ColorFillBasePaintable%)
+(JR.registerType "ColorFillBasePaintable" ColorFillBasePaintable%)
 
 (JR.registerClass! ColorFillBasePaintable% Paintable% #f)
 

@@ -25,6 +25,7 @@
 (define TouchButtonsPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonsPaintable")
     (field [f_foregroundBasicColor JR.null])
     (field [f_foregroundColor 0])
     (field [f_basicSetColorUtil JR.null])
@@ -48,6 +49,7 @@
             (set! _touchButton (vector-ref (get-field f_objectArray _list) _index))
             (send _touchButton jm_paintHint_1 _graphics)) (jloop))))))))))
 (define (TouchButtonsPaintable.jclassValue) TouchButtonsPaintable%)
+(JR.registerType "TouchButtonsPaintable" TouchButtonsPaintable%)
 
 (JR.registerClass! TouchButtonsPaintable% Paintable% #f)
 
@@ -60,7 +62,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_foregroundBasicColor this _basicColor)
-        (set-field! f_foregroundColor this (send _basicColor jm_intValue_0)))))
+        (set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0)))))
 (define (TouchButtonsPaintable.jnew_1 _basicColor)
   (JR.clinitChain Paintable%)
   (define this (new TouchButtonsPaintable% [jclass "TouchButtonsPaintable"]))

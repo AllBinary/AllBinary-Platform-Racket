@@ -34,6 +34,7 @@
 (define TestingInputSingleton%
   (class AllBinaryGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.TestingInputSingleton")
     (field [f_inputProcessorArray JR.null])
     (field [f_testInputPaintable JR.null])
     (define/public (jm_initInputProcessors_0)
@@ -117,13 +118,13 @@
                 (let/ec jcontinue
             (set! _gameKeyEvent (vector-ref (get-field f_objectArray _list) _index))
             (set! _key (send _gameKeyEvent jm_getKey_0))
-            (JR.className (vector-ref (get-field f_inputProcessorArray this) _key)))
+            (send (vector-ref (get-field f_inputProcessorArray this) _key) jm_processEvent_2 _allbinaryLayerManager (GameKeyEvent.jstatic_NONE)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_processInput_1 _allbinaryLayerManager)
     (let ()
       (let/ec jreturn
         (send this jm_processInputList_2 _allbinaryLayerManager (send this jm_getGameKeyEventList_0))
-        (JR.className (send this jm_getGameKeyEventList_0)))))
+        (send (send this jm_getGameKeyEventList_0) jm_clear_0))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
@@ -133,6 +134,7 @@
       (let/ec jreturn
         (jreturn #t))))))
 (define (TestingInputSingleton.jclassValue) TestingInputSingleton%)
+(JR.registerType "TestingInputSingleton" TestingInputSingleton%)
 
 (JR.registerClass! TestingInputSingleton% AllBinaryGameLayer% #f)
 

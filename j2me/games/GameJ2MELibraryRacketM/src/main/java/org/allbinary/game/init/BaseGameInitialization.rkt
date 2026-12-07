@@ -37,6 +37,7 @@
 (define BaseGameInitialization%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.init.BaseGameInitialization")
     (field [f_resourceInitializationArray JR.null])
     (field [f_portion 0])
     (field [f_initialized #f])
@@ -54,17 +55,17 @@
       (let/ec jreturn
         (when (send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (get-field f_INPUT_MAPPING (InputFeatureFactory.jm_getInstance_0)))
             (begin
-            (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0))
+            (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_init_1 _abeClientInformation)
             (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Game Keys")
             (send (ChangedGameFeatureListener.jm_getInstance_0) jm_remove_1 (get-field f_INPUT_MAPPING (InputFeatureFactory.jm_getInstance_0))))))))
     (define/public (jm_init_3 _abeClientInformation _commandListener _level)
     (let ([_resourceLoadingLevelFactory JR.null][_localPortion JR.null][_progressCanvas JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (when (and (not (send this jm_isInitialized_0)) (or (= _level (JR.className (get-field f_LOAD_ALL _resourceLoadingLevelFactory))) (= _level (JR.className (get-field f_LOAD_EARLY _resourceLoadingLevelFactory)))))
+        (when (and (not (send this jm_isInitialized_0)) (or (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)) (= _level (send (get-field f_LOAD_EARLY _resourceLoadingLevelFactory) jm_getLevel_0))))
             (begin
             (set! _localPortion 40)
-            (when (= _level (JR.className (get-field f_LOAD_EARLY _resourceLoadingLevelFactory)))
+            (when (= _level (send (get-field f_LOAD_EARLY _resourceLoadingLevelFactory) jm_getLevel_0))
                 (begin
                 (set! _localPortion 8)))
             (send this jm_setInitialized_1 #t)
@@ -73,31 +74,31 @@
             (send (GameKeyEventFactory.jm_getInstance_0) jm_init_0)
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (send _progressCanvas jm_addNormalPortion_2 _localPortion "Game Key Events")
-            (send (BasicTouchInputFactory.jm_getInstance_0) jm_init_1 (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+            (send (BasicTouchInputFactory.jm_getInstance_0) jm_init_1 (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
             (CancelTouchButtonInputFactory.jm_getInstance_0)
             (send _progressCanvas jm_addNormalPortion_2 _localPortion "Touch Input")
             (send (CompleteMotionGestureInputToGameMotionGestureInput.jm_getInstance_0) jm_init_0)
             (send _progressCanvas jm_addNormalPortion_2 _localPortion "Motion Input")
             (GameFeatureImageCacheFactory.jm_init_0)
             (send _progressCanvas jm_addNormalPortion_2 _localPortion "Image Cache")
-            (JR.className (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_RESOURCES this))))))))
+            (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_RESOURCES this)) jm_init_0))))))
     (define/public (jm_resourceInitialization_1 _level)
     (let ([_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (when (and (send this jm_resourceAnimationChange_0) (= _level (JR.className (get-field f_LOAD_EARLY _resourceLoadingLevelFactory))))
+        (when (and (send this jm_resourceAnimationChange_0) (= _level (send (get-field f_LOAD_EARLY _resourceLoadingLevelFactory) jm_getLevel_0)))
             (begin
             (send this jm_clearResources_0)
-            (JR.className (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_CHANGABLE_RESOURCES this)))))
-        (when (and (send this jm_resourceAnimationChange_0) (= _level (JR.className (get-field f_LOAD_ALL _resourceLoadingLevelFactory))))
+            (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_CHANGABLE_RESOURCES this)) jm_init_0)))
+        (when (and (send this jm_resourceAnimationChange_0) (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)))
             (begin
             (when (get-field f_allLoaded this)
                 (begin
                 (send this jm_clearResources_0)))
-            (when (= (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_getList_0)) 0)
+            (when (= (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_getList_0) jm_size_0) 0)
                 (begin
-                (JR.className (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_CHANGABLE_RESOURCES this)))))
-            (JR.className (vector-ref (get-field f_resourceInitializationArray this) (get-field f_GAME_CHANGABLE_RESOURCES this)))
+                (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_EARLY_CHANGABLE_RESOURCES this)) jm_init_0)))
+            (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_GAME_CHANGABLE_RESOURCES this)) jm_init_0)
             (set-field! f_allLoaded this #t))))))
     (define/public (jm_resourceAnimationChange_0)
     (let ([_changedGameFeatureListener JR.null][_gameConfigurationCentral JR.null])
@@ -140,6 +141,7 @@
       (let/ec jreturn
         (jreturn (get-field f_initialized this)))))))
 (define (BaseGameInitialization.jclassValue) BaseGameInitialization%)
+(JR.registerType "BaseGameInitialization" BaseGameInitialization%)
 
 (define BaseGameInitialization.jcell_NULL_BASE_GAME_INITIALIZATION 'jnone)
 (define (BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION)

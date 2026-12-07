@@ -34,6 +34,7 @@
 (define InputMappingHelpPaintable%
   (class HelpPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.help.InputMappingHelpPaintable")
     (inherit/super jm_setInputInfoP_1)
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
@@ -74,10 +75,10 @@
                 (let/ec jcontinue
             (set! _list (vector-ref (get-field f_keyMappingArray this) _index))
             (set! _keyMappings (send this jm_get_1 _list))
-            (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+            (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (set! _actionString (send (send (send (send (send _stringMaker jm_append_1 (vector-ref _inputInfo _index)) jm_append_1 (get-field f_COLON (get-field f_commonSeps this))) jm_append_1 (get-field f_SPACE (get-field f_commonSeps this))) jm_append_1 (get-field f_SPACE (get-field f_commonSeps this))) jm_toString_0))
             (vector-set! (get-field f_actionStringArray _updateMyFontProperties) _index _actionString)
-            (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+            (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (vector-set! (get-field f_keymappingBeginWidthArray _updateMyFontProperties) _index (arithmetic-shift (send _font jm_stringWidth_1 (send (send (send _stringMaker jm_append_1 (vector-ref (get-field f_actionStringArray _updateMyFontProperties) _index)) jm_append_1 _keyMappings) jm_toString_0)) (- (bitwise-and 1 31))))
             (vector-set! (get-field f_actionStringDeltaXArray _updateMyFontProperties) _index (send _font jm_stringWidth_1 _actionString))
             (set! _size2 (send _list jm_size_0))
@@ -129,7 +130,7 @@
                 (let/ec jcontinue
             (set! _gameInputMapping (vector-ref (get-field f_gameInputMappingArray this) _index))
             (set! _gameKey (send _gameInputMapping jm_getGameKey_0))
-            (set! _list (JR.className (send _gameKeyMapping jm_getInputMapping_0)))
+            (set! _list (send (send _gameKeyMapping jm_getInputMapping_0) jm_getMappedInput_1 _gameKey))
             (set! _size2 (send _list jm_size_0))
             (vector-set! _inputBasicColorArray _index (JR.newArray JR.null _size2))
             (begin
@@ -140,13 +141,13 @@
                     (set! _index2 (JR.i32 (+ _index2 1))) (jloop)))))
             (if (eq? _gameKey _selectedGameKey)
                 (begin
-                (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+                (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringMaker jm_append_1 "Found: selected GameKey: ") jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 _selectedGameKey)) jm_toString_0) this (get-field f_UPDATE (get-field f_commonStrings this)))
                 (vector-set! _actionBasicColor _index (get-field f_selectedBasicColor this))
                 (set! _indexOfSelectedInput (send _list jm_indexOf_1 _selectedInput))
                 (when (>= _indexOfSelectedInput 0)
                     (begin
-                    (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
+                    (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                     (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringMaker jm_append_1 "Found: selected Input: ") jm_append_1 (send (get-field f_stringUtil this) jm_toString_1 _selectedInput)) jm_toString_0) this (get-field f_UPDATE (get-field f_commonStrings this)))
                     (vector-set! (vector-ref _inputBasicColorArray _index) _indexOfSelectedInput (get-field f_selectedBasicColor this)))))
                 (begin
@@ -187,9 +188,9 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_inputInfo JR.null][_size JR.null][_y JR.null][_deltaX JR.null][_size2 JR.null][_actionString JR.null][_input JR.null][_list JR.null][_sep JR.null][_beginWidth JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
-        (set! _halfWidth (JR.className (get-field f_displayInfo this)))
-        (send _graphics jm_setColor_1 (JR.className (get-field f_basicColor this)))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (set! _halfWidth (send (get-field f_displayInfo this) jm_getLastHalfWidth_0))
+        (send _graphics jm_setColor_1 (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0))
         (send _graphics jm_drawString_4 (get-field f_title this) (JR.i32 (- _halfWidth (get-field f_titleBeginWidth this))) (get-field f_charHeight (get-field f_updateMyFontProperties this)) (get-field f_anchor this))
         (set! _inputInfo (get-field f_inputInfo this))
         (set! _size (JR.length _inputInfo))
@@ -210,7 +211,7 @@
             (set! _list (vector-ref (get-field f_keyMappingArray this) _index))
             (set! _size2 (send _list jm_size_0))
             (set! _beginWidth (vector-ref (get-field f_keymappingBeginWidthArray (get-field f_updateMyFontProperties this)) _index))
-            (send _graphics jm_setColor_1 (JR.className (vector-ref (get-field f_actionBasicColor this) _index)))
+            (send _graphics jm_setColor_1 (JR.valueCall (vector-ref (get-field f_actionBasicColor this) _index) 'jm_intValue_0))
             (set! _actionString (vector-ref (get-field f_actionStringArray (get-field f_updateMyFontProperties this)) _index))
             (send _graphics jm_drawString_4 _actionString (JR.i32 (+ (JR.i32 (- _halfWidth _beginWidth)) _deltaX)) _y (get-field f_anchor this))
             (set! _deltaX (JR.i32 (+ _deltaX (vector-ref (get-field f_actionStringDeltaXArray (get-field f_updateMyFontProperties this)) _index))))
@@ -219,16 +220,17 @@
                 (let/ec jbreak (let jloop () (when (< _index2 _size2)
                     (let/ec jcontinue
                 (set! _input (vector-ref (get-field f_objectArray _list) _index2))
-                (send _graphics jm_setColor_1 (JR.className (vector-ref (vector-ref (get-field f_inputBasicColorArray this) _index) _index2)))
+                (send _graphics jm_setColor_1 (JR.valueCall (vector-ref (vector-ref (get-field f_inputBasicColorArray this) _index) _index2) 'jm_intValue_0))
                 (send _graphics jm_drawString_4 (send _input jm_getName_0) (JR.i32 (+ (JR.i32 (- _halfWidth _beginWidth)) _deltaX)) _y (get-field f_anchor this))
                 (set! _deltaX (JR.i32 (+ _deltaX (vector-ref (vector-ref (get-field f_inputDeltaXArray (get-field f_updateMyFontProperties this)) _index) _index2))))
                 (set! _sep (vector-ref (vector-ref (get-field f_sepArray (get-field f_updateMyFontProperties this)) _index) _index2))
-                (send _graphics jm_setColor_1 (JR.className (get-field f_basicColor this)))
+                (send _graphics jm_setColor_1 (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0))
                 (send _graphics jm_drawString_4 _sep (JR.i32 (+ (JR.i32 (- _halfWidth _beginWidth)) _deltaX)) _y (get-field f_anchor this))
                 (set! _deltaX (JR.i32 (+ _deltaX (vector-ref (vector-ref (get-field f_sepWidthArray (get-field f_updateMyFontProperties this)) _index) _index2)))))
                     (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (InputMappingHelpPaintable.jclassValue) InputMappingHelpPaintable%)
+(JR.registerType "InputMappingHelpPaintable" InputMappingHelpPaintable%)
 
 (JR.registerClass! InputMappingHelpPaintable% HelpPaintable% #f)
 

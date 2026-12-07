@@ -30,6 +30,7 @@
 (define GamePerformanceInitUpdatePaintable%
   (class InitUpdatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GamePerformanceInitUpdatePaintable")
     (field [f_halfHeight 0])
     (field [f_yArray JR.null])
     (field [f_myFontProcessor JR.null])
@@ -71,6 +72,7 @@
             (send _graphics jm_drawChars_6 _charArray2 0 _size3 (JR.i32 (* _size2 (get-field f_defaultStringWidth this))) (vector-ref (get-field f_yArray this) (JR.i32 (+ _index 1))) 0))
                 (set! _index (JR.i32 (- _index 2))) (jloop))))))))))
 (define (GamePerformanceInitUpdatePaintable.jclassValue) GamePerformanceInitUpdatePaintable%)
+(JR.registerType "GamePerformanceInitUpdatePaintable" GamePerformanceInitUpdatePaintable%)
 
 (JR.registerClass! GamePerformanceInitUpdatePaintable% InitUpdatePaintable% #f)
 
@@ -81,7 +83,7 @@
     (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_baseRefreshHelperCharArray this (JR.newTypedArray #\C 0 0 0))
     
-    (set-field! f_RED this (JR.className (get-field f_RED (BasicColorFactory.jm_getInstance_0))))
+    (set-field! f_RED this (JR.valueCall (get-field f_RED (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
   (void))
 (define (GamePerformanceInitUpdatePaintable.jnew_0)
   (JR.clinitChain InitUpdatePaintable%)

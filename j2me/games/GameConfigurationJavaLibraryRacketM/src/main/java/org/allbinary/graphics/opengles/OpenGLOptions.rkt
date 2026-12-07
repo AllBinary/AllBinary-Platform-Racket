@@ -25,6 +25,7 @@
 (define OpenGLOptions%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLOptions")
     (define/public (jm_init_0)
     (let ([_openGLFeatureFactory JR.null][_openGLMultipleList JR.null][_openGLVersionSelectorMultipleList JR.null][_openGLImageColorMultipleList JR.null])
       (let/ec jreturn
@@ -33,16 +34,17 @@
             (begin
             (set! _openGLMultipleList (BasicArrayListD.jnew_0))
             (send _openGLMultipleList jm_add_1 (get-field f_OPENGL _openGLFeatureFactory))
-            (JR.className (GameFeatureChoiceGroups.jm_getMultipleInstance_0))
+            (send (GameFeatureChoiceGroups.jm_getMultipleInstance_0) jm_add_2 "OpenGL (Complete Restart)" _openGLMultipleList)
             (set! _openGLVersionSelectorMultipleList (BasicArrayListD.jnew_0))
             (send _openGLVersionSelectorMultipleList jm_add_1 (get-field f_OPENGL_AUTO_SELECT _openGLFeatureFactory))
             (send _openGLVersionSelectorMultipleList jm_add_1 (get-field f_OPENGL_MINIMUM _openGLFeatureFactory))
-            (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0))
+            (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_add_2 "OpenGL Version Selector" _openGLVersionSelectorMultipleList)
             (set! _openGLImageColorMultipleList (BasicArrayListD.jnew_0))
             (send _openGLImageColorMultipleList jm_add_1 (get-field f_IMAGE_COLOR_DEPTH_4444 _openGLFeatureFactory))
             (send _openGLImageColorMultipleList jm_add_1 (get-field f_IMAGE_COLOR_DEPTH_8888 _openGLFeatureFactory))
-            (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0)))))))))
+            (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_add_2 "OpenGL Image Color RGBA" _openGLImageColorMultipleList))))))))
 (define (OpenGLOptions.jclassValue) OpenGLOptions%)
+(JR.registerType "OpenGLOptions" OpenGLOptions%)
 
 (define (OpenGLOptions.jinit_0 this)
   (void))

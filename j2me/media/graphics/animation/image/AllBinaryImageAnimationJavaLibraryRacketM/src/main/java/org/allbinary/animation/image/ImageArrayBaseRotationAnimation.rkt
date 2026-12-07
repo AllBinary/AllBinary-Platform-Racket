@@ -29,6 +29,7 @@
 (define ImageArrayBaseRotationAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayBaseRotationAnimation")
     (field [f_imageModifierUtil JR.null])
     (field [f_originalImageArray JR.null])
     (field [f_imageArray JR.null])
@@ -46,27 +47,27 @@
             (begin
             (super jm_setAlpha_1 _alpha)
             (send (get-field f_imageModifierUtil this) jm_reset_0)
-            (set! _index (JR.className (get-field f_circularIndexUtil this)))
+            (set! _index (send (get-field f_circularIndexUtil this) jm_getIndex_0))
             (send (get-field f_imageModifierUtil this) jm_setAlpha_4 (vector-ref (get-field f_originalImageArray this) _index) (vector-ref (get-field f_imageArray this) _index) _index (get-field f_alphaP this)))))))
     (define/override (jm_nextRotation_0)
     (let ([_index JR.null])
       (let/ec jreturn
         (super jm_nextRotation_0)
-        (set! _index (JR.className (get-field f_circularIndexUtil this)))
+        (set! _index (send (get-field f_circularIndexUtil this) jm_getIndex_0))
         (send (get-field f_imageModifierUtil this) jm_setAlpha_4 (vector-ref (get-field f_originalImageArray this) _index) (vector-ref (get-field f_imageArray this) _index) _index (get-field f_alphaP this))
         (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) _index)))))
     (define/override (jm_previousRotation_0)
     (let ([_index JR.null])
       (let/ec jreturn
         (super jm_previousRotation_0)
-        (set! _index (JR.className (get-field f_circularIndexUtil this)))
+        (set! _index (send (get-field f_circularIndexUtil this) jm_getIndex_0))
         (send (get-field f_imageModifierUtil this) jm_setAlpha_4 (vector-ref (get-field f_originalImageArray this) _index) (vector-ref (get-field f_imageArray this) _index) _index (get-field f_alphaP this))
         (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) _index)))))
     (define/override (jm_setFrame_1 _index2)
     (let ([_index JR.null])
       (let/ec jreturn
         (super jm_setFrame_1 _index2)
-        (set! _index (JR.className (get-field f_circularIndexUtil this)))
+        (set! _index (send (get-field f_circularIndexUtil this) jm_getIndex_0))
         (send (get-field f_imageModifierUtil this) jm_setAlpha_4 (vector-ref (get-field f_originalImageArray this) _index) (vector-ref (get-field f_imageArray this) _index) _index (get-field f_alphaP this))
         (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) _index)))))
     (define/override (jm_setSequence_1 _sequence)
@@ -125,11 +126,12 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (send _disposalUtil jm_disposeImage_1 (get-field f_currentImage this)))))))
 (define (ImageArrayBaseRotationAnimation.jclassValue) ImageArrayBaseRotationAnimation%)
+(JR.registerType "ImageArrayBaseRotationAnimation" ImageArrayBaseRotationAnimation%)
 
 (JR.registerClass! ImageArrayBaseRotationAnimation% RotationAnimation% #f)
 
 (define (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
-  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
     (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
     
     (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
@@ -141,7 +143,7 @@
         (void)
         (set-field! f_originalImageArray this _originalImageArray)
         (send this jm_setImageArray_1 (send (get-field f_imageModifierUtil this) jm_getImageArray_1 _originalImageArray))
-        (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (set-field! f_currentImage this (vector-ref (get-field f_imageArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
 (define (ImageArrayBaseRotationAnimation.jnew_3 _originalImageArray _angleInfo _animationBehavior)
   (JR.clinitChain RotationAnimation%)
   (define this (new ImageArrayBaseRotationAnimation% [jclass "ImageArrayBaseRotationAnimation"]))

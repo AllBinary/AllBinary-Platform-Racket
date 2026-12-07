@@ -24,11 +24,12 @@
 (define AllBinaryEventCircularPool%
   (class BaseCircularPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.AllBinaryEventCircularPool")
     (define/public (jm_initAllBinaryEventCircularPool_1 _allBinaryEventObjectFactoryInterface)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_circularIndexUtil this))
-        (set! _size (JR.className (get-field f_circularIndexUtil this)))
+        (send (get-field f_circularIndexUtil this) jm_setIndex_1 0)
+        (set! _size (send (get-field f_circularIndexUtil this) jm_getSize_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
@@ -36,6 +37,7 @@
             (vector-set! (get-field f_OBJECT_ARRAY this) _index (send _allBinaryEventObjectFactoryInterface jm_getInstance_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllBinaryEventCircularPool.jclassValue) AllBinaryEventCircularPool%)
+(JR.registerType "AllBinaryEventCircularPool" AllBinaryEventCircularPool%)
 
 (JR.registerClass! AllBinaryEventCircularPool% BaseCircularPool% #f)
 

@@ -23,12 +23,14 @@
 (define FormPlayerGameInputProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.FormPlayerGameInputProcessor")
     (field [f_playerGameInputCompositeInterface JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (JR.className (send (get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0)))))))
+        (send (send (get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0) jm_update_0))))))
 (define (FormPlayerGameInputProcessor.jclassValue) FormPlayerGameInputProcessor%)
+(JR.registerType "FormPlayerGameInputProcessor" FormPlayerGameInputProcessor%)
 
 (JR.registerClass! FormPlayerGameInputProcessor% Processor% #f)
 

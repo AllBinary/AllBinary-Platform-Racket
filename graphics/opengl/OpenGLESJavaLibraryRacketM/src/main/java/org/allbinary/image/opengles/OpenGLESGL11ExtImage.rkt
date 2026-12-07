@@ -29,14 +29,16 @@
 (define OpenGLESGL11ExtImage%
   (class OpenGLESImage%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESGL11ExtImage")
     (inherit/super jm_initTexture_1)
+    (field [f_logUtil JR.null])
     (field [f_a 0])
     (field [f_rectangle JR.null])
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "onResize" _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "onResize" _e)))])
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "onResize")
             (set-field! f_a this (JR.i32 (- (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHeight_0) (send this jm_getHeight_0))))))))
     (define/override (jm_set_1 _gl)
@@ -46,7 +48,7 @@
         (set! _gl11 _gl)
         (when (super jm_initTexture_1 _gl11)
             (begin
-            (JR.className (get-field f_textureFactory this))
+            (send (get-field f_textureFactory this) jm_load_6 _gl11 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 #t)
             (send _gl11 jm_glTexParameteriv_4 (GL10.jstatic_GL_TEXTURE_2D) (GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES) (get-field f_rectangle this) 0)
             (send _gl11 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
             (send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl11 this))))))
@@ -59,6 +61,7 @@
         (send _gl11Ext jm_glDrawTexfOES_5 (JR.toDouble _x) (JR.toDouble (JR.i32 (- (get-field f_a this) _y))) (JR.toDouble _z) (JR.toDouble (send this jm_getWidth_0)) (JR.toDouble (send this jm_getHeight_0)))
         (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D)))))))
 (define (OpenGLESGL11ExtImage.jclassValue) OpenGLESGL11ExtImage%)
+(JR.registerType "OpenGLESGL11ExtImage" OpenGLESGL11ExtImage%)
 
 (JR.registerClass! OpenGLESGL11ExtImage% OpenGLESImage% #f)
 

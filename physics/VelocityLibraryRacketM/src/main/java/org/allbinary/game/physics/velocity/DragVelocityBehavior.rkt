@@ -23,15 +23,16 @@
 (define DragVelocityBehavior%
   (class VelocityBehaviorBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.DragVelocityBehavior")
     (define/override (jm_reduce_3 _velocityProperties _nominator _denominator)
     (let ([_basicDecimal JR.null])
       (let/ec jreturn
-        (when (not (= (JR.className (send _velocityProperties jm_getVelocityXBasicDecimalP_0)) 0))
+        (when (not (= (send (send _velocityProperties jm_getVelocityXBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
             (set! _basicDecimal (send _velocityProperties jm_getVelocityXBasicDecimalP_0))
             (send _basicDecimal jm_multiplyint_1 _nominator)
             (send _basicDecimal jm_divideint_1 _denominator)))
-        (when (not (= (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0)) 0))
+        (when (not (= (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
             (set! _basicDecimal (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
             (send _basicDecimal jm_multiplyint_1 _nominator)
@@ -47,12 +48,13 @@
     (define/override (jm_reduceY_3 _velocityProperties _nominator _denominator)
     (let ([_basicDecimal JR.null])
       (let/ec jreturn
-        (when (not (= (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0)) 0))
+        (when (not (= (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
             (set! _basicDecimal (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
             (send _basicDecimal jm_multiplyint_1 _nominator)
             (send _basicDecimal jm_divideint_1 _denominator))))))))
 (define (DragVelocityBehavior.jclassValue) DragVelocityBehavior%)
+(JR.registerType "DragVelocityBehavior" DragVelocityBehavior%)
 
 (JR.registerClass! DragVelocityBehavior% VelocityBehaviorBase% #f)
 

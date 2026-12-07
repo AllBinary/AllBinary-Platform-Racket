@@ -26,6 +26,7 @@
 (define UpGameKeyEventHandlerBase%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.UpGameKeyEventHandlerBase")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _playerGameInput)
     (let ()
@@ -55,8 +56,8 @@
             (set! _index (send (get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _playerGameInput (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
                 (send _playerGameInput jm_onUpGameKeyEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
@@ -77,14 +78,15 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_TOSTRING (get-field f_commonStrings this)) _e)))])
                 (set! _eventListenerInterface (send (get-field f_list this) jm_get_1 _index))
                 (send _stringBuffer jm_append_1 (UpGameKeyEventHandlerBase.jstatic_LISTENER_LABEL))
                 (send _stringBuffer jm_append_1 (send _eventListenerInterface jm_toString_0))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (UpGameKeyEventHandlerBase.jclassValue) UpGameKeyEventHandlerBase%)
+(JR.registerType "UpGameKeyEventHandlerBase" UpGameKeyEventHandlerBase%)
 
 (JR.registerClass! UpGameKeyEventHandlerBase% BasicEventHandler% #f)
 

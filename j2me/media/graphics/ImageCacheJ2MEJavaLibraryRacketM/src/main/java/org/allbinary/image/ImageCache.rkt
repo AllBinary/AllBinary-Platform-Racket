@@ -34,6 +34,7 @@
 (define ImageCache%
   (class ImageCacheBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.ImageCache")
     (field [f_commonStrings JR.null])
     (field [f_tsUtil JR.null])
     (define/public (jm_addListener_1 _renderer)
@@ -53,7 +54,7 @@
                 (begin
                 (jreturn _index))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "unable to find key: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _key)) jm_toString_0) this (get-field f_RUN (get-field f_commonStrings this)))
         (raise (JR.newException "RuntimeException")))))
     (define/override (jm_get_3 _caller _width _height)
     (let ([_foundIndex JR.null][_image JR.null][_widths JR.null])
@@ -77,7 +78,7 @@
                     (vector-set! _widths (get-field f_nextIndex this) _width)
                     (vector-set! (get-field f_heights this) (get-field f_nextIndex this) _height)
                     (set-field! f_nextIndex this (JR.i32 (+ (get-field f_nextIndex this) 1)))))
-                (JR.className (vector-ref (get-field f_listOfList this) _foundIndex))))))
+                (send (vector-ref (get-field f_listOfList this) _foundIndex) jm_add_1 _image)))))
         (jreturn _image))))
     (define/override (jm_getWithKey_1 _key)
     (let ([_image JR.null][_resourceUtil JR.null][_resourceInputStream JR.null])
@@ -86,25 +87,25 @@
         (when (eq? _image (NullImage.jstatic_NULL_IMAGE))
             (begin
             (set! _resourceUtil (ResourceUtil.jm_getInstance_0))
-            (set! _resourceInputStream (send _resourceUtil jm_getResourceAsStream_1 _key))
+            (set! _resourceInputStream (JR.classCall _resourceUtil 'jm_getResourceAsStream_1 _key))
             (when (JR.null? _resourceInputStream)
                 (begin
                 (raise (JR.newException "RuntimeException" (send (send (send (StringMaker.jnew_0) jm_append_1 "Image resource is not available for key: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _key)) jm_toString_0)))))
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this))
-                (JR.className (get-field f_logUtil this))
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 "Exception: Trying Again After GC" this (get-field f_GET (get-field f_commonStrings this)) _e)
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "InputStream: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _resourceInputStream)) jm_toString_0) this (get-field f_GET (get-field f_commonStrings this)))
                 (send (get-field f_tsUtil this) jm_gc_0)
                 (send (get-field f_tsUtil this) jm_gc_0)
-                (JR.className (get-field f_logUtil this))
+                (send (get-field f_logUtil this) jm_putF_3 (Memory.jm_getInfo_0) this (get-field f_GET (get-field f_commonStrings this)))
                 (Thread.jm_sleep_1 100)
-                (set! _image (send this jm_createImageFromInputStream_2 _key _resourceInputStream)))])
+                (set! _image (send this jm_createImageFromInputStream_2 _key _resourceInputStream))))])
                 (set! _image (send this jm_createImageFromInputStream_2 _key _resourceInputStream)))
             (if (J2MEUtil.jm_isHTML_0)
                 (begin
                 (void))
                 (begin
                 (send _resourceInputStream jm_close_0)))
-            (JR.className (get-field f_hashtable this))))
+            (send (get-field f_hashtable this) jm_put_2 _key _image)))
         (jreturn _image))))
     (define/public (jm_loadImageForAnimation_0)
     (let ()
@@ -120,6 +121,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (ImageCache.jclassValue) ImageCache%)
+(JR.registerType "ImageCache" ImageCache%)
 
 (JR.registerClass! ImageCache% ImageCacheBase% #f)
 

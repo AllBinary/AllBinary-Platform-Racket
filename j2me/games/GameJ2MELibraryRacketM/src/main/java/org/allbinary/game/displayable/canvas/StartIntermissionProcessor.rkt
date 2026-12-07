@@ -25,6 +25,7 @@
 (define StartIntermissionProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.StartIntermissionProcessor")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_gameCanvas JR.null])
@@ -32,11 +33,12 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (when (JR.className (JR.className (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0)))
+        (when (send (send (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_getTimeDelayHelper_0) jm_isElapsedTNT_1 (get-field f_WAIT this))
             (begin
             (send (get-field f_logUtil this) jm_putF_3 "Intermission End" this (get-field f_PROCESS (get-field f_commonStrings this)))
-            (JR.className (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0)))))))))
+            (send (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_setEnabled_1 #f))))))))
 (define (StartIntermissionProcessor.jclassValue) StartIntermissionProcessor%)
+(JR.registerType "StartIntermissionProcessor" StartIntermissionProcessor%)
 
 (JR.registerClass! StartIntermissionProcessor% Processor% #f)
 

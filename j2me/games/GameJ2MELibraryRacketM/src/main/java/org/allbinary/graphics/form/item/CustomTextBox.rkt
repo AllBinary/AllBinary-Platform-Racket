@@ -33,6 +33,7 @@
 (define CustomTextBox%
   (class GameCommandCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.CustomTextBox")
     (field [f_textFieldItem JR.null])
     (field [f_inputFactory JR.null])
     (define/public (jm_submit_0)
@@ -41,7 +42,7 @@
     (define/public (jm_onEventRaw_3 _keyCode _deviceId _repeated)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this "onEvent")
         (send this jm_keyPressedByDevice_2 _keyCode _deviceId))))
     (define/override (jm_keyPressed_1 _keyCode)
     (let ()
@@ -58,9 +59,9 @@
     (define/override (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ([_platformKeyFactory JR.null][_input JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_KEY_PRESSED (get-field f_gameInputStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_KEY_PRESSED (get-field f_gameInputStrings this)))
             (set! _platformKeyFactory (PlatformKeyFactory.jm_getInstance_0))
             (set! _input (send (get-field f_inputFactory this) jm_getInstanceById_1 _keyCode))
             (if (send _platformKeyFactory jm_isSubmission_1 _input)
@@ -75,12 +76,12 @@
     (let ()
       (let/ec jreturn
         (send _graphics jm_setColor_1 (get-field f_backgroundColor this))
-        (send _graphics jm_fillRect_4 0 0 (JR.className (get-field f_displayInfo this)) (JR.className (get-field f_displayInfo this)))
+        (send _graphics jm_fillRect_4 0 0 (send (get-field f_displayInfo this) jm_getLastWidth_0) (send (get-field f_displayInfo this) jm_getLastHeight_0))
         (send _graphics jm_setColor_1 (get-field f_foregroundColor this))
         (when (not (J2MEUtil.jm_isJ2ME_0))
             (begin
             (send _graphics jm_drawString_4 (send this jm_getTitle_0) 8 1 0)))
-        (send this jm_paintXY_3 _graphics 8 (JR.i32 (+ (JR.className (send _graphics jm_getFont_0)) 2)))
+        (send this jm_paintXY_3 _graphics 8 (JR.i32 (+ (send (send _graphics jm_getFont_0) jm_getHeight_0) 2)))
         (super jm_paint_1 _graphics))))
     (define/public (jm_paintXY_3 _graphics _x _y)
     (let ()
@@ -91,6 +92,7 @@
       (let/ec jreturn
         (jreturn (get-field f_textFieldItem this)))))))
 (define (CustomTextBox.jclassValue) CustomTextBox%)
+(JR.registerType "CustomTextBox" CustomTextBox%)
 
 (JR.registerClass! CustomTextBox% GameCommandCanvas% #f)
 

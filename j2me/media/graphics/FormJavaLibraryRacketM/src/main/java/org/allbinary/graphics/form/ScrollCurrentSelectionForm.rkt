@@ -36,6 +36,7 @@
 (define ScrollCurrentSelectionForm%
   (class ScrollSelectionForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ScrollCurrentSelectionForm")
     (field [f_moveForSmallScreen #f])
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
@@ -65,7 +66,7 @@
             (begin
             (void))
             (begin
-            (JR.className (get-field f_logUtil this)))))))
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_UNK _formTypeFactory) this (get-field f_INIT (get-field f_commonStrings this))))))))
         (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ()
@@ -74,7 +75,7 @@
     (define/public (jm_processTempHorizontalForm_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this (JR.i32 (+ (JR.i32 (- (get-field f_x this) 30)) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))))
+        (set-field! f_dx this (JR.i32 (+ (JR.i32 (- (get-field f_x this) 30)) (arithmetic-shift (send (get-field f_rectangle this) jm_getWidth_0) (- (bitwise-and 1 31))))))
         (set-field! f_dy this (get-field f_y this)))))
     (define/public (jm_processHorizontalForm_0)
     (let ([_size JR.null][_totalWidth JR.null][_item JR.null][_index JR.null][_maxTitleHeight JR.null])
@@ -89,8 +90,8 @@
             (set! _item (send this jm_get_1 _index))
             (set! _totalWidth (JR.i32 (+ _totalWidth (JR.i32 (+ (send _item jm_getMinimumWidth_0) (get-field f_border this)))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_dx this (JR.i32 (- (JR.i32 (+ (get-field f_x this) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))) (arithmetic-shift _totalWidth (- (bitwise-and 1 31))))))
-        (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (arithmetic-shift (JR.className (get-field f_rectangle this)) (- (bitwise-and 1 31))))))
+        (set-field! f_dx this (JR.i32 (- (JR.i32 (+ (get-field f_x this) (arithmetic-shift (send (get-field f_rectangle this) jm_getWidth_0) (- (bitwise-and 1 31))))) (arithmetic-shift _totalWidth (- (bitwise-and 1 31))))))
+        (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (arithmetic-shift (send (get-field f_rectangle this) jm_getHeight_0) (- (bitwise-and 1 31))))))
         (when (get-field f_moveForSmallScreen this)
             (begin
             (set! _maxTitleHeight 175)
@@ -113,10 +114,10 @@
                 (set-field! f_maxWidth this (send _item2 jm_getMinimumWidth_0))))
             (set! _totalHeight (JR.i32 (+ _totalHeight (JR.i32 (+ (send _item2 jm_getMinimumHeight_0) (get-field f_border this)))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_dx this (JR.idiv (JR.i32 (- (JR.className (get-field f_rectangle this)) (get-field f_maxWidth this))) 2))
+        (set-field! f_dx this (JR.idiv (JR.i32 (- (send (get-field f_rectangle this) jm_getWidth_0) (get-field f_maxWidth this))) 2))
         (if (> (send this jm_size_0) 0)
             (begin
-            (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (JR.idiv (JR.i32 (- (JR.className (get-field f_rectangle this)) _totalHeight)) 2))))
+            (set-field! f_dy this (JR.i32 (+ (get-field f_y this) (JR.idiv (JR.i32 (- (send (get-field f_rectangle this) jm_getHeight_0) _totalHeight)) 2))))
             (when (get-field f_moveForSmallScreen this)
                 (begin
                 (set! _maxTitleHeight 175)
@@ -152,8 +153,8 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_delta JR.null][_deltaX JR.null][_deltaY JR.null][_size JR.null][_formTypeFactory JR.null][_item JR.null][_diffX JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_PAINT (get-field f_canvasStrings this)) _e)))])
             (send (get-field f_processor this) jm_process_0)
             (set! _delta 0)
             (set! _deltaX (send this jm_getDx_0))
@@ -170,10 +171,10 @@
                 (if (= _index (send this jm_getSelectedIndex_0))
                     (begin
                     (set! _delta (send this jm_paintItem_5 _graphics _index _item (JR.i32 (+ _deltaX _diffX)) _deltaY))
-                    (JR.className (get-field f_paintable this)))
+                    (send (get-field f_paintable this) jm_paint_4 _graphics _index (JR.i32 (+ _deltaX _diffX)) _deltaY))
                     (begin
                     (set! _delta (send this jm_paintUnselectedItem_5 _graphics _index _item (JR.i32 (+ _deltaX _diffX)) _deltaY))
-                    (JR.className (get-field f_paintable this))))
+                    (send (get-field f_paintable this) jm_paint_4 _graphics _index (JR.i32 (+ _deltaX _diffX)) _deltaY)))
                 (if (eq? (get-field f_formType this) (get-field f_TEMP_HORIZONTAL_FORM _formTypeFactory))
                     (begin
                     (void))
@@ -187,6 +188,7 @@
                     (raise (JR.newException "Exception" (get-field f_UNK _formTypeFactory))))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (ScrollCurrentSelectionForm.jclassValue) ScrollCurrentSelectionForm%)
+(JR.registerType "ScrollCurrentSelectionForm" ScrollCurrentSelectionForm%)
 
 (JR.registerClass! ScrollCurrentSelectionForm% ScrollSelectionForm% #f)
 

@@ -31,6 +31,7 @@
 (define TouchButtonRecognizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonRecognizer")
     (field [f_logUtil JR.null])
     (field [f_rectangleCollisionUtil JR.null])
     (field [f_upGameKeyEventHandler JR.null])
@@ -44,7 +45,7 @@
         (send (get-field f_releaseHelper this) jm_release_2 _touchButtonInput _deviceId)
         (set! _gameKeyEvent (send _touchButtonInput jm_getGameKeyEvent_0))
         (send (get-field f_upGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-        (JR.className (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))
+        (send (send (get-field f_upGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent)
         (send (get-field f_currentlyPressedTouchButtonSingleton this) jm_remove_1 _touchButtonInput))))
     (define/public (jm_releaseTouchButtonInput_3 _x _y _deviceId)
     (let ([_touchButtonInput JR.null][_list JR.null][_rectangle JR.null][_point JR.null][_touchButton JR.null][_index JR.null])
@@ -100,11 +101,12 @@
                     (send (get-field f_currentlyPressedTouchButtonSingleton this) jm_add_1 _touchButtonInput)
                     (set! _gameKeyEvent (send _touchButtonInput jm_getGameKeyEvent_0))
                     (send (get-field f_downGameKeyEventHandler this) jm_fireEvent_1 _gameKeyEvent)
-                    (JR.className (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId))))
+                    (send (send (get-field f_downGameKeyEventHandler this) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent)))
                 (jreturn #t))))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (jreturn #f))))))
 (define (TouchButtonRecognizer.jclassValue) TouchButtonRecognizer%)
+(JR.registerType "TouchButtonRecognizer" TouchButtonRecognizer%)
 
 (define (TouchButtonRecognizer.jinit_0 this)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

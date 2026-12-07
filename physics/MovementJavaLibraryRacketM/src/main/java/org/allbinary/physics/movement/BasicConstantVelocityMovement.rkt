@@ -28,6 +28,7 @@
 (define BasicConstantVelocityMovement%
   (class Movement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.BasicConstantVelocityMovement")
     (field [f_velocityProperties JR.null])
     (field [f_speedBasicDecimal JR.null])
     (field [f_axisMathVectorUtil JR.null])
@@ -48,7 +49,7 @@
     (define/override (jm_process_1 _layer)
     (let ()
       (let/ec jreturn
-        (send _layer jm_moveDXYZ_3 (JR.className (send (get-field f_velocityProperties this) jm_getVelocityXBasicDecimalP_0)) (JR.className (send (get-field f_velocityProperties this) jm_getVelocityYBasicDecimalP_0)) (JR.className (send (get-field f_velocityProperties this) jm_getVelocityZBasicDecimalP_0))))))
+        (send _layer jm_moveDXYZ_3 (send (send (get-field f_velocityProperties this) jm_getVelocityXBasicDecimalP_0) jm_getScaled_0) (send (send (get-field f_velocityProperties this) jm_getVelocityYBasicDecimalP_0) jm_getScaled_0) (send (send (get-field f_velocityProperties this) jm_getVelocityZBasicDecimalP_0) jm_getScaled_0)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
@@ -74,6 +75,7 @@
       (let/ec jreturn
         (jreturn (get-field f_speedBasicDecimal this)))))))
 (define (BasicConstantVelocityMovement.jclassValue) BasicConstantVelocityMovement%)
+(JR.registerType "BasicConstantVelocityMovement" BasicConstantVelocityMovement%)
 
 (JR.registerClass! BasicConstantVelocityMovement% Movement% #f)
 

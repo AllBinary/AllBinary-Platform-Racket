@@ -25,6 +25,7 @@
 (define CompleteMotionGestureInputEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.CompleteMotionGestureInputEventHandler")
     (field [f_list JR.null])
     (define/public (jm_addListener_1 _completeMotionGestureInputEventListener)
     (let ()
@@ -49,8 +50,8 @@
             (set! _index (send (get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.className (get-field f_logUtil this)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _completeMotionGestureInputEventListener (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
                 (send _completeMotionGestureInputEventListener jm_onCompleteMotionGestureInputEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
@@ -60,6 +61,7 @@
         (set! _completeMotionGestureInputEventListenerInterface _eventListenerInterface)
         (send _completeMotionGestureInputEventListenerInterface jm_onCompleteMotionGestureInputEvent_1 _eventObject))))))
 (define (CompleteMotionGestureInputEventHandler.jclassValue) CompleteMotionGestureInputEventHandler%)
+(JR.registerType "CompleteMotionGestureInputEventHandler" CompleteMotionGestureInputEventHandler%)
 
 (JR.registerClass! CompleteMotionGestureInputEventHandler% BasicEventHandler% #f)
 

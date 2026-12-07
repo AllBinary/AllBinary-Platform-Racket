@@ -24,6 +24,7 @@
 (define BasicPaintablesCanvas%
   (class GameCommandCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.BasicPaintablesCanvas")
     (field [f_paintableArray JR.null])
     (field [f_colorFillPaintable JR.null])
     (define/override (jm_paint_1 _graphics)
@@ -35,10 +36,11 @@
             (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_paintableArray this) _index)))
+            (send (vector-ref (get-field f_paintableArray this) _index) jm_paint_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (super jm_paint_1 _graphics))))))
 (define (BasicPaintablesCanvas.jclassValue) BasicPaintablesCanvas%)
+(JR.registerType "BasicPaintablesCanvas" BasicPaintablesCanvas%)
 
 (JR.registerClass! BasicPaintablesCanvas% GameCommandCanvas% #f)
 

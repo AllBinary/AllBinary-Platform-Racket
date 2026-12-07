@@ -24,6 +24,7 @@
 (define TouchButtonLocationHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonLocationHelper")
     (field [f_totalColumns 0])
     (field [f_totalRows 0])
     (field [f_columnsRemainder 0])
@@ -72,6 +73,7 @@
         (send _stringBuffer jm_appendint_1 (get-field f_rowsRemainderHalf this))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (TouchButtonLocationHelper.jclassValue) TouchButtonLocationHelper%)
+(JR.registerType "TouchButtonLocationHelper" TouchButtonLocationHelper%)
 
 (define (TouchButtonLocationHelper.jinit_0 this)
     
@@ -84,8 +86,8 @@
       (let/ec jreturn
         (set! _buttonSize (get-field f_STANDARD_BUTTON_SIZE (CommonButtons.jm_getInstance_0)))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set-field! f_totalColumns this (round (/ (JR.toDouble (send _displayInfo jm_getLastWidth_0)) (JR.toDouble _buttonSize))))
-        (set-field! f_totalRows this (round (/ (JR.toDouble (send _displayInfo jm_getLastHeight_0)) (JR.toDouble _buttonSize))))
+        (set-field! f_totalColumns this (JR.round JR.d2i (/ (JR.toDouble (send _displayInfo jm_getLastWidth_0)) (JR.toDouble _buttonSize))))
+        (set-field! f_totalRows this (JR.round JR.d2i (/ (JR.toDouble (send _displayInfo jm_getLastHeight_0)) (JR.toDouble _buttonSize))))
         (set-field! f_columnsRemainder this (remainder (send _displayInfo jm_getLastWidth_0) _buttonSize))
         (set-field! f_columnsRemainderHalf this (arithmetic-shift (get-field f_columnsRemainder this) (- (bitwise-and 1 31))))
         (set-field! f_rowsRemainder this (remainder (send _displayInfo jm_getLastHeight_0) _buttonSize))

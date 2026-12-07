@@ -23,6 +23,7 @@
 (define BasicUserRole%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.BasicUserRole")
     (field [f_m_int_RoleId 0])
     (field [f_role JR.null])
     (field [f_displayValue JR.null])
@@ -56,6 +57,7 @@
       (let/ec jreturn
         (jreturn (send this jm_getRole_0)))))))
 (define (BasicUserRole.jclassValue) BasicUserRole%)
+(JR.registerType "BasicUserRole" BasicUserRole%)
 
 (define (BasicUserRole.jinit_4 this _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
   (BasicUserRole.jinit_5 this _aRole _aRole _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
@@ -80,7 +82,7 @@
         (set-field! f_displayValue this _aDisplayValue)
         (set-field! f_sessionTimeout this _aSessionTimeout)
         (set-field! f_sessionInactivityTimeout this _aSessionInactivityTimeout)
-        (JR.className (get-field f_roleVector (BasicUserRoles.jm_getInstance_0))))))
+        (send (get-field f_roleVector (BasicUserRoles.jm_getInstance_0)) jm_add_1 this))))
 (define (BasicUserRole.jnew_5 _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
   (define this (new BasicUserRole% [jclass "BasicUserRole"]))
   (BasicUserRole.jinit_5 this _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)

@@ -27,19 +27,21 @@
 (define WebCommandProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
     (field [f_logUtil JR.null])
     (field [f_aboutCommandProcessor JR.null])
     (field [f_list JR.null])
     (define/public (jm_process_3 _midletCommandListener _command _canvas)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_PROCESS _commonStrings) _e))])
-            (when (and (Desktop.jm_isDesktopSupported_0) (JR.className (Desktop.jm_getDesktop_0)))
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_PROCESS _commonStrings) _e)))])
+            (when (and (Desktop.jm_isDesktopSupported_0) (send (Desktop.jm_getDesktop_0) jm_isSupported_1 (get-field f_BROWSE (Desktop.jstatic_Action))))
                 (begin
-                (JR.className (Desktop.jm_getDesktop_0))))))))))
+                (send (Desktop.jm_getDesktop_0) jm_browse_1 (URI.jnew_1 (send (get-field f_list this) jm_removeAt_1 0)))))))))))
 (define (WebCommandProcessor.jclassValue) WebCommandProcessor%)
+(JR.registerType "WebCommandProcessor" WebCommandProcessor%)
 
 (define WebCommandProcessor.jcell_instance 'jnone)
 (define (WebCommandProcessor.jstatic_instance)

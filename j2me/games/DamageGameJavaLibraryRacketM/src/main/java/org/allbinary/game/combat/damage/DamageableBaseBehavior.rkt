@@ -23,10 +23,11 @@
 (define DamageableBaseBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.DamageableBaseBehavior")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/public (jm_damage_2 _damage _damageType)
     (let ()
       (let/ec jreturn (void))))
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (jreturn 6000))))))
 (define (DamageableBaseBehavior.jclassValue) DamageableBaseBehavior%)
+(JR.registerType "DamageableBaseBehavior" DamageableBaseBehavior%)
 
 (define DamageableBaseBehavior.jcell_instance 'jnone)
 (define (DamageableBaseBehavior.jstatic_instance)

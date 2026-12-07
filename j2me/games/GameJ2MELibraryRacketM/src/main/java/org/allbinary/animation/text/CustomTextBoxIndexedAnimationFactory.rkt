@@ -31,6 +31,7 @@
 (define CustomTextBoxIndexedAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.CustomTextBoxIndexedAnimationFactory")
     (field [f_logUtil JR.null])
     (field [f_scaleProperties JR.null])
     (field [f_maxLength 0])
@@ -40,7 +41,7 @@
         (set! _abToGBUtil (ABToGBUtil.jm_getInstance_0))
         (set! _abCanvas (get-field f_abCanvas _abToGBUtil))
         (set! _font (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (set! _customTextBox (CustomTextBox2.jnew_8 (send _abCanvas jm_getCustomCommandListener_0) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_maxLength this) (TextField.jstatic_ANY) _font (JR.className (send _abCanvas jm_getLayerManager_0)) (JR.className (send _abCanvas jm_getLayerManager_0))))
+        (set! _customTextBox (CustomTextBox2.jnew_8 (send _abCanvas jm_getCustomCommandListener_0) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_maxLength this) (TextField.jstatic_ANY) _font (send (send _abCanvas jm_getLayerManager_0) jm_getBackgroundBasicColor_0) (send (send _abCanvas jm_getLayerManager_0) jm_getForegroundBasicColor_0)))
         (jreturn (CustomTextBoxIndexedAnimation.jnew_1 _customTextBox)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ([_fontSize JR.null])
@@ -51,6 +52,7 @@
             (begin
             (set-field! f_scaleHeight (get-field f_scaleProperties this) _fontSize))))))))
 (define (CustomTextBoxIndexedAnimationFactory.jclassValue) CustomTextBoxIndexedAnimationFactory%)
+(JR.registerType "CustomTextBoxIndexedAnimationFactory" CustomTextBoxIndexedAnimationFactory%)
 
 (define (CustomTextBoxIndexedAnimationFactory.jinit_2 this _fontSize _maxLength)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

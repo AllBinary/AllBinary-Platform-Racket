@@ -31,6 +31,7 @@
 (define TouchButtonsMappingPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonsMappingPaintable")
     (field [f_logUtil JR.null])
     (field [f_foregroundColor 0])
     (field [f_paintableTable JR.null])
@@ -38,9 +39,9 @@
     (define/public (jm_init_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "updateRectangle" _e))])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "updateRectangle" _e)))])
             (set-field! f_paintableTable this (send this jm_createPaintableTable_0))))))
     (define/public (jm_createPaintableTable_0)
     (let ([_totalColumns JR.null][_totalRows JR.null][_paintableTable JR.null][_cellPositionFactory JR.null][_commonButtons JR.null][_rowIndex JR.null][_index JR.null])
@@ -75,10 +76,11 @@
                 (set! _rowIndex (JR.i32 (- _totalRows 1)))
                 (let/ec jbreak (let jloop () (when (>= _rowIndex 0)
                     (let/ec jcontinue
-                (JR.className (vector-ref (vector-ref (get-field f_paintableTable this) _index) _rowIndex)))
+                (send (vector-ref (vector-ref (get-field f_paintableTable this) _index) _rowIndex) jm_paint_1 _graphics))
                     (set! _rowIndex (JR.i32 (- _rowIndex 1))) (jloop))))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (TouchButtonsMappingPaintable.jclassValue) TouchButtonsMappingPaintable%)
+(JR.registerType "TouchButtonsMappingPaintable" TouchButtonsMappingPaintable%)
 
 (JR.registerClass! TouchButtonsMappingPaintable% Paintable% #f)
 
@@ -90,7 +92,7 @@
     (set-field! f_touchButtonLocationHelper this (TouchButtonLocationHelper.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_foregroundColor this (send _basicColor jm_intValue_0))
+        (set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0))
         (send this jm_init_0))))
 (define (TouchButtonsMappingPaintable.jnew_1 _basicColor)
   (JR.clinitChain Paintable%)

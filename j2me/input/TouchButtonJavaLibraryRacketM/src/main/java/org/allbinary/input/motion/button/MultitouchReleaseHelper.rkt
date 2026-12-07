@@ -24,6 +24,7 @@
 (define MultitouchReleaseHelper%
   (class ReleaseHelper%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.MultitouchReleaseHelper")
     (define/override (jm_release_2 _touchButtonInput _deviceId)
     (let ([_cancelTouchButtonInput JR.null][_nextTouchButtonInput JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
@@ -31,18 +32,19 @@
         (set! _nextTouchButtonInput JR.null)
         (set! _gameKeyEvent JR.null)
         (begin
-            (set! _index (JR.i32 (- (JR.className (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this))) 1)))
+            (set! _index (JR.i32 (- (send (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this)) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _nextTouchButtonInput (JR.className (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this))))
+            (set! _nextTouchButtonInput (send (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this)) jm_get_1 _index))
             (when (eq? _cancelTouchButtonInput _nextTouchButtonInput)
                 (begin
                 (set! _gameKeyEvent (send _nextTouchButtonInput jm_getGameKeyEvent_0))
-                (JR.className (get-field f_upGameKeyEventHandler (get-field f_touchButtonRecognizer this)))
-                (JR.className (JR.className (get-field f_upGameKeyEventHandler (get-field f_touchButtonRecognizer this))))
-                (JR.className (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this))))))
+                (send (get-field f_upGameKeyEventHandler (get-field f_touchButtonRecognizer this)) jm_fireEvent_1 _gameKeyEvent)
+                (send (send (get-field f_upGameKeyEventHandler (get-field f_touchButtonRecognizer this)) jm_getInstanceForDevice_1 _deviceId) jm_fireEvent_1 _gameKeyEvent)
+                (send (get-field f_currentlyPressedTouchButtonSingleton (get-field f_touchButtonRecognizer this)) jm_removeAt_1 _index))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (MultitouchReleaseHelper.jclassValue) MultitouchReleaseHelper%)
+(JR.registerType "MultitouchReleaseHelper" MultitouchReleaseHelper%)
 
 (JR.registerClass! MultitouchReleaseHelper% ReleaseHelper% #f)
 

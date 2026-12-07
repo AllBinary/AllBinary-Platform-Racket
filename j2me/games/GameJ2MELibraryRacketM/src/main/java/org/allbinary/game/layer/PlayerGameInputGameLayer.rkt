@@ -32,6 +32,7 @@
 (define PlayerGameInputGameLayer%
   (class AllBinaryGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.PlayerGameInputGameLayer")
     (field [f_playerGameInput JR.null])
     (define/public (jm_getPlayerGameInput_0)
     (let ()
@@ -47,6 +48,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (PlayerGameInputGameLayer.jclassValue) PlayerGameInputGameLayer%)
+(JR.registerType "PlayerGameInputGameLayer" PlayerGameInputGameLayer%)
 
 (JR.registerClass! PlayerGameInputGameLayer% AllBinaryGameLayer% #f)
 
@@ -58,7 +60,7 @@
         (void)
         (set-field! f_playerGameInput this (PlayerGameInput.jnew_3 (send this jm_getGameKeyEventList_0) (BasicArrayListD.jnew_0) _playerInputId))
         (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (get-field f_PAINT _canvasStrings)))))
 (define (PlayerGameInputGameLayer.jnew_1 _playerInputId)
   (JR.clinitChain AllBinaryGameLayer%)
   (define this (new PlayerGameInputGameLayer% [jclass "PlayerGameInputGameLayer"]))

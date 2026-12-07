@@ -33,6 +33,7 @@
 (define PressStartMenuPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.PressStartMenuPaintable")
     (field [f_displayInfo JR.null])
     (field [f_PRESS_START JR.null])
     (field [f_KEY_START JR.null])
@@ -48,7 +49,7 @@
     (let ([_font JR.null])
       (let/ec jreturn
         (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_beginWidth this (arithmetic-shift (JR.className (send _graphics jm_getFont_0)) (- (bitwise-and 1 31))))
+        (set-field! f_beginWidth this (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 (get-field f_startString this)) (- (bitwise-and 1 31))))
         (set-field! f_line this (JR.i32 (+ (JR.i32 (* 4 (MyFontProcessor.jm_defaultCharWidth_1 _font))) (arithmetic-shift (send _font jm_getHeight_0) (- (bitwise-and 1 31))))))
         (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/override (jm_paint_1 _graphics)
@@ -74,6 +75,7 @@
       (let/ec jreturn
         (jreturn (get-field f_flash this)))))))
 (define (PressStartMenuPaintable.jclassValue) PressStartMenuPaintable%)
+(JR.registerType "PressStartMenuPaintable" PressStartMenuPaintable%)
 
 (JR.registerClass! PressStartMenuPaintable% Paintable% #f)
 

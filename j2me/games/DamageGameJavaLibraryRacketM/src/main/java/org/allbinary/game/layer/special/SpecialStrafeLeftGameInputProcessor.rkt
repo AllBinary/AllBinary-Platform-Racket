@@ -23,11 +23,13 @@
 (define SpecialStrafeLeftGameInputProcessor%
   (class SpecialGameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialStrafeLeftGameInputProcessor")
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_collidableDestroyableDamageableLayer this)))))))
+        (send (get-field f_collidableDestroyableDamageableLayer this) jm_strafeLeft_0))))))
 (define (SpecialStrafeLeftGameInputProcessor.jclassValue) SpecialStrafeLeftGameInputProcessor%)
+(JR.registerType "SpecialStrafeLeftGameInputProcessor" SpecialStrafeLeftGameInputProcessor%)
 
 (JR.registerClass! SpecialStrafeLeftGameInputProcessor% SpecialGameInputProcessor% #f)
 

@@ -29,6 +29,7 @@
 (define CommonGameInitialization%
   (class BaseGameInitialization%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.init.CommonGameInitialization")
     (inherit/super jm_resourceInitialization_1)
     (field [f_commonStrings JR.null])
     (define/override (jm_init_3 _abeClientInformation _commandListener _level)
@@ -36,7 +37,7 @@
       (let/ec jreturn
         (super jm_init_3 _abeClientInformation _commandListener _level)
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (when (and (not (send this jm_isGameInitialized_0)) (= _level (JR.className (get-field f_LOAD_ALL _resourceLoadingLevelFactory))))
+        (when (and (not (send this jm_isGameInitialized_0)) (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)))
             (begin
             (send this jm_setGameInitialized_1 #t)
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
@@ -47,13 +48,14 @@
             (AngleFactory.jm_getInstance_0)
             (send _progressCanvas jm_addNormalPortion_2 50 "Angles")
             (send this jm_initGame_0)
-            (JR.className (vector-ref (get-field f_resourceInitializationArray this) (get-field f_GAME_RESOURCES this)))))
+            (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_GAME_RESOURCES this)) jm_init_0)))
         (super jm_resourceInitialization_1 _level))))
     (define/public (jm_initGame_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
 (define (CommonGameInitialization.jclassValue) CommonGameInitialization%)
+(JR.registerType "CommonGameInitialization" CommonGameInitialization%)
 
 (JR.registerClass! CommonGameInitialization% BaseGameInitialization% #f)
 

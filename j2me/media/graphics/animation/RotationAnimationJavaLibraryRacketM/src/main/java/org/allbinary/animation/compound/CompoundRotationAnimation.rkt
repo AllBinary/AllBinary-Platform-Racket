@@ -29,39 +29,40 @@
 (define CompoundRotationAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.CompoundRotationAnimation")
     (field [f_animationInterfaceArray JR.null])
     (define/override (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_setFrame_1 _index))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this))))))))
+        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getFrame_0)))))
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this))))))))
+        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getAnimationSize_0)))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this))))))))
+        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getSize_0)))))
     (define/override (jm_previousFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_previousFrame_0))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_nextFrame_0))))
     (define/override (jm_previousRotation_0)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_previousRotation_0))))
     (define/override (jm_nextRotation_0)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_nextRotation_0))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -72,41 +73,41 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_paintXY_3 _graphics _x _y))))
     (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_paintThreedXYZ_4 _graphics _x _y _z))))
     (define/public (jm_getCurrentAnimation_0)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (jreturn (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
     (define/public (jm_nextAnimation_0)
     (let ([_frame JR.null])
       (let/ec jreturn
         (set! _frame (send this jm_getFrame_0))
-        (JR.className (get-field f_circularIndexUtil this))
+        (send (get-field f_circularIndexUtil this) jm_next_0)
         (send this jm_setFrame_1 _frame))))
     (define/public (jm_previousAnimation_0)
     (let ([_frame JR.null])
       (let/ec jreturn
         (set! _frame (send this jm_getFrame_0))
-        (JR.className (get-field f_circularIndexUtil this))
+        (send (get-field f_circularIndexUtil this) jm_previous_0)
         (send this jm_setFrame_1 _frame))))
     (define/public (jm_setAnimation_1 _index)
     (let ([_frame JR.null])
       (let/ec jreturn
         (set! _frame (send this jm_getFrame_0))
-        (JR.className (get-field f_circularIndexUtil this))
+        (send (get-field f_circularIndexUtil this) jm_setIndex_1 _index)
         (send this jm_setFrame_1 _frame))))
     (define/override (jm_setFrameByDirection_1 _direction)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_setFrameByDirection_1 _direction))))
     (define/override (jm_setFrameToAngle_1 _angle)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_setFrameToAngle_1 _angle))))
     (define/override (jm_adjustFrameToAngle_1 _newAngle)
     (let ()
       (let/ec jreturn
@@ -114,11 +115,11 @@
     (define/override (jm_adjustFrame_1 _angle)
     (let ()
       (let/ec jreturn
-        (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this)))))))
+        (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_adjustFrame_1 _angle))))
     (define/override (jm_getAngleInfoP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (vector-ref (get-field f_animationInterfaceArray this) (JR.className (get-field f_circularIndexUtil this))))))))
+        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getAngleInfoP_0)))))
     (define/public (jm_getAnimationInterfaceArray_0)
     (let ()
       (let/ec jreturn
@@ -134,8 +135,9 @@
             (set! _index (JR.length (get-field f_animationInterfaceArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_animationInterfaceArray this) _index))) (jloop))))))))))
+            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_set_1 _gl)) (jloop))))))))))
 (define (CompoundRotationAnimation.jclassValue) CompoundRotationAnimation%)
+(JR.registerType "CompoundRotationAnimation" CompoundRotationAnimation%)
 
 (JR.registerClass! CompoundRotationAnimation% RotationAnimation% #f)
 

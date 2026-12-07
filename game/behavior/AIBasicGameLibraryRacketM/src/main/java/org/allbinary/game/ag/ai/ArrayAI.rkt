@@ -23,6 +23,7 @@
 (define ArrayAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.ArrayAI")
     (field [f_artificialIntelligenceInterfaceArray JR.null])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_size JR.null][_index JR.null])
@@ -32,13 +33,14 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (JR.className (vector-ref (get-field f_artificialIntelligenceInterfaceArray this) _index)))
+            (send (vector-ref (get-field f_artificialIntelligenceInterfaceArray this) _index) jm_processAI_1 _allBinaryLayerManager))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_getArtificialIntelligenceInterface_0)
     (let ()
       (let/ec jreturn
         (jreturn (get-field f_artificialIntelligenceInterfaceArray this)))))))
 (define (ArrayAI.jclassValue) ArrayAI%)
+(JR.registerType "ArrayAI" ArrayAI%)
 
 (JR.registerClass! ArrayAI% BasicAI% #f)
 

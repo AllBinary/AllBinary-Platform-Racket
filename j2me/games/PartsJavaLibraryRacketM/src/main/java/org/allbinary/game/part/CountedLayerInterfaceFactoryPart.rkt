@@ -31,6 +31,7 @@
 (define CountedLayerInterfaceFactoryPart%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.CountedLayerInterfaceFactoryPart")
     (field [f_updateMyFontProcessor JR.null])
     (field [f_myFontProcessor JR.null])
     (field [f_animationInterface JR.null])
@@ -105,6 +106,7 @@
       (let/ec jreturn
         (set-field! f_countedPickedUpLayerInterfaceFactory this _countedPickedUpLayerInterfaceFactory))))))
 (define (CountedLayerInterfaceFactoryPart.jclassValue) CountedLayerInterfaceFactoryPart%)
+(JR.registerType "CountedLayerInterfaceFactoryPart" CountedLayerInterfaceFactoryPart%)
 
 (define CountedLayerInterfaceFactoryPart.jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY 'jnone)
 (define (CountedLayerInterfaceFactoryPart.jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY)
@@ -115,7 +117,7 @@
 (define (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
     (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
-    (set-field! f_animationInterface this (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)))
+    (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     
     (set-field! f_totalString this (get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
     

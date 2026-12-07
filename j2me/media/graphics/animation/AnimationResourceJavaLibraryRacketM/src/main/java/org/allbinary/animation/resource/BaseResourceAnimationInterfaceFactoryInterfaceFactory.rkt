@@ -30,6 +30,7 @@
 (define BaseResourceAnimationInterfaceFactoryInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.resource.BaseResourceAnimationInterfaceFactoryInterfaceFactory")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_hashtable JR.null])
@@ -99,7 +100,7 @@
     (let ([_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (if (= _level (JR.className (get-field f_LOAD_ALL _resourceLoadingLevelFactory)))
+        (if (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -107,7 +108,7 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.className this)) jm_append_1 (get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_name this)) jm_toString_0)))))
+        (jreturn (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.javaClass this)) jm_append_1 (get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_name this)) jm_toString_0)))))
     (define/public (jm_getHashtable_0)
     (let ()
       (let/ec jreturn
@@ -129,6 +130,7 @@
       (let/ec jreturn
         (jreturn (get-field f_initialized this)))))))
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
+(JR.registerType "BaseResourceAnimationInterfaceFactoryInterfaceFactory" BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
 
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
     (set-field! f_logUtil this (LogUtil.jm_getInstance_0))

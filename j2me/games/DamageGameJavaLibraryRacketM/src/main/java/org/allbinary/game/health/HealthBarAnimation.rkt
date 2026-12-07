@@ -25,6 +25,7 @@
 (define HealthBarAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthBarAnimation")
     (field [f_basicColorFactory JR.null])
     (field [f_x2 0])
     (field [f_thickness 0])
@@ -38,30 +39,31 @@
         (if (> (get-field f_x2 this) (JR.i32 (* _quarter 3)))
             (begin
             (set-field! f_basicColor this (get-field f_GREEN (get-field f_basicColorFactory this)))
-            (set-field! f_colorP this (JR.className (get-field f_basicColor this))))
+            (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))
             (if (> (get-field f_x2 this) (JR.i32 (* _quarter 2)))
             (begin
             (set-field! f_basicColor this (get-field f_YELLOW (get-field f_basicColorFactory this)))
-            (set-field! f_colorP this (JR.className (get-field f_basicColor this))))
+            (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))
             (if (> (get-field f_x2 this) _quarter)
             (begin
             (set-field! f_basicColor this (get-field f_ORANGE (get-field f_basicColorFactory this)))
-            (set-field! f_colorP this (JR.className (get-field f_basicColor this))))
+            (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))
             (begin
             (set-field! f_basicColor this (get-field f_RED (get-field f_basicColorFactory this)))
-            (set-field! f_colorP this (JR.className (get-field f_basicColor this))))))))))
+            (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))))))))
     (define/public (jm_getY_0)
     (let ([_basicHudFactory JR.null])
       (let/ec jreturn
         (set! _basicHudFactory (BasicHudFactory.jm_getInstance_0))
         (if (= (get-field f_location this) (get-field f_TOPLEFT _basicHudFactory))
             (begin
-            (jreturn (JR.i32 (- (JR.className (send (get-field f_allbinaryLayer this) jm_getViewPosition_0)) 4))))
+            (jreturn (JR.i32 (- (send (send (get-field f_allbinaryLayer this) jm_getViewPosition_0) jm_getY_0) 4))))
             (when (= (get-field f_location this) (get-field f_BOTTOMLEFT _basicHudFactory))
             (begin
-            (jreturn (JR.i32 (+ (JR.className (send (get-field f_allbinaryLayer this) jm_getViewPosition_0)) 4))))))
+            (jreturn (JR.i32 (+ (send (send (get-field f_allbinaryLayer this) jm_getViewPosition_0) jm_getY2_0) 4))))))
         (jreturn (JR.i32 (- 1))))))))
 (define (HealthBarAnimation.jclassValue) HealthBarAnimation%)
+(JR.registerType "HealthBarAnimation" HealthBarAnimation%)
 
 (JR.registerClass! HealthBarAnimation% Animation% #f)
 

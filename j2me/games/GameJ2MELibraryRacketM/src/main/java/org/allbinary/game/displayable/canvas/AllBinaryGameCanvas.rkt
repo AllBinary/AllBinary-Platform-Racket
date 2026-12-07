@@ -152,6 +152,7 @@
 (define AllBinaryGameCanvas%
   (class RunnableCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.AllBinaryGameCanvas")
     (inherit/super jm_setCurrentThreadFake_0 jm_process_0)
     (field [f_basicColorFactory JR.null])
     (field [f_basicSetColorUtil JR.null])
@@ -235,10 +236,10 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_popupMenuRectangle JR.null][_basicPopupMenuPaintable JR.null][_popupMenuInputProcessor JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e)))])
             (set! _font (send _graphics jm_getFont_0))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (get-field f_FD_WIDTH (get-field f_canvasStrings this))) jm_appendint_1 (MyFontProcessor.jm_defaultCharWidth_1 _font)) jm_append_1 (get-field f_FD_HEIGHT (get-field f_canvasStrings this))) jm_appendint_1 (send _font jm_getHeight_0)) jm_toString_0) this (get-field f_UPDATE_MEASUREMENT (get-field f_canvasStrings this)))
             (set-field! f_fontHeightP this (send _font jm_getHeight_0))
             (send (get-field f_myFormUtil this) jm_updateMeasurement_1 _graphics)
             (set! _popupMenuRectangle (send (get-field f_myFormUtil this) jm_getPopupMenuRectangle_0))
@@ -268,9 +269,9 @@
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START (get-field f_commonStrings this))) jm_append_1 (send (DisplayInfoSingleton.jm_getInstance_0) jm_toString_0)) jm_toString_0) this (get-field f_UPDATE_MEASUREMENT (get-field f_canvasStrings this)))
             (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
             (send (get-field f_menuBehavior this) jm_onDisplayChangeEvent_2 this _displayChangeEvent)))))
     (define/public (jm_updateMenuFromEvent_1 _displayChangeEvent)
@@ -294,7 +295,7 @@
                 (send (get-field f_secondaryPlayerQueue this) jm_process_0)))))
         (when (not (= (send (get-field f_menuInputProcessor this) jm_processInputList_0) (JR.i32 (- 1))))
             (begin
-            (JR.className (get-field f_runnableCanvasRefreshHelper this)))))))
+            (send (get-field f_runnableCanvasRefreshHelper this) jm_process_0))))))
     (define/public (jm_initPopupMenu_0)
     (let ([_features JR.null][_popupMenuRectangle JR.null])
       (let/ec jreturn
@@ -311,8 +312,8 @@
     (define/public (jm_initMenu_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "initMenu" _e)))])
             (send (get-field f_menuBehavior this) jm_initMenu_1 this)))))
     (define/public (jm_initMenu2_0)
     (let ([_formType JR.null][_gameLimitedCommandTextItemArrayFactory JR.null][_commandTextItemArrayFactory JR.null][_items JR.null][_rectangle JR.null][_scrollSelectionForm JR.null][_features JR.null])
@@ -341,8 +342,8 @@
     (define/public (jm_updateMenu_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "initMenu" _e)))])
             (send (get-field f_menuBehavior this) jm_updateMenu_1 this)))))
     (define/public (jm_updateMenu2_0)
     (let ([_scrollSelectionForm JR.null][_gameLimitedCommandTextItemArrayFactory JR.null][_commandTextItemArrayFactory JR.null][_items JR.null][_size JR.null][_index JR.null][_formType JR.null][_rectangle JR.null])
@@ -369,13 +370,13 @@
         (send this jm_closeMenu_0)
         (super jm_pause_0)
         (send (get-field f_touchButtonFactory this) jm_toggle_2 (send this jm_isPaused_0) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
-        (JR.className (get-field f_tsUtil this)))))
+        (send (get-field f_tsUtil this) jm_gc_0))))
     (define/override (jm_unPause_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_UNPAUSE (get-field f_gameStrings this)))
         (send this jm_closeMenu_0)
-        (JR.className (get-field f_tsUtil this))
+        (send (get-field f_tsUtil this) jm_gc_0)
         (super jm_unPause_0)
         (send (get-field f_touchButtonFactory this) jm_toggle_2 (send this jm_isPaused_0) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
         (send (get-field f_gameBehavior this) jm_unPause_1 this))))
@@ -402,7 +403,7 @@
     (define/public (jm_toggleMenu_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_TOGGLE_MENU (get-field f_gameStrings this)))
         (if (eq? (send this jm_getMenuPaintable_0) (send this jm_getOpenMenuPaintable_0))
             (begin
             (send this jm_pause_0)
@@ -457,7 +458,7 @@
         (if (not _buffered)
             (begin
             (set! _BUFF_MESSAGE "XXX Not Buffering Causes Concurrency Issues XXX")
-            (JR.className (get-field f_logUtil this)))
+            (send (get-field f_logUtil this) jm_putF_3 _BUFF_MESSAGE this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))
             (begin
             (raise (JR.newException "Exception" "Buffering is disabled"))))
         (send this jm_setGameInputProcessor_1 (Processor.jm_getInstance_0))
@@ -506,7 +507,7 @@
         (when (send _changedGameFeatureListener jm_isChangedFeature_1 (get-field f_SOUND _gameFeatureFactory))
             (begin
             (set! _features (Features.jm_getInstance_0))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Sound Changing To: ") jm_appendboolean_1 (send _features jm_isFeature_1 (get-field f_SOUND _gameFeatureFactory))) jm_toString_0) this "initConfigurable")
             (send this jm_mediaInit_0)
             (send _changedGameFeatureListener jm_remove_1 (get-field f_SOUND _gameFeatureFactory))))
         (set! _sensorFeatureFactory (SensorFeatureFactory.jm_getInstance_0))
@@ -553,7 +554,7 @@
         (set! _features (Features.jm_getInstance_0))
         (when (send _features jm_isFeature_1 (get-field f_AUTO_HIDE_SHOW_SCREEN_BUTTONS (get-field f_touchFeatureFactory this)))
             (begin
-            (when (= (JR.i32 (- (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)) (send this jm_getStartLevel_0))) 1)
+            (when (= (JR.i32 (- (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getCurrentLevel_0) (send this jm_getStartLevel_0))) 1)
                 (begin
                 (send this jm_setTouchPaintableP_1 (NullPaintable.jm_getInstance_0)))))))))
     (define/public (jm_postInitTouch_0)
@@ -578,7 +579,7 @@
         (send this jm_addCommand_1 (get-field f_RESTART_COMMAND _gameCommandsFactory))
         (send this jm_addCommand_1 (get-field f_PAUSE_COMMAND _myCommandsFactory))
         (send this jm_addCommand_1 (get-field f_QUIT_COMMAND _gameCommandsFactory))
-        (set! _isOverScan (JR.className (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0)))
+        (set! _isOverScan (send (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0))
         (if (J2MEUtil.jm_isHTML_0)
             (begin
             (void))
@@ -595,10 +596,10 @@
     (define/public (jm_itemStateChanged_1 _item)
     (let ([_itemLabel JR.null][_gameFeatureUtil JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "itemStateChanged" _e)))])
             (set! _itemLabel (send _item jm_getLabel_0))
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_ITEM_LABEL (get-field f_commonLabels this))) jm_append_1 _itemLabel) jm_toString_0) this "itemStateChanged")
             (when (is-a? _item ChoiceGroup%)
                 (begin
                 (set! _gameFeatureUtil (GameFeatureUtil.jm_getInstance_0))
@@ -622,7 +623,7 @@
         (if (send _features jm_isFeature_1 (get-field f_AUTO_HIDE_SHOW_SCREEN_BUTTONS (get-field f_touchFeatureFactory this)))
             (begin
             (send this jm_setTouchPaintableP_1 (send this jm_getTouchButtonsPaintable_0))
-            (send this jm_setStartLevel_1 (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0))))
+            (send this jm_setStartLevel_1 (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getCurrentLevel_0)))
             (if (send _features jm_isFeature_1 (get-field f_SHOW_SCREEN_BUTTONS (get-field f_touchFeatureFactory this)))
             (begin
             (send this jm_setTouchPaintableP_1 (send this jm_getTouchButtonsPaintable_0)))
@@ -666,7 +667,7 @@
         (when _highScoreSubmitted
             (begin
             (send (get-field f_highScoresHelper this) jm_setSelectedHighScores_1 (NullHighScoresSingletonFactory.jm_getInstance_0))))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "isHighScoreSubmitted: ") jm_appendboolean_1 _highScoreSubmitted) jm_toString_0) this "setHighScoreSubmitted"))))
     (define/public (jm_getGameState_0)
     (let ()
       (let/ec jreturn
@@ -674,7 +675,7 @@
     (define/public (jm_setGameState_1 _gameState)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_GAME_STATE (get-field f_gameStrings this))) jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this (get-field f_SET_GAME_STATE (get-field f_gameStrings this)))
         (set-field! f_gameState this _gameState)
         (send (get-field f_gameStateTimeHelper this) jm_setStartTimeTNT_0)
         (send this jm_updateEndGameProcessor_0)
@@ -684,7 +685,7 @@
     (let ([_gameAdState JR.null])
       (let/ec jreturn
         (set! _gameAdState (send (get-field f_gameAdStateFactory this) jm_getCurrentInstance_0))
-        (send _gameAdState jm_processAdState_2 (get-field f_gameState this) (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)))
+        (send _gameAdState jm_processAdState_2 (get-field f_gameState this) (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getGameType_0))
         (when (not (eq? (get-field f_gameState this) (get-field f_PLAYING_GAME_STATE (get-field f_gameStateFactory this))))
             (begin
             (send _gameAdState jm_processPageAdState_0))))))
@@ -707,7 +708,7 @@
     (define/public (jm_removeAllGameKeyInputListeners2_0)
     (let ([_playerGameInput JR.null][_index JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 "Remove PlayerInput Listeners" this "removeAllGameKeyInputListeners")
         (begin
             (set! _index (JR.i32 (- (send (get-field f_localPlayerGameInputList this) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
@@ -738,7 +739,7 @@
     (define/public (jm_cleanupGame_0)
     (let ([_progressCanvas JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CLEANUP (get-field f_commonStrings this)))
         (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
         (send _progressCanvas jm_addNormalPortion_2 10 "Cleaning Up")
         (send (get-field f_primaryPlayerQueue this) jm_clear_0)
@@ -795,10 +796,10 @@
             (send this jm_setInitialized_1 #t)))
         (if (eq? (send this jm_getCustomCommandListener_0) (NullCommandListener.jstatic_NULL_COMMAND_LISTENER))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "Show Game Paintable in DemoCanvas Thread" this (get-field f_BUILD_GAME this))
             (send (get-field f_gameCanvasStartListener this) jm_showGamePaintable_0))
             (begin
-            (JR.className (get-field f_logUtil this))))
+            (send (get-field f_logUtil this) jm_putF_3 "No GameCanvasStartListener" this (get-field f_BUILD_GAME this))))
         (send (get-field f_colorFillPaintable this) jm_setBasicColorP_1 (send (get-field f_gameLayerManager this) jm_getBackgroundBasicColor_0))
         (send (get-field f_gameBehavior this) jm_buildGame_1 this))))
     (define/public (jm_buildGame2_0)
@@ -826,31 +827,31 @@
     (define/public (jm_loadState_0)
     (let ([_hashtable JR.null][_levelAsString JR.null][_level JR.null][_gameInfo JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_LOAD (get-field f_commonStrings this)))
         (set! _hashtable (send this jm_getLoadStateHashtable_0))
         (when (and (not (JR.null? _hashtable)) (> (send _hashtable jm_size_0) 0))
             (begin
             (set! _levelAsString (send _hashtable jm_get_1 (GameInfo.jstatic_LEVEL_NAME)))
-            (set! _level (JR.className _levelAsString))
+            (set! _level (JR.valueCall _levelAsString 'jm_intValue_0))
             (set! _gameInfo (send (get-field f_gameLayerManager this) jm_getGameInfo_0))
             (send _gameInfo jm_setCurrentLevel_1 _level))))))
     (define/public (jm_getLoadStateHashtable_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (get-field f_commonLabels this))) jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this "getLoadStateHashtable")
         (jreturn (get-field f_hashtable this)))))
     (define/public (jm_setLoadStateHashtable_1 _hashtable)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (get-field f_commonLabels this))) jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this "setLoadStateHashtable")
         (set-field! f_hashtable this _hashtable))))
     (define/public (jm_getCurrentStateHashtable_0)
     (let ([_hashtable JR.null][_level JR.null])
       (let/ec jreturn
-        (set! _hashtable (JR.className (get-field f_stdUtil this)))
-        (set! _level (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)))
+        (set! _hashtable (send (get-field f_stdUtil this) jm_createHashtable_0))
+        (set! _level (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getCurrentLevel_0))
         (send _hashtable jm_put_2 (JR.toString (GameInfo.jstatic_LEVEL_NAME)) (JR.str _level))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "End: ") jm_append_1 (JR.toString (get-field f_stringUtil this))) jm_toString_0) this "getCurrentStateHashtable")
         (jreturn _hashtable))))
     (define/public (jm_paintGameOver_1 _graphics)
     (let ()
@@ -874,7 +875,7 @@
         (send this jm_draw_1 _graphics)
         (send (get-field f_menuPaintable this) jm_paint_1 _graphics)
         (send (get-field f_progressPaintable this) jm_paint_1 _graphics))))
-    (define/public (jm_paintThreed_1 _graphics)
+    (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_processEndLevelIntermissionGameState_0)
@@ -928,14 +929,14 @@
             (set! _myCommandsFactory (MyCommandsFactory.jm_getInstance_0))
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (send _progressCanvas jm_start_0)
-            (JR.className (send this jm_getCustomCommandListener_0))
+            (send (send this jm_getCustomCommandListener_0) jm_commandAction_2 (get-field f_SET_DISPLAYABLE _myCommandsFactory) _progressCanvas)
             (set! _portion 4)))
         (jreturn _portion))))
     (define/public (jm_processPlayingGame_0)
     (let ()
       (let/ec jreturn
         (send (get-field f_cheatProcessor this) jm_update_0)
-        (JR.className (send (get-field f_sensorGameUpdateProcessor this) jm_getInputSensor_0))
+        (send (send (get-field f_sensorGameUpdateProcessor this) jm_getInputSensor_0) jm_update_0)
         (send (get-field f_gameInputProcessor this) jm_process_0)
         (send (get-field f_gameLayerManager this) jm_process_0)
         (send (get-field f_startIntermissionProcessor this) jm_process_0))))
@@ -959,7 +960,7 @@
     (let ()
       (let/ec jreturn
         (begin
-            (JR.className (get-field f_threadObjectUtil this))))))
+            (send (get-field f_threadObjectUtil this) jm_notifyObject_1 this)))))
     (define/public (jm_shouldWait_0)
     (let ([_features JR.null][_openGLImageSpecificFactory JR.null])
       (let/ec jreturn
@@ -980,9 +981,9 @@
     (define/override (jm_run_0)
     (let ([_progressCanvas JR.null][_gameAdState JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (send _progressCanvas jm_addNormalPortion_2 50 "Game Thread")
             (send this jm_setCurrentThread_0)
@@ -1000,7 +1001,7 @@
             (send _gameAdState jm_init_0)
             (send _gameAdState jm_setGameIsReady_1 #t)
             (send (get-field f_gameBehavior this) jm_run_1 this)
-            (JR.className (get-field f_logUtil this))))))
+            (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))
     (define/public (jm_run2_0)
     (let ([_features JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
@@ -1009,24 +1010,24 @@
             (begin
             (when (send _features jm_isDefault_1 (get-field f_OPENGL_AS_GAME_THREAD (get-field f_openGLFeatureFactory this)))
                 (begin
-                (JR.className (get-field f_logUtil this))))
+                (send (get-field f_logUtil this) jm_putF_3 (send (get-field f_OPENGL_AS_GAME_THREAD (get-field f_openGLFeatureFactory this)) jm_getName_0) this (get-field f_RUN (get-field f_commonStrings this)))))
             (when (J2MEUtil.jm_isHTML_0)
                 (begin
-                (JR.className (get-field f_logUtil this))))
+                (send (get-field f_logUtil this) jm_putF_3 (get-field f_HTML (GraphicsStrings.jm_getInstance_0)) this (get-field f_RUN (get-field f_commonStrings this)))))
             (set! _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
             (send _currentDisplayableFactory jm_setRunnable_1 (get-field f_gameRunnable this))
             (send _currentDisplayableFactory jm_setDisplayable_1 this)
             (send (OpenGLThreadUtil.jm_getInstance_0) jm_onResume_0))
             (if (send _features jm_isDefault_1 (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS (get-field f_openGLFeatureFactory this)))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 (send (get-field f_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS (get-field f_openGLFeatureFactory this)) jm_getName_0) this (get-field f_RUN (get-field f_commonStrings this)))
             (send (OpenGLThreadUtil.jm_getInstance_0) jm_onResume_0)
             (let/ec jbreak (let jloop () (when (send this jm_isRunning_0)
                     (let/ec jcontinue
                 (send this jm_run3_0)) (jloop))))
             (send this jm_end_0))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "this thread" this (get-field f_RUN (get-field f_commonStrings this)))
             (let/ec jbreak (let jloop () (when (send this jm_isRunning_0)
                     (let/ec jcontinue
                 (send this jm_run3_0)) (jloop))))
@@ -1034,7 +1035,7 @@
     (define/public (jm_run3_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_loopTimeHelper this))
+        (send (get-field f_loopTimeHelper this) jm_setStartTime_1 (send (get-field f_gameTickTimeDelayHelper this) jm_setStartTime_0))
         (send (get-field f_gameTickDisplayInfoSingleton this) jm_update_0)
         (send this jm_processGame_0)
         (send this jm_processLoopSleep_0))))
@@ -1042,8 +1043,8 @@
     (let ([_features JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (super jm_setRunning_1 _running)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_SET_RUNNING this) _e)))])
             (set! _features (Features.jm_getInstance_0))
             (if _running
                 (begin
@@ -1051,7 +1052,7 @@
                 (begin
                 (when (or (send _features jm_isDefault_1 (get-field f_OPENGL (get-field f_openGLFeatureFactory this))) (SWTUtil.jstatic_isSWT))
                     (begin
-                    (when (not (eq? (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)) (get-field f_BOT (get-field f_gameTypeFactory this))))
+                    (when (not (eq? (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getGameType_0) (get-field f_BOT (get-field f_gameTypeFactory this))))
                         (begin
                         (set! _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
                         (send _currentDisplayableFactory jm_clearRunnable_0)))
@@ -1089,7 +1090,7 @@
         (set! _textBox (HighScoreTextBox.jnew_9 (get-field f_highScoresFactoryInterface this) (get-field f_highScoresHelper this) _abeClientInformation (send (get-field f_gameLayerManager this) jm_getGameInfo_0) (send this jm_getCustomCommandListener_0) _name _highScore (send (get-field f_gameLayerManager this) jm_getBackgroundBasicColor_0) (send (get-field f_gameLayerManager this) jm_getForegroundBasicColor_0)))
         (when _isLast
             (begin
-            (JR.className (send this jm_getCustomCommandListener_0))))
+            (send (send this jm_getCustomCommandListener_0) jm_commandAction_2 (get-field f_SET_MENU_DISPLAYABLE (GameCommandsFactory.jm_getInstance_0)) _textBox)))
         (when _autoSubmit
             (begin
             (send (SecondaryThreadPool.jm_getInstance_0) jm_runTask_1 (SaveHighScoreRunnable.jnew_2 _isLast _textBox)))))))
@@ -1352,6 +1353,7 @@
       (let/ec jreturn
         (jreturn (super jm_isPaused_0)))))))
 (define (AllBinaryGameCanvas.jclassValue) AllBinaryGameCanvas%)
+(JR.registerType "AllBinaryGameCanvas" AllBinaryGameCanvas%)
 
 (JR.registerClass! AllBinaryGameCanvas% RunnableCanvas% #f)
 
@@ -1459,7 +1461,7 @@
         (set-field! f_gameInitializationInterfaceFactoryInterface this _gameInitializationInterfaceFactoryInterface)
         (send this jm_init_2 _gameLayerManager _buffered)
         (set-field! f_highScoresFactoryInterface this _highScoresFactoryInterface)
-        (if (or (eq? (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)) (get-field f_BOT (get-field f_gameTypeFactory this))) (eq? (JR.className (send (get-field f_gameLayerManager this) jm_getGameInfo_0)) (get-field f_NONE (get-field f_gameTypeFactory this))))
+        (if (or (eq? (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getGameType_0) (get-field f_BOT (get-field f_gameTypeFactory this))) (eq? (send (send (get-field f_gameLayerManager this) jm_getGameInfo_0) jm_getGameType_0) (get-field f_NONE (get-field f_gameTypeFactory this))))
             (begin
             (set-field! f_gameBehavior this (DemoGameBehavior.jm_getInstance_0))
             (set-field! f_menuBehavior this (BaseMenuBehavior.jm_getInstance_0)))

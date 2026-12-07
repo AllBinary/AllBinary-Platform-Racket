@@ -26,6 +26,7 @@
 (define CircleAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.CircleAnimation")
     (field [f_TOTAL_ANGLE 0])
     (field [f_width 0])
     (field [f_height 0])
@@ -35,7 +36,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_basicSetColorUtil this))
+        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
         (send _graphics jm_drawArc_6 _x _y (get-field f_width this) (get-field f_height this) 0 (get-field f_TOTAL_ANGLE this)))))
     (define/override (jm_getBasicColorP_0)
     (let ()
@@ -46,6 +47,7 @@
       (let/ec jreturn
         (super jm_setBasicColorP_1 _basicColor))))))
 (define (CircleAnimation.jclassValue) CircleAnimation%)
+(JR.registerType "CircleAnimation" CircleAnimation%)
 
 (JR.registerClass! CircleAnimation% Animation% #f)
 

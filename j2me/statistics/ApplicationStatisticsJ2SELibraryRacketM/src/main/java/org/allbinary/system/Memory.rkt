@@ -23,8 +23,10 @@
 ;ActualPlatform
 (define Memory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.system.Memory")))
 (define (Memory.jclassValue) Memory%)
+(JR.registerType "Memory" Memory%)
 
 (define (Memory.jinit_0 this)
   (void))
@@ -38,11 +40,11 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (send _stringBuffer jm_append_1 "Memory: Free: ")
-        (send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
+        (send _stringBuffer jm_appendlong_1 (send (Runtime.jm_getRuntime_0) jm_freeMemory_0))
         (send _stringBuffer jm_append_1 " Max: ")
-        (send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
+        (send _stringBuffer jm_appendlong_1 (send (Runtime.jm_getRuntime_0) jm_maxMemory_0))
         (send _stringBuffer jm_append_1 " Total: ")
-        (send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
+        (send _stringBuffer jm_appendlong_1 (send (Runtime.jm_getRuntime_0) jm_totalMemory_0))
         (jreturn (send _stringBuffer jm_toString_0)))))
 
 

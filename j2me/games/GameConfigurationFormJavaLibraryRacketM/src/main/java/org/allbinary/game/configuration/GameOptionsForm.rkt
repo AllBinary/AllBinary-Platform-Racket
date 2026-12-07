@@ -44,6 +44,7 @@
 (define GameOptionsForm%
   (class CommandForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameOptionsForm")
     (inherit/super jm_close_0)
     (field [f_meUtil JR.null])
     (define/public (jm_closeClientInformation_1 _abeClientInformation)
@@ -55,7 +56,7 @@
     (let ([_key JR.null][_hashtable JR.null][_listCanBeNull JR.null][_list JR.null])
       (let/ec jreturn
         (set! _key (get-field f_ORIENTATION_SENSOR_INPUT (OrientationData.jm_getInstance_0)))
-        (set! _hashtable (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0)))
+        (set! _hashtable (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0))
         (when (not (JR.null? _hashtable))
             (begin
             (set! _listCanBeNull (send _hashtable jm_get_1 _key))
@@ -97,8 +98,8 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _gameConfiguration (vector-ref (get-field f_objectArray _list) _index))
-            (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
-            (JR.className (get-field f_logUtil this))
+            (send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send _stringMaker jm_append_1 _NAME) jm_append_1 (send _gameConfiguration jm_toString_0)) jm_toString_0) this _METHOD_NAME)
             (set! _gauge (GameConfigurationGauge.jnew_1 _gameConfiguration))
             (send _gauge jm_setDefaultCommand_1 _GAUGE_CHANGE)
             (send _gauge jm_setItemCommandListener_1 (GameFeatureItemCommandListener.jnew_1 this))
@@ -132,7 +133,7 @@
         (send (GameConfigurationUtil.jm_getInstance_0) jm_updateCompetitionValue_0)
         (set! _hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
         (set! _SCALE (get-field f_SCALE (GameConfigurationCentral.jm_getInstance_0)))
-        (send _hashtable jm_put_2 (send _SCALE jm_getName_0) (JR.str (JR.className (send _SCALE jm_getValue_0))))
+        (send _hashtable jm_put_2 (send _SCALE jm_getName_0) (JR.str (JR.valueCall (send _SCALE jm_getValue_0) 'jm_intValue_0)))
         (set! _keyValuePersistance (GameConfigurationPersistanceSingleton.jm_getInstance_0))
         (send _keyValuePersistance jm_clear_0)
         (send _keyValuePersistance jm_loadAll_1 _abeClientInformation)
@@ -148,6 +149,7 @@
             (send _keyValuePersistance jm_delete_2 _abeClientInformation (JR.i32 (JR.toIntegral _integer))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (GameOptionsForm.jclassValue) GameOptionsForm%)
+(JR.registerType "GameOptionsForm" GameOptionsForm%)
 
 (JR.registerClass! GameOptionsForm% CommandForm% #f)
 
@@ -157,11 +159,11 @@
     (let ([_gameFeatureFormUtil JR.null])
       (let/ec jreturn
         (void)
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)))
         (send this jm_addConfiguration_0)
         (set! _gameFeatureFormUtil (GameFeatureFormUtil.jm_getInstance_0))
-        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (GameFeatureChoiceGroups.jm_getExclusiveInstance_0)) (Choice.jstatic_EXCLUSIVE))
-        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (JR.className (GameFeatureChoiceGroups.jm_getMultipleInstance_0)) (Choice.jstatic_MULTIPLE))
+        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (send (GameFeatureChoiceGroups.jm_getExclusiveInstance_0) jm_get_0) (Choice.jstatic_EXCLUSIVE))
+        (send _gameFeatureFormUtil jm_addChoiceGroup_3 this (send (GameFeatureChoiceGroups.jm_getMultipleInstance_0) jm_get_0) (Choice.jstatic_MULTIPLE))
         (send this jm_initCommands_1 _commandListener)
         (send this jm_setItemStateListener_1 (GameFeatureItemStateListener.jnew_1 this))
         (send this jm_addTextFieldsIfSimulated_0))))

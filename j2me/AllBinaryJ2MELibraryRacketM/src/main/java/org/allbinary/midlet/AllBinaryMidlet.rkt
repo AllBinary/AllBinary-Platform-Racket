@@ -36,6 +36,7 @@
 (define AllBinaryMidlet%
   (class MIDlet%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.AllBinaryMidlet")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_SET_DISPLAY JR.null])
@@ -61,7 +62,7 @@
     (define/public (jm_getCurrentDisplayable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (Display.jm_getDisplay_1 this))))))
+        (jreturn (send (Display.jm_getDisplay_1 this) jm_getCurrent_0)))))
     (define/public (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
@@ -85,8 +86,8 @@
     (let ([_METHOD_NAME JR.null])
       (let/ec jreturn
         (set! _METHOD_NAME "AllBinaryMidlet::destroyApp")
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this _METHOD_NAME _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this _METHOD_NAME _e)))])
             (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this _METHOD_NAME)
             (PreLogUtil.jm_put_3 (Memory.jm_getInfo_0) this _METHOD_NAME)
             (send this jm_setDestroyed_1 #t)))))
@@ -109,6 +110,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinaryMidlet.jclassValue) AllBinaryMidlet%)
+(JR.registerType "AllBinaryMidlet" AllBinaryMidlet%)
 
 (JR.registerClass! AllBinaryMidlet% MIDlet% #f)
 

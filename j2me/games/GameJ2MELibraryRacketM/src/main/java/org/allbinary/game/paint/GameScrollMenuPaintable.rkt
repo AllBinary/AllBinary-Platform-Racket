@@ -26,6 +26,7 @@
 (define GameScrollMenuPaintable%
   (class BasicGameDemoPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.GameScrollMenuPaintable")
     (define/override (jm_setState_1 _state)
     (let ()
       (let/ec jreturn
@@ -39,7 +40,7 @@
         (set! _mainGameDemoStatePaintable (send this jm_getMainDemoStatePaintable_0))
         (set! _formPaintable (send _mainGameDemoStatePaintable jm_getMenuPaintableInterface_0))
         (set! _scrollSelectionForm (send _formPaintable jm_getForm_0))
-        (JR.className (send _mainGameDemoStatePaintable jm_getOwnershipPaintableInterface_0))
+        (send (send _mainGameDemoStatePaintable jm_getOwnershipPaintableInterface_0) jm_setBasicColorP_1 _basicColor)
         (send _scrollSelectionForm jm_setButtonBasicColor_1 _basicColor)
         (set! _item JR.null)
         (set! _stringComponent JR.null)
@@ -54,6 +55,7 @@
                 (send _stringComponent jm_setForegroundBasicColor_1 _basicColor))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (GameScrollMenuPaintable.jclassValue) GameScrollMenuPaintable%)
+(JR.registerType "GameScrollMenuPaintable" GameScrollMenuPaintable%)
 
 (JR.registerClass! GameScrollMenuPaintable% BasicGameDemoPaintable% #f)
 

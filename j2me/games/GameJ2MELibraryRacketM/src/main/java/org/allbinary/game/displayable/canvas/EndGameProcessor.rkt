@@ -26,6 +26,7 @@
 (define EndGameProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.EndGameProcessor")
     (field [f_gameStateFactory JR.null])
     (field [f_gameCanvas JR.null])
     (field [f_WAIT 0])
@@ -34,7 +35,7 @@
       (let/ec jreturn
         (when (send (get-field f_gameCanvas this) jm_isHighScoreSubmitted_0)
             (begin
-            (when (JR.className (send (get-field f_gameCanvas this) jm_getGameStateTimeHelper_0))
+            (when (send (send (get-field f_gameCanvas this) jm_getGameStateTimeHelper_0) jm_isElapsedTNT_1 (get-field f_WAIT this))
                 (begin
                 (if (eq? (send (get-field f_gameCanvas this) jm_getGameState_0) (get-field f_SHOW_END_RESULT_GAME_STATE (get-field f_gameStateFactory this)))
                     (begin
@@ -43,7 +44,7 @@
                     (when (not (eq? _highScores (NullHighScoresSingletonFactory.jm_getInstance_0)))
                         (begin
                         (send _highScoresBase jm_selectHighScores_0)
-                        (JR.className (send (get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0))
+                        (send (send (get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0) jm_setHighScores_1 _highScores)
                         (send (get-field f_gameCanvas this) jm_setGameState_1 (get-field f_SHOW_HIGH_SCORE_GAME_STATE (get-field f_gameStateFactory this)))
                         (send (get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (send (get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0)))))
                     (when (eq? (send (get-field f_gameCanvas this) jm_getGameState_0) (get-field f_SHOW_HIGH_SCORE_GAME_STATE (get-field f_gameStateFactory this)))
@@ -51,6 +52,7 @@
                     (send (get-field f_gameCanvas this) jm_setGameState_1 (get-field f_SHOW_END_RESULT_GAME_STATE (get-field f_gameStateFactory this)))
                     (send (get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (NullPaintable.jm_getInstance_0))))))))))))))
 (define (EndGameProcessor.jclassValue) EndGameProcessor%)
+(JR.registerType "EndGameProcessor" EndGameProcessor%)
 
 (JR.registerClass! EndGameProcessor% Processor% #f)
 

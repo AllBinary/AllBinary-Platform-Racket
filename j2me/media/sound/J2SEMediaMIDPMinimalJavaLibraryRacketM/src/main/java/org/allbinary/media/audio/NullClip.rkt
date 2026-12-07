@@ -33,6 +33,7 @@
 (define NullClip%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NullClip")
     (define/public (jm_open_4 _format _data _offset _bufferSize)
     (let ()
       (let/ec jreturn (void))))
@@ -110,7 +111,7 @@
     (define/public (jm_getLineInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (Info.jnew_2 (JR.className this) (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT))))))
+        (jreturn (Info.jnew_2 (JR.javaClass this) (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT))))))
     (define/public (jm_open_0)
     (let ()
       (let/ec jreturn (void))))
@@ -140,6 +141,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullClip.jclassValue) NullClip%)
+(JR.registerType "NullClip" NullClip%)
 
 (define NullClip.jcell_NULL_CONTROL 'jnone)
 (define (NullClip.jstatic_NULL_CONTROL)

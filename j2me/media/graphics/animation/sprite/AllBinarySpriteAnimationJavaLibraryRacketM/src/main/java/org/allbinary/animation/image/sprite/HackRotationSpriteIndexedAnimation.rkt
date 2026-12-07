@@ -25,6 +25,7 @@
 (define HackRotationSpriteIndexedAnimation%
   (class RotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.HackRotationSpriteIndexedAnimation")
     (field [f_sprite JR.null])
     (field [f_image JR.null])
     (define/override (jm_getAnimationSize_0)
@@ -73,11 +74,12 @@
       (let/ec jreturn
         (jreturn (PrimitiveIntUtil.jm_getArrayInstance_0)))))))
 (define (HackRotationSpriteIndexedAnimation.jclassValue) HackRotationSpriteIndexedAnimation%)
+(JR.registerType "HackRotationSpriteIndexedAnimation" HackRotationSpriteIndexedAnimation%)
 
 (JR.registerClass! HackRotationSpriteIndexedAnimation% RotationAnimation% #f)
 
 (define (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
-  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.className (send _angleInfo jm_getAngleIncrementInfo_0)))) _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
     
     
     (let ()

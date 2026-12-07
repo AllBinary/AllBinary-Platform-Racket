@@ -32,6 +32,7 @@
 (define LifePickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.life.LifePickedUpLayerInterfaceFactory")
     (field [f_pool JR.null])
     (define/public (jm_getTotal_0)
     (let ()
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (LifePickedUpLayerInterfaceFactory.jclassValue) LifePickedUpLayerInterfaceFactory%)
+(JR.registerType "LifePickedUpLayerInterfaceFactory" LifePickedUpLayerInterfaceFactory%)
 
 (JR.registerClass! LifePickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactory% #f)
 
@@ -54,7 +56,7 @@
   (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! LifePickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (LifePickedUpLayerInterfaceFactory.jinit_0 this)
-  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_LIFE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))) 10 10) (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0)))))
+  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_LIFE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (LifeResources.jm_getInstance_0))) jm_getInstance_1 0))
     (set-field! f_pool this (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1))
     (let ()
       (let/ec jreturn

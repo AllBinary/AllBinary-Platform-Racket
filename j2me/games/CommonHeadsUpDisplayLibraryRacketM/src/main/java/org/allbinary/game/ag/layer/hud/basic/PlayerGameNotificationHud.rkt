@@ -42,6 +42,7 @@
 (define PlayerGameNotificationHud%
   (class GameNotificationHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.PlayerGameNotificationHud")
     (inherit/super jm_paintString_2)
     (field [f_gameTickTimeDelayHelper JR.null])
     (field [f_EMPTY_STRING JR.null])
@@ -60,10 +61,10 @@
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_UPDATE _commonStrings) _e))])
+            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_UPDATE _commonStrings) _e)))])
             (super jm_updateMeasurement_1 _graphics)
             (set! _font (send _graphics jm_getFont_0))
             (set-field! f_width this (send _font jm_stringWidth_1 (get-field f_string this)))
@@ -84,7 +85,7 @@
             (when (not (eq? (get-field f_lastString this) _string))
                 (begin
                 (set-field! f_lastString this _string)
-                (JR.className (get-field f_logUtil this))))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_PERMANENT_GAME_NOTIFICATION this)) jm_append_1 _string) jm_toString_0) this (get-field f_ADD (get-field f_commonStrings this)))))
             (send (get-field f_permanentGameNotification this) jm_add_3 _string _seconds _basicColor)
             (send (get-field f_circularIndexUtil this) jm_setSize_1 (send (get-field f_permanentGameNotification this) jm_getSize_0)))
             (begin
@@ -111,7 +112,7 @@
     (define/public (jm_setAndRemove_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_string this (JR.className (get-field f_stringList (get-field f_gameNotification this))))
+        (set-field! f_string this (send (get-field f_stringList (get-field f_gameNotification this)) jm_removeAt_1 0))
         (set-field! f_processor this (get-field f_setAndRemoveProcessor this)))))
     (define/public (jm_setAndRemoveProcess_0)
     (let ([_time JR.null][_iTime JR.null])
@@ -119,13 +120,13 @@
         (send this jm_setX_1 (arithmetic-shift (JR.i32 (- (send (get-field f_displayInfo this) jm_getLastWidth_0) (get-field f_width this))) (- (bitwise-and 1 31))))
         (send (get-field f_point this) jm_setX_1 (send this jm_getX_0))
         (send (get-field f_point this) jm_setY_1 (send this jm_getY_0))
-        (set! _time (JR.className (get-field f_timeList (get-field f_gameNotification this))))
+        (set! _time (send (get-field f_timeList (get-field f_gameNotification this)) jm_removeAt_1 0))
         (set! _iTime (JR.i32 (* (JR.i32 (JR.toIntegral _time)) 1000)))
         (when (= _iTime 0)
             (begin
             (set! _iTime 500)))
         (set-field! f_delay (get-field f_timeDelayHelper this) _iTime)
-        (send this jm_setBasicColorP_1 (JR.className (get-field f_colorList (get-field f_gameNotification this)))))))
+        (send this jm_setBasicColorP_1 (send (get-field f_colorList (get-field f_gameNotification this)) jm_removeAt_1 0)))))
     (define/public (jm_setNextUnremoveable_0)
     (let ([_index JR.null])
       (let/ec jreturn
@@ -151,9 +152,10 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_myFontProcessor this))
+        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
         (super jm_paintString_2 _graphics (get-field f_string this)))))))
 (define (PlayerGameNotificationHud.jclassValue) PlayerGameNotificationHud%)
+(JR.registerType "PlayerGameNotificationHud" PlayerGameNotificationHud%)
 
 (JR.registerClass! PlayerGameNotificationHud% GameNotificationHud% #f)
 

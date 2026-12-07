@@ -27,6 +27,7 @@
 (define SpecialMessageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.SpecialMessageUtil")
     (define/public (jm_get_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
@@ -38,11 +39,12 @@
         (send _stringBuffer jm_append_1 " Option: ")
         (if (send (Features.jm_getInstance_0) jm_isDefault_1 (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
-            (send _stringBuffer jm_append_1 (JR.className (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))))
+            (send _stringBuffer jm_append_1 (send (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0)))
             (begin
-            (send _stringBuffer jm_append_1 (JR.className (get-field f_OPENGL_MINIMUM (OpenGLFeatureFactory.jm_getInstance_0))))))
+            (send _stringBuffer jm_append_1 (send (get-field f_OPENGL_MINIMUM (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (SpecialMessageUtil.jclassValue) SpecialMessageUtil%)
+(JR.registerType "SpecialMessageUtil" SpecialMessageUtil%)
 
 (define SpecialMessageUtil.jcell_SINGLETON 'jnone)
 (define (SpecialMessageUtil.jstatic_SINGLETON)

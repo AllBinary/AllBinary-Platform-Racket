@@ -23,10 +23,12 @@
 (define LogConfigTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory")
     (field [f_NO_DESCRIPTION JR.null])
     (field [f_OS JR.null])
     (field [f_FACTORYERROR JR.null])))
 (define (LogConfigTypeFactory.jclassValue) LogConfigTypeFactory%)
+(JR.registerType "LogConfigTypeFactory" LogConfigTypeFactory%)
 
 (define LogConfigTypeFactory.jcell_instance 'jnone)
 (define (LogConfigTypeFactory.jstatic_instance)
@@ -40,8 +42,8 @@
     (set-field! f_FACTORYERROR this (LogConfigType.jnew_2 "Factory Error" (get-field f_NO_DESCRIPTION this)))
     (let ()
       (let/ec jreturn
-        (JR.className (LogConfigTypes.jstatic_LOGGING))
-        (JR.className (LogConfigTypes.jstatic_LOGGING)))))
+        (send (LogConfigTypes.jstatic_LOGGING) jm_add_1 (get-field f_OS this))
+        (send (LogConfigTypes.jstatic_LOGGING) jm_add_1 (get-field f_FACTORYERROR this)))))
 (define (LogConfigTypeFactory.jnew_0)
   (define this (new LogConfigTypeFactory% [jclass "LogConfigTypeFactory"]))
   (LogConfigTypeFactory.jinit_0 this)

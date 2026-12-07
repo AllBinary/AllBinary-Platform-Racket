@@ -23,6 +23,7 @@
 (define Feature%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.Feature")
     (field [f_name JR.null])
     (define/override (jm_toString_0)
     (let ()
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (get-field f_name this)))))))
 (define (Feature.jclassValue) Feature%)
+(JR.registerType "Feature" Feature%)
 
 (define Feature.jcell_hashtable 'jnone)
 (define (Feature.jstatic_hashtable)
@@ -55,12 +57,12 @@
 (define (Feature.jm_getInstance_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (Feature.jstatic_hashtable))))))
+        (jreturn (send (Feature.jstatic_hashtable) jm_get_1 _name)))))
 
 (define (Feature.jm_add_2 _name _gameFeature)
     (let ()
       (let/ec jreturn
-        (JR.className (Feature.jstatic_hashtable)))))
+        (send (Feature.jstatic_hashtable) jm_put_2 _name _gameFeature))))
 
 
 

@@ -24,11 +24,12 @@
 (define BasicColorCacheFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColorCacheFactory")
     (field [f_hashtable JR.null])
     (define/public (jm_add_1 _basicDefaultColor)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_put_2 (send _basicDefaultColor jm_intValue_0) _basicDefaultColor))))
+        (send (get-field f_hashtable this) jm_put_2 (JR.valueCall _basicDefaultColor 'jm_intValue_0) _basicDefaultColor))))
     (define/public (jm_getAndOrCreate_1 _integer)
     (let ([_basicColor JR.null])
       (let/ec jreturn
@@ -39,6 +40,7 @@
             (send (get-field f_hashtable this) jm_put_2 _integer _basicColor)))
         (jreturn _basicColor))))))
 (define (BasicColorCacheFactory.jclassValue) BasicColorCacheFactory%)
+(JR.registerType "BasicColorCacheFactory" BasicColorCacheFactory%)
 
 (define BasicColorCacheFactory.jcell_instance 'jnone)
 (define (BasicColorCacheFactory.jstatic_instance)

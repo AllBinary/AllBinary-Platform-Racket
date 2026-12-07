@@ -30,6 +30,7 @@
 (define FallingPickupLayer%
   (class PickupLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.FallingPickupLayer")
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn #t))))))
 (define (FallingPickupLayer.jclassValue) FallingPickupLayer%)
+(JR.registerType "FallingPickupLayer" FallingPickupLayer%)
 
 (JR.registerClass! FallingPickupLayer% PickupLayer% #f)
 
@@ -51,7 +53,7 @@
   (JR.clinitChain PickupLayer%) (set! FallingPickupLayer.jcell_NAME value))
 
 (define (FallingPickupLayer.jinit_1 this _remoteInfo)
-  (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.className (NullAnimationFactory.jm_getFactoryInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
+  (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
         (void))))

@@ -33,6 +33,7 @@
 (define BasicAI%
   (class ArtificialIntelligence%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ai.BasicAI")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_gameKeyEventFactory JR.null])
@@ -68,7 +69,7 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className this)))))
+        (jreturn (JR.javaClass this)))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
@@ -83,6 +84,7 @@
       (let/ec jreturn
         (jreturn 1))))))
 (define (BasicAI.jclassValue) BasicAI%)
+(JR.registerType "BasicAI" BasicAI%)
 
 (JR.registerClass! BasicAI% ArtificialIntelligence% #f)
 

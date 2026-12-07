@@ -28,6 +28,7 @@
 (define BasicInputMappingHelpPaintable%
   (class HelpPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.help.BasicInputMappingHelpPaintable")
     (inherit/super jm_setInputInfoP_1)
     (field [f_gameInputMappingArray JR.null])
     (field [f_NONE JR.null])
@@ -48,7 +49,7 @@
                 (let/ec jcontinue
             (set! _gameInputMapping (vector-ref (get-field f_gameInputMappingArray this) _index))
             (set! _gameKey (send _gameInputMapping jm_getGameKey_0))
-            (set! _list (JR.className (send _gameKeyMapping jm_getInputMapping_0)))
+            (set! _list (send (send _gameKeyMapping jm_getInputMapping_0) jm_getMappedInput_1 _gameKey))
             (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
             (vector-set! _keyInfo _index (send (send (send (send _stringMaker jm_append_1 (send _gameInputMapping jm_getName_0)) jm_append_1 _EQUAL) jm_append_1 (send this jm_get_1 _list)) jm_toString_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -82,6 +83,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (send _stringBuffer jm_toString_0)))))))
 (define (BasicInputMappingHelpPaintable.jclassValue) BasicInputMappingHelpPaintable%)
+(JR.registerType "BasicInputMappingHelpPaintable" BasicInputMappingHelpPaintable%)
 
 (JR.registerClass! BasicInputMappingHelpPaintable% HelpPaintable% #f)
 

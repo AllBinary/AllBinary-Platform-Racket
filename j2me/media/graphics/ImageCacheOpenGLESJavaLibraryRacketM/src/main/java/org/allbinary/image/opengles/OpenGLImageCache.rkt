@@ -33,9 +33,11 @@
 (define OpenGLImageCache%
   (class ImageCache%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageCache")
     (field [f_imageCache JR.null])
     (field [f_preResourceImageUtil JR.null])
     (field [f_gl JR.null])
+    (field [f_lock JR.null])
     (field [f_list JR.null])
     (field [f_renderer JR.null])
     (define/override (jm_addListener_1 _renderer)
@@ -92,8 +94,8 @@
     (define/override (jm_init_1 _image)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _e)))])
             (begin
                 (when (send (get-field f_list this) jm_contains_1 _image)
                     (begin
@@ -101,6 +103,7 @@
                 (send (get-field f_list this) jm_add_1 _image))
             (send (get-field f_renderer this) jm_add_1 _image)))))))
 (define (OpenGLImageCache.jclassValue) OpenGLImageCache%)
+(JR.registerType "OpenGLImageCache" OpenGLImageCache%)
 
 (JR.registerClass! OpenGLImageCache% ImageCache% #f)
 

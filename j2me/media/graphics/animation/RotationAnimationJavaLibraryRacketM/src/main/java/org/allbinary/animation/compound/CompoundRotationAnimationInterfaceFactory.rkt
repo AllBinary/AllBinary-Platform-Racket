@@ -26,6 +26,7 @@
 (define CompoundRotationAnimationInterfaceFactory%
   (class CompoundAnimationInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.CompoundRotationAnimationInterfaceFactory")
     (define/override (jm_createArray_1 _size)
     (let ()
       (let/ec jreturn
@@ -33,8 +34,9 @@
     (define/override (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (CompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.className (get-field f_animationBehaviorFactory this)))))))))
+        (jreturn (CompoundRotationAnimation.jnew_2 _animationInterfaceArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (CompoundRotationAnimationInterfaceFactory.jclassValue) CompoundRotationAnimationInterfaceFactory%)
+(JR.registerType "CompoundRotationAnimationInterfaceFactory" CompoundRotationAnimationInterfaceFactory%)
 
 (JR.registerClass! CompoundRotationAnimationInterfaceFactory% CompoundAnimationInterfaceFactory% #f)
 

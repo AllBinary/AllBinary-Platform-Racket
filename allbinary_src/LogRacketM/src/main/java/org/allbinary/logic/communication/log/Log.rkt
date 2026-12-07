@@ -23,6 +23,7 @@
 (define Log%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.Log")
     (field [f_logFormatUtil JR.null])
     (field [f_specialMessage JR.null])
     (field [f_anyType JR.null])
@@ -48,12 +49,13 @@
     (let ([_className JR.null][_clazz JR.null])
       (let/ec jreturn
         (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (set! _clazz (JR.className (get-field f_anyType this)))
-        (when (not (JR.null? (send _clazz jm_getName_0)))
+        (set! _clazz (JR.javaClass (get-field f_anyType this)))
+        (when (not (JR.null? _clazz))
             (begin
-            (set! _className (send _clazz jm_getName_0))))
+            (set! _className _clazz)))
         (jreturn (send (get-field f_logFormatUtil this) jm_get_4 _className (get-field f_functionName this) (get-field f_specialMessage this) (get-field f_exception this))))))))
 (define (Log.jclassValue) Log%)
+(JR.registerType "Log" Log%)
 
 (define (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
     (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))

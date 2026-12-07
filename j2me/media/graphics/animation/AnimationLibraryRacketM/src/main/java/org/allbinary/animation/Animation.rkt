@@ -27,6 +27,7 @@
 (define Animation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.Animation")
     (field [f_basicSetColorUtil JR.null])
     (field [f_basicColor JR.null])
     (field [f_colorP 0])
@@ -59,7 +60,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_basicColor this _basicColor)
-        (set-field! f_colorP this (send (get-field f_basicColor this) jm_intValue_0)))))
+        (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))))
     (define/public (jm_setBackgroundBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn (void))))
@@ -71,7 +72,7 @@
     (let ()
       (let/ec jreturn
         (set-field! f_changeBasicColorP this _basicColor)
-        (set-field! f_changeColorP this (send (get-field f_changeBasicColorP this) jm_intValue_0)))))
+        (set-field! f_changeColorP this (JR.valueCall (get-field f_changeBasicColorP this) 'jm_intValue_0)))))
     (define/public (jm_getChangeColor_0)
     (let ()
       (let/ec jreturn
@@ -104,6 +105,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (Animation.jclassValue) Animation%)
+(JR.registerType "Animation" Animation%)
 
 (define (Animation.jinit_0 this)
     (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))

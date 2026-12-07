@@ -104,6 +104,7 @@
 (define DemoCanvas%
   (class RunnableCanvas%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.DemoCanvas")
     (field [f_basicColorFactory JR.null])
     (field [f_myCommandsFactory JR.null])
     (field [f_gameAdStateFactory JR.null])
@@ -151,9 +152,9 @@
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ([_scrollSelectionForm JR.null][_formType JR.null][_rectangle JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
-            (JR.className (get-field f_logUtil this))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)) _e)))])
+            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (get-field f_commonLabels this))) jm_append_1 (JR.toString (get-field f_displayInfo this))) jm_toString_0) this (get-field f_ON_DISPLAY_CHANGE_EVENT (get-field f_canvasStrings this)))
             (set! _scrollSelectionForm (send this jm_getMenuForm_0))
             (when (not (JR.null? _scrollSelectionForm))
                 (begin
@@ -180,9 +181,9 @@
                     (begin
                     (send _commandList jm_add_1 (get-field f_BUY_COMMAND _gameCommandsFactory))))))
             (send _commandList jm_add_1 (get-field f_DISPLAY (HighScoreCommands.jm_getInstance_0)))
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (void))])
-                (set! _isOverScan (JR.className (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0)))
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (void)))])
+                (set! _isOverScan (send (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0) jm_isOverScan_0))
                 (if (SWTUtil.jstatic_isSWT)
                     (begin
                     (send _commandList jm_add_1 (GameInputMappingCanvas.jstatic_DISPLAY)))
@@ -280,8 +281,8 @@
     (define/public (jm_addGameKeyEvent_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE this)))
                 (begin
@@ -291,19 +292,19 @@
                 (when (not (= (get-field f_lastKeyNotMapped this) _keyCode))
                     (begin
                     (set-field! f_lastKeyNotMapped this _keyCode)
-                    (JR.className (get-field f_logUtil this))))))))))
+                    (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_ADD_KEY_EVENT (get-field f_gameInputStrings this)))))))))))
     (define/public (jm_removeGameKeyEvent_2 _keyCode _repeated)
     (let ([_gameKey JR.null][_gameKeyEvent JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 "Key Event Error" this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)) _e)))])
             (set! _gameKey (send (get-field f_inputToGameKeyMapping this) jm_getInstanceForCanvas_2 this _keyCode))
             (if (not (eq? _gameKey (get-field f_NONE this)))
                 (begin
                 (set! _gameKeyEvent (send (get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 this _gameKey))
                 (send (UpGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent))
                 (begin
-                (JR.className (get-field f_logUtil this))))))))
+                (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NO_KEY (get-field f_gameInputStrings this))) jm_appendint_1 _keyCode) jm_toString_0) this (get-field f_REMOVE_KEY_EVENT (get-field f_gameInputStrings this)))))))))
     (define/override (jm_pause_0)
     (let ()
       (let/ec jreturn
@@ -329,21 +330,21 @@
     (define/public (jm_isGameOver_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this))) jm_append_1 " since not a game") jm_toString_0) this "isGameOver")
         (jreturn #f))))
     (define/public (jm_setLoadStateHashtable_1 _hashtable)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 "Trying to continue a demo lol - only continue a game canvas not the demo" this "setLoadStateHashtable"))))
     (define/public (jm_getLoadStateHashtable_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 "Trying to continue a demo lol - only continue a game canvas not the demo" this "getLoadStateHashtable")
         (jreturn (get-field f_NULL_TABLE (get-field f_stdUtil this))))))
     (define/public (jm_getCurrentStateHashtable_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 "Trying to save the AI lol" this "getCurrentStateHashtable")
         (jreturn (get-field f_NULL_TABLE (get-field f_stdUtil this))))))
     (define/public (jm_setHighScoreSubmitted_1 _isNotUsed)
     (let ()
@@ -358,7 +359,7 @@
         (send (get-field f_overlayPaintable this) jm_paint_1 _graphics)
         (send (get-field f_fullscreenPaintable this) jm_paint_1 _graphics)
         (send (get-field f_progressPaintable this) jm_paint_1 _graphics))))
-    (define/public (jm_paintThreed_1 _graphics)
+    (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn
         (send (get-field f_paintableInterface this) jm_paintThreed_1 _graphics)
@@ -366,7 +367,7 @@
     (define/public (jm_processGameOver_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 "Not Implemented since not a game" this "setGameOver"))))
     (define/public (jm_demoStateChange_0)
     (let ([_newState JR.null][_highScores JR.null])
       (let/ec jreturn
@@ -427,10 +428,10 @@
         (set-field! f_highScoresPaintable this (NullPaintable.jm_getInstance_0))
         (set! _randomLevel (send this jm_getNextRandom_0))
         (set-field! f_gameCanvas this (send this jm_createRunnable_1 _randomLevel))
-        (set-field! f_basicColor this (JR.className (send (get-field f_gameCanvas this) jm_getLayerManager_0)))
+        (set-field! f_basicColor this (send (send (get-field f_gameCanvas this) jm_getLayerManager_0) jm_getForegroundBasicColor_0))
         (send (send this jm_getRealHighScoresPaintable_0) jm_setBasicColorP_1 (get-field f_basicColor this))
         (send (get-field f_gameCanvas this) jm_setGameCanvasStartListener_1 this)
-        (set! _gameInfo (JR.className (send (get-field f_gameCanvas this) jm_getLayerManager_0)))
+        (set! _gameInfo (send (send (get-field f_gameCanvas this) jm_getLayerManager_0) jm_getGameInfo_0))
         (send (send this jm_getHighScoresFactoryInterface_0) jm_fetchHighScores_2 _gameInfo (get-field f_highScoresHelper this)))))
     (define/public (jm_start_0)
     (let ([_gameCanvas JR.null])
@@ -471,7 +472,7 @@
                 (begin
                 (send this jm_stopGameDemo_0)
                 (set! _randomLevel (send this jm_getNextRandom_0))
-                (set! _gameInfo (JR.className (send (get-field f_gameCanvas this) jm_getLayerManager_0)))
+                (set! _gameInfo (send (send (get-field f_gameCanvas this) jm_getLayerManager_0) jm_getGameInfo_0))
                 (send _gameInfo jm_setCurrentLevel_1 _randomLevel)
                 (send (get-field f_gameCanvas this) jm_setGameOver_1 #f)
                 (send this jm_start_0))
@@ -493,7 +494,7 @@
       (let/ec jreturn
         (when (not (eq? (get-field f_gameCanvas this) (NullGameCanvas.jm_getInstance_0)))
             (begin
-            (JR.className (get-field f_logUtil this))
+            (send (get-field f_logUtil this) jm_putF_3 "Set Running False" this "stopGameDemo")
             (send (get-field f_gameCanvas this) jm_setRunning_1 #f)))
         (send (ThreadUtil.jm_getInstance_0) jm_join_1 (get-field f_canvasThread this)))))
     (define/public (jm_showGamePaintable_0)
@@ -530,9 +531,9 @@
     (define/override (jm_run_0)
     (let ([_progressCanvas JR.null][_features JR.null][_openGLFeatureFactory JR.null][_demoGameRunnable JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e)))])
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
             (set! _features (Features.jm_getInstance_0))
             (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
@@ -552,7 +553,7 @@
                 (begin
                 (let/ec jbreak (let jloop () (when (or (eq? (get-field f_gameCanvas this) (NullGameCanvas.jm_getInstance_0)) (not (send (get-field f_gameCanvas this) jm_isInitialized_0)))
                         (let/ec jcontinue
-                    (JR.className (get-field f_loopTimeHelper this))
+                    (send (get-field f_loopTimeHelper this) jm_setStartTimeTNT_0)
                     (send this jm_processGame_0)
                     (send this jm_processLoopSleep_0)) (jloop))))
                 (set! _demoGameRunnable (DemoGameRunnable.jnew_1 this))
@@ -571,19 +572,19 @@
                         (let/ec jcontinue
                     (send this jm_run3_0)) (jloop))))
                 (send this jm_end_0))))
-        (JR.className (get-field f_logUtil this)))))
+        (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this))))))
     (define/public (jm_run3_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_loopTimeHelper this))
+        (send (get-field f_loopTimeHelper this) jm_setStartTimeTNT_0)
         (send this jm_processGame_0)
         (send this jm_processLoopSleep_0))))
     (define/override (jm_setRunning_1 _running)
     (let ([_features JR.null][_openGLFeatureFactory JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (super jm_setRunning_1 _running)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.className (get-field f_logUtil this)))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_SET_RUNNING this) _e)))])
             (set! _features (Features.jm_getInstance_0))
             (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
             (if _running
@@ -605,7 +606,7 @@
         (when (send _features jm_isFeature_1 (get-field f_LOAD_ONDEMAND (MainFeatureFactory.jm_getInstance_0)))
             (begin
             (send _progressCanvas jm_start_0)))
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 "Demo End" this (get-field f_RUN (get-field f_commonStrings this)))
         (send this jm_close_0)
         (send (DisplayChangeEventHandler.jm_getInstance_0) jm_removeListener_1 this)
         (send this jm_stopGameDemo_0))))
@@ -642,7 +643,7 @@
     (define/public (jm_isHighScoreSubmitted_0)
     (let ()
       (let/ec jreturn
-        (JR.className (get-field f_logUtil this))
+        (send (get-field f_logUtil this) jm_putF_3 "Wow the AI got a high score!" this "isHighScoreSubmitted")
         (jreturn #f))))
     (define/public (jm_getRealHighScoresPaintable_0)
     (let ()
@@ -748,6 +749,7 @@
       (let/ec jreturn
         (jreturn (super jm_isPaused_0)))))))
 (define (DemoCanvas.jclassValue) DemoCanvas%)
+(JR.registerType "DemoCanvas" DemoCanvas%)
 
 (JR.registerClass! DemoCanvas% RunnableCanvas% #f)
 
@@ -809,7 +811,7 @@
     
     (set-field! f_progressPaintable this (ProgressCanvasFactory.jm_getLazyInstance_0))
     (set-field! f_tempWait this (get-field f_WAIT (NullWaitGameRunnable.jm_getInstance_0)))
-    (set-field! f_inputToGameKeyMapping this (JR.className (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0)))
+    (set-field! f_inputToGameKeyMapping this (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (set-field! f_gameRunnable this (NullWaitGameRunnable.jm_getInstance_0))
     (set-field! f_isSingleKeyRepeatableProcessing this (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))))
     (set-field! f_NONE this (get-field f_NONE (GameKeyFactory.jm_getInstance_0)))

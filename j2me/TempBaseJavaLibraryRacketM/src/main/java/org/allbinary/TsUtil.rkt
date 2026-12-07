@@ -24,6 +24,7 @@
 (define TsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.TsUtil")
     (define/public (jm_longBitsToDouble_1 _bits)
     (let ()
       (let/ec jreturn
@@ -35,17 +36,18 @@
     (define/public (jm_hashCode_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className _anyType)))))
+        (jreturn (JR.valueCall _anyType 'jm_hashCode_0)))))
     (define/public (jm_waitFor_2 _any _timeoutMillis)
     (let ([_anyType JR.null])
       (let/ec jreturn
         (set! _anyType _any)
-        (JR.className _anyType))))
+        (send _anyType jm_wait_1 _timeoutMillis))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
       (let/ec jreturn
         (jreturn (JR.compareTo _a _b)))))))
 (define (TsUtil.jclassValue) TsUtil%)
+(JR.registerType "TsUtil" TsUtil%)
 
 (define TsUtil.jcell_instance 'jnone)
 (define (TsUtil.jstatic_instance)

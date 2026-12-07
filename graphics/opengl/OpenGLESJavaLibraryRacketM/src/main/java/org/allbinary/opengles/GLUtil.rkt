@@ -25,6 +25,7 @@
 (define GLUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.opengles.GLUtil")
     (field [f_BYTES_PER_FLOAT 0])
     (field [f_NULL_FLOAT_BUFFER JR.null])
     (define/public (jm_makeFloatBuffer3_3 _p_a _p_b _p_c)
@@ -60,7 +61,7 @@
         (set! _v 0.0)
         (let/ec jbreak (let jloop () (when (send _byteBuffer jm_hasRemaining_0)
                 (let/ec jcontinue
-            (set! _unsigned (bitwise-and (send _byteBuffer jm_get_0) #xFF))
+            (set! _unsigned (bitwise-and (send _byteBuffer jm_get_0) (JR.i32 #xFF)))
             (set! _v (/ (JR.toDouble _unsigned) 255.0))
             (send _buffer jm_put_1 _v)) (jloop))))
         (send this jm_position_2 _buffer 0)
@@ -89,6 +90,7 @@
             (vector-set! _uvs (JR.i32 (+ _i 1)) _rv))
                 (set! _i (JR.i32 (+ _i 2))) (jloop))))))))))
 (define (GLUtil.jclassValue) GLUtil%)
+(JR.registerType "GLUtil" GLUtil%)
 
 (define GLUtil.jcell_instance 'jnone)
 (define (GLUtil.jstatic_instance)
@@ -98,7 +100,7 @@
 
 (define (GLUtil.jinit_0 this)
     (set-field! f_BYTES_PER_FLOAT this 4)
-    (set-field! f_NULL_FLOAT_BUFFER this (JR.className (ByteBuffer.jm_allocateDirect_1 0)))
+    (set-field! f_NULL_FLOAT_BUFFER this (send (ByteBuffer.jm_allocateDirect_1 0) jm_asFloatBuffer_0))
   (void))
 (define (GLUtil.jnew_0)
   (define this (new GLUtil% [jclass "GLUtil"]))

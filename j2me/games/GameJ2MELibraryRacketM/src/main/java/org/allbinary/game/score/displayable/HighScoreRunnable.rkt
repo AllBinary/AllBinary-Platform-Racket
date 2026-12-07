@@ -28,6 +28,7 @@
 (define HighScoreRunnable%
   (class ARunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.displayable.HighScoreRunnable")
     (field [f_highScoresCanvas JR.null])
     (define/override (jm_run_0)
     (let ([_commonStrings JR.null][_logUtil JR.null][_highScoresCanvas JR.null][_isHTML JR.null][_stringMaker JR.null][_systemWrapper JR.null][_currentTimeMillis JR.null])
@@ -35,8 +36,8 @@
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _highScoresCanvas (get-field f_highScoresCanvas this))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)))])
             (set! _isHTML (J2MEUtil.jm_isHTML_0))
             (when (not _isHTML)
                 (begin
@@ -48,7 +49,7 @@
             (set! _systemWrapper (ABSystemWrapper.jm_getInstance_0))
             (set! _currentTimeMillis (send _systemWrapper jm_currentTimeMillis_0))
             (send _logUtil jm_putF_3 (send (send (send _stringMaker jm_append_1 "HighScoresCanvas - Request repaint to be sure: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (get-field f_RUN _commonStrings))
-            (JR.className (get-field f_repaintBehavior _highScoresCanvas))
+            (send (get-field f_repaintBehavior _highScoresCanvas) jm_onChangeRepaint_1 _highScoresCanvas)
             (when (not _isHTML)
                 (begin
                 (let/ec jbreak (let jloop () (when (not (get-field f_hasPainted _highScoresCanvas))
@@ -58,6 +59,7 @@
             (send _logUtil jm_putF_3 (send (send (send _stringMaker jm_append_1 "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (get-field f_RUN _commonStrings))
             (send _highScoresCanvas jm_executeUpdate_0)))))))
 (define (HighScoreRunnable.jclassValue) HighScoreRunnable%)
+(JR.registerType "HighScoreRunnable" HighScoreRunnable%)
 
 (JR.registerClass! HighScoreRunnable% ARunnable% #f)
 

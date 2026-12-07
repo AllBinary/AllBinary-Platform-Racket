@@ -26,8 +26,10 @@
 
 (define SimpleWeaponLayer%
   (class WeaponLayer%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.SimpleWeaponLayer")))
 (define (SimpleWeaponLayer.jclassValue) SimpleWeaponLayer%)
+(JR.registerType "SimpleWeaponLayer" SimpleWeaponLayer%)
 
 (JR.registerClass! SimpleWeaponLayer% WeaponLayer% #f)
 
@@ -47,7 +49,7 @@
   (JR.clinitChain WeaponLayer%)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_getProcedural_1 (get-field f_THIRD_EXPLOSION_RESOURCE (ExplosionResources.jm_getInstance_0))))))))
+        (jreturn (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_getProcedural_1 (get-field f_THIRD_EXPLOSION_RESOURCE (ExplosionResources.jm_getInstance_0))) jm_getInstanceAnimation_1 (send (NullIndexedAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))))))
 
 
 

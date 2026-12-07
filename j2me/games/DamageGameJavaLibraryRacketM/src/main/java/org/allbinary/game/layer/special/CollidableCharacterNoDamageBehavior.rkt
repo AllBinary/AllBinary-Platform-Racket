@@ -25,15 +25,16 @@
 (define CollidableCharacterNoDamageBehavior%
   (class CollidableDestroyableDamageableBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.CollidableCharacterNoDamageBehavior")
     (define/override (jm_collide_2 _ownerLayer _collidableInterfaceCompositeInterface)
     (let ([_collisionTypeFactory JR.null][_collisionType JR.null][_collidableDestroyableDamageableLayer JR.null])
       (let/ec jreturn
         (set! _collisionTypeFactory (CollisionTypeFactory.jm_getInstance_0))
-        (set! _collisionType (JR.className (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0)))
+        (set! _collisionType (send (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_getCollisionTypeWith_1 _ownerLayer))
         (if (eq? _collisionType (get-field f_PICKUP _collisionTypeFactory))
             (begin
             (set! _collidableDestroyableDamageableLayer _ownerLayer)
-            (JR.className (send _collidableDestroyableDamageableLayer jm_getPickupBehavior_0)))
+            (send (send _collidableDestroyableDamageableLayer jm_getPickupBehavior_0) jm_doPickupLayer_1 _collidableInterfaceCompositeInterface))
             (begin
             (void))))))
     (define/override (jm_collideInterface_2 _ownerLayer _collidableInterfaceCompositeInterface)
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this))))))
 (define (CollidableCharacterNoDamageBehavior.jclassValue) CollidableCharacterNoDamageBehavior%)
+(JR.registerType "CollidableCharacterNoDamageBehavior" CollidableCharacterNoDamageBehavior%)
 
 (JR.registerClass! CollidableCharacterNoDamageBehavior% CollidableDestroyableDamageableBehavior% #f)
 

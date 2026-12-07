@@ -21,13 +21,15 @@
 (define GravityUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.acceleration.GravityUtil")
     (field [f_GAME_GRAVITY_VELOCITY 0])
     (field [f_MAX_GAME_VELOCITY 0])
     (define/public (jm_process_2 _velocityProperties _customGravity)
     (let ()
       (let/ec jreturn
-        (JR.className (send _velocityProperties jm_getVelocityYBasicDecimalP_0)))))))
+        (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_addint_1 _customGravity))))))
 (define (GravityUtil.jclassValue) GravityUtil%)
+(JR.registerType "GravityUtil" GravityUtil%)
 
 (define GravityUtil.jcell_instance 'jnone)
 (define (GravityUtil.jstatic_instance)

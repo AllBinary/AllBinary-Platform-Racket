@@ -21,15 +21,17 @@
 (define BasicColorSetUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColorSetUtil")
     (define/public (jm_setBasicColorP_2 _graphics _basicColor)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 (send _basicColor jm_intValue_0)))))
+        (send _graphics jm_setColor_1 (JR.valueCall _basicColor 'jm_intValue_0)))))
     (define/public (jm_setBasicColorP3_3 _graphics _basicColor _value)
     (let ()
       (let/ec jreturn
         (send _graphics jm_setColor_1 _value))))))
 (define (BasicColorSetUtil.jclassValue) BasicColorSetUtil%)
+(JR.registerType "BasicColorSetUtil" BasicColorSetUtil%)
 
 (define BasicColorSetUtil.jcell_instance 'jnone)
 (define (BasicColorSetUtil.jstatic_instance)

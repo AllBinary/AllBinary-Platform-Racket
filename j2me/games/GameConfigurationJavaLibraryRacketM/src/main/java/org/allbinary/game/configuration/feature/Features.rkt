@@ -36,6 +36,7 @@
 (define Features%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.Features")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_list JR.null])
@@ -72,8 +73,8 @@
     (define/public (jm_init_0)
     (let ([_gameFeatureFactory JR.null][_inputFeatureFactory JR.null][_sensorFeatureFactory JR.null][_touchFeatureFactory JR.null][_operatingSystemInterface JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _e)))])
             (set! _gameFeatureFactory (GameFeatureFactory.jm_getInstance_0))
             (set! _inputFeatureFactory (InputFeatureFactory.jm_getInstance_0))
             (set! _sensorFeatureFactory (SensorFeatureFactory.jm_getInstance_0))
