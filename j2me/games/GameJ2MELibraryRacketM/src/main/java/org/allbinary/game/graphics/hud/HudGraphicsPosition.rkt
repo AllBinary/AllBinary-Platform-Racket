@@ -22,6 +22,7 @@
 (define HudGraphicsPosition%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.graphics.hud.HudGraphicsPosition")
     (field [f_anchor 0])
     (field [f_point JR.null])
     (define/public (jm_getAnchor_0)
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (JR.set-field! f_point this _point))))))
 (define (HudGraphicsPosition.jclassValue) HudGraphicsPosition%)
+(JR.registerType "HudGraphicsPosition" HudGraphicsPosition%)
 
 (define HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION 'jnone)
 (define (HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION)
@@ -50,7 +52,7 @@
 
 (define (HudGraphicsPosition.jinit_2 this _point _anchor)
     
-    (JR.set-field! f_point this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (set-field! f_point this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setAnchor_1 _anchor)

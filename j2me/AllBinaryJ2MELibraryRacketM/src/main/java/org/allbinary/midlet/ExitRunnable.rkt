@@ -25,6 +25,7 @@
 (define ExitRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.ExitRunnable")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_midlet JR.null])
@@ -33,11 +34,11 @@
     (define/public (jm_run_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e2)
-                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e))])
-                (JR.send (JR.get-field f_processor this) jm_process_0)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e2 (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
+                (JR.send (JR.get-field f_processor this) jm_process_0))))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
             (JR.send (JR.get-field f_midlet this) jm_destroyAppInRunnable_2 #f (JR.get-field f_isProgress this))
             (JR.send (JR.get-field f_midlet this) jm_setDisplay_1 (NullCanvas.jstatic_NULL_CANVAS))
@@ -45,10 +46,11 @@
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
             (JR.send (JR.get-field f_processor this) jm_process_0)))))))
 (define (ExitRunnable.jclassValue) ExitRunnable%)
+(JR.registerType "ExitRunnable" ExitRunnable%)
 
 (define (ExitRunnable.jinit_3 this _midlet _processor _isProgress)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     

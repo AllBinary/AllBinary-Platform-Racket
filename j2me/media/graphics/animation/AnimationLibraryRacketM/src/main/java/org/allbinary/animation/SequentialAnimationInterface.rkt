@@ -25,11 +25,13 @@
 (define SequentialAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.SequentialAnimationInterface")
     (define/public (jm_getSize_0)
       (raise (JR.newException "AbstractMethodError" "getSize")))
     (define/public (jm_previousFrame_0)
       (raise (JR.newException "AbstractMethodError" "previousFrame")))))
 (define (SequentialAnimationInterface.jclassValue) SequentialAnimationInterface%)
+(JR.registerType "SequentialAnimationInterface" SequentialAnimationInterface%)
 
 (define (SequentialAnimationInterface.jinit_0 this)
   (void))

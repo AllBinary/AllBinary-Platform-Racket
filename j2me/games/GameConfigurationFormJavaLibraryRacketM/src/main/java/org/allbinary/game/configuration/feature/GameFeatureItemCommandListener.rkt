@@ -29,23 +29,25 @@
 (define GameFeatureItemCommandListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeatureItemCommandListener")
     (field [f_logUtil JR.null])
     (field [f_gameOptionsForm JR.null])
     (define/public (jm_commandAction_2 _command _item)
     (let ([_itemLabel JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)) _e)))])
             (set! _itemLabel (JR.send _item jm_getLabel_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_ITEM_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 _itemLabel) jm_toString_0) this (JR.get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)))
             (when (is-a? _item (GameConfigurationGauge.jclassValue))
                 (begin
                 (JR.send (GameConfigurationUtil.jm_getInstance_0) jm_change_2 (JR.get-field f_gameOptionsForm this) _item)))))))))
 (define (GameFeatureItemCommandListener.jclassValue) GameFeatureItemCommandListener%)
+(JR.registerType "GameFeatureItemCommandListener" GameFeatureItemCommandListener%)
 
 (define (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

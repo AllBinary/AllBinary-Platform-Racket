@@ -24,6 +24,7 @@
 (define OptimizedGameInputLayerProcessorForCollidableLayer%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.OptimizedGameInputLayerProcessorForCollidableLayer")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ([_gameInputInterface JR.null])
       (let/ec jreturn
@@ -38,6 +39,7 @@
             (begin
             (jreturn #f))))))))
 (define (OptimizedGameInputLayerProcessorForCollidableLayer.jclassValue) OptimizedGameInputLayerProcessorForCollidableLayer%)
+(JR.registerType "OptimizedGameInputLayerProcessorForCollidableLayer" OptimizedGameInputLayerProcessorForCollidableLayer%)
 
 (JR.registerClass! OptimizedGameInputLayerProcessorForCollidableLayer% LayerProcessor% #f)
 

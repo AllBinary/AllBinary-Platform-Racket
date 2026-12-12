@@ -20,8 +20,10 @@
 
 (define PartInterfaceUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.PartInterfaceUtil")))
 (define (PartInterfaceUtil.jclassValue) PartInterfaceUtil%)
+(JR.registerType "PartInterfaceUtil" PartInterfaceUtil%)
 
 (define PartInterfaceUtil.jcell_SINGLETON 'jnone)
 (define (PartInterfaceUtil.jstatic_SINGLETON)

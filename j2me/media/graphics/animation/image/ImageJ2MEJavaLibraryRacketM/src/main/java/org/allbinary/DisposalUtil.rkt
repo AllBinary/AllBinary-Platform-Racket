@@ -21,6 +21,7 @@
 (define DisposalUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.DisposalUtil")
     (define/public (jm_disposeImage_1 _image)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
             (begin
             (JR.send _resource jm_dispose_0))))))))
 (define (DisposalUtil.jclassValue) DisposalUtil%)
+(JR.registerType "DisposalUtil" DisposalUtil%)
 
 (define DisposalUtil.jcell_instance 'jnone)
 (define (DisposalUtil.jstatic_instance)

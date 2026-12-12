@@ -9,9 +9,11 @@
 (define XmlRpcHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.apache.xmlrpc.XmlRpcHandler")
     (define/public (jm_execute_2 _method _params)
       (raise (JR.newException "AbstractMethodError" "execute")))))
 (define (XmlRpcHandler.jclassValue) XmlRpcHandler%)
+(JR.registerType "XmlRpcHandler" XmlRpcHandler%)
 
 (define (XmlRpcHandler.jinit_0 this)
   (void))

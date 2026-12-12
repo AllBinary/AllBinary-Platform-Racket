@@ -26,6 +26,7 @@
 (define DestroyedLayerProcessor%
   (class BasicLayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.DestroyedLayerProcessor")
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_list JR.null][_size JR.null][_destroyedEventHandler JR.null][_destroyEventCircularStaticPool JR.null][_destroyedEvent JR.null][_layerInterface JR.null][_layerInterfaceCanBeNull JR.null][_commonStrings JR.null][_index JR.null])
       (let/ec jreturn
@@ -51,6 +52,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (JR.send _list jm_clear_0))))))
 (define (DestroyedLayerProcessor.jclassValue) DestroyedLayerProcessor%)
+(JR.registerType "DestroyedLayerProcessor" DestroyedLayerProcessor%)
 
 (JR.registerClass! DestroyedLayerProcessor% BasicLayerProcessor% #f)
 

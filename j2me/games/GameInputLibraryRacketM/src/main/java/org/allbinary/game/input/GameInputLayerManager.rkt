@@ -23,8 +23,10 @@
 
 (define GameInputLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputLayerManager")))
 (define (GameInputLayerManager.jclassValue) GameInputLayerManager%)
+(JR.registerType "GameInputLayerManager" GameInputLayerManager%)
 
 (JR.registerClass! GameInputLayerManager% LayerManager% #f)
 

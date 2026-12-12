@@ -21,8 +21,10 @@
 ;import org.allbinary.logic.communication.log.PreLogUtil;
 (define AppletUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.AppletUtil")))
 (define (AppletUtil.jclassValue) AppletUtil%)
+(JR.registerType "AppletUtil" AppletUtil%)
 
 (define AppletUtil.jcell_applet 'jnone)
 (define (AppletUtil.jstatic_applet)

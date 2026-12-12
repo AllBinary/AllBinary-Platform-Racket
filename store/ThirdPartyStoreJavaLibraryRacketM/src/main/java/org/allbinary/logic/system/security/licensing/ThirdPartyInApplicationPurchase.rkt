@@ -24,6 +24,7 @@
 (define ThirdPartyInApplicationPurchase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchase")
     (define/public (jm_isPurchased_1 _lockableFeature)
     (let ()
       (let/ec jreturn
@@ -67,6 +68,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ThirdPartyInApplicationPurchase.jclassValue) ThirdPartyInApplicationPurchase%)
+(JR.registerType "ThirdPartyInApplicationPurchase" ThirdPartyInApplicationPurchase%)
 
 (define (ThirdPartyInApplicationPurchase.jinit_0 this)
   (void))

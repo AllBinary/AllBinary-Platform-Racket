@@ -28,6 +28,7 @@
 (define LevelHudWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.level.LevelHudWidget")
     (inherit/super jm_paintDX_8)
     (field [f_level 0])
     (field [f_maxlevel 0])
@@ -82,6 +83,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LevelHudWidget.jclassValue) LevelHudWidget%)
+(JR.registerType "LevelHudWidget" LevelHudWidget%)
 
 (JR.registerClass! LevelHudWidget% BasicHud% #f)
 
@@ -90,7 +92,7 @@
     
     
     
-    (JR.set-field! f_levelNumberCharArray this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_levelNumberCharArray this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
     
     
     

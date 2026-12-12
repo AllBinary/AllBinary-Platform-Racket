@@ -23,6 +23,7 @@
 (define GameLevelDisplayChangeEventListenersFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.GameLevelDisplayChangeEventListenersFactory")
     (field [f_list JR.null])
     (define/public (jm_add_1 _displayChangeEventListener)
     (let ()
@@ -42,6 +43,7 @@
             (JR.send _displayChangeEventHandler jm_removeListener_1 _displayChangeEventListener)) (jloop)))))
         (JR.send (JR.get-field f_list this) jm_clear_0))))))
 (define (GameLevelDisplayChangeEventListenersFactory.jclassValue) GameLevelDisplayChangeEventListenersFactory%)
+(JR.registerType "GameLevelDisplayChangeEventListenersFactory" GameLevelDisplayChangeEventListenersFactory%)
 
 (define GameLevelDisplayChangeEventListenersFactory.jcell_instance 'jnone)
 (define (GameLevelDisplayChangeEventListenersFactory.jstatic_instance)
@@ -50,7 +52,7 @@
 (define (GameLevelDisplayChangeEventListenersFactory.jsetstatic_instance value) (set! GameLevelDisplayChangeEventListenersFactory.jcell_instance value))
 
 (define (GameLevelDisplayChangeEventListenersFactory.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (GameLevelDisplayChangeEventListenersFactory.jnew_0)
   (define this (new GameLevelDisplayChangeEventListenersFactory% [jclass "GameLevelDisplayChangeEventListenersFactory"]))

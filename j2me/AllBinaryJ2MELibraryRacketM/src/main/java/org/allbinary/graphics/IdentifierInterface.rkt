@@ -21,9 +21,11 @@
 (define IdentifierInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.IdentifierInterface")
     (define/public (jm_getId_0)
       (raise (JR.newException "AbstractMethodError" "getId")))))
 (define (IdentifierInterface.jclassValue) IdentifierInterface%)
+(JR.registerType "IdentifierInterface" IdentifierInterface%)
 
 (define (IdentifierInterface.jinit_0 this)
   (void))

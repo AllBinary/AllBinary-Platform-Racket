@@ -74,7 +74,7 @@
 
 (define (ImmediateCommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
   (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
-    (JR.set-field! f_timeHelper this (TimeDelayHelper.jnew_1 25))
+    (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 25))
     
     (let ()
       (let/ec jreturn

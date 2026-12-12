@@ -28,6 +28,7 @@
 (define ResolveCompleteMotionGestureListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.ResolveCompleteMotionGestureListener")
     (field [f_logUtil JR.null])
     (define/public (jm_onMotionGestureCompleted_1 _list)
     (let ([_configuration JR.null][_commandActionsList JR.null][_size JR.null][_association JR.null][_completeMotionGestureInputEvent JR.null][_index JR.null])
@@ -47,9 +48,10 @@
                 (jbreak (void)))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (ResolveCompleteMotionGestureListener.jclassValue) ResolveCompleteMotionGestureListener%)
+(JR.registerType "ResolveCompleteMotionGestureListener" ResolveCompleteMotionGestureListener%)
 
 (define (ResolveCompleteMotionGestureListener.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))

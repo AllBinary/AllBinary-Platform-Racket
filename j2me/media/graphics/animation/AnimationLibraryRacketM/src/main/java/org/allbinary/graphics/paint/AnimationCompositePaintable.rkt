@@ -23,6 +23,7 @@
 (define AnimationCompositePaintable%
   (class InitUpdatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.AnimationCompositePaintable")
     (field [f_animationInterface JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (AnimationCompositePaintable.jclassValue) AnimationCompositePaintable%)
+(JR.registerType "AnimationCompositePaintable" AnimationCompositePaintable%)
 
 (JR.registerClass! AnimationCompositePaintable% InitUpdatePaintable% #f)
 

@@ -70,7 +70,7 @@
             (let/ec jbreak (let jloop () (when (JR.send _recordEnum jm_hasNextElement_0)
                     (let/ec jcontinue
                 (set! _id (JR.send _recordEnum jm_nextRecordId_0))
-                (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
                 (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (JR.get-field f_LOADING_ID (JR.get-field f_persistanceStrings this))) jm_appendint_1 _id) jm_toString_0) this (JR.get-field f_LOAD_ALL (JR.get-field f_persistanceStrings this)))
                 (set! _recordAsBytes (JR.send (JR.get-field f_tsUtil this) jm_getRecord_2 _recordStore _id))
                 (if (not (JR.null? _recordAsBytes))
@@ -83,15 +83,15 @@
                             (let/ec jcontinue
                         (set! _gameActionInputIdAsString (JR.send _inputStream jm_readUTF_0))
                         (set! _value (Integer.jm_parseInt_1 _gameActionInputIdAsString))
-                        (set! _gameActionInputId _value)
+                        (set! _gameActionInputId (JR.castIntegral 'LONG _value))
                         (JR.send _inputStream jm_readUTF_0)
                         (set! _value (Integer.jm_parseInt_1 (JR.send _inputStream jm_readUTF_0)))
-                        (set! _inputId _value)
-                        (set! _gameActionInput (JR.send _gameKeyFactory jm_getGameKey_1 (JR.i32 _gameActionInputId)))
-                        (set! _input (JR.send _inputFactory jm_getInstanceById_1 (JR.i32 _inputId)))
+                        (set! _inputId (JR.castIntegral 'LONG _value))
+                        (set! _gameActionInput (JR.send _gameKeyFactory jm_getGameKey_1 (JR.castIntegral 'INT _gameActionInputId)))
+                        (set! _input (JR.send _inputFactory jm_getInstanceById_1 (JR.castIntegral 'INT _inputId)))
                         (if (or (eq? _input (JR.get-field f_NO_INPUT _inputFactory)) (JR.null? _gameActionInput))
                             (begin
-                            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+                            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
                             (when (eq? _input (JR.get-field f_NO_INPUT _inputFactory))
                                 (begin
                                 (JR.send _stringBuffer jm_append_1 (JR.get-field f_ERROR_LOADING_ID (JR.get-field f_persistanceStrings this)))
@@ -101,7 +101,7 @@
                                 (PreLogUtil.jm_put_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_LOAD_ALL (JR.get-field f_persistanceStrings this)))))
                             (when (JR.null? _gameActionInput)
                                 (begin
-                                (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+                                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
                                 (JR.send _stringBuffer jm_append_1 (JR.get-field f_ERROR_LOADING (JR.get-field f_persistanceStrings this)))
                                 (JR.send _stringBuffer jm_appendlong_1 _gameActionInputId)
                                 (JR.send _stringBuffer jm_append_1 (JR.get-field f_ID (JR.get-field f_persistanceStrings this)))
@@ -170,8 +170,8 @@
 
 (define (InputPersistance.jinit_1 this _name)
   (BasicPersitance.jinit_1 this _name)
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
-    (JR.set-field! f_hashtableUtil this (HashtableUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_hashtableUtil this (HashtableUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

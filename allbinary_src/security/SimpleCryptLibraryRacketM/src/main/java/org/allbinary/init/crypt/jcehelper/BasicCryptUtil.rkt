@@ -26,6 +26,7 @@
 (define BasicCryptUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.crypt.jcehelper.BasicCryptUtil")
     (field [f_logUtil JR.null])
     (field [f_tsUtil JR.null])
     (field [f_XML_START JR.null])
@@ -42,13 +43,14 @@
                 (jbreak (void))))
             (JR.send _buffer jm_write_1 _ch)) (jloop))))
         (set! _decrypted (JR.send _cryptInterface jm_decrypt_1 (JR.send _buffer jm_toByteArray_0)))
-        (set! _decryptedString _decrypted)
+        (set! _decryptedString (JR.copyString _decrypted))
         (set! _index (JR.indexOf _decryptedString (JR.get-field f_XML_START this)))
         (when (> _index 0)
             (begin
             (set! _decryptedString (JR.substring _decryptedString _index))))
         (jreturn (ByteArrayInputStream.jnew_1 (JR.send (JR.get-field f_tsUtil this) jm_getByteArray_1 _decryptedString))))))))
 (define (BasicCryptUtil.jclassValue) BasicCryptUtil%)
+(JR.registerType "BasicCryptUtil" BasicCryptUtil%)
 
 (define BasicCryptUtil.jcell_instance 'jnone)
 (define (BasicCryptUtil.jstatic_instance)
@@ -57,9 +59,9 @@
 (define (BasicCryptUtil.jsetstatic_instance value) (set! BasicCryptUtil.jcell_instance value))
 
 (define (BasicCryptUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
-    (JR.set-field! f_XML_START this "<?xml")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_XML_START this "<?xml")
   (void))
 (define (BasicCryptUtil.jnew_0)
   (define this (new BasicCryptUtil% [jclass "BasicCryptUtil"]))

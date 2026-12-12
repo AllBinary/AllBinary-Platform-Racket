@@ -34,6 +34,7 @@
 (define CommandForm%
   (class Form%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.CommandForm")
     (inherit/super jm_removeCommand_1)
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
@@ -74,6 +75,7 @@
             (super jm_removeCommand_1 (JR.send (JR.get-field f_commandStack this) jm_pop_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CommandForm.jclassValue) CommandForm%)
+(JR.registerType "CommandForm" CommandForm%)
 
 (JR.registerClass! CommandForm% Form% #f)
 
@@ -87,16 +89,16 @@
 
 (define (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (Form.jinit_1 this _formTitle)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_repaintProcessor this (JR.send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_repaintProcessor this (JR.send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
     
     (let ()
       (let/ec jreturn
         (void)
         (JR.set-field! f_commandStack this (JR.send (StdUtil.jm_getInstance_0) jm_createStack_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_repaintProcessor this) jm_process_0)))))
 (define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (JR.clinitChain Form%)

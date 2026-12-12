@@ -23,11 +23,13 @@
 (define CollidableBaseBehaviorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableBaseBehaviorFactory")
     (define/public (jm_createBehavior_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (CollidableBaseBehaviorFactory.jclassValue) CollidableBaseBehaviorFactory%)
+(JR.registerType "CollidableBaseBehaviorFactory" CollidableBaseBehaviorFactory%)
 
 (define (CollidableBaseBehaviorFactory.jinit_0 this)
   (void))

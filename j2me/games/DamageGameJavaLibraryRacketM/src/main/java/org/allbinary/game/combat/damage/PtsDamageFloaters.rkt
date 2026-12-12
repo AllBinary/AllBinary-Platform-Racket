@@ -80,14 +80,14 @@
 
 (define (PtsDamageFloaters.jinit_1 this _layerInterface)
   (DamageFloaters.jinit_0 this)
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     
-    (JR.set-field! f_lastDamage this (JR.newTypedArray #\I 0 5))
-    (JR.set-field! f_lastDamageString this (JR.newTypedArray #\C 0 5 0))
-    (JR.set-field! f_lastDamageStringSizeArray this (JR.newTypedArray #\I 0 5))
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 5))
+    (set-field! f_lastDamage this (JR.newTypedArray #\I 0 5))
+    (set-field! f_lastDamageString this (JR.newTypedArray #\C 0 5 0))
+    (set-field! f_lastDamageStringSizeArray this (JR.newTypedArray #\I 0 5))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 5))
     
-    (JR.set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
     (let ([_CHAR_ARRAY JR.null][_index JR.null])
       (let/ec jreturn
         (JR.set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 100000))

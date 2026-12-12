@@ -23,8 +23,10 @@
 ;Use 8hz16bitmono for most J2ME
 (define GameYouWinSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.GameYouWinSound")))
 (define (GameYouWinSound.jclassValue) GameYouWinSound%)
+(JR.registerType "GameYouWinSound" GameYouWinSound%)
 
 (JR.registerClass! GameYouWinSound% CompositeSound% #f)
 

@@ -26,17 +26,19 @@
 (define RepaintRunnable%
   (class ARunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.RepaintRunnable")
     (field [f_canvas JR.null])
     (define/override (jm_run_0)
     (let ([_commonStrings JR.null][_logUtil JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _logUtil (LogUtil.jm_getInstance_0))
-            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
             (JR.send (JR.get-field f_canvas this) jm_repaint_0)
             (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0)))))))
 (define (RepaintRunnable.jclassValue) RepaintRunnable%)
+(JR.registerType "RepaintRunnable" RepaintRunnable%)
 
 (JR.registerClass! RepaintRunnable% ARunnable% #f)
 

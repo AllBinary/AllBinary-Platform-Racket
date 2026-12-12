@@ -22,6 +22,7 @@
 (define ImageJ2MEScaleUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageJ2MEScaleUtil")
     (define/public (jm_scaleArray_3 _images _width _height)
     (let ([_scaledImages JR.null][_index JR.null])
       (let/ec jreturn
@@ -59,6 +60,7 @@
         (set! _scaledImage (Image.jm_createRGBImage_4 _scaledData _width _height #t))
         (jreturn _scaledImage))))))
 (define (ImageJ2MEScaleUtil.jclassValue) ImageJ2MEScaleUtil%)
+(JR.registerType "ImageJ2MEScaleUtil" ImageJ2MEScaleUtil%)
 
 (define ImageJ2MEScaleUtil.jcell_instance 'jnone)
 (define (ImageJ2MEScaleUtil.jstatic_instance)

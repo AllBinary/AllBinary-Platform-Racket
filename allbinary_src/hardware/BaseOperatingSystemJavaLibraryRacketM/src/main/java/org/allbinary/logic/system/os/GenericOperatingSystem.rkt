@@ -29,6 +29,7 @@
 (define GenericOperatingSystem%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.GenericOperatingSystem")
     (field [f_osName JR.null])
     (field [f_osArch JR.null])
     (field [f_osVersion JR.null])
@@ -86,13 +87,14 @@
         (JR.send _osBuffer jm_append_1 _NEW_LINE)
         (jreturn (JR.send _osBuffer jm_toString_0)))))))
 (define (GenericOperatingSystem.jclassValue) GenericOperatingSystem%)
+(JR.registerType "GenericOperatingSystem" GenericOperatingSystem%)
 
 (define (GenericOperatingSystem.jinit_0 this)
     
     
     
-    (JR.set-field! f_characterSet this (CharacterSet.jnew_0))
-    (JR.set-field! f_scalable this #f)
+    (set-field! f_characterSet this (CharacterSet.jnew_0))
+    (set-field! f_scalable this #f)
     (let ([_systemProperties JR.null][_stringValidationUtil JR.null][_EMPTY_STRING JR.null])
       (let/ec jreturn
         (set! _systemProperties (SystemProperties.jm_getInstance_0))

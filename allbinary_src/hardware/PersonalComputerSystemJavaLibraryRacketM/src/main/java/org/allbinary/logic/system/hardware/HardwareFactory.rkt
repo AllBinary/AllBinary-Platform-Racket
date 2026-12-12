@@ -23,8 +23,10 @@
 
 (define HardwareFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.HardwareFactory")))
 (define (HardwareFactory.jclassValue) HardwareFactory%)
+(JR.registerType "HardwareFactory" HardwareFactory%)
 
 (define HardwareFactory.jcell_instance 'jnone)
 (define (HardwareFactory.jstatic_instance)
@@ -48,13 +50,13 @@
 (define (HardwareFactory.jm_getInstance_1 _os)
     (let ([_operatingSystems JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
-            (if (eq? (JR.className (JR.send _os jm_getName_0)) 0)
+            (if (eq? (JR.send (JR.send _os jm_getName_0) jm_compareTo_1 (JR.get-field f_LINUX _operatingSystems)) 0)
                 (begin
                 (jreturn (LinuxHardware.jnew_0)))
-                (when (>= (JR.className (JR.send _os jm_getName_0)) 0)
+                (when (>= (JR.send (JR.send _os jm_getName_0) jm_indexOf_1 (JR.get-field f_WINDOWS _operatingSystems)) 0)
                 (begin
                 (jreturn (WindowsHardware.jnew_0)))))
             (raise (JR.newException "Exception" (JR.concat "No Hardware Imp for: " (JR.send _os jm_getName_0))))))))

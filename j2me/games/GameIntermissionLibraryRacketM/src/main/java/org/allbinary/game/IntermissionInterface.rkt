@@ -21,6 +21,7 @@
 (define IntermissionInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.IntermissionInterface")
     (define/public (jm_getTimeDelayHelper_0)
       (raise (JR.newException "AbstractMethodError" "getTimeDelayHelper")))
     (define/public (jm_isEnabled_0)
@@ -30,6 +31,7 @@
     (define/public (jm_setListener_1 _enableListener)
       (raise (JR.newException "AbstractMethodError" "setListener")))))
 (define (IntermissionInterface.jclassValue) IntermissionInterface%)
+(JR.registerType "IntermissionInterface" IntermissionInterface%)
 
 (define (IntermissionInterface.jinit_0 this)
   (void))

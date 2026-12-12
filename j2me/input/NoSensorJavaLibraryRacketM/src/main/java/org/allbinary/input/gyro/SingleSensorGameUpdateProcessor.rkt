@@ -23,6 +23,7 @@
 (define SingleSensorGameUpdateProcessor%
   (class SensorGameUpdateProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.SingleSensorGameUpdateProcessor")
     (define/override (jm_process_1 _anyType)
     (let ()
       (let/ec jreturn (void))))
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (SingleSensorGameUpdateProcessor.jclassValue) SingleSensorGameUpdateProcessor%)
+(JR.registerType "SingleSensorGameUpdateProcessor" SingleSensorGameUpdateProcessor%)
 
 (JR.registerClass! SingleSensorGameUpdateProcessor% SensorGameUpdateProcessor% #f)
 

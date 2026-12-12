@@ -21,8 +21,10 @@
 
 (define MotionGestureConfigurationFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.configuration.MotionGestureConfigurationFactory")))
 (define (MotionGestureConfigurationFactory.jclassValue) MotionGestureConfigurationFactory%)
+(JR.registerType "MotionGestureConfigurationFactory" MotionGestureConfigurationFactory%)
 
 (define MotionGestureConfigurationFactory.jcell_config 'jnone)
 (define (MotionGestureConfigurationFactory.jstatic_config)

@@ -24,6 +24,7 @@
 (define TickableLayerProcessor%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tick.TickableLayerProcessor")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ([_tickableInterface JR.null])
       (let/ec jreturn
@@ -38,6 +39,7 @@
             (begin
             (jreturn #f))))))))
 (define (TickableLayerProcessor.jclassValue) TickableLayerProcessor%)
+(JR.registerType "TickableLayerProcessor" TickableLayerProcessor%)
 
 (JR.registerClass! TickableLayerProcessor% LayerProcessor% #f)
 

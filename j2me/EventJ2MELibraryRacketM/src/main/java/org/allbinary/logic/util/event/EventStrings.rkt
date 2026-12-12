@@ -21,11 +21,13 @@
 (define EventStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.EventStrings")
     (field [f_PERFORMANCE_MESSAGE JR.null])
     (field [f_TOTAL_LISTENERS JR.null])
     (field [f_LISTENER_LABEL JR.null])
     (field [f_FIRE_EVENT JR.null])))
 (define (EventStrings.jclassValue) EventStrings%)
+(JR.registerType "EventStrings" EventStrings%)
 
 (define EventStrings.jcell_instance 'jnone)
 (define (EventStrings.jstatic_instance)
@@ -34,10 +36,10 @@
 (define (EventStrings.jsetstatic_instance value) (set! EventStrings.jcell_instance value))
 
 (define (EventStrings.jinit_0 this)
-    (JR.set-field! f_PERFORMANCE_MESSAGE this "Use Custom onEvent Methods for needed optimization")
-    (JR.set-field! f_TOTAL_LISTENERS this "Total Listeners: ")
-    (JR.set-field! f_LISTENER_LABEL this " Listener: ")
-    (JR.set-field! f_FIRE_EVENT this "fireEvent")
+    (set-field! f_PERFORMANCE_MESSAGE this "Use Custom onEvent Methods for needed optimization")
+    (set-field! f_TOTAL_LISTENERS this "Total Listeners: ")
+    (set-field! f_LISTENER_LABEL this " Listener: ")
+    (set-field! f_FIRE_EVENT this "fireEvent")
   (void))
 (define (EventStrings.jnew_0)
   (define this (new EventStrings% [jclass "EventStrings"]))

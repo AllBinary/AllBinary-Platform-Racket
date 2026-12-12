@@ -22,8 +22,10 @@
 
 (define NoAllBinarySensor%
   (class AllBinarySensor%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.NoAllBinarySensor")))
 (define (NoAllBinarySensor.jclassValue) NoAllBinarySensor%)
+(JR.registerType "NoAllBinarySensor" NoAllBinarySensor%)
 
 (JR.registerClass! NoAllBinarySensor% AllBinarySensor% #f)
 

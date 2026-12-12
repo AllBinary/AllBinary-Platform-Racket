@@ -24,6 +24,7 @@
 (define ViewPosition%
   (class ViewPositionBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.ViewPosition")
     (field [f_allbinaryLayer JR.null])
     (define/override (jm_getX_0)
     (let ()
@@ -48,18 +49,19 @@
     (define/override (jm_getZ2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (JR.i64 (+ (JR.send this jm_getZ_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getDepth_0))))))))
+        (jreturn (JR.castIntegral 'INT (JR.i64 (+ (JR.send this jm_getZ_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getDepth_0))))))))
     (define/override (jm_setAllbinaryLayer_1 _allbinaryLayer)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_allbinaryLayer this _allbinaryLayer))))))
 (define (ViewPosition.jclassValue) ViewPosition%)
+(JR.registerType "ViewPosition" ViewPosition%)
 
 (JR.registerClass! ViewPosition% ViewPositionBase% #f)
 
 (define (ViewPosition.jinit_3 this _x _y _z)
   (ViewPositionBase.jinit_3 this _x _y _z)
-    (JR.set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void))))

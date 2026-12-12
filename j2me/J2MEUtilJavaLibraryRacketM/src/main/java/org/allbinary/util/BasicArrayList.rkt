@@ -297,9 +297,9 @@
 (define (BasicArrayList.jsetstatic_SIZE value) (set! BasicArrayList.jcell_SIZE value))
 
 (define (BasicArrayList.jinit_1 this _objectArray)
-    (JR.set-field! f_arrayUtil this (ArrayUtil.jm_getInstance_0))
+    (set-field! f_arrayUtil this (ArrayUtil.jm_getInstance_0))
     
-    (JR.set-field! f_currentIndex this 0)
+    (set-field! f_currentIndex this 0)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_objectArray this _objectArray))))

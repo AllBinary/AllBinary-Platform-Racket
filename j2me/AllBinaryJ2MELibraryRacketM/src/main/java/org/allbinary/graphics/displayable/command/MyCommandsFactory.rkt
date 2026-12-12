@@ -23,12 +23,14 @@
 (define MyCommandsFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.command.MyCommandsFactory")
     (field [f_NO_COMMAND JR.null])
     (field [f_GAUGE_CHANGE JR.null])
     (field [f_SET_DISPLAYABLE JR.null])
     (field [f_PAUSE_COMMAND JR.null])
     (field [f_RESUME_COMMAND JR.null])))
 (define (MyCommandsFactory.jclassValue) MyCommandsFactory%)
+(JR.registerType "MyCommandsFactory" MyCommandsFactory%)
 
 (define MyCommandsFactory.jcell_instance 'jnone)
 (define (MyCommandsFactory.jstatic_instance)
@@ -37,11 +39,11 @@
 (define (MyCommandsFactory.jsetstatic_instance value) (set! MyCommandsFactory.jcell_instance value))
 
 (define (MyCommandsFactory.jinit_0 this)
-    (JR.set-field! f_NO_COMMAND this (Command.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.i32 (- 1)) (JR.i32 (- 1))))
-    (JR.set-field! f_GAUGE_CHANGE this (Command.jnew_4 "GAUGE_CHANGE" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_ITEM) 1))
-    (JR.set-field! f_SET_DISPLAYABLE this (Command.jnew_4 "Display" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 2))
-    (JR.set-field! f_PAUSE_COMMAND this (Command.jnew_4 "Pause" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 0))
-    (JR.set-field! f_RESUME_COMMAND this (Command.jnew_4 "Resume" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 0))
+    (set-field! f_NO_COMMAND this (Command.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.i32 (- 1)) (JR.i32 (- 1))))
+    (set-field! f_GAUGE_CHANGE this (Command.jnew_4 "GAUGE_CHANGE" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_ITEM) 1))
+    (set-field! f_SET_DISPLAYABLE this (Command.jnew_4 "Display" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 2))
+    (set-field! f_PAUSE_COMMAND this (Command.jnew_4 "Pause" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 0))
+    (set-field! f_RESUME_COMMAND this (Command.jnew_4 "Resume" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 0))
     (let ()
       (let/ec jreturn (void))))
 (define (MyCommandsFactory.jnew_0)

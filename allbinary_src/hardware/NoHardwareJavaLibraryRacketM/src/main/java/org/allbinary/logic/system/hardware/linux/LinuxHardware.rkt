@@ -25,6 +25,7 @@
 (define LinuxHardware%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.linux.LinuxHardware")
     (define/public (jm_getMultimedia_1 _index)
     (let ()
       (let/ec jreturn
@@ -90,6 +91,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (LinuxHardware.jclassValue) LinuxHardware%)
+(JR.registerType "LinuxHardware" LinuxHardware%)
 
 (define (LinuxHardware.jinit_0 this)
     (let ()

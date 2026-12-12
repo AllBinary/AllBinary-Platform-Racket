@@ -24,6 +24,7 @@
 (define TextItemVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.TextItemVisitor")
     (define/override (jm_visit_1 _anyType)
     (let ([_value JR.null])
       (let/ec jreturn
@@ -34,6 +35,7 @@
             (begin
             (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
 (define (TextItemVisitor.jclassValue) TextItemVisitor%)
+(JR.registerType "TextItemVisitor" TextItemVisitor%)
 
 (JR.registerClass! TextItemVisitor% Visitor% #f)
 

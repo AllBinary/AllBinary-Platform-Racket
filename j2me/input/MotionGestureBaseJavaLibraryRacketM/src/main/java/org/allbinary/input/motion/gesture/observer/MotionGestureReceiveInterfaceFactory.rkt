@@ -23,8 +23,10 @@
 
 (define MotionGestureReceiveInterfaceFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory")))
 (define (MotionGestureReceiveInterfaceFactory.jclassValue) MotionGestureReceiveInterfaceFactory%)
+(JR.registerType "MotionGestureReceiveInterfaceFactory" MotionGestureReceiveInterfaceFactory%)
 
 (define (MotionGestureReceiveInterfaceFactory.jinit_0 this)
   (void))

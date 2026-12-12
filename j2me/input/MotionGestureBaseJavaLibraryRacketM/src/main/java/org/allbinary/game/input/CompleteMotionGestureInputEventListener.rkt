@@ -11,6 +11,7 @@
 (define CompleteMotionGestureInputEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.CompleteMotionGestureInputEventListener")
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn (void))))
@@ -18,6 +19,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CompleteMotionGestureInputEventListener.jclassValue) CompleteMotionGestureInputEventListener%)
+(JR.registerType "CompleteMotionGestureInputEventListener" CompleteMotionGestureInputEventListener%)
 
 (define (CompleteMotionGestureInputEventListener.jinit_0 this)
   (void))

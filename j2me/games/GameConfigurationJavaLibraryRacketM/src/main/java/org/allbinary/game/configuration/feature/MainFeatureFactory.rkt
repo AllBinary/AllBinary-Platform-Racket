@@ -22,12 +22,14 @@
 (define MainFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.MainFeatureFactory")
     (field [f_FULL_SCREEN JR.null])
     (field [f_TITLE_BAR JR.null])
     (field [f_STATIC JR.null])
     (field [f_LOAD_ONDEMAND JR.null])
     (field [f_LOAD_ALL JR.null])))
 (define (MainFeatureFactory.jclassValue) MainFeatureFactory%)
+(JR.registerType "MainFeatureFactory" MainFeatureFactory%)
 
 (define MainFeatureFactory.jcell_instance 'jnone)
 (define (MainFeatureFactory.jstatic_instance)
@@ -36,11 +38,11 @@
 (define (MainFeatureFactory.jsetstatic_instance value) (set! MainFeatureFactory.jcell_instance value))
 
 (define (MainFeatureFactory.jinit_0 this)
-    (JR.set-field! f_FULL_SCREEN this (Feature.jnew_1 "Full Screen"))
-    (JR.set-field! f_TITLE_BAR this (Feature.jnew_1 "Title Bar"))
-    (JR.set-field! f_STATIC this (Feature.jnew_1 "Static Dependent Feature"))
-    (JR.set-field! f_LOAD_ONDEMAND this (Feature.jnew_1 "Load OnDemand"))
-    (JR.set-field! f_LOAD_ALL this (Feature.jnew_1 "Load All"))
+    (set-field! f_FULL_SCREEN this (Feature.jnew_1 "Full Screen"))
+    (set-field! f_TITLE_BAR this (Feature.jnew_1 "Title Bar"))
+    (set-field! f_STATIC this (Feature.jnew_1 "Static Dependent Feature"))
+    (set-field! f_LOAD_ONDEMAND this (Feature.jnew_1 "Load OnDemand"))
+    (set-field! f_LOAD_ALL this (Feature.jnew_1 "Load All"))
   (void))
 (define (MainFeatureFactory.jnew_0)
   (define this (new MainFeatureFactory% [jclass "MainFeatureFactory"]))

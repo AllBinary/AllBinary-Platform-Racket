@@ -25,6 +25,7 @@
 (define TimeHudWidget%
   (class BasicHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.time.TimeHudWidget")
     (inherit/super jm_paintDX_8)
     (field [f_TIME_STRING JR.null])
     (field [f_TIME_CHAR_ARRAY JR.null])
@@ -58,16 +59,17 @@
       (let/ec jreturn
         (super jm_paintDX_8 _graphics (JR.get-field f_TIME_CHAR_ARRAY this) 0 (JR.length (JR.get-field f_TIME_CHAR_ARRAY this)) (JR.get-field f_string this) 0 (JR.get-field f_totalDigits this) (JR.get-field f_offset this)))))))
 (define (TimeHudWidget.jclassValue) TimeHudWidget%)
+(JR.registerType "TimeHudWidget" TimeHudWidget%)
 
 (JR.registerClass! TimeHudWidget% BasicHud% #f)
 
 (define (TimeHudWidget.jinit_5 this _location _direction _bufferZone _basicColor _timer)
   (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
-    (JR.set-field! f_TIME_STRING this "Time ")
-    (JR.set-field! f_TIME_CHAR_ARRAY this (JR.typedArray #\C (vector (char->integer #\T) (char->integer #\i) (char->integer #\m) (char->integer #\e) 32)))
+    (set-field! f_TIME_STRING this "Time ")
+    (set-field! f_TIME_CHAR_ARRAY this (JR.typedArray #\C (vector (char->integer #\T) (char->integer #\i) (char->integer #\m) (char->integer #\e) 32)))
     
-    (JR.set-field! f_string this (JR.get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
-    (JR.set-field! f_totalDigits this 1)
+    (set-field! f_string this (JR.get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
+    (set-field! f_totalDigits this 1)
     
     (let ()
       (let/ec jreturn

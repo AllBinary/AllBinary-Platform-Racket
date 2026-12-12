@@ -22,11 +22,13 @@
 (define PaintableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.PaintableFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (NullPaintable.jm_getInstance_0)))))))
 (define (PaintableFactory.jclassValue) PaintableFactory%)
+(JR.registerType "PaintableFactory" PaintableFactory%)
 
 (define (PaintableFactory.jinit_0 this)
   (void))

@@ -23,6 +23,7 @@
 (define CollidableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableInterface")
     (define/public (jm_isCollidable_1 _ownerLayer)
       (raise (JR.newException "AbstractMethodError" "isCollidable")))
     (define/public (jm_isCollision_2 _ownerLayer _collidableInterfaceCompositeInterface)
@@ -32,6 +33,7 @@
     (define/public (jm_getCollisionTypeWith_1 _layerInterface)
       (raise (JR.newException "AbstractMethodError" "getCollisionTypeWith")))))
 (define (CollidableInterface.jclassValue) CollidableInterface%)
+(JR.registerType "CollidableInterface" CollidableInterface%)
 
 (define (CollidableInterface.jinit_0 this)
   (void))

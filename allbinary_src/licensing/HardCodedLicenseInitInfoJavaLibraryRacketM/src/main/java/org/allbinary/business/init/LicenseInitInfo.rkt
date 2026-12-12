@@ -25,6 +25,7 @@
 (define LicenseInitInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.LicenseInitInfo")
     (field [f_id JR.null])
     (field [f_serverList JR.null])
     (define/public (jm_getLicenseId_0)
@@ -66,10 +67,11 @@
             (begin
             (JR.set-field! f_serverList this _servers))))))))
 (define (LicenseInitInfo.jclassValue) LicenseInitInfo%)
+(JR.registerType "LicenseInitInfo" LicenseInitInfo%)
 
 (define (LicenseInitInfo.jinit_0 this)
-    (JR.set-field! f_id this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_serverList this (BasicArrayListD.jnew_0))
+    (set-field! f_id this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_serverList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (LicenseInitInfo.jnew_0)

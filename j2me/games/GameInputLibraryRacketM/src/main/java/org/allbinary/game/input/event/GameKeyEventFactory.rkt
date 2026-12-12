@@ -25,6 +25,7 @@
 (define GameKeyEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.GameKeyEventFactory")
     (field [f_logUtil JR.null])
     (field [f_TOUCH_BUTTON_SOURCE_ID 0])
     (field [f_MOTION_GESTURE_SOURCE_ID 0])
@@ -55,6 +56,7 @@
         (set! _gameKeyEvent (vector-ref (vector-ref (JR.get-field f_ARRAY this) (JR.send _anyType jm_getSourceId_0)) (JR.send _input jm_getId_0)))
         (jreturn _gameKeyEvent))))))
 (define (GameKeyEventFactory.jclassValue) GameKeyEventFactory%)
+(JR.registerType "GameKeyEventFactory" GameKeyEventFactory%)
 
 (define GameKeyEventFactory.jcell_instance 'jnone)
 (define (GameKeyEventFactory.jstatic_instance)
@@ -63,11 +65,11 @@
 (define (GameKeyEventFactory.jsetstatic_instance value) (set! GameKeyEventFactory.jcell_instance value))
 
 (define (GameKeyEventFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_TOUCH_BUTTON_SOURCE_ID this 2)
-    (JR.set-field! f_MOTION_GESTURE_SOURCE_ID this 3)
-    (JR.set-field! f_MAX_SOURCES this 4)
-    (JR.set-field! f_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX_SOURCES this) (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_TOUCH_BUTTON_SOURCE_ID this 2)
+    (set-field! f_MOTION_GESTURE_SOURCE_ID this 3)
+    (set-field! f_MAX_SOURCES this 4)
+    (set-field! f_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX_SOURCES this) (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ()
       (let/ec jreturn (void))))
 (define (GameKeyEventFactory.jnew_0)

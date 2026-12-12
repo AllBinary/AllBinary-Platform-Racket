@@ -24,6 +24,7 @@
 (define NoPlayerGameInput%
   (class PlayerGameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.NoPlayerGameInput")
     (define/override (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NoPlayerGameInput.jclassValue) NoPlayerGameInput%)
+(JR.registerType "NoPlayerGameInput" NoPlayerGameInput%)
 
 (JR.registerClass! NoPlayerGameInput% PlayerGameInput% #f)
 

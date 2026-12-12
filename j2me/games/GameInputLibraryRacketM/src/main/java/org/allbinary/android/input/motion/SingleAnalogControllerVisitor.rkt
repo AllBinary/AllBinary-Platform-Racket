@@ -24,6 +24,7 @@
 (define SingleAnalogControllerVisitor%
   (class AnalogControllerVisitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.SingleAnalogControllerVisitor")
     (field [f_playerInputId 0])
     (define/override (jm_process_2 _allbinaryLayerManager _analogLocationInputProcessor)
     (let ([_analogLocationInput JR.null])
@@ -31,6 +32,7 @@
         (set! _analogLocationInput (JR.send (AnalogLocationInputFactory.jm_getInstance_0) jm_getInstanceForPlayer_1 (JR.get-field f_playerInputId this)))
         (JR.send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))))))
 (define (SingleAnalogControllerVisitor.jclassValue) SingleAnalogControllerVisitor%)
+(JR.registerType "SingleAnalogControllerVisitor" SingleAnalogControllerVisitor%)
 
 (JR.registerClass! SingleAnalogControllerVisitor% AnalogControllerVisitor% #f)
 

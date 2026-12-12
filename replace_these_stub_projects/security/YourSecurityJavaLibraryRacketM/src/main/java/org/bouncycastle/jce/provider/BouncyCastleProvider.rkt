@@ -10,10 +10,12 @@
 (define BouncyCastleProvider%
   (class Provider%
     (super-new)
+    (define/override (jm_getClass_0) "org.bouncycastle.jce.provider.BouncyCastleProvider")
     (define/public (jm_setParameter_2 _parameterName _parameter)
     (let ()
       (let/ec jreturn (void))))))
 (define (BouncyCastleProvider.jclassValue) BouncyCastleProvider%)
+(JR.registerType "BouncyCastleProvider" BouncyCastleProvider%)
 
 (define BouncyCastleProvider.jcell_info 'jnone)
 (define (BouncyCastleProvider.jstatic_info)

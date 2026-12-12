@@ -22,6 +22,7 @@
 (define GameMode%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.GameMode")
     (field [f_name JR.null])
     (define/public (jm_setName_1 _name)
     (let ()
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_getName_0)))))))
 (define (GameMode.jclassValue) GameMode%)
+(JR.registerType "GameMode" GameMode%)
 
 (define GameMode.jcell_NONE 'jnone)
 (define (GameMode.jstatic_NONE)
@@ -56,7 +58,7 @@
 (define (GameMode.jsetstatic_CLIENT value) (set! GameMode.jcell_CLIENT value))
 
 (define (GameMode.jinit_1 this _name)
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setName_1 _name))))

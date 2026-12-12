@@ -23,6 +23,7 @@
 (define ViewPositionBase%
   (class GPoint%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.ViewPositionBase")
     (define/public (jm_getX2_0)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ViewPositionBase.jclassValue) ViewPositionBase%)
+(JR.registerType "ViewPositionBase" ViewPositionBase%)
 
 (JR.registerClass! ViewPositionBase% GPoint% #f)
 

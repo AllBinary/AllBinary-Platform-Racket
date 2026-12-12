@@ -63,8 +63,8 @@
 
 (define (VirtualKeyboardEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (JR.set-field! f_SHOW_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
-    (JR.set-field! f_HIDE_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+    (set-field! f_SHOW_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+    (set-field! f_HIDE_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
     (let ()
       (let/ec jreturn (void))))
 (define (VirtualKeyboardEventHandler.jnew_0)

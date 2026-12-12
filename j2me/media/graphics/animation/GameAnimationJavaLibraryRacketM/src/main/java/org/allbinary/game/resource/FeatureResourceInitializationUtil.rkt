@@ -25,6 +25,7 @@
 (define FeatureResourceInitializationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.FeatureResourceInitializationUtil")
     (field [f_logUtil JR.null])
     (define/public (jm_init_1 _level)
     (let ([_commonStrings JR.null][_featuredResourceFactory JR.null])
@@ -35,6 +36,7 @@
         (JR.send _featuredResourceFactory jm_init_1 _level)
         (JR.send (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0) jm_init_1 _level))))))
 (define (FeatureResourceInitializationUtil.jclassValue) FeatureResourceInitializationUtil%)
+(JR.registerType "FeatureResourceInitializationUtil" FeatureResourceInitializationUtil%)
 
 (define FeatureResourceInitializationUtil.jcell_instance 'jnone)
 (define (FeatureResourceInitializationUtil.jstatic_instance)
@@ -43,7 +45,7 @@
 (define (FeatureResourceInitializationUtil.jsetstatic_instance value) (set! FeatureResourceInitializationUtil.jcell_instance value))
 
 (define (FeatureResourceInitializationUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (FeatureResourceInitializationUtil.jnew_0)
   (define this (new FeatureResourceInitializationUtil% [jclass "FeatureResourceInitializationUtil"]))

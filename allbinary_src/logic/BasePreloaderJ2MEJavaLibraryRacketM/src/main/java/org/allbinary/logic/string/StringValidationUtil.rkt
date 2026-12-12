@@ -23,6 +23,7 @@
 (define StringValidationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.StringValidationUtil")
     (field [f_stringUtil JR.null])
     (field [f_tsUtil JR.null])
     (define/public (jm_containsSpaces_1 _value)
@@ -106,6 +107,7 @@
             (begin
             (jreturn #t))))))))
 (define (StringValidationUtil.jclassValue) StringValidationUtil%)
+(JR.registerType "StringValidationUtil" StringValidationUtil%)
 
 (define StringValidationUtil.jcell_instance 'jnone)
 (define (StringValidationUtil.jstatic_instance)
@@ -114,8 +116,8 @@
 (define (StringValidationUtil.jsetstatic_instance value) (set! StringValidationUtil.jcell_instance value))
 
 (define (StringValidationUtil.jinit_0 this)
-    (JR.set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (StringValidationUtil.jnew_0)

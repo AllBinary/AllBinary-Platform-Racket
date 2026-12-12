@@ -21,11 +21,13 @@
 (define ExplosionResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.ExplosionResources")
     (field [f_EXPLOSION_90_RESOURCE JR.null])
     (field [f_EXPLOSION_60_RESOURCE JR.null])
     (field [f_HALF_EXPLOSION_RESOURCE JR.null])
     (field [f_THIRD_EXPLOSION_RESOURCE JR.null])))
 (define (ExplosionResources.jclassValue) ExplosionResources%)
+(JR.registerType "ExplosionResources" ExplosionResources%)
 
 (define ExplosionResources.jcell_instance 'jnone)
 (define (ExplosionResources.jstatic_instance)
@@ -34,10 +36,10 @@
 (define (ExplosionResources.jsetstatic_instance value) (set! ExplosionResources.jcell_instance value))
 
 (define (ExplosionResources.jinit_0 this)
-    (JR.set-field! f_EXPLOSION_90_RESOURCE this "/explosion_sprite_90_by_90.png")
-    (JR.set-field! f_EXPLOSION_60_RESOURCE this "/explosion_sprite_60_by_60.png")
-    (JR.set-field! f_HALF_EXPLOSION_RESOURCE this "/explosion_sprite_30_by_30.png")
-    (JR.set-field! f_THIRD_EXPLOSION_RESOURCE this "/explosion_sprite_15_by_15.png")
+    (set-field! f_EXPLOSION_90_RESOURCE this "/explosion_sprite_90_by_90.png")
+    (set-field! f_EXPLOSION_60_RESOURCE this "/explosion_sprite_60_by_60.png")
+    (set-field! f_HALF_EXPLOSION_RESOURCE this "/explosion_sprite_30_by_30.png")
+    (set-field! f_THIRD_EXPLOSION_RESOURCE this "/explosion_sprite_15_by_15.png")
     (let ()
       (let/ec jreturn (void))))
 (define (ExplosionResources.jnew_0)

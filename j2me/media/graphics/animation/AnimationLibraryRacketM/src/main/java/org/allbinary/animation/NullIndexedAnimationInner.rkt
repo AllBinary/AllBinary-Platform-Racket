@@ -24,10 +24,12 @@
 (define NullIndexedAnimationInner%
   (class NullIndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullIndexedAnimationInner")
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullIndexedAnimationInner.jclassValue) NullIndexedAnimationInner%)
+(JR.registerType "NullIndexedAnimationInner" NullIndexedAnimationInner%)
 
 (JR.registerClass! NullIndexedAnimationInner% NullIndexedAnimation% #f)
 

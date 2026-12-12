@@ -22,11 +22,13 @@
 (define LicenseLoadingTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.LicenseLoadingTypeFactory")
     (field [f_INITIAL_LOADING JR.null])
     (field [f_GAME_START JR.null])
     (field [f_LOGIN JR.null])
     (field [f_OTHER JR.null])))
 (define (LicenseLoadingTypeFactory.jclassValue) LicenseLoadingTypeFactory%)
+(JR.registerType "LicenseLoadingTypeFactory" LicenseLoadingTypeFactory%)
 
 (define LicenseLoadingTypeFactory.jcell_instance 'jnone)
 (define (LicenseLoadingTypeFactory.jstatic_instance)
@@ -35,10 +37,10 @@
 (define (LicenseLoadingTypeFactory.jsetstatic_instance value) (set! LicenseLoadingTypeFactory.jcell_instance value))
 
 (define (LicenseLoadingTypeFactory.jinit_0 this)
-    (JR.set-field! f_INITIAL_LOADING this (LicenseLoadingType.jnew_1 "Initial Loading"))
-    (JR.set-field! f_GAME_START this (LicenseLoadingType.jnew_1 "Game Start"))
-    (JR.set-field! f_LOGIN this (LicenseLoadingType.jnew_1 "Login"))
-    (JR.set-field! f_OTHER this (LicenseLoadingType.jnew_1 "Other/Usually The First Non Demo Level"))
+    (set-field! f_INITIAL_LOADING this (LicenseLoadingType.jnew_1 "Initial Loading"))
+    (set-field! f_GAME_START this (LicenseLoadingType.jnew_1 "Game Start"))
+    (set-field! f_LOGIN this (LicenseLoadingType.jnew_1 "Login"))
+    (set-field! f_OTHER this (LicenseLoadingType.jnew_1 "Other/Usually The First Non Demo Level"))
   (void))
 (define (LicenseLoadingTypeFactory.jnew_0)
   (define this (new LicenseLoadingTypeFactory% [jclass "LicenseLoadingTypeFactory"]))

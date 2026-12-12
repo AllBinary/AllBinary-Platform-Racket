@@ -21,9 +21,11 @@
 (define LayerInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerInterfaceFactoryInterface")
     (define/public (jm_getNextInstance_4 _hashtable _x _y _z)
       (raise (JR.newException "AbstractMethodError" "getNextInstance")))))
 (define (LayerInterfaceFactoryInterface.jclassValue) LayerInterfaceFactoryInterface%)
+(JR.registerType "LayerInterfaceFactoryInterface" LayerInterfaceFactoryInterface%)
 
 (define (LayerInterfaceFactoryInterface.jinit_0 this)
   (void))

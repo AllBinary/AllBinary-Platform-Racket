@@ -28,6 +28,7 @@
 (define WeaponProperties%
   (class SimpleWeaponProperties%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.weapon.WeaponProperties")
     (field [f_reloadTime 0])
     (field [f_targetingTime 0])
     (field [f_speed JR.null])
@@ -68,9 +69,9 @@
         (set! _stringArray (JR.newArray JR.null 3))
         (set! _stringBuffer (StringMaker.jnew_0))
         (vector-set! _stringArray (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (WeaponProperties.jstatic_DAMAGE)) jm_appendint_1 (JR.send this jm_getDamage_0)) jm_toString_0))
-        (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
         (vector-set! _stringArray (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (WeaponProperties.jstatic_RANGE)) jm_appendint_1 (JR.send this jm_getRange_0)) jm_toString_0))
-        (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
         (vector-set! _stringArray (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (JR.send (JR.send (JR.send _stringBuffer jm_append_1 (WeaponProperties.jstatic_RELOAD)) jm_appendlong_1 (JR.send this jm_getReloadTime_0)) jm_toString_0))
         (jreturn _stringArray))))
     (define/override (jm_toString_0)
@@ -84,13 +85,14 @@
         (JR.send (JR.send _stringBuffer jm_append_1 (WeaponProperties.jstatic_RELOAD)) jm_appendlong_1 (JR.send this jm_getReloadTime_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (WeaponProperties.jclassValue) WeaponProperties%)
+(JR.registerType "WeaponProperties" WeaponProperties%)
 
 (JR.registerClass! WeaponProperties% SimpleWeaponProperties% #f)
 
 (define WeaponProperties.jcell_NULL_WEAPON_PROPERTIES 'jnone)
 (define (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES)
   (JR.clinitChain SimpleWeaponProperties%)
-  (when (eq? WeaponProperties.jcell_NULL_WEAPON_PROPERTIES 'jnone) (set! WeaponProperties.jcell_NULL_WEAPON_PROPERTIES (WeaponProperties.jnew_5 0 0 0 0 (JR.i16 0))))
+  (when (eq? WeaponProperties.jcell_NULL_WEAPON_PROPERTIES 'jnone) (set! WeaponProperties.jcell_NULL_WEAPON_PROPERTIES (WeaponProperties.jnew_5 0 0 0 0 (JR.castIntegral 'SHORT 0))))
   WeaponProperties.jcell_NULL_WEAPON_PROPERTIES)
 (define (WeaponProperties.jsetstatic_NULL_WEAPON_PROPERTIES value)
   (JR.clinitChain SimpleWeaponProperties%) (set! WeaponProperties.jcell_NULL_WEAPON_PROPERTIES value))
@@ -131,9 +133,9 @@
   (SimpleWeaponProperties.jinit_0 this)
     
     
-    (JR.set-field! f_speed this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
-    (JR.set-field! f_MAX this 10240)
-    (JR.set-field! f_ZERO this 0)
+    (set-field! f_speed this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
+    (set-field! f_MAX this 10240)
+    (set-field! f_ZERO this 0)
     (let ([_MESSAGE JR.null][_commonStrings JR.null][_unscaledDamage JR.null][_scaledDissipation JR.null][_value JR.null])
       (let/ec jreturn
         (when (and (and (< _speed (JR.get-field f_MAX this)) (not (= _speed 0))) (not (WeaponProperties.jstatic_messageSent)))
@@ -152,7 +154,7 @@
             (set! _unscaledDamage (JR.i64 (* (JR.send (JR.get-field f_speed this) jm_getUnscaled_0) _damage)))
             (set! _scaledDissipation (JR.i32 (* _dissipation (JR.send (JR.get-field f_speed this) jm_getScaledFactorValue_0))))
             (set! _value (JR.ldiv _unscaledDamage _scaledDissipation))
-            (JR.send this jm_setRange_1 (JR.idiv (JR.i32 (JR.i64 (* _value 9))) 10)))))))
+            (JR.send this jm_setRange_1 (JR.idiv (JR.castIntegral 'INT (JR.i64 (* _value 9))) 10)))))))
 (define (WeaponProperties.jnew_5 _reloadTime _targetingTime _speed _damage _dissipation)
   (JR.clinitChain SimpleWeaponProperties%)
   (define this (new WeaponProperties% [jclass "WeaponProperties"]))

@@ -24,6 +24,7 @@
 (define OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _startIndex)
     (let ([_collidableInterfaceCompositeInterface JR.null][_collidableBase JR.null][_layerManager JR.null][_size JR.null][_collidableInterfaceCompositeInterface2 JR.null][_collidableBase2 JR.null][_index JR.null])
       (let/ec jreturn
@@ -55,6 +56,7 @@
             (begin
             (jreturn #f))))))))
 (define (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer.jclassValue) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%)
+(JR.registerType "OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer" OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer%)
 
 (JR.registerClass! OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer% LayerProcessor% #f)
 

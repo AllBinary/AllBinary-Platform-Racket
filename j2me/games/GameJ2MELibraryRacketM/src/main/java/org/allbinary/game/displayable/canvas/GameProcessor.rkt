@@ -23,12 +23,14 @@
 (define GameProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameProcessor")
     (field [f_gameCanvas JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_gameCanvas this) jm_processPlayingGame_0))))))
 (define (GameProcessor.jclassValue) GameProcessor%)
+(JR.registerType "GameProcessor" GameProcessor%)
 
 (JR.registerClass! GameProcessor% Processor% #f)
 

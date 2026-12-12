@@ -22,6 +22,7 @@
 (define InApplicationPurchaseFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.InApplicationPurchaseFactory")
     (define/public (jm_init_2 _anyType _stateObject)
     (let ()
       (let/ec jreturn (void))))
@@ -62,6 +63,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (InApplicationPurchaseFactory.jclassValue) InApplicationPurchaseFactory%)
+(JR.registerType "InApplicationPurchaseFactory" InApplicationPurchaseFactory%)
 
 (define InApplicationPurchaseFactory.jcell_instance 'jnone)
 (define (InApplicationPurchaseFactory.jstatic_instance)

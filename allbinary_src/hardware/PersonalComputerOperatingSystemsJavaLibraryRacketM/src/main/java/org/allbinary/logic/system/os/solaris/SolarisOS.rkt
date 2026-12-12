@@ -23,11 +23,13 @@
 (define SolarisOS%
   (class GenericOperatingSystem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.solaris.SolarisOS")
     (define/override (jm_isAutoHide_0)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (SolarisOS.jclassValue) SolarisOS%)
+(JR.registerType "SolarisOS" SolarisOS%)
 
 (JR.registerClass! SolarisOS% GenericOperatingSystem% #f)
 

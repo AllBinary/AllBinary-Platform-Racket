@@ -22,8 +22,10 @@
 
 (define ModifierOpenGLESImageProcessor%
   (class OpenGLESImageProcessor%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.ModifierOpenGLESImageProcessor")))
 (define (ModifierOpenGLESImageProcessor.jclassValue) ModifierOpenGLESImageProcessor%)
+(JR.registerType "ModifierOpenGLESImageProcessor" ModifierOpenGLESImageProcessor%)
 
 (JR.registerClass! ModifierOpenGLESImageProcessor% OpenGLESImageProcessor% #f)
 

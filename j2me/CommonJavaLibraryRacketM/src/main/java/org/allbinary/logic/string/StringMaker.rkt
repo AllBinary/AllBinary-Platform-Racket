@@ -13,6 +13,7 @@
 (define StringMaker%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.StringMaker")
     (field [f_charArray JR.null])
     (field [f_currentLength 0])
     (define/public (jm_append_1 _string)
@@ -115,6 +116,7 @@
       (let/ec jreturn
         (jreturn (JR.fromChars (JR.get-field f_charArray this) 0 (JR.get-field f_currentLength this))))))))
 (define (StringMaker.jclassValue) StringMaker%)
+(JR.registerType "StringMaker" StringMaker%)
 
 (define (StringMaker.jinit_0 this)
     

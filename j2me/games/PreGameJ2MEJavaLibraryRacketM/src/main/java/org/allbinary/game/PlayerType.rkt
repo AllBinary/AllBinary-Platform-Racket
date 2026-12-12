@@ -22,6 +22,7 @@
 (define PlayerType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.PlayerType")
     (field [f_id 0])
     (field [f_name JR.null])
     (define/public (jm_getId_0)
@@ -37,10 +38,11 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_getName_0)))))))
 (define (PlayerType.jclassValue) PlayerType%)
+(JR.registerType "PlayerType" PlayerType%)
 
 (define (PlayerType.jinit_2 this _name _value)
     
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_name this _name)

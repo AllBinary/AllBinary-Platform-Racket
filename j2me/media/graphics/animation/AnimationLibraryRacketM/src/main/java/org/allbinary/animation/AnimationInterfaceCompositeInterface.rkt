@@ -21,9 +21,11 @@
 (define AnimationInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationInterfaceCompositeInterface")
     (define/public (jm_getAnimationInterface_0)
       (raise (JR.newException "AbstractMethodError" "getAnimationInterface")))))
 (define (AnimationInterfaceCompositeInterface.jclassValue) AnimationInterfaceCompositeInterface%)
+(JR.registerType "AnimationInterfaceCompositeInterface" AnimationInterfaceCompositeInterface%)
 
 (define (AnimationInterfaceCompositeInterface.jinit_0 this)
   (void))

@@ -21,8 +21,10 @@
 
 (define NullAudioFormat%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NullAudioFormat")))
 (define (NullAudioFormat.jclassValue) NullAudioFormat%)
+(JR.registerType "NullAudioFormat" NullAudioFormat%)
 
 (define NullAudioFormat.jcell_NULL_AUDIO_FORMAT 'jnone)
 (define (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT)

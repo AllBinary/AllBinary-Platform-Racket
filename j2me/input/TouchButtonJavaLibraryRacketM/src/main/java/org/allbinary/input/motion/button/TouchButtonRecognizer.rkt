@@ -109,12 +109,12 @@
 (JR.registerType "TouchButtonRecognizer" TouchButtonRecognizer%)
 
 (define (TouchButtonRecognizer.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
-    (JR.set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
-    (JR.set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
-    (JR.set-field! f_lastPressedTouchButtonInput this (JR.get-field f_NONE (BasicTouchInputFactory.jm_getInstance_0)))
-    (JR.set-field! f_currentlyPressedTouchButtonSingleton this (CurrentlyPressedTouchButtonSingleton.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
+    (set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
+    (set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
+    (set-field! f_lastPressedTouchButtonInput this (JR.get-field f_NONE (BasicTouchInputFactory.jm_getInstance_0)))
+    (set-field! f_currentlyPressedTouchButtonSingleton this (CurrentlyPressedTouchButtonSingleton.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

@@ -27,6 +27,7 @@
 (define LevelLayersFinder%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LevelLayersFinder")
     (field [f_enumerationUtil JR.null])
     (define/public (jm_get_1 _hashtable)
     (let ([_smallIntegerSingletonFactory JR.null][_list JR.null][_enumeration JR.null][_layerHashtableCanBeNull JR.null][_integerCanBeNull JR.null][_cachedIntegerCanBeNull JR.null])
@@ -47,6 +48,7 @@
                 (JR.send _list jm_add_1 _cachedIntegerCanBeNull)))) (jloop))))
         (jreturn _list))))))
 (define (LevelLayersFinder.jclassValue) LevelLayersFinder%)
+(JR.registerType "LevelLayersFinder" LevelLayersFinder%)
 
 (define LevelLayersFinder.jcell_instance 'jnone)
 (define (LevelLayersFinder.jstatic_instance)
@@ -55,7 +57,7 @@
 (define (LevelLayersFinder.jsetstatic_instance value) (set! LevelLayersFinder.jcell_instance value))
 
 (define (LevelLayersFinder.jinit_0 this)
-    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
   (void))
 (define (LevelLayersFinder.jnew_0)
   (define this (new LevelLayersFinder% [jclass "LevelLayersFinder"]))

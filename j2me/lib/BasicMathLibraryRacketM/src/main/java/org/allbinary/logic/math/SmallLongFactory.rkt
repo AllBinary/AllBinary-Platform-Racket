@@ -22,6 +22,7 @@
 (define SmallLongFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.SmallLongFactory")
     (field [f_NEGATIVE_MAX 0])
     (field [f_POSITIVE_MAX 0])
     (field [f_INTEGER_ARRAY JR.null])
@@ -78,7 +79,7 @@
         (when (> (JR.i64 (+ _index (JR.get-field f_NEGATIVE_MAX this))) (JR.i32 (- (JR.length (JR.get-field f_INTEGER_ARRAY this)) 1)))
             (begin
             (jreturn (vector-ref (JR.get-field f_INTEGER_ARRAY this) (JR.i32 (+ (JR.i32 (- 1)) (JR.get-field f_NEGATIVE_MAX this)))))))
-        (jreturn (vector-ref (JR.get-field f_INTEGER_ARRAY this) (JR.i32 (+ (JR.i32 _index) (JR.get-field f_NEGATIVE_MAX this))))))))
+        (jreturn (vector-ref (JR.get-field f_INTEGER_ARRAY this) (JR.i32 (+ (JR.castIntegral 'INT _index) (JR.get-field f_NEGATIVE_MAX this))))))))
     (define/public (jm_getString_1 _index)
     (let ([_i JR.null])
       (let/ec jreturn
@@ -88,6 +89,7 @@
             (vector-set! (JR.get-field f_STRING_ARRAY this) _i (JR.toString (vector-ref (JR.get-field f_INTEGER_ARRAY this) _i)))))
         (jreturn (vector-ref (JR.get-field f_STRING_ARRAY this) _i)))))))
 (define (SmallLongFactory.jclassValue) SmallLongFactory%)
+(JR.registerType "SmallLongFactory" SmallLongFactory%)
 
 (define SmallLongFactory.jcell_instance 'jnone)
 (define (SmallLongFactory.jstatic_instance)
@@ -96,13 +98,13 @@
 (define (SmallLongFactory.jsetstatic_instance value) (set! SmallLongFactory.jcell_instance value))
 
 (define (SmallLongFactory.jinit_0 this)
-    (JR.set-field! f_NEGATIVE_MAX this 500)
-    (JR.set-field! f_POSITIVE_MAX this #x2D1)
-    (JR.set-field! f_INTEGER_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
-    (JR.set-field! f_STRING_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
-    (JR.set-field! f_MIN this 0)
-    (JR.set-field! f_lastMin this 0)
-    (JR.set-field! f_lastNegativeMin this 0)
+    (set-field! f_NEGATIVE_MAX this 500)
+    (set-field! f_POSITIVE_MAX this #x2D1)
+    (set-field! f_INTEGER_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
+    (set-field! f_STRING_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
+    (set-field! f_MIN this 0)
+    (set-field! f_lastMin this 0)
+    (set-field! f_lastNegativeMin this 0)
     (let ()
       (let/ec jreturn (void))))
 (define (SmallLongFactory.jnew_0)

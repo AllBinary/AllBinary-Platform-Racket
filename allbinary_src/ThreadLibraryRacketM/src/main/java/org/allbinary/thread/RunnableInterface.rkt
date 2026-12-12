@@ -23,6 +23,7 @@
 (define RunnableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.RunnableInterface")
     (define/public (jm_isRunning_0)
       (raise (JR.newException "AbstractMethodError" "isRunning")))
     (define/public (jm_setRunning_1 _isRunning)
@@ -30,6 +31,7 @@
     (define/public (jm_setThread_1 _thread)
       (raise (JR.newException "AbstractMethodError" "setThread")))))
 (define (RunnableInterface.jclassValue) RunnableInterface%)
+(JR.registerType "RunnableInterface" RunnableInterface%)
 
 (define (RunnableInterface.jinit_0 this)
   (void))

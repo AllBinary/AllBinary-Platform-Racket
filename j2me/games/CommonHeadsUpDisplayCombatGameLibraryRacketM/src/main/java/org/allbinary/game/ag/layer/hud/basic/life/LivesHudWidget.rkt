@@ -34,7 +34,7 @@
     (let ([_maxLives JR.null][_index JR.null])
       (let/ec jreturn
         (super jm_updateMeasurement_1 _graphics)
-        (set! _maxLives (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0))
+        (set! _maxLives (JR.castIntegral 'INT (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _maxLives)
@@ -56,7 +56,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
         (begin
-            (set! _index (JR.send (JR.send this jm_getLifeInterface_0) jm_get_0))
+            (set! _index (JR.castIntegral 'INT (JR.send (JR.send this jm_getLifeInterface_0) jm_get_0)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics (vector-ref (JR.get-field f_xArray this) _index) (JR.send this jm_getY_0))) (jloop))))))))
@@ -81,7 +81,7 @@
       (let/ec jreturn
         (void)
         (JR.set-field! f_lifeInterface this _lifeInterface)
-        (set! _size (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0))
+        (set! _size (JR.castIntegral 'INT (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0)))
         (JR.set-field! f_xArray this (JR.newTypedArray #\I 0 _size))
         (JR.set-field! f_animationInterface this _animationInterface)
         (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send (JR.get-field f_lifeInterface this) jm_getMaxlives_0) 16)))

@@ -22,8 +22,10 @@
 
 (define ViewPositionEvent%
   (class AllBinaryEventObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.event.ViewPositionEvent")))
 (define (ViewPositionEvent.jclassValue) ViewPositionEvent%)
+(JR.registerType "ViewPositionEvent" ViewPositionEvent%)
 
 (JR.registerClass! ViewPositionEvent% AllBinaryEventObject% #f)
 

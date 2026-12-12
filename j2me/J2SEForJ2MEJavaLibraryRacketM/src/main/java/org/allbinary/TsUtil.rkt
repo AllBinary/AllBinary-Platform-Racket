@@ -50,9 +50,9 @@
       (let/ec jreturn
         (set! _recordStore _anyType)
         (set! _data JR.null)
-        (begin
+        (JR.synchronized this (lambda () (void)
             (set! _data (JR.newTypedArray #\B 0 (JR.send _recordStore jm_getRecordSize_1 _recordId)))
-            (JR.send _recordStore jm_getRecord_3 _recordId _data 0))
+            (JR.send _recordStore jm_getRecord_3 _recordId _data 0)))
         (jreturn (if (< (JR.length _data) 1) (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
@@ -73,7 +73,7 @@
     (define/public (jm_toNumberFromChar_1 _value)
     (let ()
       (let/ec jreturn
-        (jreturn _value))))
+        (jreturn (JR.castIntegral 'INT _value)))))
     (define/public (jm_toNumber_1 _value)
     (let ()
       (let/ec jreturn

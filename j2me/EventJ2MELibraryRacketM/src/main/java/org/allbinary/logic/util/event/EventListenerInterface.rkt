@@ -21,9 +21,11 @@
 (define EventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.EventListenerInterface")
     (define/public (jm_onEvent_1 _eventObject)
       (raise (JR.newException "AbstractMethodError" "onEvent")))))
 (define (EventListenerInterface.jclassValue) EventListenerInterface%)
+(JR.registerType "EventListenerInterface" EventListenerInterface%)
 
 (define (EventListenerInterface.jinit_0 this)
   (void))

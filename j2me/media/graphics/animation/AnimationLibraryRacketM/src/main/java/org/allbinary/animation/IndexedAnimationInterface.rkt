@@ -23,6 +23,7 @@
 (define IndexedAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndexedAnimationInterface")
     (define/public (jm_reset_0)
       (raise (JR.newException "AbstractMethodError" "reset")))
     (define/public (jm_setFrame_1 _index)
@@ -30,6 +31,7 @@
     (define/public (jm_getFrame_0)
       (raise (JR.newException "AbstractMethodError" "getFrame")))))
 (define (IndexedAnimationInterface.jclassValue) IndexedAnimationInterface%)
+(JR.registerType "IndexedAnimationInterface" IndexedAnimationInterface%)
 
 (define (IndexedAnimationInterface.jinit_0 this)
   (void))

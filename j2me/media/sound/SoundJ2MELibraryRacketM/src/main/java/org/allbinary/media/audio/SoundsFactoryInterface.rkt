@@ -21,6 +21,7 @@
 (define SoundsFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.SoundsFactoryInterface")
     (define/public (jm_init_0)
       (raise (JR.newException "AbstractMethodError" "init")))
     (define/public (jm_getSoundInterfaceArray_0)
@@ -30,6 +31,7 @@
     (define/public (jm_isInitialized_0)
       (raise (JR.newException "AbstractMethodError" "isInitialized")))))
 (define (SoundsFactoryInterface.jclassValue) SoundsFactoryInterface%)
+(JR.registerType "SoundsFactoryInterface" SoundsFactoryInterface%)
 
 (define (SoundsFactoryInterface.jinit_0 this)
   (void))

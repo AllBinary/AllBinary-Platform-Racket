@@ -20,8 +20,10 @@
 
 (define UsbInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.UsbInterface")))
 (define (UsbInterface.jclassValue) UsbInterface%)
+(JR.registerType "UsbInterface" UsbInterface%)
 
 (define (UsbInterface.jinit_0 this)
   (void))

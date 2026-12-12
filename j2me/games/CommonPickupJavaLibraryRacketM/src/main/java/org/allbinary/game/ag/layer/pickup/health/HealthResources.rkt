@@ -21,8 +21,10 @@
 (define HealthResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.health.HealthResources")
     (field [f_RESOURCE JR.null])))
 (define (HealthResources.jclassValue) HealthResources%)
+(JR.registerType "HealthResources" HealthResources%)
 
 (define HealthResources.jcell_SINGLETON 'jnone)
 (define (HealthResources.jstatic_SINGLETON)
@@ -31,7 +33,7 @@
 (define (HealthResources.jsetstatic_SINGLETON value) (set! HealthResources.jcell_SINGLETON value))
 
 (define (HealthResources.jinit_0 this)
-    (JR.set-field! f_RESOURCE this "health_drop_20_by_20.png")
+    (set-field! f_RESOURCE this "health_drop_20_by_20.png")
     (let ()
       (let/ec jreturn (void))))
 (define (HealthResources.jnew_0)

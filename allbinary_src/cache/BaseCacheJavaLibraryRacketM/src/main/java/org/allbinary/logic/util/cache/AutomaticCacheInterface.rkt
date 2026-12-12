@@ -23,9 +23,11 @@
 (define AutomaticCacheInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.AutomaticCacheInterface")
     (define/public (jm_get_1 _key)
       (raise (JR.newException "AbstractMethodError" "get")))))
 (define (AutomaticCacheInterface.jclassValue) AutomaticCacheInterface%)
+(JR.registerType "AutomaticCacheInterface" AutomaticCacheInterface%)
 
 (define (AutomaticCacheInterface.jinit_0 this)
   (void))

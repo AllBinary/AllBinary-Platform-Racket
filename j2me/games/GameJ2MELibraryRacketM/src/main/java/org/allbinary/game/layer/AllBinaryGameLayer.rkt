@@ -37,6 +37,7 @@
 (define AllBinaryGameLayer%
   (class AllBinaryLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.AllBinaryGameLayer")
     (inherit/super jm_setLayerWidth_1 jm_setLayerHeight_1)
     (field [f_commonStrings JR.null])
     (field [f_basicSetColorUtil JR.null])
@@ -101,16 +102,17 @@
         (super jm_setLayerHeight_1 _height)
         (JR.send this jm_setHalfHeight_1 (arithmetic-shift _height (- (bitwise-and 1 31)))))))))
 (define (AllBinaryGameLayer.jclassValue) AllBinaryGameLayer%)
+(JR.registerType "AllBinaryGameLayer" AllBinaryGameLayer%)
 
 (JR.registerClass! AllBinaryGameLayer% AllBinaryLayer% #f)
 
 (define (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
   (AllBinaryLayer.jinit_3 this _name _layerInfo _viewPosition)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_RED this (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)))
-    (JR.set-field! f_paintable this (AllBinaryGameLayer.jm_createPaintable_0))
-    (JR.set-field! f_gameKeyEventList this (BasicArrayListD.jnew_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_RED this (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_paintable this (AllBinaryGameLayer.jm_createPaintable_0))
+    (set-field! f_gameKeyEventList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
         (void))))

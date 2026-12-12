@@ -28,6 +28,7 @@
 (define CountedLayersHudPaintable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.CountedLayersHudPaintable")
     (field [f_displayInfoSingleton JR.null])
     (field [f_partInterfaceArray JR.null])
     (field [f_countedTotalStringColor 0])
@@ -88,6 +89,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CountedLayersHudPaintable.jclassValue) CountedLayersHudPaintable%)
+(JR.registerType "CountedLayersHudPaintable" CountedLayersHudPaintable%)
 
 (define CountedLayersHudPaintable.jcell_XXStringWidth 'jnone)
 (define (CountedLayersHudPaintable.jstatic_XXStringWidth)
@@ -96,13 +98,13 @@
 (define (CountedLayersHudPaintable.jsetstatic_XXStringWidth value) (set! CountedLayersHudPaintable.jcell_XXStringWidth value))
 
 (define (CountedLayersHudPaintable.jinit_5 this _partInterfaceArray _dropSize _startIndex _countedTotalStringColor _countedPartsBorder)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     
     
     
     
     
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     (let ()
       (let/ec jreturn

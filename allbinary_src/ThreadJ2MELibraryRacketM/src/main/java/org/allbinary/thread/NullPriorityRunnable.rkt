@@ -23,6 +23,7 @@
 (define NullPriorityRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.NullPriorityRunnable")
     (define/public (jm_getPriority_0)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullPriorityRunnable.jclassValue) NullPriorityRunnable%)
+(JR.registerType "NullPriorityRunnable" NullPriorityRunnable%)
 
 (define (NullPriorityRunnable.jinit_0 this)
   (void))

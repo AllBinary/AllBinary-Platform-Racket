@@ -23,9 +23,11 @@
 (define GameNotificationListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.hud.event.GameNotificationListenerInterface")
     (define/public (jm_onGameNotificationEvent_1 _gameNotificationEvent)
       (raise (JR.newException "AbstractMethodError" "onGameNotificationEvent")))))
 (define (GameNotificationListenerInterface.jclassValue) GameNotificationListenerInterface%)
+(JR.registerType "GameNotificationListenerInterface" GameNotificationListenerInterface%)
 
 (define (GameNotificationListenerInterface.jinit_0 this)
   (void))

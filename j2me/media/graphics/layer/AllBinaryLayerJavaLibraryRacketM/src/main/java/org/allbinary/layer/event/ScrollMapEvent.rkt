@@ -23,6 +23,7 @@
 (define ScrollMapEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.ScrollMapEvent")
     (field [f_dx 0])
     (field [f_dy 0])
     (define/public (jm_setDx_1 _dx)
@@ -47,6 +48,7 @@
         (JR.set-field! f_dx this _dx)
         (JR.set-field! f_dy this _dy))))))
 (define (ScrollMapEvent.jclassValue) ScrollMapEvent%)
+(JR.registerType "ScrollMapEvent" ScrollMapEvent%)
 
 (JR.registerClass! ScrollMapEvent% AllBinaryEventObject% #f)
 

@@ -21,9 +21,11 @@
 (define FileExtensionData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.FileExtensionData")
     (field [f_DOT_JAVA_SOURCE JR.null])
     (field [f_JAVA_SOURCE JR.null])))
 (define (FileExtensionData.jclassValue) FileExtensionData%)
+(JR.registerType "FileExtensionData" FileExtensionData%)
 
 (define FileExtensionData.jcell_instance 'jnone)
 (define (FileExtensionData.jstatic_instance)
@@ -32,8 +34,8 @@
 (define (FileExtensionData.jsetstatic_instance value) (set! FileExtensionData.jcell_instance value))
 
 (define (FileExtensionData.jinit_0 this)
-    (JR.set-field! f_DOT_JAVA_SOURCE this ".java")
-    (JR.set-field! f_JAVA_SOURCE this "java")
+    (set-field! f_DOT_JAVA_SOURCE this ".java")
+    (set-field! f_JAVA_SOURCE this "java")
     (let ()
       (let/ec jreturn (void))))
 (define (FileExtensionData.jnew_0)

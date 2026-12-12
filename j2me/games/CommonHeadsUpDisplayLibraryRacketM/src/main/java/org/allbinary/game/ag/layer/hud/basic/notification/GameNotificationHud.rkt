@@ -74,8 +74,8 @@
 
 (define (GameNotificationHud.jinit_4 this _location _direction _bufferZone _basicColor)
   (BasicHud.jinit_4 this _location _direction _bufferZone _basicColor)
-    (JR.set-field! f_METHOD_NAME this "onGameNotificationEvent")
-    (JR.set-field! f_lastGameNotificationEvent this (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT))
+    (set-field! f_METHOD_NAME this "onGameNotificationEvent")
+    (set-field! f_lastGameNotificationEvent this (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT))
     (let ()
       (let/ec jreturn
         (void))))

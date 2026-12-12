@@ -23,10 +23,12 @@
 (define ResizableEmptyListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ResizableEmptyListener")
     (define/public (jm_onResizable_1 _isResizable)
     (let ()
       (let/ec jreturn (void))))))
 (define (ResizableEmptyListener.jclassValue) ResizableEmptyListener%)
+(JR.registerType "ResizableEmptyListener" ResizableEmptyListener%)
 
 (define (ResizableEmptyListener.jinit_0 this)
   (void))

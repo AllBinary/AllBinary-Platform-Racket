@@ -29,6 +29,7 @@
 (define NoDecimalTrigTable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.NoDecimalTrigTable")
     (field [f_mathUtil JR.null])
     (field [f_noDecimalSin JR.null])
     (field [f_noDecimalCos JR.null])
@@ -49,12 +50,12 @@
     (define/public (jm_antiTan_2 _dx _dy)
     (let ([_MAX_VALUE JR.null][_MIN_VALUE JR.null][_ratio JR.null][_dxl JR.null][_index JR.null][_stringBuffer JR.null])
       (let/ec jreturn
-        (set! _MAX_VALUE (Integer.jstatic_MAX_VALUE))
-        (set! _MIN_VALUE (Integer.jstatic_MIN_VALUE))
-        (set! _ratio (JR.i64 (- _MAX_VALUE 1)))
+        (set! _MAX_VALUE (JR.castIntegral 'LONG (Integer.jstatic_MAX_VALUE)))
+        (set! _MIN_VALUE (JR.castIntegral 'LONG (Integer.jstatic_MIN_VALUE)))
+        (set! _ratio (JR.castIntegral 'LONG (JR.i64 (- _MAX_VALUE 1))))
         (when (not (= _dy 0))
             (begin
-            (set! _dxl _dx)
+            (set! _dxl (JR.castIntegral 'LONG _dx))
             (set! _ratio (JR.ldiv (JR.i64 (* (JR.get-field f_SCALE this) _dxl)) _dy))
             (when (and (<= _dx 0) (< _dy 0))
                 (begin
@@ -69,10 +70,10 @@
                     (begin
                     (if (> _ratio (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1))))
                         (begin
-                        (jreturn (JR.i16 _index)))
+                        (jreturn (JR.castIntegral 'SHORT _index)))
                         (when (and (= (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1))) _MAX_VALUE) (> _ratio _MIN_VALUE))
                         (begin
-                        (jreturn (JR.i16 _index))))))))
+                        (jreturn (JR.castIntegral 'SHORT _index))))))))
                     (set! _index (JR.i32 (- _index 1))) (jloop))))))
             (if (and (< _dx 0) (<= _dy 0))
             (begin
@@ -82,7 +83,7 @@
                     (let/ec jcontinue
                 (when (and (< _ratio (vector-ref (JR.get-field f_noDecimalTan this) _index)) (>= _ratio (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1)))))
                     (begin
-                    (jreturn (JR.i16 _index)))))
+                    (jreturn (JR.castIntegral 'SHORT _index)))))
                     (set! _index (JR.i32 (- _index 1))) (jloop))))))
             (if (and (< _dx 0) (> _dy 0))
             (begin
@@ -94,10 +95,10 @@
                     (begin
                     (if (>= _ratio (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1))))
                         (begin
-                        (jreturn (JR.i16 _index)))
+                        (jreturn (JR.castIntegral 'SHORT _index)))
                         (when (and (= (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1))) _MAX_VALUE) (>= _ratio _MIN_VALUE))
                         (begin
-                        (jreturn (JR.i16 _index))))))))
+                        (jreturn (JR.castIntegral 'SHORT _index))))))))
                     (set! _index (JR.i32 (- _index 1))) (jloop))))))
             (when (and (>= _dx 0) (>= _dy 0))
             (begin
@@ -107,7 +108,7 @@
                     (let/ec jcontinue
                 (when (and (< _ratio (vector-ref (JR.get-field f_noDecimalTan this) _index)) (>= _ratio (vector-ref (JR.get-field f_noDecimalTan this) (JR.i32 (- _index 1)))))
                     (begin
-                    (jreturn (JR.i16 _index)))))
+                    (jreturn (JR.castIntegral 'SHORT _index)))))
                     (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
         (set! _stringBuffer (StringMaker.jnew_0))
         (JR.send _stringBuffer jm_append_1 "Invalid Ratio: ")
@@ -126,10 +127,10 @@
         (set! _TARGET_ANGLE " Targeting angle: ")
         (set! _stringMaker (StringMaker.jnew_0))
         (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 "screenX: ") jm_appendint_1 _screenX) jm_append_1 " screenY: ") jm_appendint_1 _screenY) jm_append_1 " targetX: ") jm_appendint_1 _targetX) jm_append_1 " targetY: ") jm_appendint_1 _targetY) jm_toString_0) this _METHOD_NAME)
-        (set! _targetX2 (JR.i32 (- _targetX)))
-        (set! _targetY2 (JR.i32 (- _targetY)))
-        (set! _screenX2 (JR.i32 (- _screenX)))
-        (set! _screenY2 (JR.i32 (- _screenY)))
+        (set! _targetX2 (JR.castIntegral 'INT (JR.i32 (- _targetX))))
+        (set! _targetY2 (JR.castIntegral 'INT (JR.i32 (- _targetY))))
+        (set! _screenX2 (JR.castIntegral 'INT (JR.i32 (- _screenX))))
+        (set! _screenY2 (JR.castIntegral 'INT (JR.i32 (- _screenY))))
         (set! _dx (JR.newTypedArray #\I 0 4))
         (vector-set! _dx 0 (JR.i32 (- _screenX _targetX)))
         (vector-set! _dx 1 (JR.i32 (- _screenX _targetX2)))
@@ -152,14 +153,15 @@
                 (let/ec jbreak (let jloop () (when (< _index2 (JR.length _dy))
                     (let/ec jcontinue
                 (set! _angleOfTarget (JR.send this jm_antiTan_2 (vector-ref _dx _index) (vector-ref _dy _index2)))
-                (set! _angle (JR.send _angleFactory jm_getAt_1 _angleOfTarget))
-                (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+                (set! _angle (JR.send _angleFactory jm_getAt_1 (JR.castIntegral 'INT _angleOfTarget)))
+                (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_INDEX_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 _index) jm_append_1 " index2: ") jm_appendint_1 _index2) jm_append_1 (JR.get-field f_DX_LABEL (PositionStrings.jm_getInstance_0))) jm_appendint_1 (vector-ref _dx _index)) jm_append_1 (JR.get-field f_DY_LABEL (PositionStrings.jm_getInstance_0))) jm_appendint_1 (vector-ref _dy _index2)) jm_append_1 _TARGET_ANGLE) jm_appendshort_1 _angleOfTarget) jm_append_1 (JR.get-field f_EQUALS (CommonSeps.jm_getInstance_0))) jm_appendshort_1 (JR.send _angle jm_getValue_0)) jm_toString_0) this _METHOD_NAME))
                     (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (set! _angleOfTarget (JR.send this jm_antiTan_2 (vector-ref _dx 0) (vector-ref _dy 0)))
         (jreturn _angleOfTarget))))))
 (define (NoDecimalTrigTable.jclassValue) NoDecimalTrigTable%)
+(JR.registerType "NoDecimalTrigTable" NoDecimalTrigTable%)
 
 (define NoDecimalTrigTable.jcell_instance 'jnone)
 (define (NoDecimalTrigTable.jstatic_instance)
@@ -168,15 +170,15 @@
 (define (NoDecimalTrigTable.jsetstatic_instance value) (set! NoDecimalTrigTable.jcell_instance value))
 
 (define (NoDecimalTrigTable.jinit_0 this)
-    (JR.set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
     
     
     
-    (JR.set-field! f_SCALE this 10000)
+    (set-field! f_SCALE this 10000)
     (let ([_TOTAL_ANGLE JR.null][_MAX_VALUE JR.null])
       (let/ec jreturn
-        (set! _TOTAL_ANGLE (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (set! _MAX_VALUE (Integer.jstatic_MAX_VALUE))
+        (set! _TOTAL_ANGLE (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+        (set! _MAX_VALUE (JR.castIntegral 'LONG (Integer.jstatic_MAX_VALUE)))
         (JR.set-field! f_noDecimalSin this (JR.newTypedArray #\J 0 _TOTAL_ANGLE))
         (JR.set-field! f_noDecimalCos this (JR.newTypedArray #\J 0 _TOTAL_ANGLE))
         (JR.set-field! f_noDecimalTan this (JR.newTypedArray #\J 0 (JR.i32 (+ _TOTAL_ANGLE 1))))

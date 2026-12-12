@@ -21,6 +21,7 @@
 (define ThirdPartyStore%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thirdparty.store.ThirdPartyStore")
     (field [f_authorized #f])
     (field [f_name JR.null])
     (define/public (jm_authorize_1 _clientInformationInterface)
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (ThirdPartyStore.jclassValue) ThirdPartyStore%)
+(JR.registerType "ThirdPartyStore" ThirdPartyStore%)
 
 (define (ThirdPartyStore.jinit_1 this _name)
     

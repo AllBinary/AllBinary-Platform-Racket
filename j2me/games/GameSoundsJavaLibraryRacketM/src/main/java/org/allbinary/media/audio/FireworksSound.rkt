@@ -23,8 +23,10 @@
 ;Use 8hz16bitmono for most J2ME
 (define FireworksSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.FireworksSound")))
 (define (FireworksSound.jclassValue) FireworksSound%)
+(JR.registerType "FireworksSound" FireworksSound%)
 
 (JR.registerClass! FireworksSound% CompositeSound% #f)
 

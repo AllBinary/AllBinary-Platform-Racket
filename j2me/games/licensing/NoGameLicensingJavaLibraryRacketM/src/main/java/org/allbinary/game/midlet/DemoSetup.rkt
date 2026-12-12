@@ -21,10 +21,12 @@
 (define DemoSetup%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoSetup")
     (define/public (jm_init_1 _gameMidlet)
     (let ()
       (let/ec jreturn (void))))))
 (define (DemoSetup.jclassValue) DemoSetup%)
+(JR.registerType "DemoSetup" DemoSetup%)
 
 (define (DemoSetup.jinit_0 this)
   (void))

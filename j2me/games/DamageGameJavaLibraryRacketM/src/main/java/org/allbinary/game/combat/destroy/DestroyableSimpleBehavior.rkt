@@ -24,6 +24,7 @@
 (define DestroyableSimpleBehavior%
   (class DestroyableBaseBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.DestroyableSimpleBehavior")
     (field [f_ownerLayer JR.null])
     (field [f_destroyed #f])
     (define/override (jm_isDestroyed_0)
@@ -38,13 +39,14 @@
             (begin
             (JR.send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 (JR.get-field f_ownerLayer this)))))))))
 (define (DestroyableSimpleBehavior.jclassValue) DestroyableSimpleBehavior%)
+(JR.registerType "DestroyableSimpleBehavior" DestroyableSimpleBehavior%)
 
 (JR.registerClass! DestroyableSimpleBehavior% DestroyableBaseBehavior% #f)
 
 (define (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
   (DestroyableBaseBehavior.jinit_0 this)
     
-    (JR.set-field! f_destroyed this #f)
+    (set-field! f_destroyed this #f)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_ownerLayer this _ownerLayer))))

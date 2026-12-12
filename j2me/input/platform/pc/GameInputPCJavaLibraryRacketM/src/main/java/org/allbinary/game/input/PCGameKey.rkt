@@ -25,11 +25,13 @@
 (define PCGameKey%
   (class Input%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PCGameKey")
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.concat "PCGameKey: " (super jm_toString_0))))))))
 (define (PCGameKey.jclassValue) PCGameKey%)
+(JR.registerType "PCGameKey" PCGameKey%)
 
 (JR.registerClass! PCGameKey% Input% #f)
 

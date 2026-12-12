@@ -22,8 +22,10 @@
 
 (define AnimationEventHandler%
   (class BasicEventHandler%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationEventHandler")))
 (define (AnimationEventHandler.jclassValue) AnimationEventHandler%)
+(JR.registerType "AnimationEventHandler" AnimationEventHandler%)
 
 (JR.registerClass! AnimationEventHandler% BasicEventHandler% #f)
 

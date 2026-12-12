@@ -21,11 +21,13 @@
 (define ModelViewProjection%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ModelViewProjection")
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
         (jreturn JR.null))))))
 (define (ModelViewProjection.jclassValue) ModelViewProjection%)
+(JR.registerType "ModelViewProjection" ModelViewProjection%)
 
 (define ModelViewProjection.jcell_instance 'jnone)
 (define (ModelViewProjection.jstatic_instance)

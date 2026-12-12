@@ -21,9 +21,11 @@
 (define MovementCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.MovementCompositeInterface")
     (define/public (jm_getMovement_0)
       (raise (JR.newException "AbstractMethodError" "getMovement")))))
 (define (MovementCompositeInterface.jclassValue) MovementCompositeInterface%)
+(JR.registerType "MovementCompositeInterface" MovementCompositeInterface%)
 
 (define (MovementCompositeInterface.jinit_0 this)
   (void))

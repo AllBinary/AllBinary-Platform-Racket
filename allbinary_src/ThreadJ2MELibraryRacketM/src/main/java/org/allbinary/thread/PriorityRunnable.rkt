@@ -22,6 +22,7 @@
 (define PriorityRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.PriorityRunnable")
     (define/public (jm_getPriority_0)
       (raise (JR.newException "AbstractMethodError" "getPriority")))
     (define/public (jm_isDone_0)
@@ -29,6 +30,7 @@
     (define/public (jm_reset_0)
       (raise (JR.newException "AbstractMethodError" "reset")))))
 (define (PriorityRunnable.jclassValue) PriorityRunnable%)
+(JR.registerType "PriorityRunnable" PriorityRunnable%)
 
 (define (PriorityRunnable.jinit_0 this)
   (void))

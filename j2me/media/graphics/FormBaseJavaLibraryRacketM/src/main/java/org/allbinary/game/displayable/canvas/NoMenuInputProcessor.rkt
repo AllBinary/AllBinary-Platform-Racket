@@ -25,6 +25,7 @@
 (define NoMenuInputProcessor%
   (class BasicMenuInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.NoMenuInputProcessor")
     (define/override (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -35,6 +36,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NoMenuInputProcessor.jclassValue) NoMenuInputProcessor%)
+(JR.registerType "NoMenuInputProcessor" NoMenuInputProcessor%)
 
 (JR.registerClass! NoMenuInputProcessor% BasicMenuInputProcessor% #f)
 

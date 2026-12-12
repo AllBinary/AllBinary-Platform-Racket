@@ -29,6 +29,7 @@
 (define InputMapping%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.InputMapping")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_hashtable JR.null])
@@ -65,14 +66,14 @@
             (begin
             (JR.send _list jm_remove_1 _mappedToInput)
             (JR.send (JR.get-field f_mappedList this) jm_remove_1 _mappedToInput)
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 "Removed: ")
             (JR.send _stringBuffer jm_append_1 (JR.send _stringUtil jm_toString_1 _input))
             (JR.send _stringBuffer jm_append_1 " == ")
             (JR.send _stringBuffer jm_append_1 (JR.send _stringUtil jm_toString_1 _mappedToInput))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this "InputMapping::remove"))
             (begin
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 "Not Deleted: ")
             (JR.send _stringBuffer jm_append_1 (JR.send _stringUtil jm_toString_1 _input))
             (JR.send _stringBuffer jm_append_1 " == ")
@@ -109,12 +110,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_hashtable this)))))))
 (define (InputMapping.jclassValue) InputMapping%)
+(JR.registerType "InputMapping" InputMapping%)
 
 (define (InputMapping.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
-    (JR.set-field! f_mappedList this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_mappedList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (InputMapping.jnew_0)

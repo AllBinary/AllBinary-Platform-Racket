@@ -17,6 +17,7 @@
 (define AllBinaryMidletViewInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.AllBinaryMidletViewInterface")
     (define/public (jm_onResume_0)
       (raise (JR.newException "AbstractMethodError" "onResume")))
     (define/public (jm_onPause_0)
@@ -24,6 +25,7 @@
     (define/public (jm_onDestroy_0)
       (raise (JR.newException "AbstractMethodError" "onDestroy")))))
 (define (AllBinaryMidletViewInterface.jclassValue) AllBinaryMidletViewInterface%)
+(JR.registerType "AllBinaryMidletViewInterface" AllBinaryMidletViewInterface%)
 
 (define (AllBinaryMidletViewInterface.jinit_0 this)
   (void))

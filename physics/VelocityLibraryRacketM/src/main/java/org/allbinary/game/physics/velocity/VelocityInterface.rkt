@@ -23,6 +23,7 @@
 (define VelocityInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.VelocityInterface")
     (define/public (jm_getMaxForwardVelocity_0)
       (raise (JR.newException "AbstractMethodError" "getMaxForwardVelocity")))
     (define/public (jm_getMaxReverseVelocity_0)
@@ -40,6 +41,7 @@
     (define/public (jm_setMaxReverseVelocity_1 _maxReverseVelocity)
       (raise (JR.newException "AbstractMethodError" "setMaxReverseVelocity")))))
 (define (VelocityInterface.jclassValue) VelocityInterface%)
+(JR.registerType "VelocityInterface" VelocityInterface%)
 
 (define (VelocityInterface.jinit_0 this)
   (void))

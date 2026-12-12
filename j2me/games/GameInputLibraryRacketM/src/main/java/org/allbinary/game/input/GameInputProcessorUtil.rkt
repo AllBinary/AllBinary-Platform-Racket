@@ -22,8 +22,10 @@
 
 (define GameInputProcessorUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputProcessorUtil")))
 (define (GameInputProcessorUtil.jclassValue) GameInputProcessorUtil%)
+(JR.registerType "GameInputProcessorUtil" GameInputProcessorUtil%)
 
 (define (GameInputProcessorUtil.jinit_0 this)
   (void))

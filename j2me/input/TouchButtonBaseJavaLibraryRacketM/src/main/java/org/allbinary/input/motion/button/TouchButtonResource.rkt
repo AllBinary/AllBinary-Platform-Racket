@@ -13,9 +13,11 @@
 (define TouchButtonResource%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonResource")
     (field [f_RESOURCE JR.null])
     (field [f_HINT JR.null])))
 (define (TouchButtonResource.jclassValue) TouchButtonResource%)
+(JR.registerType "TouchButtonResource" TouchButtonResource%)
 
 (define (TouchButtonResource.jinit_2 this _resource _hint)
     

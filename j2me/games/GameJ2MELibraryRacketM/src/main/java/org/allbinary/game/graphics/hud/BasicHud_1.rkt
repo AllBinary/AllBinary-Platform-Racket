@@ -226,20 +226,20 @@
 (JR.registerType "BasicHud_1" BasicHud_1%)
 
 (define (BasicHud_1.jinit_4 this _location _direction _bufferZone _basicColor)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
     
     
     
-    (JR.set-field! f_hudGraphicsPosition this (HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION))
+    (set-field! f_hudGraphicsPosition this (HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION))
     
     
-    (JR.set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     
     

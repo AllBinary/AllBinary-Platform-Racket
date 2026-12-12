@@ -22,8 +22,10 @@
 
 (define SimpleShaderInitializer%
   (class ShaderInitializer%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.SimpleShaderInitializer")))
 (define (SimpleShaderInitializer.jclassValue) SimpleShaderInitializer%)
+(JR.registerType "SimpleShaderInitializer" SimpleShaderInitializer%)
 
 (JR.registerClass! SimpleShaderInitializer% ShaderInitializer% #f)
 

@@ -22,6 +22,7 @@
 (define LicenseInitInfoUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.init.LicenseInitInfoUtil")
     (field [f_INITFILENAME JR.null])
     (field [f_ABOUT JR.null])
     (field [f_PRIVACY_POLICY JR.null])
@@ -44,6 +45,7 @@
         (JR.send _licenseInitInfo jm_addServer_1 (JR.get-field f_OFFICIAL_ALLBINARY_SERVICES_SERVER this))
         (jreturn _licenseInitInfo))))))
 (define (LicenseInitInfoUtil.jclassValue) LicenseInitInfoUtil%)
+(JR.registerType "LicenseInitInfoUtil" LicenseInitInfoUtil%)
 
 (define LicenseInitInfoUtil.jcell_instance 'jnone)
 (define (LicenseInitInfoUtil.jstatic_instance)
@@ -52,10 +54,10 @@
 (define (LicenseInitInfoUtil.jsetstatic_instance value) (set! LicenseInitInfoUtil.jcell_instance value))
 
 (define (LicenseInitInfoUtil.jinit_0 this)
-    (JR.set-field! f_INITFILENAME this "licenseinitdata.dat")
-    (JR.set-field! f_ABOUT this "about")
-    (JR.set-field! f_PRIVACY_POLICY this "privacy_policy")
-    (JR.set-field! f_OFFICIAL_ALLBINARY_SERVICES_SERVER this "https://services.allbinary.com/LicServ/serverssl.php")
+    (set-field! f_INITFILENAME this "licenseinitdata.dat")
+    (set-field! f_ABOUT this "about")
+    (set-field! f_PRIVACY_POLICY this "privacy_policy")
+    (set-field! f_OFFICIAL_ALLBINARY_SERVICES_SERVER this "https://services.allbinary.com/LicServ/serverssl.php")
     (let ()
       (let/ec jreturn (void))))
 (define (LicenseInitInfoUtil.jnew_0)

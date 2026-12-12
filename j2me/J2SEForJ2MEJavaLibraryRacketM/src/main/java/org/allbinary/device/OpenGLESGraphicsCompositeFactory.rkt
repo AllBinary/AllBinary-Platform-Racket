@@ -22,6 +22,7 @@
 (define OpenGLESGraphicsCompositeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.OpenGLESGraphicsCompositeFactory")
     (field [f_openGLESGraphicsFactory JR.null])
     (define/public (jm_set_1 _openGLESGraphicsFactory)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_openGLESGraphicsFactory this)))))))
 (define (OpenGLESGraphicsCompositeFactory.jclassValue) OpenGLESGraphicsCompositeFactory%)
+(JR.registerType "OpenGLESGraphicsCompositeFactory" OpenGLESGraphicsCompositeFactory%)
 
 (define OpenGLESGraphicsCompositeFactory.jcell_instance 'jnone)
 (define (OpenGLESGraphicsCompositeFactory.jstatic_instance)
@@ -40,7 +42,7 @@
 (define (OpenGLESGraphicsCompositeFactory.jsetstatic_instance value) (set! OpenGLESGraphicsCompositeFactory.jcell_instance value))
 
 (define (OpenGLESGraphicsCompositeFactory.jinit_0 this)
-    (JR.set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
+    (set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
   (void))
 (define (OpenGLESGraphicsCompositeFactory.jnew_0)
   (define this (new OpenGLESGraphicsCompositeFactory% [jclass "OpenGLESGraphicsCompositeFactory"]))

@@ -26,6 +26,7 @@
 (define TimeDelayHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeDelayHelper")
     (field [f_startTime 0])
     (field [f_elapsedTimeAtPause 0])
     (field [f_delay 0])
@@ -145,10 +146,11 @@
             (begin
             (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))))
 (define (TimeDelayHelper.jclassValue) TimeDelayHelper%)
+(JR.registerType "TimeDelayHelper" TimeDelayHelper%)
 
 (define (TimeDelayHelper.jinit_1 this _delay)
-    (JR.set-field! f_startTime this (JR.i32 (- 1)))
-    (JR.set-field! f_elapsedTimeAtPause this (Long.jstatic_MIN_VALUE))
+    (set-field! f_startTime this (JR.i32 (- 1)))
+    (set-field! f_elapsedTimeAtPause this (Long.jstatic_MIN_VALUE))
     
     (let ()
       (let/ec jreturn

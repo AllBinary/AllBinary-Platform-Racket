@@ -21,9 +21,11 @@
 (define UpdateMyFontInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.font.UpdateMyFontInterface")
     (define/public (jm_updateMeasurement_1 _graphics)
       (raise (JR.newException "AbstractMethodError" "updateMeasurement")))))
 (define (UpdateMyFontInterface.jclassValue) UpdateMyFontInterface%)
+(JR.registerType "UpdateMyFontInterface" UpdateMyFontInterface%)
 
 (define (UpdateMyFontInterface.jinit_0 this)
   (void))

@@ -21,9 +21,11 @@
 (define IntermissionEnableListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.IntermissionEnableListenerInterface")
     (define/public (jm_notifyIntermission_1 _enable)
       (raise (JR.newException "AbstractMethodError" "notifyIntermission")))))
 (define (IntermissionEnableListenerInterface.jclassValue) IntermissionEnableListenerInterface%)
+(JR.registerType "IntermissionEnableListenerInterface" IntermissionEnableListenerInterface%)
 
 (define (IntermissionEnableListenerInterface.jinit_0 this)
   (void))

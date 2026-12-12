@@ -21,8 +21,10 @@
 
 (define NullRecordStore%
   (class RecordStore%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.NullRecordStore")))
 (define (NullRecordStore.jclassValue) NullRecordStore%)
+(JR.registerType "NullRecordStore" NullRecordStore%)
 
 (JR.registerClass! NullRecordStore% RecordStore% #f)
 

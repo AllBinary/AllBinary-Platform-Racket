@@ -36,6 +36,7 @@
 (define AbCrypt%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt")
     (field [f_tsUtil JR.null])
     (field [f_secretComposite JR.null])
     (field [f_algorithm JR.null])
@@ -43,10 +44,10 @@
     (let ([_commonStrings JR.null][_key JR.null][_keySpec JR.null][_keyFactory JR.null][_secretKey JR.null][_cipher JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (PreLogUtil.jm_putOE_4 "init Failed" this (JR.get-field f_INIT _commonStrings) _e))])
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 "init Failed" this (JR.get-field f_INIT _commonStrings) _e)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)))])
                 (Security.jm_addProvider_1 (BouncyCastleProvider.jnew_0)))
             (set! _key (JR.send (JR.get-field f_tsUtil this) jm_getByteArray_1 _keyAsString))
             (set! _keySpec (JR.send (KeySpecFactory.jm_getInstance_0) jm_getInstance_2 (JR.get-field f_algorithm this) _key))
@@ -57,22 +58,23 @@
     (define/public (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 "Encrypt Failed" this "encrypt" _e)
-            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))])
+            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])
             (jreturn (JR.send (JR.get-field f_secretComposite this) jm_encrypt_1 _array))))))
     (define/public (jm_decrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putOE_4 "decrypt Failed" this "decrypt" _e)
-            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))])
+            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])
             (jreturn (JR.send (JR.get-field f_secretComposite this) jm_decrypt_1 _array))))))))
 (define (AbCrypt.jclassValue) AbCrypt%)
+(JR.registerType "AbCrypt" AbCrypt%)
 
 (define (AbCrypt.jinit_1 this _algorithm)
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
-    (JR.set-field! f_secretComposite this (BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_secretComposite this (BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE))
     
     (let ()
       (let/ec jreturn

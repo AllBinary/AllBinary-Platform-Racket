@@ -23,11 +23,13 @@
 (define RotationAnimationInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.RotationAnimationInterfaceCompositeInterface")
     (define/public (jm_getRotationAnimationInterface_0)
       (raise (JR.newException "AbstractMethodError" "getRotationAnimationInterface")))
     (define/public (jm_setFrame_1 _index)
       (raise (JR.newException "AbstractMethodError" "setFrame")))))
 (define (RotationAnimationInterfaceCompositeInterface.jclassValue) RotationAnimationInterfaceCompositeInterface%)
+(JR.registerType "RotationAnimationInterfaceCompositeInterface" RotationAnimationInterfaceCompositeInterface%)
 
 (define (RotationAnimationInterfaceCompositeInterface.jinit_0 this)
   (void))

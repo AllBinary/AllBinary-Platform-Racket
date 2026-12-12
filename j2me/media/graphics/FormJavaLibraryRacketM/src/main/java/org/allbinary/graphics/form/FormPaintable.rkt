@@ -23,6 +23,7 @@
 (define FormPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.FormPaintable")
     (field [f_form JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_form this)))))))
 (define (FormPaintable.jclassValue) FormPaintable%)
+(JR.registerType "FormPaintable" FormPaintable%)
 
 (JR.registerClass! FormPaintable% Paintable% #f)
 

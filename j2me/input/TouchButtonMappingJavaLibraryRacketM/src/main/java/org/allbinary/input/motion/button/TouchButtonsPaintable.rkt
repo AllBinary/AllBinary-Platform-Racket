@@ -57,8 +57,8 @@
   (Paintable.jinit_0 this)
     
     
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_touchButtonFactory this (TouchButtonFactory.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_touchButtonFactory this (TouchButtonFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_foregroundBasicColor this _basicColor)

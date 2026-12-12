@@ -21,11 +21,13 @@
 (define LockedUtilInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LockedUtilInterface")
     (define/public (jm_isLocked_0)
       (raise (JR.newException "AbstractMethodError" "isLocked")))
     (define/public (jm_isLockedFeature_1 _lockableFeatrue)
       (raise (JR.newException "AbstractMethodError" "isLockedFeature")))))
 (define (LockedUtilInterface.jclassValue) LockedUtilInterface%)
+(JR.registerType "LockedUtilInterface" LockedUtilInterface%)
 
 (define (LockedUtilInterface.jinit_0 this)
   (void))

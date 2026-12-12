@@ -21,12 +21,14 @@
 (define GameState%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.state.GameState")
     (field [f_name JR.null])
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (GameState.jclassValue) GameState%)
+(JR.registerType "GameState" GameState%)
 
 (define (GameState.jinit_2 this _name _state)
     

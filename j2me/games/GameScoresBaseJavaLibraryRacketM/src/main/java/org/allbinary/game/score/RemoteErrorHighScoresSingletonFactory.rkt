@@ -22,8 +22,10 @@
 
 (define RemoteErrorHighScoresSingletonFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory")))
 (define (RemoteErrorHighScoresSingletonFactory.jclassValue) RemoteErrorHighScoresSingletonFactory%)
+(JR.registerType "RemoteErrorHighScoresSingletonFactory" RemoteErrorHighScoresSingletonFactory%)
 
 (define RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON 'jnone)
 (define (RemoteErrorHighScoresSingletonFactory.jstatic_SINGLETON)

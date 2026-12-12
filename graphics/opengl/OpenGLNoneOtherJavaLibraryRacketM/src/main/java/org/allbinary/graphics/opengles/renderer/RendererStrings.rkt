@@ -21,12 +21,14 @@
 (define RendererStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.renderer.RendererStrings")
     (field [f_ON_SURFACE_CREATED JR.null])
     (field [f_ON_SURFACE_CHANGED JR.null])
     (field [f_ON_DRAW_FRAME JR.null])
     (field [f_ON_DRAW_FRAME_THREED JR.null])
     (field [f_ON_DRAW_FRAME_2D JR.null])))
 (define (RendererStrings.jclassValue) RendererStrings%)
+(JR.registerType "RendererStrings" RendererStrings%)
 
 (define RendererStrings.jcell_instance 'jnone)
 (define (RendererStrings.jstatic_instance)
@@ -35,11 +37,11 @@
 (define (RendererStrings.jsetstatic_instance value) (set! RendererStrings.jcell_instance value))
 
 (define (RendererStrings.jinit_0 this)
-    (JR.set-field! f_ON_SURFACE_CREATED this "onSurfaceCreated")
-    (JR.set-field! f_ON_SURFACE_CHANGED this "onSurfaceChanged")
-    (JR.set-field! f_ON_DRAW_FRAME this "onDrawFrame")
-    (JR.set-field! f_ON_DRAW_FRAME_THREED this "onDrawFrameThreed")
-    (JR.set-field! f_ON_DRAW_FRAME_2D this "onDrawFrame2d")
+    (set-field! f_ON_SURFACE_CREATED this "onSurfaceCreated")
+    (set-field! f_ON_SURFACE_CHANGED this "onSurfaceChanged")
+    (set-field! f_ON_DRAW_FRAME this "onDrawFrame")
+    (set-field! f_ON_DRAW_FRAME_THREED this "onDrawFrameThreed")
+    (set-field! f_ON_DRAW_FRAME_2D this "onDrawFrame2d")
   (void))
 (define (RendererStrings.jnew_0)
   (define this (new RendererStrings% [jclass "RendererStrings"]))

@@ -21,9 +21,11 @@
 (define ViewPositionFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.ViewPositionFactoryInterface")
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (ViewPositionFactoryInterface.jclassValue) ViewPositionFactoryInterface%)
+(JR.registerType "ViewPositionFactoryInterface" ViewPositionFactoryInterface%)
 
 (define (ViewPositionFactoryInterface.jinit_0 this)
   (void))

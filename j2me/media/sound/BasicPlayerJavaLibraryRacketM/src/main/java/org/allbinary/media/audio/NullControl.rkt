@@ -21,8 +21,10 @@
 
 (define NullControl%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NullControl")))
 (define (NullControl.jclassValue) NullControl%)
+(JR.registerType "NullControl" NullControl%)
 
 (define (NullControl.jinit_0 this)
   (void))

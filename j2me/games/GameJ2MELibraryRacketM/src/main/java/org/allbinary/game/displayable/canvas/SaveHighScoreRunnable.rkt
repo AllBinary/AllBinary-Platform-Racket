@@ -25,6 +25,7 @@
 (define SaveHighScoreRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.SaveHighScoreRunnable")
     (field [f_progressCanvas JR.null])
     (field [f_isLast #f])
     (field [f_textBox JR.null])
@@ -32,19 +33,20 @@
     (let ([_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "run" _e)
-            (JR.send (JR.get-field f_progressCanvas this) jm_end_0))])
+            (JR.send (JR.get-field f_progressCanvas this) jm_end_0)))])
             (if (JR.get-field f_isLast this)
                 (begin
                 (JR.send (JR.get-field f_textBox this) jm_submit_0))
                 (begin
                 (JR.send (JR.get-field f_textBox this) jm_saveHighScore_0)))))))))
 (define (SaveHighScoreRunnable.jclassValue) SaveHighScoreRunnable%)
+(JR.registerType "SaveHighScoreRunnable" SaveHighScoreRunnable%)
 
 (define (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)
-    (JR.set-field! f_progressCanvas this (ProgressCanvasFactory.jm_getInstance_0))
+    (set-field! f_progressCanvas this (ProgressCanvasFactory.jm_getInstance_0))
     
     
     (let ()

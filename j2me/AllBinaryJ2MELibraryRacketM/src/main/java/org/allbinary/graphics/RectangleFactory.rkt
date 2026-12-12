@@ -22,8 +22,10 @@
 
 (define RectangleFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.RectangleFactory")))
 (define (RectangleFactory.jclassValue) RectangleFactory%)
+(JR.registerType "RectangleFactory" RectangleFactory%)
 
 (define RectangleFactory.jcell_SINGLETON 'jnone)
 (define (RectangleFactory.jstatic_SINGLETON)

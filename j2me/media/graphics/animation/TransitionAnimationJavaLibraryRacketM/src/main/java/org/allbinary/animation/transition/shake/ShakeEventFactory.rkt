@@ -22,6 +22,7 @@
 (define ShakeEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.shake.ShakeEventFactory")
     (field [f_MICRO JR.null])
     (field [f_SMALL JR.null])
     (field [f_MEDIUM JR.null])
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ShakeEventFactory.jclassValue) ShakeEventFactory%)
+(JR.registerType "ShakeEventFactory" ShakeEventFactory%)
 
 (define ShakeEventFactory.jcell_instance 'jnone)
 (define (ShakeEventFactory.jstatic_instance)
@@ -38,10 +40,10 @@
 (define (ShakeEventFactory.jsetstatic_instance value) (set! ShakeEventFactory.jcell_instance value))
 
 (define (ShakeEventFactory.jinit_0 this)
-    (JR.set-field! f_MICRO this (ShakeEvent.jnew_0))
-    (JR.set-field! f_SMALL this (ShakeEvent.jnew_0))
-    (JR.set-field! f_MEDIUM this (ShakeEvent.jnew_0))
-    (JR.set-field! f_LARGE this (ShakeEvent.jnew_0))
+    (set-field! f_MICRO this (ShakeEvent.jnew_0))
+    (set-field! f_SMALL this (ShakeEvent.jnew_0))
+    (set-field! f_MEDIUM this (ShakeEvent.jnew_0))
+    (set-field! f_LARGE this (ShakeEvent.jnew_0))
   (void))
 (define (ShakeEventFactory.jnew_0)
   (define this (new ShakeEventFactory% [jclass "ShakeEventFactory"]))

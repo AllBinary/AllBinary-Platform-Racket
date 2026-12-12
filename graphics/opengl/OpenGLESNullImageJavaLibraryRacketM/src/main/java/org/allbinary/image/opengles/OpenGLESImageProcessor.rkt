@@ -21,6 +21,7 @@
 (define OpenGLESImageProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageProcessor")
     (define/public (jm_translate_3 _gl _translateX _translateY)
     (let ()
       (let/ec jreturn (void))))
@@ -34,6 +35,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLESImageProcessor.jclassValue) OpenGLESImageProcessor%)
+(JR.registerType "OpenGLESImageProcessor" OpenGLESImageProcessor%)
 
 (define OpenGLESImageProcessor.jcell_instance 'jnone)
 (define (OpenGLESImageProcessor.jstatic_instance)

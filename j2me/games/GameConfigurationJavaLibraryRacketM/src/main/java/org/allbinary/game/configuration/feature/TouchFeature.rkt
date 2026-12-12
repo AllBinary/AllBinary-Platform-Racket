@@ -22,8 +22,10 @@
 
 (define TouchFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.TouchFeature")))
 (define (TouchFeature.jclassValue) TouchFeature%)
+(JR.registerType "TouchFeature" TouchFeature%)
 
 (JR.registerClass! TouchFeature% Feature% #f)
 

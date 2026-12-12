@@ -22,8 +22,10 @@
 
 (define NullLocationPaintable%
   (class LocationPaintable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.NullLocationPaintable")))
 (define (NullLocationPaintable.jclassValue) NullLocationPaintable%)
+(JR.registerType "NullLocationPaintable" NullLocationPaintable%)
 
 (JR.registerClass! NullLocationPaintable% LocationPaintable% #f)
 

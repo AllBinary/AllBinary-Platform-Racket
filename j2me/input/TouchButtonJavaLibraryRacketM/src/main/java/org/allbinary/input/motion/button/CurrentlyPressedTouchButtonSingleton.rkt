@@ -22,6 +22,7 @@
 (define CurrentlyPressedTouchButtonSingleton%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingleton")
     (field [f_list JR.null])
     (define/public (jm_size_0)
     (let ()
@@ -48,6 +49,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_list this) jm_add_1 _touchButtonInput))))))
 (define (CurrentlyPressedTouchButtonSingleton.jclassValue) CurrentlyPressedTouchButtonSingleton%)
+(JR.registerType "CurrentlyPressedTouchButtonSingleton" CurrentlyPressedTouchButtonSingleton%)
 
 (define CurrentlyPressedTouchButtonSingleton.jcell_instance 'jnone)
 (define (CurrentlyPressedTouchButtonSingleton.jstatic_instance)
@@ -56,7 +58,7 @@
 (define (CurrentlyPressedTouchButtonSingleton.jsetstatic_instance value) (set! CurrentlyPressedTouchButtonSingleton.jcell_instance value))
 
 (define (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (CurrentlyPressedTouchButtonSingleton.jnew_0)

@@ -22,8 +22,10 @@
 
 (define NullPaintable%
   (class Paintable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.NullPaintable")))
 (define (NullPaintable.jclassValue) NullPaintable%)
+(JR.registerType "NullPaintable" NullPaintable%)
 
 (JR.registerClass! NullPaintable% Paintable% #f)
 

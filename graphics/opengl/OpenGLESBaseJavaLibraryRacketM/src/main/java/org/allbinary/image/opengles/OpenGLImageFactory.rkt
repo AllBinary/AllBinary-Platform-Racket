@@ -21,11 +21,13 @@
 (define OpenGLImageFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageFactory")
     (define/public (jm_getInstance_3 _image _bitmapFactory _textureFactory)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLImageFactory.jclassValue) OpenGLImageFactory%)
+(JR.registerType "OpenGLImageFactory" OpenGLImageFactory%)
 
 (define OpenGLImageFactory.jcell_NULL_OPENGL_IMAGE_FACTORY 'jnone)
 (define (OpenGLImageFactory.jstatic_NULL_OPENGL_IMAGE_FACTORY)

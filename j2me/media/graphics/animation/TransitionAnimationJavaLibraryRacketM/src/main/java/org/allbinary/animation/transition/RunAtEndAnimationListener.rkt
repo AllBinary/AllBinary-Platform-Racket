@@ -24,6 +24,7 @@
 (define RunAtEndAnimationListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.RunAtEndAnimationListener")
     (field [f_runnable JR.null])
     (define/public (jm_onPlatformAnimationStart_0)
     (let ()
@@ -35,6 +36,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (RunAtEndAnimationListener.jclassValue) RunAtEndAnimationListener%)
+(JR.registerType "RunAtEndAnimationListener" RunAtEndAnimationListener%)
 
 (define (RunAtEndAnimationListener.jinit_1 this _runnable)
     

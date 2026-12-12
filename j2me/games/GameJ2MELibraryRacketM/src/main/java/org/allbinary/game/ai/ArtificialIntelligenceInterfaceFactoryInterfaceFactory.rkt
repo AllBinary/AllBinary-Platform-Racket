@@ -25,6 +25,7 @@
 (define ArtificialIntelligenceInterfaceFactoryInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterfaceFactory")
     (field [f_list JR.null])
     (define/public (jm_clear_0)
     (let ()
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_list this) jm_add_1 _artificialIntelligenceInterfaceFactoryInterface))))))
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclassValue) ArtificialIntelligenceInterfaceFactoryInterfaceFactory%)
+(JR.registerType "ArtificialIntelligenceInterfaceFactoryInterfaceFactory" ArtificialIntelligenceInterfaceFactoryInterfaceFactory%)
 
 (define ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON 'jnone)
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jstatic_SINGLETON)
@@ -50,7 +52,7 @@
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jsetstatic_SINGLETON value) (set! ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON value))
 
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 this)
-    (JR.set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
   (void))
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jnew_0)
   (define this (new ArtificialIntelligenceInterfaceFactoryInterfaceFactory% [jclass "ArtificialIntelligenceInterfaceFactoryInterfaceFactory"]))

@@ -20,8 +20,10 @@
 
 (define AndroidUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.AndroidUtil")))
 (define (AndroidUtil.jclassValue) AndroidUtil%)
+(JR.registerType "AndroidUtil" AndroidUtil%)
 
 (define (AndroidUtil.jinit_0 this)
     (let ()

@@ -22,8 +22,10 @@
 
 (define DemoCanvasProgressUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.DemoCanvasProgressUtil")))
 (define (DemoCanvasProgressUtil.jclassValue) DemoCanvasProgressUtil%)
+(JR.registerType "DemoCanvasProgressUtil" DemoCanvasProgressUtil%)
 
 (define (DemoCanvasProgressUtil.jinit_0 this)
   (void))

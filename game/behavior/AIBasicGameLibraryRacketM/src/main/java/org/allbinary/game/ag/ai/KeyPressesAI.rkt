@@ -71,7 +71,7 @@
 
 (define (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (JR.set-field! f_on this #t)
+    (set-field! f_on this #t)
     
     (let ([_objectArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn

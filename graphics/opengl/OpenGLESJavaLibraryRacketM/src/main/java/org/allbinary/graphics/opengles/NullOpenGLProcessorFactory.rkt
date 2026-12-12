@@ -9,8 +9,10 @@
 
 (define NullOpenGLProcessorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.NullOpenGLProcessorFactory")))
 (define (NullOpenGLProcessorFactory.jclassValue) NullOpenGLProcessorFactory%)
+(JR.registerType "NullOpenGLProcessorFactory" NullOpenGLProcessorFactory%)
 
 (define NullOpenGLProcessorFactory.jcell_instance 'jnone)
 (define (NullOpenGLProcessorFactory.jstatic_instance)

@@ -25,6 +25,7 @@
 (define BasicTouchButtonCellPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.BasicTouchButtonCellPositionFactory")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_TOP_RIGHT JR.null])
@@ -49,10 +50,11 @@
     (field [f_BOTTOM_LEFT JR.null])
     (field [f_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT JR.null])))
 (define (BasicTouchButtonCellPositionFactory.jclassValue) BasicTouchButtonCellPositionFactory%)
+(JR.registerType "BasicTouchButtonCellPositionFactory" BasicTouchButtonCellPositionFactory%)
 
 (define (BasicTouchButtonCellPositionFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     

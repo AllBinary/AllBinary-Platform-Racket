@@ -23,6 +23,7 @@
 (define BottomLimiter%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.BottomLimiter")
     (field [f_bottom 0])
     (field [f_deltaY 0])
     (field [f_lower 0])
@@ -52,6 +53,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_bottom this)))))))
 (define (BottomLimiter.jclassValue) BottomLimiter%)
+(JR.registerType "BottomLimiter" BottomLimiter%)
 
 (define BottomLimiter.jcell_instance 'jnone)
 (define (BottomLimiter.jstatic_instance)

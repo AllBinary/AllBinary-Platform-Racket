@@ -25,6 +25,7 @@
 (define LeftToRightImageAnimation%
   (class ImageSegmentAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.LeftToRightImageAnimation")
     (field [f_currentWidth 0])
     (define/override (jm_nextFrame_0)
     (let ()
@@ -58,13 +59,14 @@
       (let/ec jreturn
         (JR.send _graphics jm_drawRegion_9 (JR.send this jm_getImage_0) (JR.send this jm_getStartX_0) (JR.send this jm_getStartY_0) (JR.get-field f_currentWidth this) (JR.send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) _x _y (JR.get-field f_anchor this)))))))
 (define (LeftToRightImageAnimation.jclassValue) LeftToRightImageAnimation%)
+(JR.registerType "LeftToRightImageAnimation" LeftToRightImageAnimation%)
 
 (JR.registerClass! LeftToRightImageAnimation% ImageSegmentAnimation% #f)
 
 (define (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

@@ -31,6 +31,7 @@
 (define BasicPersitance%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.BasicPersitance")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_persistanceStrings JR.null])
@@ -58,8 +59,8 @@
     (let ([_recordStore JR.null])
       (let/ec jreturn
         (set! _recordStore (NullRecordStore.jstatic_NULL_RECORD_STORE))
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_DELETING_WITH_ID (JR.get-field f_persistanceStrings this))) jm_appendint_1 _deleteId) jm_toString_0) this (JR.get-field f_delete (JR.get-field f_commonStrings this)))
             (set! _recordStore (RecordStore.jm_openRecordStore_2 (JR.send this jm_getRecordId_1 _abeClientInformation) #t))
             (JR.send _recordStore jm_deleteRecord_1 _deleteId)))
@@ -86,15 +87,16 @@
         (JR.send (JR.get-field f_valueList this) jm_clear_0)
         (JR.send (JR.get-field f_idList this) jm_clear_0))))))
 (define (BasicPersitance.jclassValue) BasicPersitance%)
+(JR.registerType "BasicPersitance" BasicPersitance%)
 
 (define (BasicPersitance.jinit_1 this _recordId)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_persistanceStrings this (PersistanceStrings.jm_getInstance_0))
-    (JR.set-field! f_platformRecordIdUtil this (PlatformRecordIdUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_persistanceStrings this (PersistanceStrings.jm_getInstance_0))
+    (set-field! f_platformRecordIdUtil this (PlatformRecordIdUtil.jm_getInstance_0))
     
-    (JR.set-field! f_valueList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_idList this (BasicArrayListD.jnew_0))
+    (set-field! f_valueList this (BasicArrayListD.jnew_0))
+    (set-field! f_idList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_recordId this _recordId))))

@@ -49,7 +49,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_up_0))))]
+                (send _testInputInterface jm_up_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -59,7 +59,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_down_0))))]
+                (send _testInputInterface jm_down_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -69,7 +69,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_left_0))))]
+                (send _testInputInterface jm_left_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -79,7 +79,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_right_0))))]
+                (send _testInputInterface jm_right_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -89,7 +89,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_strafeLeft_0))))]
+                (send _testInputInterface jm_strafeLeft_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -99,7 +99,7 @@
       [janon_m1 (lambda (janonSelf _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-                (JR.send _testInputInterface jm_strafeRight_0))))]
+                (send _testInputInterface jm_strafeRight_0))))]
       [janon (new (class (GameInputProcessor.jclassValue) (super-new)
         (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent) (janon_m1 this _allbinaryLayerManager _gameKeyEvent))) [jclass "GameInputProcessor"])])
     (JR.clinitChain (GameInputProcessor.jclassValue))
@@ -148,8 +148,8 @@
 
 (define (TestingInputSingleton.jinit_0 this)
   (AllBinaryGameLayer.jinit_3 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (RectangleFactory.jstatic_SINGLETON) (ViewPosition.jm_getInstanceD_0))
-    (JR.set-field! f_inputProcessorArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
-    (JR.set-field! f_testInputPaintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_inputProcessorArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_testInputPaintable this (NullPaintable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

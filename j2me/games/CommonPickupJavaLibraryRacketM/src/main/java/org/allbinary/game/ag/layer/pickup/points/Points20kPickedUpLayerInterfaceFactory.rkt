@@ -58,7 +58,7 @@
 
 (define (Points20kPickedUpLayerInterfaceFactory.jinit_0 this)
   (PickedUpLayerInterfaceFactory.jinit_3 this (JR.get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE_2 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0))
-    (JR.set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (JR.send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 20000))) 1))
+    (set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (JR.send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 20000))) 1))
     (let ()
       (let/ec jreturn
         (void))))

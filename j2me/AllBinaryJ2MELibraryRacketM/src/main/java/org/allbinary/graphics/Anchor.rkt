@@ -21,8 +21,10 @@
 
 (define Anchor%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.Anchor")))
 (define (Anchor.jclassValue) Anchor%)
+(JR.registerType "Anchor" Anchor%)
 
 (define Anchor.jcell_TOP_LEFT 'jnone)
 (define (Anchor.jstatic_TOP_LEFT)

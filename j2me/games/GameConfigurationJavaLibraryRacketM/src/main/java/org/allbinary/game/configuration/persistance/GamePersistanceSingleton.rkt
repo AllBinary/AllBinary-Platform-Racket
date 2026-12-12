@@ -23,8 +23,10 @@
 
 (define GamePersistanceSingleton%
   (class KeyValuePersistance%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.GamePersistanceSingleton")))
 (define (GamePersistanceSingleton.jclassValue) GamePersistanceSingleton%)
+(JR.registerType "GamePersistanceSingleton" GamePersistanceSingleton%)
 
 (JR.registerClass! GamePersistanceSingleton% KeyValuePersistance% #f)
 

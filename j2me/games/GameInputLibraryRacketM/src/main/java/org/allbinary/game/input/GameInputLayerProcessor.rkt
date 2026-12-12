@@ -24,6 +24,7 @@
 (define GameInputLayerProcessor%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputLayerProcessor")
     (define/override (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ([_gameInputInterface JR.null])
       (let/ec jreturn
@@ -38,6 +39,7 @@
             (begin
             (jreturn #f))))))))
 (define (GameInputLayerProcessor.jclassValue) GameInputLayerProcessor%)
+(JR.registerType "GameInputLayerProcessor" GameInputLayerProcessor%)
 
 (JR.registerClass! GameInputLayerProcessor% LayerProcessor% #f)
 

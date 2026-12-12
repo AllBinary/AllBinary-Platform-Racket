@@ -91,7 +91,7 @@
 (define (ResourceUtil.jsetstatic_instance value) (set! ResourceUtil.jcell_instance value))
 
 (define (ResourceUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (ResourceUtil.jnew_0)

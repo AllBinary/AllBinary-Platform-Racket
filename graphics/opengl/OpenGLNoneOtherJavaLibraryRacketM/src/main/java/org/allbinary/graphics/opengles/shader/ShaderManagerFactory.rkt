@@ -22,11 +22,13 @@
 (define ShaderManagerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderManagerFactory")
     (define/public (jm_create_0)
     (let ()
       (let/ec jreturn
         (jreturn (ShaderManager.jm_getInstance_0)))))))
 (define (ShaderManagerFactory.jclassValue) ShaderManagerFactory%)
+(JR.registerType "ShaderManagerFactory" ShaderManagerFactory%)
 
 (define ShaderManagerFactory.jcell_instance 'jnone)
 (define (ShaderManagerFactory.jstatic_instance)

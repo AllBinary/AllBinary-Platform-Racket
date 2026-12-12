@@ -21,8 +21,10 @@
 
 (define ThirdPartyStoreFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thirdparty.store.ThirdPartyStoreFactory")))
 (define (ThirdPartyStoreFactory.jclassValue) ThirdPartyStoreFactory%)
+(JR.registerType "ThirdPartyStoreFactory" ThirdPartyStoreFactory%)
 
 (define ThirdPartyStoreFactory.jcell_instance 'jnone)
 (define (ThirdPartyStoreFactory.jstatic_instance)

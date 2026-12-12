@@ -23,12 +23,14 @@
 (define MultipleScrollSelectionFormVerticalPaintable%
   (class ItemIndexPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.MultipleScrollSelectionFormVerticalPaintable")
     (field [f_multipleScrollSelectionForm JR.null])
     (define/override (jm_paint_5 _graphics _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_multipleScrollSelectionForm this) jm_paintVertical_5 _graphics _index _item _dx _dy)))))))
 (define (MultipleScrollSelectionFormVerticalPaintable.jclassValue) MultipleScrollSelectionFormVerticalPaintable%)
+(JR.registerType "MultipleScrollSelectionFormVerticalPaintable" MultipleScrollSelectionFormVerticalPaintable%)
 
 (JR.registerClass! MultipleScrollSelectionFormVerticalPaintable% ItemIndexPaintable% #f)
 

@@ -22,6 +22,7 @@
 (define OnDemandResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.resources.OnDemandResources")
     (field [f_logUtil JR.null])
     (define/public (jm_waitFor_0)
     (let ()
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (OnDemandResources.jclassValue) OnDemandResources%)
+(JR.registerType "OnDemandResources" OnDemandResources%)
 
 (define OnDemandResources.jcell_NULL_ON_DEMAND_RESOURCES 'jnone)
 (define (OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES)
@@ -42,7 +44,7 @@
 (define (OnDemandResources.jsetstatic_NULL_ON_DEMAND_RESOURCES value) (set! OnDemandResources.jcell_NULL_ON_DEMAND_RESOURCES value))
 
 (define (OnDemandResources.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (OnDemandResources.jnew_0)

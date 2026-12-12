@@ -21,8 +21,10 @@
 
 (define ScreenCaptureFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ScreenCaptureFactory")))
 (define (ScreenCaptureFactory.jclassValue) ScreenCaptureFactory%)
+(JR.registerType "ScreenCaptureFactory" ScreenCaptureFactory%)
 
 (define ScreenCaptureFactory.jcell_instance 'jnone)
 (define (ScreenCaptureFactory.jstatic_instance)

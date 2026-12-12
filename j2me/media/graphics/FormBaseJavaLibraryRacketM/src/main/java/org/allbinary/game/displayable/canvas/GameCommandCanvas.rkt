@@ -241,25 +241,25 @@
 
 (define (GameCommandCanvas.jinit_4 this _cmdListener _name _backgroundBasicColor _foregroundBasicColor)
   (MyCanvas.jinit_2 this _name (JR.get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)))
-    (JR.set-field! f_repaintProcessor this (JR.send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
-    (JR.set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+    (set-field! f_repaintProcessor this (JR.send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
+    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
     
-    (JR.set-field! f_inputToGameKeyMapping this (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
-    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
-    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
-    (JR.set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
-    (JR.set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
+    (set-field! f_inputToGameKeyMapping this (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (set-field! f_downGameKeyEventHandler this (DownGameKeyEventHandler.jm_getInstance_0))
+    (set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
     
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
     
     
-    (JR.set-field! f_menuInputProcessor this (NoMenuInputProcessor.jm_getInstance_0))
-    (JR.set-field! f_menuPaintable this (NullPaintable.jm_getInstance_0))
-    (JR.set-field! f_menuForm this (PaintableForm.jm_getNullPaintableForm_0))
-    (JR.set-field! f_isSingleKeyRepeatableProcessing this (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))))
-    (JR.set-field! f_fontHeight this 0)
+    (set-field! f_menuInputProcessor this (NoMenuInputProcessor.jm_getInstance_0))
+    (set-field! f_menuPaintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_menuForm this (PaintableForm.jm_getNullPaintableForm_0))
+    (set-field! f_isSingleKeyRepeatableProcessing this (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory.jm_getInstance_0))))
+    (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
         (void)

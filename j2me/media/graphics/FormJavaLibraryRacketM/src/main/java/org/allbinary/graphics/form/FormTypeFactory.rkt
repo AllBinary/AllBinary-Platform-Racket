@@ -24,6 +24,7 @@
 (define FormTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.FormTypeFactory")
     (field [f_UNK JR.null])
     (field [f_NULL_FORM_TYPE JR.null])
     (field [f_TEMP_HORIZONTAL_FORM JR.null])
@@ -41,6 +42,7 @@
             (set! _formType (JR.get-field f_HORIZONTAL_FORM this))))
         (jreturn _formType))))))
 (define (FormTypeFactory.jclassValue) FormTypeFactory%)
+(JR.registerType "FormTypeFactory" FormTypeFactory%)
 
 (define FormTypeFactory.jcell_instance 'jnone)
 (define (FormTypeFactory.jstatic_instance)
@@ -49,11 +51,11 @@
 (define (FormTypeFactory.jsetstatic_instance value) (set! FormTypeFactory.jcell_instance value))
 
 (define (FormTypeFactory.jinit_0 this)
-    (JR.set-field! f_UNK this "Unknown FormType")
-    (JR.set-field! f_NULL_FORM_TYPE this (FormType.jnew_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
-    (JR.set-field! f_TEMP_HORIZONTAL_FORM this (FormType.jnew_1 "TempHorizontal"))
-    (JR.set-field! f_HORIZONTAL_FORM this (FormType.jnew_1 "Horizontal"))
-    (JR.set-field! f_VERTICAL_CENTER_FORM this (FormType.jnew_1 "Vertical"))
+    (set-field! f_UNK this "Unknown FormType")
+    (set-field! f_NULL_FORM_TYPE this (FormType.jnew_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
+    (set-field! f_TEMP_HORIZONTAL_FORM this (FormType.jnew_1 "TempHorizontal"))
+    (set-field! f_HORIZONTAL_FORM this (FormType.jnew_1 "Horizontal"))
+    (set-field! f_VERTICAL_CENTER_FORM this (FormType.jnew_1 "Vertical"))
   (void))
 (define (FormTypeFactory.jnew_0)
   (define this (new FormTypeFactory% [jclass "FormTypeFactory"]))

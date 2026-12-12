@@ -76,14 +76,14 @@
 
 (define (SimpleTextPaintable.jinit_2 this _text _basicColor)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
     
     
-    (JR.set-field! f_topScoresWidth this 0)
-    (JR.set-field! f_fontHeight this 0)
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_topScoresWidth this 0)
+    (set-field! f_fontHeight this 0)
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_text this _text)

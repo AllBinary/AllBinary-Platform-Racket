@@ -63,7 +63,7 @@
 (define (LinuxOperatingSystemFactory.jsetstatic_instance value) (set! LinuxOperatingSystemFactory.jcell_instance value))
 
 (define (LinuxOperatingSystemFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (LinuxOperatingSystemFactory.jnew_0)

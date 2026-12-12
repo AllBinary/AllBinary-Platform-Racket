@@ -21,6 +21,7 @@
 (define GameFeatureControlledInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeatureControlledInterface")
     (define/public (jm_init_1 _level)
       (raise (JR.newException "AbstractMethodError" "init")))
     (define/public (jm_isFeature_0)
@@ -28,6 +29,7 @@
     (define/public (jm_isLoadingLevel_1 _level)
       (raise (JR.newException "AbstractMethodError" "isLoadingLevel")))))
 (define (GameFeatureControlledInterface.jclassValue) GameFeatureControlledInterface%)
+(JR.registerType "GameFeatureControlledInterface" GameFeatureControlledInterface%)
 
 (define (GameFeatureControlledInterface.jinit_0 this)
   (void))

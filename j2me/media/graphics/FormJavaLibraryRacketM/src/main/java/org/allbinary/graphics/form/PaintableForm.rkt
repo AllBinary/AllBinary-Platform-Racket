@@ -17,6 +17,7 @@
 (define PaintableForm%
   (class ABCustomForm%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.PaintableForm")
     (field [f_canvasStrings JR.null])
     (field [f_rectangle JR.null])
     (field [f_x 0])
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_rectangle this) jm_getWidth_0)))))))
 (define (PaintableForm.jclassValue) PaintableForm%)
+(JR.registerType "PaintableForm" PaintableForm%)
 
 (JR.registerClass! PaintableForm% ABCustomForm% #f)
 
@@ -48,11 +50,11 @@
 
 (define (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
   (ABCustomForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
-    (JR.set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
-    (JR.set-field! f_rectangle this (RectangleFactory.jstatic_SINGLETON))
+    (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
+    (set-field! f_rectangle this (RectangleFactory.jstatic_SINGLETON))
     
     
-    (JR.set-field! f_formType this (JR.get-field f_NULL_FORM_TYPE (FormTypeFactory.jm_getInstance_0)))
+    (set-field! f_formType this (JR.get-field f_NULL_FORM_TYPE (FormTypeFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)

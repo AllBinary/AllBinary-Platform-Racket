@@ -26,6 +26,7 @@
 (define KeyPressesAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.KeyPressesAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_isSingleKeyProcessing JR.null])
       (let/ec jreturn
@@ -36,6 +37,7 @@
             (begin
             (jreturn (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))))))))
 (define (KeyPressesAIFactory.jclassValue) KeyPressesAIFactory%)
+(JR.registerType "KeyPressesAIFactory" KeyPressesAIFactory%)
 
 (define (KeyPressesAIFactory.jinit_0 this)
   (void))

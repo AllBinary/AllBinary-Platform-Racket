@@ -21,6 +21,7 @@
 (define DisplayableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.DisplayableInterface")
     (define/public (jm_addCommand_1 _cmd)
       (raise (JR.newException "AbstractMethodError" "addCommand")))
     (define/public (jm_getHeight_0)
@@ -32,6 +33,7 @@
     (define/public (jm_setCommandListener_1 _l)
       (raise (JR.newException "AbstractMethodError" "setCommandListener")))))
 (define (DisplayableInterface.jclassValue) DisplayableInterface%)
+(JR.registerType "DisplayableInterface" DisplayableInterface%)
 
 (define (DisplayableInterface.jinit_0 this)
   (void))

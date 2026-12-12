@@ -21,11 +21,13 @@
 (define GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory")
     (define/public (jm_getInstance_1 _level)
       (raise (JR.newException "AbstractMethodError" "getInstance")))
     (define/public (jm_size_0)
       (raise (JR.newException "AbstractMethodError" "size")))))
 (define (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jclassValue) GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory%)
+(JR.registerType "GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory" GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory%)
 
 (define (GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.jinit_0 this)
   (void))

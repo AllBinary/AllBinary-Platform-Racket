@@ -57,8 +57,8 @@
                 (let/ec jcontinue
             (set! _bufferedImage (vector-ref _bufferedImageArray _index))
             (set! _imageData (JR.send _bufferedImage jm_getImageData_0))
-            (set! _newWidth (JR.idiv (JR.i32 (* (JR.get-field f_width _imageData) _percent)) 100))
-            (set! _newHeight (JR.idiv (JR.i32 (* (JR.get-field f_height _imageData) _percent)) 100))
+            (set! _newWidth (JR.castIntegral 'INT (JR.idiv (JR.i32 (* (JR.get-field f_width _imageData) _percent)) 100)))
+            (set! _newHeight (JR.castIntegral 'INT (JR.idiv (JR.i32 (* (JR.get-field f_height _imageData) _percent)) 100)))
             (vector-set! _scaledBufferedImageArray _index (JR.send this jm_createBufferedImage5_4 _bufferedImage _newWidth _newHeight _scale)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _scaledBufferedImageArray))))
@@ -75,8 +75,8 @@
                 (let/ec jcontinue
             (set! _bufferedImage (vector-ref _bufferedImageArray _index))
             (set! _imageData (JR.send _bufferedImage jm_getImageData_0))
-            (set! _newWidth (JR.d2i (* (JR.toDouble (JR.get-field f_width _imageData)) _percent)))
-            (set! _newHeight (JR.d2i (* (JR.toDouble (JR.get-field f_height _imageData)) _percent)))
+            (set! _newWidth (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_width _imageData)) _percent)))
+            (set! _newHeight (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_height _imageData)) _percent)))
             (vector-set! _scaledBufferedImageArray _index (JR.send this jm_createBufferedImage5_4 _bufferedImage _newWidth _newHeight _scale)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _scaledBufferedImageArray))))
@@ -143,12 +143,12 @@
       [janon_m1 (lambda (janonSelf _event)
     (let ([_gc JR.null][_affineTransform JR.null])
       (let/ec jreturn
-                (set! _gc (JR.get-field f_gc _event))
-                (set! _affineTransform (Transform.jnew_1 (JR.send _gc jm_getDevice_0)))
-                (JR.send _affineTransform jm_translate_2 _dx _dy)
-                (JR.send _gc jm_setAntialias_1 (SWT.jstatic_ON))
-                (JR.send _gc jm_setInterpolation_1 (SWT.jstatic_HIGH))
-                (JR.send _gc jm_drawImage_9 _image 0 0 (JR.get-field f_width (JR.send _image jm_getBounds_0)) (JR.get-field f_height (JR.send _image jm_getBounds_0)) 0 0 _width _height))))]
+                (set! _gc (get-field f_gc _event))
+                (set! _affineTransform (Transform.jnew_1 (send _gc jm_getDevice_0)))
+                (send _affineTransform jm_translate_2 _dx _dy)
+                (send _gc jm_setAntialias_1 (SWT.jstatic_ON))
+                (send _gc jm_setInterpolation_1 (SWT.jstatic_HIGH))
+                (send _gc jm_drawImage_9 _image 0 0 (get-field f_width (send _image jm_getBounds_0)) (get-field f_height (send _image jm_getBounds_0)) 0 0 _width _height))))]
       [janon (new (class (PaintListener.jclassValue) (super-new)
         (define/override (jm_paintControl_1 _event) (janon_m1 this _event))) [jclass "PaintListener"])])
     janon))
@@ -177,11 +177,11 @@
 (define (ImageUtil.jsetstatic_instance value) (set! ImageUtil.jcell_instance value))
 
 (define (ImageUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
-    (JR.set-field! f_IIOIMAGE_POOL_NAME this "IIOIMAGE_POOL_NAME")
-    (JR.set-field! f_CREATE_BUFFERED_IMAGE this "createBufferedImage")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_IIOIMAGE_POOL_NAME this "IIOIMAGE_POOL_NAME")
+    (set-field! f_CREATE_BUFFERED_IMAGE this "createBufferedImage")
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])

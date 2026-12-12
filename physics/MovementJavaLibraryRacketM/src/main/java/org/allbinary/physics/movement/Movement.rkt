@@ -23,6 +23,7 @@
 (define Movement%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.Movement")
     (define/public (jm_init_3 _speedBasicDecimal _angle _otherAngle)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (Movement.jclassValue) Movement%)
+(JR.registerType "Movement" Movement%)
 
 (define (Movement.jinit_0 this)
     (let ()

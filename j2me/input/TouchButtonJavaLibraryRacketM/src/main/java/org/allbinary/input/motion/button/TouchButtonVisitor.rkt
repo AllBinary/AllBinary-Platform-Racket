@@ -21,10 +21,12 @@
 (define TouchButtonVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonVisitor")
     (define/public (jm_process_2 _touchButtonInput _string)
     (let ()
       (let/ec jreturn (void))))))
 (define (TouchButtonVisitor.jclassValue) TouchButtonVisitor%)
+(JR.registerType "TouchButtonVisitor" TouchButtonVisitor%)
 
 (define (TouchButtonVisitor.jinit_0 this)
   (void))

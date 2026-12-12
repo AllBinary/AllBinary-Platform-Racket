@@ -21,10 +21,12 @@
 (define ProgressEndListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ProgressEndListener")
     (define/public (jm_onEndEvent_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (ProgressEndListener.jclassValue) ProgressEndListener%)
+(JR.registerType "ProgressEndListener" ProgressEndListener%)
 
 (define ProgressEndListener.jcell_instance 'jnone)
 (define (ProgressEndListener.jstatic_instance)

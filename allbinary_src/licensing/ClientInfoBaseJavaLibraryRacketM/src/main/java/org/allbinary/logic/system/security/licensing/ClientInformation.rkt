@@ -33,6 +33,7 @@
 (define ClientInformation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.ClientInformation")
     (field [f_operatingSystemInterface JR.null])
     (field [f_tsUtil JR.null])
     (field [f_name JR.null])
@@ -152,17 +153,18 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_shortName this)))))))
 (define (ClientInformation.jclassValue) ClientInformation%)
+(JR.registerType "ClientInformation" ClientInformation%)
 
 (define (ClientInformation.jinit_4 this _name _version _specialName _shortName)
-    (JR.set-field! f_operatingSystemInterface this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_operatingSystemInterface this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     
     
     
     
-    (JR.set-field! f_hardSale this #t)
-    (JR.set-field! f_licenseId this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_licenseServers this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_hardSale this #t)
+    (set-field! f_licenseId this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_licenseServers this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_name this _name)

@@ -23,6 +23,7 @@
 (define DropLayerProcessor%
   (class BasicLayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.drop.DropLayerProcessor")
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_list JR.null][_size JR.null][_layerInterface JR.null][_dropLayerInterface JR.null][_index JR.null])
       (let/ec jreturn
@@ -41,6 +42,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (JR.send _list jm_clear_0))))))
 (define (DropLayerProcessor.jclassValue) DropLayerProcessor%)
+(JR.registerType "DropLayerProcessor" DropLayerProcessor%)
 
 (JR.registerClass! DropLayerProcessor% BasicLayerProcessor% #f)
 

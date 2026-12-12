@@ -23,10 +23,12 @@
 (define UniformCameraPositionOpenGLProcessor%
   (class OpenGLObject3dProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.UniformCameraPositionOpenGLProcessor")
     (define/override (jm_process_2 _gl _anyType)
     (let ()
       (let/ec jreturn (void))))))
 (define (UniformCameraPositionOpenGLProcessor.jclassValue) UniformCameraPositionOpenGLProcessor%)
+(JR.registerType "UniformCameraPositionOpenGLProcessor" UniformCameraPositionOpenGLProcessor%)
 
 (JR.registerClass! UniformCameraPositionOpenGLProcessor% OpenGLObject3dProcessor% #f)
 

@@ -13,8 +13,10 @@
 
 (define RemoteInfo%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.multiplayer.layer.RemoteInfo")))
 (define (RemoteInfo.jclassValue) RemoteInfo%)
+(JR.registerType "RemoteInfo" RemoteInfo%)
 
 (define RemoteInfo.jcell_NEW_PLAYER_ID 'jnone)
 (define (RemoteInfo.jstatic_NEW_PLAYER_ID)

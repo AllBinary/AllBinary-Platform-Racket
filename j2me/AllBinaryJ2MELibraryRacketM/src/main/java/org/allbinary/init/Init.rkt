@@ -24,14 +24,16 @@
 (define Init%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.Init")
     (field [f_commonStrings JR.null])
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (Init.jclassValue) Init%)
+(JR.registerType "Init" Init%)
 
 (define (Init.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (Init.jnew_0)
   (define this (new Init% [jclass "Init"]))

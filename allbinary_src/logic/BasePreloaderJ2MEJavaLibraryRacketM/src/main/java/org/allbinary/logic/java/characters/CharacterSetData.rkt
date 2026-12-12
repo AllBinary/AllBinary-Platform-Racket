@@ -21,6 +21,7 @@
 (define CharacterSetData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.characters.CharacterSetData")
     (field [f_US_ASCII JR.null])
     (field [f_ISO_8859_1 JR.null])
     (field [f_UTF_8 JR.null])
@@ -28,6 +29,7 @@
     (field [f_UTF_16BE JR.null])
     (field [f_UTF_16LE JR.null])))
 (define (CharacterSetData.jclassValue) CharacterSetData%)
+(JR.registerType "CharacterSetData" CharacterSetData%)
 
 (define CharacterSetData.jcell_instance 'jnone)
 (define (CharacterSetData.jstatic_instance)
@@ -36,12 +38,12 @@
 (define (CharacterSetData.jsetstatic_instance value) (set! CharacterSetData.jcell_instance value))
 
 (define (CharacterSetData.jinit_0 this)
-    (JR.set-field! f_US_ASCII this "US-ASCII")
-    (JR.set-field! f_ISO_8859_1 this "ISO-8859-1")
-    (JR.set-field! f_UTF_8 this "UTF-8")
-    (JR.set-field! f_UTF_16 this "UTF-16")
-    (JR.set-field! f_UTF_16BE this "UTF-16BE")
-    (JR.set-field! f_UTF_16LE this "UTF-16LE")
+    (set-field! f_US_ASCII this "US-ASCII")
+    (set-field! f_ISO_8859_1 this "ISO-8859-1")
+    (set-field! f_UTF_8 this "UTF-8")
+    (set-field! f_UTF_16 this "UTF-16")
+    (set-field! f_UTF_16BE this "UTF-16BE")
+    (set-field! f_UTF_16LE this "UTF-16LE")
     (let ()
       (let/ec jreturn (void))))
 (define (CharacterSetData.jnew_0)

@@ -22,6 +22,7 @@
 (define AllBinaryRendererBase3%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.renderer.AllBinaryRendererBase3")
     (field [f_list JR.null])
     (define/public (jm_update_1 _gl)
     (let ([_openGLESImage JR.null])
@@ -37,9 +38,10 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_list this) jm_add_1 _image))))))
 (define (AllBinaryRendererBase3.jclassValue) AllBinaryRendererBase3%)
+(JR.registerType "AllBinaryRendererBase3" AllBinaryRendererBase3%)
 
 (define (AllBinaryRendererBase3.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (AllBinaryRendererBase3.jnew_0)
   (define this (new AllBinaryRendererBase3% [jclass "AllBinaryRendererBase3"]))

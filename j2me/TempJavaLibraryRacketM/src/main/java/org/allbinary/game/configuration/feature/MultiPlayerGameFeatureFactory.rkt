@@ -9,10 +9,12 @@
 (define MultiPlayerGameFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory")
     (define/public (jm_addCommands_1 _anyType)
     (let ()
       (let/ec jreturn (void))))))
 (define (MultiPlayerGameFeatureFactory.jclassValue) MultiPlayerGameFeatureFactory%)
+(JR.registerType "MultiPlayerGameFeatureFactory" MultiPlayerGameFeatureFactory%)
 
 (define MultiPlayerGameFeatureFactory.jcell_instance 'jnone)
 (define (MultiPlayerGameFeatureFactory.jstatic_instance)

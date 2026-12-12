@@ -11,6 +11,7 @@
 (define PlacedLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.drop.PlacedLayerFactory")
     (field [f_list JR.null])
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_clear_0)
@@ -30,6 +31,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
 (define (PlacedLayerFactory.jclassValue) PlacedLayerFactory%)
+(JR.registerType "PlacedLayerFactory" PlacedLayerFactory%)
 
 (define PlacedLayerFactory.jcell_instance 'jnone)
 (define (PlacedLayerFactory.jstatic_instance)
@@ -38,8 +40,8 @@
 (define (PlacedLayerFactory.jsetstatic_instance value) (set! PlacedLayerFactory.jcell_instance value))
 
 (define (PlacedLayerFactory.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (PlacedLayerFactory.jnew_0)

@@ -11,6 +11,7 @@
 (define ShaderOpenGLProcessor%
   (class OpenGLProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderOpenGLProcessor")
     (define/public (jm_process0_1 _gl)
     (let ()
       (let/ec jreturn (void))))
@@ -27,6 +28,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ShaderOpenGLProcessor.jclassValue) ShaderOpenGLProcessor%)
+(JR.registerType "ShaderOpenGLProcessor" ShaderOpenGLProcessor%)
 
 (JR.registerClass! ShaderOpenGLProcessor% OpenGLProcessor% #f)
 

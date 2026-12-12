@@ -23,10 +23,12 @@
 (define HighScoreCommands%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoreCommands")
     (field [f_DISPLAY JR.null])
     (field [f_PERSONAL JR.null])
     (field [f_WORLD JR.null])))
 (define (HighScoreCommands.jclassValue) HighScoreCommands%)
+(JR.registerType "HighScoreCommands" HighScoreCommands%)
 
 (define HighScoreCommands.jcell_instance 'jnone)
 (define (HighScoreCommands.jstatic_instance)
@@ -35,9 +37,9 @@
 (define (HighScoreCommands.jsetstatic_instance value) (set! HighScoreCommands.jcell_instance value))
 
 (define (HighScoreCommands.jinit_0 this)
-    (JR.set-field! f_DISPLAY this (Command.jnew_4 "Scores" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
-    (JR.set-field! f_PERSONAL this (Command.jnew_4 "Personal" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
-    (JR.set-field! f_WORLD this (Command.jnew_4 "World" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
+    (set-field! f_DISPLAY this (Command.jnew_4 "Scores" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
+    (set-field! f_PERSONAL this (Command.jnew_4 "Personal" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
+    (set-field! f_WORLD this (Command.jnew_4 "World" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Command.jstatic_SCREEN) 1))
   (void))
 (define (HighScoreCommands.jnew_0)
   (define this (new HighScoreCommands% [jclass "HighScoreCommands"]))

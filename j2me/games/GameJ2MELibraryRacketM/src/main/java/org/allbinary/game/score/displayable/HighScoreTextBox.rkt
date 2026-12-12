@@ -94,11 +94,11 @@
 
 (define (HighScoreTextBox.jinit_9 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore _backgrounBasicColor _foregroundBasicColor)
   (CustomTextBox.jinit_8 this _cmdListener "New High Score Enter Name:" _name 12 (TextField.jstatic_ANY) (Font.jm_getDefaultFont_0) _backgrounBasicColor _foregroundBasicColor)
-    (JR.set-field! f_virtualKeyboardEventHandler this (VirtualKeyboardEventHandler.jm_getInstance_0))
+    (set-field! f_virtualKeyboardEventHandler this (VirtualKeyboardEventHandler.jm_getInstance_0))
     
-    (JR.set-field! f_pleaseWait this (SimpleTextPaintable.jnew_2 (JR.get-field f_PLEASE_WAIT (JR.get-field f_commonStrings this)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
-    (JR.set-field! f_paintable this (NullPaintable.jm_getInstance_0))
-    (JR.set-field! f_submitted this #f)
+    (set-field! f_pleaseWait this (SimpleTextPaintable.jnew_2 (JR.get-field f_PLEASE_WAIT (JR.get-field f_commonStrings this)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
+    (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_submitted this #f)
     (let ([_operatingSystemInterface JR.null][_username JR.null])
       (let/ec jreturn
         (void)

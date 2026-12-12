@@ -24,6 +24,7 @@
 (define ScrollOverImmediateAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.ScrollOverImmediateAI")
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_ownerLayerInterface JR.null][_x JR.null][_y JR.null][_x2 JR.null][_y2 JR.null][_width JR.null][_height JR.null][_displayInfo JR.null])
       (let/ec jreturn
@@ -48,6 +49,7 @@
             (begin
             (JR.send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) _height)) (JR.send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverImmediateAI.jclassValue) ScrollOverImmediateAI%)
+(JR.registerType "ScrollOverImmediateAI" ScrollOverImmediateAI%)
 
 (JR.registerClass! ScrollOverImmediateAI% BasicAI% #f)
 

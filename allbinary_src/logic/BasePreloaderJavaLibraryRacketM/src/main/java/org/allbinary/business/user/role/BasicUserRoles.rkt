@@ -22,6 +22,7 @@
 (define BasicUserRoles%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.BasicUserRoles")
     (field [f_roleVector JR.null])
     (define/public (jm_getRole_1 _role)
     (let ([_roleVector JR.null][_size JR.null][_userRole JR.null][_index JR.null])
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_roleVector this)))))))
 (define (BasicUserRoles.jclassValue) BasicUserRoles%)
+(JR.registerType "BasicUserRoles" BasicUserRoles%)
 
 (define BasicUserRoles.jcell_instance 'jnone)
 (define (BasicUserRoles.jstatic_instance)
@@ -51,7 +53,7 @@
 (define (BasicUserRoles.jsetstatic_instance value) (set! BasicUserRoles.jcell_instance value))
 
 (define (BasicUserRoles.jinit_0 this)
-    (JR.set-field! f_roleVector this (BasicArrayListD.jnew_0))
+    (set-field! f_roleVector this (BasicArrayListD.jnew_0))
   (void))
 (define (BasicUserRoles.jnew_0)
   (define this (new BasicUserRoles% [jclass "BasicUserRoles"]))

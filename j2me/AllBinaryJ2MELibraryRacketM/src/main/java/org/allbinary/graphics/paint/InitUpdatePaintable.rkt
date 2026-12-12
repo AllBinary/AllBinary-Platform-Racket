@@ -25,6 +25,7 @@
 (define InitUpdatePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.InitUpdatePaintable")
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -32,6 +33,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (InitUpdatePaintable.jclassValue) InitUpdatePaintable%)
+(JR.registerType "InitUpdatePaintable" InitUpdatePaintable%)
 
 (JR.registerClass! InitUpdatePaintable% Paintable% #f)
 

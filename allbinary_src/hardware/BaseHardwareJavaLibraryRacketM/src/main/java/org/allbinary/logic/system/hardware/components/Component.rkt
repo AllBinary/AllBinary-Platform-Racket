@@ -21,12 +21,14 @@
 (define Component%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.Component")
     (field [f_name JR.null])
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (Component.jclassValue) Component%)
+(JR.registerType "Component" Component%)
 
 (define (Component.jinit_1 this _componentName)
     

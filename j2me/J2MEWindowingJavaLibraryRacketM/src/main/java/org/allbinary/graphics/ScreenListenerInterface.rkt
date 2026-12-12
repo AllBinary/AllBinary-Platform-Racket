@@ -21,11 +21,13 @@
 (define ScreenListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ScreenListenerInterface")
     (define/public (jm_onFullScreen_1 _isFullScreen)
       (raise (JR.newException "AbstractMethodError" "onFullScreen")))
     (define/public (jm_onFullScreenDisplay_0)
       (raise (JR.newException "AbstractMethodError" "onFullScreenDisplay")))))
 (define (ScreenListenerInterface.jclassValue) ScreenListenerInterface%)
+(JR.registerType "ScreenListenerInterface" ScreenListenerInterface%)
 
 (define (ScreenListenerInterface.jinit_0 this)
   (void))

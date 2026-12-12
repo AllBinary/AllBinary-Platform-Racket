@@ -22,10 +22,11 @@
 (define FrameUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.FrameUtil")
     (define/public (jm_getFrameForAngle_2 _angle _angleIncrement)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.idiv (JR.send this jm_adjustAngleToFrameAngle_1 _angle) _angleIncrement)))))
+        (jreturn (JR.idiv (JR.send this jm_adjustAngleToFrameAngle_1 (JR.castIntegral 'INT _angle)) _angleIncrement)))))
     (define/public (jm_getFrameAngle_2 _frame _angleIncrement)
     (let ([_frameAngle JR.null])
       (let/ec jreturn
@@ -49,6 +50,7 @@
                 (set! _currentAngle (JR.i32 (+ _currentAngle (JR.get-field f_TOTAL_ANGLE _angleFactory))))) (jloop))))))
         (jreturn _currentAngle))))))
 (define (FrameUtil.jclassValue) FrameUtil%)
+(JR.registerType "FrameUtil" FrameUtil%)
 
 (define FrameUtil.jcell_instance 'jnone)
 (define (FrameUtil.jstatic_instance)

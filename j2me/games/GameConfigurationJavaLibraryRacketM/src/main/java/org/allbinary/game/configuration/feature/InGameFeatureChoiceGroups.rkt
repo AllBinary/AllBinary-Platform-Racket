@@ -22,6 +22,7 @@
 (define InGameFeatureChoiceGroups%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.InGameFeatureChoiceGroups")
     (field [f_hashtable JR.null])
     (define/public (jm_get_0)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_hashtable this) jm_put_2 _name _list))))))
 (define (InGameFeatureChoiceGroups.jclassValue) InGameFeatureChoiceGroups%)
+(JR.registerType "InGameFeatureChoiceGroups" InGameFeatureChoiceGroups%)
 
 (define InGameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsExclusive 'jnone)
 (define (InGameFeatureChoiceGroups.jstatic_gameFeatureChoiceGroupsExclusive)
@@ -46,7 +48,7 @@
 (define (InGameFeatureChoiceGroups.jsetstatic_gameFeatureChoiceGroupsMultiple value) (set! InGameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsMultiple value))
 
 (define (InGameFeatureChoiceGroups.jinit_0 this)
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn (void))))
 (define (InGameFeatureChoiceGroups.jnew_0)

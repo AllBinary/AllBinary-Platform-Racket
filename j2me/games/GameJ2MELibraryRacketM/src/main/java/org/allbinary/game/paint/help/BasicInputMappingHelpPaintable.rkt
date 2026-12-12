@@ -50,7 +50,7 @@
             (set! _gameInputMapping (vector-ref (JR.get-field f_gameInputMappingArray this) _index))
             (set! _gameKey (JR.send _gameInputMapping jm_getGameKey_0))
             (set! _list (JR.send (JR.send _gameKeyMapping jm_getInputMapping_0) jm_getMappedInput_1 _gameKey))
-            (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+            (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (vector-set! _keyInfo _index (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.send _gameInputMapping jm_getName_0)) jm_append_1 _EQUAL) jm_append_1 (JR.send this jm_get_1 _list)) jm_toString_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (super jm_setInputInfoP_1 _keyInfo))))
@@ -90,7 +90,7 @@
 (define (BasicInputMappingHelpPaintable.jinit_2 this _gameInputMappingArray _basicColor)
   (HelpPaintable.jinit_3 this "Help Screen" (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) _basicColor)
     
-    (JR.set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
+    (set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)

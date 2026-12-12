@@ -23,6 +23,7 @@
 (define HighScoresHelperBaseInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresHelperBaseInterface")
     (define/public (jm_setSelectedHighScores_1 _selectedHighScores)
       (raise (JR.newException "AbstractMethodError" "setSelectedHighScores")))
     (define/public (jm_getHighScoresArray_0)
@@ -30,6 +31,7 @@
     (define/public (jm_getSelectedHighScores_0)
       (raise (JR.newException "AbstractMethodError" "getSelectedHighScores")))))
 (define (HighScoresHelperBaseInterface.jclassValue) HighScoresHelperBaseInterface%)
+(JR.registerType "HighScoresHelperBaseInterface" HighScoresHelperBaseInterface%)
 
 (define (HighScoresHelperBaseInterface.jinit_0 this)
   (void))

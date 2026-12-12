@@ -23,10 +23,12 @@
 (define GameGlobalsFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.GameGlobalsFactory")
     (field [f_newCanvas #f])
     (field [f_newDisplaybleTime 0])
     (field [f_point JR.null])))
 (define (GameGlobalsFactory.jclassValue) GameGlobalsFactory%)
+(JR.registerType "GameGlobalsFactory" GameGlobalsFactory%)
 
 (define GameGlobalsFactory.jcell_instance 'jnone)
 (define (GameGlobalsFactory.jstatic_instance)
@@ -35,9 +37,9 @@
 (define (GameGlobalsFactory.jsetstatic_instance value) (set! GameGlobalsFactory.jcell_instance value))
 
 (define (GameGlobalsFactory.jinit_0 this)
-    (JR.set-field! f_newCanvas this #t)
-    (JR.set-field! f_newDisplaybleTime this (Integer.jstatic_MIN_VALUE))
-    (JR.set-field! f_point this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (set-field! f_newCanvas this #t)
+    (set-field! f_newDisplaybleTime this (JR.castIntegral 'LONG (Integer.jstatic_MIN_VALUE)))
+    (set-field! f_point this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
   (void))
 (define (GameGlobalsFactory.jnew_0)
   (define this (new GameGlobalsFactory% [jclass "GameGlobalsFactory"]))

@@ -22,11 +22,13 @@
 (define LicenseCheckRunnableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.LicenseCheckRunnableFactory")
     (define/public (jm_getInstance_1 _specialDemoGameMidlet)
     (let ()
       (let/ec jreturn
         (jreturn (NullABRunnable.jm_getInstance_0)))))))
 (define (LicenseCheckRunnableFactory.jclassValue) LicenseCheckRunnableFactory%)
+(JR.registerType "LicenseCheckRunnableFactory" LicenseCheckRunnableFactory%)
 
 (define (LicenseCheckRunnableFactory.jinit_0 this)
   (void))

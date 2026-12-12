@@ -23,6 +23,7 @@
 (define LockedUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LockedUtil")
     (define/public (jm_isLocked_0)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn #t))))))
 (define (LockedUtil.jclassValue) LockedUtil%)
+(JR.registerType "LockedUtil" LockedUtil%)
 
 (define LockedUtil.jcell_instance 'jnone)
 (define (LockedUtil.jstatic_instance)

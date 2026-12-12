@@ -15,6 +15,7 @@
 (define LayerManager%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerManager")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_systemWrapper JR.null])
@@ -74,10 +75,10 @@
     (define/public (jm_remove_1 _layerInterface)
     (let ([_result JR.null])
       (let/ec jreturn
-        (begin
+        (JR.synchronized (JR.get-field f_anyType this) (lambda () (void)
             (JR.send (JR.get-field f_layerManagerLogging this) jm_remove_1 _layerInterface)
             (set! _result (JR.send (JR.get-field f_list this) jm_remove_1 _layerInterface))
-            (JR.send (JR.get-field f_layerManagerLogging this) jm_removeResult_3 this _layerInterface _result)))))
+            (JR.send (JR.get-field f_layerManagerLogging this) jm_removeResult_3 this _layerInterface _result))))))
     (define/public (jm_getLayerAt_1 _index)
     (let ()
       (let/ec jreturn
@@ -89,15 +90,15 @@
     (define/public (jm_cleanup_0)
     (let ()
       (let/ec jreturn
-        (begin
+        (JR.synchronized (JR.get-field f_anyType this) (lambda () (void)
             (JR.send (JR.get-field f_list this) jm_clear_0)
             (JR.send (JR.get-field f_layerManagerLogging this) jm_clear_0)
             (JR.send (JR.get-field f_tsUtil this) jm_gc_0)
-            (JR.send (JR.get-field f_tsUtil this) jm_gc_0)))))
+            (JR.send (JR.get-field f_tsUtil this) jm_gc_0))))))
     (define/public (jm_paint_3 _g _x _y)
     (let ([_comp JR.null][_index JR.null])
       (let/ec jreturn
-        (begin
+        (JR.synchronized (JR.get-field f_anyType this) (lambda () (void)
             (set! _comp JR.null)
             (begin
                 (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
@@ -106,17 +107,18 @@
                 (set! _comp (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (when (and (not (JR.null? _comp)) (JR.send _comp jm_isVisible_0))
                     (begin
-                    (JR.send _comp jm_paint_1 _g)))) (jloop)))))))))))
+                    (JR.send _comp jm_paint_1 _g)))) (jloop))))))))))))
 (define (LayerManager.jclassValue) LayerManager%)
+(JR.registerType "LayerManager" LayerManager%)
 
 (define (LayerManager.jinit_1 this _layerManagerLogging)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_anyType this (SynchObject.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_anyType this (SynchObject.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))

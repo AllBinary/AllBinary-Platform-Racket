@@ -22,6 +22,7 @@
 (define WeaponLayerArrayLayerCircularStaticPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.WeaponLayerArrayLayerCircularStaticPool")
     (field [f_MAX 0])
     (field [f_circularIndexUtil JR.null])
     (field [f_WEAPONLAYER_ARRAY JR.null])
@@ -61,6 +62,7 @@
         (JR.send (JR.get-field f_circularIndexUtil this) jm_next_0)
         (jreturn _weaponLayerArray))))))
 (define (WeaponLayerArrayLayerCircularStaticPool.jclassValue) WeaponLayerArrayLayerCircularStaticPool%)
+(JR.registerType "WeaponLayerArrayLayerCircularStaticPool" WeaponLayerArrayLayerCircularStaticPool%)
 
 (define WeaponLayerArrayLayerCircularStaticPool.jcell_instance 'jnone)
 (define (WeaponLayerArrayLayerCircularStaticPool.jstatic_instance)
@@ -69,11 +71,11 @@
 (define (WeaponLayerArrayLayerCircularStaticPool.jsetstatic_instance value) (set! WeaponLayerArrayLayerCircularStaticPool.jcell_instance value))
 
 (define (WeaponLayerArrayLayerCircularStaticPool.jinit_0 this)
-    (JR.set-field! f_MAX this 5)
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.get-field f_MAX this)))
-    (JR.set-field! f_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.i32 (* (JR.get-field f_MAX this) 2))))
-    (JR.set-field! f_TWO_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX this)))
-    (JR.set-field! f_THREE_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX this)))
+    (set-field! f_MAX this 5)
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.get-field f_MAX this)))
+    (set-field! f_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.i32 (* (JR.get-field f_MAX this) 2))))
+    (set-field! f_TWO_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX this)))
+    (set-field! f_THREE_WEAPONLAYER_ARRAY this (JR.newArray JR.null (JR.get-field f_MAX this)))
   (void))
 (define (WeaponLayerArrayLayerCircularStaticPool.jnew_0)
   (define this (new WeaponLayerArrayLayerCircularStaticPool% [jclass "WeaponLayerArrayLayerCircularStaticPool"]))

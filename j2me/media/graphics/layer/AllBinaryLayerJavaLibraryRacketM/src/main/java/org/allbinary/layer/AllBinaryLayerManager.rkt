@@ -122,10 +122,10 @@
 
 (define (AllBinaryLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
-    (JR.set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
-    (JR.set-field! f_createLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_CREATE (JR.get-field f_layerManagerEventHandler this))))
-    (JR.set-field! f_deleteLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_DELETE (JR.get-field f_layerManagerEventHandler this))))
-    (JR.set-field! f_basicLayerProcessorArray this (JR.newArray JR.null 0))
+    (set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
+    (set-field! f_createLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_CREATE (JR.get-field f_layerManagerEventHandler this))))
+    (set-field! f_deleteLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_DELETE (JR.get-field f_layerManagerEventHandler this))))
+    (set-field! f_basicLayerProcessorArray this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn
         (void))))

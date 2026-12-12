@@ -21,6 +21,7 @@
 (define GameDifficultyFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.GameDifficultyFactory")
     (field [f_level 0])
     (define/public (jm_setLevel_1 _level)
     (let ()
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_level this)))))))
 (define (GameDifficultyFactory.jclassValue) GameDifficultyFactory%)
+(JR.registerType "GameDifficultyFactory" GameDifficultyFactory%)
 
 (define GameDifficultyFactory.jcell_instance 'jnone)
 (define (GameDifficultyFactory.jstatic_instance)
@@ -39,7 +41,7 @@
 (define (GameDifficultyFactory.jsetstatic_instance value) (set! GameDifficultyFactory.jcell_instance value))
 
 (define (GameDifficultyFactory.jinit_0 this)
-    (JR.set-field! f_level this 0)
+    (set-field! f_level this 0)
   (void))
 (define (GameDifficultyFactory.jnew_0)
   (define this (new GameDifficultyFactory% [jclass "GameDifficultyFactory"]))

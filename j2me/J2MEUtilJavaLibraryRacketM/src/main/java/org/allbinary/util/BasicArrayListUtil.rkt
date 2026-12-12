@@ -28,6 +28,7 @@
 (define BasicArrayListUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.BasicArrayListUtil")
     (field [f_NULL_ARRAY_OF_ARRAY JR.null])
     (field [f_myRandomFactory JR.null])
     (field [f_immutableInstance JR.null])
@@ -78,6 +79,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_immutableInstance this)))))))
 (define (BasicArrayListUtil.jclassValue) BasicArrayListUtil%)
+(JR.registerType "BasicArrayListUtil" BasicArrayListUtil%)
 
 (define BasicArrayListUtil.jcell_instance 'jnone)
 (define (BasicArrayListUtil.jstatic_instance)
@@ -86,9 +88,9 @@
 (define (BasicArrayListUtil.jsetstatic_instance value) (set! BasicArrayListUtil.jcell_instance value))
 
 (define (BasicArrayListUtil.jinit_0 this)
-    (JR.set-field! f_NULL_ARRAY_OF_ARRAY this (JR.newArray JR.null 0 0))
-    (JR.set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
-    (JR.set-field! f_immutableInstance this (ImmutableBasicArrayList.jnew_2 "Immutable" 0))
+    (set-field! f_NULL_ARRAY_OF_ARRAY this (JR.newArray JR.null 0 0))
+    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (set-field! f_immutableInstance this (ImmutableBasicArrayList.jnew_2 "Immutable" 0))
   (void))
 (define (BasicArrayListUtil.jnew_0)
   (define this (new BasicArrayListUtil% [jclass "BasicArrayListUtil"]))

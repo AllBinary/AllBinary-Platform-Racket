@@ -23,6 +23,7 @@
 (define LayerManagerEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.LayerManagerEventListener")
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LayerManagerEventListener.jclassValue) LayerManagerEventListener%)
+(JR.registerType "LayerManagerEventListener" LayerManagerEventListener%)
 
 (define (LayerManagerEventListener.jinit_0 this)
   (void))

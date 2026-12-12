@@ -22,6 +22,7 @@
 (define BaseSecretComposite%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.BaseSecretComposite")
     (define/public (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))))))
 (define (BaseSecretComposite.jclassValue) BaseSecretComposite%)
+(JR.registerType "BaseSecretComposite" BaseSecretComposite%)
 
 (define BaseSecretComposite.jcell_NULL_SECRET_COMPOSITE 'jnone)
 (define (BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE)

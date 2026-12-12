@@ -73,13 +73,13 @@
 
 (define (FormInputProcessor.jinit_1 this _allBinaryGameCanvas)
   (InputProcessor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
-    (JR.set-field! f_downKeyEventHandler this (DownKeyEventHandler.jm_getInstance_0))
-    (JR.set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
-    (JR.set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
-    (JR.set-field! f_platformKeyFactory this (PlatformKeyFactory.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (set-field! f_downKeyEventHandler this (DownKeyEventHandler.jm_getInstance_0))
+    (set-field! f_upGameKeyEventHandler this (UpGameKeyEventHandler.jm_getInstance_0))
+    (set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
+    (set-field! f_platformKeyFactory this (PlatformKeyFactory.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

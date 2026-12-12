@@ -21,11 +21,13 @@
 (define RectangleResourceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.RectangleResourceFactoryInterface")
     (define/public (jm_getRectangle_1 _resource)
       (raise (JR.newException "AbstractMethodError" "getRectangle")))
     (define/public (jm_getRectangleArrayOfArrays_1 _resource)
       (raise (JR.newException "AbstractMethodError" "getRectangleArrayOfArrays")))))
 (define (RectangleResourceFactoryInterface.jclassValue) RectangleResourceFactoryInterface%)
+(JR.registerType "RectangleResourceFactoryInterface" RectangleResourceFactoryInterface%)
 
 (define (RectangleResourceFactoryInterface.jinit_0 this)
   (void))

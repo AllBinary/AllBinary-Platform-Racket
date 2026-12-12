@@ -25,6 +25,7 @@
 (define ImageFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.ImageFactory")
     (define/public (jm_createImageUrl_1 _url)
     (let ()
       (let/ec jreturn
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (jreturn (JR.send (MIDPUtil.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream)))))))
 (define (ImageFactory.jclassValue) ImageFactory%)
+(JR.registerType "ImageFactory" ImageFactory%)
 
 (define ImageFactory.jcell_instance 'jnone)
 (define (ImageFactory.jstatic_instance)

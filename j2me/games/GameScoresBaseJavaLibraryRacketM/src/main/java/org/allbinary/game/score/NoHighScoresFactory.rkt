@@ -25,6 +25,7 @@
 (define NoHighScoresFactory%
   (class HighScoresBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.NoHighScoresFactory")
     (field [f_logUtil JR.null])
     (field [f_NO_HIGH_SCORES JR.null])
     (define/override (jm_fetchHighScores_2 _gameInfo _highScoresResultsListener)
@@ -37,6 +38,7 @@
       (let/ec jreturn
         (jreturn (HighScoresHelperBase.jnew_0)))))))
 (define (NoHighScoresFactory.jclassValue) NoHighScoresFactory%)
+(JR.registerType "NoHighScoresFactory" NoHighScoresFactory%)
 
 (JR.registerClass! NoHighScoresFactory% HighScoresBase% #f)
 
@@ -50,8 +52,8 @@
 
 (define (NoHighScoresFactory.jinit_0 this)
   (HighScoresBase.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_NO_HIGH_SCORES this (JR.newArray JR.null 0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_NO_HIGH_SCORES this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (NoHighScoresFactory.jnew_0)

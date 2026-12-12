@@ -23,8 +23,10 @@
 
 (define ArtificialIntelligenceLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligenceLayerManager")))
 (define (ArtificialIntelligenceLayerManager.jclassValue) ArtificialIntelligenceLayerManager%)
+(JR.registerType "ArtificialIntelligenceLayerManager" ArtificialIntelligenceLayerManager%)
 
 (JR.registerClass! ArtificialIntelligenceLayerManager% LayerManager% #f)
 

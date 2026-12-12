@@ -23,9 +23,11 @@
 (define DisplayChangeEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.event.DisplayChangeEventListener")
     (define/public (jm_onDisplayChangeEvent_1 _displayChangeEvent)
       (raise (JR.newException "AbstractMethodError" "onDisplayChangeEvent")))))
 (define (DisplayChangeEventListener.jclassValue) DisplayChangeEventListener%)
+(JR.registerType "DisplayChangeEventListener" DisplayChangeEventListener%)
 
 (define (DisplayChangeEventListener.jinit_0 this)
   (void))

@@ -25,6 +25,7 @@
 (define HealthBar%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthBar")
     (field [f_animationInterface JR.null])
     (field [f_healthInterface JR.null])
     (field [f_allbinaryLayer JR.null])
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthBar.jclassValue) HealthBar%)
+(JR.registerType "HealthBar" HealthBar%)
 
 (JR.registerClass! HealthBar% Paintable% #f)
 

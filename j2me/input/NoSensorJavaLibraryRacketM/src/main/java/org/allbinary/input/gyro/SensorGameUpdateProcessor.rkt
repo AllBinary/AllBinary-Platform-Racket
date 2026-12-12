@@ -22,6 +22,7 @@
 (define SensorGameUpdateProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.SensorGameUpdateProcessor")
     (field [f_inputSensor JR.null])
     (define/public (jm_setInputSensor_1 _inputSensor)
     (let ()
@@ -50,9 +51,10 @@
       (let/ec jreturn
         (JR.send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
 (define (SensorGameUpdateProcessor.jclassValue) SensorGameUpdateProcessor%)
+(JR.registerType "SensorGameUpdateProcessor" SensorGameUpdateProcessor%)
 
 (define (SensorGameUpdateProcessor.jinit_0 this)
-    (JR.set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
+    (set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
   (void))
 (define (SensorGameUpdateProcessor.jnew_0)
   (define this (new SensorGameUpdateProcessor% [jclass "SensorGameUpdateProcessor"]))

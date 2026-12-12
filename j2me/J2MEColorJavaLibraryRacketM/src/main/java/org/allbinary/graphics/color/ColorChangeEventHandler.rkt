@@ -22,8 +22,10 @@
 
 (define ColorChangeEventHandler%
   (class BasicEventHandler%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorChangeEventHandler")))
 (define (ColorChangeEventHandler.jclassValue) ColorChangeEventHandler%)
+(JR.registerType "ColorChangeEventHandler" ColorChangeEventHandler%)
 
 (JR.registerClass! ColorChangeEventHandler% BasicEventHandler% #f)
 

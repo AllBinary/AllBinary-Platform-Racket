@@ -23,12 +23,14 @@
 (define HorizontalItemIndexDx%
   (class ItemIndexDx%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.HorizontalItemIndexDx")
     (field [f_scrollCurrentSelectionForm JR.null])
     (define/override (jm_getDx_4 _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_scrollCurrentSelectionForm this) jm_getXHorizontalForm_4 _index _item _dx _dy)))))))
 (define (HorizontalItemIndexDx.jclassValue) HorizontalItemIndexDx%)
+(JR.registerType "HorizontalItemIndexDx" HorizontalItemIndexDx%)
 
 (JR.registerClass! HorizontalItemIndexDx% ItemIndexDx% #f)
 

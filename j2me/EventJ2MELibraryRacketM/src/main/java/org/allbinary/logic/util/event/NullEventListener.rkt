@@ -23,10 +23,12 @@
 (define NullEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.NullEventListener")
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullEventListener.jclassValue) NullEventListener%)
+(JR.registerType "NullEventListener" NullEventListener%)
 
 (define NullEventListener.jcell_NULL_EVENT_LISTENER 'jnone)
 (define (NullEventListener.jstatic_NULL_EVENT_LISTENER)

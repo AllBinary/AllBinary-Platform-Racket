@@ -21,9 +21,11 @@
 (define GameKeyEventSourceInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameKeyEventSourceInterface")
     (define/public (jm_getSourceId_0)
       (raise (JR.newException "AbstractMethodError" "getSourceId")))))
 (define (GameKeyEventSourceInterface.jclassValue) GameKeyEventSourceInterface%)
+(JR.registerType "GameKeyEventSourceInterface" GameKeyEventSourceInterface%)
 
 (define (GameKeyEventSourceInterface.jinit_0 this)
   (void))

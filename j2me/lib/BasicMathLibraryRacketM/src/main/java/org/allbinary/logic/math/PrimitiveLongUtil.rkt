@@ -26,6 +26,7 @@
 (define PrimitiveLongUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.PrimitiveLongUtil")
     (field [f_logUtil JR.null])
     (field [f_powerOfTen 0])
     (field [f_maxValue 0])
@@ -74,15 +75,16 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_maxDigits this)))))))
 (define (PrimitiveLongUtil.jclassValue) PrimitiveLongUtil%)
+(JR.registerType "PrimitiveLongUtil" PrimitiveLongUtil%)
 
 (define (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
     
     
-    (JR.set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
+    (set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_maxDigits this (JR.send (MathUtil.jm_getInstance_0) jm_getTotalDigits_1 _powerOfTen))

@@ -22,6 +22,7 @@
 (define GameInputProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputProcessor")
     (define/public (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (GameInputProcessor.jclassValue) GameInputProcessor%)
+(JR.registerType "GameInputProcessor" GameInputProcessor%)
 
 (define GameInputProcessor.jcell_instance 'jnone)
 (define (GameInputProcessor.jstatic_instance)

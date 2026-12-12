@@ -25,8 +25,10 @@
 
 (define CollidableHelperFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableHelperFactory")))
 (define (CollidableHelperFactory.jclassValue) CollidableHelperFactory%)
+(JR.registerType "CollidableHelperFactory" CollidableHelperFactory%)
 
 (define (CollidableHelperFactory.jinit_0 this)
   (void))

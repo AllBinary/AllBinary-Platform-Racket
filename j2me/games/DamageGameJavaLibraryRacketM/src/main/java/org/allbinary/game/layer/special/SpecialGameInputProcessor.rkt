@@ -23,8 +23,10 @@
 (define SpecialGameInputProcessor%
   (class GameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialGameInputProcessor")
     (field [f_collidableDestroyableDamageableLayer JR.null])))
 (define (SpecialGameInputProcessor.jclassValue) SpecialGameInputProcessor%)
+(JR.registerType "SpecialGameInputProcessor" SpecialGameInputProcessor%)
 
 (JR.registerClass! SpecialGameInputProcessor% GameInputProcessor% #f)
 

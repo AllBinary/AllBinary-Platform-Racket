@@ -15,6 +15,7 @@
 (define BasicHighScoresFactory%
   (class HighScoresBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.BasicHighScoresFactory")
     (field [f_logUtil JR.null])
     (field [f_abeClientInformation JR.null])
     (field [f_highScoresArray JR.null])
@@ -30,8 +31,8 @@
     (define/override (jm_fetchHighScoresPreload_3 _gameInfo _highScoresResultsListener _preload)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FETCH this) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FETCH this) _e)))])
             (vector-set! (JR.get-field f_highScoresArray this) 0 (RecordStoreHighScores.jm_getInstance_6 (JR.get-field f_abeClientInformation this) _gameInfo (JR.get-field f_TOP this) (JR.get-field f_PERSONAL_HIGH_SCORES this) (JR.get-field f_SCORES this) (ScoreComparator.jnew_1 #t)))
             (JR.send _highScoresResultsListener jm_setHighScoresArray_1 (JR.get-field f_highScoresArray this))))))
     (define/override (jm_createHighScoresHelper_0)
@@ -39,18 +40,19 @@
       (let/ec jreturn
         (jreturn (HighScoresHelper2.jnew_0)))))))
 (define (BasicHighScoresFactory.jclassValue) BasicHighScoresFactory%)
+(JR.registerType "BasicHighScoresFactory" BasicHighScoresFactory%)
 
 (JR.registerClass! BasicHighScoresFactory% HighScoresBase% #f)
 
 (define (BasicHighScoresFactory.jinit_2 this _abeClientInformation _softwareInformation)
   (HighScoresBase.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (JR.set-field! f_highScoresArray this (JR.newArray JR.null 1))
-    (JR.set-field! f_TOP this "Top")
-    (JR.set-field! f_SCORES this "Scores")
-    (JR.set-field! f_PERSONAL_HIGH_SCORES this "Personal Top Scores")
-    (JR.set-field! f_FETCH this "fetchHighScores")
+    (set-field! f_highScoresArray this (JR.newArray JR.null 1))
+    (set-field! f_TOP this "Top")
+    (set-field! f_SCORES this "Scores")
+    (set-field! f_PERSONAL_HIGH_SCORES this "Personal Top Scores")
+    (set-field! f_FETCH this "fetchHighScores")
     (let ()
       (let/ec jreturn
         (JR.set-field! f_abeClientInformation this _abeClientInformation))))

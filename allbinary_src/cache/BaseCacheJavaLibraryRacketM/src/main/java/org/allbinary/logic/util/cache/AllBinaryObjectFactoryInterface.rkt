@@ -21,9 +21,11 @@
 (define AllBinaryObjectFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.AllBinaryObjectFactoryInterface")
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (AllBinaryObjectFactoryInterface.jclassValue) AllBinaryObjectFactoryInterface%)
+(JR.registerType "AllBinaryObjectFactoryInterface" AllBinaryObjectFactoryInterface%)
 
 (define (AllBinaryObjectFactoryInterface.jinit_0 this)
   (void))

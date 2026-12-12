@@ -22,12 +22,14 @@
 (define NoMovementFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.NoMovementFactory")
     (field [f_movement JR.null])
     (define/public (jm_getMovmentInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_movement this)))))))
 (define (NoMovementFactory.jclassValue) NoMovementFactory%)
+(JR.registerType "NoMovementFactory" NoMovementFactory%)
 
 (define NoMovementFactory.jcell_instance 'jnone)
 (define (NoMovementFactory.jstatic_instance)
@@ -36,7 +38,7 @@
 (define (NoMovementFactory.jsetstatic_instance value) (set! NoMovementFactory.jcell_instance value))
 
 (define (NoMovementFactory.jinit_0 this)
-    (JR.set-field! f_movement this (Movement.jnew_0))
+    (set-field! f_movement this (Movement.jnew_0))
   (void))
 (define (NoMovementFactory.jnew_0)
   (define this (new NoMovementFactory% [jclass "NoMovementFactory"]))

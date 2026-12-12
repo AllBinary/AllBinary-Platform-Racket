@@ -28,17 +28,19 @@
 (define NumberStringHudFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.NumberStringHudFactory")
     (field [f_NULL_NUMBER_STRING_HUD JR.null])
     (define/public (jm_createHud_0)
     (let ([_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)
-            (raise (JR.newException "RuntimeException")))])
+            (raise (JR.newException "RuntimeException"))))])
             (jreturn (NumberStringHud.jnew_6 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 9 (JR.get-field f_ABSOLUTE (BasicHudFactory.jm_getInstance_0)) 1 0 (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0))))))))))
 (define (NumberStringHudFactory.jclassValue) NumberStringHudFactory%)
+(JR.registerType "NumberStringHudFactory" NumberStringHudFactory%)
 
 (define NumberStringHudFactory.jcell_instance 'jnone)
 (define (NumberStringHudFactory.jstatic_instance)
@@ -47,7 +49,7 @@
 (define (NumberStringHudFactory.jsetstatic_instance value) (set! NumberStringHudFactory.jcell_instance value))
 
 (define (NumberStringHudFactory.jinit_0 this)
-    (JR.set-field! f_NULL_NUMBER_STRING_HUD this (JR.send this jm_createHud_0))
+    (set-field! f_NULL_NUMBER_STRING_HUD this (JR.send this jm_createHud_0))
   (void))
 (define (NumberStringHudFactory.jnew_0)
   (define this (new NumberStringHudFactory% [jclass "NumberStringHudFactory"]))

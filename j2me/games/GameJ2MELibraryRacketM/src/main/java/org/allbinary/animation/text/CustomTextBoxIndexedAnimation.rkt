@@ -95,9 +95,9 @@
 (define (CustomTextBoxIndexedAnimation.jinit_1 this _customTextBox)
   (IndexedAnimation.jinit_1 this (AnimationBehavior.jm_getInstance_0))
     
-    (JR.set-field! f_lastText this (JR.get-field f_INIT_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_hasChanged this #t)
-    (JR.set-field! f_textChangeListener this (TextChangeListener.jm_getInstance_0))
+    (set-field! f_lastText this (JR.get-field f_INIT_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_hasChanged this #t)
+    (set-field! f_textChangeListener this (TextChangeListener.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

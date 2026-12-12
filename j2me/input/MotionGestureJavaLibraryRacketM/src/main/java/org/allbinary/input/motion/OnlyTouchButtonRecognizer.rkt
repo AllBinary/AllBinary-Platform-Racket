@@ -24,6 +24,7 @@
 (define OnlyTouchButtonRecognizer%
   (class MotionRecognizer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.OnlyTouchButtonRecognizer")
     (field [f_touchButtonRecognizer JR.null])
     (field [f_touchButtonProcessing #f])
     (define/override (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
@@ -48,13 +49,14 @@
             (begin
             (JR.send (JR.get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId))))))))
 (define (OnlyTouchButtonRecognizer.jclassValue) OnlyTouchButtonRecognizer%)
+(JR.registerType "OnlyTouchButtonRecognizer" OnlyTouchButtonRecognizer%)
 
 (JR.registerClass! OnlyTouchButtonRecognizer% MotionRecognizer% #f)
 
 (define (OnlyTouchButtonRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
     
-    (JR.set-field! f_touchButtonProcessing this #f)
+    (set-field! f_touchButtonProcessing this #f)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))

@@ -24,6 +24,7 @@
 (define EnumerationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.EnumerationUtil")
     (define/public (jm_hasMoreElements_1 _enumeration)
     (let ()
       (let/ec jreturn
@@ -41,6 +42,7 @@
             (JR.send _basicArrayList jm_add_1 (JR.send this jm_nextElement_1 _enumeration))) (jloop))))
         (jreturn (JR.send _basicArrayList jm_toArray_0)))))))
 (define (EnumerationUtil.jclassValue) EnumerationUtil%)
+(JR.registerType "EnumerationUtil" EnumerationUtil%)
 
 (define EnumerationUtil.jcell_instance 'jnone)
 (define (EnumerationUtil.jstatic_instance)

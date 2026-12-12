@@ -24,11 +24,13 @@
 (define BasicBuildGameInitializerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.init.BasicBuildGameInitializerFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (BaseGameInitialization.jstatic_NULL_BASE_GAME_INITIALIZATION)))))))
 (define (BasicBuildGameInitializerFactory.jclassValue) BasicBuildGameInitializerFactory%)
+(JR.registerType "BasicBuildGameInitializerFactory" BasicBuildGameInitializerFactory%)
 
 (define BasicBuildGameInitializerFactory.jcell_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY 'jnone)
 (define (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY)

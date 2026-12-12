@@ -35,6 +35,7 @@
 (define SimpleFileUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.SimpleFileUtil")
     (field [f_logUtil JR.null])
     (field [f_NULL_WRITER JR.null])
     (field [f_NULL_READER JR.null])
@@ -53,9 +54,9 @@
             (begin
             (jreturn _stringList)))
         (set! _byteArray (JR.get-field f_NULL_BYTE_ARRAY (JR.get-field f_nullUtil this)))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_streamUtil this) jm_close_1 _inputStream)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e)))])
             (set! _outputStream2 (ByteArrayOutputStream.jnew_1 _max))
             (set! _byteArray (JR.send (JR.get-field f_streamUtil this) jm_getByteArray_3 _inputStream _outputStream2 _byteArray1))
             (JR.send (JR.get-field f_streamUtil this) jm_close_1 _inputStream))
@@ -69,12 +70,12 @@
         (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _startIndex _index)
-            (let/ec jbreak (let jloop () (when (and (< _index (JR.i32 (- _size 1))) (not (= (vector-ref _byteArray _index) (JR.i8 10))))
+            (let/ec jbreak (let jloop () (when (and (< _index (JR.i32 (- _size 1))) (not (= (vector-ref _byteArray _index) (JR.castIntegral 'BYTE 10))))
                     (let/ec jcontinue
                 (set! _index (JR.i32 (+ _index 1)))) (jloop))))
             (when (= _includeReturnLine 0)
                 (begin
-                (if (and (> _index 0) (= (vector-ref _byteArray (JR.i32 (- _index 1))) (JR.i8 13)))
+                (if (and (> _index 0) (= (vector-ref _byteArray (JR.i32 (- _index 1))) (JR.castIntegral 'BYTE 13)))
                     (begin
                     (set! _returnLine 1))
                     (begin
@@ -96,6 +97,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (JR.send _stringMaker jm_toString_0)))))))
 (define (SimpleFileUtil.jclassValue) SimpleFileUtil%)
+(JR.registerType "SimpleFileUtil" SimpleFileUtil%)
 
 (define SimpleFileUtil.jcell_instance 'jnone)
 (define (SimpleFileUtil.jstatic_instance)
@@ -104,12 +106,12 @@
 (define (SimpleFileUtil.jsetstatic_instance value) (set! SimpleFileUtil.jcell_instance value))
 
 (define (SimpleFileUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_NULL_WRITER this (SimpleFileUtil.jm_nullWriter_0))
-    (JR.set-field! f_NULL_READER this (SimpleFileUtil.jm_nullReader_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
-    (JR.set-field! f_streamUtil this (StreamUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_NULL_WRITER this (SimpleFileUtil.jm_nullWriter_0))
+    (set-field! f_NULL_READER this (SimpleFileUtil.jm_nullReader_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (set-field! f_streamUtil this (StreamUtil.jm_getInstance_0))
   (void))
 (define (SimpleFileUtil.jnew_0)
   (define this (new SimpleFileUtil% [jclass "SimpleFileUtil"]))

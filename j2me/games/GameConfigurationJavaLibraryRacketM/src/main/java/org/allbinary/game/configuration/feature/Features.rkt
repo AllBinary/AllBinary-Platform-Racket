@@ -115,6 +115,7 @@
             (begin
             (JR.send this jm_add_1 _gameFeature))))))))
 (define (Features.jclassValue) Features%)
+(JR.registerType "Features" Features%)
 
 (define Features.jcell_SINGLETON 'jnone)
 (define (Features.jstatic_SINGLETON)
@@ -123,8 +124,8 @@
 (define (Features.jsetstatic_SINGLETON value) (set! Features.jcell_SINGLETON value))
 
 (define (Features.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     (let ()

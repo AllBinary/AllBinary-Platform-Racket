@@ -31,7 +31,7 @@
     (define/public (jm_createImage_4 _width _height _maxScaleX _maxScaleY)
     (let ([_image JR.null])
       (let/ec jreturn
-        (set! _image (JR.send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass this) (JR.i32 (+ (JR.d2i (* (JR.toDouble _width) _maxScaleX)) 1)) (JR.i32 (+ (JR.d2i (* (JR.toDouble _height) _maxScaleY)) 1))))
+        (set! _image (JR.send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass this) (JR.i32 (+ (JR.castIntegral 'INT (* (JR.toDouble _width) _maxScaleX)) 1)) (JR.i32 (+ (JR.castIntegral 'INT (* (JR.toDouble _height) _maxScaleY)) 1))))
         (jreturn _image))))))
 (define (ImageCreationUtil.jclassValue) ImageCreationUtil%)
 (JR.registerType "ImageCreationUtil" ImageCreationUtil%)

@@ -37,6 +37,7 @@
 (define AllBinaryLayer%
   (class Layer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.AllBinaryLayer")
     (field [f_viewPositionEvent JR.null])
     (field [f_halfWidth 0])
     (field [f_halfHeight 0])
@@ -99,7 +100,7 @@
     (define/public (jm_getZ2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (JR.i64 (+ (JR.send this jm_getZP_0) (JR.send this jm_getDepth_0))))))))
+        (jreturn (JR.castIntegral 'INT (JR.i64 (+ (JR.send this jm_getZP_0) (JR.send this jm_getDepth_0))))))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -123,7 +124,7 @@
     (define/public (jm_getHalfDepth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.idiv (JR.i32 (JR.send this jm_getDepth_0)) 2)))))
+        (jreturn (JR.idiv (JR.castIntegral 'INT (JR.send this jm_getDepth_0)) 2)))))
     (define/public (jm_getViewPosition_0)
     (let ()
       (let/ec jreturn
@@ -196,6 +197,7 @@
         (JR.send this jm_toStringAppend_1 _stringBuffer)
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (AllBinaryLayer.jclassValue) AllBinaryLayer%)
+(JR.registerType "AllBinaryLayer" AllBinaryLayer%)
 
 (JR.registerClass! AllBinaryLayer% Layer% #f)
 
@@ -217,11 +219,11 @@
 
 (define (AllBinaryLayer.jinit_3 this _name _rectangle _viewPosition)
   (Layer.jinit_2 this (JR.send _rectangle jm_getWidth_0) (JR.send _rectangle jm_getHeight_0))
-    (JR.set-field! f_viewPositionEvent this (ViewPositionEvent.jnew_1 this))
+    (set-field! f_viewPositionEvent this (ViewPositionEvent.jnew_1 this))
     
     
     
-    (JR.set-field! f_viewPosition this (ViewPositionBase.jstatic_NULL_VIEW_POSITION))
+    (set-field! f_viewPosition this (ViewPositionBase.jstatic_NULL_VIEW_POSITION))
     (let ([_localName JR.null][_point JR.null])
       (let/ec jreturn
         (void)

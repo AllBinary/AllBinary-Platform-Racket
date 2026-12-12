@@ -29,8 +29,10 @@
 ;NotDeviceSpecificNoMediaMIDP1Library
 (define AllBinaryMediaManager%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManager")))
 (define (AllBinaryMediaManager.jclassValue) AllBinaryMediaManager%)
+(JR.registerType "AllBinaryMediaManager" AllBinaryMediaManager%)
 
 (define AllBinaryMediaManager.jcell_THIS 'jnone)
 (define (AllBinaryMediaManager.jstatic_THIS)

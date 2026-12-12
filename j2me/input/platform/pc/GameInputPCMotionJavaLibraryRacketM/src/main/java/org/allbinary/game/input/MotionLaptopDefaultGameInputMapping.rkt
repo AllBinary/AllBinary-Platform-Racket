@@ -27,8 +27,10 @@
 
 (define MotionLaptopDefaultGameInputMapping%
   (class PersistentInputMapping%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.MotionLaptopDefaultGameInputMapping")))
 (define (MotionLaptopDefaultGameInputMapping.jclassValue) MotionLaptopDefaultGameInputMapping%)
+(JR.registerType "MotionLaptopDefaultGameInputMapping" MotionLaptopDefaultGameInputMapping%)
 
 (JR.registerClass! MotionLaptopDefaultGameInputMapping% PersistentInputMapping% #f)
 

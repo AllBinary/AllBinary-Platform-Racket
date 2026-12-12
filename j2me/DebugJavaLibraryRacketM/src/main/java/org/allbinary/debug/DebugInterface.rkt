@@ -21,6 +21,7 @@
 (define DebugInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.debug.DebugInterface")
     (define/public (jm_start_0)
       (raise (JR.newException "AbstractMethodError" "start")))
     (define/public (jm_stop_0)
@@ -32,6 +33,7 @@
     (define/public (jm_isRunning_0)
       (raise (JR.newException "AbstractMethodError" "isRunning")))))
 (define (DebugInterface.jclassValue) DebugInterface%)
+(JR.registerType "DebugInterface" DebugInterface%)
 
 (define (DebugInterface.jinit_0 this)
   (void))

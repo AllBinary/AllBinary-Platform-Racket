@@ -99,7 +99,7 @@
 (define (CustomTextBox.jinit_8 this _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (GameCommandCanvas.jinit_4 this _cmdListener _label _backgroundBasicColor _foregroundBasicColor)
     
-    (JR.set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
+    (set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
     (let ([_stringUtil JR.null][_textFieldItem JR.null])
       (let/ec jreturn
         (void)

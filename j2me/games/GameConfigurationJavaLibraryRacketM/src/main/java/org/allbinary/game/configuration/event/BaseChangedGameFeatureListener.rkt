@@ -31,6 +31,7 @@
 (define BaseChangedGameFeatureListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.BaseChangedGameFeatureListener")
     (field [f_logUtil JR.null])
     (field [f_gameFeatureUtil JR.null])
     (field [f_list JR.null])
@@ -78,12 +79,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_changed this)))))))
 (define (BaseChangedGameFeatureListener.jclassValue) BaseChangedGameFeatureListener%)
+(JR.registerType "BaseChangedGameFeatureListener" BaseChangedGameFeatureListener%)
 
 (define (BaseChangedGameFeatureListener.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_gameFeatureUtil this (GameFeatureUtil.jm_getInstance_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_changed this #t)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_gameFeatureUtil this (GameFeatureUtil.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_changed this #t)
   (void))
 (define (BaseChangedGameFeatureListener.jnew_0)
   (define this (new BaseChangedGameFeatureListener% [jclass "BaseChangedGameFeatureListener"]))

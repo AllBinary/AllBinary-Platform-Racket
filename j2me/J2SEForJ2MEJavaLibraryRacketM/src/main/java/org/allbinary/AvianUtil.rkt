@@ -20,8 +20,10 @@
 
 (define AvianUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.AvianUtil")))
 (define (AvianUtil.jclassValue) AvianUtil%)
+(JR.registerType "AvianUtil" AvianUtil%)
 
 (define (AvianUtil.jinit_0 this)
   (void))

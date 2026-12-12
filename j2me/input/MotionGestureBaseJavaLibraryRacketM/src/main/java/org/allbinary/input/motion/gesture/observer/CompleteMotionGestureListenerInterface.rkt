@@ -21,9 +21,11 @@
 (define CompleteMotionGestureListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.CompleteMotionGestureListenerInterface")
     (define/public (jm_onMotionGestureCompleted_1 _list)
       (raise (JR.newException "AbstractMethodError" "onMotionGestureCompleted")))))
 (define (CompleteMotionGestureListenerInterface.jclassValue) CompleteMotionGestureListenerInterface%)
+(JR.registerType "CompleteMotionGestureListenerInterface" CompleteMotionGestureListenerInterface%)
 
 (define (CompleteMotionGestureListenerInterface.jinit_0 this)
   (void))

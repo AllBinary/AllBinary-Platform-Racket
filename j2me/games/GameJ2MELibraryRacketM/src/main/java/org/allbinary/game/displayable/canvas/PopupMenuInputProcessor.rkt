@@ -111,9 +111,9 @@
 
 (define (PopupMenuInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCanvas _rectangle)
   (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
-    (JR.set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
-    (JR.set-field! f_CLICK_DELAY this 120)
-    (JR.set-field! f_clickTimeHelper this (TimeDelayHelper.jnew_1 (JR.get-field f_CLICK_DELAY this)))
+    (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
+    (set-field! f_CLICK_DELAY this 120)
+    (set-field! f_clickTimeHelper this (TimeDelayHelper.jnew_1 (JR.get-field f_CLICK_DELAY this)))
     
     (let ()
       (let/ec jreturn

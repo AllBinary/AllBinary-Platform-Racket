@@ -179,17 +179,17 @@
 
 (define (MyCanvas.jinit_2 this _name _childNameList)
   (Canvas.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
-    (JR.set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
-    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
     
     
     
-    (JR.set-field! f_commandListener this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER))
+    (set-field! f_commandListener this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER))
     
-    (JR.set-field! f_touchME this (TouchJ2ME.jnew_0))
+    (set-field! f_touchME this (TouchJ2ME.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))

@@ -68,7 +68,7 @@
 
 (define (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
   (DamageFloaters.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     

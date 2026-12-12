@@ -22,8 +22,10 @@
 
 (define LayerManagerNoDebug%
   (class LayerManagerLoggingBase%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerManagerNoDebug")))
 (define (LayerManagerNoDebug.jclassValue) LayerManagerNoDebug%)
+(JR.registerType "LayerManagerNoDebug" LayerManagerNoDebug%)
 
 (JR.registerClass! LayerManagerNoDebug% LayerManagerLoggingBase% #f)
 

@@ -61,7 +61,7 @@
         (set! _v 0.0)
         (let/ec jbreak (let jloop () (when (JR.send _byteBuffer jm_hasRemaining_0)
                 (let/ec jcontinue
-            (set! _unsigned (bitwise-and (JR.send _byteBuffer jm_get_0) (JR.i32 #xFF)))
+            (set! _unsigned (bitwise-and (JR.castIntegral 'INT (JR.send _byteBuffer jm_get_0)) #xFF))
             (set! _v (/ (JR.toDouble _unsigned) 255.0))
             (JR.send _buffer jm_put_1 _v)) (jloop))))
         (JR.send this jm_position_2 _buffer 0)
@@ -73,7 +73,7 @@
     (define/public (jm_rotateUVs_4 _uvs _angleDegrees _pivotU _pivotV)
     (let ([_angleRad JR.null][_cosA JR.null][_sinA JR.null][_u JR.null][_v JR.null][_du JR.null][_dv JR.null][_ru JR.null][_rv JR.null][_i JR.null])
       (let/ec jreturn
-        (set! _angleRad (toRadians _angleDegrees))
+        (set! _angleRad (toRadians (JR.toDouble _angleDegrees)))
         (set! _cosA (cos _angleRad))
         (set! _sinA (sin _angleRad))
         (begin
@@ -84,8 +84,8 @@
             (set! _v (vector-ref _uvs (JR.i32 (+ _i 1))))
             (set! _du (- _u _pivotU))
             (set! _dv (- _v _pivotV))
-            (set! _ru (+ (- (* _du _cosA) (* _dv _sinA)) _pivotU))
-            (set! _rv (+ (+ (* _du _sinA) (* _dv _cosA)) _pivotV))
+            (set! _ru (+ (JR.toDouble (- (* _du _cosA) (* _dv _sinA))) _pivotU))
+            (set! _rv (+ (JR.toDouble (+ (* _du _sinA) (* _dv _cosA))) _pivotV))
             (vector-set! _uvs _i _ru)
             (vector-set! _uvs (JR.i32 (+ _i 1)) _rv))
                 (set! _i (JR.i32 (+ _i 2))) (jloop))))))))))
@@ -99,8 +99,8 @@
 (define (GLUtil.jsetstatic_instance value) (set! GLUtil.jcell_instance value))
 
 (define (GLUtil.jinit_0 this)
-    (JR.set-field! f_BYTES_PER_FLOAT this 4)
-    (JR.set-field! f_NULL_FLOAT_BUFFER this (JR.send (ByteBuffer.jm_allocateDirect_1 0) jm_asFloatBuffer_0))
+    (set-field! f_BYTES_PER_FLOAT this 4)
+    (set-field! f_NULL_FLOAT_BUFFER this (JR.send (ByteBuffer.jm_allocateDirect_1 0) jm_asFloatBuffer_0))
   (void))
 (define (GLUtil.jnew_0)
   (define this (new GLUtil% [jclass "GLUtil"]))

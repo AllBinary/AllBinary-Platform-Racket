@@ -25,6 +25,7 @@
 (define CellPosition%
   (class V%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.CellPosition")
     (field [f_id 0])
     (field [f_column 0])
     (field [f_row 0])
@@ -45,6 +46,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_id this)))))))
 (define (CellPosition.jclassValue) CellPosition%)
+(JR.registerType "CellPosition" CellPosition%)
 
 (JR.registerClass! CellPosition% V% #f)
 

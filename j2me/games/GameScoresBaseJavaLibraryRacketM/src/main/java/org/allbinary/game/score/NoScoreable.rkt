@@ -23,6 +23,7 @@
 (define NoScoreable%
   (class Scoreable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.NoScoreable")
     (define/override (jm_addPoints_1 _points)
     (let ()
       (let/ec jreturn (void))))
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NoScoreable.jclassValue) NoScoreable%)
+(JR.registerType "NoScoreable" NoScoreable%)
 
 (JR.registerClass! NoScoreable% Scoreable% #f)
 

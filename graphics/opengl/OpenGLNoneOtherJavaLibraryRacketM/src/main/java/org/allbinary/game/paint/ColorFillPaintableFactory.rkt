@@ -24,6 +24,7 @@
 (define ColorFillPaintableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.ColorFillPaintableFactory")
     (define/public (jm_getInstance_2 _basicColor _forThreedCanvas)
     (let ([_operatingSystem JR.null])
       (let/ec jreturn
@@ -34,6 +35,7 @@
             (begin
             (jreturn (ColorFillPaintable.jnew_1 _basicColor)))))))))
 (define (ColorFillPaintableFactory.jclassValue) ColorFillPaintableFactory%)
+(JR.registerType "ColorFillPaintableFactory" ColorFillPaintableFactory%)
 
 (define ColorFillPaintableFactory.jcell_instance 'jnone)
 (define (ColorFillPaintableFactory.jstatic_instance)

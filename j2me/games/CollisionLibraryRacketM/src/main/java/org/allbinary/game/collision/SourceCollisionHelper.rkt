@@ -23,6 +23,7 @@
 (define SourceCollisionHelper%
   (class CollisionHelper%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.SourceCollisionHelper")
     (define/override (jm_isCollidable_1 _layerInterface)
     (let ()
       (let/ec jreturn
@@ -31,6 +32,7 @@
             (jreturn #t)))
         (jreturn #f))))))
 (define (SourceCollisionHelper.jclassValue) SourceCollisionHelper%)
+(JR.registerType "SourceCollisionHelper" SourceCollisionHelper%)
 
 (JR.registerClass! SourceCollisionHelper% CollisionHelper% #f)
 

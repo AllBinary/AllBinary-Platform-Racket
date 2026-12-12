@@ -23,8 +23,10 @@
 ;Use 8hz16bitmono for most J2ME
 (define GameBeginSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.GameBeginSound")))
 (define (GameBeginSound.jclassValue) GameBeginSound%)
+(JR.registerType "GameBeginSound" GameBeginSound%)
 
 (JR.registerClass! GameBeginSound% CompositeSound% #f)
 

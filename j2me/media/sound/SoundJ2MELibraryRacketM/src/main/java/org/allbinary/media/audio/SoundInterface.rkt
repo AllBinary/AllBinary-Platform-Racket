@@ -21,6 +21,7 @@
 (define SoundInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.SoundInterface")
     (define/public (jm_getResource_0)
       (raise (JR.newException "AbstractMethodError" "getResource")))
     (define/public (jm_getPlayerP_0)
@@ -28,6 +29,7 @@
     (define/public (jm_init_0)
       (raise (JR.newException "AbstractMethodError" "init")))))
 (define (SoundInterface.jclassValue) SoundInterface%)
+(JR.registerType "SoundInterface" SoundInterface%)
 
 (define (SoundInterface.jinit_0 this)
   (void))

@@ -30,6 +30,7 @@
 (define BaseGameStatistics%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.BaseGameStatistics")
     (field [f_timeDelayHelper JR.null])
     (field [f_updateDelayHelper JR.null])
     (field [f_totalRefreshes 0])
@@ -70,7 +71,7 @@
         (set! _elapsed (JR.send (JR.get-field f_timeDelayHelper this) jm_getElapsed_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this))))
         (if (> _elapsed 1)
             (begin
-            (set! _time (JR.i16 (JR.i32 (JR.ldiv (JR.get-field f_totalRefreshes this) (arithmetic-shift _elapsed (- (bitwise-and (JR.get-field f_DEFAULT_SCALE_FACTOR this) 63)))))))
+            (set! _time (JR.castIntegral 'SHORT (JR.ldiv (JR.get-field f_totalRefreshes this) (arithmetic-shift _elapsed (- (bitwise-and (JR.get-field f_DEFAULT_SCALE_FACTOR this) 63))))))
             (jreturn _time))
             (begin
             (jreturn 0))))))
@@ -85,7 +86,7 @@
         (set! _totalTime (arithmetic-shift _totalTime (- (bitwise-and (JR.get-field f_DEFAULT_SCALE_FACTOR this) 63))))
         (when (and (> _totalTime 0) (JR.send (JR.get-field f_updateDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this))))
             (begin
-            (set! _framesPerSec (JR.i32 (JR.ldiv (JR.get-field f_totalFrames this) _totalTime)))
+            (set! _framesPerSec (JR.castIntegral 'INT (JR.ldiv (JR.get-field f_totalFrames this) _totalTime)))
             (if (< _framesPerSec 10)
                 (begin
                 (vector-set! (vector-ref (JR.get-field f_CHAR_ARRAY this) 1) 0 (JR.get-field f_SPACE_CHAR this))
@@ -99,7 +100,7 @@
                 (begin
                 (vector-set! (vector-ref (JR.get-field f_CHAR_ARRAY this) 1) 0 (JR.get-field f_PLUS_CHAR this))
                 (vector-set! (vector-ref (JR.get-field f_CHAR_ARRAY this) 1) 1 (JR.get-field f_PLUS_CHAR this)))))
-            (set! _refreshesPerSec (JR.i32 (JR.ldiv (JR.get-field f_totalRefreshes this) _totalTime)))
+            (set! _refreshesPerSec (JR.castIntegral 'INT (JR.ldiv (JR.get-field f_totalRefreshes this) _totalTime)))
             (if (< _refreshesPerSec 10)
                 (begin
                 (vector-set! (vector-ref (JR.get-field f_CHAR_ARRAY this) 3) 0 (JR.get-field f_X_CHAR this))
@@ -163,22 +164,23 @@
             (begin
             (jreturn (JR.get-field f_NOT this)))))))))
 (define (BaseGameStatistics.jclassValue) BaseGameStatistics%)
+(JR.registerType "BaseGameStatistics" BaseGameStatistics%)
 
 (define (BaseGameStatistics.jinit_0 this)
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
-    (JR.set-field! f_updateDelayHelper this (TimeDelayHelper.jnew_1 2000))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
+    (set-field! f_updateDelayHelper this (TimeDelayHelper.jnew_1 2000))
     
     
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
-    (JR.set-field! f_DEFAULT_SCALE_FACTOR this (JR.get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
-    (JR.set-field! f_NOT this "Not enough Time to Calculate")
-    (JR.set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_STRING_ARRAY this (vector " Total Time: " (JR.get-field f_EMPTY_STRING this) " Total Frames: " (JR.get-field f_EMPTY_STRING this) " Frames/10 Sec: " (JR.get-field f_EMPTY_STRING this) " Total Paints: " (JR.get-field f_EMPTY_STRING this) " Paints/10 Sec: " (JR.get-field f_EMPTY_STRING this)))
-    (JR.set-field! f_SPACE_CHAR this 32)
-    (JR.set-field! f_PLUS_CHAR this (char->integer #\+))
-    (JR.set-field! f_X_CHAR this (char->integer #\X))
-    (JR.set-field! f_CHAR_ARRAY this (vector (JR.typedArray #\C (vector (char->integer #\F) (char->integer #\r) (char->integer #\a) (char->integer #\m) (char->integer #\e) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X))) (JR.typedArray #\C (vector (char->integer #\P) (char->integer #\a) (char->integer #\i) (char->integer #\n) (char->integer #\t) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X)))))
-    (JR.set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_DEFAULT_SCALE_FACTOR this (JR.get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
+    (set-field! f_NOT this "Not enough Time to Calculate")
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_STRING_ARRAY this (vector " Total Time: " (JR.get-field f_EMPTY_STRING this) " Total Frames: " (JR.get-field f_EMPTY_STRING this) " Frames/10 Sec: " (JR.get-field f_EMPTY_STRING this) " Total Paints: " (JR.get-field f_EMPTY_STRING this) " Paints/10 Sec: " (JR.get-field f_EMPTY_STRING this)))
+    (set-field! f_SPACE_CHAR this 32)
+    (set-field! f_PLUS_CHAR this (char->integer #\+))
+    (set-field! f_X_CHAR this (char->integer #\X))
+    (set-field! f_CHAR_ARRAY this (vector (JR.typedArray #\C (vector (char->integer #\F) (char->integer #\r) (char->integer #\a) (char->integer #\m) (char->integer #\e) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X))) (JR.typedArray #\C (vector (char->integer #\P) (char->integer #\a) (char->integer #\i) (char->integer #\n) (char->integer #\t) (char->integer #\s) (char->integer #\/) (char->integer #\1) (char->integer #\0) 32 (char->integer #\S) (char->integer #\e) (char->integer #\c) (char->integer #\:))) (JR.typedArray #\C (vector (char->integer #\X) (char->integer #\X)))))
+    (set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BaseGameStatistics.jnew_0)

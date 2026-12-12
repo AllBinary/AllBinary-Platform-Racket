@@ -24,8 +24,10 @@
 
 (define GPointCircularPool%
   (class BaseCircularPool%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.GPointCircularPool")))
 (define (GPointCircularPool.jclassValue) GPointCircularPool%)
+(JR.registerType "GPointCircularPool" GPointCircularPool%)
 
 (JR.registerClass! GPointCircularPool% BaseCircularPool% #f)
 

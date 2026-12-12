@@ -22,6 +22,7 @@
 (define OnDemandResourcesFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.resources.OnDemandResourcesFactory")
     (define/public (jm_size_0)
     (let ()
       (let/ec jreturn
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES)))))))
 (define (OnDemandResourcesFactory.jclassValue) OnDemandResourcesFactory%)
+(JR.registerType "OnDemandResourcesFactory" OnDemandResourcesFactory%)
 
 (define (OnDemandResourcesFactory.jinit_0 this)
   (void))

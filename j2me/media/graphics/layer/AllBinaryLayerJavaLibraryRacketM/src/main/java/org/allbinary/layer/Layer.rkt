@@ -26,6 +26,7 @@
 (define Layer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.Layer")
     (field [f_logUtil JR.null])
     (field [f_x 0])
     (field [f_y 0])
@@ -106,6 +107,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (Layer.jclassValue) Layer%)
+(JR.registerType "Layer" Layer%)
 
 (define Layer.jcell_ID 'jnone)
 (define (Layer.jstatic_ID)
@@ -114,13 +116,13 @@
 (define (Layer.jsetstatic_ID value) (set! Layer.jcell_ID value))
 
 (define (Layer.jinit_2 this _width _height)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
-    (JR.set-field! f_z this 3)
+    (set-field! f_z this 3)
     
     
-    (JR.set-field! f_visible this #t)
+    (set-field! f_visible this #t)
     (let ()
       (let/ec jreturn
         (JR.send this jm_setLayerWidth_1 _width)

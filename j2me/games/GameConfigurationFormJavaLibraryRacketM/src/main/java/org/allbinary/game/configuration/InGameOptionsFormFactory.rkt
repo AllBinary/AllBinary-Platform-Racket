@@ -26,14 +26,15 @@
 (define InGameOptionsFormFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.InGameOptionsFormFactory")
     (field [f_logUtil JR.null])
     (field [f_SINGLETON JR.null])
     (define/public (jm_init_5 _commandListener _initInterface _title _backgrounBasicColor _foregroundBasicColor)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)))])
             (when (eq? (JR.get-field f_SINGLETON this) (CommandForm.jm_getNullCommandForm_0))
                 (begin
                 (JR.send _initInterface jm_init_0)
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_SINGLETON this)))))))
 (define (InGameOptionsFormFactory.jclassValue) InGameOptionsFormFactory%)
+(JR.registerType "InGameOptionsFormFactory" InGameOptionsFormFactory%)
 
 (define InGameOptionsFormFactory.jcell_instance 'jnone)
 (define (InGameOptionsFormFactory.jstatic_instance)
@@ -51,8 +53,8 @@
 (define (InGameOptionsFormFactory.jsetstatic_instance value) (set! InGameOptionsFormFactory.jcell_instance value))
 
 (define (InGameOptionsFormFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_SINGLETON this (CommandForm.jm_getNullCommandForm_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_SINGLETON this (CommandForm.jm_getNullCommandForm_0))
   (void))
 (define (InGameOptionsFormFactory.jnew_0)
   (define this (new InGameOptionsFormFactory% [jclass "InGameOptionsFormFactory"]))

@@ -22,12 +22,14 @@
 (define InputProcessorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.InputProcessorFactory")
     (field [f_inputProcessor JR.null])
     (define/public (jm_getInputProcessor_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_inputProcessor this)))))))
 (define (InputProcessorFactory.jclassValue) InputProcessorFactory%)
+(JR.registerType "InputProcessorFactory" InputProcessorFactory%)
 
 (define InputProcessorFactory.jcell_instance 'jnone)
 (define (InputProcessorFactory.jstatic_instance)
@@ -36,7 +38,7 @@
 (define (InputProcessorFactory.jsetstatic_instance value) (set! InputProcessorFactory.jcell_instance value))
 
 (define (InputProcessorFactory.jinit_0 this)
-    (JR.set-field! f_inputProcessor this (InputProcessor.jnew_0))
+    (set-field! f_inputProcessor this (InputProcessor.jnew_0))
   (void))
 (define (InputProcessorFactory.jnew_0)
   (define this (new InputProcessorFactory% [jclass "InputProcessorFactory"]))

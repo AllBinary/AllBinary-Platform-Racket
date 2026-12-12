@@ -42,8 +42,8 @@
     (let ([_scaleFactorValue JR.null][_xVector JR.null][_yVector JR.null])
       (let/ec jreturn
         (set! _scaleFactorValue (JR.send (JR.get-field f_speedBasicDecimal this) jm_getScaledFactorValue_0))
-        (set! _xVector (JR.i32 (JR.ldiv (JR.send (JR.get-field f_axisMathVectorUtil this) jm_calculateX_2 _radius _angle) _scaleFactorValue)))
-        (set! _yVector (JR.i32 (JR.ldiv (JR.send (JR.get-field f_axisMathVectorUtil this) jm_calculateY_2 _radius _angle) _scaleFactorValue)))
+        (set! _xVector (JR.castIntegral 'INT (JR.ldiv (JR.send (JR.get-field f_axisMathVectorUtil this) jm_calculateX_2 _radius _angle) _scaleFactorValue)))
+        (set! _yVector (JR.castIntegral 'INT (JR.ldiv (JR.send (JR.get-field f_axisMathVectorUtil this) jm_calculateY_2 _radius _angle) _scaleFactorValue)))
         (JR.send _layer jm_moveDXYZ_3 _xVector _yVector 0))))
     (define/override (jm_process_1 _layer)
     (let ()
@@ -81,8 +81,8 @@
 (define (NoZBasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (Movement.jinit_0 this)
     
-    (JR.set-field! f_speedBasicDecimal this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
-    (JR.set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
+    (set-field! f_speedBasicDecimal this (BasicDecimal.jstatic_ZERO_BIGDECIMAL))
+    (set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setSpeedBasicDecimal_1 _basicDecimal)

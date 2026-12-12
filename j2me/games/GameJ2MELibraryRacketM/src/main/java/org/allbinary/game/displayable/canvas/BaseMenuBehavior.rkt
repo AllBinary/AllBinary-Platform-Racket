@@ -22,6 +22,7 @@
 (define BaseMenuBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.BaseMenuBehavior")
     (define/public (jm_onDisplayChangeEvent_2 _allBinaryGameCanvas _displayChangeEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -42,6 +43,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (BaseMenuBehavior.jclassValue) BaseMenuBehavior%)
+(JR.registerType "BaseMenuBehavior" BaseMenuBehavior%)
 
 (define BaseMenuBehavior.jcell_instance 'jnone)
 (define (BaseMenuBehavior.jstatic_instance)

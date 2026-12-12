@@ -22,6 +22,7 @@
 (define UrlGlobalsInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.UrlGlobalsInterface")
     (define/public (jm_getMainPath_0)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (UrlGlobalsInterface.jclassValue) UrlGlobalsInterface%)
+(JR.registerType "UrlGlobalsInterface" UrlGlobalsInterface%)
 
 (define (UrlGlobalsInterface.jinit_0 this)
   (void))

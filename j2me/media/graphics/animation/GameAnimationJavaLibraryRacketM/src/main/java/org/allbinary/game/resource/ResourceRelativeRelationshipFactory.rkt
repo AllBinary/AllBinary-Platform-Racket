@@ -26,6 +26,7 @@
 (define ResourceRelativeRelationshipFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.ResourceRelativeRelationshipFactory")
     (field [f_basicArrayListUtil JR.null])
     (field [f_hashtable JR.null])
     (field [f_initialized #f])
@@ -67,10 +68,11 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_initialized this)))))))
 (define (ResourceRelativeRelationshipFactory.jclassValue) ResourceRelativeRelationshipFactory%)
+(JR.registerType "ResourceRelativeRelationshipFactory" ResourceRelativeRelationshipFactory%)
 
 (define (ResourceRelativeRelationshipFactory.jinit_0 this)
-    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     
   (void))
 (define (ResourceRelativeRelationshipFactory.jnew_0)

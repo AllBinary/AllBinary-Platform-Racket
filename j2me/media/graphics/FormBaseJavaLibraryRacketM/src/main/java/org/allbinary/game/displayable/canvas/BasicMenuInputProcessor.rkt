@@ -27,6 +27,7 @@
 (define BasicMenuInputProcessor%
   (class PlayerGameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.BasicMenuInputProcessor")
     (field [f_motionGestureEventList JR.null])
     (field [f_canvas JR.null])
     (define/public (jm_onMotionGestureEvent_1 _motionGestureEvent)
@@ -49,13 +50,14 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (BasicMenuInputProcessor.jclassValue) BasicMenuInputProcessor%)
+(JR.registerType "BasicMenuInputProcessor" BasicMenuInputProcessor%)
 
 (JR.registerClass! BasicMenuInputProcessor% PlayerGameInput% #f)
 
 (define (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
   (PlayerGameInput.jinit_3 this _gameKeyEventList (BasicArrayListD.jnew_0) _playerInputId)
-    (JR.set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_canvas this (NullCanvas.jstatic_NULL_CANVAS))
+    (set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
+    (set-field! f_canvas this (NullCanvas.jstatic_NULL_CANVAS))
     (let ()
       (let/ec jreturn
         (void)

@@ -23,11 +23,13 @@
 (define AnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationInterface")
     (define/public (jm_nextFrame_0)
       (raise (JR.newException "AbstractMethodError" "nextFrame")))
     (define/public (jm_paintThreedXYZ_4 _graphics _x _y _z)
       (raise (JR.newException "AbstractMethodError" "paintThreedXYZ")))))
 (define (AnimationInterface.jclassValue) AnimationInterface%)
+(JR.registerType "AnimationInterface" AnimationInterface%)
 
 (define (AnimationInterface.jinit_0 this)
   (void))

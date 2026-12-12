@@ -23,9 +23,11 @@
 (define AnimationListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationListener")
     (define/public (jm_onEnd_0)
       (raise (JR.newException "AbstractMethodError" "onEnd")))))
 (define (AnimationListener.jclassValue) AnimationListener%)
+(JR.registerType "AnimationListener" AnimationListener%)
 
 (define (AnimationListener.jinit_0 this)
   (void))

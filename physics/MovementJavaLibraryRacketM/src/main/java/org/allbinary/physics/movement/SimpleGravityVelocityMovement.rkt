@@ -25,6 +25,7 @@
 (define SimpleGravityVelocityMovement%
   (class BasicConstantVelocityMovement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.SimpleGravityVelocityMovement")
     (field [f_gravityUtil JR.null])
     (define/override (jm_process_1 _layer)
     (let ()
@@ -32,12 +33,13 @@
         (JR.send (JR.get-field f_gravityUtil this) jm_process_2 (JR.send this jm_getVelocityProperties_0) (JR.get-field f_GAME_GRAVITY_VELOCITY (JR.get-field f_gravityUtil this)))
         (super jm_process_1 _layer))))))
 (define (SimpleGravityVelocityMovement.jclassValue) SimpleGravityVelocityMovement%)
+(JR.registerType "SimpleGravityVelocityMovement" SimpleGravityVelocityMovement%)
 
 (JR.registerClass! SimpleGravityVelocityMovement% BasicConstantVelocityMovement% #f)
 
 (define (SimpleGravityVelocityMovement.jinit_1 this _speedBasicDecimal)
-  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0))))
-    (JR.set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0))))
+    (set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

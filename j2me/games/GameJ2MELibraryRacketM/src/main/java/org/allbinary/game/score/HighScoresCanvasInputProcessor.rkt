@@ -24,6 +24,7 @@
 (define HighScoresCanvasInputProcessor%
   (class PlayerGameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresCanvasInputProcessor")
     (field [f_highScoresCanvas JR.null])
     (define/public (jm_open_0)
     (let ()
@@ -54,6 +55,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_highScoresCanvas this)))))))
 (define (HighScoresCanvasInputProcessor.jclassValue) HighScoresCanvasInputProcessor%)
+(JR.registerType "HighScoresCanvasInputProcessor" HighScoresCanvasInputProcessor%)
 
 (JR.registerClass! HighScoresCanvasInputProcessor% PlayerGameInput% #f)
 

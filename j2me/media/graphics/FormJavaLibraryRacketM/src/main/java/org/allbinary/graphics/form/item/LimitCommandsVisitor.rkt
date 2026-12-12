@@ -27,6 +27,7 @@
 (define LimitCommandsVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.LimitCommandsVisitor")
     (field [f_isNotSmallDisplay #f])
     (define/override (jm_visit_1 _anyType)
     (let ([_command JR.null][_booleanFactory JR.null])
@@ -39,6 +40,7 @@
             (begin
             (jreturn (JR.get-field f_FALSE _booleanFactory)))))))))
 (define (LimitCommandsVisitor.jclassValue) LimitCommandsVisitor%)
+(JR.registerType "LimitCommandsVisitor" LimitCommandsVisitor%)
 
 (JR.registerClass! LimitCommandsVisitor% Visitor% #f)
 

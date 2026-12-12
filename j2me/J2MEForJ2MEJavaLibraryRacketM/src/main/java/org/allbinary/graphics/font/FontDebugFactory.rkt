@@ -21,11 +21,13 @@
 (define FontDebugFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.font.FontDebugFactory")
     (define/public (jm_setFont_2 _font _graphics)
     (let ()
       (let/ec jreturn
         (JR.send _graphics jm_setFont_1 _font))))))
 (define (FontDebugFactory.jclassValue) FontDebugFactory%)
+(JR.registerType "FontDebugFactory" FontDebugFactory%)
 
 (define FontDebugFactory.jcell_instance 'jnone)
 (define (FontDebugFactory.jstatic_instance)

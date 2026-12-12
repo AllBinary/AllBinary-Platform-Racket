@@ -25,6 +25,7 @@
 (define EarlySoundsFactory%
   (class BaseSoundsFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.EarlySoundsFactory")
     (define/override (jm_getSoundInterfaceArray_0)
     (let ([_soundInterfaceArray JR.null][_index JR.null])
       (let/ec jreturn
@@ -34,6 +35,7 @@
         (vector-set! _soundInterfaceArray (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (ErrorSound.jm_getInstance_0))
         (jreturn _soundInterfaceArray))))))
 (define (EarlySoundsFactory.jclassValue) EarlySoundsFactory%)
+(JR.registerType "EarlySoundsFactory" EarlySoundsFactory%)
 
 (JR.registerClass! EarlySoundsFactory% BaseSoundsFactory% #f)
 

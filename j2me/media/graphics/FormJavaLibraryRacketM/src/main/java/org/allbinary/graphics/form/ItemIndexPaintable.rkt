@@ -21,11 +21,13 @@
 (define ItemIndexPaintable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ItemIndexPaintable")
     (define/public (jm_paint_5 _graphics _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (ItemIndexPaintable.jclassValue) ItemIndexPaintable%)
+(JR.registerType "ItemIndexPaintable" ItemIndexPaintable%)
 
 (define ItemIndexPaintable.jcell_instance 'jnone)
 (define (ItemIndexPaintable.jstatic_instance)

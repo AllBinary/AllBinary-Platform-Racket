@@ -28,6 +28,7 @@
 (define GameCanvasRunnableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCanvasRunnableInterface")
     (define/public (jm_getTitle_0)
       (raise (JR.newException "AbstractMethodError" "getTitle")))
     (define/public (jm_isInitialized_0)
@@ -57,6 +58,7 @@
     (define/public (jm_getType_0)
       (raise (JR.newException "AbstractMethodError" "getType")))))
 (define (GameCanvasRunnableInterface.jclassValue) GameCanvasRunnableInterface%)
+(JR.registerType "GameCanvasRunnableInterface" GameCanvasRunnableInterface%)
 
 (define (GameCanvasRunnableInterface.jinit_0 this)
   (void))

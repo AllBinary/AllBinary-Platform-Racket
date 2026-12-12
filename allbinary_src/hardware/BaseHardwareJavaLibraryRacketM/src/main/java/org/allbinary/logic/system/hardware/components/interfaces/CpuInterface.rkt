@@ -21,6 +21,7 @@
 (define CpuInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.CpuInterface")
     (define/public (jm_getProcessor_0)
       (raise (JR.newException "AbstractMethodError" "getProcessor")))
     (define/public (jm_getVendorId_0)
@@ -40,6 +41,7 @@
     (define/public (jm_compareTo_1 _cpuInterface)
       (raise (JR.newException "AbstractMethodError" "compareTo")))))
 (define (CpuInterface.jclassValue) CpuInterface%)
+(JR.registerType "CpuInterface" CpuInterface%)
 
 (define (CpuInterface.jinit_0 this)
   (void))

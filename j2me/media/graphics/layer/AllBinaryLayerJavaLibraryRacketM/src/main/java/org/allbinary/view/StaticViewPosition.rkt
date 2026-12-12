@@ -23,6 +23,7 @@
 (define StaticViewPosition%
   (class ViewPosition%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.StaticViewPosition")
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_getRawZ_0)))))))
 (define (StaticViewPosition.jclassValue) StaticViewPosition%)
+(JR.registerType "StaticViewPosition" StaticViewPosition%)
 
 (JR.registerClass! StaticViewPosition% ViewPosition% #f)
 

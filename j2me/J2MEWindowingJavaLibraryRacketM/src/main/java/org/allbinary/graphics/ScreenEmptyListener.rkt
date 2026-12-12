@@ -23,6 +23,7 @@
 (define ScreenEmptyListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ScreenEmptyListener")
     (define/public (jm_onFullScreen_1 _isFullScreen)
     (let ()
       (let/ec jreturn (void))))
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ScreenEmptyListener.jclassValue) ScreenEmptyListener%)
+(JR.registerType "ScreenEmptyListener" ScreenEmptyListener%)
 
 (define (ScreenEmptyListener.jinit_0 this)
   (void))

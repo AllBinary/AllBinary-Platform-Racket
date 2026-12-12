@@ -21,9 +21,11 @@
 (define ArtificialIntelligenceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligenceFactoryInterface")
     (define/public (jm_getInstance_1 _anyType)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (ArtificialIntelligenceFactoryInterface.jclassValue) ArtificialIntelligenceFactoryInterface%)
+(JR.registerType "ArtificialIntelligenceFactoryInterface" ArtificialIntelligenceFactoryInterface%)
 
 (define (ArtificialIntelligenceFactoryInterface.jinit_0 this)
   (void))

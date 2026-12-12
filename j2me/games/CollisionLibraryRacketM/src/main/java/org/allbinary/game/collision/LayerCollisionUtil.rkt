@@ -26,12 +26,14 @@
 (define LayerCollisionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.LayerCollisionUtil")
     (field [f_collisionProcessor JR.null])
     (define/public (jm_isCollision_2 _myLayer _myLayer2)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_collisionProcessor this) jm_isCollision_2 _myLayer _myLayer2)))))))
 (define (LayerCollisionUtil.jclassValue) LayerCollisionUtil%)
+(JR.registerType "LayerCollisionUtil" LayerCollisionUtil%)
 
 (define LayerCollisionUtil.jcell_instance 'jnone)
 (define (LayerCollisionUtil.jstatic_instance)

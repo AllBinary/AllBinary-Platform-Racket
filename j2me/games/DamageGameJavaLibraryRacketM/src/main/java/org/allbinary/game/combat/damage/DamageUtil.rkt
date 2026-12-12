@@ -23,6 +23,7 @@
 (define DamageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.DamageUtil")
     (field [f_logUtil JR.null])
     (field [f_COLLIDE JR.null])
     (define/public (jm_process_2 _damageableInterface _damageableInterface2)
@@ -45,6 +46,7 @@
             (JR.send _stringBuffer jm_appendint_1 _damage)
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) _collidableInterfaceCompositeInterface1 (JR.get-field f_COLLIDE this)))))))))
 (define (DamageUtil.jclassValue) DamageUtil%)
+(JR.registerType "DamageUtil" DamageUtil%)
 
 (define DamageUtil.jcell_instance 'jnone)
 (define (DamageUtil.jstatic_instance)
@@ -53,8 +55,8 @@
 (define (DamageUtil.jsetstatic_instance value) (set! DamageUtil.jcell_instance value))
 
 (define (DamageUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_COLLIDE this "collide")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_COLLIDE this "collide")
     (let ()
       (let/ec jreturn (void))))
 (define (DamageUtil.jnew_0)

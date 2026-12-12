@@ -25,6 +25,7 @@
 (define Scoreable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.Scoreable")
     (field [f_points 0])
     (define/public (jm_addPoints_1 _points)
     (let ()
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_points this)))))))
 (define (Scoreable.jclassValue) Scoreable%)
+(JR.registerType "Scoreable" Scoreable%)
 
 (define Scoreable.jcell_ID 'jnone)
 (define (Scoreable.jstatic_ID)

@@ -21,10 +21,12 @@
 (define ThreadPoolStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadPoolStrings")
     (field [f_ADD_TASK JR.null])
     (field [f_START_TASK JR.null])
     (field [f_COMPLETE_TASK JR.null])))
 (define (ThreadPoolStrings.jclassValue) ThreadPoolStrings%)
+(JR.registerType "ThreadPoolStrings" ThreadPoolStrings%)
 
 (define ThreadPoolStrings.jcell_instance 'jnone)
 (define (ThreadPoolStrings.jstatic_instance)
@@ -33,9 +35,9 @@
 (define (ThreadPoolStrings.jsetstatic_instance value) (set! ThreadPoolStrings.jcell_instance value))
 
 (define (ThreadPoolStrings.jinit_0 this)
-    (JR.set-field! f_ADD_TASK this "addTask")
-    (JR.set-field! f_START_TASK this "Started Task: ")
-    (JR.set-field! f_COMPLETE_TASK this "Completed Task: ")
+    (set-field! f_ADD_TASK this "addTask")
+    (set-field! f_START_TASK this "Started Task: ")
+    (set-field! f_COMPLETE_TASK this "Completed Task: ")
   (void))
 (define (ThreadPoolStrings.jnew_0)
   (define this (new ThreadPoolStrings% [jclass "ThreadPoolStrings"]))

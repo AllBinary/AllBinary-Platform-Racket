@@ -139,13 +139,13 @@
 (define (PersistentInputMapping.jsetstatic_instance value) (set! PersistentInputMapping.jcell_instance value))
 
 (define (PersistentInputMapping.jinit_1 this _name)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
-    (JR.set-field! f_inputMapping this (InputToGameKeyMapping.jnew_0))
-    (JR.set-field! f_inputMappingEventListenerInterface this (NullInputMappingEventListener.jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (set-field! f_inputMapping this (InputToGameKeyMapping.jnew_0))
+    (set-field! f_inputMappingEventListenerInterface this (NullInputMappingEventListener.jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER))
     
-    (JR.set-field! f_inputMappingEvent this (InputMappingEvent.jnew_1 this))
+    (set-field! f_inputMappingEvent this (InputMappingEvent.jnew_1 this))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_inputPersistance this (InputPersistance.jnew_1 _name)))))

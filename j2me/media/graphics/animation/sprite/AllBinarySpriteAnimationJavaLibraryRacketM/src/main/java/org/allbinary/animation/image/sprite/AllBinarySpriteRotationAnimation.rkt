@@ -57,14 +57,14 @@
     (define/override (jm_adjustFrame_1 _angle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))))
+        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.castIntegral 'INT (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0)))))))))
 (define (AllBinarySpriteRotationAnimation.jclassValue) AllBinarySpriteRotationAnimation%)
 (JR.registerType "AllBinarySpriteRotationAnimation" AllBinarySpriteRotationAnimation%)
 
 (JR.registerClass! AllBinarySpriteRotationAnimation% HackRotationSpriteIndexedAnimation% #f)
 
 (define (AllBinarySpriteRotationAnimation.jinit_3 this _sprite _image _animationBehavior)
-  (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send _sprite jm_getRawFrameCount_0)))) _animationBehavior)
+  (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image (AngleInfo.jm_getInstance_1 (JR.castIntegral 'SHORT (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.send _sprite jm_getRawFrameCount_0)))) _animationBehavior)
     (let ()
       (let/ec jreturn
         (void)

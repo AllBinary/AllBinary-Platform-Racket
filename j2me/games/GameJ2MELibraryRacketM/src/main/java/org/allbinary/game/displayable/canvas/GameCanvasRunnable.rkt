@@ -52,10 +52,10 @@
 
 (define (GameCanvasRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_gameTickDisplayInfoSingleton this (GameTickDisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_gameTickDisplayInfoSingleton this (GameTickDisplayInfoSingleton.jm_getInstance_0))
     
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))

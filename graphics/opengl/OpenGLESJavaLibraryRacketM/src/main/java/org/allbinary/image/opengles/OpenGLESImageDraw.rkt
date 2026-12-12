@@ -21,6 +21,7 @@
 (define OpenGLESImageDraw%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESImageDraw")
     (define/public (jm_drawRegion_9 _gl _viewHeight _x_src _y_src _width _height _x _y _z)
     (let ()
       (let/ec jreturn (void))))
@@ -28,6 +29,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLESImageDraw.jclassValue) OpenGLESImageDraw%)
+(JR.registerType "OpenGLESImageDraw" OpenGLESImageDraw%)
 
 (define OpenGLESImageDraw.jcell_instance 'jnone)
 (define (OpenGLESImageDraw.jstatic_instance)

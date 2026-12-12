@@ -21,9 +21,11 @@
 (define LifeInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.life.LifeInterfaceCompositeInterface")
     (define/public (jm_getLifeInterface_0)
       (raise (JR.newException "AbstractMethodError" "getLifeInterface")))))
 (define (LifeInterfaceCompositeInterface.jclassValue) LifeInterfaceCompositeInterface%)
+(JR.registerType "LifeInterfaceCompositeInterface" LifeInterfaceCompositeInterface%)
 
 (define (LifeInterfaceCompositeInterface.jinit_0 this)
   (void))

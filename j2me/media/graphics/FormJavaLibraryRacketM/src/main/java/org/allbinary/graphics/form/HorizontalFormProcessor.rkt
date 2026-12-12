@@ -23,6 +23,7 @@
 (define HorizontalFormProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.HorizontalFormProcessor")
     (field [f_scrollCurrentSelectionForm JR.null])
     (define/override (jm_process_0)
     (let ()
@@ -30,6 +31,7 @@
         (JR.send (JR.get-field f_scrollCurrentSelectionForm this) jm_processHorizontalForm_0)
         (JR.set-field! f_processor (JR.get-field f_scrollCurrentSelectionForm this) (Processor.jm_getInstance_0)))))))
 (define (HorizontalFormProcessor.jclassValue) HorizontalFormProcessor%)
+(JR.registerType "HorizontalFormProcessor" HorizontalFormProcessor%)
 
 (JR.registerClass! HorizontalFormProcessor% Processor% #f)
 

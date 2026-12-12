@@ -49,7 +49,7 @@
   (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     
     
-    (JR.set-field! f_NAME_LABEL this " GameInputProcessorInterface: ")
+    (set-field! f_NAME_LABEL this " GameInputProcessorInterface: ")
     (let ()
       (let/ec jreturn
         (void)

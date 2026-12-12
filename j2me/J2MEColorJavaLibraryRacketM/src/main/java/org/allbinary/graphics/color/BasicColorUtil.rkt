@@ -21,6 +21,7 @@
 (define BasicColorUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColorUtil")
     (field [f_ZERO_ARRAY JR.null])
     (field [f_ALPHA 0])
     (field [f_isAlpha #f])
@@ -51,6 +52,7 @@
       (let/ec jreturn
         (jreturn (bitwise-ior (JR.i32 (- #xFFFFFF _color)) (JR.get-field f_ALPHA this))))))))
 (define (BasicColorUtil.jclassValue) BasicColorUtil%)
+(JR.registerType "BasicColorUtil" BasicColorUtil%)
 
 (define BasicColorUtil.jcell_instance 'jnone)
 (define (BasicColorUtil.jstatic_instance)
@@ -59,10 +61,10 @@
 (define (BasicColorUtil.jsetstatic_instance value) (set! BasicColorUtil.jcell_instance value))
 
 (define (BasicColorUtil.jinit_0 this)
-    (JR.set-field! f_ZERO_ARRAY this (JR.newArray JR.null 0))
-    (JR.set-field! f_ALPHA this #xFF000000)
-    (JR.set-field! f_isAlpha this #t)
-    (JR.set-field! f_ffOpaque this #t)
+    (set-field! f_ZERO_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_ALPHA this (JR.castIntegral 'INT (JR.i32 #xFF000000)))
+    (set-field! f_isAlpha this #t)
+    (set-field! f_ffOpaque this #t)
   (void))
 (define (BasicColorUtil.jnew_0)
   (define this (new BasicColorUtil% [jclass "BasicColorUtil"]))

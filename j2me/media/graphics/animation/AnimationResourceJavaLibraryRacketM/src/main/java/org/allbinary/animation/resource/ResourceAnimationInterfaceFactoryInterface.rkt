@@ -21,9 +21,11 @@
 (define ResourceAnimationInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.resource.ResourceAnimationInterfaceFactoryInterface")
     (define/public (jm_getBasicAnimationInterfaceFactoryInstance_1 _resource)
       (raise (JR.newException "AbstractMethodError" "getBasicAnimationInterfaceFactoryInstance")))))
 (define (ResourceAnimationInterfaceFactoryInterface.jclassValue) ResourceAnimationInterfaceFactoryInterface%)
+(JR.registerType "ResourceAnimationInterfaceFactoryInterface" ResourceAnimationInterfaceFactoryInterface%)
 
 (define (ResourceAnimationInterfaceFactoryInterface.jinit_0 this)
   (void))

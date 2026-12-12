@@ -23,6 +23,7 @@
 (define CommandTextItem%
   (class ABTextItem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.CommandTextItem")
     (field [f_command JR.null])
     (define/override (jm_isFocusable_0)
     (let ()
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_command this)))))))
 (define (CommandTextItem.jclassValue) CommandTextItem%)
+(JR.registerType "CommandTextItem" CommandTextItem%)
 
 (JR.registerClass! CommandTextItem% ABTextItem% #f)
 

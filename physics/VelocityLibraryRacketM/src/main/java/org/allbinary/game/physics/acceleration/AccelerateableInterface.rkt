@@ -21,9 +21,11 @@
 (define AccelerateableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.acceleration.AccelerateableInterface")
     (define/public (jm_accelerate_1 _accelerate)
       (raise (JR.newException "AbstractMethodError" "accelerate")))))
 (define (AccelerateableInterface.jclassValue) AccelerateableInterface%)
+(JR.registerType "AccelerateableInterface" AccelerateableInterface%)
 
 (define (AccelerateableInterface.jinit_0 this)
   (void))

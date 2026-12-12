@@ -22,6 +22,7 @@
 (define BasicColorArrayIndexer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColorArrayIndexer")
     (field [f_basicColorArray JR.null])
     (field [f_circularIndexUtil JR.null])
     (define/public (jm_next_0)
@@ -37,6 +38,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_basicColorArray this)))))))
 (define (BasicColorArrayIndexer.jclassValue) BasicColorArrayIndexer%)
+(JR.registerType "BasicColorArrayIndexer" BasicColorArrayIndexer%)
 
 (define (BasicColorArrayIndexer.jinit_1 this _basicColorArray)
     

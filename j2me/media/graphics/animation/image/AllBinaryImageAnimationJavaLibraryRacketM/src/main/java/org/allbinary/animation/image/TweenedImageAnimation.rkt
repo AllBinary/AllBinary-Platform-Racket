@@ -27,6 +27,7 @@
 (define TweenedImageAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.TweenedImageAnimation")
     (field [f_image JR.null])
     (field [f_dx 0])
     (field [f_dy 0])
@@ -80,6 +81,7 @@
       (let/ec jreturn
         (JR.send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (JR.get-field f_image this)))))))
 (define (TweenedImageAnimation.jclassValue) TweenedImageAnimation%)
+(JR.registerType "TweenedImageAnimation" TweenedImageAnimation%)
 
 (JR.registerClass! TweenedImageAnimation% IndexedAnimation% #f)
 
@@ -90,7 +92,7 @@
     
     
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

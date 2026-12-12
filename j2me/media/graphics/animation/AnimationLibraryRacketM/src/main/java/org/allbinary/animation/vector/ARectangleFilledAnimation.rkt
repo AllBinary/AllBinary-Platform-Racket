@@ -12,6 +12,7 @@
 (define ARectangleFilledAnimation%
   (class RectangleFilledAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.ARectangleFilledAnimation")
     (field [f_x 0])
     (field [f_y 0])
     (define/override (jm_nextFrame_0)
@@ -22,6 +23,7 @@
       (let/ec jreturn
         (super jm_paintXY_3 _graphics (JR.get-field f_x this) (JR.get-field f_y this)))))))
 (define (ARectangleFilledAnimation.jclassValue) ARectangleFilledAnimation%)
+(JR.registerType "ARectangleFilledAnimation" ARectangleFilledAnimation%)
 
 (JR.registerClass! ARectangleFilledAnimation% RectangleFilledAnimation% #f)
 

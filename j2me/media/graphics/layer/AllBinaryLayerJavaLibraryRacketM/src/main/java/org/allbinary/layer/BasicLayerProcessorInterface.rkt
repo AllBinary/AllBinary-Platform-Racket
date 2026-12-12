@@ -21,9 +21,11 @@
 (define BasicLayerProcessorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.BasicLayerProcessorInterface")
     (define/public (jm_process_1 _allBinaryLayerManager)
       (raise (JR.newException "AbstractMethodError" "process")))))
 (define (BasicLayerProcessorInterface.jclassValue) BasicLayerProcessorInterface%)
+(JR.registerType "BasicLayerProcessorInterface" BasicLayerProcessorInterface%)
 
 (define (BasicLayerProcessorInterface.jinit_0 this)
   (void))

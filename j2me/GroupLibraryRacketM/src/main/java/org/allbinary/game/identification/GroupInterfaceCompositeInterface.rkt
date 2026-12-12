@@ -21,9 +21,11 @@
 (define GroupInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.identification.GroupInterfaceCompositeInterface")
     (define/public (jm_getGroupInterface_0)
       (raise (JR.newException "AbstractMethodError" "getGroupInterface")))))
 (define (GroupInterfaceCompositeInterface.jclassValue) GroupInterfaceCompositeInterface%)
+(JR.registerType "GroupInterfaceCompositeInterface" GroupInterfaceCompositeInterface%)
 
 (define (GroupInterfaceCompositeInterface.jinit_0 this)
   (void))

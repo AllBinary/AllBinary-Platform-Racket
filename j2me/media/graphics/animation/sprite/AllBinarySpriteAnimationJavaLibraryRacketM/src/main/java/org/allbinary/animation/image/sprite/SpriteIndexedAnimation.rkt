@@ -29,6 +29,7 @@
 (define SpriteIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.SpriteIndexedAnimation")
     (field [f_sprite JR.null])
     (field [f_image JR.null])
     (field [f_basicColorArray JR.null])
@@ -117,6 +118,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (SpriteIndexedAnimation.jclassValue) SpriteIndexedAnimation%)
+(JR.registerType "SpriteIndexedAnimation" SpriteIndexedAnimation%)
 
 (JR.registerClass! SpriteIndexedAnimation% IndexedAnimation% #f)
 

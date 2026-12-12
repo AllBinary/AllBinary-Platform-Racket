@@ -21,12 +21,14 @@
 (define LockableFeature%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LockableFeature")
     (field [f_name JR.null])
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (LockableFeature.jclassValue) LockableFeature%)
+(JR.registerType "LockableFeature" LockableFeature%)
 
 (define (LockableFeature.jinit_1 this _name)
     

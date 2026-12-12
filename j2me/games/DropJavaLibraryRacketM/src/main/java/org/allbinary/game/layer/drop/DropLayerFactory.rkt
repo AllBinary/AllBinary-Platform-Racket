@@ -23,6 +23,7 @@
 (define DropLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.drop.DropLayerFactory")
     (field [f_list JR.null])
     (field [f_basicArrayListUtil JR.null])
     (define/public (jm_clear_0)
@@ -46,6 +47,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (DropLayerFactory.jclassValue) DropLayerFactory%)
+(JR.registerType "DropLayerFactory" DropLayerFactory%)
 
 (define DropLayerFactory.jcell_DROP_LAYER_FACTORY 'jnone)
 (define (DropLayerFactory.jstatic_DROP_LAYER_FACTORY)
@@ -54,8 +56,8 @@
 (define (DropLayerFactory.jsetstatic_DROP_LAYER_FACTORY value) (set! DropLayerFactory.jcell_DROP_LAYER_FACTORY value))
 
 (define (DropLayerFactory.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (DropLayerFactory.jnew_0)

@@ -46,7 +46,7 @@
         (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
         (when (not (JR.null? (JR.javaClass _anyType)))
             (begin
-            (set! _className (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (JR.get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 (Integer.jm_toHexString_1 (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))) jm_toString_0))))
+            (set! _className (JR.copyString (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (JR.get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 (Integer.jm_toHexString_1 (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))) jm_toString_0)))))
         (set! _message (JR.send (JR.get-field f_logFormatUtil this) jm_getS_3 _className _functionName _specialMessage))
         (JR.print (JR.get-field f_LOG_SUCCESS this))
         (JR.println _message))))
@@ -64,11 +64,12 @@
             (begin
             (set! _hashCodeValue (JR.send (TsUtil.jm_getInstance_0) jm_hashCode_1 _anyType))
             (set! _hexString (Integer.jm_toHexString_1 _hashCodeValue))
-            (set! _className (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (JR.get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 _hexString) jm_toString_0))))
+            (set! _className (JR.copyString (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.javaClass _anyType)) jm_append_1 (JR.get-field f_COLON (CommonSeps.jm_getInstance_0))) jm_append_1 _hexString) jm_toString_0)))))
         (set! _message (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (JR.get-field f_LOG_SUCCESS this))
         (JR.println _message))))))
 (define (LogUtil.jclassValue) LogUtil%)
+(JR.registerType "LogUtil" LogUtil%)
 
 (define LogUtil.jcell_instance 'jnone)
 (define (LogUtil.jstatic_instance)
@@ -77,8 +78,8 @@
 (define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
 (define (LogUtil.jinit_0 this)
-    (JR.set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
-    (JR.set-field! f_LOG_SUCCESS this "org.allbinary: ")
+    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (set-field! f_LOG_SUCCESS this "org.allbinary: ")
     (let ()
       (let/ec jreturn (void))))
 (define (LogUtil.jnew_0)

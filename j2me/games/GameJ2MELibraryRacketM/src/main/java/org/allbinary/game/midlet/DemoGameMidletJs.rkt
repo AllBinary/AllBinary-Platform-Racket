@@ -21,9 +21,11 @@
 (define DemoGameMidletJs%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoGameMidletJs")
     (define/public (jm_createDemoGameCanvasRunnableInterface_0)
       (raise (JR.newException "AbstractMethodError" "createDemoGameCanvasRunnableInterface")))))
 (define (DemoGameMidletJs.jclassValue) DemoGameMidletJs%)
+(JR.registerType "DemoGameMidletJs" DemoGameMidletJs%)
 
 (define (DemoGameMidletJs.jinit_0 this)
   (void))

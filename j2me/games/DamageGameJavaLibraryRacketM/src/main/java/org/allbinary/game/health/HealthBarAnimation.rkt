@@ -69,7 +69,7 @@
 
 (define (HealthBarAnimation.jinit_2 this _layerInterface _location)
   (Animation.jinit_0 this)
-    (JR.set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
     
     
     

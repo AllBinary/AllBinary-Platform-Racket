@@ -23,6 +23,7 @@
 (define PlayerStateUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.PlayerStateUtil")
     (field [f_commonStrings JR.null])
     (field [f_UNREALIZED JR.null])
     (field [f_REALIZED JR.null])
@@ -49,6 +50,7 @@
             (jreturn (JR.get-field f_CLOSED this))))))))
         (jreturn (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this))))))))
 (define (PlayerStateUtil.jclassValue) PlayerStateUtil%)
+(JR.registerType "PlayerStateUtil" PlayerStateUtil%)
 
 (define PlayerStateUtil.jcell_instance 'jnone)
 (define (PlayerStateUtil.jstatic_instance)
@@ -57,12 +59,12 @@
 (define (PlayerStateUtil.jsetstatic_instance value) (set! PlayerStateUtil.jcell_instance value))
 
 (define (PlayerStateUtil.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_UNREALIZED this "UNREALIZED")
-    (JR.set-field! f_REALIZED this "REALIZED")
-    (JR.set-field! f_PREFETCHED this "PREFETCHED")
-    (JR.set-field! f_STARTED this "STARTED")
-    (JR.set-field! f_CLOSED this "CLOSED")
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_UNREALIZED this "UNREALIZED")
+    (set-field! f_REALIZED this "REALIZED")
+    (set-field! f_PREFETCHED this "PREFETCHED")
+    (set-field! f_STARTED this "STARTED")
+    (set-field! f_CLOSED this "CLOSED")
   (void))
 (define (PlayerStateUtil.jnew_0)
   (define this (new PlayerStateUtil% [jclass "PlayerStateUtil"]))

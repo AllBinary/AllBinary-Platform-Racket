@@ -21,6 +21,7 @@
 (define PopupMenuInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PopupMenuInterface")
     (define/public (jm_popupMenu_0)
       (raise (JR.newException "AbstractMethodError" "popupMenu")))
     (define/public (jm_closeMenu_0)
@@ -28,6 +29,7 @@
     (define/public (jm_toggleMenu_0)
       (raise (JR.newException "AbstractMethodError" "toggleMenu")))))
 (define (PopupMenuInterface.jclassValue) PopupMenuInterface%)
+(JR.registerType "PopupMenuInterface" PopupMenuInterface%)
 
 (define (PopupMenuInterface.jinit_0 this)
   (void))

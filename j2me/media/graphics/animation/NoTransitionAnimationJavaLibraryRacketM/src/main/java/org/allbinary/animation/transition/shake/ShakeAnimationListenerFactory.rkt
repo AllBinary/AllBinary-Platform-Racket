@@ -21,8 +21,10 @@
 
 (define ShakeAnimationListenerFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.shake.ShakeAnimationListenerFactory")))
 (define (ShakeAnimationListenerFactory.jclassValue) ShakeAnimationListenerFactory%)
+(JR.registerType "ShakeAnimationListenerFactory" ShakeAnimationListenerFactory%)
 
 (define (ShakeAnimationListenerFactory.jinit_0 this)
   (void))

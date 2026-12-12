@@ -24,12 +24,14 @@
 (define DestroyEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.event.DestroyEventFactory")
     (field [f_combatGameCanvas JR.null])
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (DestroyedEvent.jnew_1 (JR.get-field f_combatGameCanvas this))))))))
 (define (DestroyEventFactory.jclassValue) DestroyEventFactory%)
+(JR.registerType "DestroyEventFactory" DestroyEventFactory%)
 
 (define (DestroyEventFactory.jinit_1 this _combatGameCanvas)
     

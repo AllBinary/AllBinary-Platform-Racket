@@ -26,6 +26,7 @@
 (define SpecialAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.special.SpecialAnimation")
     (define/override (jm_nextFrame_0)
     (let ([_indexedAnimationBehavior JR.null])
       (let/ec jreturn
@@ -48,6 +49,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (SpecialAnimation.jclassValue) SpecialAnimation%)
+(JR.registerType "SpecialAnimation" SpecialAnimation%)
 
 (JR.registerClass! SpecialAnimation% IndexedAnimation% #f)
 

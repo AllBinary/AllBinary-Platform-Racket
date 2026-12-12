@@ -22,8 +22,10 @@
 ;OpenGLNoneOtherJavaLibrary
 (define OpenGLImageCacheFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageCacheFactory")))
 (define (OpenGLImageCacheFactory.jclassValue) OpenGLImageCacheFactory%)
+(JR.registerType "OpenGLImageCacheFactory" OpenGLImageCacheFactory%)
 
 (define OpenGLImageCacheFactory.jcell_IMAGE_CACHE 'jnone)
 (define (OpenGLImageCacheFactory.jstatic_IMAGE_CACHE)

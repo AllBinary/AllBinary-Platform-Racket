@@ -22,8 +22,10 @@
 
 (define ResourceInitialization%
   (class Init%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.ResourceInitialization")))
 (define (ResourceInitialization.jclassValue) ResourceInitialization%)
+(JR.registerType "ResourceInitialization" ResourceInitialization%)
 
 (JR.registerClass! ResourceInitialization% Init% #f)
 

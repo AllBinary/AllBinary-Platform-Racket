@@ -24,6 +24,7 @@
 (define RelativeLayerRelationship%
   (class RelativeRelationship%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.relationship.RelativeLayerRelationship")
     (field [f_layer JR.null])
     (define/override (jm_getX_0)
     (let ()
@@ -38,12 +39,13 @@
       (let/ec jreturn
         (jreturn (JR.i32 (+ (JR.send (JR.get-field f_layer this) jm_getZP_0) (super jm_getZ_0)))))))))
 (define (RelativeLayerRelationship.jclassValue) RelativeLayerRelationship%)
+(JR.registerType "RelativeLayerRelationship" RelativeLayerRelationship%)
 
 (JR.registerClass! RelativeLayerRelationship% RelativeRelationship% #f)
 
 (define (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
   (RelativeRelationship.jinit_2 this _point _typesAllowedList)
-    (JR.set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)

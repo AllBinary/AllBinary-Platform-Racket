@@ -86,11 +86,11 @@
 
 (define (HighScoresCanvasLevelChangeInputProcessor.jinit_1 this _highScoresCanvas)
   (HighScoresCanvasInputProcessor.jinit_1 this _highScoresCanvas)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_INSTRUCTIONS this "(Right = Next Track, Left = Previous Track)")
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
-    (JR.set-field! f_fontHeight this 0)
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_INSTRUCTIONS this "(Right = Next Track, Left = Previous Track)")
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
         (void))))

@@ -23,6 +23,7 @@
 (define OpenGLImageUtilBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageUtilBase")
     (define/public (jm_paint_3 _alphaBitmap _originalBitmap _index)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLImageUtilBase.jclassValue) OpenGLImageUtilBase%)
+(JR.registerType "OpenGLImageUtilBase" OpenGLImageUtilBase%)
 
 (define (OpenGLImageUtilBase.jinit_0 this)
   (void))

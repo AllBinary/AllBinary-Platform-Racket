@@ -24,9 +24,11 @@
 (define UpKeyEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.UpKeyEventListenerInterface")
     (define/public (jm_onUpKeyEvent_1 _keyAsInteger)
       (raise (JR.newException "AbstractMethodError" "onUpKeyEvent")))))
 (define (UpKeyEventListenerInterface.jclassValue) UpKeyEventListenerInterface%)
+(JR.registerType "UpKeyEventListenerInterface" UpKeyEventListenerInterface%)
 
 (define (UpKeyEventListenerInterface.jinit_0 this)
   (void))

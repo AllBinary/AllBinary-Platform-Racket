@@ -23,8 +23,10 @@
 
 (define OptimizedAllBinaryCollisionLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.OptimizedAllBinaryCollisionLayerManager")))
 (define (OptimizedAllBinaryCollisionLayerManager.jclassValue) OptimizedAllBinaryCollisionLayerManager%)
+(JR.registerType "OptimizedAllBinaryCollisionLayerManager" OptimizedAllBinaryCollisionLayerManager%)
 
 (JR.registerClass! OptimizedAllBinaryCollisionLayerManager% LayerManager% #f)
 

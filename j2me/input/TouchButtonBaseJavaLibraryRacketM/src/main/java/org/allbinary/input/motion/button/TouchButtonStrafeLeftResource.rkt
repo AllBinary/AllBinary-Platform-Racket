@@ -22,8 +22,10 @@
 
 (define TouchButtonStrafeLeftResource%
   (class TouchButtonResource%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonStrafeLeftResource")))
 (define (TouchButtonStrafeLeftResource.jclassValue) TouchButtonStrafeLeftResource%)
+(JR.registerType "TouchButtonStrafeLeftResource" TouchButtonStrafeLeftResource%)
 
 (JR.registerClass! TouchButtonStrafeLeftResource% TouchButtonResource% #f)
 

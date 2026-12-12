@@ -20,8 +20,10 @@
 
 (define DemoGameMidletState%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoGameMidletState")))
 (define (DemoGameMidletState.jclassValue) DemoGameMidletState%)
+(JR.registerType "DemoGameMidletState" DemoGameMidletState%)
 
 (define (DemoGameMidletState.jinit_0 this)
     (let ()

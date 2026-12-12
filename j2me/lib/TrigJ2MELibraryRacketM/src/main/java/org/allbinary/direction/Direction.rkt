@@ -22,6 +22,7 @@
 (define Direction%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.direction.Direction")
     (field [f_name JR.null])
     (field [f_otherName JR.null])
     (field [f_value 0])
@@ -54,6 +55,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_value this))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (Direction.jclassValue) Direction%)
+(JR.registerType "Direction" Direction%)
 
 (define Direction.jcell_directionArray 'jnone)
 (define (Direction.jstatic_directionArray)

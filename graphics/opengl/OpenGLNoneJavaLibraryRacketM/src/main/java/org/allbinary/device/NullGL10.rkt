@@ -26,6 +26,7 @@
 (define NullGL10%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.NullGL10")
     (define/public (jm_glActiveTexture_1 _texture)
     (let ()
       (let/ec jreturn
@@ -403,6 +404,7 @@
       (let/ec jreturn
         (jreturn (void)))))))
 (define (NullGL10.jclassValue) NullGL10%)
+(JR.registerType "NullGL10" NullGL10%)
 
 (define NullGL10.jcell_NULL_GL10 'jnone)
 (define (NullGL10.jstatic_NULL_GL10)

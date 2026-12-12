@@ -24,6 +24,7 @@
 (define AllBinaryOrientationSensor%
   (class AllBinarySensor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.AllBinaryOrientationSensor")
     (field [f_listener JR.null])
     (define/public (jm_setListener_1 _completeMotionGestureInputEventListenerInterface)
     (let ()
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))))
 (define (AllBinaryOrientationSensor.jclassValue) AllBinaryOrientationSensor%)
+(JR.registerType "AllBinaryOrientationSensor" AllBinaryOrientationSensor%)
 
 (JR.registerClass! AllBinaryOrientationSensor% AllBinarySensor% #f)
 
@@ -47,7 +49,7 @@
 
 (define (AllBinaryOrientationSensor.jinit_0 this)
   (AllBinarySensor.jinit_0 this)
-    (JR.set-field! f_listener this (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
+    (set-field! f_listener this (NoCompleteMotionGestureInputEventListener.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinaryOrientationSensor.jnew_0)

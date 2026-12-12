@@ -21,8 +21,10 @@
 
 (define NullOpenGLTextureProcessor%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.NullOpenGLTextureProcessor")))
 (define (NullOpenGLTextureProcessor.jclassValue) NullOpenGLTextureProcessor%)
+(JR.registerType "NullOpenGLTextureProcessor" NullOpenGLTextureProcessor%)
 
 (define NullOpenGLTextureProcessor.jcell_instance 'jnone)
 (define (NullOpenGLTextureProcessor.jstatic_instance)

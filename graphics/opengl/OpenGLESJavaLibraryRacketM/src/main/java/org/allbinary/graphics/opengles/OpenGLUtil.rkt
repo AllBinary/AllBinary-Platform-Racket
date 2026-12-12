@@ -24,6 +24,7 @@
 (define OpenGLUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_renderStrings JR.null])
@@ -39,8 +40,8 @@
     (define/public (jm_onSurfaceCreated_1 _gl)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e)))])
             (when (not (JR.get-field f_created this))
                 (begin
                 (JR.set-field! f_created this #t)
@@ -48,8 +49,8 @@
     (define/public (jm_onSurfaceCreated_2 _gl _loadTextures)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e)))])
             (JR.send _loadTextures jm_load_1 _gl)
             (JR.send (OpenGLLogUtil.jm_getInstance_0) jm_logError_1 _gl)))))
     (define/public (jm_onSurfaceChanged_2 _gl _graphics)
@@ -71,27 +72,27 @@
         (set! _encapsulateImage (JR.send (JR.get-field f_preResourceImageUtil this) jm_encapsulate_1 _image))
         (when (not (eq? _encapsulateImage _image))
             (begin
-            (begin
-                (JR.send (JR.get-field f_list this) jm_add_1 _encapsulateImage))
+            (JR.synchronized (JR.get-field f_anyType this) (lambda () (void)
+                (JR.send (JR.get-field f_list this) jm_add_1 _encapsulateImage)))
             (jreturn _encapsulateImage)))
         (jreturn _image))))
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (begin
-            (JR.send (JR.get-field f_list this) jm_clear_0)))))
+        (JR.synchronized (JR.get-field f_anyType this) (lambda () (void)
+            (JR.send (JR.get-field f_list this) jm_clear_0))))))
     (define/public (jm_addRunnable_1 _runnable)
     (let ()
       (let/ec jreturn
-        (begin
+        (JR.synchronized (JR.get-field f_lockObject this) (lambda () (void)
             (when (not (JR.send (JR.get-field f_runnableList this) jm_contains_1 _runnable))
                 (begin
                 (JR.send (JR.get-field f_runnableList this) jm_add_1 _runnable)
-                (JR.send (JR.get-field f_displayInfoSingleton this) jm_add_1 (JR.get-field f_SCALED_IMAGES (JR.get-field f_canvasStrings this)))))))))
+                (JR.send (JR.get-field f_displayInfoSingleton this) jm_add_1 (JR.get-field f_SCALED_IMAGES (JR.get-field f_canvasStrings this))))))))))
     (define/public (jm_processRunnables_0)
     (let ([_runnable JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (begin
+        (JR.synchronized (JR.get-field f_lockObject this) (lambda () (void)
             (set! _runnable JR.null)
             (set! _size (JR.send (JR.get-field f_runnableList this) jm_size_0))
             (begin
@@ -101,7 +102,7 @@
                 (set! _runnable (JR.send (JR.get-field f_runnableList this) jm_get_1 _index))
                 (JR.send _runnable jm_run_0))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-            (JR.send (JR.get-field f_runnableList this) jm_clear_0)))))
+            (JR.send (JR.get-field f_runnableList this) jm_clear_0))))))
     (define/public (jm_set_1 _gl)
     (let ([_size JR.null][_image JR.null][_index2 JR.null])
       (let/ec jreturn
@@ -115,6 +116,7 @@
             (JR.send _image jm_set_1 _gl))
                 (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))))))
 (define (OpenGLUtil.jclassValue) OpenGLUtil%)
+(JR.registerType "OpenGLUtil" OpenGLUtil%)
 
 (define OpenGLUtil.jcell_instance 'jnone)
 (define (OpenGLUtil.jstatic_instance)
@@ -123,18 +125,18 @@
 (define (OpenGLUtil.jsetstatic_instance value) (set! OpenGLUtil.jcell_instance value))
 
 (define (OpenGLUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_renderStrings this (RendererStrings.jm_getInstance_0))
-    (JR.set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
-    (JR.set-field! f_lockObject this (SynchObject.jnew_0))
-    (JR.set-field! f_anyType this (SynchObject.jnew_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_runnableList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_created this #f)
-    (JR.set-field! f_surfaceCreatedAndInitialized this #f)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_renderStrings this (RendererStrings.jm_getInstance_0))
+    (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
+    (set-field! f_lockObject this (SynchObject.jnew_0))
+    (set-field! f_anyType this (SynchObject.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_runnableList this (BasicArrayListD.jnew_0))
+    (set-field! f_created this #f)
+    (set-field! f_surfaceCreatedAndInitialized this #f)
   (void))
 (define (OpenGLUtil.jnew_0)
   (define this (new OpenGLUtil% [jclass "OpenGLUtil"]))

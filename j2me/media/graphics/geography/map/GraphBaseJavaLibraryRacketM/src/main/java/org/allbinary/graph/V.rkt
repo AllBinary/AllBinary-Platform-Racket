@@ -9,11 +9,13 @@
 (define V%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graph.V")
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (V.jclassValue) V%)
+(JR.registerType "V" V%)
 
 (define (V.jinit_0 this)
   (void))

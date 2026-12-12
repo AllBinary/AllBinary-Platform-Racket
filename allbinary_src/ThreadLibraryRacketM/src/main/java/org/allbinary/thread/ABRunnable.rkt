@@ -24,6 +24,7 @@
 (define ABRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ABRunnable")
     (field [f_running #f])
     (define/public (jm_setThread_1 _thread)
     (let ()
@@ -44,9 +45,10 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (ABRunnable.jclassValue) ABRunnable%)
+(JR.registerType "ABRunnable" ABRunnable%)
 
 (define (ABRunnable.jinit_0 this)
-    (JR.set-field! f_running this #f)
+    (set-field! f_running this #f)
   (void))
 (define (ABRunnable.jnew_0)
   (define this (new ABRunnable% [jclass "ABRunnable"]))

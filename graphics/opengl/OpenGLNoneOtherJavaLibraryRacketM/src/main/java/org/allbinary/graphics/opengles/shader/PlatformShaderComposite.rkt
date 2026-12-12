@@ -23,8 +23,10 @@
 
 (define PlatformShaderComposite%
   (class ShaderComposite%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.PlatformShaderComposite")))
 (define (PlatformShaderComposite.jclassValue) PlatformShaderComposite%)
+(JR.registerType "PlatformShaderComposite" PlatformShaderComposite%)
 
 (JR.registerClass! PlatformShaderComposite% ShaderComposite% #f)
 

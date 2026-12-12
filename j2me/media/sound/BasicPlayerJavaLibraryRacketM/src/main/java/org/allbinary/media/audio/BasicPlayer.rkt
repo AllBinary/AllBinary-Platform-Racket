@@ -29,6 +29,7 @@
 (define BasicPlayer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.BasicPlayer")
     (field [f_commonStrings JR.null])
     (field [f_listenersList JR.null])
     (field [f_stateP 0])
@@ -107,6 +108,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (BasicPlayer.jclassValue) BasicPlayer%)
+(JR.registerType "BasicPlayer" BasicPlayer%)
 
 (define BasicPlayer.jcell_CONTROL_TYPE 'jnone)
 (define (BasicPlayer.jstatic_CONTROL_TYPE)
@@ -115,8 +117,8 @@
 (define (BasicPlayer.jsetstatic_CONTROL_TYPE value) (set! BasicPlayer.jcell_CONTROL_TYPE value))
 
 (define (BasicPlayer.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_listenersList this (BasicArrayListD.jnew_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_listenersList this (BasicArrayListD.jnew_0))
     
     
     (let ()

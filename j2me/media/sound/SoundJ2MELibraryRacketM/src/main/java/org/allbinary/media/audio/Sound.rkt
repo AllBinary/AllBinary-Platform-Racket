@@ -27,6 +27,7 @@
 (define Sound%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.Sound")
     (field [f_resource JR.null])
     (field [f_player JR.null])
     (define/public (jm_getResource_0)
@@ -51,15 +52,16 @@
     (define/public (jm_run_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings)))])
+            (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings))))])
             (JR.send (JR.get-field f_player this) jm_start_0)))))))
 (define (Sound.jclassValue) Sound%)
+(JR.registerType "Sound" Sound%)
 
 (define (Sound.jinit_1 this _resource)
     
-    (JR.set-field! f_player this (NoPlayer.jstatic_NO_PLAYER))
+    (set-field! f_player this (NoPlayer.jstatic_NO_PLAYER))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_resource this _resource))))

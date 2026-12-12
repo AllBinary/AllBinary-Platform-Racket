@@ -23,10 +23,12 @@
 (define NullAI%
   (class ArtificialIntelligence%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.NullAI")
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullAI.jclassValue) NullAI%)
+(JR.registerType "NullAI" NullAI%)
 
 (JR.registerClass! NullAI% ArtificialIntelligence% #f)
 

@@ -30,6 +30,7 @@
 (define GameGraphicsResourceUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.resources.GameGraphicsResourceUtil")
     (field [f_logUtil JR.null])
     (field [f_SPRITE JR.null])
     (field [f_QUARTER JR.null])
@@ -58,7 +59,7 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (set! _graphicsFeatureFactory (GraphicsFeatureFactory.jm_getInstance_0))
-        (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
         (set! _features (Features.jm_getInstance_0))
         (if (JR.send _features jm_isFeature_1 (JR.get-field f_VECTOR_GRAPHICS _graphicsFeatureFactory))
             (begin
@@ -88,6 +89,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (GameGraphicsResourceUtil.jclassValue) GameGraphicsResourceUtil%)
+(JR.registerType "GameGraphicsResourceUtil" GameGraphicsResourceUtil%)
 
 (define GameGraphicsResourceUtil.jcell_instance 'jnone)
 (define (GameGraphicsResourceUtil.jstatic_instance)
@@ -96,15 +98,15 @@
 (define (GameGraphicsResourceUtil.jsetstatic_instance value) (set! GameGraphicsResourceUtil.jcell_instance value))
 
 (define (GameGraphicsResourceUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_SPRITE this "_sprite")
-    (JR.set-field! f_QUARTER this "_quarter")
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_SPRITE this "_sprite")
+    (set-field! f_QUARTER this "_quarter")
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (JR.set-field! f_name this (JR.send this jm_getString_0))))))
 (define (GameGraphicsResourceUtil.jnew_0)
   (define this (new GameGraphicsResourceUtil% [jclass "GameGraphicsResourceUtil"]))

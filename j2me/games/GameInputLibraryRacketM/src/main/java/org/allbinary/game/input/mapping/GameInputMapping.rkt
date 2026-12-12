@@ -23,6 +23,7 @@
 (define GameInputMapping%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.GameInputMapping")
     (field [f_name JR.null])
     (field [f_gameKey JR.null])
     (define/public (jm_setGameKey_1 _gameKey)
@@ -42,10 +43,11 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (GameInputMapping.jclassValue) GameInputMapping%)
+(JR.registerType "GameInputMapping" GameInputMapping%)
 
 (define (GameInputMapping.jinit_2 this _name _gameKey)
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setName_1 _name)

@@ -31,6 +31,7 @@
 (define AboutPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.AboutPaintable")
     (field [f_displayInfoSingleton JR.null])
     (field [f_ABOUT JR.null])
     (field [f_info JR.null])
@@ -88,22 +89,23 @@
             (JR.send _graphics jm_drawString_4 (vector-ref (JR.get-field f_developers this) _index) (JR.i32 (- _halfWidth (vector-ref (JR.get-field f_developersBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ (JR.i32 (+ 5 _infoSize)) _index)) (JR.get-field f_charHeight this))) (JR.get-field f_anchor this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AboutPaintable.jclassValue) AboutPaintable%)
+(JR.registerType "AboutPaintable" AboutPaintable%)
 
 (JR.registerClass! AboutPaintable% Paintable% #f)
 
 (define (AboutPaintable.jinit_2 this _info _developers)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_ABOUT this (JR.get-field f_ABOUT (CanvasStrings.jm_getInstance_0)))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_ABOUT this (JR.get-field f_ABOUT (CanvasStrings.jm_getInstance_0)))
     
     
-    (JR.set-field! f_paintableArray this (vector this))
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_paintableArray this (vector this))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
     
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_info this _info)

@@ -21,8 +21,10 @@
 
 (define PrimitiveIntUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.PrimitiveIntUtil")))
 (define (PrimitiveIntUtil.jclassValue) PrimitiveIntUtil%)
+(JR.registerType "PrimitiveIntUtil" PrimitiveIntUtil%)
 
 (define (PrimitiveIntUtil.jinit_0 this)
     (let ()

@@ -23,16 +23,18 @@
 (define Shader%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.Shader")
     (field [f_shaderName JR.null])
     (field [f_shaderStringList JR.null])
     (field [f_shaderAsString JR.null])
     (field [f_shaderHandle 0])))
 (define (Shader.jclassValue) Shader%)
+(JR.registerType "Shader" Shader%)
 
 (define (Shader.jinit_0 this)
-    (JR.set-field! f_shaderName this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_shaderStringList this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
-    (JR.set-field! f_shaderAsString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_shaderName this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_shaderStringList this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_shaderAsString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
   (void))
 (define (Shader.jnew_0)

@@ -22,10 +22,12 @@
 (define ARunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ARunnable")
     (define/public (jm_run_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (ARunnable.jclassValue) ARunnable%)
+(JR.registerType "ARunnable" ARunnable%)
 
 (define (ARunnable.jinit_0 this)
   (void))

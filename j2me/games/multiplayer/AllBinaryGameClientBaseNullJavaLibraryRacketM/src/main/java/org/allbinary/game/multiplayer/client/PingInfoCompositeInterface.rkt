@@ -21,9 +21,11 @@
 (define PingInfoCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.multiplayer.client.PingInfoCompositeInterface")
     (define/public (jm_setPingInfo_1 _show)
       (raise (JR.newException "AbstractMethodError" "setPingInfo")))))
 (define (PingInfoCompositeInterface.jclassValue) PingInfoCompositeInterface%)
+(JR.registerType "PingInfoCompositeInterface" PingInfoCompositeInterface%)
 
 (define (PingInfoCompositeInterface.jinit_0 this)
   (void))

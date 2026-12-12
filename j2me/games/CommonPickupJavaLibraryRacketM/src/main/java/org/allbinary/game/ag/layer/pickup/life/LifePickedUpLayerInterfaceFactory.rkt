@@ -57,7 +57,7 @@
 
 (define (LifePickedUpLayerInterfaceFactory.jinit_0 this)
   (PickedUpLayerInterfaceFactory.jinit_3 this (JR.get-field f_LIFE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE (LifeResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE (LifeResources.jm_getInstance_0))) jm_getInstance_1 0))
-    (JR.set-field! f_pool this (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1))
+    (set-field! f_pool this (LifeLayerCircularStaticPool.jnew_2 (LifeLayerFactory.jnew_0) 1))
     (let ()
       (let/ec jreturn
         (void))))

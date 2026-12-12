@@ -22,6 +22,7 @@
 (define AllBinaryRenderer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.view.AllBinaryRenderer")
     (define/public (jm_setRunnable_1 _runnable)
     (let ()
       (let/ec jreturn (void))))
@@ -29,6 +30,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinaryRenderer.jclassValue) AllBinaryRenderer%)
+(JR.registerType "AllBinaryRenderer" AllBinaryRenderer%)
 
 (define AllBinaryRenderer.jcell_instance 'jnone)
 (define (AllBinaryRenderer.jstatic_instance)

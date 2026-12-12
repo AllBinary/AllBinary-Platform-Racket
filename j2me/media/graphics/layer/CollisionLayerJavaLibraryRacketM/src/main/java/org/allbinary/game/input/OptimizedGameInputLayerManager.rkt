@@ -23,8 +23,10 @@
 
 (define OptimizedGameInputLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.OptimizedGameInputLayerManager")))
 (define (OptimizedGameInputLayerManager.jclassValue) OptimizedGameInputLayerManager%)
+(JR.registerType "OptimizedGameInputLayerManager" OptimizedGameInputLayerManager%)
 
 (JR.registerClass! OptimizedGameInputLayerManager% LayerManager% #f)
 

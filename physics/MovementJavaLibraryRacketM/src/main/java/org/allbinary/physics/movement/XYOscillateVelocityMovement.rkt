@@ -54,7 +54,7 @@
 (JR.registerClass! XYOscillateVelocityMovement% BasicConstantVelocityMovement% #f)
 
 (define (XYOscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
-  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0))))
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0))))
     
     
     

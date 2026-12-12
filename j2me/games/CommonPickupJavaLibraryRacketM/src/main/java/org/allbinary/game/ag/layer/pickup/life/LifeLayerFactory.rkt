@@ -24,11 +24,13 @@
 (define LifeLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.life.LifeLayerFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (LifeLayer.jnew_0)))))))
 (define (LifeLayerFactory.jclassValue) LifeLayerFactory%)
+(JR.registerType "LifeLayerFactory" LifeLayerFactory%)
 
 (define (LifeLayerFactory.jinit_0 this)
   (void))

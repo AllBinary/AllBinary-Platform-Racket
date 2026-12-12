@@ -132,12 +132,12 @@
 
 (define (ImageArrayBaseRotationAnimation.jinit_3 this _originalImageArray _angleInfo _animationBehavior)
   (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.send (JR.send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
-    (JR.set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
+    (set-field! f_imageModifierUtil this (ImageModifierUtil.jm_getInstanceOrCreate_0))
     
-    (JR.set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
+    (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

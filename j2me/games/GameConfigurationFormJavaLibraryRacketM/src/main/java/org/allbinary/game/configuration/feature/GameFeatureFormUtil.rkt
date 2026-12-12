@@ -32,6 +32,7 @@
 (define GameFeatureFormUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeatureFormUtil")
     (field [f_logUtil JR.null])
     (field [f_meUtil JR.null])
     (define/public (jm_getChoiceGroup_3 _hashtable _name _option)
@@ -49,7 +50,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _gameFeature (vector-ref (JR.get-field f_objectArray _list) _index))
-            (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+            (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 _ADD_CHOICE) jm_append_1 (JR.send _gameFeature jm_toString_0)) jm_toString_0) this _GET_CHOICE_GROUP)
             (JR.send _choiceGroup jm_append_2 (JR.send _gameFeature jm_toString_0) (NullImage.jstatic_NULL_IMAGE))
             (when (JR.send _features jm_isFeature_1 _gameFeature)
@@ -71,7 +72,7 @@
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _name (vector-ref _objectArray _index))
-            (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+            (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _ADDING_CHOICE_GROUP) jm_append_1 _name) jm_toString_0) this _ADD_CHOICE_GROUP)
             (JR.send (JR.get-field f_meUtil this) jm_appendItem_2 _form (JR.send this jm_getChoiceGroup_3 _hashtable _name _option)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
@@ -92,6 +93,7 @@
                 (JR.send (GameFeatureUtil.jm_getInstance_0) jm_setDefault_1 _item)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (GameFeatureFormUtil.jclassValue) GameFeatureFormUtil%)
+(JR.registerType "GameFeatureFormUtil" GameFeatureFormUtil%)
 
 (define GameFeatureFormUtil.jcell_instance 'jnone)
 (define (GameFeatureFormUtil.jstatic_instance)
@@ -100,8 +102,8 @@
 (define (GameFeatureFormUtil.jsetstatic_instance value) (set! GameFeatureFormUtil.jcell_instance value))
 
 (define (GameFeatureFormUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
   (void))
 (define (GameFeatureFormUtil.jnew_0)
   (define this (new GameFeatureFormUtil% [jclass "GameFeatureFormUtil"]))

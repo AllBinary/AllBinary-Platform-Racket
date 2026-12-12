@@ -25,6 +25,7 @@
 (define HighScoresHelper2%
   (class HighScoresHelperBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresHelper2")
     (field [f_circularIndexUtil JR.null])
     (field [f_selectedHighScores JR.null])
     (define/override (jm_setSelectedHighScores_1 _selectedHighScores)
@@ -57,13 +58,14 @@
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (JR.send this jm_setSelectedHighScores_1 _highScores))))))
 (define (HighScoresHelper2.jclassValue) HighScoresHelper2%)
+(JR.registerType "HighScoresHelper2" HighScoresHelper2%)
 
 (JR.registerClass! HighScoresHelper2% HighScoresHelperBase% #f)
 
 (define (HighScoresHelper2.jinit_0 this)
   (HighScoresHelperBase.jinit_0 this)
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
-    (JR.set-field! f_selectedHighScores this (NullHighScoresSingletonFactory.jm_getInstance_0))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
+    (set-field! f_selectedHighScores this (NullHighScoresSingletonFactory.jm_getInstance_0))
   (void))
 (define (HighScoresHelper2.jnew_0)
   (JR.clinitChain HighScoresHelperBase%)

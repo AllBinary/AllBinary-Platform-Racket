@@ -25,6 +25,7 @@
 (define SWTBlackPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SWTBlackPaintable")
     (field [f_basicSetColorUtil JR.null])
     (field [f_BLACK JR.null])
     (define/override (jm_paint_1 _graphics)
@@ -32,13 +33,14 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (JR.get-field f_BLACK this)))))))
 (define (SWTBlackPaintable.jclassValue) SWTBlackPaintable%)
+(JR.registerType "SWTBlackPaintable" SWTBlackPaintable%)
 
 (JR.registerClass! SWTBlackPaintable% Paintable% #f)
 
 (define (SWTBlackPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_BLACK this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_BLACK this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
   (void))
 (define (SWTBlackPaintable.jnew_0)
   (JR.clinitChain Paintable%)

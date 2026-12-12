@@ -23,10 +23,12 @@
 (define ProcessPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.ProcessPaintable")
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (ProcessPaintable.jclassValue) ProcessPaintable%)
+(JR.registerType "ProcessPaintable" ProcessPaintable%)
 
 (JR.registerClass! ProcessPaintable% Paintable% #f)
 

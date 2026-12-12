@@ -21,12 +21,14 @@
 (define AudioContentTypeData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.audio.AudioContentTypeData")
     (field [f_name JR.null])
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (AudioContentTypeData.jclassValue) AudioContentTypeData%)
+(JR.registerType "AudioContentTypeData" AudioContentTypeData%)
 
 (define (AudioContentTypeData.jinit_1 this _name)
     

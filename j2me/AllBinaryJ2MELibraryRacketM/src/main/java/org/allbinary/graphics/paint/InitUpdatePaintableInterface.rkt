@@ -26,8 +26,10 @@
 
 (define InitUpdatePaintableInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.InitUpdatePaintableInterface")))
 (define (InitUpdatePaintableInterface.jclassValue) InitUpdatePaintableInterface%)
+(JR.registerType "InitUpdatePaintableInterface" InitUpdatePaintableInterface%)
 
 (define (InitUpdatePaintableInterface.jinit_0 this)
   (void))

@@ -23,8 +23,10 @@
 ;Use 8hz16bitmono for most J2ME
 (define SelectSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.SelectSound")))
 (define (SelectSound.jclassValue) SelectSound%)
+(JR.registerType "SelectSound" SelectSound%)
 
 (JR.registerClass! SelectSound% CompositeSound% #f)
 

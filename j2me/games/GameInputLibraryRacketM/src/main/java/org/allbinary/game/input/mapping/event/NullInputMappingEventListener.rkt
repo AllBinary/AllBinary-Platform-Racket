@@ -23,6 +23,7 @@
 (define NullInputMappingEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.event.NullInputMappingEventListener")
     (define/public (jm_onInputMappingEvent_1 _inputMappingEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullInputMappingEventListener.jclassValue) NullInputMappingEventListener%)
+(JR.registerType "NullInputMappingEventListener" NullInputMappingEventListener%)
 
 (define NullInputMappingEventListener.jcell_NULL_INPUT_MAPPING_EVENT_LISTENER 'jnone)
 (define (NullInputMappingEventListener.jstatic_NULL_INPUT_MAPPING_EVENT_LISTENER)

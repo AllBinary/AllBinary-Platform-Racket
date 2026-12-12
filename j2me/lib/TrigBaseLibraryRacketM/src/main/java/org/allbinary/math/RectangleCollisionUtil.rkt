@@ -21,6 +21,7 @@
 (define RectangleCollisionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.RectangleCollisionUtil")
     (define/public (jm_isCollision_8 _rectX1 _rectY1 _rectX2 _rectY2 _rect2X1 _rect2Y1 _rect2X2 _rect2Y2)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
             (begin
             (jreturn #t))))))))
 (define (RectangleCollisionUtil.jclassValue) RectangleCollisionUtil%)
+(JR.registerType "RectangleCollisionUtil" RectangleCollisionUtil%)
 
 (define RectangleCollisionUtil.jcell_instance 'jnone)
 (define (RectangleCollisionUtil.jstatic_instance)

@@ -22,10 +22,12 @@
 (define PlayerTypesFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.PlayerTypesFactory")
     (field [f_PLAYER_TYPE_ONE JR.null])
     (field [f_PLAYER_TYPE_TWO JR.null])
     (field [f_PLAYER_TYPE_THREE JR.null])))
 (define (PlayerTypesFactory.jclassValue) PlayerTypesFactory%)
+(JR.registerType "PlayerTypesFactory" PlayerTypesFactory%)
 
 (define PlayerTypesFactory.jcell_SINGLETON 'jnone)
 (define (PlayerTypesFactory.jstatic_SINGLETON)
@@ -34,9 +36,9 @@
 (define (PlayerTypesFactory.jsetstatic_SINGLETON value) (set! PlayerTypesFactory.jcell_SINGLETON value))
 
 (define (PlayerTypesFactory.jinit_0 this)
-    (JR.set-field! f_PLAYER_TYPE_ONE this (PlayerType.jnew_2 "Player Type One" 0))
-    (JR.set-field! f_PLAYER_TYPE_TWO this (PlayerType.jnew_2 "Player Type Two" 1))
-    (JR.set-field! f_PLAYER_TYPE_THREE this (PlayerType.jnew_2 "Player Type Three" 2))
+    (set-field! f_PLAYER_TYPE_ONE this (PlayerType.jnew_2 "Player Type One" 0))
+    (set-field! f_PLAYER_TYPE_TWO this (PlayerType.jnew_2 "Player Type Two" 1))
+    (set-field! f_PLAYER_TYPE_THREE this (PlayerType.jnew_2 "Player Type Three" 2))
   (void))
 (define (PlayerTypesFactory.jnew_0)
   (define this (new PlayerTypesFactory% [jclass "PlayerTypesFactory"]))

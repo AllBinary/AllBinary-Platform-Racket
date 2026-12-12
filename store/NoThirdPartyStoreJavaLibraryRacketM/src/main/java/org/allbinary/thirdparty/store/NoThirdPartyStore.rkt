@@ -24,11 +24,13 @@
 (define NoThirdPartyStore%
   (class ThirdPartyStore%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thirdparty.store.NoThirdPartyStore")
     (define/override (jm_authorize_1 _clientInformationInterface)
     (let ()
       (let/ec jreturn
         (JR.send this jm_setAuthorized_1 #t))))))
 (define (NoThirdPartyStore.jclassValue) NoThirdPartyStore%)
+(JR.registerType "NoThirdPartyStore" NoThirdPartyStore%)
 
 (JR.registerClass! NoThirdPartyStore% ThirdPartyStore% #f)
 

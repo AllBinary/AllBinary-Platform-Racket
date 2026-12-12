@@ -24,6 +24,7 @@
 (define HighScoresHelper%
   (class HighScoresHelperBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresHelper")
     (field [f_circularIndexUtil JR.null])
     (field [f_lastIndex 0])
     (define/override (jm_setHighScoresArray_1 _highScoresArrayP)
@@ -62,13 +63,14 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (jreturn _anyScores))))))
 (define (HighScoresHelper.jclassValue) HighScoresHelper%)
+(JR.registerType "HighScoresHelper" HighScoresHelper%)
 
 (JR.registerClass! HighScoresHelper% HighScoresHelperBase% #f)
 
 (define (HighScoresHelper.jinit_0 this)
   (HighScoresHelperBase.jinit_0 this)
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
-    (JR.set-field! f_lastIndex this (JR.i32 (- 1)))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 0 0))
+    (set-field! f_lastIndex this (JR.i32 (- 1)))
   (void))
 (define (HighScoresHelper.jnew_0)
   (JR.clinitChain HighScoresHelperBase%)

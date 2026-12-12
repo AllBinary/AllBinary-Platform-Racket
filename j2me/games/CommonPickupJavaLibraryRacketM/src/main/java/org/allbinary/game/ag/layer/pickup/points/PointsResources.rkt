@@ -21,11 +21,13 @@
 (define PointsResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.points.PointsResources")
     (field [f_RESOURCE JR.null])
     (field [f_RESOURCE_2 JR.null])
     (field [f_RESOURCE_3 JR.null])
     (field [f_RESOURCE_4 JR.null])))
 (define (PointsResources.jclassValue) PointsResources%)
+(JR.registerType "PointsResources" PointsResources%)
 
 (define PointsResources.jcell_SINGLETON 'jnone)
 (define (PointsResources.jstatic_SINGLETON)
@@ -34,10 +36,10 @@
 (define (PointsResources.jsetstatic_SINGLETON value) (set! PointsResources.jcell_SINGLETON value))
 
 (define (PointsResources.jinit_0 this)
-    (JR.set-field! f_RESOURCE this "points_drop_20_by_20.png")
-    (JR.set-field! f_RESOURCE_2 this "points_2_drop_20_by_20.png")
-    (JR.set-field! f_RESOURCE_3 this "points_3_drop_20_by_20.png")
-    (JR.set-field! f_RESOURCE_4 this "points_4_drop_20_by_20.png")
+    (set-field! f_RESOURCE this "points_drop_20_by_20.png")
+    (set-field! f_RESOURCE_2 this "points_2_drop_20_by_20.png")
+    (set-field! f_RESOURCE_3 this "points_3_drop_20_by_20.png")
+    (set-field! f_RESOURCE_4 this "points_4_drop_20_by_20.png")
     (let ()
       (let/ec jreturn (void))))
 (define (PointsResources.jnew_0)

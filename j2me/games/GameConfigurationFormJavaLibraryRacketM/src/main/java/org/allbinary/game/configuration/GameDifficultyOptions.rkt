@@ -110,7 +110,7 @@
 
 (define (GameDifficultyOptions.jinit_5 this _commandListener _title _list _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-    (JR.set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
+    (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     
     (let ([_gameDifficultyFactory JR.null])
       (let/ec jreturn

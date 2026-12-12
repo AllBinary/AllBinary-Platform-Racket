@@ -49,7 +49,7 @@
 (define (BasicColorCacheFactory.jsetstatic_instance value) (set! BasicColorCacheFactory.jcell_instance value))
 
 (define (BasicColorCacheFactory.jinit_0 this)
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BasicColorCacheFactory.jnew_0)

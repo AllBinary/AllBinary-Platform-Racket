@@ -25,6 +25,7 @@
 (define Intermission%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.Intermission")
     (field [f_enabled #f])
     (field [f_timeElapsedHelper JR.null])
     (field [f_intermissionEnableListener JR.null])
@@ -49,11 +50,12 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_enabled this)))))))
 (define (Intermission.jclassValue) Intermission%)
+(JR.registerType "Intermission" Intermission%)
 
 (define (Intermission.jinit_0 this)
     
-    (JR.set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (JR.set-field! f_intermissionEnableListener this (NullIntermissionEnableListener.jm_getInstance_0))
+    (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_intermissionEnableListener this (NullIntermissionEnableListener.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (Intermission.jnew_0)

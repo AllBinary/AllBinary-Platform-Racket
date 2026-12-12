@@ -28,6 +28,7 @@
 (define BasicTouchInputFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.BasicTouchInputFactory")
     (field [f_logUtil JR.null])
     (field [f_SPECIAL_BUTTON_SEVEN_TESTING_ONLY JR.null])
     (field [f_SPECIAL_BUTTON_EIGHT_TESTING_ONLY JR.null])
@@ -85,6 +86,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (BasicTouchInputFactory.jclassValue) BasicTouchInputFactory%)
+(JR.registerType "BasicTouchInputFactory" BasicTouchInputFactory%)
 
 (define BasicTouchInputFactory.jcell_instance 'jnone)
 (define (BasicTouchInputFactory.jstatic_instance)
@@ -93,7 +95,7 @@
 (define (BasicTouchInputFactory.jsetstatic_instance value) (set! BasicTouchInputFactory.jcell_instance value))
 
 (define (BasicTouchInputFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
@@ -107,8 +109,8 @@
     
     
     
-    (JR.set-field! f_initialized this #f)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_initialized this #f)
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ([_MAX JR.null])
       (let/ec jreturn
         (set! _MAX (JR.get-field f_MAX (InputFactory.jm_getInstance_0)))

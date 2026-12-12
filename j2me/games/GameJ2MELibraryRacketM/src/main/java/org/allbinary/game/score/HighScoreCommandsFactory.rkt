@@ -23,8 +23,10 @@
 
 (define HighScoreCommandsFactory%
   (class HighScoreCommandsBaseFactory%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoreCommandsFactory")))
 (define (HighScoreCommandsFactory.jclassValue) HighScoreCommandsFactory%)
+(JR.registerType "HighScoreCommandsFactory" HighScoreCommandsFactory%)
 
 (JR.registerClass! HighScoreCommandsFactory% HighScoreCommandsBaseFactory% #f)
 

@@ -23,6 +23,7 @@
 (define MathData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.MathData")
     (field [f_EQUALS JR.null])
     (field [f_PLUS JR.null])
     (field [f_GREATER_THAN JR.null])
@@ -30,6 +31,7 @@
     (field [f_DIVIDE JR.null])
     (field [f_MULTIPLY JR.null])))
 (define (MathData.jclassValue) MathData%)
+(JR.registerType "MathData" MathData%)
 
 (define MathData.jcell_instance 'jnone)
 (define (MathData.jstatic_instance)
@@ -39,8 +41,8 @@
 
 (define (MathData.jinit_0 this)
     
-    (JR.set-field! f_PLUS this "+")
-    (JR.set-field! f_GREATER_THAN this ">")
+    (set-field! f_PLUS this "+")
+    (set-field! f_GREATER_THAN this ">")
     
     
     

@@ -23,6 +23,7 @@
 (define LayerProcessorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerProcessorInterface")
     (define/public (jm_getLayerManager_0)
       (raise (JR.newException "AbstractMethodError" "getLayerManager")))
     (define/public (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
@@ -30,6 +31,7 @@
     (define/public (jm_isProcessorLayer_1 _layerInterface)
       (raise (JR.newException "AbstractMethodError" "isProcessorLayer")))))
 (define (LayerProcessorInterface.jclassValue) LayerProcessorInterface%)
+(JR.registerType "LayerProcessorInterface" LayerProcessorInterface%)
 
 (define (LayerProcessorInterface.jinit_0 this)
   (void))

@@ -22,6 +22,7 @@
 (define AllBinaryEventObject%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.event.AllBinaryEventObject")
     (field [f_source JR.null])
     (define/public (jm_getSource_0)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (JR.set-field! f_source this _source))))))
 (define (AllBinaryEventObject.jclassValue) AllBinaryEventObject%)
+(JR.registerType "AllBinaryEventObject" AllBinaryEventObject%)
 
 (define AllBinaryEventObject.jcell_NULL_EVENT 'jnone)
 (define (AllBinaryEventObject.jstatic_NULL_EVENT)

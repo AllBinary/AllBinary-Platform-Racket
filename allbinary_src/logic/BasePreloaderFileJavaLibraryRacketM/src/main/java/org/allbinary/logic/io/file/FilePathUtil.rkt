@@ -24,8 +24,10 @@
 ;Used to correct user input for paths
 (define FilePathUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FilePathUtil")))
 (define (FilePathUtil.jclassValue) FilePathUtil%)
+(JR.registerType "FilePathUtil" FilePathUtil%)
 
 (define (FilePathUtil.jinit_0 this)
     (let ()

@@ -21,9 +21,11 @@
 (define OrientationData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.OrientationData")
     (field [f_ORIENTATION_SENSOR_INPUT JR.null])
     (field [f_ORIENTATION_TYPE JR.null])))
 (define (OrientationData.jclassValue) OrientationData%)
+(JR.registerType "OrientationData" OrientationData%)
 
 (define OrientationData.jcell_SINGLETON 'jnone)
 (define (OrientationData.jstatic_SINGLETON)
@@ -32,8 +34,8 @@
 (define (OrientationData.jsetstatic_SINGLETON value) (set! OrientationData.jcell_SINGLETON value))
 
 (define (OrientationData.jinit_0 this)
-    (JR.set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
-    (JR.set-field! f_ORIENTATION_TYPE this "Orientation Type")
+    (set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
+    (set-field! f_ORIENTATION_TYPE this "Orientation Type")
     (let ()
       (let/ec jreturn (void))))
 (define (OrientationData.jnew_0)

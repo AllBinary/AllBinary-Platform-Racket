@@ -21,8 +21,10 @@
 
 (define ScrollSelectionFormNoneFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ScrollSelectionFormNoneFactory")))
 (define (ScrollSelectionFormNoneFactory.jclassValue) ScrollSelectionFormNoneFactory%)
+(JR.registerType "ScrollSelectionFormNoneFactory" ScrollSelectionFormNoneFactory%)
 
 (define (ScrollSelectionFormNoneFactory.jinit_0 this)
   (void))

@@ -21,6 +21,7 @@
 (define SimpleWeaponProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.weapon.SimpleWeaponProperties")
     (field [f_damage 0])
     (field [f_dissipation 0])
     (field [f_range 0])
@@ -55,6 +56,7 @@
       (let/ec jreturn
         (JR.set-field! f_range this _range))))))
 (define (SimpleWeaponProperties.jclassValue) SimpleWeaponProperties%)
+(JR.registerType "SimpleWeaponProperties" SimpleWeaponProperties%)
 
 (define (SimpleWeaponProperties.jinit_0 this)
     

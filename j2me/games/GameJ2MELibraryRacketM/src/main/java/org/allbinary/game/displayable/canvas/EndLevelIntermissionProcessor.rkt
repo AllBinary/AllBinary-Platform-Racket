@@ -23,12 +23,14 @@
 (define EndLevelIntermissionProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.EndLevelIntermissionProcessor")
     (field [f_gameCanvas JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_gameCanvas this) jm_processEndLevelIntermissionGameState_0))))))
 (define (EndLevelIntermissionProcessor.jclassValue) EndLevelIntermissionProcessor%)
+(JR.registerType "EndLevelIntermissionProcessor" EndLevelIntermissionProcessor%)
 
 (JR.registerClass! EndLevelIntermissionProcessor% Processor% #f)
 

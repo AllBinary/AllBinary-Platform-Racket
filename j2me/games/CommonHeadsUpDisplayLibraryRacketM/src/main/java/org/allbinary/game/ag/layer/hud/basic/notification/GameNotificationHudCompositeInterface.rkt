@@ -21,9 +21,11 @@
 (define GameNotificationHudCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.notification.GameNotificationHudCompositeInterface")
     (define/public (jm_getGameNotificationHud_0)
       (raise (JR.newException "AbstractMethodError" "getGameNotificationHud")))))
 (define (GameNotificationHudCompositeInterface.jclassValue) GameNotificationHudCompositeInterface%)
+(JR.registerType "GameNotificationHudCompositeInterface" GameNotificationHudCompositeInterface%)
 
 (define (GameNotificationHudCompositeInterface.jinit_0 this)
   (void))

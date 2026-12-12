@@ -21,11 +21,13 @@
 (define AboutCommandProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.AboutCommandProcessor")
     (define/public (jm_process_3 _midletCommandListener _command _canvas)
     (let ()
       (let/ec jreturn
         (JR.send _midletCommandListener jm_commandAction_2 _command _canvas))))))
 (define (AboutCommandProcessor.jclassValue) AboutCommandProcessor%)
+(JR.registerType "AboutCommandProcessor" AboutCommandProcessor%)
 
 (define AboutCommandProcessor.jcell_instance 'jnone)
 (define (AboutCommandProcessor.jstatic_instance)

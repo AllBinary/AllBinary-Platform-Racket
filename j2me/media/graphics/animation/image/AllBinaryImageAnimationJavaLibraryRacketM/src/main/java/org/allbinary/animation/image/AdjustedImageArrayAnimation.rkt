@@ -23,6 +23,7 @@
 (define AdjustedImageArrayAnimation%
   (class ImageArrayAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AdjustedImageArrayAnimation")
     (field [f_dx 0])
     (field [f_dy 0])
     (define/public (jm_init_2 _dx _dy)
@@ -51,6 +52,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_dy this)))))))
 (define (AdjustedImageArrayAnimation.jclassValue) AdjustedImageArrayAnimation%)
+(JR.registerType "AdjustedImageArrayAnimation" AdjustedImageArrayAnimation%)
 
 (JR.registerClass! AdjustedImageArrayAnimation% ImageArrayAnimation% #f)
 

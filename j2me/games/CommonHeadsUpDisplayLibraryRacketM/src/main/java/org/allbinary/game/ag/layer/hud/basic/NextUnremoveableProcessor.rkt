@@ -23,12 +23,14 @@
 (define NextUnremoveableProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.NextUnremoveableProcessor")
     (field [f_updateMeasurementProcessor JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_updateMeasurementProcessor this) jm_setNextUnremoveableProcess_0))))))
 (define (NextUnremoveableProcessor.jclassValue) NextUnremoveableProcessor%)
+(JR.registerType "NextUnremoveableProcessor" NextUnremoveableProcessor%)
 
 (JR.registerClass! NextUnremoveableProcessor% Processor% #f)
 

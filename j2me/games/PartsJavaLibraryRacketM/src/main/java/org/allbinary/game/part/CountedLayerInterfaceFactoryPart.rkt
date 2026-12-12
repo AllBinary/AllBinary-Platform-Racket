@@ -115,13 +115,13 @@
 (define (CountedLayerInterfaceFactoryPart.jsetstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY value) (set! CountedLayerInterfaceFactoryPart.jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY value))
 
 (define (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
-    (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     
-    (JR.set-field! f_totalString this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_totalString this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
     
-    (JR.set-field! f_countedPickedUpLayerInterfaceFactory this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
+    (set-field! f_countedPickedUpLayerInterfaceFactory this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
     (let ()
       (let/ec jreturn

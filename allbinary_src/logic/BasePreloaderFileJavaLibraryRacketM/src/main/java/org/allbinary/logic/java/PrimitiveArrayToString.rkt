@@ -21,8 +21,10 @@
 
 (define PrimitiveArrayToString%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.PrimitiveArrayToString")))
 (define (PrimitiveArrayToString.jclassValue) PrimitiveArrayToString%)
+(JR.registerType "PrimitiveArrayToString" PrimitiveArrayToString%)
 
 (define (PrimitiveArrayToString.jinit_0 this)
   (void))

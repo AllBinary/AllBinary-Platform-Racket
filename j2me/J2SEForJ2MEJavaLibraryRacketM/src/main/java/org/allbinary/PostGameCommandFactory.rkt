@@ -22,11 +22,13 @@
 (define PostGameCommandFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.PostGameCommandFactory")
     (define/public (jm_addCommands_1 _canvas)
     (let ()
       (let/ec jreturn
         (JR.send (MultiPlayerGameFeatureFactory.jm_getInstance_0) jm_addCommands_1 _canvas))))))
 (define (PostGameCommandFactory.jclassValue) PostGameCommandFactory%)
+(JR.registerType "PostGameCommandFactory" PostGameCommandFactory%)
 
 (define PostGameCommandFactory.jcell_instance 'jnone)
 (define (PostGameCommandFactory.jstatic_instance)

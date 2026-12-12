@@ -21,6 +21,7 @@
 (define PickedUpLayerInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryInterface")
     (define/public (jm_getPickedUpLayerType_0)
       (raise (JR.newException "AbstractMethodError" "getPickedUpLayerType")))
     (define/public (jm_getIconLayer_0)
@@ -28,6 +29,7 @@
     (define/public (jm_getAnimationInterface_0)
       (raise (JR.newException "AbstractMethodError" "getAnimationInterface")))))
 (define (PickedUpLayerInterfaceFactoryInterface.jclassValue) PickedUpLayerInterfaceFactoryInterface%)
+(JR.registerType "PickedUpLayerInterfaceFactoryInterface" PickedUpLayerInterfaceFactoryInterface%)
 
 (define (PickedUpLayerInterfaceFactoryInterface.jinit_0 this)
   (void))

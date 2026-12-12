@@ -26,8 +26,10 @@
 
 (define GameKeyEventListenerInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.GameKeyEventListenerInterface")))
 (define (GameKeyEventListenerInterface.jclassValue) GameKeyEventListenerInterface%)
+(JR.registerType "GameKeyEventListenerInterface" GameKeyEventListenerInterface%)
 
 (define (GameKeyEventListenerInterface.jinit_0 this)
   (void))

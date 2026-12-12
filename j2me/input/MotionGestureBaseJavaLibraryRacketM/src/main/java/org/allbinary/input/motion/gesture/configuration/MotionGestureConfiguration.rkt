@@ -25,6 +25,7 @@
 (define MotionGestureConfiguration%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.configuration.MotionGestureConfiguration")
     (field [f_diagonalMotionGestureAllowed #f])
     (field [f_diagonalTolerance 0])
     (field [f_minimumMotionGesture 0])
@@ -102,16 +103,17 @@
       (let/ec jreturn
         (JR.set-field! f_mouseButtonMask this _mouseButtonMask))))))
 (define (MotionGestureConfiguration.jclassValue) MotionGestureConfiguration%)
+(JR.registerType "MotionGestureConfiguration" MotionGestureConfiguration%)
 
 (define (MotionGestureConfiguration.jinit_0 this)
-    (JR.set-field! f_diagonalMotionGestureAllowed this #t)
-    (JR.set-field! f_diagonalTolerance this 7)
-    (JR.set-field! f_minimumMotionGesture this 9)
-    (JR.set-field! f_button this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_color this (JR.get-field f_BLUE (BasicColorFactory.jm_getInstance_0)))
-    (JR.set-field! f_executingActions this #t)
-    (JR.set-field! f_mouseButtonMask this 0)
-    (JR.set-field! f_activeCommands this (BasicArrayListD.jnew_0))
+    (set-field! f_diagonalMotionGestureAllowed this #t)
+    (set-field! f_diagonalTolerance this 7)
+    (set-field! f_minimumMotionGesture this 9)
+    (set-field! f_button this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_color this (JR.get-field f_BLUE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_executingActions this #t)
+    (set-field! f_mouseButtonMask this 0)
+    (set-field! f_activeCommands this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (MotionGestureConfiguration.jnew_0)

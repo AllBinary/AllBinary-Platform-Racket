@@ -32,6 +32,7 @@
 (define ImageCaptionIndexedAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.sprite.ImageCaptionIndexedAnimationFactory")
     (field [f_animationFactoryImageScaleUtil JR.null])
     (field [f_animationFactorySpriteScaleUtil JR.null])
     (field [f_captionImage JR.null])
@@ -63,10 +64,11 @@
       (let/ec jreturn
         (JR.set-field! f_scaleProperties this _scaleProperties))))))
 (define (ImageCaptionIndexedAnimationFactory.jclassValue) ImageCaptionIndexedAnimationFactory%)
+(JR.registerType "ImageCaptionIndexedAnimationFactory" ImageCaptionIndexedAnimationFactory%)
 
 (define (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
-    (JR.set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
-    (JR.set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
+    (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     
     
     
@@ -77,7 +79,7 @@
     
     
     
-    (JR.set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
+    (set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
     
     (let ()
       (let/ec jreturn

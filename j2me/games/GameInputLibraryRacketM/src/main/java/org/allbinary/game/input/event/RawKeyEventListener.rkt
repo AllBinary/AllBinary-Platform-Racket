@@ -21,9 +21,11 @@
 (define RawKeyEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.RawKeyEventListener")
     (define/public (jm_onEventRaw_3 _keyCode _deviceId _repeated)
       (raise (JR.newException "AbstractMethodError" "onEventRaw")))))
 (define (RawKeyEventListener.jclassValue) RawKeyEventListener%)
+(JR.registerType "RawKeyEventListener" RawKeyEventListener%)
 
 (define (RawKeyEventListener.jinit_0 this)
   (void))

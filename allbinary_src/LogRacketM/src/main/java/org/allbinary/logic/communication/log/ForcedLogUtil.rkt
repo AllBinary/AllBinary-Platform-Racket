@@ -22,8 +22,10 @@
 
 (define ForcedLogUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.ForcedLogUtil")))
 (define (ForcedLogUtil.jclassValue) ForcedLogUtil%)
+(JR.registerType "ForcedLogUtil" ForcedLogUtil%)
 
 (define (ForcedLogUtil.jinit_0 this)
   (void))
@@ -35,8 +37,8 @@
 (define (ForcedLogUtil.jm_log_2 _message _anyType)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) _anyType "log" _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) _anyType "log" _e)))])
             (raise (JR.newException "Exception" _message))))))
 
 

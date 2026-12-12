@@ -23,11 +23,13 @@
 (define ArtificialIntelligenceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligenceFactory")
     (define/public (jm_getInstance_1 _anyType)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (ArtificialIntelligenceFactory.jclassValue) ArtificialIntelligenceFactory%)
+(JR.registerType "ArtificialIntelligenceFactory" ArtificialIntelligenceFactory%)
 
 (define (ArtificialIntelligenceFactory.jinit_0 this)
   (void))

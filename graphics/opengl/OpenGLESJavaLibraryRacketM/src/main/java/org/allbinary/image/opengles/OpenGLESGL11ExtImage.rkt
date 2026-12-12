@@ -67,7 +67,7 @@
 
 (define (OpenGLESGL11ExtImage.jinit_3 this _image _bitmapFactory _textureFactory)
   (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ()

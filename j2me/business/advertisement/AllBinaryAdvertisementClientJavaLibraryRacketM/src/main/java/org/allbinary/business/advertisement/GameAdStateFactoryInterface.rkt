@@ -21,9 +21,11 @@
 (define GameAdStateFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.GameAdStateFactoryInterface")
     (define/public (jm_getInstanceForApp_1 _softwareInformation)
       (raise (JR.newException "AbstractMethodError" "getInstanceForApp")))))
 (define (GameAdStateFactoryInterface.jclassValue) GameAdStateFactoryInterface%)
+(JR.registerType "GameAdStateFactoryInterface" GameAdStateFactoryInterface%)
 
 (define (GameAdStateFactoryInterface.jinit_0 this)
   (void))

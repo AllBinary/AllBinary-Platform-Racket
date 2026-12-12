@@ -23,8 +23,10 @@
 (define LastFetchHighScoresFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.LastFetchHighScoresFactory")
     (field [f_highScoresArray JR.null])))
 (define (LastFetchHighScoresFactory.jclassValue) LastFetchHighScoresFactory%)
+(JR.registerType "LastFetchHighScoresFactory" LastFetchHighScoresFactory%)
 
 (define LastFetchHighScoresFactory.jcell_instance 'jnone)
 (define (LastFetchHighScoresFactory.jstatic_instance)
@@ -33,7 +35,7 @@
 (define (LastFetchHighScoresFactory.jsetstatic_instance value) (set! LastFetchHighScoresFactory.jcell_instance value))
 
 (define (LastFetchHighScoresFactory.jinit_0 this)
-    (JR.set-field! f_highScoresArray this (JR.get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0)))
+    (set-field! f_highScoresArray this (JR.get-field f_NO_HIGH_SCORES (NoHighScoresFactory.jm_getInstance_0)))
   (void))
 (define (LastFetchHighScoresFactory.jnew_0)
   (define this (new LastFetchHighScoresFactory% [jclass "LastFetchHighScoresFactory"]))

@@ -25,8 +25,10 @@
 
 (define ProgressCanvasFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory")))
 (define (ProgressCanvasFactory.jclassValue) ProgressCanvasFactory%)
+(JR.registerType "ProgressCanvasFactory" ProgressCanvasFactory%)
 
 (define ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN 'jnone)
 (define (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN)

@@ -21,10 +21,12 @@
 (define MultipassState%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.graphics.geography.pathfinding.MultipassState")
     (field [f_step 0])
     (field [f_iteration 0])
     (field [f_iteration2 0])))
 (define (MultipassState.jclassValue) MultipassState%)
+(JR.registerType "MultipassState" MultipassState%)
 
 (define (MultipassState.jinit_0 this)
     

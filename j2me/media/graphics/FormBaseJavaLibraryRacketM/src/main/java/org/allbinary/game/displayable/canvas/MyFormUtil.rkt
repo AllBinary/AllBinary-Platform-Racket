@@ -31,6 +31,7 @@
 (define MyFormUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.MyFormUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_popupMenuRectangle JR.null])
@@ -54,6 +55,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_popupMenuRectangle this)))))))
 (define (MyFormUtil.jclassValue) MyFormUtil%)
+(JR.registerType "MyFormUtil" MyFormUtil%)
 
 (define MyFormUtil.jcell_instance 'jnone)
 (define (MyFormUtil.jstatic_instance)
@@ -62,9 +64,9 @@
 (define (MyFormUtil.jsetstatic_instance value) (set! MyFormUtil.jcell_instance value))
 
 (define (MyFormUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_popupMenuRectangle this (RectangleFactory.jstatic_SINGLETON))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_popupMenuRectangle this (RectangleFactory.jstatic_SINGLETON))
   (void))
 (define (MyFormUtil.jnew_0)
   (define this (new MyFormUtil% [jclass "MyFormUtil"]))

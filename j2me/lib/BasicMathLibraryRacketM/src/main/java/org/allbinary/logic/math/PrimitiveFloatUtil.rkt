@@ -20,8 +20,10 @@
 
 (define PrimitiveFloatUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.PrimitiveFloatUtil")))
 (define (PrimitiveFloatUtil.jclassValue) PrimitiveFloatUtil%)
+(JR.registerType "PrimitiveFloatUtil" PrimitiveFloatUtil%)
 
 (define (PrimitiveFloatUtil.jinit_0 this)
     (let ()

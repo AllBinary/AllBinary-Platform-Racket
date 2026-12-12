@@ -28,6 +28,7 @@
 (define CaptionIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.caption.CaptionIndexedAnimation")
     (field [f_animationInterface JR.null])
     (field [f_movieIndexedAnimationInterface JR.null])
     (field [f_captionDx 0])
@@ -89,6 +90,7 @@
         (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.i32 (+ _y (JR.get-field f_captionDy this))) _z)
         (JR.send (JR.get-field f_movieIndexedAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (JR.get-field f_captionDy this))) (JR.get-field f_dy this))) _z))))))
 (define (CaptionIndexedAnimation.jclassValue) CaptionIndexedAnimation%)
+(JR.registerType "CaptionIndexedAnimation" CaptionIndexedAnimation%)
 
 (JR.registerClass! CaptionIndexedAnimation% IndexedAnimation% #f)
 

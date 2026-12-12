@@ -11,10 +11,12 @@
 (define NullCommandListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.lcdui.NullCommandListener")
     (define/public (jm_commandAction_2 _c _d)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullCommandListener.jclassValue) NullCommandListener%)
+(JR.registerType "NullCommandListener" NullCommandListener%)
 
 (define NullCommandListener.jcell_NULL_COMMAND_LISTENER 'jnone)
 (define (NullCommandListener.jstatic_NULL_COMMAND_LISTENER)

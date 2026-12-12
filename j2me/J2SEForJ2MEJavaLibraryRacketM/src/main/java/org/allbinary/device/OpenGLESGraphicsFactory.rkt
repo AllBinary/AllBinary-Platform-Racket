@@ -10,11 +10,13 @@
 (define OpenGLESGraphicsFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.OpenGLESGraphicsFactory")
     (define/public (jm_getOpenGLESGraphicsInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLESNullGraphicsFactory.jm_getInstance_0)))))))
 (define (OpenGLESGraphicsFactory.jclassValue) OpenGLESGraphicsFactory%)
+(JR.registerType "OpenGLESGraphicsFactory" OpenGLESGraphicsFactory%)
 
 (define (OpenGLESGraphicsFactory.jinit_0 this)
   (void))

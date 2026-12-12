@@ -141,7 +141,7 @@
 
 (define (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   (SpecialAnimation.jinit_1 this _animationBehavior)
-    (JR.set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
+    (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
     
     
     
@@ -153,8 +153,8 @@
     
     
     
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_CLEAR_COLOR this (JR.get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_CLEAR_COLOR this (JR.get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)

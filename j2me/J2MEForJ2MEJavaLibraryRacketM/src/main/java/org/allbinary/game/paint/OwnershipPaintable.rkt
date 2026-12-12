@@ -32,6 +32,7 @@
 (define OwnershipPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.OwnershipPaintable")
     (field [f_logUtil JR.null])
     (field [f_displayInfo JR.null])
     (field [f_myFontProcessor JR.null])
@@ -52,7 +53,7 @@
     (let ()
       (let/ec jreturn
         (JR.set-field! f_basicColor this _basicColor)
-        (JR.set-field! f_color this (JR.send _basicColor jm_intValue_0)))))
+        (JR.set-field! f_color this (JR.valueCall _basicColor 'jm_intValue_0)))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -66,18 +67,19 @@
         (set! _height (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0))
         (JR.send _graphics jm_drawString_4 (JR.get-field f_COPYRIGHT this) (JR.i32 (- _halfWidth (JR.get-field f_beginWidth this))) (JR.i32 (- _height (JR.get-field f_COPYRIGHT_Y this))) (JR.get-field f_anchor this)))))))
 (define (OwnershipPaintable.jclassValue) OwnershipPaintable%)
+(JR.registerType "OwnershipPaintable" OwnershipPaintable%)
 
 (JR.registerClass! OwnershipPaintable% Paintable% #f)
 
 (define (OwnershipPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_COPYRIGHT this "AllBinary Copyright (c) 2011")
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
-    (JR.set-field! f_color this (JR.send (JR.get-field f_basicColor this) jm_intValue_0))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_COPYRIGHT this "AllBinary Copyright (c) 2011")
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_color this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     
     (let ()

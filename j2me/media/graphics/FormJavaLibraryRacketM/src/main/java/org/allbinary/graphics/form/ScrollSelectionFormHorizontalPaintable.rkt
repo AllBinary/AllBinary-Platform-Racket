@@ -23,12 +23,14 @@
 (define ScrollSelectionFormHorizontalPaintable%
   (class ItemIndexPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ScrollSelectionFormHorizontalPaintable")
     (field [f_scrollSelectionForm JR.null])
     (define/override (jm_paint_5 _graphics _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_scrollSelectionForm this) jm_paintItemHorizontal_5 _graphics _index _item _dx _dy)))))))
 (define (ScrollSelectionFormHorizontalPaintable.jclassValue) ScrollSelectionFormHorizontalPaintable%)
+(JR.registerType "ScrollSelectionFormHorizontalPaintable" ScrollSelectionFormHorizontalPaintable%)
 
 (JR.registerClass! ScrollSelectionFormHorizontalPaintable% ItemIndexPaintable% #f)
 

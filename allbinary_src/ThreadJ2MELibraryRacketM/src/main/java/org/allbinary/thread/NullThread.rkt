@@ -21,8 +21,10 @@
 
 (define NullThread%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.NullThread")))
 (define (NullThread.jclassValue) NullThread%)
+(JR.registerType "NullThread" NullThread%)
 
 (define NullThread.jcell_NULL_THREAD 'jnone)
 (define (NullThread.jstatic_NULL_THREAD)

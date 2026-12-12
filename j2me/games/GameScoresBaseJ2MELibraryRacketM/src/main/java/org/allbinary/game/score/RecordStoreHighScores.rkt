@@ -229,12 +229,12 @@
 
 (define (RecordStoreHighScores.jinit_6 this _abeClientInformation _gameInfo _name _heading _columnTwoHeading _recordComparatorInterface)
   (HighScores.jinit_3 this _name _heading _columnTwoHeading)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_platformRecordIdUtil this (PlatformRecordIdUtil.jm_getInstance_0))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
-    (JR.set-field! f_RECORD_ID this "_HS")
-    (JR.set-field! f_MAXHIGHSCORES this 100)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_platformRecordIdUtil this (PlatformRecordIdUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_RECORD_ID this "_HS")
+    (set-field! f_MAXHIGHSCORES this 100)
     
     
     

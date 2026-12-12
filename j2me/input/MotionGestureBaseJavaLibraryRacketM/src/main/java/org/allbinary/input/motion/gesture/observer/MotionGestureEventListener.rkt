@@ -23,6 +23,7 @@
 (define MotionGestureEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.MotionGestureEventListener")
     (define/public (jm_onPressedMotionGestureEvent_1 _ev)
       (raise (JR.newException "AbstractMethodError" "onPressedMotionGestureEvent")))
     (define/public (jm_onUpMotionGestureEvent_1 _ev)
@@ -44,6 +45,7 @@
     (define/public (jm_released_1 _ev)
       (raise (JR.newException "AbstractMethodError" "released")))))
 (define (MotionGestureEventListener.jclassValue) MotionGestureEventListener%)
+(JR.registerType "MotionGestureEventListener" MotionGestureEventListener%)
 
 (define (MotionGestureEventListener.jinit_0 this)
   (void))

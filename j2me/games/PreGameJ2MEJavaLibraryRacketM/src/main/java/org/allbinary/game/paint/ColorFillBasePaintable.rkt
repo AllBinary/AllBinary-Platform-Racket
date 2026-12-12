@@ -56,7 +56,7 @@
 
 (define (ColorFillBasePaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

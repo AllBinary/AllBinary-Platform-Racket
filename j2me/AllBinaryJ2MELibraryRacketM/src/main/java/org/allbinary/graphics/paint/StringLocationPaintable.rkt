@@ -23,12 +23,14 @@
 (define StringLocationPaintable%
   (class LocationPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.StringLocationPaintable")
     (field [f_value JR.null])
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
         (JR.send _graphics jm_drawString_4 (JR.get-field f_value this) _x _y 0))))))
 (define (StringLocationPaintable.jclassValue) StringLocationPaintable%)
+(JR.registerType "StringLocationPaintable" StringLocationPaintable%)
 
 (JR.registerClass! StringLocationPaintable% LocationPaintable% #f)
 

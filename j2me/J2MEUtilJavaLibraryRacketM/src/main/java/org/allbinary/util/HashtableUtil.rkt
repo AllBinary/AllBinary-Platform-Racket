@@ -24,6 +24,7 @@
 (define HashtableUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.HashtableUtil")
     (field [f_enumerationUtil JR.null])
     (define/public (jm_putAll_2 _fromHashtable _hashtable)
     (let ([_enumeration JR.null][_keyCanBeNull JR.null][_valueCanBeNull JR.null])
@@ -60,6 +61,7 @@
             (JR.send _list jm_add_1 (JR.send (JR.get-field f_enumerationUtil this) jm_nextElement_1 _enumeration))) (jloop))))
         (jreturn _list))))))
 (define (HashtableUtil.jclassValue) HashtableUtil%)
+(JR.registerType "HashtableUtil" HashtableUtil%)
 
 (define HashtableUtil.jcell_instance 'jnone)
 (define (HashtableUtil.jstatic_instance)
@@ -68,7 +70,7 @@
 (define (HashtableUtil.jsetstatic_instance value) (set! HashtableUtil.jcell_instance value))
 
 (define (HashtableUtil.jinit_0 this)
-    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
   (void))
 (define (HashtableUtil.jnew_0)
   (define this (new HashtableUtil% [jclass "HashtableUtil"]))

@@ -25,6 +25,7 @@
 (define GameKeyCompleteMotionGestureInputEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEventFactory")
     (field [f_logUtil JR.null])
     (field [f_eventList JR.null])
     (define/public (jm_add_1 _gameKeyCompleteMotionGestureInputEvent)
@@ -43,6 +44,7 @@
             (JR.send _gameKeyCompleteMotionGestureInputEvent jm_update_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (GameKeyCompleteMotionGestureInputEventFactory.jclassValue) GameKeyCompleteMotionGestureInputEventFactory%)
+(JR.registerType "GameKeyCompleteMotionGestureInputEventFactory" GameKeyCompleteMotionGestureInputEventFactory%)
 
 (define GameKeyCompleteMotionGestureInputEventFactory.jcell_SINGLETON 'jnone)
 (define (GameKeyCompleteMotionGestureInputEventFactory.jstatic_SINGLETON)
@@ -51,8 +53,8 @@
 (define (GameKeyCompleteMotionGestureInputEventFactory.jsetstatic_SINGLETON value) (set! GameKeyCompleteMotionGestureInputEventFactory.jcell_SINGLETON value))
 
 (define (GameKeyCompleteMotionGestureInputEventFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_eventList this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_eventList this (BasicArrayListD.jnew_0))
   (void))
 (define (GameKeyCompleteMotionGestureInputEventFactory.jnew_0)
   (define this (new GameKeyCompleteMotionGestureInputEventFactory% [jclass "GameKeyCompleteMotionGestureInputEventFactory"]))

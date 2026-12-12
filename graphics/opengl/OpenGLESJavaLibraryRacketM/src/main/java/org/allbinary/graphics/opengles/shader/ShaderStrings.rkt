@@ -21,11 +21,13 @@
 (define ShaderStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderStrings")
     (field [f_NO_PROGRAM_HANDLE JR.null])
     (field [f_UNIFORM_BLOCK_HANDLE JR.null])
     (field [f_UNIFORM_HANDLE JR.null])
     (field [f_UNIFORM_ATTRIBUTE_HANDLE JR.null])))
 (define (ShaderStrings.jclassValue) ShaderStrings%)
+(JR.registerType "ShaderStrings" ShaderStrings%)
 
 (define ShaderStrings.jcell_instance 'jnone)
 (define (ShaderStrings.jstatic_instance)
@@ -34,10 +36,10 @@
 (define (ShaderStrings.jsetstatic_instance value) (set! ShaderStrings.jcell_instance value))
 
 (define (ShaderStrings.jinit_0 this)
-    (JR.set-field! f_NO_PROGRAM_HANDLE this "No program handle")
-    (JR.set-field! f_UNIFORM_BLOCK_HANDLE this "Uniform Block Handle: ")
-    (JR.set-field! f_UNIFORM_HANDLE this "Uniform Handle: ")
-    (JR.set-field! f_UNIFORM_ATTRIBUTE_HANDLE this "Uniform Attribute Handle: ")
+    (set-field! f_NO_PROGRAM_HANDLE this "No program handle")
+    (set-field! f_UNIFORM_BLOCK_HANDLE this "Uniform Block Handle: ")
+    (set-field! f_UNIFORM_HANDLE this "Uniform Handle: ")
+    (set-field! f_UNIFORM_ATTRIBUTE_HANDLE this "Uniform Attribute Handle: ")
   (void))
 (define (ShaderStrings.jnew_0)
   (define this (new ShaderStrings% [jclass "ShaderStrings"]))

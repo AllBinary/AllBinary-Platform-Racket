@@ -23,10 +23,12 @@
 (define UniformTextureOpenGLProcessor%
   (class OpenGLObject3dProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.UniformTextureOpenGLProcessor")
     (define/override (jm_process_3 _gl _unused _index)
     (let ()
       (let/ec jreturn (void))))))
 (define (UniformTextureOpenGLProcessor.jclassValue) UniformTextureOpenGLProcessor%)
+(JR.registerType "UniformTextureOpenGLProcessor" UniformTextureOpenGLProcessor%)
 
 (JR.registerClass! UniformTextureOpenGLProcessor% OpenGLObject3dProcessor% #f)
 

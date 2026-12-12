@@ -21,8 +21,10 @@
 
 (define BasicColorUtilFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColorUtilFactory")))
 (define (BasicColorUtilFactory.jclassValue) BasicColorUtilFactory%)
+(JR.registerType "BasicColorUtilFactory" BasicColorUtilFactory%)
 
 (define (BasicColorUtilFactory.jinit_0 this)
   (void))

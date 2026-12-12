@@ -15,6 +15,7 @@
 (define XmlRpcClient%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.apache.xmlrpc.XmlRpcClient")
     (field [f_url JR.null])
     (define/public (jm_getURL_0)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
 (define (XmlRpcClient.jclassValue) XmlRpcClient%)
+(JR.registerType "XmlRpcClient" XmlRpcClient%)
 
 (define (XmlRpcClient.jinit_1 this _url)
     

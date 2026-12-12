@@ -22,11 +22,13 @@
 (define NullRecordFilter%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.NullRecordFilter")
     (define/public (jm_matches_1 _candidate)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (NullRecordFilter.jclassValue) NullRecordFilter%)
+(JR.registerType "NullRecordFilter" NullRecordFilter%)
 
 (define NullRecordFilter.jcell_NULL_RECORD_FILTER 'jnone)
 (define (NullRecordFilter.jstatic_NULL_RECORD_FILTER)

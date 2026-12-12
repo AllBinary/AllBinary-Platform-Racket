@@ -29,14 +29,16 @@
 (define LifeLayer%
   (class AllBinaryLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.life.LifeLayer")
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_visit_1 _lifeInterface)
     (let ()
       (let/ec jreturn
-        (JR.send _lifeInterface jm_add_1 (JR.i16 1)))))))
+        (JR.send _lifeInterface jm_add_1 (JR.castIntegral 'SHORT 1)))))))
 (define (LifeLayer.jclassValue) LifeLayer%)
+(JR.registerType "LifeLayer" LifeLayer%)
 
 (JR.registerClass! LifeLayer% AllBinaryLayer% #f)
 

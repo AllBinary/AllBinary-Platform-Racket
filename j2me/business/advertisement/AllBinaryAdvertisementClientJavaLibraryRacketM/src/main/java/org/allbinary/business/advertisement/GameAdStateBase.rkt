@@ -24,6 +24,7 @@
 (define GameAdStateBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.GameAdStateBase")
     (field [f_adConfigurationP JR.null])
     (field [f_advertisementsP JR.null])
     (field [f_okayToShowAdsP #f])
@@ -102,10 +103,11 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (GameAdStateBase.jclassValue) GameAdStateBase%)
+(JR.registerType "GameAdStateBase" GameAdStateBase%)
 
 (define (GameAdStateBase.jinit_1 this _adConfiguration)
     
-    (JR.set-field! f_advertisementsP this (Advertisements.jnew_0))
+    (set-field! f_advertisementsP this (Advertisements.jnew_0))
     
     (let ()
       (let/ec jreturn

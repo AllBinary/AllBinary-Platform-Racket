@@ -21,8 +21,10 @@
 (define LifeResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.life.LifeResources")
     (field [f_RESOURCE JR.null])))
 (define (LifeResources.jclassValue) LifeResources%)
+(JR.registerType "LifeResources" LifeResources%)
 
 (define LifeResources.jcell_SINGLETON 'jnone)
 (define (LifeResources.jstatic_SINGLETON)
@@ -31,7 +33,7 @@
 (define (LifeResources.jsetstatic_SINGLETON value) (set! LifeResources.jcell_SINGLETON value))
 
 (define (LifeResources.jinit_0 this)
-    (JR.set-field! f_RESOURCE this "life_drop_20_by_20.png")
+    (set-field! f_RESOURCE this "life_drop_20_by_20.png")
     (let ()
       (let/ec jreturn (void))))
 (define (LifeResources.jnew_0)

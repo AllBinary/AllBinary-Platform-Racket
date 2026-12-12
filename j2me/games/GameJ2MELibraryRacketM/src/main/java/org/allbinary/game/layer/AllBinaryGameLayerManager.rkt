@@ -114,7 +114,7 @@
     
     
     
-    (JR.set-field! f_playerGameInputCompositeInterface this (NullPlayerGameInputComposite.jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE))
+    (set-field! f_playerGameInputCompositeInterface this (NullPlayerGameInputComposite.jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE))
     (let ([_itemColorFactory JR.null])
       (let/ec jreturn
         (JR.set-field! f_backgroundBasicColor this _backgroundBasicColor)

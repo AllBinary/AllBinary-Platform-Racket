@@ -10,6 +10,7 @@
 (define FontDebugBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.font.FontDebugBase")
     (field [f_SET_FONT JR.null])
     (define/public (jm_debugMetrics_4 _currentFont _convertedTextSize _displayMetrics _stringBuffer)
     (let ()
@@ -21,6 +22,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (FontDebugBase.jclassValue) FontDebugBase%)
+(JR.registerType "FontDebugBase" FontDebugBase%)
 
 (define FontDebugBase.jcell_instanceBase 'jnone)
 (define (FontDebugBase.jstatic_instanceBase)
@@ -29,7 +31,7 @@
 (define (FontDebugBase.jsetstatic_instanceBase value) (set! FontDebugBase.jcell_instanceBase value))
 
 (define (FontDebugBase.jinit_0 this)
-    (JR.set-field! f_SET_FONT this "setFont")
+    (set-field! f_SET_FONT this "setFont")
   (void))
 (define (FontDebugBase.jnew_0)
   (define this (new FontDebugBase% [jclass "FontDebugBase"]))

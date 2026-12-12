@@ -21,6 +21,7 @@
 (define LayerPlacementType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerPlacementType")
     (field [f_type 0])
     (define/public (jm_getType_0)
     (let ()
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (JR.set-field! f_type this _type))))))
 (define (LayerPlacementType.jclassValue) LayerPlacementType%)
+(JR.registerType "LayerPlacementType" LayerPlacementType%)
 
 (define (LayerPlacementType.jinit_1 this _type)
     

@@ -21,9 +21,11 @@
 (define AllBinaryLayerFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.AllBinaryLayerFactoryInterface")
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (AllBinaryLayerFactoryInterface.jclassValue) AllBinaryLayerFactoryInterface%)
+(JR.registerType "AllBinaryLayerFactoryInterface" AllBinaryLayerFactoryInterface%)
 
 (define (AllBinaryLayerFactoryInterface.jinit_0 this)
   (void))

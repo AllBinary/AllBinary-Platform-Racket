@@ -22,11 +22,13 @@
 (define NumberLayersSequenceAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAIFactory")
     (define/public (jm_getInstance_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))))
 (define (NumberLayersSequenceAIFactory.jclassValue) NumberLayersSequenceAIFactory%)
+(JR.registerType "NumberLayersSequenceAIFactory" NumberLayersSequenceAIFactory%)
 
 (define (NumberLayersSequenceAIFactory.jinit_0 this)
   (void))

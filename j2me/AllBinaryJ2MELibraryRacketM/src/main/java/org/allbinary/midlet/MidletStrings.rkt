@@ -21,8 +21,10 @@
 (define MidletStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletStrings")
     (field [f_COMMAND_ACTION JR.null])))
 (define (MidletStrings.jclassValue) MidletStrings%)
+(JR.registerType "MidletStrings" MidletStrings%)
 
 (define MidletStrings.jcell_instance 'jnone)
 (define (MidletStrings.jstatic_instance)
@@ -31,7 +33,7 @@
 (define (MidletStrings.jsetstatic_instance value) (set! MidletStrings.jcell_instance value))
 
 (define (MidletStrings.jinit_0 this)
-    (JR.set-field! f_COMMAND_ACTION this "commandAction")
+    (set-field! f_COMMAND_ACTION this "commandAction")
   (void))
 (define (MidletStrings.jnew_0)
   (define this (new MidletStrings% [jclass "MidletStrings"]))

@@ -22,8 +22,10 @@
 
 (define NullRunnable%
   (class ARunnable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.NullRunnable")))
 (define (NullRunnable.jclassValue) NullRunnable%)
+(JR.registerType "NullRunnable" NullRunnable%)
 
 (JR.registerClass! NullRunnable% ARunnable% #f)
 

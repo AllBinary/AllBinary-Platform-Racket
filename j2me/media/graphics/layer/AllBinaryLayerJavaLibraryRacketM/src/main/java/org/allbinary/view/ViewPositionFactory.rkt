@@ -24,11 +24,13 @@
 (define ViewPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.ViewPositionFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (ViewPosition.jm_getInstanceD_0)))))))
 (define (ViewPositionFactory.jclassValue) ViewPositionFactory%)
+(JR.registerType "ViewPositionFactory" ViewPositionFactory%)
 
 (define (ViewPositionFactory.jinit_0 this)
   (void))

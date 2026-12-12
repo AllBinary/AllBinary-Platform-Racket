@@ -24,12 +24,14 @@
 (define MidletExitProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletExitProcessor")
     (field [f_midlet JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (System.jm_exit_1 0))))))
 (define (MidletExitProcessor.jclassValue) MidletExitProcessor%)
+(JR.registerType "MidletExitProcessor" MidletExitProcessor%)
 
 (JR.registerClass! MidletExitProcessor% Processor% #f)
 

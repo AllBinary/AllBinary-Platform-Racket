@@ -28,6 +28,7 @@
 (define DestroyedEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.event.DestroyedEvent")
     (field [f_allBinaryGameCanvas JR.null])
     (field [f_allBinaryLayerInterface JR.null])
     (define/public (jm_getAllBinaryGameCanvas_0)
@@ -57,13 +58,14 @@
         (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send this jm_getAllBinaryGameCanvas_0)))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (DestroyedEvent.jclassValue) DestroyedEvent%)
+(JR.registerType "DestroyedEvent" DestroyedEvent%)
 
 (JR.registerClass! DestroyedEvent% AllBinaryEventObject% #f)
 
 (define (DestroyedEvent.jinit_1 this _combatGameCanvas)
   (AllBinaryEventObject.jinit_1 this (DestroyedEventHandler.jm_getInstance_0))
-    (JR.set-field! f_allBinaryGameCanvas this (NullGameCanvas.jm_getInstance_0))
-    (JR.set-field! f_allBinaryLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_allBinaryGameCanvas this (NullGameCanvas.jm_getInstance_0))
+    (set-field! f_allBinaryLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)

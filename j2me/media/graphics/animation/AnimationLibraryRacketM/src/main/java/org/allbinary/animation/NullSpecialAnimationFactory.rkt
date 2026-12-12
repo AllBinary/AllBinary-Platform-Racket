@@ -26,6 +26,7 @@
 (define NullSpecialAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullSpecialAnimationFactory")
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullSpecialAnimationFactory.jclassValue) NullSpecialAnimationFactory%)
+(JR.registerType "NullSpecialAnimationFactory" NullSpecialAnimationFactory%)
 
 (define NullSpecialAnimationFactory.jcell_NULL_SPECIAL_ANIMATION_FACTORY 'jnone)
 (define (NullSpecialAnimationFactory.jstatic_NULL_SPECIAL_ANIMATION_FACTORY)

@@ -21,8 +21,10 @@
 
 (define GameTickTimeDelayHelperFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.GameTickTimeDelayHelperFactory")))
 (define (GameTickTimeDelayHelperFactory.jclassValue) GameTickTimeDelayHelperFactory%)
+(JR.registerType "GameTickTimeDelayHelperFactory" GameTickTimeDelayHelperFactory%)
 
 (define GameTickTimeDelayHelperFactory.jcell_instance 'jnone)
 (define (GameTickTimeDelayHelperFactory.jstatic_instance)

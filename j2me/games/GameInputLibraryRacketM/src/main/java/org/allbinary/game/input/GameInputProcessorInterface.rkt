@@ -21,9 +21,11 @@
 (define GameInputProcessorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInputProcessorInterface")
     (define/public (jm_onInput_1 _list)
       (raise (JR.newException "AbstractMethodError" "onInput")))))
 (define (GameInputProcessorInterface.jclassValue) GameInputProcessorInterface%)
+(JR.registerType "GameInputProcessorInterface" GameInputProcessorInterface%)
 
 (define (GameInputProcessorInterface.jinit_0 this)
   (void))

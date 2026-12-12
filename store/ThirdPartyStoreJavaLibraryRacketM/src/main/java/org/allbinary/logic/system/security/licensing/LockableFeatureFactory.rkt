@@ -22,12 +22,14 @@
 (define LockableFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LockableFeatureFactory")
     (field [f_list JR.null])
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (LockableFeatureFactory.jclassValue) LockableFeatureFactory%)
+(JR.registerType "LockableFeatureFactory" LockableFeatureFactory%)
 
 (define LockableFeatureFactory.jcell_instance 'jnone)
 (define (LockableFeatureFactory.jstatic_instance)
@@ -36,7 +38,7 @@
 (define (LockableFeatureFactory.jsetstatic_instance value) (set! LockableFeatureFactory.jcell_instance value))
 
 (define (LockableFeatureFactory.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (LockableFeatureFactory.jnew_0)
   (define this (new LockableFeatureFactory% [jclass "LockableFeatureFactory"]))

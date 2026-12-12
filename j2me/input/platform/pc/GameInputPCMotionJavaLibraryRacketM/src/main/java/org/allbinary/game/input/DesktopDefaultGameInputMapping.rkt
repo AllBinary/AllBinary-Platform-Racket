@@ -27,8 +27,10 @@
 
 (define DesktopDefaultGameInputMapping%
   (class PersistentInputMapping%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.DesktopDefaultGameInputMapping")))
 (define (DesktopDefaultGameInputMapping.jclassValue) DesktopDefaultGameInputMapping%)
+(JR.registerType "DesktopDefaultGameInputMapping" DesktopDefaultGameInputMapping%)
 
 (JR.registerClass! DesktopDefaultGameInputMapping% PersistentInputMapping% #f)
 

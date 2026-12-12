@@ -95,9 +95,9 @@
 
 (define (CheatGameInputProcessor.jinit_1 this _gameCanvas)
   (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
-    (JR.set-field! f_PROCESS_GAME this "processGame")
+    (set-field! f_PROCESS_GAME this "processGame")
     
-    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

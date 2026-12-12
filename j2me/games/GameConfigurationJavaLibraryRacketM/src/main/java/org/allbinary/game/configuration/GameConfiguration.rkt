@@ -120,12 +120,12 @@
 (define (GameConfiguration.jsetstatic_MIN_VALUE value) (set! GameConfiguration.jcell_MIN_VALUE value))
 
 (define (GameConfiguration.jinit_4 this _name _defaultValue _minValue _maxValue)
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_defaultValue this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
-    (JR.set-field! f_value this (GameConfiguration.jstatic_MIN_VALUE))
-    (JR.set-field! f_minValue this (JR.get-field f_defaultValue this))
-    (JR.set-field! f_maxValue this (JR.get-field f_defaultValue this))
-    (JR.set-field! f_modifiable this (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0)))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_defaultValue this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0))
+    (set-field! f_value this (GameConfiguration.jstatic_MIN_VALUE))
+    (set-field! f_minValue this (JR.get-field f_defaultValue this))
+    (set-field! f_maxValue this (JR.get-field f_defaultValue this))
+    (set-field! f_modifiable this (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setName_1 _name)

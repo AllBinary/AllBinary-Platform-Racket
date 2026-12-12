@@ -23,9 +23,11 @@
 (define ViewPositionEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.event.ViewPositionEventListenerInterface")
     (define/public (jm_onChangeEvent_1 _layerManagerEvent)
       (raise (JR.newException "AbstractMethodError" "onChangeEvent")))))
 (define (ViewPositionEventListenerInterface.jclassValue) ViewPositionEventListenerInterface%)
+(JR.registerType "ViewPositionEventListenerInterface" ViewPositionEventListenerInterface%)
 
 (define (ViewPositionEventListenerInterface.jinit_0 this)
   (void))

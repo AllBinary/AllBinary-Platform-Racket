@@ -11,6 +11,7 @@
 (define AnalogLocationInputFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.analog.AnalogLocationInputFactory")
     (field [f_list JR.null])
     (define/public (jm_addPlayer_1 _playerInputId)
     (let ([_analogLocationInput JR.null])
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (AnalogLocationInputFactory.jclassValue) AnalogLocationInputFactory%)
+(JR.registerType "AnalogLocationInputFactory" AnalogLocationInputFactory%)
 
 (define AnalogLocationInputFactory.jcell_instance 'jnone)
 (define (AnalogLocationInputFactory.jstatic_instance)
@@ -40,7 +42,7 @@
 (define (AnalogLocationInputFactory.jsetstatic_instance value) (set! AnalogLocationInputFactory.jcell_instance value))
 
 (define (AnalogLocationInputFactory.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (AnalogLocationInputFactory.jnew_0)

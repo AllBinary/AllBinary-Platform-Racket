@@ -23,8 +23,10 @@
 (define NamedAngle%
   (class Angle%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.NamedAngle")
     (field [f_name JR.null])))
 (define (NamedAngle.jclassValue) NamedAngle%)
+(JR.registerType "NamedAngle" NamedAngle%)
 
 (JR.registerClass! NamedAngle% Angle% #f)
 

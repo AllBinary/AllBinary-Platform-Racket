@@ -73,13 +73,13 @@
 
 (define (OwnershipPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_COPYRIGHT this "AllBinary Copyright (c) 2011")
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
-    (JR.set-field! f_color this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_COPYRIGHT this "AllBinary Copyright (c) 2011")
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_color this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     
     (let ()

@@ -22,6 +22,7 @@
 (define RegistrationConfiguration%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.registration.RegistrationConfiguration")
     (field [f_registrationCode JR.null])
     (field [f_NAME JR.null])
     (define/public (jm_read_0)
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_registrationCode this)))))))
 (define (RegistrationConfiguration.jclassValue) RegistrationConfiguration%)
+(JR.registerType "RegistrationConfiguration" RegistrationConfiguration%)
 
 (define RegistrationConfiguration.jcell_SINGLETON 'jnone)
 (define (RegistrationConfiguration.jstatic_SINGLETON)
@@ -51,8 +53,8 @@
 (define (RegistrationConfiguration.jsetstatic_SINGLETON value) (set! RegistrationConfiguration.jcell_SINGLETON value))
 
 (define (RegistrationConfiguration.jinit_0 this)
-    (JR.set-field! f_registrationCode this "No Registration Code")
-    (JR.set-field! f_NAME this "registrationid")
+    (set-field! f_registrationCode this "No Registration Code")
+    (set-field! f_NAME this "registrationid")
     (let ()
       (let/ec jreturn (void))))
 (define (RegistrationConfiguration.jnew_0)

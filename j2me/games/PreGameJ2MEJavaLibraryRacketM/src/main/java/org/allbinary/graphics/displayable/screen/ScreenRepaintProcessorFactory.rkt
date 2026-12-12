@@ -24,6 +24,7 @@
 (define ScreenRepaintProcessorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessorFactory")
     (define/public (jm_create_1 _displayable)
     (let ()
       (let/ec jreturn
@@ -33,6 +34,7 @@
             (begin
             (jreturn (Processor.jm_getInstance_0)))))))))
 (define (ScreenRepaintProcessorFactory.jclassValue) ScreenRepaintProcessorFactory%)
+(JR.registerType "ScreenRepaintProcessorFactory" ScreenRepaintProcessorFactory%)
 
 (define ScreenRepaintProcessorFactory.jcell_instance 'jnone)
 (define (ScreenRepaintProcessorFactory.jstatic_instance)

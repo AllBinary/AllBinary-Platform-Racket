@@ -55,8 +55,8 @@
         (JR.set-field! f_scaleProperties this _scaleProperties)
         (if (JR.get-field f_shouldScale (JR.get-field f_scaleProperties this))
             (begin
-            (JR.set-field! f_scaleWidth (JR.get-field f_scaleProperties this) (JR.d2i (* (JR.toDouble (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this))) (JR.get-field f_scaleX (JR.get-field f_scaleProperties this)))))
-            (JR.set-field! f_scaleHeight (JR.get-field f_scaleProperties this) (JR.d2i (* (JR.toDouble (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this))) (JR.get-field f_scaleY (JR.get-field f_scaleProperties this))))))
+            (JR.set-field! f_scaleWidth (JR.get-field f_scaleProperties this) (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this))) (JR.get-field f_scaleX (JR.get-field f_scaleProperties this)))))
+            (JR.set-field! f_scaleHeight (JR.get-field f_scaleProperties this) (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this))) (JR.get-field f_scaleY (JR.get-field f_scaleProperties this))))))
             (begin
             (void))))))
     (define/public (jm_getAnimationFactoryInitializationVisitorP_0)
@@ -83,12 +83,12 @@
 (JR.registerType "BaseImageAnimationFactory" BaseImageAnimationFactory%)
 
 (define (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
-    (JR.set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
+    (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
     
     
     
     
-    (JR.set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
+    (set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_animationFactoryInitializationVisitor this (AnimationFactoryInitializationVisitor.jnew_0))

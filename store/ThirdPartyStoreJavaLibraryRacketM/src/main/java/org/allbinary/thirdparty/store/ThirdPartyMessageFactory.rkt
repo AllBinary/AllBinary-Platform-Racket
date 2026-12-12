@@ -21,10 +21,12 @@
 (define ThirdPartyMessageFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thirdparty.store.ThirdPartyMessageFactory")
     (field [f_AUTHORIZED JR.null])
     (field [f_NOT_AUTHORIZED JR.null])
     (field [f_LINKAGE_ERROR JR.null])))
 (define (ThirdPartyMessageFactory.jclassValue) ThirdPartyMessageFactory%)
+(JR.registerType "ThirdPartyMessageFactory" ThirdPartyMessageFactory%)
 
 (define ThirdPartyMessageFactory.jcell_instance 'jnone)
 (define (ThirdPartyMessageFactory.jstatic_instance)
@@ -33,9 +35,9 @@
 (define (ThirdPartyMessageFactory.jsetstatic_instance value) (set! ThirdPartyMessageFactory.jcell_instance value))
 
 (define (ThirdPartyMessageFactory.jinit_0 this)
-    (JR.set-field! f_AUTHORIZED this "Authorized")
-    (JR.set-field! f_NOT_AUTHORIZED this "Not Authorized")
-    (JR.set-field! f_LINKAGE_ERROR this "Linkage Error")
+    (set-field! f_AUTHORIZED this "Authorized")
+    (set-field! f_NOT_AUTHORIZED this "Not Authorized")
+    (set-field! f_LINKAGE_ERROR this "Linkage Error")
   (void))
 (define (ThirdPartyMessageFactory.jnew_0)
   (define this (new ThirdPartyMessageFactory% [jclass "ThirdPartyMessageFactory"]))

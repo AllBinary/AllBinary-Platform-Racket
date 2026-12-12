@@ -24,6 +24,7 @@
 (define OrientationMotionGestureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.OrientationMotionGestureFactory")
     (field [f_LEFT JR.null])
     (field [f_RIGHT JR.null])
     (field [f_UP JR.null])
@@ -31,6 +32,7 @@
     (field [f_ROLL_LEFT JR.null])
     (field [f_ROLL_RIGHT JR.null])))
 (define (OrientationMotionGestureFactory.jclassValue) OrientationMotionGestureFactory%)
+(JR.registerType "OrientationMotionGestureFactory" OrientationMotionGestureFactory%)
 
 (define OrientationMotionGestureFactory.jcell_instance 'jnone)
 (define (OrientationMotionGestureFactory.jstatic_instance)

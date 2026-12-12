@@ -21,8 +21,10 @@
 
 (define StringValidationJSEUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.StringValidationJSEUtil")))
 (define (StringValidationJSEUtil.jclassValue) StringValidationJSEUtil%)
+(JR.registerType "StringValidationJSEUtil" StringValidationJSEUtil%)
 
 (define (StringValidationJSEUtil.jinit_0 this)
     (let ()

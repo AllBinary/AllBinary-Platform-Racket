@@ -22,8 +22,10 @@
 
 (define NoOperatingSystem%
   (class GenericOperatingSystem%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.NoOperatingSystem")))
 (define (NoOperatingSystem.jclassValue) NoOperatingSystem%)
+(JR.registerType "NoOperatingSystem" NoOperatingSystem%)
 
 (JR.registerClass! NoOperatingSystem% GenericOperatingSystem% #f)
 

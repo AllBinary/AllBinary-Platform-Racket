@@ -20,8 +20,10 @@
 
 (define BasicAnimationInterfaceFactoryInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.BasicAnimationInterfaceFactoryInterface")))
 (define (BasicAnimationInterfaceFactoryInterface.jclassValue) BasicAnimationInterfaceFactoryInterface%)
+(JR.registerType "BasicAnimationInterfaceFactoryInterface" BasicAnimationInterfaceFactoryInterface%)
 
 (define (BasicAnimationInterfaceFactoryInterface.jinit_0 this)
   (void))

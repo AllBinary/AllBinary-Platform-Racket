@@ -24,6 +24,7 @@
 (define SoftwareInformation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.SoftwareInformation")
     (field [f_name JR.null])
     (field [f_shortName JR.null])
     (field [f_version JR.null])
@@ -52,6 +53,7 @@
         (JR.send _stringBuffer jm_append_1 (JR.send this jm_getVersion_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (SoftwareInformation.jclassValue) SoftwareInformation%)
+(JR.registerType "SoftwareInformation" SoftwareInformation%)
 
 (define (SoftwareInformation.jinit_3 this _name _version _shortName)
     

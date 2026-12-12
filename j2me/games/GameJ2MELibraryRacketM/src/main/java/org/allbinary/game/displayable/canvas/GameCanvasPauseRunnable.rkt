@@ -27,6 +27,7 @@
 (define GameCanvasPauseRunnable%
   (class GameRunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCanvasPauseRunnable")
     (field [f_logUtil JR.null])
     (field [f_allBinaryGameCanvas JR.null])
     (define/override (jm_run_0)
@@ -35,21 +36,22 @@
     (define/override (jm_processLoopSleep_0)
     (let ([_features JR.null][_isOpenGL JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
             (set! _features (Features.jm_getInstance_0))
             (set! _isOpenGL (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
             (when _isOpenGL
                 (begin
                 (JR.send (JR.get-field f_allBinaryGameCanvas this) jm_processSleep_0)))))))))
 (define (GameCanvasPauseRunnable.jclassValue) GameCanvasPauseRunnable%)
+(JR.registerType "GameCanvasPauseRunnable" GameCanvasPauseRunnable%)
 
 (JR.registerClass! GameCanvasPauseRunnable% GameRunnable% #f)
 
 (define (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

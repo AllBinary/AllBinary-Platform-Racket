@@ -21,6 +21,7 @@
 (define LicenseServerInitFileUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LicenseServerInitFileUtil")
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -28,6 +29,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LicenseServerInitFileUtil.jclassValue) LicenseServerInitFileUtil%)
+(JR.registerType "LicenseServerInitFileUtil" LicenseServerInitFileUtil%)
 
 (define (LicenseServerInitFileUtil.jinit_0 this)
   (void))

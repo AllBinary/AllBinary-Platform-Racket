@@ -21,10 +21,12 @@
 (define ThreedResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ThreedResources")
     (define/public (jm_add_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (ThreedResources.jclassValue) ThreedResources%)
+(JR.registerType "ThreedResources" ThreedResources%)
 
 (define ThreedResources.jcell_threedResources 'jnone)
 (define (ThreedResources.jstatic_threedResources)

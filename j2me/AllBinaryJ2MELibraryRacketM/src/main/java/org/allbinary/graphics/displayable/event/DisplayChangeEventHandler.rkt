@@ -23,12 +23,14 @@
 (define DisplayChangeEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.event.DisplayChangeEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_displayChangeEventListener JR.null])
       (let/ec jreturn
         (set! _displayChangeEventListener _eventListenerInterface)
         (JR.send _displayChangeEventListener jm_onDisplayChangeEvent_1 _eventObject))))))
 (define (DisplayChangeEventHandler.jclassValue) DisplayChangeEventHandler%)
+(JR.registerType "DisplayChangeEventHandler" DisplayChangeEventHandler%)
 
 (JR.registerClass! DisplayChangeEventHandler% BasicEventHandler% #f)
 

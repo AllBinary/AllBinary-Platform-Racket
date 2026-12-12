@@ -23,9 +23,11 @@
 (define DownGameKeyEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.DownGameKeyEventListenerInterface")
     (define/public (jm_onDownGameKeyEvent_1 _gameKeyEvent)
       (raise (JR.newException "AbstractMethodError" "onDownGameKeyEvent")))))
 (define (DownGameKeyEventListenerInterface.jclassValue) DownGameKeyEventListenerInterface%)
+(JR.registerType "DownGameKeyEventListenerInterface" DownGameKeyEventListenerInterface%)
 
 (define (DownGameKeyEventListenerInterface.jinit_0 this)
   (void))

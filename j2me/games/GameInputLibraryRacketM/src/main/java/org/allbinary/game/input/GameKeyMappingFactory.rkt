@@ -24,6 +24,7 @@
 (define GameKeyMappingFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameKeyMappingFactory")
     (field [f_intKeyToGameKey JR.null])
     (define/public (jm_getGameKey_1 _key)
     (let ()
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (vector-set! (JR.get-field f_intKeyToGameKey this) (JR.send _gameKey jm_getId_0) _gameKey))))))
 (define (GameKeyMappingFactory.jclassValue) GameKeyMappingFactory%)
+(JR.registerType "GameKeyMappingFactory" GameKeyMappingFactory%)
 
 (define GameKeyMappingFactory.jcell_instance 'jnone)
 (define (GameKeyMappingFactory.jstatic_instance)
@@ -42,7 +44,7 @@
 (define (GameKeyMappingFactory.jsetstatic_instance value) (set! GameKeyMappingFactory.jcell_instance value))
 
 (define (GameKeyMappingFactory.jinit_0 this)
-    (JR.set-field! f_intKeyToGameKey this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_intKeyToGameKey this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ([_gameKeyFactory JR.null])
       (let/ec jreturn
         (set! _gameKeyFactory (GameKeyFactory.jm_getInstance_0))

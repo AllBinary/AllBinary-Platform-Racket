@@ -23,6 +23,7 @@
 (define PopupCommandFormInputProcessor%
   (class CommandFormInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.PopupCommandFormInputProcessor")
     (define/override (jm_processInput_1 _key)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (super jm_processMotionInput_1 _motionGestureEvent))))))
 (define (PopupCommandFormInputProcessor.jclassValue) PopupCommandFormInputProcessor%)
+(JR.registerType "PopupCommandFormInputProcessor" PopupCommandFormInputProcessor%)
 
 (JR.registerClass! PopupCommandFormInputProcessor% CommandFormInputProcessor% #f)
 

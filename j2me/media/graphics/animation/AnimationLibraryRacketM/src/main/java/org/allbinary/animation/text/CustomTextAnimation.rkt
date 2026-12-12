@@ -51,7 +51,7 @@
             (begin
             (raise (JR.newException "RuntimeException"))))
         (JR.set-field! f_hasChanged this #t)
-        (JR.set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.d2i (* (JR.toDouble (JR.get-field f_fontSize this)) _scaleX)))))))
+        (JR.set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_fontSize this)) _scaleX)))))))
     (define/override (jm_setTextWithOnMeasure_2 _text _textChangeListener)
     (let ()
       (let/ec jreturn
@@ -87,11 +87,11 @@
 
 (define (CustomTextAnimation.jinit_3 this _text _fontSize _animationBehavior)
   (TextAnimation.jinit_2 this _text _animationBehavior)
-    (JR.set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
+    (set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
     
     
-    (JR.set-field! f_lastText this (JR.get-field f_INIT_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_hasChanged this #t)
+    (set-field! f_lastText this (JR.get-field f_INIT_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_hasChanged this #t)
     
     (let ()
       (let/ec jreturn

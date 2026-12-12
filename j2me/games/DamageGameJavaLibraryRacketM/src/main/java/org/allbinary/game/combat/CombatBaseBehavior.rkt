@@ -23,6 +23,7 @@
 (define CombatBaseBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.CombatBaseBehavior")
     (field [f_damageableBaseBehavior JR.null])
     (field [f_destroyableBaseBehavior JR.null])
     (field [f_readyForExplosion #f])
@@ -43,6 +44,7 @@
       (let/ec jreturn
         (JR.set-field! f_readyForExplosion this _readyForExplosion))))))
 (define (CombatBaseBehavior.jclassValue) CombatBaseBehavior%)
+(JR.registerType "CombatBaseBehavior" CombatBaseBehavior%)
 
 (define CombatBaseBehavior.jcell_NULL_COMBAT_BEHAVIOR 'jnone)
 (define (CombatBaseBehavior.jstatic_NULL_COMBAT_BEHAVIOR)

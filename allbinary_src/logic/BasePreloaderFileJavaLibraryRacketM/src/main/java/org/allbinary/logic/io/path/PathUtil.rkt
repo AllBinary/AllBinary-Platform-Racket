@@ -27,6 +27,7 @@
 (define PathUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.path.PathUtil")
     (field [f_abPathData JR.null])
     (field [f_filePathData JR.null])
     (define/public (jm_getExtensionWithAbFilePath_1 _abFilePath)
@@ -125,6 +126,7 @@
             (set! _pathWithoutName (JR.substring _path 0 _endIndex))
             (jreturn (AbPath.jnew_2 _pathWithoutName (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))))))))
 (define (PathUtil.jclassValue) PathUtil%)
+(JR.registerType "PathUtil" PathUtil%)
 
 (define PathUtil.jcell_instance 'jnone)
 (define (PathUtil.jstatic_instance)
@@ -133,8 +135,8 @@
 (define (PathUtil.jsetstatic_instance value) (set! PathUtil.jcell_instance value))
 
 (define (PathUtil.jinit_0 this)
-    (JR.set-field! f_abPathData this (AbPathData.jm_getInstance_0))
-    (JR.set-field! f_filePathData this (FilePathData.jm_getInstance_0))
+    (set-field! f_abPathData this (AbPathData.jm_getInstance_0))
+    (set-field! f_filePathData this (FilePathData.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (PathUtil.jnew_0)

@@ -28,6 +28,7 @@
 (define IndexedAnimation%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndexedAnimation")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_animationBehaviorP JR.null])
@@ -88,13 +89,14 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (IndexedAnimation.jclassValue) IndexedAnimation%)
+(JR.registerType "IndexedAnimation" IndexedAnimation%)
 
 (JR.registerClass! IndexedAnimation% Animation% #f)
 
 (define (IndexedAnimation.jinit_1 this _animationBehavior)
   (Animation.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

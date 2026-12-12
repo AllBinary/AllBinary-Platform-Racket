@@ -22,11 +22,13 @@
 (define HttpData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.http.HttpData")
     (field [f_EQUALS JR.null])
     (field [f_PARAM_SEP JR.null])
     (field [f_URL_PARAM_SEP JR.null])
     (field [f_URL_LABEL JR.null])))
 (define (HttpData.jclassValue) HttpData%)
+(JR.registerType "HttpData" HttpData%)
 
 (define HttpData.jcell_instance 'jnone)
 (define (HttpData.jstatic_instance)
@@ -38,7 +40,7 @@
     
     
     
-    (JR.set-field! f_URL_LABEL this "Url: ")
+    (set-field! f_URL_LABEL this "Url: ")
     (let ([_commonSeps JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))

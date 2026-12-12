@@ -23,11 +23,13 @@
 (define MenuListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.MenuListener")
     (define/public (jm_open_0)
       (raise (JR.newException "AbstractMethodError" "open")))
     (define/public (jm_close_0)
       (raise (JR.newException "AbstractMethodError" "close")))))
 (define (MenuListener.jclassValue) MenuListener%)
+(JR.registerType "MenuListener" MenuListener%)
 
 (define (MenuListener.jinit_0 this)
   (void))

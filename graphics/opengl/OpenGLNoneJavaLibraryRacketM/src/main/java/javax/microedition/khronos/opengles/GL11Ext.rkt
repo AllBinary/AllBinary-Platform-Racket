@@ -15,6 +15,7 @@
 (define GL11Ext%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.opengles.GL11Ext")
     (define/public (jm_glTexParameterfv_4 _target _pname _param _offset)
       (raise (JR.newException "AbstractMethodError" "glTexParameterfv")))
     (define/public (jm_glCurrentPaletteMatrixOES_1 _matrixpaletteindex)
@@ -50,10 +51,23 @@
     (define/public (jm_glLoadPaletteFromModelViewMatrixOES_0)
       (raise (JR.newException "AbstractMethodError" "glLoadPaletteFromModelViewMatrixOES")))
     (define/public (jm_glMatrixIndexPointerOES_4 jp1 jp2 jp3 jp4)
-      (cond))
+      (cond
+        [(and (exact-integer? jp1) (exact-integer? jp2) (exact-integer? jp3) (exact-integer? jp4))
+         ((lambda (_size _type _stride _offset)
+      (raise (JR.newException "AbstractMethodError" "glMatrixIndexPointerOES"))) jp1 jp2 jp3 jp4)]
+        [else
+         ((lambda (_size _type _stride _pointer)
+      (raise (JR.newException "AbstractMethodError" "glMatrixIndexPointerOES"))) jp1 jp2 jp3 jp4)]))
     (define/public (jm_glWeightPointerOES_4 jp1 jp2 jp3 jp4)
-      (cond))))
+      (cond
+        [(and (exact-integer? jp1) (exact-integer? jp2) (exact-integer? jp3) (exact-integer? jp4))
+         ((lambda (_size _type _stride _offset)
+      (raise (JR.newException "AbstractMethodError" "glWeightPointerOES"))) jp1 jp2 jp3 jp4)]
+        [else
+         ((lambda (_size _type _stride _pointer)
+      (raise (JR.newException "AbstractMethodError" "glWeightPointerOES"))) jp1 jp2 jp3 jp4)]))))
 (define (GL11Ext.jclassValue) GL11Ext%)
+(JR.registerType "GL11Ext" GL11Ext%)
 
 (define GL11Ext.jcell_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES 'jnone)
 (define (GL11Ext.jstatic_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES)

@@ -21,9 +21,11 @@
 (define VelocityInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.VelocityInterfaceCompositeInterface")
     (define/public (jm_getVelocityProperties_0)
       (raise (JR.newException "AbstractMethodError" "getVelocityProperties")))))
 (define (VelocityInterfaceCompositeInterface.jclassValue) VelocityInterfaceCompositeInterface%)
+(JR.registerType "VelocityInterfaceCompositeInterface" VelocityInterfaceCompositeInterface%)
 
 (define (VelocityInterfaceCompositeInterface.jinit_0 this)
   (void))

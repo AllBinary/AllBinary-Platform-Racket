@@ -320,13 +320,13 @@
 
 (define (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
   (PaintableForm.jinit_4 this _title _items _backgroundBasicColor _foregroundBasicColor)
-    (JR.set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
+    (set-field! f_rectangleCollisionUtil this (RectangleCollisionUtil.jm_getInstance_0))
     
     
     
-    (JR.set-field! f_scrollSelectionFormFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
-    (JR.set-field! f_formTypeItemIndexDx this (ItemIndexDx.jm_getInstance_0))
-    (JR.set-field! f_paintable this (ItemPaintableFactory.jm_getInstance_0))
+    (set-field! f_scrollSelectionFormFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
+    (set-field! f_formTypeItemIndexDx this (ItemIndexDx.jm_getInstance_0))
+    (set-field! f_paintable this (ItemPaintableFactory.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

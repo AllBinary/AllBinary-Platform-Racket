@@ -23,6 +23,7 @@
 (define BaseSoundsFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.BaseSoundsFactory")
     (field [f_initialized #f])
     (define/public (jm_init_0)
     (let ()
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_initialized this)))))))
 (define (BaseSoundsFactory.jclassValue) BaseSoundsFactory%)
+(JR.registerType "BaseSoundsFactory" BaseSoundsFactory%)
 
 (define (BaseSoundsFactory.jinit_0 this)
     

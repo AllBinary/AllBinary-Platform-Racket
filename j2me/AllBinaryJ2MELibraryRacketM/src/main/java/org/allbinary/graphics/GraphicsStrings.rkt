@@ -21,6 +21,7 @@
 (define GraphicsStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.GraphicsStrings")
     (field [f_ANIMATION JR.null])
     (field [f_ANGLE JR.null])
     (field [f_MOVEMENT_ANGLE JR.null])
@@ -30,6 +31,7 @@
     (field [f_WIDTH JR.null])
     (field [f_HEIGHT JR.null])))
 (define (GraphicsStrings.jclassValue) GraphicsStrings%)
+(JR.registerType "GraphicsStrings" GraphicsStrings%)
 
 (define GraphicsStrings.jcell_instance 'jnone)
 (define (GraphicsStrings.jstatic_instance)
@@ -38,14 +40,14 @@
 (define (GraphicsStrings.jsetstatic_instance value) (set! GraphicsStrings.jcell_instance value))
 
 (define (GraphicsStrings.jinit_0 this)
-    (JR.set-field! f_ANIMATION this "animation")
-    (JR.set-field! f_ANGLE this "angle")
-    (JR.set-field! f_MOVEMENT_ANGLE this "movement_angle")
-    (JR.set-field! f_ROTATION this "rotation")
-    (JR.set-field! f_OPACITY this "opacity")
-    (JR.set-field! f_HTML this "HTML")
-    (JR.set-field! f_WIDTH this "width")
-    (JR.set-field! f_HEIGHT this "height")
+    (set-field! f_ANIMATION this "animation")
+    (set-field! f_ANGLE this "angle")
+    (set-field! f_MOVEMENT_ANGLE this "movement_angle")
+    (set-field! f_ROTATION this "rotation")
+    (set-field! f_OPACITY this "opacity")
+    (set-field! f_HTML this "HTML")
+    (set-field! f_WIDTH this "width")
+    (set-field! f_HEIGHT this "height")
   (void))
 (define (GraphicsStrings.jnew_0)
   (define this (new GraphicsStrings% [jclass "GraphicsStrings"]))

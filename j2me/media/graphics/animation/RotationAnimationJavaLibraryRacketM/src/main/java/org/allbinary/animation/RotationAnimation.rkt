@@ -75,7 +75,7 @@
     (define/public (jm_adjustFrame_1 _angle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))
+        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.castIntegral 'INT (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0)))))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
@@ -99,8 +99,8 @@
 
 (define (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
-    (JR.set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
-    (JR.set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
+    (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
+    (set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
     
     
     (let ()

@@ -23,9 +23,11 @@
 (define DestroyedEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.event.DestroyedEventListenerInterface")
     (define/public (jm_onDestroyed_1 _destroyedEvent)
       (raise (JR.newException "AbstractMethodError" "onDestroyed")))))
 (define (DestroyedEventListenerInterface.jclassValue) DestroyedEventListenerInterface%)
+(JR.registerType "DestroyedEventListenerInterface" DestroyedEventListenerInterface%)
 
 (define (DestroyedEventListenerInterface.jinit_0 this)
   (void))

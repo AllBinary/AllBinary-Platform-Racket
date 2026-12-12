@@ -20,8 +20,10 @@
 
 (define AppletUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.AppletUtil")))
 (define (AppletUtil.jclassValue) AppletUtil%)
+(JR.registerType "AppletUtil" AppletUtil%)
 
 (define (AppletUtil.jinit_0 this)
     (let ()

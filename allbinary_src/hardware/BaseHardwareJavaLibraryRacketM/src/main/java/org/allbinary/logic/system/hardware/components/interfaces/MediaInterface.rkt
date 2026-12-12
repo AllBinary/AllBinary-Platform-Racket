@@ -20,8 +20,10 @@
 
 (define MediaInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.MediaInterface")))
 (define (MediaInterface.jclassValue) MediaInterface%)
+(JR.registerType "MediaInterface" MediaInterface%)
 
 (define (MediaInterface.jinit_0 this)
   (void))

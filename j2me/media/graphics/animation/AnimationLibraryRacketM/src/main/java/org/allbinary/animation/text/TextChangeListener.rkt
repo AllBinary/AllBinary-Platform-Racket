@@ -21,10 +21,12 @@
 (define TextChangeListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.TextChangeListener")
     (define/public (jm_onMeasure_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (TextChangeListener.jclassValue) TextChangeListener%)
+(JR.registerType "TextChangeListener" TextChangeListener%)
 
 (define TextChangeListener.jcell_instance 'jnone)
 (define (TextChangeListener.jstatic_instance)

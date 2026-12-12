@@ -81,15 +81,15 @@
 
 (define (PressStartMenuPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_PRESS_START this "Press Screen To Start")
-    (JR.set-field! f_KEY_START this "Press or Click F2 To Begin")
-    (JR.set-field! f_MENU_START this "Press Start From The Menu To Begin")
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_startString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 1100))
+    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_PRESS_START this "Press Screen To Start")
+    (set-field! f_KEY_START this "Press or Click F2 To Begin")
+    (set-field! f_MENU_START this "Press Start From The Menu To Begin")
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_startString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 1100))
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     
     (let ()

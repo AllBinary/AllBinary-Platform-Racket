@@ -21,6 +21,7 @@
 (define AdvertisementProcessorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.AdvertisementProcessorInterface")
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (AdvertisementProcessorInterface.jclassValue) AdvertisementProcessorInterface%)
+(JR.registerType "AdvertisementProcessorInterface" AdvertisementProcessorInterface%)
 
 (define (AdvertisementProcessorInterface.jinit_0 this)
   (void))

@@ -23,6 +23,7 @@
 (define PickedUpLayerInterfaceFactoryBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactoryBase")
     (define/public (jm_getIconLayer_0)
     (let ()
       (let/ec jreturn
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (PickedUpLayerInterfaceFactoryBase.jclassValue) PickedUpLayerInterfaceFactoryBase%)
+(JR.registerType "PickedUpLayerInterfaceFactoryBase" PickedUpLayerInterfaceFactoryBase%)
 
 (define PickedUpLayerInterfaceFactoryBase.jcell_NULL_PICKED_UP_LAYER_FACTORY_BASE 'jnone)
 (define (PickedUpLayerInterfaceFactoryBase.jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE)

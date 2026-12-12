@@ -22,8 +22,10 @@
 
 (define BasicArrayListD%
   (class BasicArrayListS%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.BasicArrayListD")))
 (define (BasicArrayListD.jclassValue) BasicArrayListD%)
+(JR.registerType "BasicArrayListD" BasicArrayListD%)
 
 (JR.registerClass! BasicArrayListD% BasicArrayListS% #f)
 

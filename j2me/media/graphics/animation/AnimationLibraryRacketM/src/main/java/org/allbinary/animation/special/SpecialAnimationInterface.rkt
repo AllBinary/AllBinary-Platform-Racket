@@ -23,11 +23,13 @@
 (define SpecialAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.special.SpecialAnimationInterface")
     (define/public (jm_setLastFrame_0)
       (raise (JR.newException "AbstractMethodError" "setLastFrame")))
     (define/public (jm_isComplete_0)
       (raise (JR.newException "AbstractMethodError" "isComplete")))))
 (define (SpecialAnimationInterface.jclassValue) SpecialAnimationInterface%)
+(JR.registerType "SpecialAnimationInterface" SpecialAnimationInterface%)
 
 (define (SpecialAnimationInterface.jinit_0 this)
   (void))

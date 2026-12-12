@@ -24,12 +24,14 @@
 (define ScreenRepaintProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.ScreenRepaintProcessor")
     (field [f_displayable JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (ScreenRepaintUtil.jm_repaint_1 (JR.get-field f_displayable this)))))))
 (define (ScreenRepaintProcessor.jclassValue) ScreenRepaintProcessor%)
+(JR.registerType "ScreenRepaintProcessor" ScreenRepaintProcessor%)
 
 (JR.registerClass! ScreenRepaintProcessor% Processor% #f)
 

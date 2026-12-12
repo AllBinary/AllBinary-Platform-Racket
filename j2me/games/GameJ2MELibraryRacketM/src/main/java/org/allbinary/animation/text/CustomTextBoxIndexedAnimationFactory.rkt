@@ -55,7 +55,7 @@
 (JR.registerType "CustomTextBoxIndexedAnimationFactory" CustomTextBoxIndexedAnimationFactory%)
 
 (define (CustomTextBoxIndexedAnimationFactory.jinit_2 this _fontSize _maxLength)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ()

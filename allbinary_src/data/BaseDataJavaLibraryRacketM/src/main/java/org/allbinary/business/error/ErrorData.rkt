@@ -21,9 +21,11 @@
 (define ErrorData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.error.ErrorData")
     (field [f_NAME JR.null])
     (field [f_TEXT JR.null])))
 (define (ErrorData.jclassValue) ErrorData%)
+(JR.registerType "ErrorData" ErrorData%)
 
 (define ErrorData.jcell_instance 'jnone)
 (define (ErrorData.jstatic_instance)
@@ -32,8 +34,8 @@
 (define (ErrorData.jsetstatic_instance value) (set! ErrorData.jcell_instance value))
 
 (define (ErrorData.jinit_0 this)
-    (JR.set-field! f_NAME this "ERROR_NAME")
-    (JR.set-field! f_TEXT this "ERROR_TEXT")
+    (set-field! f_NAME this "ERROR_NAME")
+    (set-field! f_TEXT this "ERROR_TEXT")
     (let ()
       (let/ec jreturn (void))))
 (define (ErrorData.jnew_0)

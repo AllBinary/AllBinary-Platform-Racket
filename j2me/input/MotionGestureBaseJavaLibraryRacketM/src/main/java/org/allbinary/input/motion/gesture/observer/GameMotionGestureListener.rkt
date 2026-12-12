@@ -30,6 +30,7 @@
 (define GameMotionGestureListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.GameMotionGestureListener")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_motionGestureCollection JR.null])
@@ -78,11 +79,11 @@
     (define/public (jm_released_1 _ev)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _stringBuffer (StringMaker.jnew_0))
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this)))
             (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send _ev jm_getMotionGesture_0)))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this "release" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this "release" _e)))])
             (JR.send (JR.get-field f_touchGestureCollection this) jm_add_1 (JR.send _ev jm_getMotionGesture_0))
             (JR.send (JR.get-field f_signed this) jm_onMotionGestureCompleted_1 (JR.get-field f_touchGestureCollection this))
             (JR.send (JR.get-field f_touchGestureCollection this) jm_clear_0)))))
@@ -92,11 +93,11 @@
     (define/public (jm_onMotionGestureEvent_1 _ev)
     (let ([_motionGestureInput JR.null][_stringBuffer JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _stringBuffer (StringMaker.jnew_0))
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this)))
             (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send _ev jm_getMotionGesture_0)))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this "onMotionGestureEvent" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send _stringBuffer jm_toString_0) this "onMotionGestureEvent" _e)))])
             (set! _motionGestureInput (JR.send _ev jm_getMotionGesture_0))
             (if (eq? _motionGestureInput (JR.get-field f_PRESSED (TouchMotionGestureFactory.jm_getInstance_0)))
                 (begin
@@ -110,12 +111,13 @@
                 (JR.send (JR.get-field f_motionGestureCollection this) jm_clear_0)
                 (JR.send (JR.get-field f_touchGestureCollection this) jm_clear_0))))))))))
 (define (GameMotionGestureListener.jclassValue) GameMotionGestureListener%)
+(JR.registerType "GameMotionGestureListener" GameMotionGestureListener%)
 
 (define (GameMotionGestureListener.jinit_1 this _signed)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_motionGestureCollection this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_touchGestureCollection this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_motionGestureCollection this (BasicArrayListD.jnew_0))
+    (set-field! f_touchGestureCollection this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn

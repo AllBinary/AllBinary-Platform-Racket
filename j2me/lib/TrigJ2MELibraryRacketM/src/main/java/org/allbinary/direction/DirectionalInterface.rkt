@@ -21,6 +21,7 @@
 (define DirectionalInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.direction.DirectionalInterface")
     (define/public (jm_setFrameByDirection_1 _direction)
       (raise (JR.newException "AbstractMethodError" "setFrameByDirection")))
     (define/public (jm_setFrameToAngle_1 _angle)
@@ -30,6 +31,7 @@
     (define/public (jm_adjustFrame_1 _angle)
       (raise (JR.newException "AbstractMethodError" "adjustFrame")))))
 (define (DirectionalInterface.jclassValue) DirectionalInterface%)
+(JR.registerType "DirectionalInterface" DirectionalInterface%)
 
 (define (DirectionalInterface.jinit_0 this)
   (void))

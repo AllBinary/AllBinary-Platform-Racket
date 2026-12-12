@@ -21,11 +21,13 @@
 (define PaintableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.PaintableInterface")
     (define/public (jm_paint_1 _graphics)
       (raise (JR.newException "AbstractMethodError" "paint")))
     (define/public (jm_paintThreed_1 _graphics)
       (raise (JR.newException "AbstractMethodError" "paintThreed")))))
 (define (PaintableInterface.jclassValue) PaintableInterface%)
+(JR.registerType "PaintableInterface" PaintableInterface%)
 
 (define (PaintableInterface.jinit_0 this)
   (void))

@@ -22,6 +22,7 @@
 (define TouchJ2ME%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.TouchJ2ME")
     (define/public (jm_pointerDragged_2 _x _y)
     (let ()
       (let/ec jreturn (void))))
@@ -32,6 +33,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (TouchJ2ME.jclassValue) TouchJ2ME%)
+(JR.registerType "TouchJ2ME" TouchJ2ME%)
 
 (define (TouchJ2ME.jinit_0 this)
     (let ()

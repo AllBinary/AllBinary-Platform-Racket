@@ -22,6 +22,7 @@
 (define TouchButtonFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonFactory")
     (field [f_LIST JR.null])
     (field [f_list JR.null])
     (field [f_savedList JR.null])
@@ -65,6 +66,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (TouchButtonFactory.jclassValue) TouchButtonFactory%)
+(JR.registerType "TouchButtonFactory" TouchButtonFactory%)
 
 (define TouchButtonFactory.jcell_SINGLETON 'jnone)
 (define (TouchButtonFactory.jstatic_SINGLETON)
@@ -73,10 +75,10 @@
 (define (TouchButtonFactory.jsetstatic_SINGLETON value) (set! TouchButtonFactory.jcell_SINGLETON value))
 
 (define (TouchButtonFactory.jinit_0 this)
-    (JR.set-field! f_LIST this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
-    (JR.set-field! f_list this (JR.get-field f_LIST this))
-    (JR.set-field! f_savedList this (JR.get-field f_LIST this))
-    (JR.set-field! f_saved this #f)
+    (set-field! f_LIST this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_list this (JR.get-field f_LIST this))
+    (set-field! f_savedList this (JR.get-field f_LIST this))
+    (set-field! f_saved this #f)
     (let ()
       (let/ec jreturn (void))))
 (define (TouchButtonFactory.jnew_0)

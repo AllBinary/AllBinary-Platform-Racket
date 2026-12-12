@@ -24,6 +24,7 @@
 (define SpecialDemoGameMidlet%
   (class DemoGameMidlet%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.SpecialDemoGameMidlet")
     (define/public (jm_initView_0)
     (let ()
       (let/ec jreturn (void))))
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (JR.send (LicenseServerInitFileUtil.jnew_0) jm_init_0))))))
 (define (SpecialDemoGameMidlet.jclassValue) SpecialDemoGameMidlet%)
+(JR.registerType "SpecialDemoGameMidlet" SpecialDemoGameMidlet%)
 
 (JR.registerClass! SpecialDemoGameMidlet% DemoGameMidlet% #f)
 

@@ -28,6 +28,7 @@
 (define MakeCountedPartsSingletonArrayFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.MakeCountedPartsSingletonArrayFactory")
     (field [f_logUtil JR.null])
     (field [f_list JR.null])
     (define/public (jm_getUpdated_1 _partInterfaceArray)
@@ -67,6 +68,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _newPartInterfaceArray))))))
 (define (MakeCountedPartsSingletonArrayFactory.jclassValue) MakeCountedPartsSingletonArrayFactory%)
+(JR.registerType "MakeCountedPartsSingletonArrayFactory" MakeCountedPartsSingletonArrayFactory%)
 
 (define MakeCountedPartsSingletonArrayFactory.jcell_instance 'jnone)
 (define (MakeCountedPartsSingletonArrayFactory.jstatic_instance)
@@ -75,8 +77,8 @@
 (define (MakeCountedPartsSingletonArrayFactory.jsetstatic_instance value) (set! MakeCountedPartsSingletonArrayFactory.jcell_instance value))
 
 (define (MakeCountedPartsSingletonArrayFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
   (void))
 (define (MakeCountedPartsSingletonArrayFactory.jnew_0)
   (define this (new MakeCountedPartsSingletonArrayFactory% [jclass "MakeCountedPartsSingletonArrayFactory"]))

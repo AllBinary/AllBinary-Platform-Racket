@@ -24,6 +24,7 @@
 (define TrueTypeFontUtil%
   (class TrueTypeFontUtilBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.emulator.device.TrueTypeFontUtil")
     (field [f_fontImage JR.null])
     (define/override (jm_getAsTextureSize_1 _textureSize)
     (let ()
@@ -49,6 +50,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (TrueTypeFontUtil.jclassValue) TrueTypeFontUtil%)
+(JR.registerType "TrueTypeFontUtil" TrueTypeFontUtil%)
 
 (JR.registerClass! TrueTypeFontUtil% TrueTypeFontUtilBase% #f)
 
@@ -62,7 +64,7 @@
 
 (define (TrueTypeFontUtil.jinit_0 this)
   (TrueTypeFontUtilBase.jinit_1 this 1)
-    (JR.set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
+    (set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
     (let ()
       (let/ec jreturn
         (void))))

@@ -54,12 +54,12 @@
     (define/public (jm_getGroupSize_1 _groupInterface)
     (let ([_id JR.null])
       (let/ec jreturn
-        (set! _id (JR.send _groupInterface jm_getGroupId_0))
+        (set! _id (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
         (jreturn (JR.send this jm_getGroupSizeById_1 _id)))))
     (define/public (jm_getList_1 _groupInterface)
     (let ([_id JR.null])
       (let/ec jreturn
-        (set! _id (JR.send _groupInterface jm_getGroupId_0))
+        (set! _id (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
         (jreturn (JR.send this jm_getListById_1 _id)))))
     (define/public (jm_getListById_1 _groupId)
     (let ([_groupList JR.null])
@@ -75,7 +75,7 @@
     (define/public (jm_areAllOtherGroupsEmpty_1 _groupInterface)
     (let ([_id JR.null][_size JR.null][_groupSize JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _id (JR.send _groupInterface jm_getGroupId_0))
+        (set! _id (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
         (set! _size (JR.send (JR.get-field f_list this) jm_size_0))
         (begin
             (set! _index (JR.i32 (- _size 1)))
@@ -108,7 +108,7 @@
                 (let/ec jbreak (let jloop () (when (< _index2 _size2)
                     (let/ec jcontinue
                 (set! _groupInterface (vector-ref _groupInterfaceArray _index2))
-                (set! _groupId (JR.send _groupInterface jm_getGroupId_0))
+                (set! _groupId (JR.castIntegral 'INT (JR.send _groupInterface jm_getGroupId_0)))
                 (when (= _groupId _id)
                     (begin
                     (jreturn #t))))
@@ -153,7 +153,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _id (JR.send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0))
+            (set! _id (JR.castIntegral 'INT (JR.send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0)))
             (set! _groupList (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _id))
             (when (JR.null? _groupList)
                 (begin
@@ -176,7 +176,7 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _id (JR.send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0))
+            (set! _id (JR.castIntegral 'INT (JR.send (vector-ref _groupInterfaceArray _index) jm_getGroupId_0)))
             (set! _groupList (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _id))
             (JR.send _groupList jm_remove_1 _layerInterface))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
@@ -216,8 +216,8 @@
 
 (define (GroupLayerManagerListener.jinit_0 this)
   (LayerManagerEventListener.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.send (LayerManagerEventHandler.jm_getInstance_0) jm_addListener_1 this))))

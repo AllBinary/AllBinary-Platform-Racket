@@ -9,6 +9,7 @@
 (define BasicGameInfoFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.BasicGameInfoFactory")
     (field [f_currentReleaseIndex 0])
     (field [f_currentDestroyIndex 0])
     (field [f_total 0])
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- (JR.get-field f_total this) (JR.get-field f_currentDestroyIndex this)))))))))
 (define (BasicGameInfoFactory.jclassValue) BasicGameInfoFactory%)
+(JR.registerType "BasicGameInfoFactory" BasicGameInfoFactory%)
 
 (define BasicGameInfoFactory.jcell_SINGLETON 'jnone)
 (define (BasicGameInfoFactory.jstatic_SINGLETON)

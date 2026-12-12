@@ -21,9 +21,11 @@
 (define ArtificialIntelligenceTransitionInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligenceTransitionInterface")
     (define/public (jm_transition_0)
       (raise (JR.newException "AbstractMethodError" "transition")))))
 (define (ArtificialIntelligenceTransitionInterface.jclassValue) ArtificialIntelligenceTransitionInterface%)
+(JR.registerType "ArtificialIntelligenceTransitionInterface" ArtificialIntelligenceTransitionInterface%)
 
 (define (ArtificialIntelligenceTransitionInterface.jinit_0 this)
   (void))

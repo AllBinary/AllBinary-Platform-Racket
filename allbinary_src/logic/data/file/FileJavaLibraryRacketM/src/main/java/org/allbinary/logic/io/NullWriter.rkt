@@ -23,10 +23,27 @@
 (define NullWriter%
   (class Writer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.NullWriter")
     (define/override (jm_write_1 jp1)
-      (cond))
+      (cond
+        [(and (exact-integer? jp1))
+         ((lambda (_c)
+    (let ()
+      (let/ec jreturn (void)))) jp1)]
+        [else
+         ((lambda (_str)
+    (let ()
+      (let/ec jreturn (void)))) jp1)]))
     (define/override (jm_write_3 jp1 jp2 jp3)
-      (cond))
+      (cond
+        [(and (or (JR.null? jp1) (JR.arrayOf? jp1 #\C)) (exact-integer? jp2) (exact-integer? jp3))
+         ((lambda (_cbuf _off _len)
+    (let ()
+      (let/ec jreturn (void)))) jp1 jp2 jp3)]
+        [else
+         ((lambda (_str _off _len)
+    (let ()
+      (let/ec jreturn (void)))) jp1 jp2 jp3)]))
     (define/override (jm_flush_0)
     (let ()
       (let/ec jreturn (void))))
@@ -34,6 +51,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullWriter.jclassValue) NullWriter%)
+(JR.registerType "NullWriter" NullWriter%)
 
 (define NullWriter.jcell_NULL_WRITER 'jnone)
 (define (NullWriter.jstatic_NULL_WRITER)

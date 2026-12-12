@@ -9,8 +9,10 @@
 
 (define KotlinUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.KotlinUtil")))
 (define (KotlinUtil.jclassValue) KotlinUtil%)
+(JR.registerType "KotlinUtil" KotlinUtil%)
 
 (define (KotlinUtil.jinit_0 this)
   (void))

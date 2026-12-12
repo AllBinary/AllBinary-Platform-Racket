@@ -23,6 +23,7 @@
 (define AdjustedImageBaseRotationAnimation%
   (class ImageBaseRotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AdjustedImageBaseRotationAnimation")
     (field [f_dx 0])
     (field [f_dy 0])
     (define/public (jm_init_2 _dx _dy)
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))))
 (define (AdjustedImageBaseRotationAnimation.jclassValue) AdjustedImageBaseRotationAnimation%)
+(JR.registerType "AdjustedImageBaseRotationAnimation" AdjustedImageBaseRotationAnimation%)
 
 (JR.registerClass! AdjustedImageBaseRotationAnimation% ImageBaseRotationAnimation% #f)
 

@@ -28,14 +28,15 @@
 (define PlatformFormInputMappingFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlatformFormInputMappingFactory")
     (field [f_logUtil JR.null])
     (field [f_inputToGameKeyMapping JR.null])
     (define/public (jm_getOrCreate_0)
     (let ([_pcKeyFactory JR.null][_inputToGameKeyMapping JR.null][_gameKeyFactory JR.null][_basicTouchInputFactory JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (when (eq? (JR.get-field f_inputToGameKeyMapping this) (InputToGameKeyMapping.jm_getNullInstance_0))
                 (begin
                 (set! _pcKeyFactory (PCKeyFactory.jm_getInstance_0))
@@ -54,6 +55,7 @@
                 (JR.set-field! f_inputToGameKeyMapping this _inputToGameKeyMapping))))
         (jreturn (JR.get-field f_inputToGameKeyMapping this)))))))
 (define (PlatformFormInputMappingFactory.jclassValue) PlatformFormInputMappingFactory%)
+(JR.registerType "PlatformFormInputMappingFactory" PlatformFormInputMappingFactory%)
 
 (define PlatformFormInputMappingFactory.jcell_instance 'jnone)
 (define (PlatformFormInputMappingFactory.jstatic_instance)
@@ -62,8 +64,8 @@
 (define (PlatformFormInputMappingFactory.jsetstatic_instance value) (set! PlatformFormInputMappingFactory.jcell_instance value))
 
 (define (PlatformFormInputMappingFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
   (void))
 (define (PlatformFormInputMappingFactory.jnew_0)
   (define this (new PlatformFormInputMappingFactory% [jclass "PlatformFormInputMappingFactory"]))

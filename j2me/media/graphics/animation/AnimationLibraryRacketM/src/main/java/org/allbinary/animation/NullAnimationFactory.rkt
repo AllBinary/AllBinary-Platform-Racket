@@ -26,6 +26,7 @@
 (define NullAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullAnimationFactory")
     (field [f_NULL_ANIMATION JR.null])
     (field [f_EMPTY_ARRAY JR.null])
     (define/public (jm_getInstance_1 _instanceId)
@@ -40,6 +41,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullAnimationFactory.jclassValue) NullAnimationFactory%)
+(JR.registerType "NullAnimationFactory" NullAnimationFactory%)
 
 (define NullAnimationFactory.jcell_NULL_NOT_FOR_USE_ANIMATION_FACTORY 'jnone)
 (define (NullAnimationFactory.jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY)
@@ -54,7 +56,7 @@
 (define (NullAnimationFactory.jsetstatic_NULL_ANIMATION_FACTORY value) (set! NullAnimationFactory.jcell_NULL_ANIMATION_FACTORY value))
 
 (define (NullAnimationFactory.jinit_0 this)
-    (JR.set-field! f_NULL_ANIMATION this (let* (
+    (set-field! f_NULL_ANIMATION this (let* (
       [janon_m1 (lambda (janonSelf _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))]
@@ -63,7 +65,7 @@
     (JR.clinitChain (Animation.jclassValue))
     (Animation.jinit_0 janon)
     janon))
-    (JR.set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (NullAnimationFactory.jnew_0)

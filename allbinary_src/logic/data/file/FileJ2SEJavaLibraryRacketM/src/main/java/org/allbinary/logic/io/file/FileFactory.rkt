@@ -22,6 +22,7 @@
 (define FileFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FileFactory")
     (define/public (jm_getInstance_1 _filePath)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
             (begin
             (jreturn #f))))))))
 (define (FileFactory.jclassValue) FileFactory%)
+(JR.registerType "FileFactory" FileFactory%)
 
 (define FileFactory.jcell_instance 'jnone)
 (define (FileFactory.jstatic_instance)

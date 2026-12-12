@@ -20,8 +20,10 @@
 
 (define VideoInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.VideoInterface")))
 (define (VideoInterface.jclassValue) VideoInterface%)
+(JR.registerType "VideoInterface" VideoInterface%)
 
 (define (VideoInterface.jinit_0 this)
   (void))

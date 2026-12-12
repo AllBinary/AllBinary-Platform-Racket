@@ -169,7 +169,7 @@
 (define (ArrayUtil.jsetstatic_instance value) (set! ArrayUtil.jcell_instance value))
 
 (define (ArrayUtil.jinit_0 this)
-    (JR.set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
   (void))
 (define (ArrayUtil.jnew_0)
   (define this (new ArrayUtil% [jclass "ArrayUtil"]))

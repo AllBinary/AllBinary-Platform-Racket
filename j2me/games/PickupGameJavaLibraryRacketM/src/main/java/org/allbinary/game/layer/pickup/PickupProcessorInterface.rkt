@@ -21,9 +21,11 @@
 (define PickupProcessorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupProcessorInterface")
     (define/public (jm_process_1 _sourceLayerInterface)
       (raise (JR.newException "AbstractMethodError" "process")))))
 (define (PickupProcessorInterface.jclassValue) PickupProcessorInterface%)
+(JR.registerType "PickupProcessorInterface" PickupProcessorInterface%)
 
 (define (PickupProcessorInterface.jinit_0 this)
   (void))

@@ -20,8 +20,10 @@
 
 (define HardDriveControllerInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface")))
 (define (HardDriveControllerInterface.jclassValue) HardDriveControllerInterface%)
+(JR.registerType "HardDriveControllerInterface" HardDriveControllerInterface%)
 
 (define (HardDriveControllerInterface.jinit_0 this)
   (void))

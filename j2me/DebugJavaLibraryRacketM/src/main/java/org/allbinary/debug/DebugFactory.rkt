@@ -21,8 +21,10 @@
 
 (define DebugFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.debug.DebugFactory")))
 (define (DebugFactory.jclassValue) DebugFactory%)
+(JR.registerType "DebugFactory" DebugFactory%)
 
 (define (DebugFactory.jinit_0 this)
   (void))

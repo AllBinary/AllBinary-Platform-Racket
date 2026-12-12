@@ -20,8 +20,10 @@
 
 (define MidletIcon%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletIcon")))
 (define (MidletIcon.jclassValue) MidletIcon%)
+(JR.registerType "MidletIcon" MidletIcon%)
 
 (define MidletIcon.jcell_RESOURCE 'jnone)
 (define (MidletIcon.jstatic_RESOURCE)

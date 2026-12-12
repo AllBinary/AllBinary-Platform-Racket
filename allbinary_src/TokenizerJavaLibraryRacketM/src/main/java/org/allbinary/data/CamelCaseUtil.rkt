@@ -27,12 +27,13 @@
 (define CamelCaseUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.CamelCaseUtil")
     (field [f_commonSeps JR.null])
     (define/public (jm_getAsCamelCase_2 _string _stringBuilder)
     (let ([_stringValidationUtil JR.null][_list JR.null][_tokenizer JR.null][_size JR.null][_word JR.null][_i JR.null])
       (let/ec jreturn
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
-        (JR.send _stringBuilder jm_delete_2 0 (JR.send _stringBuilder jm_length_0))
+        (JR.send _stringBuilder jm_delete_2 0 (JR.valueCall _stringBuilder 'jm_length_0))
         (set! _list (BasicArrayListD.jnew_0))
         (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_UNDERSCORE (JR.get-field f_commonSeps this))))
         (JR.send _tokenizer jm_getTokensFromString_2 _string _list)
@@ -48,6 +49,7 @@
                 (set! _i (JR.i32 (+ _i 1))) (jloop)))))
         (jreturn (JR.send _stringBuilder jm_toString_0)))))))
 (define (CamelCaseUtil.jclassValue) CamelCaseUtil%)
+(JR.registerType "CamelCaseUtil" CamelCaseUtil%)
 
 (define CamelCaseUtil.jcell_instance 'jnone)
 (define (CamelCaseUtil.jstatic_instance)
@@ -56,7 +58,7 @@
 (define (CamelCaseUtil.jsetstatic_instance value) (set! CamelCaseUtil.jcell_instance value))
 
 (define (CamelCaseUtil.jinit_0 this)
-    (JR.set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
   (void))
 (define (CamelCaseUtil.jnew_0)
   (define this (new CamelCaseUtil% [jclass "CamelCaseUtil"]))

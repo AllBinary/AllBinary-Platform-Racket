@@ -17,6 +17,7 @@
 (define StupidTimer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.StupidTimer")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_nullUtil JR.null])
@@ -40,8 +41,8 @@
                 (begin
                 (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _WAITING_FOR) jm_appendint_1 _index) jm_toString_0) this (JR.get-field f_VISIT (JR.get-field f_commonStrings this)))))
             (set! _index (JR.i32 (+ _index 1)))
-            (begin
-                (JR.send (JR.get-field f_threadObjectUtil this) jm_waitObjectFor_2 this 1800))
+            (JR.synchronized this (lambda () (void)
+                (JR.send (JR.get-field f_threadObjectUtil this) jm_waitObjectFor_2 this 1800)))
             (when (JR.send _timeDelayHelper jm_isTimeTNT_0)
                 (begin
                 (set! _tookTooLong #t)
@@ -54,15 +55,16 @@
     (define/public (jm_stopWaiting_0)
     (let ()
       (let/ec jreturn
-        (begin
-            (JR.send (JR.get-field f_threadObjectUtil this) jm_notifyObject_1 this)))))))
+        (JR.synchronized this (lambda () (void)
+            (JR.send (JR.get-field f_threadObjectUtil this) jm_notifyObject_1 this))))))))
 (define (StupidTimer.jclassValue) StupidTimer%)
+(JR.registerType "StupidTimer" StupidTimer%)
 
 (define (StupidTimer.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
-    (JR.set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
   (void))
 (define (StupidTimer.jnew_0)
   (define this (new StupidTimer% [jclass "StupidTimer"]))

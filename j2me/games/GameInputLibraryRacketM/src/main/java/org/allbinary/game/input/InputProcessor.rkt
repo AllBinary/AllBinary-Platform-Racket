@@ -22,6 +22,7 @@
 (define InputProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.InputProcessor")
     (field [f_gameInputStrings JR.null])
     (define/public (jm_keyPressedByDevice_2 _keyCode _deviceId)
     (let ()
@@ -30,9 +31,10 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (InputProcessor.jclassValue) InputProcessor%)
+(JR.registerType "InputProcessor" InputProcessor%)
 
 (define (InputProcessor.jinit_0 this)
-    (JR.set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
   (void))
 (define (InputProcessor.jnew_0)
   (define this (new InputProcessor% [jclass "InputProcessor"]))

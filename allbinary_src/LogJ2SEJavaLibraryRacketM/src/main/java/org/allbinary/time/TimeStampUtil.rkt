@@ -25,6 +25,7 @@
 (define TimeStampUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeStampUtil")
     (field [f_simpleDataFormat JR.null])
     (define/public (jm_getAsString_0)
     (let ([_calendar JR.null][_date JR.null])
@@ -33,6 +34,7 @@
         (set! _date (JR.send _calendar jm_getTime_0))
         (jreturn (JR.send (JR.get-field f_simpleDataFormat this) jm_format_1 _date)))))))
 (define (TimeStampUtil.jclassValue) TimeStampUtil%)
+(JR.registerType "TimeStampUtil" TimeStampUtil%)
 
 (define TimeStampUtil.jcell_instance 'jnone)
 (define (TimeStampUtil.jstatic_instance)
@@ -41,7 +43,7 @@
 (define (TimeStampUtil.jsetstatic_instance value) (set! TimeStampUtil.jcell_instance value))
 
 (define (TimeStampUtil.jinit_0 this)
-    (JR.set-field! f_simpleDataFormat this (SimpleDateFormat.jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
+    (set-field! f_simpleDataFormat this (SimpleDateFormat.jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
     (let ()
       (let/ec jreturn (void))))
 (define (TimeStampUtil.jnew_0)

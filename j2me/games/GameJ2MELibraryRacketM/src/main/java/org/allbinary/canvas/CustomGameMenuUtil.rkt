@@ -23,8 +23,10 @@
 
 (define CustomGameMenuUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.CustomGameMenuUtil")))
 (define (CustomGameMenuUtil.jclassValue) CustomGameMenuUtil%)
+(JR.registerType "CustomGameMenuUtil" CustomGameMenuUtil%)
 
 (define (CustomGameMenuUtil.jinit_0 this)
   (void))

@@ -30,6 +30,7 @@
 (define ImageModifierUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageModifierUtil")
     (field [f_logUtil JR.null])
     (field [f_imageCopyUtil JR.null])
     (field [f_features JR.null])
@@ -53,7 +54,7 @@
         (set! _width (JR.send _image jm_getWidth_0))
         (set! _height (JR.send _image jm_getHeight_0))
         (set! _imageData (JR.send _newBufferedImage jm_getImageData_0))
-        (when (eq? (JR.get-field f_depth _imageData) 24)
+        (when (= (JR.get-field f_depth _imageData) 24)
             (begin
             (set! _rx 0)
             (set! _gx 0)
@@ -73,9 +74,9 @@
                     (set! _bx (bitwise-and (vector-ref (JR.get-field f_data _imageData) (JR.i32 (+ _index3 2))) #xFF))
                     (when (or (or (not (= _rx 0)) (not (= _gx 0))) (not (= _bx 0)))
                         (begin
-                        (vector-set! (JR.get-field f_data _imageData) _index3 (JR.i8 _r))
-                        (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index3 1)) (JR.i8 _g))
-                        (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index3 2)) (JR.i8 _b)))))
+                        (vector-set! (JR.get-field f_data _imageData) _index3 (JR.castIntegral 'BYTE _r))
+                        (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index3 1)) (JR.castIntegral 'BYTE _g))
+                        (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index3 2)) (JR.castIntegral 'BYTE _b)))))
                         (set! _index2 (JR.i32 (+ _index2 1))) (jloop))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/public (jm_changeColor_4 _unusedOriginalImage _image _imageIndex _basicColor)
@@ -107,7 +108,7 @@
         (set! _gx 0)
         (set! _bx 0)
         (set! _imageData (JR.send _newBufferedImage jm_getImageData_0))
-        (when (eq? (JR.get-field f_depth _imageData) 24)
+        (when (= (JR.get-field f_depth _imageData) 24)
             (begin
             (set! _size (JR.length (JR.get-field f_data _imageData)))
             (begin
@@ -120,9 +121,9 @@
                 (set! _rx (JR.d2i (* _rx _r)))
                 (set! _gx (JR.d2i (* _gx _g)))
                 (set! _bx (JR.d2i (* _bx _b)))
-                (vector-set! (JR.get-field f_data _imageData) _index (JR.i8 _rx))
-                (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index 1)) (JR.i8 _gx))
-                (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index 2)) (JR.i8 _bx)))
+                (vector-set! (JR.get-field f_data _imageData) _index (JR.castIntegral 'BYTE _rx))
+                (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index 1)) (JR.castIntegral 'BYTE _gx))
+                (vector-set! (JR.get-field f_data _imageData) (JR.i32 (+ _index 2)) (JR.castIntegral 'BYTE _bx)))
                     (set! _index (JR.i32 (+ _index 4))) (jloop))))))))))
     (define/public (jm_setAlpha_4 _unusedOriginalImage _image _imageIndex _alphaInt)
     (let ([_openGLESImage JR.null])
@@ -139,7 +140,7 @@
     (define/public (jm_setAlphaSWT_2 _image _alphaInt)
     (let ([_alpha JR.null][_newBufferedImage JR.null][_swtImage JR.null])
       (let/ec jreturn
-        (set! _alpha (JR.i8 _alphaInt))
+        (set! _alpha (JR.castIntegral 'BYTE _alphaInt))
         (set! _newBufferedImage JR.null)
         (if (JR.send _image jm_isMutable_0)
             (begin
@@ -152,10 +153,10 @@
     (define/public (jm_getImageArray_1 _originalImageArray)
     (let ([_newImageArray JR.null][_size JR.null][_originalImage JR.null][_image JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this "getImageArray" _e)
-            (jreturn _originalImageArray))])
+            (jreturn _originalImageArray)))])
             (set! _newImageArray (JR.newArray JR.null (JR.length _originalImageArray)))
             (set! _size (JR.length _newImageArray))
             (set! _originalImage JR.null)
@@ -175,6 +176,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ImageModifierUtil.jclassValue) ImageModifierUtil%)
+(JR.registerType "ImageModifierUtil" ImageModifierUtil%)
 
 (define ImageModifierUtil.jcell_instance 'jnone)
 (define (ImageModifierUtil.jstatic_instance)
@@ -183,9 +185,9 @@
 (define (ImageModifierUtil.jsetstatic_instance value) (set! ImageModifierUtil.jcell_instance value))
 
 (define (ImageModifierUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_imageCopyUtil this (ImageCopyUtil.jm_getInstance_0))
-    (JR.set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_imageCopyUtil this (ImageCopyUtil.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
   (void))
 (define (ImageModifierUtil.jnew_0)
   (define this (new ImageModifierUtil% [jclass "ImageModifierUtil"]))

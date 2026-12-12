@@ -99,15 +99,15 @@
 
 (define (TouchButton.jinit_7 this _touchButtonInput _animationInterface _hintAnimationInterface _rawRectangle _cellPosition _xBorder _yBorder)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     
     
     
     
-    (JR.set-field! f_rectangleP this (RectangleFactory.jstatic_SINGLETON))
+    (set-field! f_rectangleP this (RectangleFactory.jstatic_SINGLETON))
     
     
     

@@ -32,6 +32,7 @@
 (define GameInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.GameInfo")
     (field [f_logUtil JR.null])
     (field [f_gameInfoData JR.null])
     (field [f_gameType JR.null])
@@ -128,6 +129,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_currentLevel this))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (GameInfo.jclassValue) GameInfo%)
+(JR.registerType "GameInfo" GameInfo%)
 
 (define GameInfo.jcell_NONE 'jnone)
 (define (GameInfo.jstatic_NONE)
@@ -142,16 +144,16 @@
 (define (GameInfo.jsetstatic_LEVEL_NAME value) (set! GameInfo.jcell_LEVEL_NAME value))
 
 (define (GameInfo.jinit_5 this _gameType _gameMode _playerType _highestLevel _currentLevel)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_gameInfoData this (GameInfoData.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_gameInfoData this (GameInfoData.jm_getInstance_0))
     
     
     
     
     
-    (JR.set-field! f_NEW_LEVEL this "New Level: ")
-    (JR.set-field! f_SET_CURRENT_LEVEL this "setCurrentLevel")
-    (JR.set-field! f_NEXT_GAME_LEVEL this "nextGameLevel")
+    (set-field! f_NEW_LEVEL this "New Level: ")
+    (set-field! f_SET_CURRENT_LEVEL this "setCurrentLevel")
+    (set-field! f_NEXT_GAME_LEVEL this "nextGameLevel")
     (let ()
       (let/ec jreturn
         (JR.set-field! f_gameType this _gameType)

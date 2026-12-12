@@ -23,6 +23,7 @@
 (define NullAllBinaryGameCanvas%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.NullAllBinaryGameCanvas")
     (define/public (jm_getLayerManager_0)
     (let ()
       (let/ec jreturn
@@ -48,6 +49,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (NullAllBinaryGameCanvas.jclassValue) NullAllBinaryGameCanvas%)
+(JR.registerType "NullAllBinaryGameCanvas" NullAllBinaryGameCanvas%)
 
 (define NullAllBinaryGameCanvas.jcell_NULL_ALLBINARY_GAME_CANVAS 'jnone)
 (define (NullAllBinaryGameCanvas.jstatic_NULL_ALLBINARY_GAME_CANVAS)

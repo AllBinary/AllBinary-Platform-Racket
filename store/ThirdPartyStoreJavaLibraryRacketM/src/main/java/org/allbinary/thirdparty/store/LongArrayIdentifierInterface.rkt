@@ -21,9 +21,11 @@
 (define LongArrayIdentifierInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thirdparty.store.LongArrayIdentifierInterface")
     (define/public (jm_getLongArrayIdentifier_0)
       (raise (JR.newException "AbstractMethodError" "getLongArrayIdentifier")))))
 (define (LongArrayIdentifierInterface.jclassValue) LongArrayIdentifierInterface%)
+(JR.registerType "LongArrayIdentifierInterface" LongArrayIdentifierInterface%)
 
 (define (LongArrayIdentifierInterface.jinit_0 this)
   (void))

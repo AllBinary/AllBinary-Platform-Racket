@@ -23,11 +23,13 @@
 (define LinuxOS%
   (class GenericOperatingSystem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.linux.LinuxOS")
     (define/override (jm_isAutoHide_0)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (LinuxOS.jclassValue) LinuxOS%)
+(JR.registerType "LinuxOS" LinuxOS%)
 
 (JR.registerClass! LinuxOS% GenericOperatingSystem% #f)
 

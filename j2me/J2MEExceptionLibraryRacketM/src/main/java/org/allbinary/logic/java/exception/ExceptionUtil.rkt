@@ -23,6 +23,7 @@
 (define ExceptionUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.exception.ExceptionUtil")
     (field [f_PRETEND_EXCEPTION JR.null])
     (field [f_NONE JR.null])
     (define/public (jm_getStackTrace_1 _e)
@@ -31,8 +32,9 @@
         (set! _bs (ByteArrayOutputStream.jnew_0))
         (JR.send _e jm_printStackTrace_0)
         (set! _output (JR.send _bs jm_toString_0))
-        (jreturn _output))))))
+        (jreturn (JR.copyString _output)))))))
 (define (ExceptionUtil.jclassValue) ExceptionUtil%)
+(JR.registerType "ExceptionUtil" ExceptionUtil%)
 
 (define ExceptionUtil.jcell_instance 'jnone)
 (define (ExceptionUtil.jstatic_instance)
@@ -41,8 +43,8 @@
 (define (ExceptionUtil.jsetstatic_instance value) (set! ExceptionUtil.jcell_instance value))
 
 (define (ExceptionUtil.jinit_0 this)
-    (JR.set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
-    (JR.set-field! f_NONE this "No Stack Trace")
+    (set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
+    (set-field! f_NONE this "No Stack Trace")
     (let ()
       (let/ec jreturn (void))))
 (define (ExceptionUtil.jnew_0)

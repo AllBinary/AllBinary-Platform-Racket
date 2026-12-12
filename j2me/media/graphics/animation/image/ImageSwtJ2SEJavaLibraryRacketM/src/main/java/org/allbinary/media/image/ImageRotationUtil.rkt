@@ -27,6 +27,7 @@
 (define ImageRotationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageRotationUtil")
     (field [f_imageSwtRotationUtil JR.null])
     (field [f_features JR.null])
     (define/public (jm_rotateImage_3 _originalImage _image _totalAngle)
@@ -58,6 +59,7 @@
       (let/ec jreturn
         (jreturn _originalImage))))))
 (define (ImageRotationUtil.jclassValue) ImageRotationUtil%)
+(JR.registerType "ImageRotationUtil" ImageRotationUtil%)
 
 (define ImageRotationUtil.jcell_instance 'jnone)
 (define (ImageRotationUtil.jstatic_instance)
@@ -66,8 +68,8 @@
 (define (ImageRotationUtil.jsetstatic_instance value) (set! ImageRotationUtil.jcell_instance value))
 
 (define (ImageRotationUtil.jinit_0 this)
-    (JR.set-field! f_imageSwtRotationUtil this (ImageSwtRotationUtil.jm_getInstance_0))
-    (JR.set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_imageSwtRotationUtil this (ImageSwtRotationUtil.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (ImageRotationUtil.jnew_0)

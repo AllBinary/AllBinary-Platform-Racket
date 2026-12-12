@@ -21,6 +21,7 @@
 (define AbIOSystem%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.AbIOSystem")
     (field [f_type JR.null])
     (define/public (jm_getType_0)
     (let ()
@@ -35,6 +36,7 @@
             (begin
             (jreturn #f))))))))
 (define (AbIOSystem.jclassValue) AbIOSystem%)
+(JR.registerType "AbIOSystem" AbIOSystem%)
 
 (define AbIOSystem.jcell_instance 'jnone)
 (define (AbIOSystem.jstatic_instance)
@@ -43,7 +45,7 @@
 (define (AbIOSystem.jsetstatic_instance value) (set! AbIOSystem.jcell_instance value))
 
 (define (AbIOSystem.jinit_0 this)
-    (JR.set-field! f_type this "java.io")
+    (set-field! f_type this "java.io")
   (void))
 (define (AbIOSystem.jnew_0)
   (define this (new AbIOSystem% [jclass "AbIOSystem"]))

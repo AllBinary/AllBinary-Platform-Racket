@@ -22,8 +22,10 @@
 
 (define SequentialAnimationInterfaceCompositeInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.SequentialAnimationInterfaceCompositeInterface")))
 (define (SequentialAnimationInterfaceCompositeInterface.jclassValue) SequentialAnimationInterfaceCompositeInterface%)
+(JR.registerType "SequentialAnimationInterfaceCompositeInterface" SequentialAnimationInterfaceCompositeInterface%)
 
 (define (SequentialAnimationInterfaceCompositeInterface.jinit_0 this)
   (void))

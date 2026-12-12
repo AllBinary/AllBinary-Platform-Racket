@@ -21,6 +21,7 @@
 (define ThirdPartyInApplicationPurchaseInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.ThirdPartyInApplicationPurchaseInterface")
     (define/public (jm_isPurchased_1 _lockableFeature)
       (raise (JR.newException "AbstractMethodError" "isPurchased")))
     (define/public (jm_onCreate_2 _anyType _stateObject)
@@ -46,6 +47,7 @@
     (define/public (jm_isEnabled_0)
       (raise (JR.newException "AbstractMethodError" "isEnabled")))))
 (define (ThirdPartyInApplicationPurchaseInterface.jclassValue) ThirdPartyInApplicationPurchaseInterface%)
+(JR.registerType "ThirdPartyInApplicationPurchaseInterface" ThirdPartyInApplicationPurchaseInterface%)
 
 (define (ThirdPartyInApplicationPurchaseInterface.jinit_0 this)
   (void))

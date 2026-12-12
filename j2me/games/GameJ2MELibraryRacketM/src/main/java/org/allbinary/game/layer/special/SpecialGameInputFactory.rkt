@@ -21,8 +21,10 @@
 
 (define SpecialGameInputFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialGameInputFactory")))
 (define (SpecialGameInputFactory.jclassValue) SpecialGameInputFactory%)
+(JR.registerType "SpecialGameInputFactory" SpecialGameInputFactory%)
 
 (define SpecialGameInputFactory.jcell_NO_SPECIAL_GAME_INPUT 'jnone)
 (define (SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT)

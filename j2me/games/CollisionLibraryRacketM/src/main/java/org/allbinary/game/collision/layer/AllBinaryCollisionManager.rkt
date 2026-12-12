@@ -21,6 +21,7 @@
 (define AllBinaryCollisionManager%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.layer.AllBinaryCollisionManager")
     (define/public (jm_process_3 _layerManager _collidableInterfaceCompositeInterface _startIndex)
     (let ([_size JR.null][_collidableInterfaceCompositeInterface2 JR.null][_index JR.null])
       (let/ec jreturn
@@ -44,6 +45,7 @@
                 (JR.send _collidableBase jm_collideInterface_2 _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface2)
                 (JR.send _collidableBase2 jm_collideInterface_2 _collidableInterfaceCompositeInterface _collidableInterfaceCompositeInterface))))))))))
 (define (AllBinaryCollisionManager.jclassValue) AllBinaryCollisionManager%)
+(JR.registerType "AllBinaryCollisionManager" AllBinaryCollisionManager%)
 
 (define AllBinaryCollisionManager.jcell_allBinaryCollisionManager 'jnone)
 (define (AllBinaryCollisionManager.jstatic_allBinaryCollisionManager)

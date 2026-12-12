@@ -23,6 +23,7 @@
 (define StoreRoleFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.StoreRoleFactory")
     (field [f_roles JR.null])
     (field [f_subscriberRoles JR.null])
     (field [f_wholesaleRoles JR.null])
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_wholesaleRoles this)))))))
 (define (StoreRoleFactory.jclassValue) StoreRoleFactory%)
+(JR.registerType "StoreRoleFactory" StoreRoleFactory%)
 
 (define StoreRoleFactory.jcell_instance 'jnone)
 (define (StoreRoleFactory.jstatic_instance)
@@ -47,9 +49,9 @@
 (define (StoreRoleFactory.jsetstatic_instance value) (set! StoreRoleFactory.jcell_instance value))
 
 (define (StoreRoleFactory.jinit_0 this)
-    (JR.set-field! f_roles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_subscriberRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_wholesaleRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_roles this (BasicArrayListD.jnew_0))
+    (set-field! f_subscriberRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_wholesaleRoles this (BasicArrayListD.jnew_0))
     (let ([_basicUserRoleFactory JR.null])
       (let/ec jreturn
         (set! _basicUserRoleFactory (BasicUserRoleFactory.jm_getInstance_0))

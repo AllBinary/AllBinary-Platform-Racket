@@ -21,6 +21,7 @@
 (define OperatingSystemInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.OperatingSystemInterface")
     (define/public (jm_getName_0)
       (raise (JR.newException "AbstractMethodError" "getName")))
     (define/public (jm_getVersion_0)
@@ -42,6 +43,7 @@
     (define/override (jm_toString_0)
       (raise (JR.newException "AbstractMethodError" "toString")))))
 (define (OperatingSystemInterface.jclassValue) OperatingSystemInterface%)
+(JR.registerType "OperatingSystemInterface" OperatingSystemInterface%)
 
 (define (OperatingSystemInterface.jinit_0 this)
   (void))

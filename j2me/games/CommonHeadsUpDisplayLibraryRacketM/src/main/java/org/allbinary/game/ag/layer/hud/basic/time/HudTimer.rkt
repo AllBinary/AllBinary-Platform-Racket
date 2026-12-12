@@ -24,6 +24,7 @@
 (define HudTimer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.time.HudTimer")
     (field [f_startTime 0])
     (field [f_hundredthTime 0])
     (field [f_maxTime 0])
@@ -58,7 +59,7 @@
                 (JR.set-field! f_hundrethsString this (JR.get-field f_MAX this)))))
             (when (not (= _lastLowerTime (JR.get-field f_hundredthTime this)))
             (begin
-            (JR.set-field! f_hundrethsString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.i32 (JR.get-field f_hundredthTime this))))
+            (JR.set-field! f_hundrethsString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.castIntegral 'INT (JR.get-field f_hundredthTime this))))
             (JR.set-field! f_totalDigits this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0))))))))
     (define/public (jm_reduce_1 _value)
     (let ()
@@ -77,21 +78,22 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_totalDigits this)))))))
 (define (HudTimer.jclassValue) HudTimer%)
+(JR.registerType "HudTimer" HudTimer%)
 
 (define (HudTimer.jinit_1 this _maxTime)
-    (JR.set-field! f_startTime this (JR.i32 (- 1)))
+    (set-field! f_startTime this (JR.i32 (- 1)))
     
     
     
-    (JR.set-field! f_hundrethsString this (JR.get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
-    (JR.set-field! f_totalDigits this 1)
+    (set-field! f_hundrethsString this (JR.get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
+    (set-field! f_totalDigits this 1)
     
-    (JR.set-field! f_MAX this (JR.typedArray #\C (vector (char->integer #\L) (char->integer #\O) (char->integer #\L))))
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_MAX this (JR.typedArray #\C (vector (char->integer #\L) (char->integer #\O) (char->integer #\L))))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 _maxTime))
-        (JR.set-field! f_maxTime this _maxTime))))
+        (JR.set-field! f_maxTime this (JR.castIntegral 'LONG _maxTime)))))
 (define (HudTimer.jnew_1 _maxTime)
   (define this (new HudTimer% [jclass "HudTimer"]))
   (HudTimer.jinit_1 this _maxTime)

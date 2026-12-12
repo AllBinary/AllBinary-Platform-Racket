@@ -26,6 +26,7 @@
 (define Group%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.identification.Group")
     (field [f_name JR.null])
     (field [f_teamId 0])
     (field [f_string JR.null])
@@ -53,11 +54,12 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_string this)))))))
 (define (Group.jclassValue) Group%)
+(JR.registerType "Group" Group%)
 
 (define (Group.jinit_2 this _teamName _teamId)
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
-    (JR.set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_teamId this _teamId)

@@ -22,8 +22,10 @@
 
 (define SensorFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.SensorFeature")))
 (define (SensorFeature.jclassValue) SensorFeature%)
+(JR.registerType "SensorFeature" SensorFeature%)
 
 (JR.registerClass! SensorFeature% Feature% #f)
 

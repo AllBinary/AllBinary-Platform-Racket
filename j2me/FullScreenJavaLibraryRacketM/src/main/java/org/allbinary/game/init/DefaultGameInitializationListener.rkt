@@ -31,6 +31,7 @@
 (define DefaultGameInitializationListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.init.DefaultGameInitializationListener")
     (field [f_logUtil JR.null])
     (field [f_swtJOGLProcessor JR.null])
     (field [f_firstTime #f])
@@ -43,8 +44,8 @@
       (let/ec jreturn
         (set! _ON_GAME_INITIALIZED "onGameInitialized")
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this _ON_GAME_INITIALIZED _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this _ON_GAME_INITIALIZED _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this _ON_GAME_INITIALIZED)
             (let/ec jbreak (let jloop () (when (not (JR.send (JR.get-field f_swtJOGLProcessor this) jm_isHolderCreated_0))
                     (let/ec jcontinue
@@ -57,11 +58,12 @@
                 (begin
                 (JR.send (JR.get-field f_swtJOGLProcessor this) jm_onSurfaceChanged_0)))))))))
 (define (DefaultGameInitializationListener.jclassValue) DefaultGameInitializationListener%)
+(JR.registerType "DefaultGameInitializationListener" DefaultGameInitializationListener%)
 
 (define (DefaultGameInitializationListener.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_swtJOGLProcessor this (SWTJOGLProcessor.jm_getInstance_0))
-    (JR.set-field! f_firstTime this #t)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_swtJOGLProcessor this (SWTJOGLProcessor.jm_getInstance_0))
+    (set-field! f_firstTime this #t)
     (let ([_gameInitializedEventHandler JR.null])
       (let/ec jreturn
         (set! _gameInitializedEventHandler (GameInitializedEventHandler.jm_getInstance_0))

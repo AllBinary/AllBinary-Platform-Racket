@@ -22,8 +22,10 @@
 
 (define NoDragVelocityBehavior%
   (class VelocityBehaviorBase%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.NoDragVelocityBehavior")))
 (define (NoDragVelocityBehavior.jclassValue) NoDragVelocityBehavior%)
+(JR.registerType "NoDragVelocityBehavior" NoDragVelocityBehavior%)
 
 (JR.registerClass! NoDragVelocityBehavior% VelocityBehaviorBase% #f)
 

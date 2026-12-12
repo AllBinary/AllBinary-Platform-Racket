@@ -21,9 +21,11 @@
 (define ArtificialIntelligenceInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ai.ArtificialIntelligenceInterfaceFactoryInterface")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (ArtificialIntelligenceInterfaceFactoryInterface.jclassValue) ArtificialIntelligenceInterfaceFactoryInterface%)
+(JR.registerType "ArtificialIntelligenceInterfaceFactoryInterface" ArtificialIntelligenceInterfaceFactoryInterface%)
 
 (define (ArtificialIntelligenceInterfaceFactoryInterface.jinit_0 this)
   (void))

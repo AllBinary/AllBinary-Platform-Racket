@@ -21,6 +21,7 @@
 (define ResourceLoadingLevel%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.ResourceLoadingLevel")
     (field [f_name JR.null])
     (field [f_level 0])
     (define/public (jm_getLevel_0)
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_name this)))))))
 (define (ResourceLoadingLevel.jclassValue) ResourceLoadingLevel%)
+(JR.registerType "ResourceLoadingLevel" ResourceLoadingLevel%)
 
 (define (ResourceLoadingLevel.jinit_2 this _name _level)
     

@@ -21,8 +21,10 @@
 
 (define RendererInitializedStupidTimerFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.RendererInitializedStupidTimerFactory")))
 (define (RendererInitializedStupidTimerFactory.jclassValue) RendererInitializedStupidTimerFactory%)
+(JR.registerType "RendererInitializedStupidTimerFactory" RendererInitializedStupidTimerFactory%)
 
 (define RendererInitializedStupidTimerFactory.jcell_instance 'jnone)
 (define (RendererInitializedStupidTimerFactory.jstatic_instance)

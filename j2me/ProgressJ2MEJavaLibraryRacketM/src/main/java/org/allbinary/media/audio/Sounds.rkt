@@ -55,7 +55,7 @@
                 (begin
                 (set! _indexInteger (JR.send _smallIntegerSingletonFactory jm_getAt_1 _i))
                 (set! _indexString (JR.str _indexInteger))
-                (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+                (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
                 (JR.send _stringBuffer jm_append_1 (JR.get-field f_INDEX_LABEL _commonLabels))
                 (JR.send _stringBuffer jm_append_1 _indexString)
                 (JR.send _stringBuffer jm_append_1 (JR.get-field f_SOUND (JR.get-field f_soundStrings this)))
@@ -108,9 +108,9 @@
 (JR.registerType "Sounds" Sounds%)
 
 (define (Sounds.jinit_1 this _soundsFactoryInterface)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_soundStrings this (SoundStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_soundStrings this (SoundStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

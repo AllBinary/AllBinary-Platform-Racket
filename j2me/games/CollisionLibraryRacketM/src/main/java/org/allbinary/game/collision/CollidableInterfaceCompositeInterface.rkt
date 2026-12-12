@@ -21,9 +21,11 @@
 (define CollidableInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableInterfaceCompositeInterface")
     (define/public (jm_getCollidableInferface_0)
       (raise (JR.newException "AbstractMethodError" "getCollidableInferface")))))
 (define (CollidableInterfaceCompositeInterface.jclassValue) CollidableInterfaceCompositeInterface%)
+(JR.registerType "CollidableInterfaceCompositeInterface" CollidableInterfaceCompositeInterface%)
 
 (define (CollidableInterfaceCompositeInterface.jinit_0 this)
   (void))

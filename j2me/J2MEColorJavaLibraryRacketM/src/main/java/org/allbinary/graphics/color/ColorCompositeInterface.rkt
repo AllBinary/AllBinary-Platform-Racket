@@ -23,9 +23,11 @@
 (define ColorCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorCompositeInterface")
     (define/public (jm_getBasicColorP_0)
       (raise (JR.newException "AbstractMethodError" "getBasicColorP")))))
 (define (ColorCompositeInterface.jclassValue) ColorCompositeInterface%)
+(JR.registerType "ColorCompositeInterface" ColorCompositeInterface%)
 
 (define (ColorCompositeInterface.jinit_0 this)
   (void))

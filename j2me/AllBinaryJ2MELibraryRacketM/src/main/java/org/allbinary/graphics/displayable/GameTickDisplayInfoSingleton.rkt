@@ -22,6 +22,7 @@
 (define GameTickDisplayInfoSingleton%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.GameTickDisplayInfoSingleton")
     (field [f_displayInfoSingleton JR.null])
     (field [f_lastWidth 0])
     (field [f_lastHeight 0])
@@ -51,6 +52,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_lastHalfHeight this)))))))
 (define (GameTickDisplayInfoSingleton.jclassValue) GameTickDisplayInfoSingleton%)
+(JR.registerType "GameTickDisplayInfoSingleton" GameTickDisplayInfoSingleton%)
 
 (define GameTickDisplayInfoSingleton.jcell_instance 'jnone)
 (define (GameTickDisplayInfoSingleton.jstatic_instance)
@@ -59,11 +61,11 @@
 (define (GameTickDisplayInfoSingleton.jsetstatic_instance value) (set! GameTickDisplayInfoSingleton.jcell_instance value))
 
 (define (GameTickDisplayInfoSingleton.jinit_0 this)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_lastWidth this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastWidth_0))
-    (JR.set-field! f_lastHeight this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHeight_0))
-    (JR.set-field! f_lastHalfWidth this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
-    (JR.set-field! f_lastHalfHeight this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfHeight_0))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_lastWidth this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastWidth_0))
+    (set-field! f_lastHeight this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHeight_0))
+    (set-field! f_lastHalfWidth this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
+    (set-field! f_lastHalfHeight this (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfHeight_0))
   (void))
 (define (GameTickDisplayInfoSingleton.jnew_0)
   (define this (new GameTickDisplayInfoSingleton% [jclass "GameTickDisplayInfoSingleton"]))

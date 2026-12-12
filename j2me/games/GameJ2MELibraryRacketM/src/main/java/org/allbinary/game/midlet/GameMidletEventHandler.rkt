@@ -23,12 +23,14 @@
 (define GameMidletEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.GameMidletEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_gameMidletEventListener JR.null])
       (let/ec jreturn
         (set! _gameMidletEventListener _eventListenerInterface)
         (JR.send _gameMidletEventListener jm_onGameEnd_1 _eventObject))))))
 (define (GameMidletEventHandler.jclassValue) GameMidletEventHandler%)
+(JR.registerType "GameMidletEventHandler" GameMidletEventHandler%)
 
 (JR.registerClass! GameMidletEventHandler% BasicEventHandler% #f)
 

@@ -8,8 +8,10 @@
 
 (define XmlRpcException%
   (class Exception%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.apache.xmlrpc.XmlRpcException")))
 (define (XmlRpcException.jclassValue) XmlRpcException%)
+(JR.registerType "XmlRpcException" XmlRpcException%)
 
 (define (XmlRpcException.jinit_2 this _code _message)
   (JR.superInit this 'jsuper_1 _message)

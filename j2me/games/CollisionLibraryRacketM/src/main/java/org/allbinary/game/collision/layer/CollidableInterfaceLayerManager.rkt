@@ -23,8 +23,10 @@
 
 (define CollidableInterfaceLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.layer.CollidableInterfaceLayerManager")))
 (define (CollidableInterfaceLayerManager.jclassValue) CollidableInterfaceLayerManager%)
+(JR.registerType "CollidableInterfaceLayerManager" CollidableInterfaceLayerManager%)
 
 (JR.registerClass! CollidableInterfaceLayerManager% LayerManager% #f)
 

@@ -25,6 +25,7 @@
 (define SingletonAnimationInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.SingletonAnimationInterfaceFactory")
     (field [f_animationInterface JR.null])
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
@@ -38,6 +39,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (SingletonAnimationInterfaceFactory.jclassValue) SingletonAnimationInterfaceFactory%)
+(JR.registerType "SingletonAnimationInterfaceFactory" SingletonAnimationInterfaceFactory%)
 
 (define (SingletonAnimationInterfaceFactory.jinit_1 this _animationInterface)
     

@@ -23,12 +23,14 @@
 (define SWTProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.emulator.swt.SWTProcessor")
     (field [f_runnable JR.null])
     (define/public (jm_process_1 _display)
     (let ()
       (let/ec jreturn
         (JR.send _display jm_sleep_0))))))
 (define (SWTProcessor.jclassValue) SWTProcessor%)
+(JR.registerType "SWTProcessor" SWTProcessor%)
 
 (define SWTProcessor.jcell_instance 'jnone)
 (define (SWTProcessor.jstatic_instance)
@@ -37,7 +39,7 @@
 (define (SWTProcessor.jsetstatic_instance value) (set! SWTProcessor.jcell_instance value))
 
 (define (SWTProcessor.jinit_0 this)
-    (JR.set-field! f_runnable this (NullRunnable.jm_getInstance_0))
+    (set-field! f_runnable this (NullRunnable.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SWTProcessor.jnew_0)

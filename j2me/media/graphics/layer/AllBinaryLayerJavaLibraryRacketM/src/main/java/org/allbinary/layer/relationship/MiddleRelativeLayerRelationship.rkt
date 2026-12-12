@@ -24,8 +24,10 @@
 
 (define MiddleRelativeLayerRelationship%
   (class RelativeLayerRelationship%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.relationship.MiddleRelativeLayerRelationship")))
 (define (MiddleRelativeLayerRelationship.jclassValue) MiddleRelativeLayerRelationship%)
+(JR.registerType "MiddleRelativeLayerRelationship" MiddleRelativeLayerRelationship%)
 
 (JR.registerClass! MiddleRelativeLayerRelationship% RelativeLayerRelationship% #f)
 

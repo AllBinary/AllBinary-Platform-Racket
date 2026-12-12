@@ -14,6 +14,7 @@
 (define OpenGLLogUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLLogUtil")
     (field [f_MAX_TEXTURE JR.null])
     (field [f_LOG_ERROR JR.null])
     (field [f_IMAGE JR.null])
@@ -56,6 +57,7 @@
             (JR.send _stringBuffer jm_append_1 (JR.send _image jm_toString_0))
             (PreLogUtil.jm_put_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_LOG_ERROR this)))))))))
 (define (OpenGLLogUtil.jclassValue) OpenGLLogUtil%)
+(JR.registerType "OpenGLLogUtil" OpenGLLogUtil%)
 
 (define OpenGLLogUtil.jcell_instance 'jnone)
 (define (OpenGLLogUtil.jstatic_instance)
@@ -64,9 +66,9 @@
 (define (OpenGLLogUtil.jsetstatic_instance value) (set! OpenGLLogUtil.jcell_instance value))
 
 (define (OpenGLLogUtil.jinit_0 this)
-    (JR.set-field! f_MAX_TEXTURE this " Max Texture Size: ")
-    (JR.set-field! f_LOG_ERROR this "logError")
-    (JR.set-field! f_IMAGE this " Image: ")
+    (set-field! f_MAX_TEXTURE this " Max Texture Size: ")
+    (set-field! f_LOG_ERROR this "logError")
+    (set-field! f_IMAGE this " Image: ")
   (void))
 (define (OpenGLLogUtil.jnew_0)
   (define this (new OpenGLLogUtil% [jclass "OpenGLLogUtil"]))

@@ -22,8 +22,10 @@
 
 (define CanvasUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.CanvasUtil")))
 (define (CanvasUtil.jclassValue) CanvasUtil%)
+(JR.registerType "CanvasUtil" CanvasUtil%)
 
 (define (CanvasUtil.jinit_0 this)
     (let ()

@@ -23,8 +23,10 @@
 
 (define OptimizedTickableLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tick.OptimizedTickableLayerManager")))
 (define (OptimizedTickableLayerManager.jclassValue) OptimizedTickableLayerManager%)
+(JR.registerType "OptimizedTickableLayerManager" OptimizedTickableLayerManager%)
 
 (JR.registerClass! OptimizedTickableLayerManager% LayerManager% #f)
 

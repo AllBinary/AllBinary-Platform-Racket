@@ -23,6 +23,7 @@
 (define DisposalUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.DisposalUtil")
     (field [f_commonStrings JR.null])
     (define/public (jm_disposeImage_1 _image)
     (let ([_mutableImage JR.null])
@@ -44,6 +45,7 @@
             (JR.println (JR.get-field f_CLOSE (JR.get-field f_commonStrings this)))
             (JR.send _resource jm_dispose_0))))))))
 (define (DisposalUtil.jclassValue) DisposalUtil%)
+(JR.registerType "DisposalUtil" DisposalUtil%)
 
 (define DisposalUtil.jcell_instance 'jnone)
 (define (DisposalUtil.jstatic_instance)
@@ -52,7 +54,7 @@
 (define (DisposalUtil.jsetstatic_instance value) (set! DisposalUtil.jcell_instance value))
 
 (define (DisposalUtil.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (DisposalUtil.jnew_0)
   (define this (new DisposalUtil% [jclass "DisposalUtil"]))

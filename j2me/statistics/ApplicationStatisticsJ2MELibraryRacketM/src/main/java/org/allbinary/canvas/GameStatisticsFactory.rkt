@@ -25,13 +25,14 @@
 (define GameStatisticsFactory%
   (class BaseGameStatistics%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.GameStatisticsFactory")
     (field [f_stringBuffer JR.null])
     (define/override (jm_add_1 _string)
     (let ()
       (let/ec jreturn
-        (when (> (JR.send (JR.get-field f_stringBuffer this) jm_length_0) 12000)
+        (when (> (JR.valueCall (JR.get-field f_stringBuffer this) 'jm_length_0) 12000)
             (begin
-            (JR.send (JR.get-field f_stringBuffer this) jm_delete_2 0 (JR.send (JR.get-field f_stringBuffer this) jm_length_0))
+            (JR.send (JR.get-field f_stringBuffer this) jm_delete_2 0 (JR.valueCall (JR.get-field f_stringBuffer this) 'jm_length_0))
             (JR.send (JR.get-field f_stringBuffer this) jm_append_1 "Old Stats Cleared")))
         (JR.send (JR.get-field f_stringBuffer this) jm_append_1 _string))))
     (define/override (jm_toString_0)
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (JR.send (JR.get-field f_stringBuffer this) jm_toString_0)) jm_toString_0)))))))
 (define (GameStatisticsFactory.jclassValue) GameStatisticsFactory%)
+(JR.registerType "GameStatisticsFactory" GameStatisticsFactory%)
 
 (JR.registerClass! GameStatisticsFactory% BaseGameStatistics% #f)
 
@@ -52,7 +54,7 @@
 
 (define (GameStatisticsFactory.jinit_0 this)
   (BaseGameStatistics.jinit_0 this)
-    (JR.set-field! f_stringBuffer this (StringMaker.jnew_0))
+    (set-field! f_stringBuffer this (StringMaker.jnew_0))
   (void))
 (define (GameStatisticsFactory.jnew_0)
   (JR.clinitChain BaseGameStatistics%)

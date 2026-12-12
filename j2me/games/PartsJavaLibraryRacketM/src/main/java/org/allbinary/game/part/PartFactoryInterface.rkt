@@ -21,9 +21,11 @@
 (define PartFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.PartFactoryInterface")
     (define/public (jm_getInstance_2 _sourceLayerInterface _relativeRelationship)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (PartFactoryInterface.jclassValue) PartFactoryInterface%)
+(JR.registerType "PartFactoryInterface" PartFactoryInterface%)
 
 (define (PartFactoryInterface.jinit_0 this)
   (void))

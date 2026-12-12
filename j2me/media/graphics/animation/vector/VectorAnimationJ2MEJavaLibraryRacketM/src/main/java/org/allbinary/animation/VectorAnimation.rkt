@@ -152,8 +152,8 @@
 
 (define (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
-    (JR.set-field! f_currentPoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 0))
+    (set-field! f_currentPoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 0))
     (let ()
       (let/ec jreturn
         (void)

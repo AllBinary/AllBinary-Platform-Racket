@@ -23,6 +23,7 @@
 (define IndexedAnimationBehavior%
   (class AnimationBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndexedAnimationBehavior")
     (field [f_frameDelayTime 0])
     (field [f_loopTotal 0])
     (field [f_elapsedTime 0])
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (JR.set-field! f_loopIndex this 0))))))
 (define (IndexedAnimationBehavior.jclassValue) IndexedAnimationBehavior%)
+(JR.registerType "IndexedAnimationBehavior" IndexedAnimationBehavior%)
 
 (JR.registerClass! IndexedAnimationBehavior% AnimationBehavior% #f)
 

@@ -22,8 +22,10 @@
 
 (define ColorChangeListener%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorChangeListener")))
 (define (ColorChangeListener.jclassValue) ColorChangeListener%)
+(JR.registerType "ColorChangeListener" ColorChangeListener%)
 
 (define (ColorChangeListener.jinit_0 this)
   (void))

@@ -23,11 +23,13 @@
 (define PickedUpLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickedUpLayerInterface")
     (define/public (jm_getPickedUpLayerInterfaceFactoryInterface_0)
       (raise (JR.newException "AbstractMethodError" "getPickedUpLayerInterfaceFactoryInterface")))
     (define/public (jm_setPickedUp_0)
       (raise (JR.newException "AbstractMethodError" "setPickedUp")))))
 (define (PickedUpLayerInterface.jclassValue) PickedUpLayerInterface%)
+(JR.registerType "PickedUpLayerInterface" PickedUpLayerInterface%)
 
 (define (PickedUpLayerInterface.jinit_0 this)
   (void))

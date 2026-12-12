@@ -21,6 +21,7 @@
 (define ImageScaleUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageScaleUtil")
     (define/public (jm_createImage2_7 _imageCache _originalImage _scaleNominatorX _scaleDenominatorX _scaleNominatorY _scaleDenominatorY _cached)
     (let ()
       (let/ec jreturn
@@ -30,6 +31,7 @@
       (let/ec jreturn
         (jreturn _originalImage))))))
 (define (ImageScaleUtil.jclassValue) ImageScaleUtil%)
+(JR.registerType "ImageScaleUtil" ImageScaleUtil%)
 
 (define ImageScaleUtil.jcell_instance 'jnone)
 (define (ImageScaleUtil.jstatic_instance)

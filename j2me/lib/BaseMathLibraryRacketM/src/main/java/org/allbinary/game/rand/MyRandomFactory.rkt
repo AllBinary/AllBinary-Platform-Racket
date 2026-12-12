@@ -28,6 +28,7 @@
 (define MyRandomFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.rand.MyRandomFactory")
     (field [f_mathUtil JR.null])
     (field [f_rand JR.null])
     (define/public (jm_setSeed_1 _seed)
@@ -38,7 +39,7 @@
     (let ([_div JR.null])
       (let/ec jreturn
         (set! _div (JR.i32 (+ (JR.idiv (Integer.jstatic_MAX_VALUE) _range) 1)))
-        (jreturn (JR.idiv (JR.send (JR.get-field f_rand this) jm_nextInt_0) _div)))))
+        (jreturn (JR.castIntegral 'INT (JR.idiv (JR.send (JR.get-field f_rand this) jm_nextInt_0) _div))))))
     (define/public (jm_getAbsoluteNextInt_1 _range)
     (let ()
       (let/ec jreturn
@@ -98,6 +99,7 @@
             (vector-set! _intArray2 _randomIndex2 _value2))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (MyRandomFactory.jclassValue) MyRandomFactory%)
+(JR.registerType "MyRandomFactory" MyRandomFactory%)
 
 (define MyRandomFactory.jcell_instance 'jnone)
 (define (MyRandomFactory.jstatic_instance)
@@ -106,7 +108,7 @@
 (define (MyRandomFactory.jsetstatic_instance value) (set! MyRandomFactory.jcell_instance value))
 
 (define (MyRandomFactory.jinit_0 this)
-    (JR.set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
@@ -135,7 +137,7 @@
             (JR.send (JR.send _stringBuilder jm_appendint_1 (JR.send _randomFactory jm_getAbsoluteNextInt_1 3)) jm_append_1 (JR.get-field f_COMMA _commonSeps)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (JR.println (JR.send _stringBuilder jm_toString_0))
-        (JR.send _stringBuilder jm_delete_2 0 (JR.send _stringBuilder jm_length_0))
+        (JR.send _stringBuilder jm_delete_2 0 (JR.valueCall _stringBuilder 'jm_length_0))
         (set! _intArray (JR.newTypedArray #\I 0 52))
         (set! _intArray2 (JR.newTypedArray #\I 0 52))
         (set! _size (JR.length _intArray))
@@ -154,7 +156,7 @@
             (JR.send (JR.send _stringBuilder jm_appendint_1 (vector-ref _intArray _index)) jm_append_1 (JR.get-field f_COMMA _commonSeps)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (JR.println (JR.send _stringBuilder jm_toString_0))
-        (JR.send _stringBuilder jm_delete_2 0 (JR.send _stringBuilder jm_length_0))
+        (JR.send _stringBuilder jm_delete_2 0 (JR.valueCall _stringBuilder 'jm_length_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)

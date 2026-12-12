@@ -21,6 +21,7 @@
 (define PreResourceImageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.PreResourceImageUtil")
     (define/public (jm_encapsulate_1 _image)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (PreResourceImageUtil.jclassValue) PreResourceImageUtil%)
+(JR.registerType "PreResourceImageUtil" PreResourceImageUtil%)
 
 (define PreResourceImageUtil.jcell_instance 'jnone)
 (define (PreResourceImageUtil.jstatic_instance)

@@ -24,11 +24,13 @@
 (define MotionLaptopGameInputMapping%
   (class PCGameInputMapping%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.MotionLaptopGameInputMapping")
     (define/override (jm_getDefault_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (MotionLaptopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (MotionLaptopGameInputMapping.jclassValue) MotionLaptopGameInputMapping%)
+(JR.registerType "MotionLaptopGameInputMapping" MotionLaptopGameInputMapping%)
 
 (JR.registerClass! MotionLaptopGameInputMapping% PCGameInputMapping% #f)
 

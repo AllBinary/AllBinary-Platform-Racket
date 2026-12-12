@@ -76,10 +76,10 @@
 (JR.registerType "CollidableBaseBehavior" CollidableBaseBehavior%)
 
 (define (CollidableBaseBehavior.jinit_1 this _collidable)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_layerCollisionUtil this (LayerCollisionUtil.jm_getInstance_0))
-    (JR.set-field! f_collidable this #t)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_layerCollisionUtil this (LayerCollisionUtil.jm_getInstance_0))
+    (set-field! f_collidable this #t)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_collidable this _collidable))))

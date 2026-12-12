@@ -21,11 +21,13 @@
 (define SequenceInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.SequenceInterface")
     (define/public (jm_setSequence_1 _sequence)
       (raise (JR.newException "AbstractMethodError" "setSequence")))
     (define/public (jm_getSequence_0)
       (raise (JR.newException "AbstractMethodError" "getSequence")))))
 (define (SequenceInterface.jclassValue) SequenceInterface%)
+(JR.registerType "SequenceInterface" SequenceInterface%)
 
 (define (SequenceInterface.jinit_0 this)
   (void))

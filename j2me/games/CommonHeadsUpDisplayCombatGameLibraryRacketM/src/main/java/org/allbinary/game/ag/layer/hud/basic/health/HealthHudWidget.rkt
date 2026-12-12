@@ -101,11 +101,11 @@
     
     
     
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
-    (JR.set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
-    (JR.set-field! f_slowBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 1280))
-    (JR.set-field! f_mediumBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 640))
-    (JR.set-field! f_fastBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 320))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
+    (set-field! f_slowBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 1280))
+    (set-field! f_mediumBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 640))
+    (set-field! f_fastBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 320))
     (let ()
       (let/ec jreturn
         (void)

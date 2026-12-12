@@ -21,6 +21,7 @@
 (define FullScreenInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.FullScreenInterface")
     (define/public (jm_isFullScreenMode_0)
       (raise (JR.newException "AbstractMethodError" "isFullScreenMode")))
     (define/public (jm_setFullScreenMode_1 _mode)
@@ -30,6 +31,7 @@
     (define/public (jm_waitOnNotify_1 _wait)
       (raise (JR.newException "AbstractMethodError" "waitOnNotify")))))
 (define (FullScreenInterface.jclassValue) FullScreenInterface%)
+(JR.registerType "FullScreenInterface" FullScreenInterface%)
 
 (define (FullScreenInterface.jinit_0 this)
   (void))

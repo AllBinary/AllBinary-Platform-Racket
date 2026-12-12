@@ -21,9 +21,11 @@
 (define InitInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.InitInterface")
     (define/public (jm_init_0)
       (raise (JR.newException "AbstractMethodError" "init")))))
 (define (InitInterface.jclassValue) InitInterface%)
+(JR.registerType "InitInterface" InitInterface%)
 
 (define (InitInterface.jinit_0 this)
   (void))

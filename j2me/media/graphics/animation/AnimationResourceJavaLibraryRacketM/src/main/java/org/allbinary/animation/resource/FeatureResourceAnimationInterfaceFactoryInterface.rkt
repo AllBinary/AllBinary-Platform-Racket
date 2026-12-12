@@ -27,9 +27,11 @@
 (define FeatureResourceAnimationInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.resource.FeatureResourceAnimationInterfaceFactoryInterface")
     (define/public (jm_getHashtable_0)
       (raise (JR.newException "AbstractMethodError" "getHashtable")))))
 (define (FeatureResourceAnimationInterfaceFactoryInterface.jclassValue) FeatureResourceAnimationInterfaceFactoryInterface%)
+(JR.registerType "FeatureResourceAnimationInterfaceFactoryInterface" FeatureResourceAnimationInterfaceFactoryInterface%)
 
 (define (FeatureResourceAnimationInterfaceFactoryInterface.jinit_0 this)
   (void))

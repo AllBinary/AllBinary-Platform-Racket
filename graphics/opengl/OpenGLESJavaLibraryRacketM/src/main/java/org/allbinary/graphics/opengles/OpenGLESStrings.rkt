@@ -21,6 +21,7 @@
 (define OpenGLESStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLESStrings")
     (define/public (jm_set_1 _gl)
     (let ()
       (let/ec jreturn
@@ -66,6 +67,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLESStrings.jclassValue) OpenGLESStrings%)
+(JR.registerType "OpenGLESStrings" OpenGLESStrings%)
 
 (define (OpenGLESStrings.jinit_0 this)
   (void))

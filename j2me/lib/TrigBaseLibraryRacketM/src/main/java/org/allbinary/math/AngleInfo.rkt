@@ -26,6 +26,7 @@
 (define AngleInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.AngleInfo")
     (field [f_angleIncrementInfo JR.null])
     (field [f_angle 0])
     (field [f_frameUtil JR.null])
@@ -33,7 +34,7 @@
     (let ([_newAngle JR.null])
       (let/ec jreturn
         (set! _newAngle (JR.i32 (- (JR.i32 (* (JR.send (JR.get-field f_angleIncrementInfo this) jm_getAngleIncrement_0) _frame)) 90)))
-        (JR.send this jm_setAngle_1 (JR.i16 (JR.send (JR.get-field f_frameUtil this) jm_adjustAngleToFrameAngle_1 _newAngle))))))
+        (JR.send this jm_setAngle_1 (JR.castIntegral 'SHORT (JR.send (JR.get-field f_frameUtil this) jm_adjustAngleToFrameAngle_1 _newAngle))))))
     (define/public (jm_getAngle_0)
     (let ()
       (let/ec jreturn
@@ -56,6 +57,7 @@
         (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send this jm_getAngleIncrementInfo_0)))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (AngleInfo.jclassValue) AngleInfo%)
+(JR.registerType "AngleInfo" AngleInfo%)
 
 (define AngleInfo.jcell_ANGLE 'jnone)
 (define (AngleInfo.jstatic_ANGLE)
@@ -65,8 +67,8 @@
 
 (define (AngleInfo.jinit_1 this _angleIncrementInfo)
     
-    (JR.set-field! f_angle this 0)
-    (JR.set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
+    (set-field! f_angle this 0)
+    (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_angleIncrementInfo this _angleIncrementInfo))))

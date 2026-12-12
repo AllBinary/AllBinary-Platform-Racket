@@ -26,6 +26,7 @@
 (define NoGameNotificationHudSingleton%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.notification.NoGameNotificationHudSingleton")
     (field [f_logUtil JR.null])
     (field [f_gameNotificationHud JR.null])
     (define/public (jm_getGameNotificationHud_0)
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_gameNotificationHud this)))))))
 (define (NoGameNotificationHudSingleton.jclassValue) NoGameNotificationHudSingleton%)
+(JR.registerType "NoGameNotificationHudSingleton" NoGameNotificationHudSingleton%)
 
 (define NoGameNotificationHudSingleton.jcell_instance 'jnone)
 (define (NoGameNotificationHudSingleton.jstatic_instance)
@@ -41,13 +43,13 @@
 (define (NoGameNotificationHudSingleton.jsetstatic_instance value) (set! NoGameNotificationHudSingleton.jcell_instance value))
 
 (define (NoGameNotificationHudSingleton.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_gameNotificationHud this (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_gameNotificationHud this (GameNotificationHud.jstatic_NULL_GAME_NOTIFICATION))
     (let ([_basicHudFactory JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (set! _basicHudFactory (BasicHudFactory.jm_getInstance_0))
             (JR.set-field! f_gameNotificationHud this (NoGameGameNotificationHud.jnew_0))))))
 (define (NoGameNotificationHudSingleton.jnew_0)

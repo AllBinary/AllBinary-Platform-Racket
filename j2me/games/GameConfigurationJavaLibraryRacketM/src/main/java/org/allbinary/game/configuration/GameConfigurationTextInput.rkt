@@ -64,8 +64,8 @@
 (define (GameConfigurationTextInput.jsetstatic_SIMULATOR_PORT value) (set! GameConfigurationTextInput.jcell_SIMULATOR_PORT value))
 
 (define (GameConfigurationTextInput.jinit_2 this _label _text)
-    (JR.set-field! f_label this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_text this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_label this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_text this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setText_1 _text)

@@ -34,6 +34,7 @@
 (define CollidableCompositeLayer%
   (class AllBinaryGameLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.CollidableCompositeLayer")
     (field [f_collidableInferface JR.null])
     (define/public (jm_getArtificialIntelligenceInterface_0)
     (let ()
@@ -66,6 +67,7 @@
         (JR.send this jm_toStringAppend_1 _stringBuffer)
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (CollidableCompositeLayer.jclassValue) CollidableCompositeLayer%)
+(JR.registerType "CollidableCompositeLayer" CollidableCompositeLayer%)
 
 (JR.registerClass! CollidableCompositeLayer% AllBinaryGameLayer% #f)
 
@@ -79,7 +81,7 @@
 
 (define (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
-    (JR.set-field! f_collidableInferface this (JR.send (CollidableNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
+    (set-field! f_collidableInferface this (JR.send (CollidableNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
     (let ()
       (let/ec jreturn
         (void)

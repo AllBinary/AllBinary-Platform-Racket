@@ -23,12 +23,14 @@
 (define SetAndRemoveProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.SetAndRemoveProcessor")
     (field [f_updateMeasurementProcessor JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_updateMeasurementProcessor this) jm_setAndRemoveProcess_0))))))
 (define (SetAndRemoveProcessor.jclassValue) SetAndRemoveProcessor%)
+(JR.registerType "SetAndRemoveProcessor" SetAndRemoveProcessor%)
 
 (JR.registerClass! SetAndRemoveProcessor% Processor% #f)
 

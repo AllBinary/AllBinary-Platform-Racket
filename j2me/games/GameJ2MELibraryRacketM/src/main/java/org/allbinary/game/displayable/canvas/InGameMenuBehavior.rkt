@@ -24,6 +24,7 @@
 (define InGameMenuBehavior%
   (class BaseMenuBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.InGameMenuBehavior")
     (define/override (jm_onDisplayChangeEvent_2 _allBinaryGameCanvas _displayChangeEvent)
     (let ()
       (let/ec jreturn
@@ -49,6 +50,7 @@
       (let/ec jreturn
         (JR.send _allBinaryGameCanvas jm_closeMenu2_0))))))
 (define (InGameMenuBehavior.jclassValue) InGameMenuBehavior%)
+(JR.registerType "InGameMenuBehavior" InGameMenuBehavior%)
 
 (JR.registerClass! InGameMenuBehavior% BaseMenuBehavior% #f)
 

@@ -48,7 +48,7 @@
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
         (when (JR.send _stringValidationUtil jm_isEmpty_1 _pathString)
             (begin
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 "No Path Provided. Using Process Path: ")
             (JR.send _stringBuffer jm_append_1 _pathString)
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
@@ -56,7 +56,7 @@
             (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
             (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_INIT _commonStrings))))
-        (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+        (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
         (JR.send _stringBuffer jm_append_1 "Webapp Path Set To: ")
         (JR.send _stringBuffer jm_append_1 (URLGLOBALS.jm_getWebappPath_0))
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_INIT _commonStrings)))))))
@@ -70,7 +70,7 @@
 (define (Globals.jsetstatic_instance value) (set! Globals.jcell_instance value))
 
 (define (Globals.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (Globals.jnew_0)

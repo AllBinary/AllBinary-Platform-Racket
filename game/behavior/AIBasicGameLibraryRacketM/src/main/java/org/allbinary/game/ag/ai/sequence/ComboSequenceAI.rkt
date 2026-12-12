@@ -23,6 +23,7 @@
 (define ComboSequenceAI%
   (class SequenceAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.sequence.ComboSequenceAI")
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_artificialIntelligenceInterfaceArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
@@ -36,6 +37,7 @@
             (super jm_processAI_1 _allBinaryLayerManager))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ComboSequenceAI.jclassValue) ComboSequenceAI%)
+(JR.registerType "ComboSequenceAI" ComboSequenceAI%)
 
 (JR.registerClass! ComboSequenceAI% SequenceAI% #f)
 

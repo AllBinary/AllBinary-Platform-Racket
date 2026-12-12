@@ -23,6 +23,7 @@
 (define NumberLayersSequenceAI%
   (class SequenceAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.sequence.NumberLayersSequenceAI")
     (field [f_numberOfLayersLeft 0])
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
@@ -34,6 +35,7 @@
                 (JR.send this jm_setIndex_1 1)))))
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberLayersSequenceAI.jclassValue) NumberLayersSequenceAI%)
+(JR.registerType "NumberLayersSequenceAI" NumberLayersSequenceAI%)
 
 (JR.registerClass! NumberLayersSequenceAI% SequenceAI% #f)
 

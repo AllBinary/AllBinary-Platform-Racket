@@ -21,11 +21,13 @@
 (define OpenGLFeatureUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLFeatureUtil")
     (define/public (jm_isAnyThreed_0)
     (let ()
       (let/ec jreturn
         (jreturn #f))))))
 (define (OpenGLFeatureUtil.jclassValue) OpenGLFeatureUtil%)
+(JR.registerType "OpenGLFeatureUtil" OpenGLFeatureUtil%)
 
 (define OpenGLFeatureUtil.jcell_instance 'jnone)
 (define (OpenGLFeatureUtil.jstatic_instance)

@@ -42,6 +42,7 @@
 (define CurrentDisplayableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.CurrentDisplayableFactory")
     (field [f_commonStrings JR.null])
     (field [f_canvasStrings JR.null])
     (field [f_stringUtil JR.null])
@@ -98,7 +99,7 @@
     (define/public (jm_update_0)
     (let ([_commonSeps JR.null][_features JR.null][_stringMaker JR.null])
       (let/ec jreturn
-        (begin
+        (JR.synchronized this (lambda () (void)
             (set! _commonSeps (CommonSeps.jm_getInstance_0))
             (set! _features (Features.jm_getInstance_0))
             (set! _stringMaker (StringMaker.jnew_0))
@@ -117,7 +118,7 @@
                 (JR.send this jm_setUsedRunnable_1 (JR.get-field f_runnable this)))
                 (begin
                 (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 (JR.get-field f_RUNNABLE this)) jm_append_1 (JR.send (JR.get-field f_stringUtil this) jm_toString_1 (NullRunnable.jm_getInstance_0))) jm_toString_0) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)))
-                (JR.send this jm_setUsedRunnable_1 (NullWaitGameRunnable.jm_getInstance_0))))))))))
+                (JR.send this jm_setUsedRunnable_1 (NullWaitGameRunnable.jm_getInstance_0)))))))))))
     (define/public (jm_getDisplayable_0)
     (let ()
       (let/ec jreturn
@@ -132,6 +133,7 @@
         (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_RUNNABLE this)) jm_append_1 (JR.send (JR.get-field f_stringUtil this) jm_toString_1 (JR.get-field f_runnable this))) jm_append_1 (JR.get-field f_COLON_SEP (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.send (JR.get-field f_stringUtil this) jm_toString_1 _usedRunnable)) jm_toString_0) this (JR.get-field f_SET_USED_RUNNABLE this))
         (JR.set-field! f_usedRunnable this _usedRunnable))))))
 (define (CurrentDisplayableFactory.jclassValue) CurrentDisplayableFactory%)
+(JR.registerType "CurrentDisplayableFactory" CurrentDisplayableFactory%)
 
 (define CurrentDisplayableFactory.jcell_instance 'jnone)
 (define (CurrentDisplayableFactory.jstatic_instance)
@@ -140,20 +142,20 @@
 (define (CurrentDisplayableFactory.jsetstatic_instance value) (set! CurrentDisplayableFactory.jcell_instance value))
 
 (define (CurrentDisplayableFactory.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
-    (JR.set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
-    (JR.set-field! f_SET_DISPLAYABLE this "setDisplayable")
-    (JR.set-field! f_SET_RUNNABLE this "setRunnable")
-    (JR.set-field! f_CLEAR_RUNNABLE this "clearRunnable")
-    (JR.set-field! f_SET_USED_RUNNABLE this "setUsedRunnable")
-    (JR.set-field! f_RUNNABLE this "Runnable: ")
-    (JR.set-field! f_RUNNABLE_WAS_ALREADY_IN_USE this "Runnable was already in use: ")
-    (JR.set-field! f_DEFAULT_CHILD_NAME_LIST this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_displayable this (NullDisplayable.jm_getInstance_0))
-    (JR.set-field! f_openGlReadydisplayable this (NullDisplayable.jm_getInstance_0))
-    (JR.set-field! f_runnable this (NullWaitGameRunnable.jm_getInstance_0))
-    (JR.set-field! f_usedRunnable this (NullWaitGameRunnable.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_canvasStrings this (CanvasStrings.jm_getInstance_0))
+    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (set-field! f_SET_DISPLAYABLE this "setDisplayable")
+    (set-field! f_SET_RUNNABLE this "setRunnable")
+    (set-field! f_CLEAR_RUNNABLE this "clearRunnable")
+    (set-field! f_SET_USED_RUNNABLE this "setUsedRunnable")
+    (set-field! f_RUNNABLE this "Runnable: ")
+    (set-field! f_RUNNABLE_WAS_ALREADY_IN_USE this "Runnable was already in use: ")
+    (set-field! f_DEFAULT_CHILD_NAME_LIST this (BasicArrayListD.jnew_0))
+    (set-field! f_displayable this (NullDisplayable.jm_getInstance_0))
+    (set-field! f_openGlReadydisplayable this (NullDisplayable.jm_getInstance_0))
+    (set-field! f_runnable this (NullWaitGameRunnable.jm_getInstance_0))
+    (set-field! f_usedRunnable this (NullWaitGameRunnable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_DEFAULT_CHILD_NAME_LIST this) jm_add_1 (JR.get-field f_ABOUT (JR.get-field f_canvasStrings this)))

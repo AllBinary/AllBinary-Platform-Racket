@@ -30,6 +30,7 @@
 (define TouchButtonInput%
   (class Input%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonInput")
     (field [f_logUtil JR.null])
     (field [f_gameKeyEventFactory JR.null])
     (field [f_TOUCH_BUTTON_SOURCE_ID 0])
@@ -37,9 +38,9 @@
     (define/public (jm_update_1 _inputToGameKeyMapping)
     (let ([_gameKey JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_UPDATE _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_UPDATE _commonStrings) _e)))])
             (set! _gameKey (JR.send _inputToGameKeyMapping jm_getInstance_1 (JR.send this jm_getId_0)))
             (JR.set-field! f_gameKeyEvent this (JR.send (JR.get-field f_gameKeyEventFactory this) jm_getInstanceForInput_2 this _gameKey))))))
     (define/public (jm_getSourceId_0)
@@ -51,15 +52,16 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_gameKeyEvent this)))))))
 (define (TouchButtonInput.jclassValue) TouchButtonInput%)
+(JR.registerType "TouchButtonInput" TouchButtonInput%)
 
 (JR.registerClass! TouchButtonInput% Input% #f)
 
 (define (TouchButtonInput.jinit_2 this _id _name)
   (Input.jinit_2 this _id _name)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
-    (JR.set-field! f_TOUCH_BUTTON_SOURCE_ID this (JR.get-field f_TOUCH_BUTTON_SOURCE_ID (JR.get-field f_gameKeyEventFactory this)))
-    (JR.set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (set-field! f_TOUCH_BUTTON_SOURCE_ID this (JR.get-field f_TOUCH_BUTTON_SOURCE_ID (JR.get-field f_gameKeyEventFactory this)))
+    (set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
     (let ([_inputFactory JR.null])
       (let/ec jreturn
         (void)

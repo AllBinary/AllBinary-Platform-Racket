@@ -22,11 +22,13 @@
 (define NullRecordComparator%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.persistance.NullRecordComparator")
     (define/public (jm_compare_2 _rec1 _rec2)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (NullRecordComparator.jclassValue) NullRecordComparator%)
+(JR.registerType "NullRecordComparator" NullRecordComparator%)
 
 (define NullRecordComparator.jcell_NULL_RECORD_COMPARATOR 'jnone)
 (define (NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR)

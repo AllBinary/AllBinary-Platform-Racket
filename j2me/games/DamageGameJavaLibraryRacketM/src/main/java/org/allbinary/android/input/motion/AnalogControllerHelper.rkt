@@ -23,6 +23,7 @@
 (define AnalogControllerHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.AnalogControllerHelper")
     (field [f_reduceTimeFactor 0])
     (field [f_SCALE_VALUE 0])
     (field [f_rightTimeElapsedHelper JR.null])
@@ -58,14 +59,15 @@
             (begin
             (JR.send _collidableDestroyableDamageableLayer jm_down_0))))))))
 (define (AnalogControllerHelper.jclassValue) AnalogControllerHelper%)
+(JR.registerType "AnalogControllerHelper" AnalogControllerHelper%)
 
 (define (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)
     
-    (JR.set-field! f_SCALE_VALUE this (JR.get-field f_SCALE_VALUE (AnalogControllerConfigurationFactory.jm_getInstance_0)))
-    (JR.set-field! f_rightTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (JR.set-field! f_leftTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (JR.set-field! f_downTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (JR.set-field! f_upTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_SCALE_VALUE this (JR.get-field f_SCALE_VALUE (AnalogControllerConfigurationFactory.jm_getInstance_0)))
+    (set-field! f_rightTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_leftTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_downTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_upTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_reduceTimeFactor this _reduceTimeFactor))))

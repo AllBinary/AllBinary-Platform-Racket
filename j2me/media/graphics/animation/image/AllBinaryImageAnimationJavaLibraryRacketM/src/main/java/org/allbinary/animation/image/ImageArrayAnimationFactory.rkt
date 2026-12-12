@@ -26,6 +26,7 @@
 (define ImageArrayAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayAnimationFactory")
     (field [f_dx 0])
     (field [f_dy 0])
     (field [f_imageArray JR.null])
@@ -42,10 +43,11 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ImageArrayAnimationFactory.jclassValue) ImageArrayAnimationFactory%)
+(JR.registerType "ImageArrayAnimationFactory" ImageArrayAnimationFactory%)
 
 (define (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)
-    (JR.set-field! f_dx this 0)
-    (JR.set-field! f_dy this 0)
+    (set-field! f_dx this 0)
+    (set-field! f_dy this 0)
     
     
     (let ()

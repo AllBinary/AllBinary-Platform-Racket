@@ -21,9 +21,11 @@
 (define CacheableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.CacheableInterface")
     (define/public (jm_getKey_0)
       (raise (JR.newException "AbstractMethodError" "getKey")))))
 (define (CacheableInterface.jclassValue) CacheableInterface%)
+(JR.registerType "CacheableInterface" CacheableInterface%)
 
 (define (CacheableInterface.jinit_0 this)
   (void))

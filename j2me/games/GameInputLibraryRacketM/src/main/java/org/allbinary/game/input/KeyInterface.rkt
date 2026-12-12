@@ -21,6 +21,7 @@
 (define KeyInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.KeyInterface")
     (define/public (jm_keyPressed_1 _keyCode)
       (raise (JR.newException "AbstractMethodError" "keyPressed")))
     (define/public (jm_keyReleased_1 _keyCode)
@@ -30,6 +31,7 @@
     (define/public (jm_keyReleasedByDevice_2 _keyCode _deviceId)
       (raise (JR.newException "AbstractMethodError" "keyReleasedByDevice")))))
 (define (KeyInterface.jclassValue) KeyInterface%)
+(JR.registerType "KeyInterface" KeyInterface%)
 
 (define (KeyInterface.jinit_0 this)
   (void))

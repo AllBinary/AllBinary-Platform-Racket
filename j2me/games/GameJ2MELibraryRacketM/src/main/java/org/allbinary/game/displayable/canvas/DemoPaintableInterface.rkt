@@ -21,9 +21,11 @@
 (define DemoPaintableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.DemoPaintableInterface")
     (define/public (jm_showGamePaintable_0)
       (raise (JR.newException "AbstractMethodError" "showGamePaintable")))))
 (define (DemoPaintableInterface.jclassValue) DemoPaintableInterface%)
+(JR.registerType "DemoPaintableInterface" DemoPaintableInterface%)
 
 (define (DemoPaintableInterface.jinit_0 this)
   (void))

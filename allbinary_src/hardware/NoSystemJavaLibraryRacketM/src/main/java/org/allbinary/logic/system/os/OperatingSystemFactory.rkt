@@ -26,19 +26,21 @@
 (define OperatingSystemFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.OperatingSystemFactory")
     (field [f_logUtil JR.null])
     (field [f_genericOperatingSystem JR.null])
     (define/public (jm_getOperatingSystemInstance_0)
     (let ([_commonStrings JR.null][_osString JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (set! _osString (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "OperatingSystem Info: ") jm_append_1 (JR.send (JR.get-field f_genericOperatingSystem this) jm_toString_0)) jm_toString_0))
             (JR.println _osString)
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 _osString this (JR.get-field f_GET_INSTANCE _commonStrings)))
         (jreturn (JR.get-field f_genericOperatingSystem this)))))))
 (define (OperatingSystemFactory.jclassValue) OperatingSystemFactory%)
+(JR.registerType "OperatingSystemFactory" OperatingSystemFactory%)
 
 (define OperatingSystemFactory.jcell_instance 'jnone)
 (define (OperatingSystemFactory.jstatic_instance)
@@ -47,8 +49,8 @@
 (define (OperatingSystemFactory.jsetstatic_instance value) (set! OperatingSystemFactory.jcell_instance value))
 
 (define (OperatingSystemFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_genericOperatingSystem this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_genericOperatingSystem this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (let ()
       (let/ec jreturn (void))))
 (define (OperatingSystemFactory.jnew_0)

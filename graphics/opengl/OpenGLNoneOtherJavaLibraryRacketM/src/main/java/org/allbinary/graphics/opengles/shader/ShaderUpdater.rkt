@@ -23,12 +23,14 @@
 (define ShaderUpdater%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderUpdater")
     (field [f_commonStrings JR.null])
     (field [f_rendererStrings JR.null])
     (define/public (jm_onSurfaceCreated_2 _gl _eglConfig)
     (let ()
       (let/ec jreturn (void))))))
 (define (ShaderUpdater.jclassValue) ShaderUpdater%)
+(JR.registerType "ShaderUpdater" ShaderUpdater%)
 
 (define ShaderUpdater.jcell_instance 'jnone)
 (define (ShaderUpdater.jstatic_instance)
@@ -37,8 +39,8 @@
 (define (ShaderUpdater.jsetstatic_instance value) (set! ShaderUpdater.jcell_instance value))
 
 (define (ShaderUpdater.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_rendererStrings this (RendererStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_rendererStrings this (RendererStrings.jm_getInstance_0))
   (void))
 (define (ShaderUpdater.jnew_0)
   (define this (new ShaderUpdater% [jclass "ShaderUpdater"]))

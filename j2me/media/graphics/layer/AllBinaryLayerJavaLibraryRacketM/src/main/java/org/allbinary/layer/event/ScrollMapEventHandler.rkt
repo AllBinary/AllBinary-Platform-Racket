@@ -23,12 +23,14 @@
 (define ScrollMapEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.ScrollMapEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_scrollMapEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _scrollMapEventListenerInterface _eventListenerInterface)
         (JR.send _scrollMapEventListenerInterface jm_onMoveEvent_1 _eventObject))))))
 (define (ScrollMapEventHandler.jclassValue) ScrollMapEventHandler%)
+(JR.registerType "ScrollMapEventHandler" ScrollMapEventHandler%)
 
 (JR.registerClass! ScrollMapEventHandler% BasicEventHandler% #f)
 

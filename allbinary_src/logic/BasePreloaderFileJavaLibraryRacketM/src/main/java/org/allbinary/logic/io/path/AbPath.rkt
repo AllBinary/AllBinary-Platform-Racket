@@ -29,6 +29,7 @@
 (define AbPath%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.path.AbPath")
     (field [f_commonSeps JR.null])
     (field [f_abPathData JR.null])
     (field [f_abPathUtil JR.null])
@@ -123,6 +124,7 @@
       (let/ec jreturn
         (JR.set-field! f_path this _path))))))
 (define (AbPath.jclassValue) AbPath%)
+(JR.registerType "AbPath" AbPath%)
 
 (define AbPath.jcell_NETWORK_SEP 'jnone)
 (define (AbPath.jstatic_NETWORK_SEP)
@@ -131,15 +133,15 @@
 (define (AbPath.jsetstatic_NETWORK_SEP value) (set! AbPath.jcell_NETWORK_SEP value))
 
 (define (AbPath.jinit_2 this _aPath _name)
-    (JR.set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
-    (JR.set-field! f_abPathData this (AbPathData.jm_getInstance_0))
-    (JR.set-field! f_abPathUtil this (PathUtil.jm_getInstance_0))
-    (JR.set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_schema this (JR.get-field f_EMPTY_STRING this))
-    (JR.set-field! f_path this (JR.get-field f_EMPTY_STRING this))
-    (JR.set-field! f_nameP this (JR.get-field f_EMPTY_STRING this))
-    (JR.set-field! f_hasSchemaP this #f)
-    (JR.set-field! f_numberOfSeps this 0)
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_abPathData this (AbPathData.jm_getInstance_0))
+    (set-field! f_abPathUtil this (PathUtil.jm_getInstance_0))
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_schema this (JR.get-field f_EMPTY_STRING this))
+    (set-field! f_path this (JR.get-field f_EMPTY_STRING this))
+    (set-field! f_nameP this (JR.get-field f_EMPTY_STRING this))
+    (set-field! f_hasSchemaP this #f)
+    (set-field! f_numberOfSeps this 0)
     (let ([_stringValidationUtil JR.null])
       (let/ec jreturn
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
@@ -161,8 +163,8 @@
 (define (AbPath.jm_createAbPath_0)
     (let ([_EMPTY_STRING JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_ex)
-            (raise (JR.newException "RuntimeException")))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
+            (raise (JR.newException "RuntimeException"))))])
             (set! _EMPTY_STRING (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
             (jreturn (AbPath.jnew_2 _EMPTY_STRING _EMPTY_STRING))))))
 

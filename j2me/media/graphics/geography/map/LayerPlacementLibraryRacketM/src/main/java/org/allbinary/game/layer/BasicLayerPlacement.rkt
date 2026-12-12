@@ -21,6 +21,7 @@
 (define BasicLayerPlacement%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.BasicLayerPlacement")
     (field [f_layerType JR.null])
     (field [f_width 0])
     (field [f_height 0])
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (JR.set-field! f_layerType this _layerType))))))
 (define (BasicLayerPlacement.jclassValue) BasicLayerPlacement%)
+(JR.registerType "BasicLayerPlacement" BasicLayerPlacement%)
 
 (define (BasicLayerPlacement.jinit_3 this _layerType _width _height)
     

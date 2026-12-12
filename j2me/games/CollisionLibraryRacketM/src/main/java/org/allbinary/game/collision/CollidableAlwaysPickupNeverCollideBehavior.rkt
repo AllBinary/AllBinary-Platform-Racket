@@ -24,11 +24,13 @@
 (define CollidableAlwaysPickupNeverCollideBehavior%
   (class CollidableNeverCollideBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehavior")
     (define/override (jm_getCollisionTypeWith_1 _layerInterface)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_PICKUP (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableAlwaysPickupNeverCollideBehavior.jclassValue) CollidableAlwaysPickupNeverCollideBehavior%)
+(JR.registerType "CollidableAlwaysPickupNeverCollideBehavior" CollidableAlwaysPickupNeverCollideBehavior%)
 
 (JR.registerClass! CollidableAlwaysPickupNeverCollideBehavior% CollidableNeverCollideBehavior% #f)
 

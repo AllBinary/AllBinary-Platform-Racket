@@ -25,11 +25,13 @@
 (define FallingPickupLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.FallingPickupLayerFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (FallingPickupLayer.jnew_1 (RemoteInfo.jstatic_REMOTE_INFO))))))))
 (define (FallingPickupLayerFactory.jclassValue) FallingPickupLayerFactory%)
+(JR.registerType "FallingPickupLayerFactory" FallingPickupLayerFactory%)
 
 (define (FallingPickupLayerFactory.jinit_0 this)
   (void))

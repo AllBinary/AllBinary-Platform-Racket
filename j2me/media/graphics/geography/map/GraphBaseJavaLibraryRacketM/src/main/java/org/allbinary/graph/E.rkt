@@ -9,11 +9,13 @@
 (define E%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graph.E")
     (define/public (jm_newInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (E.jstatic_e)))))))
 (define (E.jclassValue) E%)
+(JR.registerType "E" E%)
 
 (define E.jcell_e 'jnone)
 (define (E.jstatic_e)

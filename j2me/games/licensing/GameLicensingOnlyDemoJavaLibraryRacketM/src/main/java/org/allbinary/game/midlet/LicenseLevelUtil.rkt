@@ -21,11 +21,13 @@
 (define LicenseLevelUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.LicenseLevelUtil")
     (define/public (jm_getMaxLevel_2 _maxLevel _demoLevel)
     (let ()
       (let/ec jreturn
         (jreturn _demoLevel))))))
 (define (LicenseLevelUtil.jclassValue) LicenseLevelUtil%)
+(JR.registerType "LicenseLevelUtil" LicenseLevelUtil%)
 
 (define LicenseLevelUtil.jcell_instance 'jnone)
 (define (LicenseLevelUtil.jstatic_instance)

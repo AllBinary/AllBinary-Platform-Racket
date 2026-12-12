@@ -27,6 +27,7 @@
 (define AnimationFactorySpriteScaleUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.sprite.AnimationFactorySpriteScaleUtil")
     (field [f_imageCache JR.null])
     (field [f_imageScaleUtil JR.null])
     (field [f_openGLUtil JR.null])
@@ -64,12 +65,13 @@
                         (begin
                         (set! _scaleY (* _scaleY 2.35))))))
                 (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_createImage2_7 (JR.get-field f_imageCache this) _image _scaleX 1.0 _scaleY 1.0 #t))
-                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage (JR.d2i (* (JR.toDouble _width) _scaleX)) (JR.d2i (* (JR.toDouble _height) _scaleY)))))))
+                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage (JR.castIntegral 'INT (* (JR.toDouble _width) _scaleX)) (JR.castIntegral 'INT (* (JR.toDouble _height) _scaleY)))))))
             (begin
             (set! _scaledImage (JR.send (JR.get-field f_openGLUtil this) jm_addImage_1 _image))
             (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage _width _height))))
         (jreturn _sprite))))))
 (define (AnimationFactorySpriteScaleUtil.jclassValue) AnimationFactorySpriteScaleUtil%)
+(JR.registerType "AnimationFactorySpriteScaleUtil" AnimationFactorySpriteScaleUtil%)
 
 (define AnimationFactorySpriteScaleUtil.jcell_instance 'jnone)
 (define (AnimationFactorySpriteScaleUtil.jstatic_instance)
@@ -78,11 +80,11 @@
 (define (AnimationFactorySpriteScaleUtil.jsetstatic_instance value) (set! AnimationFactorySpriteScaleUtil.jcell_instance value))
 
 (define (AnimationFactorySpriteScaleUtil.jinit_0 this)
-    (JR.set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
-    (JR.set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
-    (JR.set-field! f_openGLUtil this (OpenGLUtil.jm_getInstance_0))
-    (JR.set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
-    (JR.set-field! f_openGLESImageExclusionUtil this (OpenGLESImageExclusionUtil.jm_getInstance_0))
+    (set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
+    (set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
+    (set-field! f_openGLUtil this (OpenGLUtil.jm_getInstance_0))
+    (set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
+    (set-field! f_openGLESImageExclusionUtil this (OpenGLESImageExclusionUtil.jm_getInstance_0))
   (void))
 (define (AnimationFactorySpriteScaleUtil.jnew_0)
   (define this (new AnimationFactorySpriteScaleUtil% [jclass "AnimationFactorySpriteScaleUtil"]))

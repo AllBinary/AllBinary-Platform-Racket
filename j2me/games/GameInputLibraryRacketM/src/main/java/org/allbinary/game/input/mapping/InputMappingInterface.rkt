@@ -21,9 +21,11 @@
 (define InputMappingInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.InputMappingInterface")
     (define/public (jm_processInputMapping_2 _gameKey _input)
       (raise (JR.newException "AbstractMethodError" "processInputMapping")))))
 (define (InputMappingInterface.jclassValue) InputMappingInterface%)
+(JR.registerType "InputMappingInterface" InputMappingInterface%)
 
 (define (InputMappingInterface.jinit_0 this)
   (void))

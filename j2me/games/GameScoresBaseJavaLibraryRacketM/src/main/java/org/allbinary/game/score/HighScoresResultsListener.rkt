@@ -21,9 +21,11 @@
 (define HighScoresResultsListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresResultsListener")
     (define/public (jm_setHighScoresArray_1 _highScoresArrayP)
       (raise (JR.newException "AbstractMethodError" "setHighScoresArray")))))
 (define (HighScoresResultsListener.jclassValue) HighScoresResultsListener%)
+(JR.registerType "HighScoresResultsListener" HighScoresResultsListener%)
 
 (define (HighScoresResultsListener.jinit_0 this)
   (void))

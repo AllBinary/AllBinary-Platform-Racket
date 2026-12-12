@@ -16,6 +16,7 @@
 (define OpenGLBitmapFactory%
   (class PlatformBitmapBaseFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmapFactory")
     (field [f_ARGB_8888 JR.null])
     (define/public (jm_createBitmap_3 _width _height _config)
     (let ()
@@ -30,6 +31,7 @@
       (let/ec jreturn
         (jreturn (OpenGLBitmap.jnew_1 (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))))))
 (define (OpenGLBitmapFactory.jclassValue) OpenGLBitmapFactory%)
+(JR.registerType "OpenGLBitmapFactory" OpenGLBitmapFactory%)
 
 (JR.registerClass! OpenGLBitmapFactory% PlatformBitmapBaseFactory% #f)
 
@@ -43,7 +45,7 @@
 
 (define (OpenGLBitmapFactory.jinit_0 this)
   (PlatformBitmapBaseFactory.jinit_0 this)
-    (JR.set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+    (set-field! f_ARGB_8888 this (OpenGLBitmapConfig.jnew_1 (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   (void))
 (define (OpenGLBitmapFactory.jnew_0)
   (JR.clinitChain PlatformBitmapBaseFactory%)

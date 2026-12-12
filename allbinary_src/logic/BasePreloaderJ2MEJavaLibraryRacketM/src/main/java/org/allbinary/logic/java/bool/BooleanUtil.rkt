@@ -25,6 +25,7 @@
 (define BooleanUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.bool.BooleanUtil")
     (field [f_tsUtil JR.null])
     (define/public (jm_getFromString_1 _booleanString)
     (let ([_stringValidationUtil JR.null][_booleanFactory JR.null][_booleanStringLowerCase JR.null])
@@ -65,6 +66,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (JR.send _stringMaker jm_toString_0)))))))
 (define (BooleanUtil.jclassValue) BooleanUtil%)
+(JR.registerType "BooleanUtil" BooleanUtil%)
 
 (define BooleanUtil.jcell_instance 'jnone)
 (define (BooleanUtil.jstatic_instance)
@@ -73,7 +75,7 @@
 (define (BooleanUtil.jsetstatic_instance value) (set! BooleanUtil.jcell_instance value))
 
 (define (BooleanUtil.jinit_0 this)
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BooleanUtil.jnew_0)

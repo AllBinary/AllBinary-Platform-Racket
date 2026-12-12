@@ -143,7 +143,7 @@
 
 (define (DownKeyEventHandlerBase.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (DownKeyEventHandlerBase.jnew_0)

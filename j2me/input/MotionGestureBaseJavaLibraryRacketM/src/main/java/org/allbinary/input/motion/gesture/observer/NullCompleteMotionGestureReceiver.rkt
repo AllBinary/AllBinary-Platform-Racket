@@ -25,14 +25,16 @@
 (define NullCompleteMotionGestureReceiver%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.NullCompleteMotionGestureReceiver")
     (field [f_logUtil JR.null])
     (define/public (jm_onMotionGestureCompleted_1 _list)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullCompleteMotionGestureReceiver.jclassValue) NullCompleteMotionGestureReceiver%)
+(JR.registerType "NullCompleteMotionGestureReceiver" NullCompleteMotionGestureReceiver%)
 
 (define (NullCompleteMotionGestureReceiver.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))

@@ -10,6 +10,7 @@
 (define OpenGLUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLUtil")
     (define/public (jm_addImage_1 _image)
     (let ()
       (let/ec jreturn
@@ -21,6 +22,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLUtil.jclassValue) OpenGLUtil%)
+(JR.registerType "OpenGLUtil" OpenGLUtil%)
 
 (define OpenGLUtil.jcell_instance 'jnone)
 (define (OpenGLUtil.jstatic_instance)

@@ -22,11 +22,13 @@
 (define CharacterSet%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.character.CharacterSet")
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn "Default Character Set: Empty Implementation"))))))
 (define (CharacterSet.jclassValue) CharacterSet%)
+(JR.registerType "CharacterSet" CharacterSet%)
 
 (define (CharacterSet.jinit_0 this)
     (let ()

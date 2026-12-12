@@ -12,6 +12,7 @@
 (define NullCanvas%
   (class Canvas%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.lcdui.NullCanvas")
     (define/override (jm_setFullScreenMode_1 _mode)
     (let ()
       (let/ec jreturn (void))))
@@ -78,17 +79,24 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullCanvas.jclassValue) NullCanvas%)
+(JR.registerType "NullCanvas" NullCanvas%)
+
+(JR.registerClass! NullCanvas% Canvas% #f)
 
 (define NullCanvas.jcell_NULL_CANVAS 'jnone)
 (define (NullCanvas.jstatic_NULL_CANVAS)
+  (JR.clinitChain Canvas%)
   (when (eq? NullCanvas.jcell_NULL_CANVAS 'jnone) (set! NullCanvas.jcell_NULL_CANVAS (NullCanvas.jnew_0)))
   NullCanvas.jcell_NULL_CANVAS)
-(define (NullCanvas.jsetstatic_NULL_CANVAS value) (set! NullCanvas.jcell_NULL_CANVAS value))
+(define (NullCanvas.jsetstatic_NULL_CANVAS value)
+  (JR.clinitChain Canvas%) (set! NullCanvas.jcell_NULL_CANVAS value))
 
 (define (NullCanvas.jinit_0 this)
+  (Canvas.jinit_0 this)
     (let ()
       (let/ec jreturn (void))))
 (define (NullCanvas.jnew_0)
+  (JR.clinitChain Canvas%)
   (define this (new NullCanvas% [jclass "NullCanvas"]))
   (NullCanvas.jinit_0 this)
   this)

@@ -25,6 +25,7 @@
 (define CellPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.CellPositionFactory")
     (field [f_logUtil JR.null])
     (field [f_NONE JR.null])
     (field [f_cellPositionArray JR.null])
@@ -57,10 +58,10 @@
     (define/public (jm_getInstanceColRow_2 _i_column _i_row)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "columns: ") jm_appendint_1 (JR.send this jm_getColumns_0)) jm_append_1 " rows: ") jm_appendint_1 (JR.send this jm_getRows_0)) jm_append_1 " col: ") jm_appendint_1 _i_column) jm_append_1 " row: ") jm_appendint_1 _i_row) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
-            (jreturn (JR.get-field f_NONE this)))])
+            (jreturn (JR.get-field f_NONE this))))])
             (jreturn (vector-ref (vector-ref (JR.get-field f_cellPositionArray this) _i_column) _i_row))))))
     (define/public (jm_createInstance_2 _i_column _i_row)
     (let ([_cellPositionCanBeNull JR.null])
@@ -80,6 +81,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_rows this)))))))
 (define (CellPositionFactory.jclassValue) CellPositionFactory%)
+(JR.registerType "CellPositionFactory" CellPositionFactory%)
 
 (define CellPositionFactory.jcell_SINGLETON 'jnone)
 (define (CellPositionFactory.jstatic_SINGLETON)
@@ -88,9 +90,9 @@
 (define (CellPositionFactory.jsetstatic_SINGLETON value) (set! CellPositionFactory.jcell_SINGLETON value))
 
 (define (CellPositionFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_NONE this (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
-    (JR.set-field! f_cellPositionArray this (JR.newArray JR.null 0 0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_NONE this (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
+    (set-field! f_cellPositionArray this (JR.newArray JR.null 0 0))
     
     
     (let ()

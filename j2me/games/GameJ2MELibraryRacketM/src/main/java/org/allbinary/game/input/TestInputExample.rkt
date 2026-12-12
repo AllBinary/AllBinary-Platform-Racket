@@ -23,6 +23,7 @@
 (define TestInputExample%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.TestInputExample")
     (field [f_testValue 0])
     (define/public (jm_up_0)
     (let ()
@@ -51,6 +52,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (TestInputExample.jclassValue) TestInputExample%)
+(JR.registerType "TestInputExample" TestInputExample%)
 
 (define (TestInputExample.jinit_0 this)
     

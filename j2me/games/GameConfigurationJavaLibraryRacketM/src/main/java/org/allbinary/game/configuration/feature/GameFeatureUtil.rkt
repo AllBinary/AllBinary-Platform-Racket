@@ -55,7 +55,7 @@
             (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 _SELECTED_ARRAY_RETURN)
             (JR.send _stringBuffer jm_appendint_1 _index)
             (JR.send _stringBuffer jm_append_1 _SELECTED_SEP)
@@ -89,7 +89,7 @@
             (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 _SELECTED_ARRAY_RETURN)
             (JR.send _stringBuffer jm_appendint_1 _index)
             (JR.send _stringBuffer jm_append_1 _SELECTED_SEP)
@@ -121,7 +121,7 @@
             (let/ec jbreak (let jloop () (when (< _index (JR.length _selectedArray_return))
                 (let/ec jcontinue
             (set! _isSelected (vector-ref _selectedArray_return _index))
-            (JR.send _stringBuffer jm_delete_2 0 (JR.send _stringBuffer jm_length_0))
+            (JR.send _stringBuffer jm_delete_2 0 (JR.valueCall _stringBuffer 'jm_length_0))
             (JR.send _stringBuffer jm_append_1 _SELECTED_ARRAY_RETURN)
             (JR.send _stringBuffer jm_appendint_1 _index)
             (JR.send _stringBuffer jm_append_1 _SELECTED_SEP)
@@ -190,11 +190,11 @@
 (define (GameFeatureUtil.jsetstatic_instance value) (set! GameFeatureUtil.jcell_instance value))
 
 (define (GameFeatureUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
-    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
-    (JR.set-field! f_ON_GAME_FEATURE_CHANGE this "onGameFeatureChange")
-    (JR.set-field! f_GAME_FEATURE_CHANGED this "Game Feature Changed: ")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (set-field! f_ON_GAME_FEATURE_CHANGE this "onGameFeatureChange")
+    (set-field! f_GAME_FEATURE_CHANGED this "Game Feature Changed: ")
   (void))
 (define (GameFeatureUtil.jnew_0)
   (define this (new GameFeatureUtil% [jclass "GameFeatureUtil"]))

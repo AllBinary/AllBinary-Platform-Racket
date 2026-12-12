@@ -24,6 +24,7 @@
 (define GPoint%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.GPoint")
     (field [f_x 0])
     (field [f_y 0])
     (field [f_z 0])
@@ -56,6 +57,7 @@
       (let/ec jreturn
         (jreturn (GPoint.jm_toStringStatic_3 (JR.send this jm_getX_0) (JR.send this jm_getY_0) (JR.send this jm_getZ_0))))))))
 (define (GPoint.jclassValue) GPoint%)
+(JR.registerType "GPoint" GPoint%)
 
 (define GPoint.jcell_POINT_LABEL 'jnone)
 (define (GPoint.jstatic_POINT_LABEL)

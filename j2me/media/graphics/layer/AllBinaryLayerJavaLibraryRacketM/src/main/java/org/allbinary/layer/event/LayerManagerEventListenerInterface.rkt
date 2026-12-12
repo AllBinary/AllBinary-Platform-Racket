@@ -23,11 +23,13 @@
 (define LayerManagerEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.LayerManagerEventListenerInterface")
     (define/public (jm_onCreateLayerManagerEvent_1 _layerManagerEvent)
       (raise (JR.newException "AbstractMethodError" "onCreateLayerManagerEvent")))
     (define/public (jm_onDeleteLayerManagerEvent_1 _layerManagerEvent)
       (raise (JR.newException "AbstractMethodError" "onDeleteLayerManagerEvent")))))
 (define (LayerManagerEventListenerInterface.jclassValue) LayerManagerEventListenerInterface%)
+(JR.registerType "LayerManagerEventListenerInterface" LayerManagerEventListenerInterface%)
 
 (define (LayerManagerEventListenerInterface.jinit_0 this)
   (void))

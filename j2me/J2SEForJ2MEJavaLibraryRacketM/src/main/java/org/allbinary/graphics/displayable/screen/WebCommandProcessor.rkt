@@ -50,9 +50,9 @@
 (define (WebCommandProcessor.jsetstatic_instance value) (set! WebCommandProcessor.jcell_instance value))
 
 (define (WebCommandProcessor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (WebCommandProcessor.jnew_0)
   (define this (new WebCommandProcessor% [jclass "WebCommandProcessor"]))

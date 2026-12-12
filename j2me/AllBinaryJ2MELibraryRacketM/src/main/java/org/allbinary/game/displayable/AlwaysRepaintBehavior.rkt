@@ -28,6 +28,7 @@
 (define AlwaysRepaintBehavior%
   (class RepaintBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.AlwaysRepaintBehavior")
     (define/override (jm_repaint_1 _canvas)
     (let ([_features JR.null][_openGLFeatureFactory JR.null][_thread JR.null])
       (let/ec jreturn
@@ -43,6 +44,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (AlwaysRepaintBehavior.jclassValue) AlwaysRepaintBehavior%)
+(JR.registerType "AlwaysRepaintBehavior" AlwaysRepaintBehavior%)
 
 (JR.registerClass! AlwaysRepaintBehavior% RepaintBehavior% #f)
 
@@ -56,7 +58,7 @@
 
 (define (AlwaysRepaintBehavior.jinit_0 this)
   (RepaintBehavior.jinit_0 this)
-    (JR.set-field! f_NAME this "AlwaysRepaintBehavior")
+    (set-field! f_NAME this "AlwaysRepaintBehavior")
   (void))
 (define (AlwaysRepaintBehavior.jnew_0)
   (JR.clinitChain RepaintBehavior%)

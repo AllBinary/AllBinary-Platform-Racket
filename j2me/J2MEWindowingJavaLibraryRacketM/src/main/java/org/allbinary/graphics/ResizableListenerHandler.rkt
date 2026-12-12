@@ -21,6 +21,7 @@
 (define ResizableListenerHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ResizableListenerHandler")
     (define/public (jm_setListener_1 _resizableListenerInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ResizableListenerHandler.jclassValue) ResizableListenerHandler%)
+(JR.registerType "ResizableListenerHandler" ResizableListenerHandler%)
 
 (define ResizableListenerHandler.jcell_instance 'jnone)
 (define (ResizableListenerHandler.jstatic_instance)

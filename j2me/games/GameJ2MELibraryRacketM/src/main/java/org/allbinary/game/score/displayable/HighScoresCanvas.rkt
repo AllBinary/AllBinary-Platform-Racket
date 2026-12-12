@@ -151,17 +151,17 @@
 
 (define (HighScoresCanvas.jinit_6 this _commandListener _allBinaryGameLayerManager _gameInfo _paintable _highScoresFactoryInterface _highScoresCanvasInputProcessorFactoryInterface)
   (GameCommandCanvas.jinit_4 this _commandListener (HighScoresCanvas.jstatic_NAME) (JR.send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (JR.send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
-    (JR.set-field! f_paintable this (NullPaintable.jm_getInstance_0))
-    (JR.set-field! f_highScoreCommandsFactory this (HighScoreCommandsFactory.jm_getInstance_0))
-    (JR.set-field! f_waitPaintable this (SimpleTextPaintable.jnew_2 (JR.get-field f_PLEASE_WAIT_FOR_SERVER (JR.get-field f_commonStrings this)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
+    (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_highScoreCommandsFactory this (HighScoreCommandsFactory.jm_getInstance_0))
+    (set-field! f_waitPaintable this (SimpleTextPaintable.jnew_2 (JR.get-field f_PLEASE_WAIT_FOR_SERVER (JR.get-field f_commonStrings this)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))
     
     
     
-    (JR.set-field! f_highScoresHelper this (HighScoresHelperBase.jnew_0))
+    (set-field! f_highScoresHelper this (HighScoresHelperBase.jnew_0))
     
     
-    (JR.set-field! f_currentCommand this (vector-ref (JR.get-field f_HIGH_SCORE_COMMANDS (JR.get-field f_highScoreCommandsFactory this)) 0))
-    (JR.set-field! f_hasPainted this #f)
+    (set-field! f_currentCommand this (vector-ref (JR.get-field f_HIGH_SCORE_COMMANDS (JR.get-field f_highScoreCommandsFactory this)) 0))
+    (set-field! f_hasPainted this #f)
     (let ()
       (let/ec jreturn
         (void)

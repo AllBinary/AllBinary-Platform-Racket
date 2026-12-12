@@ -28,6 +28,7 @@
 (define ImageSwtRotationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageSwtRotationUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_imageUtil JR.null])
@@ -110,6 +111,7 @@
         (JR.send _gc jm_dispose_0)
         (jreturn _bufferedImage))))))
 (define (ImageSwtRotationUtil.jclassValue) ImageSwtRotationUtil%)
+(JR.registerType "ImageSwtRotationUtil" ImageSwtRotationUtil%)
 
 (define ImageSwtRotationUtil.jcell_instance 'jnone)
 (define (ImageSwtRotationUtil.jstatic_instance)
@@ -118,12 +120,12 @@
 (define (ImageSwtRotationUtil.jsetstatic_instance value) (set! ImageSwtRotationUtil.jcell_instance value))
 
 (define (ImageSwtRotationUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_imageUtil this (ImageUtil.jm_getInstance_0))
-    (JR.set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
-    (JR.set-field! f_features this (Features.jm_getInstance_0))
-    (JR.set-field! f_NO_COPY this "SWT should not copy images after initial loading as the alpha is not honored")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageUtil this (ImageUtil.jm_getInstance_0))
+    (set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_NO_COPY this "SWT should not copy images after initial loading as the alpha is not honored")
     (let ()
       (let/ec jreturn (void))))
 (define (ImageSwtRotationUtil.jnew_0)

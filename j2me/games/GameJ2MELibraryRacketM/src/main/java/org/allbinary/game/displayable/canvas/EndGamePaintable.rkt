@@ -23,12 +23,14 @@
 (define EndGamePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.EndGamePaintable")
     (field [f_gameCanvas JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_gameCanvas this) jm_paintGameOver_1 _graphics))))))
 (define (EndGamePaintable.jclassValue) EndGamePaintable%)
+(JR.registerType "EndGamePaintable" EndGamePaintable%)
 
 (JR.registerClass! EndGamePaintable% Paintable% #f)
 

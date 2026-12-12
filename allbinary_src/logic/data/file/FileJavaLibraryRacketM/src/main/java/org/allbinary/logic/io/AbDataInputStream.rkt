@@ -22,8 +22,10 @@
 
 (define AbDataInputStream%
   (class DataInputStream%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.AbDataInputStream")))
 (define (AbDataInputStream.jclassValue) AbDataInputStream%)
+(JR.registerType "AbDataInputStream" AbDataInputStream%)
 
 (define (AbDataInputStream.jinit_1 this _out)
   (JR.superInit this 'jsuper_1 _out)

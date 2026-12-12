@@ -24,6 +24,7 @@
 (define NoHardwareComponent%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.NoHardwareComponent")
     (define/public (jm_compareTo_1 _componentInterface)
     (let ()
       (let/ec jreturn
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))))))
 (define (NoHardwareComponent.jclassValue) NoHardwareComponent%)
+(JR.registerType "NoHardwareComponent" NoHardwareComponent%)
 
 (define NoHardwareComponent.jcell_instance 'jnone)
 (define (NoHardwareComponent.jstatic_instance)

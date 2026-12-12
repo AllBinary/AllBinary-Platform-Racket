@@ -25,6 +25,7 @@
 (define RotationAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.RotationAnimationInterface")
     (define/public (jm_getAngleInfoP_0)
       (raise (JR.newException "AbstractMethodError" "getAngleInfoP")))
     (define/public (jm_nextRotation_0)
@@ -32,6 +33,7 @@
     (define/public (jm_previousRotation_0)
       (raise (JR.newException "AbstractMethodError" "previousRotation")))))
 (define (RotationAnimationInterface.jclassValue) RotationAnimationInterface%)
+(JR.registerType "RotationAnimationInterface" RotationAnimationInterface%)
 
 (define (RotationAnimationInterface.jinit_0 this)
   (void))

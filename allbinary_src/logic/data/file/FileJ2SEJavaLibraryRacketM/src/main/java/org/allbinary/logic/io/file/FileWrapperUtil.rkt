@@ -23,8 +23,10 @@
 
 (define FileWrapperUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FileWrapperUtil")))
 (define (FileWrapperUtil.jclassValue) FileWrapperUtil%)
+(JR.registerType "FileWrapperUtil" FileWrapperUtil%)
 
 (define (FileWrapperUtil.jinit_0 this)
   (void))
@@ -36,9 +38,9 @@
 (define (FileWrapperUtil.jm_wrapFiles_1 _files)
     (let ([_abFileArray JR.null][_index JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putSE_4 "Exception Wrapping Files" "FileWrapperUtil" "wrapFiles" _e)
-            (jreturn (JR.newArray JR.null 0)))])
+            (jreturn (JR.newArray JR.null 0))))])
             (set! _abFileArray (JR.newArray JR.null (JR.length _files)))
             (begin
                 (set! _index (JR.i32 (- (JR.length _files) 1)))
@@ -51,9 +53,9 @@
 (define (FileWrapperUtil.jm_wrapFile_1 _file)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (PreLogUtil.jm_putSE_4 "Exception Wrapping File" "FileWrapperUtil" "wrapFile" _e)
-            (jreturn (AbFile.jstatic_NULL_FILE)))])
+            (jreturn (AbFile.jstatic_NULL_FILE))))])
             (jreturn (AbFile.jnew_1 _file))))))
 
 

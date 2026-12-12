@@ -23,6 +23,7 @@
 (define NoCrypt%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt")
     (define/public (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn _array))))))
 (define (NoCrypt.jclassValue) NoCrypt%)
+(JR.registerType "NoCrypt" NoCrypt%)
 
 (define (NoCrypt.jinit_0 this)
   (void))

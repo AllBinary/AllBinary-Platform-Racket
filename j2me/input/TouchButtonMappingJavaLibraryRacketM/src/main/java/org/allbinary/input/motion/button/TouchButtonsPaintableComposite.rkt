@@ -35,6 +35,7 @@
 (define TouchButtonsPaintableComposite%
   (class ProcessPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonsPaintableComposite")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_inputMappingInterface JR.null])
@@ -52,8 +53,8 @@
     (define/public (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEvent)
     (let ([_touchMotionGestureFactory JR.null][_gameKeyCompleteMotionGestureInputEvent JR.null][_gameKey JR.null][_motionGestureInput JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_METHOD_NAME this) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_METHOD_NAME this) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "onCompleteMotionGestureInputEvent")
             (set! _touchMotionGestureFactory (TouchMotionGestureFactory.jm_getInstance_0))
             (set! _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
@@ -80,21 +81,22 @@
       (let/ec jreturn
         (JR.send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_removeListener_1 this))))))
 (define (TouchButtonsPaintableComposite.jclassValue) TouchButtonsPaintableComposite%)
+(JR.registerType "TouchButtonsPaintableComposite" TouchButtonsPaintableComposite%)
 
 (JR.registerClass! TouchButtonsPaintableComposite% ProcessPaintable% #f)
 
 (define (TouchButtonsPaintableComposite.jinit_2 this _inputMappingInterface _basicColor)
   (ProcessPaintable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
-    (JR.set-field! f_timeHelper this (TimeDelayHelper.jnew_1 250))
-    (JR.set-field! f_released this #t)
-    (JR.set-field! f_METHOD_NAME this "onCompleteMotionGestureInputEvent")
-    (JR.set-field! f_RELEASE this "Ignoring: MotionGestureInput Release")
-    (JR.set-field! f_FAST_REPEAT this "Ignoring: MotionGestureInput Repeated To Quickly")
-    (JR.set-field! f_IGNORE this "Ignoring: Until Released")
+    (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 250))
+    (set-field! f_released this #t)
+    (set-field! f_METHOD_NAME this "onCompleteMotionGestureInputEvent")
+    (set-field! f_RELEASE this "Ignoring: MotionGestureInput Release")
+    (set-field! f_FAST_REPEAT this "Ignoring: MotionGestureInput Repeated To Quickly")
+    (set-field! f_IGNORE this "Ignoring: Until Released")
     (let ()
       (let/ec jreturn
         (JR.set-field! f_inputMappingInterface this _inputMappingInterface)

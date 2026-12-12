@@ -29,6 +29,7 @@
 (define CommandTextItemArrayFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.CommandTextItemArrayFactory")
     (field [f_list JR.null])
     (field [f_visitorInterface JR.null])
     (define/public (jm_getInstance_3 _vector _backgroundBasicColor _foregroundBasicColor)
@@ -68,9 +69,10 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _textItemArray))))))
 (define (CommandTextItemArrayFactory.jclassValue) CommandTextItemArrayFactory%)
+(JR.registerType "CommandTextItemArrayFactory" CommandTextItemArrayFactory%)
 
 (define (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn

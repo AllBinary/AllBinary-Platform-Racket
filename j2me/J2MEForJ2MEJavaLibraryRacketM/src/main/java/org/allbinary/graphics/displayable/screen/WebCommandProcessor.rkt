@@ -25,17 +25,19 @@
 (define WebCommandProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.WebCommandProcessor")
     (field [f_logUtil JR.null])
     (field [f_aboutCommandProcessor JR.null])
     (field [f_list JR.null])
     (define/public (jm_process_3 _midletCommandListener _command _canvas)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PROCESS _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PROCESS _commonStrings) _e)))])
             (JR.send (JR.get-field f_list this) jm_removeAt_1 0)))))))
 (define (WebCommandProcessor.jclassValue) WebCommandProcessor%)
+(JR.registerType "WebCommandProcessor" WebCommandProcessor%)
 
 (define WebCommandProcessor.jcell_instance 'jnone)
 (define (WebCommandProcessor.jstatic_instance)
@@ -44,9 +46,9 @@
 (define (WebCommandProcessor.jsetstatic_instance value) (set! WebCommandProcessor.jcell_instance value))
 
 (define (WebCommandProcessor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (WebCommandProcessor.jnew_0)
   (define this (new WebCommandProcessor% [jclass "WebCommandProcessor"]))

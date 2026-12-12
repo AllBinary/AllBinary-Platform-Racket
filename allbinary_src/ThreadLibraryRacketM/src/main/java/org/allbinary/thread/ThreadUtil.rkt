@@ -23,6 +23,7 @@
 (define ThreadUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadUtil")
     (field [f_logUtil JR.null])
     (field [f_JOIN JR.null])
     (define/public (jm_isRunning_1 _thread)
@@ -41,6 +42,7 @@
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Waiting for Thread To Join/End" this (JR.get-field f_JOIN this))
             (JR.send _thread jm_join_0))))))))
 (define (ThreadUtil.jclassValue) ThreadUtil%)
+(JR.registerType "ThreadUtil" ThreadUtil%)
 
 (define ThreadUtil.jcell_instance 'jnone)
 (define (ThreadUtil.jstatic_instance)
@@ -49,8 +51,8 @@
 (define (ThreadUtil.jsetstatic_instance value) (set! ThreadUtil.jcell_instance value))
 
 (define (ThreadUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_JOIN this "join")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_JOIN this "join")
   (void))
 (define (ThreadUtil.jnew_0)
   (define this (new ThreadUtil% [jclass "ThreadUtil"]))

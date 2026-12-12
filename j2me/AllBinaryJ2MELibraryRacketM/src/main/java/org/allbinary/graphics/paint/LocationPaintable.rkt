@@ -23,10 +23,12 @@
 (define LocationPaintable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.LocationPaintable")
     (define/public (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))))
 (define (LocationPaintable.jclassValue) LocationPaintable%)
+(JR.registerType "LocationPaintable" LocationPaintable%)
 
 (define LocationPaintable.jcell_instance 'jnone)
 (define (LocationPaintable.jstatic_instance)

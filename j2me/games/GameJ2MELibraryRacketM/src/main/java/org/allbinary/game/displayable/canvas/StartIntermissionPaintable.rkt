@@ -106,23 +106,23 @@
 
 (define (StartIntermissionPaintable.jinit_4 this _gameCanvas _stringArray _basicColor _font)
   (InitUpdatePaintable.jinit_0 this)
-    (JR.set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_fontDebugFactory this (FontDebugFactory.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
     
     
     
     
     
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
-    (JR.set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
-    (JR.set-field! f_lineYOffsetArray this (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
-    (JR.set-field! f_hasChanged this #t)
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_lineYOffsetArray this (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_hasChanged this #t)
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
-    (JR.set-field! f_BEGIN_LEVEL this "Begin Level ")
-    (JR.set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_BEGIN_LEVEL this "Begin Level ")
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_gameCanvas this _gameCanvas)

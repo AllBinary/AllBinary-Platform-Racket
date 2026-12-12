@@ -52,11 +52,11 @@
 (JR.registerType "KeyValueDrawString" KeyValueDrawString%)
 
 (define (KeyValueDrawString.jinit_2 this _label _x)
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
     
-    (JR.set-field! f_value this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_value this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_LABEL this _label)

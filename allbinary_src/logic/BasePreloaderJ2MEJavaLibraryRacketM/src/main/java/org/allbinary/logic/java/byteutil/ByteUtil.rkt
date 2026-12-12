@@ -21,6 +21,7 @@
 (define ByteUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.byteutil.ByteUtil")
     (define/public (jm_xor_2 _array _mask)
     (let ([_bytes JR.null][_size JR.null][_index JR.null][_currentByte JR.null])
       (let/ec jreturn
@@ -31,7 +32,7 @@
         (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
             (set! _currentByte (vector-ref _array _index))
-            (vector-set! _bytes _index (JR.i8 (bitwise-xor _currentByte _mask)))
+            (vector-set! _bytes _index (JR.castIntegral 'BYTE (bitwise-xor _currentByte _mask)))
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (jreturn _bytes))))
     (define/public (jm_not_1 _array)
@@ -42,7 +43,7 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! _bytes _index (JR.i8 (bitwise-not (vector-ref _array _index))))
+            (vector-set! _bytes _index (JR.castIntegral 'BYTE (bitwise-not (vector-ref _array _index))))
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (jreturn _bytes))))
     (define/public (jm_xorByte_2 _array _index)
@@ -116,6 +117,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn #t))))))
 (define (ByteUtil.jclassValue) ByteUtil%)
+(JR.registerType "ByteUtil" ByteUtil%)
 
 (define ByteUtil.jcell_instance 'jnone)
 (define (ByteUtil.jstatic_instance)

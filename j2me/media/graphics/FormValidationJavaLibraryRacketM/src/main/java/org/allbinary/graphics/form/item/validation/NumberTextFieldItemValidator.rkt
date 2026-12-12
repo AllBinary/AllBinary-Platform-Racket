@@ -29,6 +29,7 @@
 (define NumberTextFieldItemValidator%
   (class ValidatorBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.NumberTextFieldItemValidator")
     (field [f_textFieldItem JR.null])
     (field [f_min 0])
     (field [f_max 0])
@@ -49,8 +50,8 @@
         (set! _textLength (string-length _string))
         (if (and (> _textLength 0) (< _textLength (JR.get-field f_maxChars this)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (set! _result (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (set! _result (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))])
                 (Integer.jm_parseInt_1 (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))))
             (begin
             (if (< _textLength 1)
@@ -72,29 +73,30 @@
         (set! _stringMaker (StringMaker.jnew_0))
         (if (and (> _textLength 0) (< _textLength (JR.get-field f_maxChars this)))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
-                (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is not a number") jm_toString_0)))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
+                (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is not a number") jm_toString_0))))])
                 (set! _number (JR.send _smallIntegerSingletonFactory jm_createInstance_1 (Integer.jm_parseInt_1 (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))))
                 (if (> (JR.i32 (JR.toIntegral _number)) (JR.get-field f_min this))
                     (begin
-                    (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+                    (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                     (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is to small") jm_toString_0)))
                     (when (> (JR.i32 (JR.toIntegral _number)) (JR.get-field f_max this))
                     (begin
-                    (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+                    (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                     (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is to large") jm_toString_0)))))))
             (begin
             (if (< _textLength 1)
                 (begin
-                (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+                (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is to short") jm_toString_0)))
                 (when (> _textLength (JR.get-field f_maxChars this))
                 (begin
-                (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+                (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
                 (JR.send _list jm_add_1 (JR.send (JR.send (JR.send _stringMaker jm_append_1 _name) jm_append_1 " is to long") jm_toString_0)))))))
         (jreturn _list))))))
 (define (NumberTextFieldItemValidator.jclassValue) NumberTextFieldItemValidator%)
+(JR.registerType "NumberTextFieldItemValidator" NumberTextFieldItemValidator%)
 
 (JR.registerClass! NumberTextFieldItemValidator% ValidatorBase% #f)
 

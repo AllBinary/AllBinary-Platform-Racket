@@ -23,8 +23,10 @@
 (define SpecialGameInputInterfaceProcessor%
   (class GameInputProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialGameInputInterfaceProcessor")
     (field [f_specialGameInputInterface JR.null])))
 (define (SpecialGameInputInterfaceProcessor.jclassValue) SpecialGameInputInterfaceProcessor%)
+(JR.registerType "SpecialGameInputInterfaceProcessor" SpecialGameInputInterfaceProcessor%)
 
 (JR.registerClass! SpecialGameInputInterfaceProcessor% GameInputProcessor% #f)
 

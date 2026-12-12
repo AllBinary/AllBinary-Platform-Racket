@@ -23,8 +23,10 @@
 
 (define AllBinaryMediaManagerShutdown%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.AllBinaryMediaManagerShutdown")))
 (define (AllBinaryMediaManagerShutdown.jclassValue) AllBinaryMediaManagerShutdown%)
+(JR.registerType "AllBinaryMediaManagerShutdown" AllBinaryMediaManagerShutdown%)
 
 (define AllBinaryMediaManagerShutdown.jcell_instance 'jnone)
 (define (AllBinaryMediaManagerShutdown.jstatic_instance)

@@ -28,6 +28,7 @@
 (define TextItemUserIdentifierVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.TextItemUserIdentifierVisitor")
     (field [f_logUtil JR.null])
     (define/override (jm_visit_1 _anyType)
     (let ([_value JR.null][_charValue JR.null][_stringValidationUtil JR.null][_commonStrings JR.null])
@@ -44,9 +45,9 @@
                 (begin
                 (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
                 (begin
-                (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+                (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                     (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_VISIT _commonStrings) _e))])
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_VISIT _commonStrings) _e)))])
                     (JR.send (TextNotificationUtil.jm_getInstance_0) jm_fireError_1 "Only Letters & Numbers Allowed"))
                 (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
             (begin
@@ -54,15 +55,16 @@
     (define/public (jm_isLetter_1 _charValue)
     (let ([_value JR.null])
       (let/ec jreturn
-        (set! _value _charValue)
+        (set! _value (JR.castIntegral 'INT _charValue))
         (jreturn (or (and (> _value 64) (< _value 91)) (and (> _value 96) (< _value 123)))))))))
 (define (TextItemUserIdentifierVisitor.jclassValue) TextItemUserIdentifierVisitor%)
+(JR.registerType "TextItemUserIdentifierVisitor" TextItemUserIdentifierVisitor%)
 
 (JR.registerClass! TextItemUserIdentifierVisitor% Visitor% #f)
 
 (define (TextItemUserIdentifierVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (TextItemUserIdentifierVisitor.jnew_0)

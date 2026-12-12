@@ -22,11 +22,13 @@
 (define TouchButtonsBuilderFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonsBuilderFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (NoButtonsTouchInputFactory.jm_getInstance_0)))))))
 (define (TouchButtonsBuilderFactory.jclassValue) TouchButtonsBuilderFactory%)
+(JR.registerType "TouchButtonsBuilderFactory" TouchButtonsBuilderFactory%)
 
 (define TouchButtonsBuilderFactory.jcell_NO_TOUCH_BUTTON_BUILDER_FACTORY 'jnone)
 (define (TouchButtonsBuilderFactory.jstatic_NO_TOUCH_BUTTON_BUILDER_FACTORY)

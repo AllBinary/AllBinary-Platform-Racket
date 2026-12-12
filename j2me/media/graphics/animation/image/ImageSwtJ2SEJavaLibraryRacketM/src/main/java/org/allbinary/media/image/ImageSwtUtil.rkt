@@ -20,8 +20,10 @@
 
 (define ImageSwtUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageSwtUtil")))
 (define (ImageSwtUtil.jclassValue) ImageSwtUtil%)
+(JR.registerType "ImageSwtUtil" ImageSwtUtil%)
 
 (define ImageSwtUtil.jcell_instance 'jnone)
 (define (ImageSwtUtil.jstatic_instance)

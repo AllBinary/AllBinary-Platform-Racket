@@ -21,6 +21,7 @@
 (define AnimationListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.AnimationListenerInterface")
     (define/public (jm_onPlatformAnimationStart_0)
       (raise (JR.newException "AbstractMethodError" "onPlatformAnimationStart")))
     (define/public (jm_onPlatformAnimationEnd_0)
@@ -28,6 +29,7 @@
     (define/public (jm_onPlatformAnimationRepeat_0)
       (raise (JR.newException "AbstractMethodError" "onPlatformAnimationRepeat")))))
 (define (AnimationListenerInterface.jclassValue) AnimationListenerInterface%)
+(JR.registerType "AnimationListenerInterface" AnimationListenerInterface%)
 
 (define (AnimationListenerInterface.jinit_0 this)
   (void))

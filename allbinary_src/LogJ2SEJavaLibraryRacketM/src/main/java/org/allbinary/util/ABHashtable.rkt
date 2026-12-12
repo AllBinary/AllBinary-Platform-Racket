@@ -21,8 +21,10 @@
 
 (define ABHashtable%
   (class Hashtable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABHashtable")))
 (define (ABHashtable.jclassValue) ABHashtable%)
+(JR.registerType "ABHashtable" ABHashtable%)
 
 (define (ABHashtable.jinit_1 this _initialCapacity)
   (JR.superInit this 'jsuper_1 _initialCapacity)

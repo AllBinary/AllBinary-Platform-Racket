@@ -24,6 +24,7 @@
 (define BasicGraphicsPipeline%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.pipeline.BasicGraphicsPipeline")
     (field [f_pointBasicArrayList JR.null])
     (field [f_noDecimalTrigTable JR.null])
     (define/public (jm_setInitMatrix_1 _points)
@@ -55,7 +56,7 @@
     (define/public (jm_rotateToAngle_1 _angle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_rotate_1 (JR.send _angle jm_getValue_0)))))
+        (JR.send this jm_rotate_1 (JR.castIntegral 'INT (JR.send _angle jm_getValue_0))))))
     (define/public (jm_rotate_1 _angle)
     (let ([_newBasicArrayList JR.null][_secondPoint JR.null][_y JR.null][_secondX JR.null][_secondY JR.null][_point JR.null][_pointFactory JR.null][_size JR.null][_sin JR.null][_cos JR.null][_index JR.null])
       (let/ec jreturn
@@ -81,7 +82,7 @@
                 (set! _y (JR.i64 (* (JR.send _secondPoint jm_getY_0) _sin)))
                 (set! _secondX (JR.i64 (- (JR.i64 (* (JR.send _secondPoint jm_getX_0) _cos)) _y)))
                 (set! _secondY (JR.i64 (+ (JR.i64 (* (JR.send _secondPoint jm_getX_0) _sin)) (JR.i64 (* (JR.send _secondPoint jm_getY_0) _cos)))))
-                (set! _point (JR.send _pointFactory jm_createXY_2 (JR.idiv (JR.i32 _secondX) 10000) (JR.idiv (JR.i32 _secondY) 10000)))
+                (set! _point (JR.send _pointFactory jm_createXY_2 (JR.idiv (JR.castIntegral 'INT _secondX) 10000) (JR.idiv (JR.castIntegral 'INT _secondY) 10000)))
                 (JR.send _newBasicArrayList jm_add_1 _point))
                 (begin
                 (JR.send _newBasicArrayList jm_add_1 _secondPoint))))
@@ -121,10 +122,11 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_pointBasicArrayList this)))))))
 (define (BasicGraphicsPipeline.jclassValue) BasicGraphicsPipeline%)
+(JR.registerType "BasicGraphicsPipeline" BasicGraphicsPipeline%)
 
 (define (BasicGraphicsPipeline.jinit_1 this _points)
     
-    (JR.set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_pointBasicArrayList this _points))))

@@ -26,6 +26,7 @@
 (define NullRotationAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullRotationAnimationFactory")
     (field [f_NULL_ROTATION_ANIMATION_ARRAY JR.null])
     (field [f_NULL_ANIMATION JR.null])
     (define/public (jm_getInstance_1 _instanceId)
@@ -40,6 +41,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullRotationAnimationFactory.jclassValue) NullRotationAnimationFactory%)
+(JR.registerType "NullRotationAnimationFactory" NullRotationAnimationFactory%)
 
 (define NullRotationAnimationFactory.jcell_NULL_ROTATION_ANIMATION_FACTORY 'jnone)
 (define (NullRotationAnimationFactory.jstatic_NULL_ROTATION_ANIMATION_FACTORY)
@@ -48,8 +50,8 @@
 (define (NullRotationAnimationFactory.jsetstatic_NULL_ROTATION_ANIMATION_FACTORY value) (set! NullRotationAnimationFactory.jcell_NULL_ROTATION_ANIMATION_FACTORY value))
 
 (define (NullRotationAnimationFactory.jinit_0 this)
-    (JR.set-field! f_NULL_ROTATION_ANIMATION_ARRAY this (JR.newArray JR.null 0))
-    (JR.set-field! f_NULL_ANIMATION this (NullRotationAnimation2.jnew_0))
+    (set-field! f_NULL_ROTATION_ANIMATION_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_NULL_ANIMATION this (NullRotationAnimation2.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (NullRotationAnimationFactory.jnew_0)

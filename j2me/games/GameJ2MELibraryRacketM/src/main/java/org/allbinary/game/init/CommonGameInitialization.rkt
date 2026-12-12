@@ -61,7 +61,7 @@
 
 (define (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

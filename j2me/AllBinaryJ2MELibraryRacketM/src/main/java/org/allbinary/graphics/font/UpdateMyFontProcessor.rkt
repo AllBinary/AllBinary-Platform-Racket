@@ -23,12 +23,14 @@
 (define UpdateMyFontProcessor%
   (class MyFontProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.font.UpdateMyFontProcessor")
     (field [f_updateMeasurementProcessor JR.null])
     (define/override (jm_process_1 _graphics)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_updateMeasurementProcessor this) jm_updateMeasurement_1 _graphics))))))
 (define (UpdateMyFontProcessor.jclassValue) UpdateMyFontProcessor%)
+(JR.registerType "UpdateMyFontProcessor" UpdateMyFontProcessor%)
 
 (JR.registerClass! UpdateMyFontProcessor% MyFontProcessor% #f)
 

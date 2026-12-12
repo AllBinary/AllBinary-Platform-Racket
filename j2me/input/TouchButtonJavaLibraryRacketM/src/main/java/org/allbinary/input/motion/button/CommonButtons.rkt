@@ -24,10 +24,12 @@
 (define CommonButtons%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.CommonButtons")
     (field [f_STANDARD_BUTTON_SIZE 0])
     (field [f_NORMAL_BUTTON JR.null])
     (field [f_LARGE_BUTTON JR.null])))
 (define (CommonButtons.jclassValue) CommonButtons%)
+(JR.registerType "CommonButtons" CommonButtons%)
 
 (define CommonButtons.jcell_instance 'jnone)
 (define (CommonButtons.jstatic_instance)

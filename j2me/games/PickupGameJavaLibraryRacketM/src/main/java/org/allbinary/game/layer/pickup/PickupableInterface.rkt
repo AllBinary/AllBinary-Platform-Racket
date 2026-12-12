@@ -20,8 +20,10 @@
 
 (define PickupableInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupableInterface")))
 (define (PickupableInterface.jclassValue) PickupableInterface%)
+(JR.registerType "PickupableInterface" PickupableInterface%)
 
 (define (PickupableInterface.jinit_0 this)
   (void))

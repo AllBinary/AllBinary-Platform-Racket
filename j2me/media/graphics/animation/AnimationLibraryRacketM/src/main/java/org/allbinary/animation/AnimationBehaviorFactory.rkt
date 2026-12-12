@@ -22,11 +22,13 @@
 (define AnimationBehaviorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationBehaviorFactory")
     (define/public (jm_getOrCreateInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (AnimationBehavior.jm_getInstance_0)))))))
 (define (AnimationBehaviorFactory.jclassValue) AnimationBehaviorFactory%)
+(JR.registerType "AnimationBehaviorFactory" AnimationBehaviorFactory%)
 
 (define AnimationBehaviorFactory.jcell_instance 'jnone)
 (define (AnimationBehaviorFactory.jstatic_instance)

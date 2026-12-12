@@ -27,16 +27,17 @@
 (define KeySpecFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory")
     (field [f_DES JR.null])
     (field [f_DESEDE JR.null])
     (field [f_BLOWFISH JR.null])
     (define/public (jm_getInstance_2 _algorithm _keyData)
     (let ([_tsUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
-            (raise (JR.newException "RuntimeException")))])
+            (raise (JR.newException "RuntimeException"))))])
             (set! _tsUtil (TsUtil.jm_getInstance_0))
             (if (= (JR.send _tsUtil jm_compareTo_2 _algorithm (JR.get-field f_DES this)) 0)
                 (begin
@@ -47,6 +48,7 @@
                 (begin
                 (raise (JR.newException "RuntimeException")))))))))))
 (define (KeySpecFactory.jclassValue) KeySpecFactory%)
+(JR.registerType "KeySpecFactory" KeySpecFactory%)
 
 (define KeySpecFactory.jcell_instance 'jnone)
 (define (KeySpecFactory.jstatic_instance)
@@ -55,9 +57,9 @@
 (define (KeySpecFactory.jsetstatic_instance value) (set! KeySpecFactory.jcell_instance value))
 
 (define (KeySpecFactory.jinit_0 this)
-    (JR.set-field! f_DES this "DES")
-    (JR.set-field! f_DESEDE this "DESede")
-    (JR.set-field! f_BLOWFISH this "Blowfish")
+    (set-field! f_DES this "DES")
+    (set-field! f_DESEDE this "DESede")
+    (set-field! f_BLOWFISH this "Blowfish")
     (let ()
       (let/ec jreturn (void))))
 (define (KeySpecFactory.jnew_0)

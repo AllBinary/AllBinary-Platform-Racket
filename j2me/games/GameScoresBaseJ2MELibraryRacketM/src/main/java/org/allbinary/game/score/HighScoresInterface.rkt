@@ -21,6 +21,7 @@
 (define HighScoresInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresInterface")
     (define/public (jm_getList_0)
       (raise (JR.newException "AbstractMethodError" "getList")))
     (define/public (jm_addHighScore_1 _newHighScore)
@@ -30,6 +31,7 @@
     (define/public (jm_isBestScore_1 _newHighScore)
       (raise (JR.newException "AbstractMethodError" "isBestScore")))))
 (define (HighScoresInterface.jclassValue) HighScoresInterface%)
+(JR.registerType "HighScoresInterface" HighScoresInterface%)
 
 (define (HighScoresInterface.jinit_0 this)
   (void))

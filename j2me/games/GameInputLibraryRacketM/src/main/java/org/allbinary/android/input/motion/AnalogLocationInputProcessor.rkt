@@ -21,10 +21,12 @@
 (define AnalogLocationInputProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.AnalogLocationInputProcessor")
     (define/public (jm_process_2 _allbinaryLayerManager _analogLocationInput)
     (let ()
       (let/ec jreturn (void))))))
 (define (AnalogLocationInputProcessor.jclassValue) AnalogLocationInputProcessor%)
+(JR.registerType "AnalogLocationInputProcessor" AnalogLocationInputProcessor%)
 
 (define (AnalogLocationInputProcessor.jinit_0 this)
   (void))

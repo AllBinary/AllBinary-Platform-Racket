@@ -23,10 +23,12 @@
 (define GyroSensorUpdateProcessor%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.GyroSensorUpdateProcessor")
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (GyroSensorUpdateProcessor.jclassValue) GyroSensorUpdateProcessor%)
+(JR.registerType "GyroSensorUpdateProcessor" GyroSensorUpdateProcessor%)
 
 (JR.registerClass! GyroSensorUpdateProcessor% Processor% #f)
 

@@ -25,23 +25,25 @@
 (define NoButtonsBuilder%
   (class BaseTouchInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.NoButtonsBuilder")
     (field [f_logUtil JR.null])
     (define/override (jm_getList_0)
     (let ([_list JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_LIST (JR.get-field f_commonStrings this)) _e)
-            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
+            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
             (set! _list (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
             (jreturn _list)))))))
 (define (NoButtonsBuilder.jclassValue) NoButtonsBuilder%)
+(JR.registerType "NoButtonsBuilder" NoButtonsBuilder%)
 
 (JR.registerClass! NoButtonsBuilder% BaseTouchInput% #f)
 
 (define (NoButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (NoButtonsBuilder.jnew_0)
   (JR.clinitChain BaseTouchInput%)

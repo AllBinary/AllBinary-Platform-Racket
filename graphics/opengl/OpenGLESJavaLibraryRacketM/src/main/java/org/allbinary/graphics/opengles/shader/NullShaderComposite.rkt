@@ -28,8 +28,10 @@
 
 (define NullShaderComposite%
   (class ShaderComposite%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.NullShaderComposite")))
 (define (NullShaderComposite.jclassValue) NullShaderComposite%)
+(JR.registerType "NullShaderComposite" NullShaderComposite%)
 
 (JR.registerClass! NullShaderComposite% ShaderComposite% #f)
 

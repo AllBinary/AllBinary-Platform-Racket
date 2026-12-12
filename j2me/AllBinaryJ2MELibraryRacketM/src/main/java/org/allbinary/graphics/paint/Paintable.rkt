@@ -23,6 +23,7 @@
 (define Paintable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.Paintable")
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (Paintable.jclassValue) Paintable%)
+(JR.registerType "Paintable" Paintable%)
 
 (define (Paintable.jinit_0 this)
   (void))

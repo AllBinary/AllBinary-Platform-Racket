@@ -21,8 +21,10 @@
 
 (define PrimaryPlayerQueueFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.PrimaryPlayerQueueFactory")))
 (define (PrimaryPlayerQueueFactory.jclassValue) PrimaryPlayerQueueFactory%)
+(JR.registerType "PrimaryPlayerQueueFactory" PrimaryPlayerQueueFactory%)
 
 (define PrimaryPlayerQueueFactory.jcell_SINGLETON 'jnone)
 (define (PrimaryPlayerQueueFactory.jstatic_SINGLETON)

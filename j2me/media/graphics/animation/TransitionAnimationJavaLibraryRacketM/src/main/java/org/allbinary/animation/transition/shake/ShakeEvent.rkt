@@ -20,8 +20,10 @@
 
 (define ShakeEvent%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.shake.ShakeEvent")))
 (define (ShakeEvent.jclassValue) ShakeEvent%)
+(JR.registerType "ShakeEvent" ShakeEvent%)
 
 (define (ShakeEvent.jinit_0 this)
     (let ()

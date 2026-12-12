@@ -25,6 +25,7 @@
 (define GameInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameInput")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_gameKeyEventList JR.null])
@@ -95,10 +96,11 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_gameKeyEventList this)))))))
 (define (GameInput.jclassValue) GameInput%)
+(JR.registerType "GameInput" GameInput%)
 
 (define (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     

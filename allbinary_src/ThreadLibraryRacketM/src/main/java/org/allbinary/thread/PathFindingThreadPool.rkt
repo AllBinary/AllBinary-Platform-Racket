@@ -25,6 +25,7 @@
 (define PathFindingThreadPool%
   (class ThreadPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.PathFindingThreadPool")
     (define/override (jm_runTaskWithPriority_1 _task)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (PathFindingThreadPool.jclassValue) PathFindingThreadPool%)
+(JR.registerType "PathFindingThreadPool" PathFindingThreadPool%)
 
 (JR.registerClass! PathFindingThreadPool% ThreadPool% #f)
 

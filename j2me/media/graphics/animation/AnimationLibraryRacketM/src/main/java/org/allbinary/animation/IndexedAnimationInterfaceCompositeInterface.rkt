@@ -20,8 +20,10 @@
 
 (define IndexedAnimationInterfaceCompositeInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndexedAnimationInterfaceCompositeInterface")))
 (define (IndexedAnimationInterfaceCompositeInterface.jclassValue) IndexedAnimationInterfaceCompositeInterface%)
+(JR.registerType "IndexedAnimationInterfaceCompositeInterface" IndexedAnimationInterfaceCompositeInterface%)
 
 (define (IndexedAnimationInterfaceCompositeInterface.jinit_0 this)
   (void))

@@ -13,9 +13,11 @@
 (define ChallengerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ChallengerInterface")
     (define/public (jm_setWinner_1 _isWinner)
       (raise (JR.newException "AbstractMethodError" "setWinner")))))
 (define (ChallengerInterface.jclassValue) ChallengerInterface%)
+(JR.registerType "ChallengerInterface" ChallengerInterface%)
 
 (define (ChallengerInterface.jinit_0 this)
   (void))

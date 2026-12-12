@@ -81,15 +81,15 @@
 
 (define (DirectionalAnalogLocationInputProcessor.jinit_1 this _inputProcessorArray)
   (AnalogLocationInputProcessor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
-    (JR.set-field! f_leftGameKeyEvent this (GameKeyEvent.jstatic_NONE))
-    (JR.set-field! f_rightGameKeyEvent this (GameKeyEvent.jstatic_NONE))
-    (JR.set-field! f_upGameKeyEvent this (GameKeyEvent.jstatic_NONE))
-    (JR.set-field! f_downGameKeyEvent this (GameKeyEvent.jstatic_NONE))
-    (JR.set-field! f_leftTriggerGameKeyEvent this (GameKeyEvent.jstatic_NONE))
-    (JR.set-field! f_rightTriggerGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (set-field! f_leftGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_rightGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_upGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_downGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_leftTriggerGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_rightTriggerGameKeyEvent this (GameKeyEvent.jstatic_NONE))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (JR.set-field! f_inputProcessorArray this _inputProcessorArray)

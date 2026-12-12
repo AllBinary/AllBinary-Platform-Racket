@@ -21,8 +21,10 @@
 
 (define AbFileNativeUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.AbFileNativeUtil")))
 (define (AbFileNativeUtil.jclassValue) AbFileNativeUtil%)
+(JR.registerType "AbFileNativeUtil" AbFileNativeUtil%)
 
 (define (AbFileNativeUtil.jinit_0 this)
   (void))

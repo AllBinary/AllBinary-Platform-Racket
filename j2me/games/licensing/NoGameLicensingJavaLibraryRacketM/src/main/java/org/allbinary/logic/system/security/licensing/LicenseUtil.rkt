@@ -21,6 +21,7 @@
 (define LicenseUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LicenseUtil")
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_isRunning_0)))))))
 (define (LicenseUtil.jclassValue) LicenseUtil%)
+(JR.registerType "LicenseUtil" LicenseUtil%)
 
 (define LicenseUtil.jcell_instance 'jnone)
 (define (LicenseUtil.jstatic_instance)

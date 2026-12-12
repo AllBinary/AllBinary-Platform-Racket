@@ -23,6 +23,7 @@
 (define ScoreableAddOnlyForHud%
   (class Scoreable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.score.ScoreableAddOnlyForHud")
     (field [f_scoreHudWidget JR.null])
     (define/override (jm_removePoints_1 _points)
     (let ()
@@ -37,6 +38,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_scoreHudWidget this)))))))
 (define (ScoreableAddOnlyForHud.jclassValue) ScoreableAddOnlyForHud%)
+(JR.registerType "ScoreableAddOnlyForHud" ScoreableAddOnlyForHud%)
 
 (JR.registerClass! ScoreableAddOnlyForHud% Scoreable% #f)
 

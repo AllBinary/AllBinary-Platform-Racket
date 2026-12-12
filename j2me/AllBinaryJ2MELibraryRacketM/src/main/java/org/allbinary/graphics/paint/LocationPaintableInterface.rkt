@@ -21,9 +21,11 @@
 (define LocationPaintableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.LocationPaintableInterface")
     (define/public (jm_paintXY_3 _graphics _x _y)
       (raise (JR.newException "AbstractMethodError" "paintXY")))))
 (define (LocationPaintableInterface.jclassValue) LocationPaintableInterface%)
+(JR.registerType "LocationPaintableInterface" LocationPaintableInterface%)
 
 (define (LocationPaintableInterface.jinit_0 this)
   (void))

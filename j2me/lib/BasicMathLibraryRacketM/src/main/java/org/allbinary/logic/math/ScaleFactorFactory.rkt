@@ -21,9 +21,11 @@
 (define ScaleFactorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.ScaleFactorFactory")
     (field [f_DEFAULT_SCALE_FACTOR 0])
     (field [f_DEFAULT_SCALE_VALUE 0])))
 (define (ScaleFactorFactory.jclassValue) ScaleFactorFactory%)
+(JR.registerType "ScaleFactorFactory" ScaleFactorFactory%)
 
 (define ScaleFactorFactory.jcell_instance 'jnone)
 (define (ScaleFactorFactory.jstatic_instance)
@@ -32,8 +34,8 @@
 (define (ScaleFactorFactory.jsetstatic_instance value) (set! ScaleFactorFactory.jcell_instance value))
 
 (define (ScaleFactorFactory.jinit_0 this)
-    (JR.set-field! f_DEFAULT_SCALE_FACTOR this 10)
-    (JR.set-field! f_DEFAULT_SCALE_VALUE this 1024)
+    (set-field! f_DEFAULT_SCALE_FACTOR this 10)
+    (set-field! f_DEFAULT_SCALE_VALUE this 1024)
   (void))
 (define (ScaleFactorFactory.jnew_0)
   (define this (new ScaleFactorFactory% [jclass "ScaleFactorFactory"]))

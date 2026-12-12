@@ -22,8 +22,10 @@
 
 (define NullHighScoresSingletonFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.NullHighScoresSingletonFactory")))
 (define (NullHighScoresSingletonFactory.jclassValue) NullHighScoresSingletonFactory%)
+(JR.registerType "NullHighScoresSingletonFactory" NullHighScoresSingletonFactory%)
 
 (define NullHighScoresSingletonFactory.jcell_SINGLETON 'jnone)
 (define (NullHighScoresSingletonFactory.jstatic_SINGLETON)

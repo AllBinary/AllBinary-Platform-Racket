@@ -22,6 +22,7 @@
 (define PointFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.PointFactory")
     (field [f_ZERO_ZERO JR.null])
     (define/public (jm_init_0)
     (let ()
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (jreturn (GPoint.jnew_3 _x _y _z)))))))
 (define (PointFactory.jclassValue) PointFactory%)
+(JR.registerType "PointFactory" PointFactory%)
 
 (define PointFactory.jcell_instance 'jnone)
 (define (PointFactory.jstatic_instance)
@@ -43,7 +45,7 @@
 (define (PointFactory.jsetstatic_instance value) (set! PointFactory.jcell_instance value))
 
 (define (PointFactory.jinit_0 this)
-    (JR.set-field! f_ZERO_ZERO this (JR.send this jm_createXYZ_3 0 0 0))
+    (set-field! f_ZERO_ZERO this (JR.send this jm_createXYZ_3 0 0 0))
     (let ()
       (let/ec jreturn (void))))
 (define (PointFactory.jnew_0)

@@ -21,9 +21,11 @@
 (define LayerInterfaceVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerInterfaceVisitor")
     (define/public (jm_visit_1 _layerInterface)
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (LayerInterfaceVisitor.jclassValue) LayerInterfaceVisitor%)
+(JR.registerType "LayerInterfaceVisitor" LayerInterfaceVisitor%)
 
 (define (LayerInterfaceVisitor.jinit_0 this)
   (void))

@@ -188,8 +188,8 @@
 
 (define (CommandCurrentSelectionForm.jinit_6 this _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (ScrollCurrentSelectionForm.jinit_8 this _title _items (ItemPaintableFactory.jm_getInstance_0) _border (JR.i32 (- 3)) _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
-    (JR.set-field! f_selectedAnimationArray this (JR.newArray JR.null 16))
-    (JR.set-field! f_unSelectedAnimationArray this (JR.newArray JR.null 16))
+    (set-field! f_selectedAnimationArray this (JR.newArray JR.null 16))
+    (set-field! f_unSelectedAnimationArray this (JR.newArray JR.null 16))
     (let ()
       (let/ec jreturn
         (void)

@@ -23,6 +23,7 @@
 (define CircularIndexUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.CircularIndexUtil")
     (field [f_index 0])
     (field [f_lastIndex 0])
     (field [f_size 0])
@@ -70,6 +71,7 @@
       (let/ec jreturn
         (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_INDEX_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (JR.get-field f_index this)) jm_append_1 "lastIndex: ") jm_appendint_1 (JR.get-field f_lastIndex this)) jm_append_1 "size: ") jm_appendint_1 (JR.get-field f_size this)) jm_toString_0)))))))
 (define (CircularIndexUtil.jclassValue) CircularIndexUtil%)
+(JR.registerType "CircularIndexUtil" CircularIndexUtil%)
 
 (define CircularIndexUtil.jcell_NULL_CIRCULAR_INDEX_UTIL 'jnone)
 (define (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL)
@@ -78,9 +80,9 @@
 (define (CircularIndexUtil.jsetstatic_NULL_CIRCULAR_INDEX_UTIL value) (set! CircularIndexUtil.jcell_NULL_CIRCULAR_INDEX_UTIL value))
 
 (define (CircularIndexUtil.jinit_2 this _index _size)
-    (JR.set-field! f_index this 0)
-    (JR.set-field! f_lastIndex this 0)
-    (JR.set-field! f_size this 0)
+    (set-field! f_index this 0)
+    (set-field! f_lastIndex this 0)
+    (set-field! f_size this 0)
     (let ()
       (let/ec jreturn
         (JR.send this jm_setSize_1 _size)

@@ -24,8 +24,10 @@
 
 (define NormalJ2MEDefaultGameInputMapping%
   (class PersistentInputMapping%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.NormalJ2MEDefaultGameInputMapping")))
 (define (NormalJ2MEDefaultGameInputMapping.jclassValue) NormalJ2MEDefaultGameInputMapping%)
+(JR.registerType "NormalJ2MEDefaultGameInputMapping" NormalJ2MEDefaultGameInputMapping%)
 
 (JR.registerClass! NormalJ2MEDefaultGameInputMapping% PersistentInputMapping% #f)
 

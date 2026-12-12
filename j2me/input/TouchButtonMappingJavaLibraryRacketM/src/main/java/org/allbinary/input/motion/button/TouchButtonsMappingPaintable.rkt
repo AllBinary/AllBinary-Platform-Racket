@@ -86,10 +86,10 @@
 
 (define (TouchButtonsMappingPaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (JR.set-field! f_paintableTable this (JR.newArray JR.null 0 0))
-    (JR.set-field! f_touchButtonLocationHelper this (TouchButtonLocationHelper.jnew_0))
+    (set-field! f_paintableTable this (JR.newArray JR.null 0 0))
+    (set-field! f_touchButtonLocationHelper this (TouchButtonLocationHelper.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0))

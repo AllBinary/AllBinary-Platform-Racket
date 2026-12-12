@@ -26,6 +26,7 @@
 (define SecretComposite%
   (class BaseSecretComposite%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.jcehelper.SecretComposite")
     (field [f_byteUtil JR.null])
     (field [f_cipher JR.null])
     (field [f_secretKey JR.null])
@@ -51,16 +52,17 @@
             (set! _value (vector-ref (JR.get-field f_key this) _index))
             (when (and (< _value 8) (> _value 0))
                 (begin
-                (set! _array (JR.send (JR.get-field f_byteUtil this) jm_xorByte_2 _array _value)))))
+                (set! _array (JR.send (JR.get-field f_byteUtil this) jm_xorByte_2 _array (JR.castIntegral 'INT _value))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _array))))))
 (define (SecretComposite.jclassValue) SecretComposite%)
+(JR.registerType "SecretComposite" SecretComposite%)
 
 (JR.registerClass! SecretComposite% BaseSecretComposite% #f)
 
 (define (SecretComposite.jinit_3 this _secretKey _cipher _key)
   (BaseSecretComposite.jinit_0 this)
-    (JR.set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
+    (set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
     
     
     

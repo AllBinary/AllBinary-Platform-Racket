@@ -53,7 +53,7 @@
 
 (define (CircleAnimation.jinit_3 this _width _height _basicColor)
   (Animation.jinit_0 this)
-    (JR.set-field! f_TOTAL_ANGLE this (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
+    (set-field! f_TOTAL_ANGLE this (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
     
     
     (let ()

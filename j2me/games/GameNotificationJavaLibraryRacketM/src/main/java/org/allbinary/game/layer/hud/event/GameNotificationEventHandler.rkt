@@ -24,6 +24,7 @@
 (define GameNotificationEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.hud.event.GameNotificationEventHandler")
     (field [f_enabled #f])
     (define/override (jm_removeAllListeners_0)
     (let ([_eventListenerInterface JR.null][_list JR.null])
@@ -46,6 +47,7 @@
         (set! _gameNotificationListenerInterface _eventListenerInterface)
         (JR.send _gameNotificationListenerInterface jm_onGameNotificationEvent_1 _eventObject))))))
 (define (GameNotificationEventHandler.jclassValue) GameNotificationEventHandler%)
+(JR.registerType "GameNotificationEventHandler" GameNotificationEventHandler%)
 
 (JR.registerClass! GameNotificationEventHandler% BasicEventHandler% #f)
 
@@ -59,7 +61,7 @@
 
 (define (GameNotificationEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (JR.set-field! f_enabled this #t)
+    (set-field! f_enabled this #t)
     (let ()
       (let/ec jreturn (void))))
 (define (GameNotificationEventHandler.jnew_0)

@@ -14,6 +14,7 @@
 (define GL11%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.opengles.GL11")
     (define/public (jm_glBindBuffer_2 _target _buffer)
       (raise (JR.newException "AbstractMethodError" "glBindBuffer")))
     (define/public (jm_glBufferData_4 _target _size _data _usage)
@@ -103,6 +104,7 @@
     (define/public (jm_glVertexPointer_4 _size _type _stride _offset)
       (raise (JR.newException "AbstractMethodError" "glVertexPointer")))))
 (define (GL11.jclassValue) GL11%)
+(JR.registerType "GL11" GL11%)
 
 (define GL11.jcell_GL_ACTIVE_TEXTURE 'jnone)
 (define (GL11.jstatic_GL_ACTIVE_TEXTURE)

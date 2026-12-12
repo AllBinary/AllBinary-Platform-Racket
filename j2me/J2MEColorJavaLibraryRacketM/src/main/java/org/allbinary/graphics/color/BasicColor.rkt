@@ -23,6 +23,7 @@
 (define BasicColor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.BasicColor")
     (field [f_name JR.null])
     (field [f_value 0])
     (field [f_redComponent 0.0])
@@ -78,6 +79,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_alphaComponent this)))))))
 (define (BasicColor.jclassValue) BasicColor%)
+(JR.registerType "BasicColor" BasicColor%)
 
 (define (BasicColor.jinit_3 this _alphaValue _value _name)
     
@@ -105,16 +107,16 @@
             (begin
             (set! _tempValue _value)))
         (set! _alphaInt (bitwise-and (arithmetic-shift _tempValue (- (bitwise-and 24 31))) 255))
-        (JR.set-field! f_alpha this (JR.i16 _alphaInt))
+        (JR.set-field! f_alpha this (JR.castIntegral 'SHORT _alphaInt))
         (JR.set-field! f_alphaComponent this (/ (JR.toDouble _alphaInt) 255.0))
         (set! _redInt (bitwise-and (arithmetic-shift _tempValue (- (bitwise-and 16 31))) 255))
-        (JR.set-field! f_red this (JR.i16 _redInt))
+        (JR.set-field! f_red this (JR.castIntegral 'SHORT _redInt))
         (JR.set-field! f_redComponent this (/ (JR.toDouble _redInt) 255.0))
         (set! _greenInt (bitwise-and (arithmetic-shift _tempValue (- (bitwise-and 8 31))) 255))
-        (JR.set-field! f_green this (JR.i16 _greenInt))
+        (JR.set-field! f_green this (JR.castIntegral 'SHORT _greenInt))
         (JR.set-field! f_greenComponent this (/ (JR.toDouble _greenInt) 255.0))
         (set! _blueInt (bitwise-and _tempValue 255))
-        (JR.set-field! f_blue this (JR.i16 _blueInt))
+        (JR.set-field! f_blue this (JR.castIntegral 'SHORT _blueInt))
         (JR.set-field! f_blueComponent this (/ (JR.toDouble _blueInt) 255.0))
         (JR.set-field! f_value this _tempValue))))
 (define (BasicColor.jnew_3 _alphaValue _value _name)

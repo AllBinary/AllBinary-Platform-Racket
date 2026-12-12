@@ -24,6 +24,7 @@
 (define ColorChangeEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorChangeEvent")
     (field [f_basicColor JR.null])
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
@@ -34,12 +35,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_basicColor this)))))))
 (define (ColorChangeEvent.jclassValue) ColorChangeEvent%)
+(JR.registerType "ColorChangeEvent" ColorChangeEvent%)
 
 (JR.registerClass! ColorChangeEvent% AllBinaryEventObject% #f)
 
 (define (ColorChangeEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

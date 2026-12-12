@@ -23,6 +23,7 @@
 (define PickedUpLayerInterfaceFactory%
   (class PickedUpLayerInterfaceFactoryBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickedUpLayerInterfaceFactory")
     (field [f_pickedUpLayerType JR.null])
     (field [f_iconLayer JR.null])
     (field [f_animationInterface JR.null])
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_pickedUpLayerType this)))))))
 (define (PickedUpLayerInterfaceFactory.jclassValue) PickedUpLayerInterfaceFactory%)
+(JR.registerType "PickedUpLayerInterfaceFactory" PickedUpLayerInterfaceFactory%)
 
 (JR.registerClass! PickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactoryBase% #f)
 

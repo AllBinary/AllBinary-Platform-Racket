@@ -21,9 +21,11 @@
 (define HealthInterfaceCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthInterfaceCompositeInterface")
     (define/public (jm_getHealthInterface_0)
       (raise (JR.newException "AbstractMethodError" "getHealthInterface")))))
 (define (HealthInterfaceCompositeInterface.jclassValue) HealthInterfaceCompositeInterface%)
+(JR.registerType "HealthInterfaceCompositeInterface" HealthInterfaceCompositeInterface%)
 
 (define (HealthInterfaceCompositeInterface.jinit_0 this)
   (void))

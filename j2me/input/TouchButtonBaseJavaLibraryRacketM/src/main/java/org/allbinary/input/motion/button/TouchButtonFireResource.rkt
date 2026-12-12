@@ -22,8 +22,10 @@
 
 (define TouchButtonFireResource%
   (class TouchButtonResource%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonFireResource")))
 (define (TouchButtonFireResource.jclassValue) TouchButtonFireResource%)
+(JR.registerType "TouchButtonFireResource" TouchButtonFireResource%)
 
 (JR.registerClass! TouchButtonFireResource% TouchButtonResource% #f)
 

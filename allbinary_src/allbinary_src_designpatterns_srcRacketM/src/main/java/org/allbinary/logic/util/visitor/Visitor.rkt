@@ -24,12 +24,14 @@
 (define Visitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.visitor.Visitor")
     (field [f_nullUtil JR.null])
     (define/public (jm_visit_1 _anyType)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_OBJECT (JR.get-field f_nullUtil this))))))))
 (define (Visitor.jclassValue) Visitor%)
+(JR.registerType "Visitor" Visitor%)
 
 (define Visitor.jcell_instance 'jnone)
 (define (Visitor.jstatic_instance)
@@ -38,7 +40,7 @@
 (define (Visitor.jsetstatic_instance value) (set! Visitor.jcell_instance value))
 
 (define (Visitor.jinit_0 this)
-    (JR.set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
   (void))
 (define (Visitor.jnew_0)
   (define this (new Visitor% [jclass "Visitor"]))

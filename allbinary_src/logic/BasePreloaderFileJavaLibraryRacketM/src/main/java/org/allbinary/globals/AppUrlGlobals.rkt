@@ -25,6 +25,7 @@
 (define AppUrlGlobals%
   (class UrlGlobalsInterface%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.globals.AppUrlGlobals")
     (field [f_path JR.null])
     (define/override (jm_isTestingMode_0)
     (let ()
@@ -50,6 +51,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_path this)))))))
 (define (AppUrlGlobals.jclassValue) AppUrlGlobals%)
+(JR.registerType "AppUrlGlobals" AppUrlGlobals%)
 
 (JR.registerClass! AppUrlGlobals% UrlGlobalsInterface% #f)
 
@@ -63,7 +65,7 @@
 
 (define (AppUrlGlobals.jinit_0 this)
   (UrlGlobalsInterface.jinit_0 this)
-    (JR.set-field! f_path this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_path this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
   (void))
 (define (AppUrlGlobals.jnew_0)
   (JR.clinitChain UrlGlobalsInterface%)

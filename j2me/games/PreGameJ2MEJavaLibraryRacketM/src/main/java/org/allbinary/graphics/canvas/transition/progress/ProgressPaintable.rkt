@@ -23,12 +23,14 @@
 (define ProgressPaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.canvas.transition.progress.ProgressPaintable")
     (field [f_progressCanvas JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_progressCanvas this) jm_paint2_1 _graphics))))))
 (define (ProgressPaintable.jclassValue) ProgressPaintable%)
+(JR.registerType "ProgressPaintable" ProgressPaintable%)
 
 (JR.registerClass! ProgressPaintable% Paintable% #f)
 

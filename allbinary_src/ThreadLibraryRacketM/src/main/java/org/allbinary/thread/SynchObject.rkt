@@ -20,8 +20,10 @@
 
 (define SynchObject%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.SynchObject")))
 (define (SynchObject.jclassValue) SynchObject%)
+(JR.registerType "SynchObject" SynchObject%)
 
 (define (SynchObject.jinit_0 this)
   (void))

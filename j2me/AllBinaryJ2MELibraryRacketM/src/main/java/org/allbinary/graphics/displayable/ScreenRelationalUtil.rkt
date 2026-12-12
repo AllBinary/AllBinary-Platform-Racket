@@ -10,6 +10,7 @@
 (define ScreenRelationalUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.ScreenRelationalUtil")
     (define/public (jm_getScaleImage_1 _image)
     (let ()
       (let/ec jreturn
@@ -34,12 +35,13 @@
     (define/public (jm_getScaledHeight_2 _aWidth _aHeight)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.d2i (* (JR.send this jm_getScaleWH_2 _aWidth _aHeight) (JR.toDouble _aHeight)))))))
+        (jreturn (JR.castIntegral 'INT (* (JR.send this jm_getScaleWH_2 _aWidth _aHeight) (JR.toDouble _aHeight)))))))
     (define/public (jm_getScaledHeightAdd_3 _aWidth _aHeight _add)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.d2i (* (JR.send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.toDouble _aHeight)))))))))
+        (jreturn (JR.castIntegral 'INT (* (JR.send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.toDouble _aHeight)))))))))
 (define (ScreenRelationalUtil.jclassValue) ScreenRelationalUtil%)
+(JR.registerType "ScreenRelationalUtil" ScreenRelationalUtil%)
 
 (define ScreenRelationalUtil.jcell_instance 'jnone)
 (define (ScreenRelationalUtil.jstatic_instance)

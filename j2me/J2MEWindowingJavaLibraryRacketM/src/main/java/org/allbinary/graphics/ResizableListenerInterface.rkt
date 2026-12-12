@@ -21,9 +21,11 @@
 (define ResizableListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ResizableListenerInterface")
     (define/public (jm_onResizable_1 _isResizable)
       (raise (JR.newException "AbstractMethodError" "onResizable")))))
 (define (ResizableListenerInterface.jclassValue) ResizableListenerInterface%)
+(JR.registerType "ResizableListenerInterface" ResizableListenerInterface%)
 
 (define (ResizableListenerInterface.jinit_0 this)
   (void))

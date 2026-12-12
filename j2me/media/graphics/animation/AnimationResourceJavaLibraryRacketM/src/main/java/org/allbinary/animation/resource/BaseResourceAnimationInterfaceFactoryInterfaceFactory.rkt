@@ -133,8 +133,8 @@
 (JR.registerType "BaseResourceAnimationInterfaceFactoryInterfaceFactory" BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
 
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     

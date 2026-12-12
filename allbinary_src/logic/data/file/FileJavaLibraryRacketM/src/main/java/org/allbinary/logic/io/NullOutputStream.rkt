@@ -23,6 +23,7 @@
 (define NullOutputStream%
   (class OutputStream%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.NullOutputStream")
     (define/override (jm_write_1 _b)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullOutputStream.jclassValue) NullOutputStream%)
+(JR.registerType "NullOutputStream" NullOutputStream%)
 
 (define NullOutputStream.jcell_NULL_OUTPUT_STREAM 'jnone)
 (define (NullOutputStream.jstatic_NULL_OUTPUT_STREAM)

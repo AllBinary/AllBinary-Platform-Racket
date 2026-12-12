@@ -24,6 +24,7 @@
 (define ColorFillPaintable%
   (class ColorFillBasePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.ColorFillPaintable")
     (field [f_displayInfoSingleton JR.null])
     (define/override (jm_paint_1 _graphics)
     (let ()
@@ -31,12 +32,13 @@
         (JR.send _graphics jm_setColor_1 (JR.get-field f_colorP this))
         (JR.send _graphics jm_fillRect_4 0 0 (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastWidth_0) (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHeight_0)))))))
 (define (ColorFillPaintable.jclassValue) ColorFillPaintable%)
+(JR.registerType "ColorFillPaintable" ColorFillPaintable%)
 
 (JR.registerClass! ColorFillPaintable% ColorFillBasePaintable% #f)
 
 (define (ColorFillPaintable.jinit_1 this _basicColor)
   (ColorFillBasePaintable.jinit_1 this _basicColor)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

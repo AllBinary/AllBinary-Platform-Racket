@@ -33,6 +33,7 @@
 (define ThreadFactoryUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.ThreadFactoryUtil")
     (field [f_logUtil JR.null])
     (define/public (jm_getInstanceGameCanvasRunnable_1 _runnable)
     (let ()
@@ -66,6 +67,7 @@
       (let/ec jreturn
         (JR.send _thread jm_start_0))))))
 (define (ThreadFactoryUtil.jclassValue) ThreadFactoryUtil%)
+(JR.registerType "ThreadFactoryUtil" ThreadFactoryUtil%)
 
 (define ThreadFactoryUtil.jcell_instance 'jnone)
 (define (ThreadFactoryUtil.jstatic_instance)
@@ -74,7 +76,7 @@
 (define (ThreadFactoryUtil.jsetstatic_instance value) (set! ThreadFactoryUtil.jcell_instance value))
 
 (define (ThreadFactoryUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (ThreadFactoryUtil.jnew_0)
   (define this (new ThreadFactoryUtil% [jclass "ThreadFactoryUtil"]))

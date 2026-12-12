@@ -9,6 +9,7 @@
 (define MathUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.MathUtil")
     (field [f_ACCURACY 0])
     (define/public (jm_getTotalDigits_1 _digits)
     (let ([_total JR.null])
@@ -38,10 +39,10 @@
       (let/ec jreturn
         (when (= _x 0)
             (begin
-            (jreturn 0.0)))
+            (jreturn (JR.toDouble 0.0))))
         (when (< _x 0)
             (begin
-            (jreturn (- 1.0))))
+            (jreturn (JR.toDouble (- 1.0)))))
         (set! _result (JR.toDouble _x))
         (begin
             (set! _index 0)
@@ -67,6 +68,7 @@
       (let/ec jreturn
         (jreturn (if (>= _value _value2) _value _value2)))))))
 (define (MathUtil.jclassValue) MathUtil%)
+(JR.registerType "MathUtil" MathUtil%)
 
 (define MathUtil.jcell_instance 'jnone)
 (define (MathUtil.jstatic_instance)
@@ -75,7 +77,7 @@
 (define (MathUtil.jsetstatic_instance value) (set! MathUtil.jcell_instance value))
 
 (define (MathUtil.jinit_0 this)
-    (JR.set-field! f_ACCURACY this 100)
+    (set-field! f_ACCURACY this 100)
   (void))
 (define (MathUtil.jnew_0)
   (define this (new MathUtil% [jclass "MathUtil"]))

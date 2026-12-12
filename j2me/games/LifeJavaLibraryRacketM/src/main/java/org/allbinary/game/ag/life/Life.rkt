@@ -23,6 +23,7 @@
 (define Life%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.life.Life")
     (field [f_lives 0])
     (field [f_startLives 0])
     (field [f_maxlives 0])
@@ -45,7 +46,7 @@
             (begin
             (if (<= (JR.i32 (+ (JR.get-field f_lives this) _lives)) (JR.send this jm_getMaxlives_0))
                 (begin
-                (JR.set-field! f_lives this (JR.i16 (JR.i32 (+ (JR.get-field f_lives this) _lives)))))
+                (JR.set-field! f_lives this (JR.castIntegral 'SHORT (JR.i32 (+ (JR.get-field f_lives this) _lives)))))
                 (begin
                 (JR.set-field! f_lives this (JR.send this jm_getMaxlives_0)))))))))
     (define/public (jm_isAlive_0)
@@ -75,7 +76,7 @@
             (begin
             (if (>= (JR.i32 (- (JR.get-field f_lives this) _lives)) 0)
                 (begin
-                (JR.set-field! f_lives this (JR.i16 (JR.i32 (- (JR.get-field f_lives this) _lives)))))
+                (JR.set-field! f_lives this (JR.castIntegral 'SHORT (JR.i32 (- (JR.get-field f_lives this) _lives)))))
                 (begin
                 (JR.set-field! f_lives this 0))))))))
     (define/public (jm_getStartLives_0)
@@ -87,6 +88,7 @@
       (let/ec jreturn
         (JR.set-field! f_startLives this _startLives))))))
 (define (Life.jclassValue) Life%)
+(JR.registerType "Life" Life%)
 
 (define Life.jcell_NO_LIFE 'jnone)
 (define (Life.jstatic_NO_LIFE)
@@ -114,9 +116,9 @@
 (define (Life.jm_createLife_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise (JR.newException "RuntimeException")))])
-            (jreturn (Life.jnew_2 (JR.i16 0) (JR.i16 0)))))))
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise (JR.newException "RuntimeException"))))])
+            (jreturn (Life.jnew_2 (JR.castIntegral 'SHORT 0) (JR.castIntegral 'SHORT 0)))))))
 
 
 

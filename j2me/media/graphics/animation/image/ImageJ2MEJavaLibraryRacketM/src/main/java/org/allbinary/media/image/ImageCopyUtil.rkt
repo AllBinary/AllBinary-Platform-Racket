@@ -27,6 +27,7 @@
 (define ImageCopyUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCopyUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_imageCreationUtil JR.null])
@@ -48,7 +49,7 @@
         (set! _image (JR.send (JR.get-field f_imageCreationUtil this) jm_createImageWH_2 (JR.send _originalImage jm_getWidth_0) (JR.send _originalImage jm_getHeight_0)))
         (if (JR.send _image jm_isMutable_0)
             (begin
-            (JR.className (JR.send _image jm_getGraphics_0))
+            (JR.send (JR.send _image jm_getGraphics_0) jm_drawImage_4 _originalImage 0 0 (JR.get-field f_anchor this))
             (jreturn _image))
             (begin
             (raise (JR.newException "Exception" "Not Mutable")))))))
@@ -59,8 +60,8 @@
             (begin
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_NO_COPY this) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) (JR.newException "Exception"))
             (jreturn _originalImage)))
-        (set! _newWidth (JR.d2i (* (JR.toDouble (JR.send _originalImage jm_getWidth_0)) _canvasScale)))
-        (set! _newHeight (JR.d2i (* (JR.toDouble (JR.send _originalImage jm_getHeight_0)) _canvasScale)))
+        (set! _newWidth (JR.castIntegral 'INT (* (JR.toDouble (JR.send _originalImage jm_getWidth_0)) _canvasScale)))
+        (set! _newHeight (JR.castIntegral 'INT (* (JR.toDouble (JR.send _originalImage jm_getHeight_0)) _canvasScale)))
         (when _resize
             (begin
             (when (< _newWidth _newHeight)
@@ -80,6 +81,7 @@
             (begin
             (raise (JR.newException "Exception" "Not Mutable")))))))))
 (define (ImageCopyUtil.jclassValue) ImageCopyUtil%)
+(JR.registerType "ImageCopyUtil" ImageCopyUtil%)
 
 (define ImageCopyUtil.jcell_instance 'jnone)
 (define (ImageCopyUtil.jstatic_instance)
@@ -88,13 +90,13 @@
 (define (ImageCopyUtil.jsetstatic_instance value) (set! ImageCopyUtil.jcell_instance value))
 
 (define (ImageCopyUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
-    (JR.set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
-    (JR.set-field! f_features this (Features.jm_getInstance_0))
-    (JR.set-field! f_NO_COPY this "J2ME does not need to copy images after initial loading")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_NO_COPY this "J2ME does not need to copy images after initial loading")
     (let ()
       (let/ec jreturn (void))))
 (define (ImageCopyUtil.jnew_0)

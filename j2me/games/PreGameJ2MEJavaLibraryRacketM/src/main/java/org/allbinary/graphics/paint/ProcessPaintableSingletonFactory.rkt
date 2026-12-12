@@ -21,8 +21,10 @@
 
 (define ProcessPaintableSingletonFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.ProcessPaintableSingletonFactory")))
 (define (ProcessPaintableSingletonFactory.jclassValue) ProcessPaintableSingletonFactory%)
+(JR.registerType "ProcessPaintableSingletonFactory" ProcessPaintableSingletonFactory%)
 
 (define ProcessPaintableSingletonFactory.jcell_SINGLETON 'jnone)
 (define (ProcessPaintableSingletonFactory.jstatic_SINGLETON)

@@ -22,6 +22,7 @@
 (define AnimationFactoryImageScaleUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.AnimationFactoryImageScaleUtil")
     (field [f_imageScaleUtil JR.null])
     (define/public (jm_createImage_5 _image _width _height _scaleWidth _scaleHeight)
     (let ([_scaledImage JR.null][_scaleX JR.null][_scaleY JR.null][_scaledWidth JR.null][_scaledHeight JR.null])
@@ -35,8 +36,8 @@
                 (begin
                 (set! _scaledImage _image))
                 (begin
-                (set! _scaledWidth (JR.d2i (* _scaleX (JR.toDouble _width))))
-                (set! _scaledHeight (JR.d2i (* _scaleY (JR.toDouble _height))))
+                (set! _scaledWidth (JR.castIntegral 'INT (* _scaleX (JR.toDouble _width))))
+                (set! _scaledHeight (JR.castIntegral 'INT (* _scaleY (JR.toDouble _height))))
                 (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_scale_3 _image _scaledWidth _scaledHeight)))))
             (begin
             (set! _scaledImage _image)))
@@ -54,11 +55,12 @@
                 (begin
                 (void))
                 (begin
-                (JR.set-field! f_dx _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (JR.get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX)))
-                (JR.set-field! f_dy _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (JR.get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY))))))
+                (JR.set-field! f_dx _animationFactoryInitializationVisitor (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX)))
+                (JR.set-field! f_dy _animationFactoryInitializationVisitor (JR.castIntegral 'INT (* (JR.toDouble (JR.get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY))))))
             (begin
             (void))))))))
 (define (AnimationFactoryImageScaleUtil.jclassValue) AnimationFactoryImageScaleUtil%)
+(JR.registerType "AnimationFactoryImageScaleUtil" AnimationFactoryImageScaleUtil%)
 
 (define AnimationFactoryImageScaleUtil.jcell_instance 'jnone)
 (define (AnimationFactoryImageScaleUtil.jstatic_instance)
@@ -67,7 +69,7 @@
 (define (AnimationFactoryImageScaleUtil.jsetstatic_instance value) (set! AnimationFactoryImageScaleUtil.jcell_instance value))
 
 (define (AnimationFactoryImageScaleUtil.jinit_0 this)
-    (JR.set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
+    (set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
   (void))
 (define (AnimationFactoryImageScaleUtil.jnew_0)
   (define this (new AnimationFactoryImageScaleUtil% [jclass "AnimationFactoryImageScaleUtil"]))

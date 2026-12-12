@@ -22,6 +22,7 @@
 (define EndGameInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.EndGameInfo")
     (field [f_NORMAL_GAME_OVER_WIN JR.null])
     (field [f_TEASER_DEMO_GAME_END_LAST_LEVEL JR.null])
     (field [f_TEASER_DEMO_GAME_END JR.null])
@@ -54,13 +55,14 @@
       (let/ec jreturn
         (JR.set-field! f_winStr this _winStr))))))
 (define (EndGameInfo.jclassValue) EndGameInfo%)
+(JR.registerType "EndGameInfo" EndGameInfo%)
 
 (define (EndGameInfo.jinit_0 this)
-    (JR.set-field! f_NORMAL_GAME_OVER_WIN this "You Won")
-    (JR.set-field! f_TEASER_DEMO_GAME_END_LAST_LEVEL this "End of Demo.")
-    (JR.set-field! f_TEASER_DEMO_GAME_END this "Demo Game Over.")
-    (JR.set-field! f_gameOverStr this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_winStr this (JR.get-field f_gameOverStr this))
+    (set-field! f_NORMAL_GAME_OVER_WIN this "You Won")
+    (set-field! f_TEASER_DEMO_GAME_END_LAST_LEVEL this "End of Demo.")
+    (set-field! f_TEASER_DEMO_GAME_END this "Demo Game Over.")
+    (set-field! f_gameOverStr this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_winStr this (JR.get-field f_gameOverStr this))
   (void))
 (define (EndGameInfo.jnew_0)
   (define this (new EndGameInfo% [jclass "EndGameInfo"]))

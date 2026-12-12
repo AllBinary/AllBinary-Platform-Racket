@@ -21,9 +21,11 @@
 (define MultiPlayerGameLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayerInterface")
     (define/public (jm_getMultiplayerBehavior_0)
       (raise (JR.newException "AbstractMethodError" "getMultiplayerBehavior")))))
 (define (MultiPlayerGameLayerInterface.jclassValue) MultiPlayerGameLayerInterface%)
+(JR.registerType "MultiPlayerGameLayerInterface" MultiPlayerGameLayerInterface%)
 
 (define (MultiPlayerGameLayerInterface.jinit_0 this)
   (void))

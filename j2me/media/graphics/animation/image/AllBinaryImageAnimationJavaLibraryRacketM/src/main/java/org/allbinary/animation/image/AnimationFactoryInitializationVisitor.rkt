@@ -25,6 +25,7 @@
 (define AnimationFactoryInitializationVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.AnimationFactoryInitializationVisitor")
     (field [f_width 0])
     (field [f_height 0])
     (field [f_dx 0])
@@ -49,6 +50,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_height this))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (AnimationFactoryInitializationVisitor.jclassValue) AnimationFactoryInitializationVisitor%)
+(JR.registerType "AnimationFactoryInitializationVisitor" AnimationFactoryInitializationVisitor%)
 
 (define (AnimationFactoryInitializationVisitor.jinit_0 this)
     

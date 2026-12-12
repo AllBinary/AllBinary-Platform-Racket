@@ -21,11 +21,13 @@
 (define IntermissionCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.IntermissionCompositeInterface")
     (define/public (jm_getStartIntermissionInterface_0)
       (raise (JR.newException "AbstractMethodError" "getStartIntermissionInterface")))
     (define/public (jm_getEndLevelIntermissionInterface_0)
       (raise (JR.newException "AbstractMethodError" "getEndLevelIntermissionInterface")))))
 (define (IntermissionCompositeInterface.jclassValue) IntermissionCompositeInterface%)
+(JR.registerType "IntermissionCompositeInterface" IntermissionCompositeInterface%)
 
 (define (IntermissionCompositeInterface.jinit_0 this)
   (void))

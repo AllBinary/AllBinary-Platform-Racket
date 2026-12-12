@@ -27,6 +27,7 @@
 (define CurrentlyPressedTouchButtonSingletonDebug%
   (class CurrentlyPressedTouchButtonSingleton%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.CurrentlyPressedTouchButtonSingletonDebug")
     (field [f_string JR.null])
     (field [f_listString JR.null])
     (field [f_appendText JR.null])
@@ -104,6 +105,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_string this)))))))
 (define (CurrentlyPressedTouchButtonSingletonDebug.jclassValue) CurrentlyPressedTouchButtonSingletonDebug%)
+(JR.registerType "CurrentlyPressedTouchButtonSingletonDebug" CurrentlyPressedTouchButtonSingletonDebug%)
 
 (JR.registerClass! CurrentlyPressedTouchButtonSingletonDebug% CurrentlyPressedTouchButtonSingleton% #f)
 
@@ -117,15 +119,15 @@
 
 (define (CurrentlyPressedTouchButtonSingletonDebug.jinit_0 this)
   (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
-    (JR.set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_listString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_appendText this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_PRESSED_AND_FIRED this "pressed & fired")
-    (JR.set-field! f_PRESSED_AND_NOT_FIRED this "pressed in button but not fired")
-    (JR.set-field! f_ASSOCIATED_RELEASED_AND_FIRED this "assoc. rel & fired")
-    (JR.set-field! f_RELEASED_AND_FIRED this "rel & fired 1")
-    (JR.set-field! f_RELEASED_AND_FIRED_2 this "rel & fired 2")
-    (JR.set-field! f_RELEASED_AND_NOT_FIRED this "rel & not fired")
+    (set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_listString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_appendText this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_PRESSED_AND_FIRED this "pressed & fired")
+    (set-field! f_PRESSED_AND_NOT_FIRED this "pressed in button but not fired")
+    (set-field! f_ASSOCIATED_RELEASED_AND_FIRED this "assoc. rel & fired")
+    (set-field! f_RELEASED_AND_FIRED this "rel & fired 1")
+    (set-field! f_RELEASED_AND_FIRED_2 this "rel & fired 2")
+    (set-field! f_RELEASED_AND_NOT_FIRED this "rel & not fired")
   (void))
 (define (CurrentlyPressedTouchButtonSingletonDebug.jnew_0)
   (JR.clinitChain CurrentlyPressedTouchButtonSingleton%)

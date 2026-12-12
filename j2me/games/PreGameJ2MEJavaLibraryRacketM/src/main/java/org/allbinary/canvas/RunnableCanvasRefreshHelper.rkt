@@ -23,12 +23,14 @@
 (define RunnableCanvasRefreshHelper%
   (class Processor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.RunnableCanvasRefreshHelper")
     (field [f_runnableCanvas JR.null])
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_runnableCanvas this) jm_repaint_0))))))
 (define (RunnableCanvasRefreshHelper.jclassValue) RunnableCanvasRefreshHelper%)
+(JR.registerType "RunnableCanvasRefreshHelper" RunnableCanvasRefreshHelper%)
 
 (JR.registerClass! RunnableCanvasRefreshHelper% Processor% #f)
 

@@ -64,7 +64,7 @@
 (define (GameFeatureItemStateListener.jsetstatic_toggleList value) (set! GameFeatureItemStateListener.jcell_toggleList value))
 
 (define (GameFeatureItemStateListener.jinit_1 this _gameOptionsForm)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ([_gameFeatureFactory JR.null])
       (let/ec jreturn

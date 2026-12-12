@@ -21,10 +21,12 @@
 (define ImageCompleteUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageCompleteUtil")
     (define/public (jm_waitForImage_2 _image _name)
     (let ()
       (let/ec jreturn (void))))))
 (define (ImageCompleteUtil.jclassValue) ImageCompleteUtil%)
+(JR.registerType "ImageCompleteUtil" ImageCompleteUtil%)
 
 (define ImageCompleteUtil.jcell_instance 'jnone)
 (define (ImageCompleteUtil.jstatic_instance)

@@ -31,6 +31,7 @@
 (define DemoRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoRunnable")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_demoGameMidlet JR.null])
@@ -38,8 +39,8 @@
     (define/public (jm_run_0)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 "GameCanvasRunnableInterface") jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
             (JR.send (JR.get-field f_demoGameMidlet this) jm_commandAction_2 (JR.get-field f_SET_DISPLAYABLE (MyCommandsFactory.jm_getInstance_0)) (ProgressCanvasFactory.jm_getInstance_0))
             (JR.send (JR.get-field f_demoGameMidlet this) jm_setGameCanvasRunnableInterface_1 (JR.send (JR.get-field f_demoGameMidlet this) jm_createDemoGameCanvasRunnableInterface_0))
@@ -49,10 +50,11 @@
             (JR.send (JR.get-field f_demoGameMidlet this) jm_postDemoSetup_0)
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))))))
 (define (DemoRunnable.jclassValue) DemoRunnable%)
+(JR.registerType "DemoRunnable" DemoRunnable%)
 
 (define (DemoRunnable.jinit_1 this _demoGameMidlet)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     (let ()

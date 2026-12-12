@@ -77,7 +77,7 @@
 
 (define (FeaturedResourceRelativeRelationshipFactory.jinit_0 this)
   (FeaturedResourceFactory.jinit_0 this)
-    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (FeaturedResourceRelativeRelationshipFactory.jnew_0)

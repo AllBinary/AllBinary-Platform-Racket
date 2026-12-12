@@ -22,6 +22,7 @@
 (define CommandUriAction%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.content.CommandUriAction")
     (field [f_logUtil JR.null])
     (define/public (jm_add_2 _command _url)
     (let ()
@@ -30,6 +31,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CommandUriAction.jclassValue) CommandUriAction%)
+(JR.registerType "CommandUriAction" CommandUriAction%)
 
 (define CommandUriAction.jcell_instance 'jnone)
 (define (CommandUriAction.jstatic_instance)
@@ -38,7 +40,7 @@
 (define (CommandUriAction.jsetstatic_instance value) (set! CommandUriAction.jcell_instance value))
 
 (define (CommandUriAction.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (CommandUriAction.jnew_0)
   (define this (new CommandUriAction% [jclass "CommandUriAction"]))

@@ -22,8 +22,10 @@
 
 (define AbFileOutputStream%
   (class FileOutputStream%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.AbFileOutputStream")))
 (define (AbFileOutputStream.jclassValue) AbFileOutputStream%)
+(JR.registerType "AbFileOutputStream" AbFileOutputStream%)
 
 (define (AbFileOutputStream.jinit_2 this _name _append)
   (JR.superInit this 'jsuper_2 _name _append)

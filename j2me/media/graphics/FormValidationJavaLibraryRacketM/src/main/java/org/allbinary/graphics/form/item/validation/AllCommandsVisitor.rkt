@@ -24,11 +24,13 @@
 (define AllCommandsVisitor%
   (class Visitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.AllCommandsVisitor")
     (define/override (jm_visit_1 _anyType)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))))
 (define (AllCommandsVisitor.jclassValue) AllCommandsVisitor%)
+(JR.registerType "AllCommandsVisitor" AllCommandsVisitor%)
 
 (JR.registerClass! AllCommandsVisitor% Visitor% #f)
 

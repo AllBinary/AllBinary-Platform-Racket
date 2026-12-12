@@ -71,10 +71,10 @@
 
 (define (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
-    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
-    (JR.set-field! f_SOURCE_ID this (JR.get-field f_MOTION_GESTURE_SOURCE_ID (JR.get-field f_gameKeyEventFactory this)))
-    (JR.set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
-    (JR.set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (set-field! f_SOURCE_ID this (JR.get-field f_MOTION_GESTURE_SOURCE_ID (JR.get-field f_gameKeyEventFactory this)))
+    (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
+    (set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
     
     (let ()
       (let/ec jreturn

@@ -73,9 +73,9 @@
 
 (define (IndexedBasicArrayListCache.jinit_0 this)
   (BaseBasicArrayListCache.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_size this 0)
-    (JR.set-field! f_index this 0)
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_size this 0)
+    (set-field! f_index this 0)
     (let ()
       (let/ec jreturn (void))))
 (define (IndexedBasicArrayListCache.jnew_0)

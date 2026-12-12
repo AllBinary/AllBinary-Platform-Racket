@@ -23,8 +23,10 @@
 
 (define PropertyInitUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.PropertyInitUtil")))
 (define (PropertyInitUtil.jclassValue) PropertyInitUtil%)
+(JR.registerType "PropertyInitUtil" PropertyInitUtil%)
 
 (define PropertyInitUtil.jcell_instance 'jnone)
 (define (PropertyInitUtil.jstatic_instance)

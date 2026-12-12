@@ -24,11 +24,13 @@
 (define NullAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.NullAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (NullAIFactory.jstatic_NULL_AI)))))))
 (define (NullAIFactory.jclassValue) NullAIFactory%)
+(JR.registerType "NullAIFactory" NullAIFactory%)
 
 (define NullAIFactory.jcell_NULL_AI 'jnone)
 (define (NullAIFactory.jstatic_NULL_AI)

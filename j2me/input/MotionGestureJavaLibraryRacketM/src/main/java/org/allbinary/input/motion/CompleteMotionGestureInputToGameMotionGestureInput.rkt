@@ -36,13 +36,14 @@
 (define CompleteMotionGestureInputToGameMotionGestureInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.CompleteMotionGestureInputToGameMotionGestureInput")
     (field [f_logUtil JR.null])
     (define/public (jm_init_0)
     (let ([_commonStrings JR.null][_motionGestureConfiguration JR.null][_touchMotionGestureFactory JR.null][_list JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)))])
             (PreLogUtil.jm_put_3 "Compound Motion Gestures" this (JR.get-field f_INIT _commonStrings))
             (set! _motionGestureConfiguration (MotionGestureConfigurationFactory.jm_getInstance_0))
             (set! _touchMotionGestureFactory (TouchMotionGestureFactory.jm_getInstance_0))
@@ -74,6 +75,7 @@
             (JR.send _list jm_add_1 (JR.get-field f_RELEASED _touchMotionGestureFactory))
             (JR.send _motionGestureConfiguration jm_addMotionGestureAction_2 _list (ReleaseTouchInputToGameKeyEventAction.jm_getInstance_0))))))))
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jclassValue) CompleteMotionGestureInputToGameMotionGestureInput%)
+(JR.registerType "CompleteMotionGestureInputToGameMotionGestureInput" CompleteMotionGestureInputToGameMotionGestureInput%)
 
 (define CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance 'jnone)
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jstatic_instance)
@@ -82,7 +84,7 @@
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jsetstatic_instance value) (set! CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance value))
 
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jnew_0)
   (define this (new CompleteMotionGestureInputToGameMotionGestureInput% [jclass "CompleteMotionGestureInputToGameMotionGestureInput"]))

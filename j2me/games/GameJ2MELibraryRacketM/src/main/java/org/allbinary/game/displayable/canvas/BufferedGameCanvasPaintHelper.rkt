@@ -61,12 +61,12 @@
 
 (define (BufferedGameCanvasPaintHelper.jinit_1 this _gameCanvas)
   (ProcessPaintable.jinit_0 this)
-    (JR.set-field! f_gameCanvas this (NullCanvas.jstatic_NULL_CANVAS))
-    (JR.set-field! f_offScreenImage this (JR.newArray JR.null (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
-    (JR.set-field! f_previousImage this (NullImage.jstatic_NULL_IMAGE))
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
-    (JR.set-field! f_drawCircularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 (JR.i32 (- (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES) 1)) (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_gameCanvas this (NullCanvas.jstatic_NULL_CANVAS))
+    (set-field! f_offScreenImage this (JR.newArray JR.null (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
+    (set-field! f_previousImage this (NullImage.jstatic_NULL_IMAGE))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
+    (set-field! f_drawCircularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 (JR.i32 (- (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES) 1)) (BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES)))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (raise (JR.newException "Exception" "No Longer Used")))))

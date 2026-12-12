@@ -23,9 +23,11 @@
 (define PlayerGameInputCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlayerGameInputCompositeInterface")
     (define/public (jm_getPlayerGameInput_0)
       (raise (JR.newException "AbstractMethodError" "getPlayerGameInput")))))
 (define (PlayerGameInputCompositeInterface.jclassValue) PlayerGameInputCompositeInterface%)
+(JR.registerType "PlayerGameInputCompositeInterface" PlayerGameInputCompositeInterface%)
 
 (define (PlayerGameInputCompositeInterface.jinit_0 this)
   (void))

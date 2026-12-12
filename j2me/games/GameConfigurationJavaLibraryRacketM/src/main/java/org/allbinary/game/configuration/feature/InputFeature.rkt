@@ -22,8 +22,10 @@
 
 (define InputFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.InputFeature")))
 (define (InputFeature.jclassValue) InputFeature%)
+(JR.registerType "InputFeature" InputFeature%)
 
 (JR.registerClass! InputFeature% Feature% #f)
 

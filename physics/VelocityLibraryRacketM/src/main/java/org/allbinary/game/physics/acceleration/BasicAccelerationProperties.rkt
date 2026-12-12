@@ -21,6 +21,7 @@
 (define BasicAccelerationProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.acceleration.BasicAccelerationProperties")
     (field [f_forward 0])
     (field [f_reverse 0])
     (define/public (jm_setReverse_1 _reverse)
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_forward this)))))))
 (define (BasicAccelerationProperties.jclassValue) BasicAccelerationProperties%)
+(JR.registerType "BasicAccelerationProperties" BasicAccelerationProperties%)
 
 (define (BasicAccelerationProperties.jinit_2 this _forward _reverse)
     

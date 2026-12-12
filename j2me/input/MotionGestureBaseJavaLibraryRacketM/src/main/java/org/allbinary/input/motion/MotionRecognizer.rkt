@@ -21,6 +21,7 @@
 (define MotionRecognizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.MotionRecognizer")
     (define/public (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (MotionRecognizer.jclassValue) MotionRecognizer%)
+(JR.registerType "MotionRecognizer" MotionRecognizer%)
 
 (define (MotionRecognizer.jinit_0 this)
   (void))

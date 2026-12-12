@@ -20,8 +20,10 @@
 
 (define GameLayerBehavior%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.behavior.GameLayerBehavior")))
 (define (GameLayerBehavior.jclassValue) GameLayerBehavior%)
+(JR.registerType "GameLayerBehavior" GameLayerBehavior%)
 
 (define (GameLayerBehavior.jinit_0 this)
   (void))

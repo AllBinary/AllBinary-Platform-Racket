@@ -25,10 +25,12 @@
 (define NoBasicConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.NoBasicConstantVelocityMovement")
     (define/override (jm_process_1 _layer)
     (let ()
       (let/ec jreturn (void))))))
 (define (NoBasicConstantVelocityMovement.jclassValue) NoBasicConstantVelocityMovement%)
+(JR.registerType "NoBasicConstantVelocityMovement" NoBasicConstantVelocityMovement%)
 
 (JR.registerClass! NoBasicConstantVelocityMovement% BasicConstantVelocityMovement% #f)
 

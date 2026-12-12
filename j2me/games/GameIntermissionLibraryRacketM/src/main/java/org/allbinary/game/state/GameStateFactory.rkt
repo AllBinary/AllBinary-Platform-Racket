@@ -23,6 +23,7 @@
 (define GameStateFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.state.GameStateFactory")
     (field [f_index 0])
     (field [f_NO_GAME_STATE JR.null])
     (field [f_PLAYING_GAME_STATE JR.null])
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (GameState.jnew_2 _name (let ([jvalue (JR.get-field f_index this)]) (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))) jvalue))))))))
 (define (GameStateFactory.jclassValue) GameStateFactory%)
+(JR.registerType "GameStateFactory" GameStateFactory%)
 
 (define GameStateFactory.jcell_instance 'jnone)
 (define (GameStateFactory.jstatic_instance)
@@ -41,11 +43,11 @@
 (define (GameStateFactory.jsetstatic_instance value) (set! GameStateFactory.jcell_instance value))
 
 (define (GameStateFactory.jinit_0 this)
-    (JR.set-field! f_index this 0)
-    (JR.set-field! f_NO_GAME_STATE this (JR.send this jm_createGameState_1 "NO_GAME_STATE"))
-    (JR.set-field! f_PLAYING_GAME_STATE this (JR.send this jm_createGameState_1 "PLAYING_GAME_STATE"))
-    (JR.set-field! f_SHOW_END_RESULT_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_END_RESULT_GAME_STATE"))
-    (JR.set-field! f_SHOW_HIGH_SCORE_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_HIGH_SCORE_GAME_STATE"))
+    (set-field! f_index this 0)
+    (set-field! f_NO_GAME_STATE this (JR.send this jm_createGameState_1 "NO_GAME_STATE"))
+    (set-field! f_PLAYING_GAME_STATE this (JR.send this jm_createGameState_1 "PLAYING_GAME_STATE"))
+    (set-field! f_SHOW_END_RESULT_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_END_RESULT_GAME_STATE"))
+    (set-field! f_SHOW_HIGH_SCORE_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_HIGH_SCORE_GAME_STATE"))
     (let ()
       (let/ec jreturn (void))))
 (define (GameStateFactory.jnew_0)

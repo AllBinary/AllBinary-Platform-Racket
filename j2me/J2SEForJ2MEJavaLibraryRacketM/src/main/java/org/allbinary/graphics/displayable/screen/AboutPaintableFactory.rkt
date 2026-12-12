@@ -24,8 +24,10 @@
 (define AboutPaintableFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.AboutPaintableFactory")
     (field [f_paintableArray JR.null])))
 (define (AboutPaintableFactory.jclassValue) AboutPaintableFactory%)
+(JR.registerType "AboutPaintableFactory" AboutPaintableFactory%)
 
 (define AboutPaintableFactory.jcell_instance 'jnone)
 (define (AboutPaintableFactory.jstatic_instance)
@@ -34,7 +36,7 @@
 (define (AboutPaintableFactory.jsetstatic_instance value) (set! AboutPaintableFactory.jcell_instance value))
 
 (define (AboutPaintableFactory.jinit_0 this)
-    (JR.set-field! f_paintableArray this (vector (NullPaintable.jm_getInstance_0)))
+    (set-field! f_paintableArray this (vector (NullPaintable.jm_getInstance_0)))
     (let ([_INFO JR.null][_DEVELOPERS JR.null])
       (let/ec jreturn
         (set! _INFO (vector "Built with the" "AllBinary Platform" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Comments or Questions:" "support@allbinary.com"))

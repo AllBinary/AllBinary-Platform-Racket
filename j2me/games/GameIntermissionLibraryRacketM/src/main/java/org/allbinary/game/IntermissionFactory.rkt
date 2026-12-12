@@ -22,11 +22,13 @@
 (define IntermissionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.IntermissionFactory")
     (field [f_START_LEVEL_INTERMISSION_GAME_STATE JR.null])
     (field [f_WAIT_LEVEL_INTERMISSION_GAME_STATE JR.null])
     (field [f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE JR.null])
     (field [f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE JR.null])))
 (define (IntermissionFactory.jclassValue) IntermissionFactory%)
+(JR.registerType "IntermissionFactory" IntermissionFactory%)
 
 (define IntermissionFactory.jcell_instance 'jnone)
 (define (IntermissionFactory.jstatic_instance)
@@ -35,10 +37,10 @@
 (define (IntermissionFactory.jsetstatic_instance value) (set! IntermissionFactory.jcell_instance value))
 
 (define (IntermissionFactory.jinit_0 this)
-    (JR.set-field! f_START_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "START_LEVEL_INTERMISSION_GAME_STATE"))
-    (JR.set-field! f_WAIT_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
-    (JR.set-field! f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))
-    (JR.set-field! f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE"))
+    (set-field! f_START_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "START_LEVEL_INTERMISSION_GAME_STATE"))
+    (set-field! f_WAIT_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "WAIT_LEVEL_INTERMISSION_GAME_STATE"))
+    (set-field! f_SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "SHOW_RESULTS_LEVEL_INTERMISSION_GAME_STATE"))
+    (set-field! f_SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE this (JR.send (GameStateFactory.jm_getInstance_0) jm_createGameState_1 "SHOW_HIGH_SCORE_LEVEL_INTERMISSION_GAME_STATE"))
   (void))
 (define (IntermissionFactory.jnew_0)
   (define this (new IntermissionFactory% [jclass "IntermissionFactory"]))

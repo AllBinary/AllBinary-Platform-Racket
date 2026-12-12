@@ -23,6 +23,7 @@
 (define CompoundAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.compound.CompoundAnimationInterface")
     (define/public (jm_nextAnimation_0)
       (raise (JR.newException "AbstractMethodError" "nextAnimation")))
     (define/public (jm_previousAnimation_0)
@@ -32,6 +33,7 @@
     (define/public (jm_getCurrentAnimation_0)
       (raise (JR.newException "AbstractMethodError" "getCurrentAnimation")))))
 (define (CompoundAnimationInterface.jclassValue) CompoundAnimationInterface%)
+(JR.registerType "CompoundAnimationInterface" CompoundAnimationInterface%)
 
 (define (CompoundAnimationInterface.jinit_0 this)
   (void))

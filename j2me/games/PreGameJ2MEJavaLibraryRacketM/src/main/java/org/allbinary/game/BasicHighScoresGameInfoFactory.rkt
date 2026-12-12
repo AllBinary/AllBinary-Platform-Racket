@@ -25,9 +25,11 @@
 (define BasicHighScoresGameInfoFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.BasicHighScoresGameInfoFactory")
     (field [f_MULTI_PLAYER_SERVER JR.null])
     (field [f_SINGLE_PLAYER_SERVER JR.null])))
 (define (BasicHighScoresGameInfoFactory.jclassValue) BasicHighScoresGameInfoFactory%)
+(JR.registerType "BasicHighScoresGameInfoFactory" BasicHighScoresGameInfoFactory%)
 
 (define BasicHighScoresGameInfoFactory.jcell_SINGLETON 'jnone)
 (define (BasicHighScoresGameInfoFactory.jstatic_SINGLETON)
@@ -36,8 +38,8 @@
 (define (BasicHighScoresGameInfoFactory.jsetstatic_SINGLETON value) (set! BasicHighScoresGameInfoFactory.jcell_SINGLETON value))
 
 (define (BasicHighScoresGameInfoFactory.jinit_0 this)
-    (JR.set-field! f_MULTI_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_MULTI_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
-    (JR.set-field! f_SINGLE_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_SINGLE_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
+    (set-field! f_MULTI_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_MULTI_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
+    (set-field! f_SINGLE_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_SINGLE_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
   (void))
 (define (BasicHighScoresGameInfoFactory.jnew_0)
   (define this (new BasicHighScoresGameInfoFactory% [jclass "BasicHighScoresGameInfoFactory"]))

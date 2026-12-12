@@ -22,6 +22,7 @@
 (define ShaderManager%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderManager")
     (field [f_commonStrings JR.null])
     (field [f_LOAD_SHADER JR.null])
     (field [f___VERSION__ JR.null])
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.i32 (- 1))))))))
 (define (ShaderManager.jclassValue) ShaderManager%)
+(JR.registerType "ShaderManager" ShaderManager%)
 
 (define ShaderManager.jcell_instance 'jnone)
 (define (ShaderManager.jstatic_instance)
@@ -44,9 +46,9 @@
 (define (ShaderManager.jsetstatic_instance value) (set! ShaderManager.jcell_instance value))
 
 (define (ShaderManager.jinit_2 this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_LOAD_SHADER this "loadShader")
-    (JR.set-field! f___VERSION__ this "__VERSION__")
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_LOAD_SHADER this "loadShader")
+    (set-field! f___VERSION__ this "__VERSION__")
     
     
     (let ()

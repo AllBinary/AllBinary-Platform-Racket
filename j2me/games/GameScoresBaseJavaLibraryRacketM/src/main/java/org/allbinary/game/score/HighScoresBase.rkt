@@ -24,6 +24,7 @@
 (define HighScoresBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresBase")
     (field [f_commonStrings JR.null])
     (define/public (jm_fetchHighScores_2 _gameInfo _highScoresResultsListener)
     (let ()
@@ -38,9 +39,10 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (HighScoresBase.jclassValue) HighScoresBase%)
+(JR.registerType "HighScoresBase" HighScoresBase%)
 
 (define (HighScoresBase.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (HighScoresBase.jnew_0)

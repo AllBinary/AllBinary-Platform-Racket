@@ -23,9 +23,11 @@
 (define TickableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tick.TickableInterface")
     (define/public (jm_processTick_1 _allBinaryLayerManager)
       (raise (JR.newException "AbstractMethodError" "processTick")))))
 (define (TickableInterface.jclassValue) TickableInterface%)
+(JR.registerType "TickableInterface" TickableInterface%)
 
 (define (TickableInterface.jinit_0 this)
   (void))

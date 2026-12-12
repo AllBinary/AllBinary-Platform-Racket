@@ -25,11 +25,13 @@
 (define CountedPickedUpLayerInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryInterface")
     (define/public (jm_getId_0)
       (raise (JR.newException "AbstractMethodError" "getId")))
     (define/public (jm_getTotal_0)
       (raise (JR.newException "AbstractMethodError" "getTotal")))))
 (define (CountedPickedUpLayerInterfaceFactoryInterface.jclassValue) CountedPickedUpLayerInterfaceFactoryInterface%)
+(JR.registerType "CountedPickedUpLayerInterfaceFactoryInterface" CountedPickedUpLayerInterfaceFactoryInterface%)
 
 (define (CountedPickedUpLayerInterfaceFactoryInterface.jinit_0 this)
   (void))

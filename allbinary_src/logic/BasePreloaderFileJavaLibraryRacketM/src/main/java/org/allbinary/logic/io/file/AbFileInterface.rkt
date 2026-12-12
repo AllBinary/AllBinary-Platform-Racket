@@ -24,6 +24,7 @@
 (define AbFileInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.AbFileInterface")
     (define/public (jm_canRead_0)
       (raise (JR.newException "AbstractMethodError" "canRead")))
     (define/public (jm_canWrite_0)
@@ -73,6 +74,7 @@
     (define/public (jm_toURI_0)
       (raise (JR.newException "AbstractMethodError" "toURI")))))
 (define (AbFileInterface.jclassValue) AbFileInterface%)
+(JR.registerType "AbFileInterface" AbFileInterface%)
 
 (define (AbFileInterface.jinit_0 this)
   (void))

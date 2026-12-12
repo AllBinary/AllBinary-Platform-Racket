@@ -24,6 +24,7 @@
 (define InputProbability%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.InputProbability")
     (field [f_likelyhoodIntegerArray JR.null])
     (field [f_repeatLikelyhoodIntegerArray JR.null])
     (field [f_max 0])
@@ -51,6 +52,7 @@
         (JR.send _hashtable jm_put_2 (InputProbability.jstatic_INPUT_PROBABILITY) this)
         (jreturn _hashtable))))))
 (define (InputProbability.jclassValue) InputProbability%)
+(JR.registerType "InputProbability" InputProbability%)
 
 (define InputProbability.jcell_INPUT_PROBABILITY 'jnone)
 (define (InputProbability.jstatic_INPUT_PROBABILITY)

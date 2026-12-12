@@ -22,8 +22,10 @@
 
 (define NullWaitGameRunnable%
   (class GameRunnable%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.NullWaitGameRunnable")))
 (define (NullWaitGameRunnable.jclassValue) NullWaitGameRunnable%)
+(JR.registerType "NullWaitGameRunnable" NullWaitGameRunnable%)
 
 (JR.registerClass! NullWaitGameRunnable% GameRunnable% #f)
 

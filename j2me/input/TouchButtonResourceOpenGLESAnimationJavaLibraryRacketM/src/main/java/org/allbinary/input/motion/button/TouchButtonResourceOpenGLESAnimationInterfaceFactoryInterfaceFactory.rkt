@@ -26,6 +26,7 @@
 (define TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%
   (class TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory")
     (inherit/super jm_initImageCache_2)
     (define/override (jm_init_1 _level)
     (let ()
@@ -40,6 +41,7 @@
             (begin
             (jreturn #f))))))))
 (define (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory.jclassValue) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%)
+(JR.registerType "TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory" TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory%)
 
 (JR.registerClass! TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory% TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory% #f)
 

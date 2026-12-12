@@ -62,7 +62,7 @@
                         (set! _currentLength (JR.i32 (- _size _offset)))))
                     (when (not (= (JR.i32 (+ _offset _currentLength)) _size))
                         (begin
-                        (let/ec jbreak (let jloop () (when (and (> _currentLength 0) (not (eq? (JR.send (vector-ref _stringArray _index) jm_charAt_1 (JR.i32 (+ _offset _currentLength))) 32)))
+                        (let/ec jbreak (let jloop () (when (and (> _currentLength 0) (not (eq? (JR.valueCall (vector-ref _stringArray _index) 'jm_charAt_1 (JR.i32 (+ _offset _currentLength))) 32)))
                                 (let/ec jcontinue
                             (set! _currentLength (JR.i32 (- _currentLength 1)))) (jloop))))
                         (when (<= _currentLength 4)
@@ -83,8 +83,8 @@
 (define (DrawStringUtil.jsetstatic_instance value) (set! DrawStringUtil.jcell_instance value))
 
 (define (DrawStringUtil.jinit_0 this)
-    (JR.set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
   (void))
 (define (DrawStringUtil.jnew_0)
   (define this (new DrawStringUtil% [jclass "DrawStringUtil"]))

@@ -26,6 +26,7 @@
 (define CompositeShaderUpdater%
   (class ShaderUpdater%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.CompositeShaderUpdater")
     (field [f_commonSeps JR.null])
     (define/public (jm_onSurfaceCreated_3 _gl _eglConfig _programHandle)
     (let ()
@@ -34,6 +35,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CompositeShaderUpdater.jclassValue) CompositeShaderUpdater%)
+(JR.registerType "CompositeShaderUpdater" CompositeShaderUpdater%)
 
 (JR.registerClass! CompositeShaderUpdater% ShaderUpdater% #f)
 
@@ -47,7 +49,7 @@
 
 (define (CompositeShaderUpdater.jinit_4 this _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)
   (ShaderUpdater.jinit_0 this)
-    (JR.set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
+    (set-field! f_commonSeps this (CommonSeps.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (CompositeShaderUpdater.jnew_4 _uniformBlockArray _uniformArray _attributeArray _attributeHandleArray)

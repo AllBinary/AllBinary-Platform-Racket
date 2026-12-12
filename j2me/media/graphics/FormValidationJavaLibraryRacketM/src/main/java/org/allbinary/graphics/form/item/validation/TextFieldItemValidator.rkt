@@ -27,6 +27,7 @@
 (define TextFieldItemValidator%
   (class ValidatorBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.TextFieldItemValidator")
     (field [f_textFieldItem JR.null])
     (field [f_min 0])
     (field [f_max 0])
@@ -69,6 +70,7 @@
                 (JR.send _list jm_add_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _name) jm_append_1 " is to long") jm_toString_0)))))))
         (jreturn _list))))))
 (define (TextFieldItemValidator.jclassValue) TextFieldItemValidator%)
+(JR.registerType "TextFieldItemValidator" TextFieldItemValidator%)
 
 (JR.registerClass! TextFieldItemValidator% ValidatorBase% #f)
 

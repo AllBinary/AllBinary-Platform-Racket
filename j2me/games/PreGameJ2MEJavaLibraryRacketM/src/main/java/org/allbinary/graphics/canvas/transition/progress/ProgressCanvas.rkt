@@ -211,40 +211,40 @@
   (RunnableCanvas.jinit_3 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (JR.get-field f_EMPTY_CHILD_NAME_LIST (CanvasStrings.jm_getInstance_0)) #f)
     
     
-    (JR.set-field! f_GAUGE_PAINTABLE this (ProgressPaintable.jnew_1 this))
-    (JR.set-field! f_maxValue this 100.0)
+    (set-field! f_GAUGE_PAINTABLE this (ProgressPaintable.jnew_1 this))
+    (set-field! f_maxValue this 100.0)
     
-    (JR.set-field! f_TEXT this (JR.get-field f_LOADING (JR.get-field f_commonStrings this)))
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
-    (JR.set-field! f_allbinaryMidlet this (AllBinaryMidlet.jm_getNullInstance_0))
+    (set-field! f_TEXT this (JR.get-field f_LOADING (JR.get-field f_commonStrings this)))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_allbinaryMidlet this (AllBinaryMidlet.jm_getNullInstance_0))
     
-    (JR.set-field! f_text this (JR.get-field f_TEXT this))
-    (JR.set-field! f_background this #t)
-    (JR.set-field! f_paintable this (JR.get-field f_GAUGE_PAINTABLE this))
-    (JR.set-field! f_inProgress this #f)
-    (JR.set-field! f_IN_GAME_PROCESSOR this (let* (
+    (set-field! f_text this (JR.get-field f_TEXT this))
+    (set-field! f_background this #t)
+    (set-field! f_paintable this (JR.get-field f_GAUGE_PAINTABLE this))
+    (set-field! f_inProgress this #f)
+    (set-field! f_IN_GAME_PROCESSOR this (let* (
       [_pathFindingThreadPool (PathFindingThreadPool.jm_getInstance_0)]
       [janon_m1 (lambda (janonSelf)
     (let ()
       (let/ec jreturn
-            (JR.send (JR.get-field f_pathFindingThreadPool this) jm_runAPriorityTask_0))))]
+            (send (get-field f_pathFindingThreadPool this) jm_runAPriorityTask_0))))]
       [janon (new (class (Processor.jclassValue) (super-new)
         (define/override (jm_process_0) (janon_m1 this))) [jclass "Processor"])])
     (JR.clinitChain (Processor.jclassValue))
     (Processor.jinit_0 janon)
     janon))
-    (JR.set-field! f_inGameProcessor this (Processor.jm_getInstance_0))
-    (JR.set-field! f_progressEndListener this (ProgressEndListener.jstatic_instance))
-    (JR.set-field! f_backgroundLabel this "Background AI Game Loading...")
-    (JR.set-field! f_START_BACKGROUND this "startBackground")
-    (JR.set-field! f_ADD_PORTION this "addPortion")
-    (JR.set-field! f_ADD_EARLY_PORTION this "addEarlyPortion")
+    (set-field! f_inGameProcessor this (Processor.jm_getInstance_0))
+    (set-field! f_progressEndListener this (ProgressEndListener.jstatic_instance))
+    (set-field! f_backgroundLabel this "Background AI Game Loading...")
+    (set-field! f_START_BACKGROUND this "startBackground")
+    (set-field! f_ADD_PORTION this "addPortion")
+    (set-field! f_ADD_EARLY_PORTION this "addEarlyPortion")
     (let ()
       (let/ec jreturn
         (void)
         (JR.set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (JR.set-field! f_gauge this (ABCustomGaugeItem.jnew_5 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.d2i (JR.get-field f_maxValue this)) 0 _backgroundBasicColor _foregroundBasicColor)))))
+        (JR.set-field! f_gauge this (ABCustomGaugeItem.jnew_5 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.castIntegral 'INT (JR.get-field f_maxValue this)) 0 _backgroundBasicColor _foregroundBasicColor)))))
 (define (ProgressCanvas.jnew_3 _title _backgroundBasicColor _foregroundBasicColor)
   (JR.clinitChain RunnableCanvas%)
   (define this (new ProgressCanvas% [jclass "ProgressCanvas"]))

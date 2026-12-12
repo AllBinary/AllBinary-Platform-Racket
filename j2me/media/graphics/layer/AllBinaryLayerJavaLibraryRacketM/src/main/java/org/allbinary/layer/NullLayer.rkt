@@ -23,10 +23,12 @@
 (define NullLayer%
   (class Layer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.NullLayer")
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullLayer.jclassValue) NullLayer%)
+(JR.registerType "NullLayer" NullLayer%)
 
 (JR.registerClass! NullLayer% Layer% #f)
 

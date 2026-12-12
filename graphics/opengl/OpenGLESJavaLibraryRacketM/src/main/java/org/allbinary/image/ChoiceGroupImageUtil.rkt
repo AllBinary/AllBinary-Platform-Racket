@@ -25,6 +25,7 @@
 (define ChoiceGroupImageUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.ChoiceGroupImageUtil")
     (define/public (jm_init_0)
     (let ([_features JR.null][_choiceGroupFactory JR.null][_imageArray JR.null][_preResourceImageUtil JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
@@ -43,8 +44,45 @@
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))
             (JR.send _choiceGroupFactory jm_init_1 _imageArray))))))
     (define/public (jm_update_1 jp1)
-      (cond))))
+      (cond
+        [(and (JR.namedInstance? jp1 "GL"))
+         ((lambda (_gl)
+    (let ([_features JR.null][_choiceGroupFactory JR.null][_imageArray JR.null][_preResourceImageUtil JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _features (Features.jm_getInstance_0))
+        (set! _choiceGroupFactory (ChoiceGroupImageFactory.jm_getInstance_0))
+        (set! _imageArray (JR.send _choiceGroupFactory jm_getImageArray_0))
+        (when (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
+            (begin
+            (set! _preResourceImageUtil (PreResourceImageUtil.jm_getInstance_0))
+            (set! _size (JR.length _imageArray))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.send _preResourceImageUtil jm_updateGL_2 _gl (vector-ref _imageArray _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (JR.send _choiceGroupFactory jm_init_1 _imageArray)))) jp1)]
+        [else
+         ((lambda (_graphics)
+    (let ([_features JR.null][_choiceGroupFactory JR.null][_imageArray JR.null][_preResourceImageUtil JR.null][_size JR.null][_index JR.null])
+      (let/ec jreturn
+        (set! _features (Features.jm_getInstance_0))
+        (set! _choiceGroupFactory (ChoiceGroupImageFactory.jm_getInstance_0))
+        (set! _imageArray (JR.send _choiceGroupFactory jm_getImageArray_0))
+        (when (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
+            (begin
+            (set! _preResourceImageUtil (PreResourceImageUtil.jm_getInstance_0))
+            (set! _size (JR.length _imageArray))
+            (begin
+                (set! _index 0)
+                (let/ec jbreak (let jloop () (when (< _index _size)
+                    (let/ec jcontinue
+                (JR.send _preResourceImageUtil jm_update_2 _graphics (vector-ref _imageArray _index)))
+                    (set! _index (JR.i32 (+ _index 1))) (jloop)))))))
+        (JR.send _choiceGroupFactory jm_init_1 _imageArray)))) jp1)]))))
 (define (ChoiceGroupImageUtil.jclassValue) ChoiceGroupImageUtil%)
+(JR.registerType "ChoiceGroupImageUtil" ChoiceGroupImageUtil%)
 
 (define ChoiceGroupImageUtil.jcell_instance 'jnone)
 (define (ChoiceGroupImageUtil.jstatic_instance)

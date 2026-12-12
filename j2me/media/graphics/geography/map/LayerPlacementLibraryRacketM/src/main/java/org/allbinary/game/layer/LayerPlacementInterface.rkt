@@ -21,6 +21,7 @@
 (define LayerPlacementInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerPlacementInterface")
     (define/public (jm_getWidth_0)
       (raise (JR.newException "AbstractMethodError" "getWidth")))
     (define/public (jm_getHeight_0)
@@ -30,6 +31,7 @@
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (LayerPlacementInterface.jclassValue) LayerPlacementInterface%)
+(JR.registerType "LayerPlacementInterface" LayerPlacementInterface%)
 
 (define (LayerPlacementInterface.jinit_0 this)
   (void))

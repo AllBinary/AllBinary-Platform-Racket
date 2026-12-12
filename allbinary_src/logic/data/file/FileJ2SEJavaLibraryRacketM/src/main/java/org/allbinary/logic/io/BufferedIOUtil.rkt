@@ -26,8 +26,10 @@
 
 (define BufferedIOUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.BufferedIOUtil")))
 (define (BufferedIOUtil.jclassValue) BufferedIOUtil%)
+(JR.registerType "BufferedIOUtil" BufferedIOUtil%)
 
 (define (BufferedIOUtil.jinit_0 this)
   (void))

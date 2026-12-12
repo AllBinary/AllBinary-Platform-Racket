@@ -23,6 +23,7 @@
 (define TestInputInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.TestInputInterface")
     (define/public (jm_up_0)
       (raise (JR.newException "AbstractMethodError" "up")))
     (define/public (jm_down_0)
@@ -36,6 +37,7 @@
     (define/public (jm_strafeRight_0)
       (raise (JR.newException "AbstractMethodError" "strafeRight")))))
 (define (TestInputInterface.jclassValue) TestInputInterface%)
+(JR.registerType "TestInputInterface" TestInputInterface%)
 
 (define (TestInputInterface.jinit_0 this)
   (void))

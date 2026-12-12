@@ -21,9 +21,11 @@
 (define UpdateInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.UpdateInterface")
     (define/public (jm_update_0)
       (raise (JR.newException "AbstractMethodError" "update")))))
 (define (UpdateInterface.jclassValue) UpdateInterface%)
+(JR.registerType "UpdateInterface" UpdateInterface%)
 
 (define (UpdateInterface.jinit_0 this)
   (void))

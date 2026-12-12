@@ -22,8 +22,10 @@
 
 (define VirtualKeyboardEvent%
   (class AllBinaryEventObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.event.VirtualKeyboardEvent")))
 (define (VirtualKeyboardEvent.jclassValue) VirtualKeyboardEvent%)
+(JR.registerType "VirtualKeyboardEvent" VirtualKeyboardEvent%)
 
 (JR.registerClass! VirtualKeyboardEvent% AllBinaryEventObject% #f)
 

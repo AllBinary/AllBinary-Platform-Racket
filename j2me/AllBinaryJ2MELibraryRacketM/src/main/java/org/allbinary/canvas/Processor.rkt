@@ -21,6 +21,7 @@
 (define Processor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.Processor")
     (define/public (jm_process_0)
     (let ()
       (let/ec jreturn (void))))
@@ -28,6 +29,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (Processor.jclassValue) Processor%)
+(JR.registerType "Processor" Processor%)
 
 (define Processor.jcell_SINGLETON 'jnone)
 (define (Processor.jstatic_SINGLETON)

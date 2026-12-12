@@ -28,6 +28,7 @@
 (define ValidatorBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.control.validate.ValidatorBase")
     (define/public (jm_isValid_0)
     (let ()
       (let/ec jreturn
@@ -45,6 +46,7 @@
       (let/ec jreturn
         (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))))))
 (define (ValidatorBase.jclassValue) ValidatorBase%)
+(JR.registerType "ValidatorBase" ValidatorBase%)
 
 (define ValidatorBase.jcell_instance 'jnone)
 (define (ValidatorBase.jstatic_instance)

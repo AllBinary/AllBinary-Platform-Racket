@@ -22,8 +22,10 @@
 
 (define UsernameValidator%
   (class TextFieldItemValidator%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.UsernameValidator")))
 (define (UsernameValidator.jclassValue) UsernameValidator%)
+(JR.registerType "UsernameValidator" UsernameValidator%)
 
 (JR.registerClass! UsernameValidator% TextFieldItemValidator% #f)
 

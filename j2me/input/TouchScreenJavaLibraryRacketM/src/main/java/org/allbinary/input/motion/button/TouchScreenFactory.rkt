@@ -26,6 +26,7 @@
 (define TouchScreenFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchScreenFactory")
     (field [f_logUtil JR.null])
     (field [f_touch #f])
     (field [f_multiTouch #f])
@@ -77,6 +78,7 @@
         (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send this jm_getTouchScreenType_0)))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (TouchScreenFactory.jclassValue) TouchScreenFactory%)
+(JR.registerType "TouchScreenFactory" TouchScreenFactory%)
 
 (define TouchScreenFactory.jcell_SINGLETON 'jnone)
 (define (TouchScreenFactory.jstatic_SINGLETON)
@@ -85,16 +87,16 @@
 (define (TouchScreenFactory.jsetstatic_SINGLETON value) (set! TouchScreenFactory.jcell_SINGLETON value))
 
 (define (TouchScreenFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
-    (JR.set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
+    (set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) (TouchScreenFactory.jstatic_SINGLETON) (JR.get-field f_GET_INSTANCE _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) (TouchScreenFactory.jstatic_SINGLETON) (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (JR.send this jm_setTouch_1 #t)
             (JR.send this jm_setMultiTouch_1 #f)))))
 (define (TouchScreenFactory.jnew_0)

@@ -23,11 +23,13 @@
 (define ItemPaintableFactory%
   (class ItemPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ItemPaintableFactory")
     (define/public (jm_getInstanceItemPaintable_1 _paintableForm)
     (let ()
       (let/ec jreturn
         (jreturn (ItemPaintableFactory.jstatic_instance)))))))
 (define (ItemPaintableFactory.jclassValue) ItemPaintableFactory%)
+(JR.registerType "ItemPaintableFactory" ItemPaintableFactory%)
 
 (JR.registerClass! ItemPaintableFactory% ItemPaintable% #f)
 

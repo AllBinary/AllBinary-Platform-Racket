@@ -28,6 +28,7 @@
 (define PooledThread%
   (class Thread%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.PooledThread")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_threadObjectUtil JR.null])
@@ -40,32 +41,33 @@
         (let/ec jbreak (let jloop () (when #t
                 (let/ec jcontinue
             (set! _task2 (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
-            (with-handlers ([(lambda (jerror) #t) (lambda (_ex)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_ex (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (JR.send _logUtil jm_putF_3 (JR.get-field f_INTERRUPT_EXCEPTION this) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
-                (jbreak (void)))])
+                (jbreak (void))))])
                 (set! _task2 (JR.send (JR.get-field f_threadPool this) jm_getTask_0))
                 (JR.set-field! f_runningTask (JR.get-field f_threadPool this) #t)
                 (JR.send (JR.get-field f_threadPool this) jm_startTask_1 _task2))
             (when (eq? _task2 (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
                 (begin
                 (jbreak (void))))
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
-                (JR.send _logUtil jm_put_4 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _task2)) jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e))])
+                (JR.send _logUtil jm_put_4 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _task2)) jm_toString_0) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
                 (JR.send _task2 jm_run_0)
                 (JR.send (JR.get-field f_threadPool this) jm_completedTask_1 _task2)
                 (JR.set-field! f_runningTask (JR.get-field f_threadPool this) #f))) (jloop))))
         (JR.send (JR.get-field f_threadPool this) jm_threadStopped_0))))))
 (define (PooledThread.jclassValue) PooledThread%)
+(JR.registerType "PooledThread" PooledThread%)
 
 (define (PooledThread.jinit_1 this _threadPool)
   (JR.superInit this 'jsuper_1 (JR.send _threadPool jm_createName_0))
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
     
-    (JR.set-field! f_INTERRUPT_EXCEPTION this "Exit InterruptedException")
+    (set-field! f_INTERRUPT_EXCEPTION this "Exit InterruptedException")
     (let ()
       (let/ec jreturn
         (void)

@@ -21,6 +21,7 @@
 (define LayerManagerLoggingBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerManagerLoggingBase")
     (define/public (jm_append_1 _layerInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -37,6 +38,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LayerManagerLoggingBase.jclassValue) LayerManagerLoggingBase%)
+(JR.registerType "LayerManagerLoggingBase" LayerManagerLoggingBase%)
 
 (define (LayerManagerLoggingBase.jinit_0 this)
   (void))

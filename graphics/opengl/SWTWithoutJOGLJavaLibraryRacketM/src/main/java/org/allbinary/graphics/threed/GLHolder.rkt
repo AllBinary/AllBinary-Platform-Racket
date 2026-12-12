@@ -21,6 +21,7 @@
 (define GLHolder%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.threed.GLHolder")
     (field [f_isCreated #f])
     (define/public (jm_runOnSurfaceCreated_1 _renderer)
     (let ()
@@ -32,9 +33,10 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (GLHolder.jclassValue) GLHolder%)
+(JR.registerType "GLHolder" GLHolder%)
 
 (define (GLHolder.jinit_0 this)
-    (JR.set-field! f_isCreated this #t)
+    (set-field! f_isCreated this #t)
     (let ()
       (let/ec jreturn (void))))
 (define (GLHolder.jnew_0)

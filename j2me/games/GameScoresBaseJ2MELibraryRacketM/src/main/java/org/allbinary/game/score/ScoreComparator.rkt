@@ -29,6 +29,7 @@
 (define ScoreComparator%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.ScoreComparator")
     (field [f_logUtil JR.null])
     (field [f_isHighestBest #f])
     (define/public (jm_getBestScore_0)
@@ -44,9 +45,9 @@
         (set! _inputStreamTwo (DataInputStream.jnew_1 _byteArrayInputStreamTwo))
         (set! _scoreOne 0)
         (set! _scoreTwo 0)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "compare" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "compare" _e)))])
             (JR.send _inputStreamOne jm_readUTF_0)
             (JR.send _inputStreamTwo jm_readUTF_0)
             (set! _scoreOne (JR.send _inputStreamOne jm_readLong_0))
@@ -79,9 +80,10 @@
             (begin
             (jreturn (RecordComparator.jstatic_EQUIVALENT))))))))))
 (define (ScoreComparator.jclassValue) ScoreComparator%)
+(JR.registerType "ScoreComparator" ScoreComparator%)
 
 (define (ScoreComparator.jinit_1 this _isHighestBest)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

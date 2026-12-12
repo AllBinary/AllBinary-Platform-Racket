@@ -23,6 +23,7 @@
 (define MainGameDemoStatePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.MainGameDemoStatePaintable")
     (field [f_ownershipPaintableInterface JR.null])
     (field [f_menuPaintableInterface JR.null])
     (define/override (jm_paint_1 _graphics)
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_menuPaintableInterface this)))))))
 (define (MainGameDemoStatePaintable.jclassValue) MainGameDemoStatePaintable%)
+(JR.registerType "MainGameDemoStatePaintable" MainGameDemoStatePaintable%)
 
 (JR.registerClass! MainGameDemoStatePaintable% Paintable% #f)
 

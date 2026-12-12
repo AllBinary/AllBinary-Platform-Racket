@@ -21,9 +21,11 @@
 (define HighScoresCanvasInputProcessorFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresCanvasInputProcessorFactoryInterface")
     (define/public (jm_getInstance_1 _highScoresCanvas)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (HighScoresCanvasInputProcessorFactoryInterface.jclassValue) HighScoresCanvasInputProcessorFactoryInterface%)
+(JR.registerType "HighScoresCanvasInputProcessorFactoryInterface" HighScoresCanvasInputProcessorFactoryInterface%)
 
 (define (HighScoresCanvasInputProcessorFactoryInterface.jinit_0 this)
   (void))

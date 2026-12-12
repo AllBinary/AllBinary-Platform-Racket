@@ -11,6 +11,7 @@
 (define OpenGLBitmap%
   (class PlatformBitmapBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmap")
     (field [f_bitmap JR.null])
     (define/public (jm_getPixels_7 _pixels _offset _stride _x _y _width _height)
     (let ()
@@ -22,6 +23,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLBitmap.jclassValue) OpenGLBitmap%)
+(JR.registerType "OpenGLBitmap" OpenGLBitmap%)
 
 (JR.registerClass! OpenGLBitmap% PlatformBitmapBase% #f)
 

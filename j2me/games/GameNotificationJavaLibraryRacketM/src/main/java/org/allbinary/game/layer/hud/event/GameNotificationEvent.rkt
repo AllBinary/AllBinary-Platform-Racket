@@ -27,6 +27,7 @@
 (define GameNotificationEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.hud.event.GameNotificationEvent")
     (field [f_string JR.null])
     (field [f_seconds JR.null])
     (field [f_basicColor JR.null])
@@ -56,14 +57,15 @@
       (let/ec jreturn
         (JR.set-field! f_basicColor this _basicColor))))))
 (define (GameNotificationEvent.jclassValue) GameNotificationEvent%)
+(JR.registerType "GameNotificationEvent" GameNotificationEvent%)
 
 (JR.registerClass! GameNotificationEvent% AllBinaryEventObject% #f)
 
 (define (GameNotificationEvent.jinit_5 this _anyType _string _seconds _basicColor _permanent)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (JR.set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
-    (JR.set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

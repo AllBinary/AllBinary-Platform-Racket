@@ -23,9 +23,11 @@
 (define GameMidletEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.GameMidletEventListener")
     (define/public (jm_onGameEnd_1 _eventObject)
       (raise (JR.newException "AbstractMethodError" "onGameEnd")))))
 (define (GameMidletEventListener.jclassValue) GameMidletEventListener%)
+(JR.registerType "GameMidletEventListener" GameMidletEventListener%)
 
 (define (GameMidletEventListener.jinit_0 this)
   (void))

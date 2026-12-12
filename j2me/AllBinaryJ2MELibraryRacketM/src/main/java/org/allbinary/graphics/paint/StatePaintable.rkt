@@ -25,10 +25,12 @@
 (define StatePaintable%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.StatePaintable")
     (define/public (jm_setState_1 _state)
     (let ()
       (let/ec jreturn (void))))))
 (define (StatePaintable.jclassValue) StatePaintable%)
+(JR.registerType "StatePaintable" StatePaintable%)
 
 (JR.registerClass! StatePaintable% Paintable% #f)
 

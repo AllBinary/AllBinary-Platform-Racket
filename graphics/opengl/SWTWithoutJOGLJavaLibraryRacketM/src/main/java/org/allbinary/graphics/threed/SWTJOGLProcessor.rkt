@@ -24,6 +24,7 @@
 (define SWTJOGLProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.threed.SWTJOGLProcessor")
     (field [f_glHolder JR.null])
     (define/public (jm_init_2 _display _comp)
     (let ()
@@ -89,6 +90,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (SWTJOGLProcessor.jclassValue) SWTJOGLProcessor%)
+(JR.registerType "SWTJOGLProcessor" SWTJOGLProcessor%)
 
 (define SWTJOGLProcessor.jcell_instance 'jnone)
 (define (SWTJOGLProcessor.jstatic_instance)
@@ -97,7 +99,7 @@
 (define (SWTJOGLProcessor.jsetstatic_instance value) (set! SWTJOGLProcessor.jcell_instance value))
 
 (define (SWTJOGLProcessor.jinit_0 this)
-    (JR.set-field! f_glHolder this (let* (
+    (set-field! f_glHolder this (let* (
       [janon_m1 (lambda (janonSelf _renderer)
     (let ()
       (let/ec jreturn (void))))]

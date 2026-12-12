@@ -23,12 +23,14 @@
 (define DemoLimitedCommandTextItemArrayFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.DemoLimitedCommandTextItemArrayFactory")
     (field [f_commandTextItemArrayFactory JR.null])
     (define/public (jm_getCommandTextItemArrayFactory_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_commandTextItemArrayFactory this)))))))
 (define (DemoLimitedCommandTextItemArrayFactory.jclassValue) DemoLimitedCommandTextItemArrayFactory%)
+(JR.registerType "DemoLimitedCommandTextItemArrayFactory" DemoLimitedCommandTextItemArrayFactory%)
 
 (define DemoLimitedCommandTextItemArrayFactory.jcell_instance 'jnone)
 (define (DemoLimitedCommandTextItemArrayFactory.jstatic_instance)
@@ -37,7 +39,7 @@
 (define (DemoLimitedCommandTextItemArrayFactory.jsetstatic_instance value) (set! DemoLimitedCommandTextItemArrayFactory.jcell_instance value))
 
 (define (DemoLimitedCommandTextItemArrayFactory.jinit_0 this)
-    (JR.set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
   (void))
 (define (DemoLimitedCommandTextItemArrayFactory.jnew_0)
   (define this (new DemoLimitedCommandTextItemArrayFactory% [jclass "DemoLimitedCommandTextItemArrayFactory"]))

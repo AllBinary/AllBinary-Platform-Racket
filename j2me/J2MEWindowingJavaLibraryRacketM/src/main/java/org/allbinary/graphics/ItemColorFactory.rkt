@@ -21,10 +21,12 @@
 (define ItemColorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ItemColorFactory")
     (field [f_INVERT_PAINT 0])
     (field [f_PAINT 0])
     (field [f_TEXT_FIELD_NO_FOCUS 0])))
 (define (ItemColorFactory.jclassValue) ItemColorFactory%)
+(JR.registerType "ItemColorFactory" ItemColorFactory%)
 
 (define ItemColorFactory.jcell_instance 'jnone)
 (define (ItemColorFactory.jstatic_instance)
@@ -33,9 +35,9 @@
 (define (ItemColorFactory.jsetstatic_instance value) (set! ItemColorFactory.jcell_instance value))
 
 (define (ItemColorFactory.jinit_0 this)
-    (JR.set-field! f_INVERT_PAINT this #xFF000000)
-    (JR.set-field! f_PAINT this #xFFe07718)
-    (JR.set-field! f_TEXT_FIELD_NO_FOCUS this #x7F7F7F)
+    (set-field! f_INVERT_PAINT this (JR.castIntegral 'INT (JR.i32 #xFF000000)))
+    (set-field! f_PAINT this (JR.castIntegral 'INT (JR.i32 #xFFe07718)))
+    (set-field! f_TEXT_FIELD_NO_FOCUS this #x7F7F7F)
   (void))
 (define (ItemColorFactory.jnew_0)
   (define this (new ItemColorFactory% [jclass "ItemColorFactory"]))

@@ -225,18 +225,18 @@
 
 (define (WeaponLayer.jinit_8 this _name _remoteInfo _multiPlayerType _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (JR.get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
-    (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     
     
-    (JR.set-field! f_sourceLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_sourceLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     
-    (JR.set-field! f_destroyed this #t)
-    (JR.set-field! f_scoreableInterface this (NoScoreable.jm_getInstance_0))
+    (set-field! f_destroyed this #t)
+    (set-field! f_scoreableInterface this (NoScoreable.jm_getInstance_0))
     
-    (JR.set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
+    (set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
     
-    (JR.set-field! f_collidableWeaponBehavior this (CollidableWeaponBehavior.jm_getNullInstance_0))
+    (set-field! f_collidableWeaponBehavior this (CollidableWeaponBehavior.jm_getNullInstance_0))
     (let ()
       (let/ec jreturn
         (void)

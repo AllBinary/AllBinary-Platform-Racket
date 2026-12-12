@@ -21,6 +21,7 @@
 (define MovementInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.MovementInterface")
     (define/public (jm_init_3 _speedBasicDecimal _angle _otherAngle)
       (raise (JR.newException "AbstractMethodError" "init")))
     (define/public (jm_process_1 _layer)
@@ -28,6 +29,7 @@
     (define/public (jm_stop_0)
       (raise (JR.newException "AbstractMethodError" "stop")))))
 (define (MovementInterface.jclassValue) MovementInterface%)
+(JR.registerType "MovementInterface" MovementInterface%)
 
 (define (MovementInterface.jinit_0 this)
   (void))

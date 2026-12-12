@@ -21,8 +21,10 @@
 
 (define NoButtonsTouchInputFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.NoButtonsTouchInputFactory")))
 (define (NoButtonsTouchInputFactory.jclassValue) NoButtonsTouchInputFactory%)
+(JR.registerType "NoButtonsTouchInputFactory" NoButtonsTouchInputFactory%)
 
 (define NoButtonsTouchInputFactory.jcell_instance 'jnone)
 (define (NoButtonsTouchInputFactory.jstatic_instance)

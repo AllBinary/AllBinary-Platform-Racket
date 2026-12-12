@@ -27,6 +27,7 @@
 (define ImageArrayAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageArrayAnimation")
     (field [f_imageArray JR.null])
     (field [f_totalFrames 0])
     (field [f_circularIndexUtil JR.null])
@@ -81,15 +82,16 @@
       (let/ec jreturn
         (JR.send _graphics jm_drawImage_4 (vector-ref (JR.get-field f_imageArray this) (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0)) _x _y (JR.get-field f_anchor this)))))))
 (define (ImageArrayAnimation.jclassValue) ImageArrayAnimation%)
+(JR.registerType "ImageArrayAnimation" ImageArrayAnimation%)
 
 (JR.registerClass! ImageArrayAnimation% IndexedAnimation% #f)
 
 (define (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
-    (JR.set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
+    (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

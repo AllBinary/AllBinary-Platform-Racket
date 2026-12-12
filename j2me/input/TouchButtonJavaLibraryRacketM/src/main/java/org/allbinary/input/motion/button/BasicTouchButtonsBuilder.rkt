@@ -35,13 +35,14 @@
 (define BasicTouchButtonsBuilder%
   (class BaseTouchInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.BasicTouchButtonsBuilder")
     (field [f_logUtil JR.null])
     (define/override (jm_getList_0)
     (let ([_list JR.null][_commonButtons JR.null][_touchButtonLocationHelper JR.null][_basicTouchButtonCellPositionFactory JR.null][_UP JR.null][_DOWN JR.null][_LEFT JR.null][_RIGHT JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_LIST (JR.get-field f_commonStrings this)) _e)
-            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
+            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))])
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))
             (set! _list (BasicArrayListD.jnew_0))
             (set! _commonButtons (CommonButtons.jm_getInstance_0))
@@ -57,12 +58,13 @@
             (JR.send _list jm_add_1 _DOWN)
             (jreturn _list)))))))
 (define (BasicTouchButtonsBuilder.jclassValue) BasicTouchButtonsBuilder%)
+(JR.registerType "BasicTouchButtonsBuilder" BasicTouchButtonsBuilder%)
 
 (JR.registerClass! BasicTouchButtonsBuilder% BaseTouchInput% #f)
 
 (define (BasicTouchButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BasicTouchButtonsBuilder.jnew_0)
   (JR.clinitChain BaseTouchInput%)

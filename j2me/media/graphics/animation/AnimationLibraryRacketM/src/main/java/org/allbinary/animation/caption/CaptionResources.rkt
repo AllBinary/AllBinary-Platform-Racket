@@ -20,8 +20,10 @@
 
 (define CaptionResources%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.caption.CaptionResources")))
 (define (CaptionResources.jclassValue) CaptionResources%)
+(JR.registerType "CaptionResources" CaptionResources%)
 
 (define CaptionResources.jcell_RESOURCE 'jnone)
 (define (CaptionResources.jstatic_RESOURCE)

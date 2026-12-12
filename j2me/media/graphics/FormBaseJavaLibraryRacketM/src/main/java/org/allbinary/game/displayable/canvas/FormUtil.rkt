@@ -24,6 +24,7 @@
 (define FormUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.FormUtil")
     (define/public (jm_createFormRectangle_0)
     (let ([_displayInfo JR.null][_pointFactory JR.null][_rectangle JR.null])
       (let/ec jreturn
@@ -32,6 +33,7 @@
         (set! _rectangle (Rectangle.jnew_3 (JR.send _pointFactory jm_createXY_2 30 10) (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) 30)) (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) 35))))
         (jreturn _rectangle))))))
 (define (FormUtil.jclassValue) FormUtil%)
+(JR.registerType "FormUtil" FormUtil%)
 
 (define FormUtil.jcell_instance 'jnone)
 (define (FormUtil.jstatic_instance)

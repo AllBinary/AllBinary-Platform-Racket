@@ -21,9 +21,11 @@
 (define CollidableBaseBehaviorFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableBaseBehaviorFactoryInterface")
     (define/public (jm_createBehavior_0)
       (raise (JR.newException "AbstractMethodError" "createBehavior")))))
 (define (CollidableBaseBehaviorFactoryInterface.jclassValue) CollidableBaseBehaviorFactoryInterface%)
+(JR.registerType "CollidableBaseBehaviorFactoryInterface" CollidableBaseBehaviorFactoryInterface%)
 
 (define (CollidableBaseBehaviorFactoryInterface.jinit_0 this)
   (void))

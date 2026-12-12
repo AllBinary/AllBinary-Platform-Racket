@@ -21,8 +21,10 @@
 
 (define WebappClassLoaderInfo%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.loader.WebappClassLoaderInfo")))
 (define (WebappClassLoaderInfo.jclassValue) WebappClassLoaderInfo%)
+(JR.registerType "WebappClassLoaderInfo" WebappClassLoaderInfo%)
 
 (define WebappClassLoaderInfo.jcell_classLoader 'jnone)
 (define (WebappClassLoaderInfo.jstatic_classLoader)

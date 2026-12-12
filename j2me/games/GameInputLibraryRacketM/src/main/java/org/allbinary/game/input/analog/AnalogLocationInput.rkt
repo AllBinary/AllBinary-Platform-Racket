@@ -10,6 +10,7 @@
 (define AnalogLocationInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.analog.AnalogLocationInput")
     (field [f_playerId 0])
     (field [f_customGPoint JR.null])
     (field [f_rz 0])
@@ -48,6 +49,7 @@
       (let/ec jreturn
         (JR.set-field! f_leftTrigger this _leftTrigger))))))
 (define (AnalogLocationInput.jclassValue) AnalogLocationInput%)
+(JR.registerType "AnalogLocationInput" AnalogLocationInput%)
 
 (define AnalogLocationInput.jcell_NULL_ANALOG_LOCATION_INPUT 'jnone)
 (define (AnalogLocationInput.jstatic_NULL_ANALOG_LOCATION_INPUT)

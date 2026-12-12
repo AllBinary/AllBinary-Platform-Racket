@@ -27,10 +27,12 @@
 (define NullRotationAnimation2%
   (class NullRotationAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullRotationAnimation2")
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullRotationAnimation2.jclassValue) NullRotationAnimation2%)
+(JR.registerType "NullRotationAnimation2" NullRotationAnimation2%)
 
 (JR.registerClass! NullRotationAnimation2% NullRotationAnimation% #f)
 

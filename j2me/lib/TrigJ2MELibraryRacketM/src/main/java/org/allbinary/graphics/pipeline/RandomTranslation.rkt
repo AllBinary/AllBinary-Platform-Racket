@@ -22,8 +22,10 @@
 
 (define RandomTranslation%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.pipeline.RandomTranslation")))
 (define (RandomTranslation.jclassValue) RandomTranslation%)
+(JR.registerType "RandomTranslation" RandomTranslation%)
 
 (define (RandomTranslation.jinit_0 this)
   (void))

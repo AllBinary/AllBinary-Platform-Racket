@@ -73,9 +73,9 @@
 (define (BasicGameResources.jsetstatic_stringBuffer value) (set! BasicGameResources.jcell_stringBuffer value))
 
 (define (BasicGameResources.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_RESOURCE this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_RESOURCE_DESTROY this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_RESOURCE this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_RESOURCE_DESTROY this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (BasicGameResources.jnew_0)

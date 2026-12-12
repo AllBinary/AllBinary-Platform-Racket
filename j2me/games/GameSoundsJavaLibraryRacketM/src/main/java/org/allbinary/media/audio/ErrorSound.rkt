@@ -22,8 +22,10 @@
 
 (define ErrorSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.ErrorSound")))
 (define (ErrorSound.jclassValue) ErrorSound%)
+(JR.registerType "ErrorSound" ErrorSound%)
 
 (JR.registerClass! ErrorSound% CompositeSound% #f)
 

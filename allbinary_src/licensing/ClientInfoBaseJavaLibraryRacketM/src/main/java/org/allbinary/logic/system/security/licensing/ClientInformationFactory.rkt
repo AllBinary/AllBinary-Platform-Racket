@@ -25,6 +25,7 @@
 (define ClientInformationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.ClientInformationFactory")
     (define/public (jm_getInstance_0)
     (let ([_logUtil JR.null][_commonStrings JR.null][_stringUtil JR.null])
       (let/ec jreturn
@@ -34,6 +35,7 @@
         (set! _stringUtil (StringUtil.jm_getInstance_0))
         (jreturn (ClientInformation.jnew_4 (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil))))))))
 (define (ClientInformationFactory.jclassValue) ClientInformationFactory%)
+(JR.registerType "ClientInformationFactory" ClientInformationFactory%)
 
 (define (ClientInformationFactory.jinit_0 this)
   (void))

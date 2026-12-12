@@ -21,8 +21,10 @@
 
 (define LicenseStupidTimerFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.LicenseStupidTimerFactory")))
 (define (LicenseStupidTimerFactory.jclassValue) LicenseStupidTimerFactory%)
+(JR.registerType "LicenseStupidTimerFactory" LicenseStupidTimerFactory%)
 
 (define LicenseStupidTimerFactory.jcell_instance 'jnone)
 (define (LicenseStupidTimerFactory.jstatic_instance)

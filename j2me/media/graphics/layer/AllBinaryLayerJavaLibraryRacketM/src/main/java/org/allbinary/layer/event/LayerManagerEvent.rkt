@@ -25,6 +25,7 @@
 (define LayerManagerEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.LayerManagerEvent")
     (field [f_layerInterface JR.null])
     (field [f_crud JR.null])
     (define/public (jm_getLayerInterface_0)
@@ -46,12 +47,13 @@
         (JR.send _stringBuffer jm_append_1 (JR.get-field f_crud this))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (LayerManagerEvent.jclassValue) LayerManagerEvent%)
+(JR.registerType "LayerManagerEvent" LayerManagerEvent%)
 
 (JR.registerClass! LayerManagerEvent% AllBinaryEventObject% #f)
 
 (define (LayerManagerEvent.jinit_2 this _layerManager _crud)
   (AllBinaryEventObject.jinit_1 this _layerManager)
-    (JR.set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     (let ()
       (let/ec jreturn

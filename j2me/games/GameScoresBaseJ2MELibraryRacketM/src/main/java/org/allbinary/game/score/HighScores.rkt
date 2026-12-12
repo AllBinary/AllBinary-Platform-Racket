@@ -27,6 +27,7 @@
 (define HighScores%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScores")
     (field [f_orderedHighScoresList JR.null])
     (field [f_name JR.null])
     (field [f_heading JR.null])
@@ -79,12 +80,13 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.send (JR.get-field f_orderedHighScoresList this) jm_size_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (HighScores.jclassValue) HighScores%)
+(JR.registerType "HighScores" HighScores%)
 
 (define (HighScores.jinit_3 this _name _heading _columnTwoHeading)
-    (JR.set-field! f_orderedHighScoresList this (BasicArrayListD.jnew_0))
+    (set-field! f_orderedHighScoresList this (BasicArrayListD.jnew_0))
     
     
-    (JR.set-field! f_columnOneHeading this "Name")
+    (set-field! f_columnOneHeading this "Name")
     
     (let ()
       (let/ec jreturn

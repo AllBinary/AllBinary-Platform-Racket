@@ -24,12 +24,14 @@
 (define GroupCommonFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.identification.GroupCommonFactory")
     (field [f_ID JR.null])
     (field [f_GROUP_NAME_LABEL JR.null])
     (field [f_ID_LABEL JR.null])
     (field [f_ADDING_LABEL JR.null])
     (field [f_TO_LABEL JR.null])))
 (define (GroupCommonFactory.jclassValue) GroupCommonFactory%)
+(JR.registerType "GroupCommonFactory" GroupCommonFactory%)
 
 (define GroupCommonFactory.jcell_instance 'jnone)
 (define (GroupCommonFactory.jstatic_instance)
@@ -38,11 +40,11 @@
 (define (GroupCommonFactory.jsetstatic_instance value) (set! GroupCommonFactory.jcell_instance value))
 
 (define (GroupCommonFactory.jinit_0 this)
-    (JR.set-field! f_ID this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 10))
-    (JR.set-field! f_GROUP_NAME_LABEL this "Group Name: ")
-    (JR.set-field! f_ID_LABEL this " Id: ")
-    (JR.set-field! f_ADDING_LABEL this "Adding: ")
-    (JR.set-field! f_TO_LABEL this " to: ")
+    (set-field! f_ID this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 10))
+    (set-field! f_GROUP_NAME_LABEL this "Group Name: ")
+    (set-field! f_ID_LABEL this " Id: ")
+    (set-field! f_ADDING_LABEL this "Adding: ")
+    (set-field! f_TO_LABEL this " to: ")
   (void))
 (define (GroupCommonFactory.jnew_0)
   (define this (new GroupCommonFactory% [jclass "GroupCommonFactory"]))

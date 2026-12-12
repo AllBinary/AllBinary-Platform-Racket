@@ -22,6 +22,7 @@
 (define SensorFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.SensorFeatureFactory")
     (field [f_NO_ORIENTATION JR.null])
     (field [f_ORIENTATION_SENSORS JR.null])
     (field [f_SIMULATED_ORIENTATION_SENSORS JR.null])
@@ -31,6 +32,7 @@
     (field [f_PITCH JR.null])
     (field [f_ROLL JR.null])))
 (define (SensorFeatureFactory.jclassValue) SensorFeatureFactory%)
+(JR.registerType "SensorFeatureFactory" SensorFeatureFactory%)
 
 (define SensorFeatureFactory.jcell_instance 'jnone)
 (define (SensorFeatureFactory.jstatic_instance)
@@ -39,14 +41,14 @@
 (define (SensorFeatureFactory.jsetstatic_instance value) (set! SensorFeatureFactory.jcell_instance value))
 
 (define (SensorFeatureFactory.jinit_0 this)
-    (JR.set-field! f_NO_ORIENTATION this (SensorFeature.jnew_1 "No Orientation"))
-    (JR.set-field! f_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Orientation Sensors"))
-    (JR.set-field! f_SIMULATED_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Simulated Orientation Sensors"))
-    (JR.set-field! f_YAW this (SensorFeature.jnew_1 "Yaw"))
-    (JR.set-field! f_YAW_MINUS_RIGHT_PLUS_LEFT this (SensorFeature.jnew_1 "Yaw -Right +Left"))
-    (JR.set-field! f_YAW_MINUS_LEFT_PLUS_RIGHT this (SensorFeature.jnew_1 "Yaw -Left +Right "))
-    (JR.set-field! f_PITCH this (SensorFeature.jnew_1 "Pitch"))
-    (JR.set-field! f_ROLL this (SensorFeature.jnew_1 "Roll"))
+    (set-field! f_NO_ORIENTATION this (SensorFeature.jnew_1 "No Orientation"))
+    (set-field! f_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Orientation Sensors"))
+    (set-field! f_SIMULATED_ORIENTATION_SENSORS this (SensorFeature.jnew_1 "Simulated Orientation Sensors"))
+    (set-field! f_YAW this (SensorFeature.jnew_1 "Yaw"))
+    (set-field! f_YAW_MINUS_RIGHT_PLUS_LEFT this (SensorFeature.jnew_1 "Yaw -Right +Left"))
+    (set-field! f_YAW_MINUS_LEFT_PLUS_RIGHT this (SensorFeature.jnew_1 "Yaw -Left +Right "))
+    (set-field! f_PITCH this (SensorFeature.jnew_1 "Pitch"))
+    (set-field! f_ROLL this (SensorFeature.jnew_1 "Roll"))
     (let ()
       (let/ec jreturn (void))))
 (define (SensorFeatureFactory.jnew_0)

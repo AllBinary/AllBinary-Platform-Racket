@@ -23,11 +23,13 @@
 (define AnimationInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.AnimationInterfaceFactoryInterface")
     (define/public (jm_getInstance_1 _instanceId)
       (raise (JR.newException "AbstractMethodError" "getInstance")))
     (define/public (jm_setInitialScale_1 _scaleProperties)
       (raise (JR.newException "AbstractMethodError" "setInitialScale")))))
 (define (AnimationInterfaceFactoryInterface.jclassValue) AnimationInterfaceFactoryInterface%)
+(JR.registerType "AnimationInterfaceFactoryInterface" AnimationInterfaceFactoryInterface%)
 
 (define (AnimationInterfaceFactoryInterface.jinit_0 this)
   (void))

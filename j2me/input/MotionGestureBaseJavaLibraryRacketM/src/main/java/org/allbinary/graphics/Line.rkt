@@ -22,6 +22,7 @@
 (define Line%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.Line")
     (field [f_p1 JR.null])
     (field [f_p2 JR.null])
     (field [f_deltaX 0.0])
@@ -62,6 +63,7 @@
         (JR.set-field! f_p2 this _p2)
         (JR.send this jm_update_0))))))
 (define (Line.jclassValue) Line%)
+(JR.registerType "Line" Line%)
 
 (define (Line.jinit_2 this _p1 _p2)
     

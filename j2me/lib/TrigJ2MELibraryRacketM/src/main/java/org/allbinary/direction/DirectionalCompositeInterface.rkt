@@ -21,9 +21,11 @@
 (define DirectionalCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.direction.DirectionalCompositeInterface")
     (define/public (jm_getDirectionalInterface_0)
       (raise (JR.newException "AbstractMethodError" "getDirectionalInterface")))))
 (define (DirectionalCompositeInterface.jclassValue) DirectionalCompositeInterface%)
+(JR.registerType "DirectionalCompositeInterface" DirectionalCompositeInterface%)
 
 (define (DirectionalCompositeInterface.jinit_0 this)
   (void))

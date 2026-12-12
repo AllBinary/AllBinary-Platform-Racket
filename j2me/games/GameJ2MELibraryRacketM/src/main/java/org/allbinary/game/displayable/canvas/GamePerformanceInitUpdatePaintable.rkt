@@ -78,12 +78,12 @@
 
 (define (GamePerformanceInitUpdatePaintable.jinit_0 this)
   (InitUpdatePaintable.jinit_0 this)
-    (JR.set-field! f_halfHeight this (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfHeight_0))
-    (JR.set-field! f_yArray this (JR.typedArray #\I (vector (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 45)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 45)))))
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_baseRefreshHelperCharArray this (JR.newTypedArray #\C 0 0 0))
+    (set-field! f_halfHeight this (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfHeight_0))
+    (set-field! f_yArray this (JR.typedArray #\I (vector (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 15)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 30)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 45)) (JR.i32 (+ (JR.i32 (+ (JR.get-field f_halfHeight this) 30)) 45)))))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_baseRefreshHelperCharArray this (JR.newTypedArray #\C 0 0 0))
     
-    (JR.set-field! f_RED this (JR.valueCall (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
+    (set-field! f_RED this (JR.valueCall (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
   (void))
 (define (GamePerformanceInitUpdatePaintable.jnew_0)
   (JR.clinitChain InitUpdatePaintable%)

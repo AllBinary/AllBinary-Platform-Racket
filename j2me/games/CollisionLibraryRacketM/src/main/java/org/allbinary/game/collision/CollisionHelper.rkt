@@ -21,6 +21,7 @@
 (define CollisionHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollisionHelper")
     (field [f_sourceLayerInterface JR.null])
     (define/public (jm_isCollidable_1 _layerInterface)
     (let ()
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (JR.set-field! f_sourceLayerInterface this _sourceLayerInterface))))))
 (define (CollisionHelper.jclassValue) CollisionHelper%)
+(JR.registerType "CollisionHelper" CollisionHelper%)
 
 (define (CollisionHelper.jinit_1 this _sourceLayerInterface)
     

@@ -21,6 +21,7 @@
 (define ScalableListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.ScalableListener")
     (define/public (jm_getRatio_1 _ratio)
       (raise (JR.newException "AbstractMethodError" "getRatio")))
     (define/public (jm_getLeft_1 _xOffset)
@@ -30,6 +31,7 @@
     (define/public (jm_scale_1 _ratio)
       (raise (JR.newException "AbstractMethodError" "scale")))))
 (define (ScalableListener.jclassValue) ScalableListener%)
+(JR.registerType "ScalableListener" ScalableListener%)
 
 (define (ScalableListener.jinit_0 this)
   (void))

@@ -22,8 +22,10 @@
 
 (define GameFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GameFeature")))
 (define (GameFeature.jclassValue) GameFeature%)
+(JR.registerType "GameFeature" GameFeature%)
 
 (JR.registerClass! GameFeature% Feature% #f)
 

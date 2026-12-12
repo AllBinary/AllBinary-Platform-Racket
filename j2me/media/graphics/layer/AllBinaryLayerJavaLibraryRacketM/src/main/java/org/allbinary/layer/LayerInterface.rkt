@@ -29,6 +29,7 @@
 (define LayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerInterface")
     (define/public (jm_getHeight_0)
       (raise (JR.newException "AbstractMethodError" "getHeight")))
     (define/public (jm_getWidth_0)
@@ -66,6 +67,7 @@
     (define/public (jm_getType_0)
       (raise (JR.newException "AbstractMethodError" "getType")))))
 (define (LayerInterface.jclassValue) LayerInterface%)
+(JR.registerType "LayerInterface" LayerInterface%)
 
 (define (LayerInterface.jinit_0 this)
   (void))

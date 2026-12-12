@@ -23,10 +23,12 @@
 (define NullIntermissionEnableListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.NullIntermissionEnableListener")
     (define/public (jm_notifyIntermission_1 _enable)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullIntermissionEnableListener.jclassValue) NullIntermissionEnableListener%)
+(JR.registerType "NullIntermissionEnableListener" NullIntermissionEnableListener%)
 
 (define NullIntermissionEnableListener.jcell_SINGLETON 'jnone)
 (define (NullIntermissionEnableListener.jstatic_SINGLETON)

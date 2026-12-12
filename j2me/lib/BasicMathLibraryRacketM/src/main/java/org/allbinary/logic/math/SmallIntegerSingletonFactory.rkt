@@ -26,6 +26,7 @@
 (define SmallIntegerSingletonFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.SmallIntegerSingletonFactory")
     (field [f_NEGATIVE_MAX 0])
     (field [f_POSITIVE_MAX 0])
     (field [f_INTEGER_ARRAY JR.null])
@@ -138,6 +139,7 @@
             (vector-set! (JR.get-field f_STRING_ARRAY this) _i (JR.toString (vector-ref (JR.get-field f_INTEGER_ARRAY this) _i)))))
         (jreturn (vector-ref (JR.get-field f_STRING_ARRAY this) _i)))))))
 (define (SmallIntegerSingletonFactory.jclassValue) SmallIntegerSingletonFactory%)
+(JR.registerType "SmallIntegerSingletonFactory" SmallIntegerSingletonFactory%)
 
 (define SmallIntegerSingletonFactory.jcell_instance 'jnone)
 (define (SmallIntegerSingletonFactory.jstatic_instance)
@@ -146,13 +148,13 @@
 (define (SmallIntegerSingletonFactory.jsetstatic_instance value) (set! SmallIntegerSingletonFactory.jcell_instance value))
 
 (define (SmallIntegerSingletonFactory.jinit_0 this)
-    (JR.set-field! f_NEGATIVE_MAX this 500)
-    (JR.set-field! f_POSITIVE_MAX this #x2D1)
-    (JR.set-field! f_INTEGER_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
-    (JR.set-field! f_STRING_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
-    (JR.set-field! f_MIN this 0)
-    (JR.set-field! f_lastMin this 0)
-    (JR.set-field! f_lastNegativeMin this 0)
+    (set-field! f_NEGATIVE_MAX this 500)
+    (set-field! f_POSITIVE_MAX this #x2D1)
+    (set-field! f_INTEGER_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
+    (set-field! f_STRING_ARRAY this (JR.newArray JR.null (JR.i32 (+ (JR.get-field f_NEGATIVE_MAX this) (JR.get-field f_POSITIVE_MAX this)))))
+    (set-field! f_MIN this 0)
+    (set-field! f_lastMin this 0)
+    (set-field! f_lastNegativeMin this 0)
     (let ()
       (let/ec jreturn
         (JR.send this jm_initWithRange_2 23 0))))

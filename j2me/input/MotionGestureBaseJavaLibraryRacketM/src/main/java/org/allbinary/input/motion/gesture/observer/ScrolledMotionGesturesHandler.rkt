@@ -23,12 +23,14 @@
 (define ScrolledMotionGesturesHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.ScrolledMotionGesturesHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_baseMotionGestureEventListener JR.null])
       (let/ec jreturn
         (set! _baseMotionGestureEventListener _eventListenerInterface)
         (JR.send _baseMotionGestureEventListener jm_onScrolledMotionGestureEvent_1 _eventObject))))))
 (define (ScrolledMotionGesturesHandler.jclassValue) ScrolledMotionGesturesHandler%)
+(JR.registerType "ScrolledMotionGesturesHandler" ScrolledMotionGesturesHandler%)
 
 (JR.registerClass! ScrolledMotionGesturesHandler% BasicEventHandler% #f)
 

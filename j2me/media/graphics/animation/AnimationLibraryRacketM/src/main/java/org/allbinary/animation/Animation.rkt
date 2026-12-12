@@ -108,10 +108,10 @@
 (JR.registerType "Animation" Animation%)
 
 (define (Animation.jinit_0 this)
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
-    (JR.set-field! f_changeBasicColorP this (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_changeBasicColorP this (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
     
     
     (let ()

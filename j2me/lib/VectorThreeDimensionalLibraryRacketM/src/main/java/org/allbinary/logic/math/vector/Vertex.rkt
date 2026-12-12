@@ -25,6 +25,7 @@
 (define Vertex%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.vector.Vertex")
     (field [f_x JR.null])
     (field [f_y JR.null])
     (field [f_z JR.null])
@@ -43,11 +44,12 @@
         (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_z this) jm_toString_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (Vertex.jclassValue) Vertex%)
+(JR.registerType "Vertex" Vertex%)
 
 (define (Vertex.jinit_0 this)
-    (JR.set-field! f_x this (BasicDecimal.jnew_1 0))
-    (JR.set-field! f_y this (BasicDecimal.jnew_1 0))
-    (JR.set-field! f_z this (BasicDecimal.jnew_1 0))
+    (set-field! f_x this (BasicDecimal.jnew_1 0))
+    (set-field! f_y this (BasicDecimal.jnew_1 0))
+    (set-field! f_z this (BasicDecimal.jnew_1 0))
     (let ()
       (let/ec jreturn (void))))
 (define (Vertex.jnew_0)

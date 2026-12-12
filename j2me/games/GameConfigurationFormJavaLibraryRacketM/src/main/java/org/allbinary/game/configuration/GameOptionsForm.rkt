@@ -155,7 +155,7 @@
 
 (define (GameOptionsForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
   (CommandForm.jinit_4 this _commandListener _title _backgrounBasicColor _foregroundBasicColor)
-    (JR.set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
+    (set-field! f_meUtil this (MIDPUtil.jm_getInstance_0))
     (let ([_gameFeatureFormUtil JR.null])
       (let/ec jreturn
         (void)

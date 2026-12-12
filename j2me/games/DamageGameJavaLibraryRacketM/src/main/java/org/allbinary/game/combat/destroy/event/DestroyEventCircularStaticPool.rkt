@@ -23,6 +23,7 @@
 (define DestroyEventCircularStaticPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.event.DestroyEventCircularStaticPool")
     (field [f_EVENT_POOL JR.null])
     (define/public (jm_init_1 _combatGameCanvas)
     (let ()
@@ -35,6 +36,7 @@
         (JR.send _destroyedEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
         (jreturn _destroyedEvent))))))
 (define (DestroyEventCircularStaticPool.jclassValue) DestroyEventCircularStaticPool%)
+(JR.registerType "DestroyEventCircularStaticPool" DestroyEventCircularStaticPool%)
 
 (define DestroyEventCircularStaticPool.jcell_instance 'jnone)
 (define (DestroyEventCircularStaticPool.jstatic_instance)
@@ -43,7 +45,7 @@
 (define (DestroyEventCircularStaticPool.jsetstatic_instance value) (set! DestroyEventCircularStaticPool.jcell_instance value))
 
 (define (DestroyEventCircularStaticPool.jinit_0 this)
-    (JR.set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
     (let ()
       (let/ec jreturn (void))))
 (define (DestroyEventCircularStaticPool.jnew_0)

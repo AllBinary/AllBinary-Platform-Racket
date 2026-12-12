@@ -24,6 +24,7 @@
 (define GameInitializedEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.GameInitializedEvent")
     (field [f_resourceLoadingLevel JR.null])
     (field [f_level 0])
     (define/public (jm_setLevel_1 _level)
@@ -45,12 +46,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_resourceLoadingLevel this)))))))
 (define (GameInitializedEvent.jclassValue) GameInitializedEvent%)
+(JR.registerType "GameInitializedEvent" GameInitializedEvent%)
 
 (JR.registerClass! GameInitializedEvent% AllBinaryEventObject% #f)
 
 (define (GameInitializedEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (JR.set-field! f_resourceLoadingLevel this (JR.get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0)))
+    (set-field! f_resourceLoadingLevel this (JR.get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

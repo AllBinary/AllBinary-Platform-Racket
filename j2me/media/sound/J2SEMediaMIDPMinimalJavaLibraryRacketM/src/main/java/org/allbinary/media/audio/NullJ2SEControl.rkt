@@ -21,8 +21,10 @@
 
 (define NullJ2SEControl%
   (class Control%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NullJ2SEControl")))
 (define (NullJ2SEControl.jclassValue) NullJ2SEControl%)
+(JR.registerType "NullJ2SEControl" NullJ2SEControl%)
 
 (define (NullJ2SEControl.jinit_1 this _type)
   (JR.superInit this 'jsuper_1 _type)

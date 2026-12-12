@@ -26,12 +26,14 @@
 (define AllBinaryLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.AllBinaryLayerFactory")
     (field [f_rectangle JR.null])
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinaryLayer.jnew_3 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_rectangle this) (ViewPosition.jm_getInstanceD_0))))))))
 (define (AllBinaryLayerFactory.jclassValue) AllBinaryLayerFactory%)
+(JR.registerType "AllBinaryLayerFactory" AllBinaryLayerFactory%)
 
 (define (AllBinaryLayerFactory.jinit_1 this _rectangle)
     

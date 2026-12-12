@@ -23,10 +23,12 @@
 (define UniformLightPositionOpenGLProcessor%
   (class OpenGLObject3dProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.UniformLightPositionOpenGLProcessor")
     (define/override (jm_process_2 _gl _unused)
     (let ()
       (let/ec jreturn (void))))))
 (define (UniformLightPositionOpenGLProcessor.jclassValue) UniformLightPositionOpenGLProcessor%)
+(JR.registerType "UniformLightPositionOpenGLProcessor" UniformLightPositionOpenGLProcessor%)
 
 (JR.registerClass! UniformLightPositionOpenGLProcessor% OpenGLObject3dProcessor% #f)
 

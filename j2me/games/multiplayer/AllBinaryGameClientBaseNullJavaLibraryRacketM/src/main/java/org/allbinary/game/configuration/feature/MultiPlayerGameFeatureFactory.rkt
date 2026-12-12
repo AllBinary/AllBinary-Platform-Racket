@@ -10,6 +10,7 @@
 (define MultiPlayerGameFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.MultiPlayerGameFeatureFactory")
     (define/public (jm_addCommands_1 _anyType)
     (let ([_gameCommandsFactory JR.null][_canvas JR.null])
       (let/ec jreturn
@@ -17,6 +18,7 @@
         (set! _canvas _anyType)
         (JR.send _canvas jm_addCommand_1 (JR.get-field f_QUIT_COMMAND _gameCommandsFactory)))))))
 (define (MultiPlayerGameFeatureFactory.jclassValue) MultiPlayerGameFeatureFactory%)
+(JR.registerType "MultiPlayerGameFeatureFactory" MultiPlayerGameFeatureFactory%)
 
 (define MultiPlayerGameFeatureFactory.jcell_instance 'jnone)
 (define (MultiPlayerGameFeatureFactory.jstatic_instance)

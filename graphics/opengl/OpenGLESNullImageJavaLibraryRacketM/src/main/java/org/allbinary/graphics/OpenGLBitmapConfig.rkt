@@ -21,8 +21,10 @@
 (define OpenGLBitmapConfig%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.OpenGLBitmapConfig")
     (field [f_bitmapConfig JR.null])))
 (define (OpenGLBitmapConfig.jclassValue) OpenGLBitmapConfig%)
+(JR.registerType "OpenGLBitmapConfig" OpenGLBitmapConfig%)
 
 (define (OpenGLBitmapConfig.jinit_1 this _bitmapConfig)
     

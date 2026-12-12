@@ -77,9 +77,9 @@
 
 (define (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
   (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
-    (JR.set-field! f_loopCount this 0)
-    (JR.set-field! f_loopCountTotal this 1)
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
+    (set-field! f_loopCount this 0)
+    (set-field! f_loopCountTotal this 1)
     (let ()
       (let/ec jreturn
         (void)

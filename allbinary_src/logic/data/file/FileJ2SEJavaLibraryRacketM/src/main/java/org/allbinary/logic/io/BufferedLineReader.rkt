@@ -24,6 +24,7 @@
 (define BufferedLineReader%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.BufferedLineReader")
     (field [f_tmpIn JR.null])
     (define/public (jm_readUpToLines_1 _readAheadIndex)
     (let ()
@@ -45,6 +46,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (BufferedLineReader.jclassValue) BufferedLineReader%)
+(JR.registerType "BufferedLineReader" BufferedLineReader%)
 
 (define (BufferedLineReader.jinit_1 this _file)
     

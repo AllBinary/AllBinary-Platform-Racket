@@ -28,6 +28,7 @@
 (define GameNotification%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.notification.GameNotification")
     (field [f_stringList JR.null])
     (field [f_timeList JR.null])
     (field [f_colorList JR.null])
@@ -50,6 +51,7 @@
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_stringList this) jm_size_0)))))))
 (define (GameNotification.jclassValue) GameNotification%)
+(JR.registerType "GameNotification" GameNotification%)
 
 (define GameNotification.jcell_NULL_GAME_NOTIFICATION_EVENT 'jnone)
 (define (GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT)
@@ -58,9 +60,9 @@
 (define (GameNotification.jsetstatic_NULL_GAME_NOTIFICATION_EVENT value) (set! GameNotification.jcell_NULL_GAME_NOTIFICATION_EVENT value))
 
 (define (GameNotification.jinit_0 this)
-    (JR.set-field! f_stringList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_timeList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_colorList this (BasicArrayListD.jnew_0))
+    (set-field! f_stringList this (BasicArrayListD.jnew_0))
+    (set-field! f_timeList this (BasicArrayListD.jnew_0))
+    (set-field! f_colorList this (BasicArrayListD.jnew_0))
   (void))
 (define (GameNotification.jnew_0)
   (define this (new GameNotification% [jclass "GameNotification"]))

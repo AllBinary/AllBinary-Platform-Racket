@@ -24,6 +24,7 @@
 (define AllAnalogControllerVisitor%
   (class AnalogControllerVisitor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.AllAnalogControllerVisitor")
     (define/override (jm_process_2 _allbinaryLayerManager _analogLocationInputProcessor)
     (let ([_analogLocationInputList JR.null][_analogLocationInput JR.null][_index JR.null])
       (let/ec jreturn
@@ -37,6 +38,7 @@
             (JR.send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (AllAnalogControllerVisitor.jclassValue) AllAnalogControllerVisitor%)
+(JR.registerType "AllAnalogControllerVisitor" AllAnalogControllerVisitor%)
 
 (JR.registerClass! AllAnalogControllerVisitor% AnalogControllerVisitor% #f)
 

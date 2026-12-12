@@ -24,12 +24,14 @@
 (define SingleLayerLayerProcessor%
   (class LayerProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.SingleLayerLayerProcessor")
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_layerManager JR.null])
       (let/ec jreturn
         (set! _layerManager (JR.send this jm_getLayerManager_0))
         (JR.send this jm_processAt_3 _allBinaryLayerManager (JR.send _layerManager jm_getLayerAt_1 0) 0))))))
 (define (SingleLayerLayerProcessor.jclassValue) SingleLayerLayerProcessor%)
+(JR.registerType "SingleLayerLayerProcessor" SingleLayerLayerProcessor%)
 
 (JR.registerClass! SingleLayerLayerProcessor% LayerProcessor% #f)
 

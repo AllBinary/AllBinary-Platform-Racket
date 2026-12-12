@@ -24,6 +24,7 @@
 (define ScrollOverAtHalfAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.ScrollOverAtHalfAI")
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_ownerLayerInterface JR.null][_x JR.null][_y JR.null][_halfWidth JR.null][_halfHeight JR.null][_displayInfo JR.null])
       (let/ec jreturn
@@ -46,6 +47,7 @@
             (begin
             (JR.send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) _halfHeight)) (JR.send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverAtHalfAI.jclassValue) ScrollOverAtHalfAI%)
+(JR.registerType "ScrollOverAtHalfAI" ScrollOverAtHalfAI%)
 
 (JR.registerClass! ScrollOverAtHalfAI% BasicAI% #f)
 

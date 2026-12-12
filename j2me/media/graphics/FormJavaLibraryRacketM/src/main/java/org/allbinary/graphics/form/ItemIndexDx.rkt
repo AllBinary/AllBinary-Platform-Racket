@@ -21,11 +21,13 @@
 (define ItemIndexDx%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.ItemIndexDx")
     (define/public (jm_getDx_4 _index _item _dx _dy)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (ItemIndexDx.jclassValue) ItemIndexDx%)
+(JR.registerType "ItemIndexDx" ItemIndexDx%)
 
 (define ItemIndexDx.jcell_instance 'jnone)
 (define (ItemIndexDx.jstatic_instance)

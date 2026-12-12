@@ -27,20 +27,22 @@
 (define SystemHardwareFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.SystemHardwareFactory")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_hardwareInterface JR.null])
     (define/public (jm_getInstance_1 _operatingSystemInterface)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e)))])
             (when (eq? (JR.get-field f_hardwareInterface this) (NoHardware.jm_getInstance_0))
                 (begin
                 (JR.set-field! f_hardwareInterface this (JR.send (HardwareFactory.jm_getInstance_0) jm_getInstance_1 _operatingSystemInterface))))
             (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Found Hardware" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))
         (jreturn (JR.get-field f_hardwareInterface this)))))))
 (define (SystemHardwareFactory.jclassValue) SystemHardwareFactory%)
+(JR.registerType "SystemHardwareFactory" SystemHardwareFactory%)
 
 (define SystemHardwareFactory.jcell_instance 'jnone)
 (define (SystemHardwareFactory.jstatic_instance)
@@ -49,9 +51,9 @@
 (define (SystemHardwareFactory.jsetstatic_instance value) (set! SystemHardwareFactory.jcell_instance value))
 
 (define (SystemHardwareFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_hardwareInterface this (NoHardware.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_hardwareInterface this (NoHardware.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SystemHardwareFactory.jnew_0)

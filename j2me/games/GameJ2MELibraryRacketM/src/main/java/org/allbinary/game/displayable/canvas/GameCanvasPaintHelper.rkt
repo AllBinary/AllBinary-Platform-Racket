@@ -23,6 +23,7 @@
 (define GameCanvasPaintHelper%
   (class ProcessPaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameCanvasPaintHelper")
     (field [f_gameCanvas JR.null])
     (define/override (jm_process_0)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_gameCanvas this) jm_draw_1 _graphics))))))
 (define (GameCanvasPaintHelper.jclassValue) GameCanvasPaintHelper%)
+(JR.registerType "GameCanvasPaintHelper" GameCanvasPaintHelper%)
 
 (JR.registerClass! GameCanvasPaintHelper% ProcessPaintable% #f)
 

@@ -21,8 +21,10 @@
 
 (define SoundThreadPool%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.SoundThreadPool")))
 (define (SoundThreadPool.jclassValue) SoundThreadPool%)
+(JR.registerType "SoundThreadPool" SoundThreadPool%)
 
 (define SoundThreadPool.jcell_instance 'jnone)
 (define (SoundThreadPool.jstatic_instance)

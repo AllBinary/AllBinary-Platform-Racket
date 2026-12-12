@@ -22,8 +22,10 @@
 
 (define GraphicsFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.GraphicsFeature")))
 (define (GraphicsFeature.jclassValue) GraphicsFeature%)
+(JR.registerType "GraphicsFeature" GraphicsFeature%)
 
 (JR.registerClass! GraphicsFeature% Feature% #f)
 

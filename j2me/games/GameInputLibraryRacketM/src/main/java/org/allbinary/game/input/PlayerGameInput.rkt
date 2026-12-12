@@ -32,6 +32,7 @@
 (define PlayerGameInput%
   (class GameInput%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlayerGameInput")
     (field [f_gameInputStrings JR.null])
     (field [f_playerInputId 0])
     (define/public (jm_onPressGameKeyEvent_1 _gameKeyEvent)
@@ -51,7 +52,7 @@
     (define/public (jm_onDownKey_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.send _gameKeyEvent jm_toString_0)) jm_toString_0) this (JR.get-field f_ON_DOWN_GAME_KEY (JR.get-field f_gameInputStrings this))))))
+        (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.str _gameKeyEvent)) jm_toString_0) this (JR.get-field f_ON_DOWN_GAME_KEY (JR.get-field f_gameInputStrings this))))))
     (define/public (jm_onUpGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
@@ -68,12 +69,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_playerInputId this)))))))
 (define (PlayerGameInput.jclassValue) PlayerGameInput%)
+(JR.registerType "PlayerGameInput" PlayerGameInput%)
 
 (JR.registerClass! PlayerGameInput% GameInput% #f)
 
 (define (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
   (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
-    (JR.set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

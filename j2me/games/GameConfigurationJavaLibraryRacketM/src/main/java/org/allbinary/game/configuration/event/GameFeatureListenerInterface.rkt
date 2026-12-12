@@ -23,9 +23,11 @@
 (define GameFeatureListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.GameFeatureListenerInterface")
     (define/public (jm_onGameFeatureChange_1 _gameFeatureEvent)
       (raise (JR.newException "AbstractMethodError" "onGameFeatureChange")))))
 (define (GameFeatureListenerInterface.jclassValue) GameFeatureListenerInterface%)
+(JR.registerType "GameFeatureListenerInterface" GameFeatureListenerInterface%)
 
 (define (GameFeatureListenerInterface.jinit_0 this)
   (void))

@@ -88,7 +88,7 @@
 
 (define (UpGameKeyEventHandler.jinit_0 this)
   (UpGameKeyEventHandlerBase.jinit_0 this)
-    (JR.set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
+    (set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (UpGameKeyEventHandler.jnew_0)

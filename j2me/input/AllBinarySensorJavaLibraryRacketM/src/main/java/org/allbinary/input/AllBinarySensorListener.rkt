@@ -21,9 +21,11 @@
 (define AllBinarySensorListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.AllBinarySensorListener")
     (define/public (jm_onSensorChange_0)
       (raise (JR.newException "AbstractMethodError" "onSensorChange")))))
 (define (AllBinarySensorListener.jclassValue) AllBinarySensorListener%)
+(JR.registerType "AllBinarySensorListener" AllBinarySensorListener%)
 
 (define (AllBinarySensorListener.jinit_0 this)
   (void))

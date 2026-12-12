@@ -23,6 +23,7 @@
 (define GameFeatureEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.GameFeatureEvent")
     (field [f_whatChanged JR.null])
     (define/public (jm_getWhatChanged_0)
     (let ()
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_getSource_0)))))))
 (define (GameFeatureEvent.jclassValue) GameFeatureEvent%)
+(JR.registerType "GameFeatureEvent" GameFeatureEvent%)
 
 (JR.registerClass! GameFeatureEvent% AllBinaryEventObject% #f)
 

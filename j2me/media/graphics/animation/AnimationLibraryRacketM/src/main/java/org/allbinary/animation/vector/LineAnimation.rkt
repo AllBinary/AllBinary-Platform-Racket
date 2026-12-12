@@ -76,9 +76,9 @@
 
 (define (LineAnimation.jinit_1 this _basicColor)
   (Animation.jinit_0 this)
-    (JR.set-field! f_newLine this (JR.newTypedArray #\I 0 2 2))
-    (JR.set-field! f_tempLine this (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (JR.set-field! f_line this (JR.newTypedArray #\I 0 2 2))
+    (set-field! f_newLine this (JR.newTypedArray #\I 0 2 2))
+    (set-field! f_tempLine this (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_line this (JR.newTypedArray #\I 0 2 2))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setBasicColorP_1 _basicColor))))

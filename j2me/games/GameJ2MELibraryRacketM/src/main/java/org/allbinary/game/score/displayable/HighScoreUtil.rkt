@@ -29,6 +29,7 @@
 (define HighScoreUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.displayable.HighScoreUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_highScoresFactoryInterface JR.null])
@@ -77,6 +78,7 @@
         (set! _commandListener (JR.send _myCanvas jm_getCustomCommandListener_0))
         (JR.send _commandListener jm_commandAction_2 (HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND) _myCanvas))))))
 (define (HighScoreUtil.jclassValue) HighScoreUtil%)
+(JR.registerType "HighScoreUtil" HighScoreUtil%)
 
 (define HighScoreUtil.jcell_SUBMIT_TEXTBOX_COMMAND 'jnone)
 (define (HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND)
@@ -85,15 +87,15 @@
 (define (HighScoreUtil.jsetstatic_SUBMIT_TEXTBOX_COMMAND value) (set! HighScoreUtil.jcell_SUBMIT_TEXTBOX_COMMAND value))
 
 (define (HighScoreUtil.jinit_7 this _highScoresFactoryInterface _highScoresHelper _abeClientInformation _gameInfo _cmdListener _name _highScore)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     
     
     
     
-    (JR.set-field! f_firstTime this #t)
+    (set-field! f_firstTime this #t)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_highScoresFactoryInterface this _highScoresFactoryInterface)

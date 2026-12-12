@@ -26,6 +26,7 @@
 (define BottomToTopImageAnimation%
   (class ImageSegmentAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.BottomToTopImageAnimation")
     (field [f_startHeight 0])
     (field [f_currentHeight 0])
     (define/override (jm_nextFrame_0)
@@ -53,6 +54,7 @@
       (let/ec jreturn
         (JR.send _graphics jm_drawRegion_9 (JR.send this jm_getImage_0) (JR.send this jm_getStartX_0) (JR.get-field f_startHeight this) (JR.send this jm_getDrawWidth_0) (JR.get-field f_currentHeight this) (Sprite.jstatic_TRANS_NONE) _x (JR.i32 (+ _y (JR.get-field f_startHeight this))) (JR.get-field f_anchor this)))))))
 (define (BottomToTopImageAnimation.jclassValue) BottomToTopImageAnimation%)
+(JR.registerType "BottomToTopImageAnimation" BottomToTopImageAnimation%)
 
 (JR.registerClass! BottomToTopImageAnimation% ImageSegmentAnimation% #f)
 
@@ -60,7 +62,7 @@
   (ImageSegmentAnimation.jinit_3 this _image (PrimitiveIntUtil.jm_getArrayInstance_0) _animationBehavior)
     
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

@@ -27,6 +27,7 @@
 (define NullGameCanvasRunnable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.NullGameCanvasRunnable")
     (field [f_gameStateFactory JR.null])
     (define/public (jm_getTitle_0)
     (let ()
@@ -108,6 +109,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullGameCanvasRunnable.jclassValue) NullGameCanvasRunnable%)
+(JR.registerType "NullGameCanvasRunnable" NullGameCanvasRunnable%)
 
 (define NullGameCanvasRunnable.jcell_NULL_GAME_CANVAS_RUNNABLE 'jnone)
 (define (NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE)
@@ -116,7 +118,7 @@
 (define (NullGameCanvasRunnable.jsetstatic_NULL_GAME_CANVAS_RUNNABLE value) (set! NullGameCanvasRunnable.jcell_NULL_GAME_CANVAS_RUNNABLE value))
 
 (define (NullGameCanvasRunnable.jinit_0 this)
-    (JR.set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
   (void))
 (define (NullGameCanvasRunnable.jnew_0)
   (define this (new NullGameCanvasRunnable% [jclass "NullGameCanvasRunnable"]))

@@ -23,6 +23,7 @@
 (define SpecialGameInputInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialGameInputInterface")
     (define/public (jm_up_0)
       (raise (JR.newException "AbstractMethodError" "up")))
     (define/public (jm_down_0)
@@ -48,6 +49,7 @@
     (define/public (jm_special5_2 _layerManager _gameKeyEvent)
       (raise (JR.newException "AbstractMethodError" "special5")))))
 (define (SpecialGameInputInterface.jclassValue) SpecialGameInputInterface%)
+(JR.registerType "SpecialGameInputInterface" SpecialGameInputInterface%)
 
 (define (SpecialGameInputInterface.jinit_0 this)
   (void))

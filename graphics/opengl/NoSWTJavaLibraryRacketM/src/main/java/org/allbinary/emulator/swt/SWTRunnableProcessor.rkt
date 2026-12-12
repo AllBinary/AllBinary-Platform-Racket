@@ -23,10 +23,12 @@
 (define SWTRunnableProcessor%
   (class SWTProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.emulator.swt.SWTRunnableProcessor")
     (define/override (jm_process_1 _display)
     (let ()
       (let/ec jreturn (void))))))
 (define (SWTRunnableProcessor.jclassValue) SWTRunnableProcessor%)
+(JR.registerType "SWTRunnableProcessor" SWTRunnableProcessor%)
 
 (JR.registerClass! SWTRunnableProcessor% SWTProcessor% #f)
 

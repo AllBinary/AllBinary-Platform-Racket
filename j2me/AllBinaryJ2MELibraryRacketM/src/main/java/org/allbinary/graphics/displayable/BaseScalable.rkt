@@ -23,10 +23,11 @@
 (define BaseScalable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.BaseScalable")
     (define/public (jm_getRatio_1 _ratio)
     (let ()
       (let/ec jreturn
-        (jreturn 1.0))))
+        (jreturn (JR.toDouble 1)))))
     (define/public (jm_getLeft_1 _xOffset)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (BaseScalable.jclassValue) BaseScalable%)
+(JR.registerType "BaseScalable" BaseScalable%)
 
 (define (BaseScalable.jinit_0 this)
   (void))

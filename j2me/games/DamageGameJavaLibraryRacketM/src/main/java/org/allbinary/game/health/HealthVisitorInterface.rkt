@@ -21,9 +21,11 @@
 (define HealthVisitorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthVisitorInterface")
     (define/public (jm_visit_1 _healthInterface)
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (HealthVisitorInterface.jclassValue) HealthVisitorInterface%)
+(JR.registerType "HealthVisitorInterface" HealthVisitorInterface%)
 
 (define (HealthVisitorInterface.jinit_0 this)
   (void))

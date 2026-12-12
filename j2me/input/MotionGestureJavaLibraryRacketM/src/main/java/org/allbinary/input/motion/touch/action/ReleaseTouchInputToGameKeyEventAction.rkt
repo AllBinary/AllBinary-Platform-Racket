@@ -49,7 +49,7 @@
 
 (define (ReleaseTouchInputToGameKeyEventAction.jinit_0 this)
   (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Release Action" (JR.get-field f_RELEASED (TouchMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
-    (JR.set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
+    (set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (void)

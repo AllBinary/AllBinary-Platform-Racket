@@ -24,6 +24,7 @@
 (define Rectangle%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.Rectangle")
     (field [f_point JR.null])
     (field [f_width 0])
     (field [f_height 0])
@@ -76,6 +77,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.send this jm_getMaxY_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (Rectangle.jclassValue) Rectangle%)
+(JR.registerType "Rectangle" Rectangle%)
 
 (define (Rectangle.jinit_3 this _point _width _height)
     

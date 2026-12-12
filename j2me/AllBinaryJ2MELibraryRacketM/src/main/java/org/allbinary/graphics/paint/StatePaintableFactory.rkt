@@ -21,8 +21,10 @@
 
 (define StatePaintableFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.paint.StatePaintableFactory")))
 (define (StatePaintableFactory.jclassValue) StatePaintableFactory%)
+(JR.registerType "StatePaintableFactory" StatePaintableFactory%)
 
 (define StatePaintableFactory.jcell_instance 'jnone)
 (define (StatePaintableFactory.jstatic_instance)

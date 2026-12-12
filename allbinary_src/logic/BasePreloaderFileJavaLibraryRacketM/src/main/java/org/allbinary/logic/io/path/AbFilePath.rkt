@@ -25,8 +25,10 @@
 
 (define AbFilePath%
   (class AbPath%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.path.AbFilePath")))
 (define (AbFilePath.jclassValue) AbFilePath%)
+(JR.registerType "AbFilePath" AbFilePath%)
 
 (JR.registerClass! AbFilePath% AbPath% #f)
 

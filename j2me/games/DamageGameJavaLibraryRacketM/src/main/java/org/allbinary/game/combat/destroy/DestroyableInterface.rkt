@@ -23,9 +23,11 @@
 (define DestroyableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.destroy.DestroyableInterface")
     (define/public (jm_isDestroyed_0)
       (raise (JR.newException "AbstractMethodError" "isDestroyed")))))
 (define (DestroyableInterface.jclassValue) DestroyableInterface%)
+(JR.registerType "DestroyableInterface" DestroyableInterface%)
 
 (define (DestroyableInterface.jinit_0 this)
   (void))

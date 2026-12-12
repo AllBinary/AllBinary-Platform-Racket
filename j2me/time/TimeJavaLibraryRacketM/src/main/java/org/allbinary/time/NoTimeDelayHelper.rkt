@@ -23,6 +23,7 @@
 (define NoTimeDelayHelper%
   (class TimeDelayHelper%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.NoTimeDelayHelper")
     (define/override (jm_isTimeTNT_0)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (jreturn #t))))))
 (define (NoTimeDelayHelper.jclassValue) NoTimeDelayHelper%)
+(JR.registerType "NoTimeDelayHelper" NoTimeDelayHelper%)
 
 (JR.registerClass! NoTimeDelayHelper% TimeDelayHelper% #f)
 

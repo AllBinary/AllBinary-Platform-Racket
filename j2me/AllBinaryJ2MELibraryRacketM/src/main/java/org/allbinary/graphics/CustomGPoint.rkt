@@ -23,6 +23,7 @@
 (define CustomGPoint%
   (class GPoint%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.CustomGPoint")
     (field [f_cx 0])
     (field [f_cy 0])
     (field [f_cz 0])
@@ -51,6 +52,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_cz this)))))))
 (define (CustomGPoint.jclassValue) CustomGPoint%)
+(JR.registerType "CustomGPoint" CustomGPoint%)
 
 (JR.registerClass! CustomGPoint% GPoint% #f)
 

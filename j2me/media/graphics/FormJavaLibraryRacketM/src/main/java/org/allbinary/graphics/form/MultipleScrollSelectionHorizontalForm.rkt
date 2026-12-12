@@ -112,12 +112,12 @@
 
 (define (MultipleScrollSelectionHorizontalForm.jinit_6 this _title _items _formPaintableFactory _border _backgroundBasicColor _foregroundBasicColor)
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border 3 _backgroundBasicColor _foregroundBasicColor)
-    (JR.set-field! f_rectPaintable this (NullPaintable.jm_getInstance_0))
-    (JR.set-field! f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
-    (JR.set-field! f_backgroundColor this (JR.valueCall (JR.get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_logged this #f)
-    (JR.set-field! f_fontHeight this 0)
+    (set-field! f_rectPaintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_multipleScrollSelectionHorizontalFormTypeItemIndexPaintable this (ItemIndexPaintable.jm_getInstance_0))
+    (set-field! f_backgroundColor this (JR.valueCall (JR.get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0)) 'jm_intValue_0))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_logged this #f)
+    (set-field! f_fontHeight this 0)
     (let ()
       (let/ec jreturn
         (void)

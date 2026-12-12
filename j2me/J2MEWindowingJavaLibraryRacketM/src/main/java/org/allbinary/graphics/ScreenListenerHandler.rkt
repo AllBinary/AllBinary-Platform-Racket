@@ -22,6 +22,7 @@
 (define ScreenListenerHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ScreenListenerHandler")
     (field [f_screenListenerInterface JR.null])
     (define/public (jm_setListener_1 _screenListenerInterface)
     (let ()
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (JR.send (JR.get-field f_screenListenerInterface this) jm_onFullScreenDisplay_0))))))
 (define (ScreenListenerHandler.jclassValue) ScreenListenerHandler%)
+(JR.registerType "ScreenListenerHandler" ScreenListenerHandler%)
 
 (define ScreenListenerHandler.jcell_instance 'jnone)
 (define (ScreenListenerHandler.jstatic_instance)
@@ -44,7 +46,7 @@
 (define (ScreenListenerHandler.jsetstatic_instance value) (set! ScreenListenerHandler.jcell_instance value))
 
 (define (ScreenListenerHandler.jinit_0 this)
-    (JR.set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
+    (set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
   (void))
 (define (ScreenListenerHandler.jnew_0)
   (define this (new ScreenListenerHandler% [jclass "ScreenListenerHandler"]))

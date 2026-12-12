@@ -32,8 +32,8 @@
 
 (define (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   (SimpleWeaponLayer.jinit_8 this _name (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) _movement _animationInterface (SimpleWeaponLayer.jm_createDestroyed_0) _rectangle _viewPosition)
-    (JR.set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.i16 0)))
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 0))
+    (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.castIntegral 'SHORT 0)))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
         (void)

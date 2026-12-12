@@ -23,9 +23,11 @@
 (define AnalogControllerConfigurationEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEventListenerInterface")
     (define/public (jm_onAnalogControllerConfigurationEvent_1 _analogControllerConfigurationEvent)
       (raise (JR.newException "AbstractMethodError" "onAnalogControllerConfigurationEvent")))))
 (define (AnalogControllerConfigurationEventListenerInterface.jclassValue) AnalogControllerConfigurationEventListenerInterface%)
+(JR.registerType "AnalogControllerConfigurationEventListenerInterface" AnalogControllerConfigurationEventListenerInterface%)
 
 (define (AnalogControllerConfigurationEventListenerInterface.jinit_0 this)
   (void))

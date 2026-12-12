@@ -21,10 +21,12 @@
 (define LoadTextures%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.LoadTextures")
     (define/public (jm_load_1 _gl)
     (let ()
       (let/ec jreturn (void))))))
 (define (LoadTextures.jclassValue) LoadTextures%)
+(JR.registerType "LoadTextures" LoadTextures%)
 
 (define (LoadTextures.jinit_0 this)
   (void))

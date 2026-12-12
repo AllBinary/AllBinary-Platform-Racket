@@ -21,6 +21,7 @@
 (define HardwareInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.HardwareInterface")
     (define/public (jm_getComponent_1 _index)
       (raise (JR.newException "AbstractMethodError" "getComponent")))
     (define/override (jm_toString_0)
@@ -30,6 +31,7 @@
     (define/public (jm_difference_1 _hardwareInterface)
       (raise (JR.newException "AbstractMethodError" "difference")))))
 (define (HardwareInterface.jclassValue) HardwareInterface%)
+(JR.registerType "HardwareInterface" HardwareInterface%)
 
 (define (HardwareInterface.jinit_0 this)
   (void))

@@ -23,10 +23,12 @@
 (define NullCloseable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.NullCloseable")
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullCloseable.jclassValue) NullCloseable%)
+(JR.registerType "NullCloseable" NullCloseable%)
 
 (define NullCloseable.jcell_NULL_CLOSEABLE 'jnone)
 (define (NullCloseable.jstatic_NULL_CLOSEABLE)

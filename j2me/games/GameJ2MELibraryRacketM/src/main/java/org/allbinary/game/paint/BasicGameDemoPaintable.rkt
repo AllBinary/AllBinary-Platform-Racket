@@ -24,6 +24,7 @@
 (define BasicGameDemoPaintable%
   (class StatePaintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.paint.BasicGameDemoPaintable")
     (field [f_mainDemoStatePaintable JR.null])
     (field [f_ownershipPaintable JR.null])
     (field [f_helpPaintableInterface JR.null])
@@ -60,6 +61,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_mainDemoStatePaintable this)))))))
 (define (BasicGameDemoPaintable.jclassValue) BasicGameDemoPaintable%)
+(JR.registerType "BasicGameDemoPaintable" BasicGameDemoPaintable%)
 
 (JR.registerClass! BasicGameDemoPaintable% StatePaintable% #f)
 
@@ -68,7 +70,7 @@
     
     
     
-    (JR.set-field! f_currentStatePaintable this (NullPaintable.jm_getInstance_0))
+    (set-field! f_currentStatePaintable this (NullPaintable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_mainDemoStatePaintable this _mainDemoStatePaintable)

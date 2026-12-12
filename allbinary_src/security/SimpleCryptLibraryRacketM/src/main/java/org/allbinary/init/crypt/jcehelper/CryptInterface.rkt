@@ -21,11 +21,13 @@
 (define CryptInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.init.crypt.jcehelper.CryptInterface")
     (define/public (jm_encrypt_1 _array)
       (raise (JR.newException "AbstractMethodError" "encrypt")))
     (define/public (jm_decrypt_1 _array)
       (raise (JR.newException "AbstractMethodError" "decrypt")))))
 (define (CryptInterface.jclassValue) CryptInterface%)
+(JR.registerType "CryptInterface" CryptInterface%)
 
 (define (CryptInterface.jinit_0 this)
   (void))

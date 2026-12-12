@@ -25,6 +25,7 @@
 (define NullPlayerGameInputComposite%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.NullPlayerGameInputComposite")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (jreturn (NoPlayerGameInput.jm_getInstance_0)))))))
 (define (NullPlayerGameInputComposite.jclassValue) NullPlayerGameInputComposite%)
+(JR.registerType "NullPlayerGameInputComposite" NullPlayerGameInputComposite%)
 
 (define NullPlayerGameInputComposite.jcell_NULL_PLAYER_GAME_INPUT_COMPOSITE 'jnone)
 (define (NullPlayerGameInputComposite.jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE)

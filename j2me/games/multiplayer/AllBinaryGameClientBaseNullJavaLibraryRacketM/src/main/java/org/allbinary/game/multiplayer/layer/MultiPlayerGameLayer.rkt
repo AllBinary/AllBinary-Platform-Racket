@@ -26,6 +26,7 @@
 (define MultiPlayerGameLayer%
   (class CollidableDestroyableDamageableLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.multiplayer.layer.MultiPlayerGameLayer")
     (define/public (jm_getMultiplayerBehavior_0)
     (let ()
       (let/ec jreturn
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (MultiPlayerGameLayer.jclassValue) MultiPlayerGameLayer%)
+(JR.registerType "MultiPlayerGameLayer" MultiPlayerGameLayer%)
 
 (JR.registerClass! MultiPlayerGameLayer% CollidableDestroyableDamageableLayer% #f)
 

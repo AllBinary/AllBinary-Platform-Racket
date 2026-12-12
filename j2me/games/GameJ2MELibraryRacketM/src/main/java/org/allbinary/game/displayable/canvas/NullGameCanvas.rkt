@@ -105,11 +105,11 @@
 
 (define (NullGameCanvas.jinit_1 this _gameLayerManager)
   (AllBinaryGameCanvas.jinit_5 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) _gameLayerManager (NoHighScoresFactory.jm_getInstance_0) (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) #f)
-    (JR.set-field! f_runningNull this #t)
+    (set-field! f_runningNull this #t)
     (let ()
       (let/ec jreturn
         (void)
-        (JR.send this jm_setWait_1 1200))))
+        (send this jm_setWait_1 1200))))
 (define (NullGameCanvas.jnew_1 _gameLayerManager)
   (JR.clinitChain AllBinaryGameCanvas%)
   (define this (new NullGameCanvas% [jclass "NullGameCanvas"]))

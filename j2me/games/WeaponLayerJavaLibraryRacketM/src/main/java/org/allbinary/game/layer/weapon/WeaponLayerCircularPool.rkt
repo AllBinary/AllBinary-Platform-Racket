@@ -23,6 +23,7 @@
 (define WeaponLayerCircularPool%
   (class AllBinaryLayerCircularPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.WeaponLayerCircularPool")
     (inherit/super jm_getNextInstance_0)
     (define/public (jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z _angle _otherAngle _weaponProperties _scoreable)
     (let ([_weaponLayer JR.null])
@@ -32,6 +33,7 @@
         (JR.send _weaponLayer jm_init_5 _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable)
         (jreturn _weaponLayer))))))
 (define (WeaponLayerCircularPool.jclassValue) WeaponLayerCircularPool%)
+(JR.registerType "WeaponLayerCircularPool" WeaponLayerCircularPool%)
 
 (JR.registerClass! WeaponLayerCircularPool% AllBinaryLayerCircularPool% #f)
 

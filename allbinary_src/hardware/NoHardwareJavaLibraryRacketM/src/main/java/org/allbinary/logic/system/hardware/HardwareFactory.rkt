@@ -22,14 +22,16 @@
 (define HardwareFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.HardwareFactory")
     (field [f_SINGLETON JR.null])
     (define/public (jm_getInstance_1 _os)
     (let ()
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (jreturn (JR.get-field f_SINGLETON this))))))))
 (define (HardwareFactory.jclassValue) HardwareFactory%)
+(JR.registerType "HardwareFactory" HardwareFactory%)
 
 (define HardwareFactory.jcell_instance 'jnone)
 (define (HardwareFactory.jstatic_instance)
@@ -38,7 +40,7 @@
 (define (HardwareFactory.jsetstatic_instance value) (set! HardwareFactory.jcell_instance value))
 
 (define (HardwareFactory.jinit_0 this)
-    (JR.set-field! f_SINGLETON this (NoHardware.jm_getInstance_0))
+    (set-field! f_SINGLETON this (NoHardware.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (HardwareFactory.jnew_0)

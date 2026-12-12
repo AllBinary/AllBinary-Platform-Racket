@@ -25,6 +25,7 @@
 (define NoHardware%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.NoHardware")
     (define/public (jm_getComponent_1 _index)
     (let ()
       (let/ec jreturn
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
 (define (NoHardware.jclassValue) NoHardware%)
+(JR.registerType "NoHardware" NoHardware%)
 
 (define NoHardware.jcell_instance 'jnone)
 (define (NoHardware.jstatic_instance)

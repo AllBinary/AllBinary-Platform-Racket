@@ -62,7 +62,7 @@
 
 (define (BasicNeededTouchButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BasicNeededTouchButtonsBuilder.jnew_0)
   (JR.clinitChain BaseTouchInput%)

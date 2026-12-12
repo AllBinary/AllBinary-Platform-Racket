@@ -21,6 +21,7 @@
 (define MidletCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletCompositeInterface")
     (define/public (jm_setMidlet_1 _midlet)
       (raise (JR.newException "AbstractMethodError" "setMidlet")))
     (define/public (jm_getMidlet_0)
@@ -28,6 +29,7 @@
     (define/public (jm_getDisplayable_0)
       (raise (JR.newException "AbstractMethodError" "getDisplayable")))))
 (define (MidletCompositeInterface.jclassValue) MidletCompositeInterface%)
+(JR.registerType "MidletCompositeInterface" MidletCompositeInterface%)
 
 (define (MidletCompositeInterface.jinit_0 this)
   (void))

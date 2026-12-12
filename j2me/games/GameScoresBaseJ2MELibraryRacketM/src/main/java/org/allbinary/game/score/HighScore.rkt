@@ -26,6 +26,7 @@
 (define HighScore%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScore")
     (field [f_id 0])
     (field [f_name JR.null])
     (field [f_gameInfo JR.null])
@@ -69,6 +70,7 @@
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_name this)) jm_append_1 (JR.get-field f_COLON _commonSeps)) jm_appendlong_1 (JR.get-field f_score this)) jm_append_1 (JR.get-field f_FORWARD_SLASH _commonSeps)) jm_append_1 (JR.get-field f_scoreString this)) jm_toString_0)))))))
 (define (HighScore.jclassValue) HighScore%)
+(JR.registerType "HighScore" HighScore%)
 
 (define (HighScore.jinit_4 this _id _name _gameInfo _score)
     

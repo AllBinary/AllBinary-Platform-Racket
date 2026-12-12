@@ -20,8 +20,10 @@
 
 (define TitleResource%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.TitleResource")))
 (define (TitleResource.jclassValue) TitleResource%)
+(JR.registerType "TitleResource" TitleResource%)
 
 (define TitleResource.jcell_RESOURCE_TITLE 'jnone)
 (define (TitleResource.jstatic_RESOURCE_TITLE)

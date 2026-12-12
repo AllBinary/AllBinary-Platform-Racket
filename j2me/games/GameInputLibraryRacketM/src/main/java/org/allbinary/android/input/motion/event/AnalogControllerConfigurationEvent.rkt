@@ -22,8 +22,10 @@
 
 (define AnalogControllerConfigurationEvent%
   (class AllBinaryEventObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.event.AnalogControllerConfigurationEvent")))
 (define (AnalogControllerConfigurationEvent.jclassValue) AnalogControllerConfigurationEvent%)
+(JR.registerType "AnalogControllerConfigurationEvent" AnalogControllerConfigurationEvent%)
 
 (JR.registerClass! AnalogControllerConfigurationEvent% AllBinaryEventObject% #f)
 

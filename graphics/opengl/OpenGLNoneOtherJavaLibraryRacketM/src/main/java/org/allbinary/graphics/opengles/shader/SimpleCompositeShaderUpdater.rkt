@@ -22,8 +22,10 @@
 
 (define SimpleCompositeShaderUpdater%
   (class CompositeShaderUpdater%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.SimpleCompositeShaderUpdater")))
 (define (SimpleCompositeShaderUpdater.jclassValue) SimpleCompositeShaderUpdater%)
+(JR.registerType "SimpleCompositeShaderUpdater" SimpleCompositeShaderUpdater%)
 
 (JR.registerClass! SimpleCompositeShaderUpdater% CompositeShaderUpdater% #f)
 

@@ -21,6 +21,7 @@
 (define LogConfigType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigType")
     (field [f_name JR.null])
     (field [f_description JR.null])
     (define/public (jm_getName_0)
@@ -40,6 +41,7 @@
       (let/ec jreturn
         (JR.set-field! f_description this _value))))))
 (define (LogConfigType.jclassValue) LogConfigType%)
+(JR.registerType "LogConfigType" LogConfigType%)
 
 (define (LogConfigType.jinit_2 this _name _description)
     

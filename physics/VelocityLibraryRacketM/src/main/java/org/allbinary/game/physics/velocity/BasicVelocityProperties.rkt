@@ -31,6 +31,7 @@
 (define BasicVelocityProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.BasicVelocityProperties")
     (field [f_logUtil JR.null])
     (field [f_velocityXBasicDecimal JR.null])
     (field [f_velocityYBasicDecimal JR.null])
@@ -92,11 +93,11 @@
     (define/public (jm_setVelocity_3 _magnitude _angle _otherAngle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_setVelocityi_3 _magnitude (JR.send _angle jm_getValue_0) (JR.send _otherAngle jm_getValue_0)))))
+        (JR.send this jm_setVelocityi_3 _magnitude (JR.castIntegral 'INT (JR.send _angle jm_getValue_0)) (JR.castIntegral 'INT (JR.send _otherAngle jm_getValue_0))))))
     (define/public (jm_addVelocity_3 _magnitude _angle _otherAngle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_addVelocityi_3 _magnitude (JR.send _angle jm_getValue_0) (JR.send _otherAngle jm_getValue_0)))))
+        (JR.send this jm_addVelocityi_3 _magnitude (JR.castIntegral 'INT (JR.send _angle jm_getValue_0)) (JR.castIntegral 'INT (JR.send _otherAngle jm_getValue_0))))))
     (define/public (jm_setVelocityi_3 _magnitude _angle _otherAngle)
     (let ([_xVector JR.null][_yVector JR.null][_zVector JR.null])
       (let/ec jreturn
@@ -133,14 +134,15 @@
         (JR.send _stringBuffer jm_append_1 (JR.send _stringUtil jm_toString_1 (JR.get-field f_velocityZBasicDecimal this)))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (BasicVelocityProperties.jclassValue) BasicVelocityProperties%)
+(JR.registerType "BasicVelocityProperties" BasicVelocityProperties%)
 
 (define (BasicVelocityProperties.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
-    (JR.set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
-    (JR.set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
+    (set-field! f_axisMathVectorUtil this (AxisMathVectorUtil.jm_getInstance_0))
+    (set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_velocityXBasicDecimal this (BasicDecimal.jnew_1 0))

@@ -24,12 +24,14 @@
 (define CollidableNeverCollideBehaviorFactory%
   (class CollidableBaseBehaviorFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableNeverCollideBehaviorFactory")
     (field [f_instance JR.null])
     (define/override (jm_createBehavior_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_instance this)))))))
 (define (CollidableNeverCollideBehaviorFactory.jclassValue) CollidableNeverCollideBehaviorFactory%)
+(JR.registerType "CollidableNeverCollideBehaviorFactory" CollidableNeverCollideBehaviorFactory%)
 
 (JR.registerClass! CollidableNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
 
@@ -43,7 +45,7 @@
 
 (define (CollidableNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
-    (JR.set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
+    (set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
   (void))
 (define (CollidableNeverCollideBehaviorFactory.jnew_0)
   (JR.clinitChain CollidableBaseBehaviorFactory%)

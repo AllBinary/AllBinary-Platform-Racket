@@ -21,11 +21,13 @@
 (define MyCommandInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.command.MyCommandInterface")
     (define/public (jm_addCommand_1 _command)
       (raise (JR.newException "AbstractMethodError" "addCommand")))
     (define/public (jm_removeAllCommands_0)
       (raise (JR.newException "AbstractMethodError" "removeAllCommands")))))
 (define (MyCommandInterface.jclassValue) MyCommandInterface%)
+(JR.registerType "MyCommandInterface" MyCommandInterface%)
 
 (define (MyCommandInterface.jinit_0 this)
   (void))

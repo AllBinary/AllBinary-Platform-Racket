@@ -24,6 +24,7 @@
 (define ShaderComposite%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.ShaderComposite")
     (field [f_disableProgramShaderOpenGLProcessor JR.null])
     (field [f_requiresOpenGLVersion JR.null])
     (field [f_shaderArray JR.null])
@@ -52,6 +53,7 @@
       (let/ec jreturn
         (JR.set-field! f_programHandle this (JR.send (JR.get-field f_shaderInitializer this) jm_init_3 _gl (JR.get-field f_shaderArray this) (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0))))))))
 (define (ShaderComposite.jclassValue) ShaderComposite%)
+(JR.registerType "ShaderComposite" ShaderComposite%)
 
 (define (ShaderComposite.jinit_8 this _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
     
@@ -62,20 +64,20 @@
     
     
     
-    (JR.set-field! f_useProgramShaderOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_shaderMatrixOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_colorEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_normalEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_vertexEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_textureEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_colorDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_normalDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_vertexDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_textureDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (JR.set-field! f_uniformLightPositionOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
-    (JR.set-field! f_uniformLightColorOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
-    (JR.set-field! f_uniformCameraPositionOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
-    (JR.set-field! f_uniformTextureUnitOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
+    (set-field! f_useProgramShaderOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_shaderMatrixOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_colorEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_normalEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_vertexEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_textureEnableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_colorDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_normalDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_vertexDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_textureDisableVertexAttribArrayOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (set-field! f_uniformLightPositionOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
+    (set-field! f_uniformLightColorOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
+    (set-field! f_uniformCameraPositionOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
+    (set-field! f_uniformTextureUnitOpenGLProcessor this (NullOpenGLTextureProcessor.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

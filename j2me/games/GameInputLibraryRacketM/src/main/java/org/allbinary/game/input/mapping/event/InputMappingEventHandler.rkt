@@ -23,12 +23,14 @@
 (define InputMappingEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.event.InputMappingEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_inputMappingEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _inputMappingEventListenerInterface _eventListenerInterface)
         (JR.send _inputMappingEventListenerInterface jm_onInputMappingEvent_1 _eventObject))))))
 (define (InputMappingEventHandler.jclassValue) InputMappingEventHandler%)
+(JR.registerType "InputMappingEventHandler" InputMappingEventHandler%)
 
 (JR.registerClass! InputMappingEventHandler% BasicEventHandler% #f)
 

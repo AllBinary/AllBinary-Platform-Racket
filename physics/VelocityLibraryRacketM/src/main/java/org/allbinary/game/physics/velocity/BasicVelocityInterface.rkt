@@ -21,6 +21,7 @@
 (define BasicVelocityInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.BasicVelocityInterface")
     (define/public (jm_getVelocityXBasicDecimalP_0)
       (raise (JR.newException "AbstractMethodError" "getVelocityXBasicDecimalP")))
     (define/public (jm_getVelocityYBasicDecimalP_0)
@@ -46,6 +47,7 @@
     (define/public (jm_addVelocityi_3 _magnitude _angle _otherAngle)
       (raise (JR.newException "AbstractMethodError" "addVelocityi")))))
 (define (BasicVelocityInterface.jclassValue) BasicVelocityInterface%)
+(JR.registerType "BasicVelocityInterface" BasicVelocityInterface%)
 
 (define (BasicVelocityInterface.jinit_0 this)
   (void))

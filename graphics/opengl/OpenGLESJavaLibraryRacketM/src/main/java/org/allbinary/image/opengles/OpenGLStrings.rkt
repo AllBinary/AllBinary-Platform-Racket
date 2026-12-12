@@ -9,9 +9,11 @@
 (define OpenGLStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLStrings")
     (field [f_GL_ERROR_LABEL JR.null])
     (field [f_SET JR.null])))
 (define (OpenGLStrings.jclassValue) OpenGLStrings%)
+(JR.registerType "OpenGLStrings" OpenGLStrings%)
 
 (define OpenGLStrings.jcell_instance 'jnone)
 (define (OpenGLStrings.jstatic_instance)
@@ -20,8 +22,8 @@
 (define (OpenGLStrings.jsetstatic_instance value) (set! OpenGLStrings.jcell_instance value))
 
 (define (OpenGLStrings.jinit_0 this)
-    (JR.set-field! f_GL_ERROR_LABEL this "GLError: ")
-    (JR.set-field! f_SET this "set(GL10)")
+    (set-field! f_GL_ERROR_LABEL this "GLError: ")
+    (set-field! f_SET this "set(GL10)")
   (void))
 (define (OpenGLStrings.jnew_0)
   (define this (new OpenGLStrings% [jclass "OpenGLStrings"]))

@@ -44,8 +44,8 @@
 (define (DirectionUtil.jsetstatic_instance value) (set! DirectionUtil.jcell_instance value))
 
 (define (DirectionUtil.jinit_0 this)
-    (JR.set-field! f_directionArray this (JR.newArray JR.null 10))
-    (JR.set-field! f_directionArray2 this (JR.newArray JR.null 10))
+    (set-field! f_directionArray this (JR.newArray JR.null 10))
+    (set-field! f_directionArray2 this (JR.newArray JR.null 10))
     (let ([_angleFactory JR.null][_directionFactory JR.null])
       (let/ec jreturn
         (set! _angleFactory (AngleFactory.jm_getInstance_0))

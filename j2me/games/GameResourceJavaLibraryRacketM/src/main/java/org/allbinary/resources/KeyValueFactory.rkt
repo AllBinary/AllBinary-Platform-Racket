@@ -22,6 +22,7 @@
 (define KeyValueFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.resources.KeyValueFactory")
     (field [f_MAP JR.null])
     (define/public (jm_get_1 _key)
     (let ()
@@ -31,6 +32,7 @@
             (jreturn _key)))
         (jreturn (JR.send (JR.get-field f_MAP this) jm_get_1 _key)))))))
 (define (KeyValueFactory.jclassValue) KeyValueFactory%)
+(JR.registerType "KeyValueFactory" KeyValueFactory%)
 
 (define KeyValueFactory.jcell_instance 'jnone)
 (define (KeyValueFactory.jstatic_instance)
@@ -39,7 +41,7 @@
 (define (KeyValueFactory.jsetstatic_instance value) (set! KeyValueFactory.jcell_instance value))
 
 (define (KeyValueFactory.jinit_0 this)
-    (JR.set-field! f_MAP this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_MAP this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
   (void))
 (define (KeyValueFactory.jnew_0)
   (define this (new KeyValueFactory% [jclass "KeyValueFactory"]))

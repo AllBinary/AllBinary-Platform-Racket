@@ -23,9 +23,11 @@
 (define PressGameKeyEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.PressGameKeyEventListenerInterface")
     (define/public (jm_onPressGameKeyEvent_1 _gameKeyEvent)
       (raise (JR.newException "AbstractMethodError" "onPressGameKeyEvent")))))
 (define (PressGameKeyEventListenerInterface.jclassValue) PressGameKeyEventListenerInterface%)
+(JR.registerType "PressGameKeyEventListenerInterface" PressGameKeyEventListenerInterface%)
 
 (define (PressGameKeyEventListenerInterface.jinit_0 this)
   (void))

@@ -21,9 +21,11 @@
 (define ItemArraySingletonFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.ItemArraySingletonFactoryInterface")
     (define/public (jm_getItems_0)
       (raise (JR.newException "AbstractMethodError" "getItems")))))
 (define (ItemArraySingletonFactoryInterface.jclassValue) ItemArraySingletonFactoryInterface%)
+(JR.registerType "ItemArraySingletonFactoryInterface" ItemArraySingletonFactoryInterface%)
 
 (define (ItemArraySingletonFactoryInterface.jinit_0 this)
   (void))

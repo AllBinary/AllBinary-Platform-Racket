@@ -24,8 +24,10 @@
 
 (define CommandCurrentSelectionFormFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.CommandCurrentSelectionFormFactory")))
 (define (CommandCurrentSelectionFormFactory.jclassValue) CommandCurrentSelectionFormFactory%)
+(JR.registerType "CommandCurrentSelectionFormFactory" CommandCurrentSelectionFormFactory%)
 
 (define (CommandCurrentSelectionFormFactory.jinit_0 this)
   (void))

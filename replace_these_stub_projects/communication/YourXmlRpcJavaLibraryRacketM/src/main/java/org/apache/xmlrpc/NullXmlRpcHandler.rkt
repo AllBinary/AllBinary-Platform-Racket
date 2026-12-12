@@ -24,11 +24,13 @@
 (define NullXmlRpcHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.apache.xmlrpc.NullXmlRpcHandler")
     (define/public (jm_execute_2 _method _params)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
 (define (NullXmlRpcHandler.jclassValue) NullXmlRpcHandler%)
+(JR.registerType "NullXmlRpcHandler" NullXmlRpcHandler%)
 
 (define NullXmlRpcHandler.jcell_NULL_XML_RPC_HANDLER 'jnone)
 (define (NullXmlRpcHandler.jstatic_NULL_XML_RPC_HANDLER)

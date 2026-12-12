@@ -23,6 +23,7 @@
 (define AdminRoleFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.user.role.AdminRoleFactory")
     (field [f_adminRoles JR.null])
     (field [f_storeAdminRoles JR.null])
     (field [f_storeManagementRoles JR.null])
@@ -79,6 +80,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_orderManagementRoles this)))))))
 (define (AdminRoleFactory.jclassValue) AdminRoleFactory%)
+(JR.registerType "AdminRoleFactory" AdminRoleFactory%)
 
 (define AdminRoleFactory.jcell_instance 'jnone)
 (define (AdminRoleFactory.jstatic_instance)
@@ -87,17 +89,17 @@
 (define (AdminRoleFactory.jsetstatic_instance value) (set! AdminRoleFactory.jcell_instance value))
 
 (define (AdminRoleFactory.jinit_0 this)
-    (JR.set-field! f_adminRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_storeAdminRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_storeManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_productManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_reviewManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_customerManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_workflowManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_orderManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_adjusterManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_shippingManagementRoles this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_webManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_adminRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_storeAdminRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_storeManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_productManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_reviewManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_customerManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_workflowManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_orderManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_adjusterManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_shippingManagementRoles this (BasicArrayListD.jnew_0))
+    (set-field! f_webManagementRoles this (BasicArrayListD.jnew_0))
     (let ([_basicUserRoleFactory JR.null])
       (let/ec jreturn
         (set! _basicUserRoleFactory (BasicUserRoleFactory.jm_getInstance_0))

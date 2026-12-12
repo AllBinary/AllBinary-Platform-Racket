@@ -21,8 +21,10 @@
 
 (define RectangleCollisionPointUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.RectangleCollisionPointUtil")))
 (define (RectangleCollisionPointUtil.jclassValue) RectangleCollisionPointUtil%)
+(JR.registerType "RectangleCollisionPointUtil" RectangleCollisionPointUtil%)
 
 (define (RectangleCollisionPointUtil.jinit_0 this)
     (let ()

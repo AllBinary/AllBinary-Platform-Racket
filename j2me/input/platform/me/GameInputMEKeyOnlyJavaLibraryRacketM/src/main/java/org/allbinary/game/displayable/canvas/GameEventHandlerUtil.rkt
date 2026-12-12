@@ -22,8 +22,10 @@
 
 (define GameEventHandlerUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.GameEventHandlerUtil")))
 (define (GameEventHandlerUtil.jclassValue) GameEventHandlerUtil%)
+(JR.registerType "GameEventHandlerUtil" GameEventHandlerUtil%)
 
 (define (GameEventHandlerUtil.jinit_0 this)
   (void))

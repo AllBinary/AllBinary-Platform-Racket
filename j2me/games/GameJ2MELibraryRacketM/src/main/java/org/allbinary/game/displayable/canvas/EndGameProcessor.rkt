@@ -58,9 +58,9 @@
 
 (define (EndGameProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
-    (JR.set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
     
-    (JR.set-field! f_WAIT this 5000)
+    (set-field! f_WAIT this 5000)
     (let ()
       (let/ec jreturn
         (JR.set-field! f_gameCanvas this _gameCanvas))))

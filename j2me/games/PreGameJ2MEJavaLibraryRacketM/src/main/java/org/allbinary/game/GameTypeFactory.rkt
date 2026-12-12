@@ -23,12 +23,14 @@
 (define GameTypeFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.GameTypeFactory")
     (field [f_NULL_GAME_TYPE_ARRAY JR.null])
     (field [f_NONE JR.null])
     (field [f_SINGLE_PLAYER JR.null])
     (field [f_MULTI_PLAYER JR.null])
     (field [f_BOT JR.null])))
 (define (GameTypeFactory.jclassValue) GameTypeFactory%)
+(JR.registerType "GameTypeFactory" GameTypeFactory%)
 
 (define GameTypeFactory.jcell_instance 'jnone)
 (define (GameTypeFactory.jstatic_instance)
@@ -37,11 +39,11 @@
 (define (GameTypeFactory.jsetstatic_instance value) (set! GameTypeFactory.jcell_instance value))
 
 (define (GameTypeFactory.jinit_0 this)
-    (JR.set-field! f_NULL_GAME_TYPE_ARRAY this (JR.newArray JR.null 0))
-    (JR.set-field! f_NONE this (GameType.jnew_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
-    (JR.set-field! f_SINGLE_PLAYER this (GameType.jnew_1 "Single Player"))
-    (JR.set-field! f_MULTI_PLAYER this (GameType.jnew_1 "Multi Player"))
-    (JR.set-field! f_BOT this (GameType.jnew_1 "Artificial Player"))
+    (set-field! f_NULL_GAME_TYPE_ARRAY this (JR.newArray JR.null 0))
+    (set-field! f_NONE this (GameType.jnew_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))
+    (set-field! f_SINGLE_PLAYER this (GameType.jnew_1 "Single Player"))
+    (set-field! f_MULTI_PLAYER this (GameType.jnew_1 "Multi Player"))
+    (set-field! f_BOT this (GameType.jnew_1 "Artificial Player"))
   (void))
 (define (GameTypeFactory.jnew_0)
   (define this (new GameTypeFactory% [jclass "GameTypeFactory"]))

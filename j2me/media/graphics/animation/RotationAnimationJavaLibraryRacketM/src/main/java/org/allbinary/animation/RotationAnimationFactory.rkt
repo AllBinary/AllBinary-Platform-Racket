@@ -30,6 +30,7 @@
 (define RotationAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.RotationAnimationFactory")
     (field [f_totalAngle 0])
     (field [f_angleIncrement 0])
     (define/public (jm_getInstance_1 _instanceId)
@@ -44,6 +45,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (RotationAnimationFactory.jclassValue) RotationAnimationFactory%)
+(JR.registerType "RotationAnimationFactory" RotationAnimationFactory%)
 
 (define (RotationAnimationFactory.jinit_2 this _totalAngle _angleIncrement)
     
@@ -61,7 +63,7 @@
     (let ([_totalAngle JR.null])
       (let/ec jreturn
         (set! _totalAngle (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (jreturn (RotationAnimationFactory.jnew_2 _totalAngle (JR.i16 (JR.idiv _totalAngle (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))))))))
+        (jreturn (RotationAnimationFactory.jnew_2 _totalAngle (JR.castIntegral 'SHORT (JR.idiv _totalAngle (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))))))))
 
 
 

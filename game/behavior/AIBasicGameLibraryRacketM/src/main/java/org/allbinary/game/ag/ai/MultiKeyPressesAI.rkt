@@ -87,8 +87,8 @@
 
 (define (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
-    (JR.set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

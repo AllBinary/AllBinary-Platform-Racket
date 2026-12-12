@@ -25,6 +25,7 @@
 (define OpenGLImageSpecificFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLImageSpecificFactory")
     (field [f_imageFactory JR.null])
     (field [f_updating #f])
     (define/public (jm_setImageFactory_1 _imageFactory)
@@ -37,6 +38,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_imageFactory this)))))))
 (define (OpenGLImageSpecificFactory.jclassValue) OpenGLImageSpecificFactory%)
+(JR.registerType "OpenGLImageSpecificFactory" OpenGLImageSpecificFactory%)
 
 (define OpenGLImageSpecificFactory.jcell_instance 'jnone)
 (define (OpenGLImageSpecificFactory.jstatic_instance)
@@ -45,8 +47,8 @@
 (define (OpenGLImageSpecificFactory.jsetstatic_instance value) (set! OpenGLImageSpecificFactory.jcell_instance value))
 
 (define (OpenGLImageSpecificFactory.jinit_0 this)
-    (JR.set-field! f_imageFactory this (OpenGLImageFactory.jstatic_NULL_OPENGL_IMAGE_FACTORY))
-    (JR.set-field! f_updating this #f)
+    (set-field! f_imageFactory this (OpenGLImageFactory.jstatic_NULL_OPENGL_IMAGE_FACTORY))
+    (set-field! f_updating this #f)
   (void))
 (define (OpenGLImageSpecificFactory.jnew_0)
   (define this (new OpenGLImageSpecificFactory% [jclass "OpenGLImageSpecificFactory"]))

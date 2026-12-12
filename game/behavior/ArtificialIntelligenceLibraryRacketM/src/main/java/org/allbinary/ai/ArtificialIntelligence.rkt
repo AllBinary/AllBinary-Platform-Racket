@@ -23,6 +23,7 @@
 (define ArtificialIntelligence%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ai.ArtificialIntelligence")
     (define/public (jm_processAI_1 _layerManager)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn 1))))))
 (define (ArtificialIntelligence.jclassValue) ArtificialIntelligence%)
+(JR.registerType "ArtificialIntelligence" ArtificialIntelligence%)
 
 (define ArtificialIntelligence.jcell_AI_ID 'jnone)
 (define (ArtificialIntelligence.jstatic_AI_ID)

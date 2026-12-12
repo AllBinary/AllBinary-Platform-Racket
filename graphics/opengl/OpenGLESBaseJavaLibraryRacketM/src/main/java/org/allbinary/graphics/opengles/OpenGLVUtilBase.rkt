@@ -21,6 +21,7 @@
 (define OpenGLVUtilBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLVUtilBase")
     (define/public (jm_glTexEnvix_4 _gl _target _pname _param)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLVUtilBase.jclassValue) OpenGLVUtilBase%)
+(JR.registerType "OpenGLVUtilBase" OpenGLVUtilBase%)
 
 (define (OpenGLVUtilBase.jinit_0 this)
   (void))

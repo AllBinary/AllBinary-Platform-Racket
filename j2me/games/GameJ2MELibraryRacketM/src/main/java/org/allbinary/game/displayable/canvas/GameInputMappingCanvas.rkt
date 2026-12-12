@@ -229,11 +229,11 @@
     
     
     
-    (JR.set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
+    (set-field! f_NONE this (JR.get-field f_NONE (GameKeyFactory.jm_getInstance_0)))
     
-    (JR.set-field! f_selectedGameKey this (JR.get-field f_NONE this))
-    (JR.set-field! f_selectedInput this (JR.get-field f_NONE this))
-    (JR.set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
+    (set-field! f_selectedGameKey this (JR.get-field f_NONE this))
+    (set-field! f_selectedInput this (JR.get-field f_NONE this))
+    (set-field! f_inputFactory this (InputFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

@@ -24,6 +24,7 @@
 (define LocalPlayerInputIdFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.LocalPlayerInputIdFactory")
     (field [f_logUtil JR.null])
     (field [f_MAX_NUMBER_OF_PLAYERS 0])
     (field [f_MAX_FAST_DEVICEID 0])
@@ -97,6 +98,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_playersInPlay this)))))))
 (define (LocalPlayerInputIdFactory.jclassValue) LocalPlayerInputIdFactory%)
+(JR.registerType "LocalPlayerInputIdFactory" LocalPlayerInputIdFactory%)
 
 (define LocalPlayerInputIdFactory.jcell_instance 'jnone)
 (define (LocalPlayerInputIdFactory.jstatic_instance)
@@ -105,13 +107,13 @@
 (define (LocalPlayerInputIdFactory.jsetstatic_instance value) (set! LocalPlayerInputIdFactory.jcell_instance value))
 
 (define (LocalPlayerInputIdFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_MAX_NUMBER_OF_PLAYERS this 6)
-    (JR.set-field! f_MAX_FAST_DEVICEID this 65)
-    (JR.set-field! f_deviceIdToplayerId this (JR.newTypedArray #\I 0 (JR.get-field f_MAX_FAST_DEVICEID this)))
-    (JR.set-field! f_playerIdToDeviceId this (JR.newTypedArray #\I 0 (JR.get-field f_MAX_NUMBER_OF_PLAYERS this)))
-    (JR.set-field! f_playersInPlay this (JR.newTypedArray #\Z #f (JR.get-field f_MAX_NUMBER_OF_PLAYERS this)))
-    (JR.set-field! f_totalDevicesMapped this 0)
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_MAX_NUMBER_OF_PLAYERS this 6)
+    (set-field! f_MAX_FAST_DEVICEID this 65)
+    (set-field! f_deviceIdToplayerId this (JR.newTypedArray #\I 0 (JR.get-field f_MAX_FAST_DEVICEID this)))
+    (set-field! f_playerIdToDeviceId this (JR.newTypedArray #\I 0 (JR.get-field f_MAX_NUMBER_OF_PLAYERS this)))
+    (set-field! f_playersInPlay this (JR.newTypedArray #\Z #f (JR.get-field f_MAX_NUMBER_OF_PLAYERS this)))
+    (set-field! f_totalDevicesMapped this 0)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin

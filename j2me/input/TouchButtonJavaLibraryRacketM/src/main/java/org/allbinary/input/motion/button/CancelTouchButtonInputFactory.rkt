@@ -40,7 +40,7 @@
 (define (CancelTouchButtonInputFactory.jsetstatic_instance value) (set! CancelTouchButtonInputFactory.jcell_instance value))
 
 (define (CancelTouchButtonInputFactory.jinit_0 this)
-    (JR.set-field! f_cancelInputArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_cancelInputArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ([_basicTouchInputFactory JR.null][_index JR.null])
       (let/ec jreturn
         (set! _basicTouchInputFactory (BasicTouchInputFactory.jm_getInstance_0))

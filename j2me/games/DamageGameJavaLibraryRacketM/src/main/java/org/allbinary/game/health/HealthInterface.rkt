@@ -21,6 +21,7 @@
 (define HealthInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.HealthInterface")
     (define/public (jm_isAlive_0)
       (raise (JR.newException "AbstractMethodError" "isAlive")))
     (define/public (jm_damage_1 _ahealth)
@@ -38,6 +39,7 @@
     (define/public (jm_addListener_1 _healthListenerInterface)
       (raise (JR.newException "AbstractMethodError" "addListener")))))
 (define (HealthInterface.jclassValue) HealthInterface%)
+(JR.registerType "HealthInterface" HealthInterface%)
 
 (define (HealthInterface.jinit_0 this)
   (void))

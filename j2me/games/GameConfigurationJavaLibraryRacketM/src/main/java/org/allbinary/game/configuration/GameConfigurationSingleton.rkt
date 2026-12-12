@@ -23,6 +23,7 @@
 (define GameConfigurationSingleton%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.GameConfigurationSingleton")
     (field [f_list JR.null])
     (field [f_hashtable JR.null])
     (define/public (jm_getInstanceByName_1 _name)
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_hashtable this)))))))
 (define (GameConfigurationSingleton.jclassValue) GameConfigurationSingleton%)
+(JR.registerType "GameConfigurationSingleton" GameConfigurationSingleton%)
 
 (define GameConfigurationSingleton.jcell_SINGLETON 'jnone)
 (define (GameConfigurationSingleton.jstatic_SINGLETON)

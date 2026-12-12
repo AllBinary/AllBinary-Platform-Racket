@@ -22,6 +22,7 @@
 (define MultiplayerBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.multiplayer.layer.MultiplayerBehavior")
     (define/public (jm_startTick_0)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (MultiplayerBehavior.jclassValue) MultiplayerBehavior%)
+(JR.registerType "MultiplayerBehavior" MultiplayerBehavior%)
 
 (define MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR 'jnone)
 (define (MultiplayerBehavior.jstatic_NULL_MULTIPLAYER_BEHAVIOR)

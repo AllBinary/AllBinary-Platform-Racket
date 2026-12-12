@@ -23,6 +23,7 @@
 (define NullReader%
   (class Reader%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.NullReader")
     (define/override (jm_read_0)
     (let ()
       (let/ec jreturn
@@ -43,6 +44,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullReader.jclassValue) NullReader%)
+(JR.registerType "NullReader" NullReader%)
 
 (define NullReader.jcell_NULL_READER 'jnone)
 (define (NullReader.jstatic_NULL_READER)

@@ -25,6 +25,7 @@
 (define CustomGravityConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.CustomGravityConstantVelocityMovement")
     (field [f_customGravity 0])
     (field [f_gravityUtil JR.null])
     (define/override (jm_process_1 _layer)
@@ -35,13 +36,14 @@
         (set! _velocityProperties (JR.send this jm_getVelocityProperties_0))
         (JR.send _velocityProperties jm_limitMaxYForwardVelocity_0))))))
 (define (CustomGravityConstantVelocityMovement.jclassValue) CustomGravityConstantVelocityMovement%)
+(JR.registerType "CustomGravityConstantVelocityMovement" CustomGravityConstantVelocityMovement%)
 
 (JR.registerClass! CustomGravityConstantVelocityMovement% BasicConstantVelocityMovement% #f)
 
 (define (CustomGravityConstantVelocityMovement.jinit_2 this _speedBasicDecimal _customGravity)
-  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0))))
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.castIntegral 'INT (JR.send _speedBasicDecimal jm_getUnscaled_0))))
     
-    (JR.set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
+    (set-field! f_gravityUtil this (GravityUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

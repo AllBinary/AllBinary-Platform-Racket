@@ -21,12 +21,14 @@
 (define AndroidInfoFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.AndroidInfoFactory")
     (field [f_version 0])
     (define/public (jm_getVersion_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_version this)))))))
 (define (AndroidInfoFactory.jclassValue) AndroidInfoFactory%)
+(JR.registerType "AndroidInfoFactory" AndroidInfoFactory%)
 
 (define AndroidInfoFactory.jcell_instance 'jnone)
 (define (AndroidInfoFactory.jstatic_instance)
@@ -35,7 +37,7 @@
 (define (AndroidInfoFactory.jsetstatic_instance value) (set! AndroidInfoFactory.jcell_instance value))
 
 (define (AndroidInfoFactory.jinit_0 this)
-    (JR.set-field! f_version this 8)
+    (set-field! f_version this 8)
   (void))
 (define (AndroidInfoFactory.jnew_0)
   (define this (new AndroidInfoFactory% [jclass "AndroidInfoFactory"]))

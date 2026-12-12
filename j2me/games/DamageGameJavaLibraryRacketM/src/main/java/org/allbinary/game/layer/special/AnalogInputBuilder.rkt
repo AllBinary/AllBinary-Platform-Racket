@@ -34,6 +34,7 @@
 (define AnalogInputBuilder%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.AnalogInputBuilder")
     (define/public (jm_disable_2 _inputProcessorArray _collidableDestroyableDamageableLayer)
     (let ()
       (let/ec jreturn
@@ -53,6 +54,7 @@
         (vector-set! _inputProcessorArray (Canvas.jstatic_KEY_NUM0) (SpecialAnalogLeftTriggerGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer))
         (vector-set! _inputProcessorArray (Canvas.jstatic_KEY_NUM5) (SpecialAnalogRightTriggerGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)))))))
 (define (AnalogInputBuilder.jclassValue) AnalogInputBuilder%)
+(JR.registerType "AnalogInputBuilder" AnalogInputBuilder%)
 
 (define AnalogInputBuilder.jcell_instance 'jnone)
 (define (AnalogInputBuilder.jstatic_instance)

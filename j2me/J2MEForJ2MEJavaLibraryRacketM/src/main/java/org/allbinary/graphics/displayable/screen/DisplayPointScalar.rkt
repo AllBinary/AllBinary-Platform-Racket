@@ -21,6 +21,7 @@
 (define DisplayPointScalar%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.screen.DisplayPointScalar")
     (define/public (jm_processX_1 _value)
     (let ()
       (let/ec jreturn
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (jreturn _point))))))
 (define (DisplayPointScalar.jclassValue) DisplayPointScalar%)
+(JR.registerType "DisplayPointScalar" DisplayPointScalar%)
 
 (define DisplayPointScalar.jcell_instance 'jnone)
 (define (DisplayPointScalar.jstatic_instance)

@@ -21,9 +21,11 @@
 (define GroupItemArrayFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.identification.GroupItemArrayFactoryInterface")
     (define/public (jm_getInstance_1 _groupInterface)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (GroupItemArrayFactoryInterface.jclassValue) GroupItemArrayFactoryInterface%)
+(JR.registerType "GroupItemArrayFactoryInterface" GroupItemArrayFactoryInterface%)
 
 (define (GroupItemArrayFactoryInterface.jinit_0 this)
   (void))

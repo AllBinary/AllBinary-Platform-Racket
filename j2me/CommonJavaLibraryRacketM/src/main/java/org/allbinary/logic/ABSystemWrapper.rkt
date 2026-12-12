@@ -22,6 +22,7 @@
 (define ABSystemWrapper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.ABSystemWrapper")
     (define/public (jm_arraycopy_5 _src _srcPos _dest _destPos _length)
     (let ()
       (let/ec jreturn
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (JR.currentTimeMillis)))))))
 (define (ABSystemWrapper.jclassValue) ABSystemWrapper%)
+(JR.registerType "ABSystemWrapper" ABSystemWrapper%)
 
 (define ABSystemWrapper.jcell_instance 'jnone)
 (define (ABSystemWrapper.jstatic_instance)

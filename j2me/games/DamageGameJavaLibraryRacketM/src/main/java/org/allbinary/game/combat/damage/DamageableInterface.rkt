@@ -23,11 +23,13 @@
 (define DamageableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.DamageableInterface")
     (define/public (jm_damage_2 _damage _damageType)
       (raise (JR.newException "AbstractMethodError" "damage")))
     (define/public (jm_getDamage_1 _damageType)
       (raise (JR.newException "AbstractMethodError" "getDamage")))))
 (define (DamageableInterface.jclassValue) DamageableInterface%)
+(JR.registerType "DamageableInterface" DamageableInterface%)
 
 (define (DamageableInterface.jinit_0 this)
   (void))

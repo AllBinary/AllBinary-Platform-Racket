@@ -23,11 +23,12 @@
 (define AngleIncrementInfoFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.AngleIncrementInfoFactory")
     (field [f_angleIncrementInfo JR.null])
     (define/public (jm_getAt_1 _angleIncrement)
     (let ([_halfAngleIncrement JR.null][_angleIncrementInfo JR.null][_angleIncrementInfoCanBeNull JR.null])
       (let/ec jreturn
-        (set! _halfAngleIncrement (arithmetic-shift _angleIncrement (- (bitwise-and 1 31))))
+        (set! _halfAngleIncrement (arithmetic-shift (JR.castIntegral 'INT _angleIncrement) (- (bitwise-and 1 31))))
         (set! _angleIncrementInfo JR.null)
         (set! _angleIncrementInfoCanBeNull (vector-ref (JR.get-field f_angleIncrementInfo this) _halfAngleIncrement))
         (if (JR.null? _angleIncrementInfoCanBeNull)
@@ -39,6 +40,7 @@
             (set! _angleIncrementInfo _angleIncrementInfoCanBeNull)))
         (jreturn _angleIncrementInfo))))))
 (define (AngleIncrementInfoFactory.jclassValue) AngleIncrementInfoFactory%)
+(JR.registerType "AngleIncrementInfoFactory" AngleIncrementInfoFactory%)
 
 (define AngleIncrementInfoFactory.jcell_instance 'jnone)
 (define (AngleIncrementInfoFactory.jstatic_instance)
@@ -47,7 +49,7 @@
 (define (AngleIncrementInfoFactory.jsetstatic_instance value) (set! AngleIncrementInfoFactory.jcell_instance value))
 
 (define (AngleIncrementInfoFactory.jinit_0 this)
-    (JR.set-field! f_angleIncrementInfo this (JR.newArray JR.null (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))))
+    (set-field! f_angleIncrementInfo this (JR.newArray JR.null (JR.castIntegral 'INT (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))))
   (void))
 (define (AngleIncrementInfoFactory.jnew_0)
   (define this (new AngleIncrementInfoFactory% [jclass "AngleIncrementInfoFactory"]))

@@ -21,10 +21,12 @@
 (define AnalogControllerVisitor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.android.input.motion.AnalogControllerVisitor")
     (define/public (jm_process_2 _allbinaryLayerManager _analogLocationInputProcessor)
     (let ()
       (let/ec jreturn (void))))))
 (define (AnalogControllerVisitor.jclassValue) AnalogControllerVisitor%)
+(JR.registerType "AnalogControllerVisitor" AnalogControllerVisitor%)
 
 (define (AnalogControllerVisitor.jinit_0 this)
   (void))

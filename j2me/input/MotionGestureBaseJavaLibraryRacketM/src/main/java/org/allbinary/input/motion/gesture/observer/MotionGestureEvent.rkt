@@ -29,6 +29,7 @@
 (define MotionGestureEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.MotionGestureEvent")
     (field [f_motionGesture JR.null])
     (field [f_id 0])
     (field [f_previousPoint JR.null])
@@ -76,6 +77,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_id this)))))))
 (define (MotionGestureEvent.jclassValue) MotionGestureEvent%)
+(JR.registerType "MotionGestureEvent" MotionGestureEvent%)
 
 (JR.registerClass! MotionGestureEvent% AllBinaryEventObject% #f)
 
@@ -97,11 +99,11 @@
 
 (define (MotionGestureEvent.jinit_3 this _source _id _motionGesture)
   (AllBinaryEventObject.jinit_1 this _source)
-    (JR.set-field! f_motionGesture this (JR.get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
+    (set-field! f_motionGesture this (JR.get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
     
-    (JR.set-field! f_previousPoint this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
-    (JR.set-field! f_currentPoint this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
-    (JR.set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
+    (set-field! f_previousPoint this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (set-field! f_currentPoint this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

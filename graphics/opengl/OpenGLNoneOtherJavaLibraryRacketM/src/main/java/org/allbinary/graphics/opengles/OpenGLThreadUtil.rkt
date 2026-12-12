@@ -9,6 +9,7 @@
 (define OpenGLThreadUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLThreadUtil")
     (define/public (jm_set_1 _glSurfaceView)
     (let ()
       (let/ec jreturn (void))))
@@ -19,6 +20,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLThreadUtil.jclassValue) OpenGLThreadUtil%)
+(JR.registerType "OpenGLThreadUtil" OpenGLThreadUtil%)
 
 (define OpenGLThreadUtil.jcell_instance 'jnone)
 (define (OpenGLThreadUtil.jstatic_instance)

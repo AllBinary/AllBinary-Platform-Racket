@@ -22,8 +22,10 @@
 
 (define OpenGLFeature%
   (class Feature%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLFeature")))
 (define (OpenGLFeature.jclassValue) OpenGLFeature%)
+(JR.registerType "OpenGLFeature" OpenGLFeature%)
 
 (JR.registerClass! OpenGLFeature% Feature% #f)
 

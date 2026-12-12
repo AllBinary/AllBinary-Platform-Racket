@@ -24,6 +24,7 @@
 (define AllBinaryLayerCircularPool%
   (class BaseCircularPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.AllBinaryLayerCircularPool")
     (define/public (jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total)
     (let ([_localIndex JR.null])
       (let/ec jreturn
@@ -36,6 +37,7 @@
             (vector-set! (JR.get-field f_OBJECT_ARRAY this) _localIndex (JR.send _allbinaryLayerFactoryInterface jm_getInstance_0)))
                 (set! _localIndex (JR.i32 (+ _localIndex 1))) (jloop))))))))))
 (define (AllBinaryLayerCircularPool.jclassValue) AllBinaryLayerCircularPool%)
+(JR.registerType "AllBinaryLayerCircularPool" AllBinaryLayerCircularPool%)
 
 (JR.registerClass! AllBinaryLayerCircularPool% BaseCircularPool% #f)
 

@@ -24,11 +24,13 @@
 (define HighScoresCanvasNoInputProcessorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresCanvasNoInputProcessorFactory")
     (define/public (jm_getInstance_1 _highScoresCanvas)
     (let ()
       (let/ec jreturn
         (jreturn (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)))))))
 (define (HighScoresCanvasNoInputProcessorFactory.jclassValue) HighScoresCanvasNoInputProcessorFactory%)
+(JR.registerType "HighScoresCanvasNoInputProcessorFactory" HighScoresCanvasNoInputProcessorFactory%)
 
 (define (HighScoresCanvasNoInputProcessorFactory.jinit_0 this)
   (void))

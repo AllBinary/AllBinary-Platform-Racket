@@ -21,6 +21,7 @@
 (define MotionGestureToMotionGestureActionAssociation%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.MotionGestureToMotionGestureActionAssociation")
     (field [f_list JR.null])
     (field [f_motionGestureAction JR.null])
     (define/public (jm_getMotionGesture_0)
@@ -56,6 +57,7 @@
                 (set! _i (JR.i32 (- _i 1))) (jloop)))))
         (jreturn #t))))))
 (define (MotionGestureToMotionGestureActionAssociation.jclassValue) MotionGestureToMotionGestureActionAssociation%)
+(JR.registerType "MotionGestureToMotionGestureActionAssociation" MotionGestureToMotionGestureActionAssociation%)
 
 (define (MotionGestureToMotionGestureActionAssociation.jinit_2 this _list _commandAction)
     

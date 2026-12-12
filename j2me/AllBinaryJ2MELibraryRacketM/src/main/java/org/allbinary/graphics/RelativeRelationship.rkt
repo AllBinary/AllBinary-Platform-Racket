@@ -23,6 +23,7 @@
 (define RelativeRelationship%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.RelativeRelationship")
     (field [f_typesAllowedList JR.null])
     (field [f_x 0])
     (field [f_y 0])
@@ -48,6 +49,7 @@
       (let/ec jreturn
         (JR.set-field! f_typesAllowedList this _typesAllowedList))))))
 (define (RelativeRelationship.jclassValue) RelativeRelationship%)
+(JR.registerType "RelativeRelationship" RelativeRelationship%)
 
 (define RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP 'jnone)
 (define (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP)

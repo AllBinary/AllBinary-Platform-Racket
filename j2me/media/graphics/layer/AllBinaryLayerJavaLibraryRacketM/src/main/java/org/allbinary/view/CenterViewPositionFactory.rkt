@@ -22,8 +22,10 @@
 
 (define CenterViewPositionFactory%
   (class CenterStaticViewPositionFactory%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.CenterViewPositionFactory")))
 (define (CenterViewPositionFactory.jclassValue) CenterViewPositionFactory%)
+(JR.registerType "CenterViewPositionFactory" CenterViewPositionFactory%)
 
 (JR.registerClass! CenterViewPositionFactory% CenterStaticViewPositionFactory% #f)
 

@@ -26,6 +26,7 @@
 (define GameAdState%
   (class GameAdStateBase%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.GameAdState")
     (define/public (jm_onVirtualKeyboardEvent_1 _virtualKeyboardEvent)
     (let ()
       (let/ec jreturn (void))))
@@ -34,6 +35,7 @@
       (let/ec jreturn
         (super jm_onEvent_1 _eventObject))))))
 (define (GameAdState.jclassValue) GameAdState%)
+(JR.registerType "GameAdState" GameAdState%)
 
 (JR.registerClass! GameAdState% GameAdStateBase% #f)
 

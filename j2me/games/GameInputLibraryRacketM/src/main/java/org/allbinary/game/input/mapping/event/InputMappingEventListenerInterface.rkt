@@ -23,9 +23,11 @@
 (define InputMappingEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.event.InputMappingEventListenerInterface")
     (define/public (jm_onInputMappingEvent_1 _inputMappingEvent)
       (raise (JR.newException "AbstractMethodError" "onInputMappingEvent")))))
 (define (InputMappingEventListenerInterface.jclassValue) InputMappingEventListenerInterface%)
+(JR.registerType "InputMappingEventListenerInterface" InputMappingEventListenerInterface%)
 
 (define (InputMappingEventListenerInterface.jinit_0 this)
   (void))

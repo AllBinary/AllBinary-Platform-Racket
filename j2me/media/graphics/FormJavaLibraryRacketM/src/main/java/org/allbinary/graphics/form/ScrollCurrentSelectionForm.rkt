@@ -195,13 +195,13 @@
 (define (ScrollCurrentSelectionForm.jinit_8 this _title _items _formPaintableFactory _border _adjustedExtraBorder _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
   (ScrollSelectionForm.jinit_7 this _title _items _formPaintableFactory _border _adjustedExtraBorder _backgroundBasicColor _foregroundBasicColor)
     
-    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
-    (JR.set-field! f_processor this (Processor.jm_getInstance_0))
-    (JR.set-field! f_preItemIndexDx this (ItemIndexDx.jm_getInstance_0))
+    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (set-field! f_processor this (Processor.jm_getInstance_0))
+    (set-field! f_preItemIndexDx this (ItemIndexDx.jm_getInstance_0))
     
     
-    (JR.set-field! f_maxWidth this 0)
+    (set-field! f_maxWidth this 0)
     (let ()
       (let/ec jreturn
         (void)

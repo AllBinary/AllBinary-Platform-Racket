@@ -21,8 +21,10 @@
 
 (define LoadedShaderManager%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.LoadedShaderManager")))
 (define (LoadedShaderManager.jclassValue) LoadedShaderManager%)
+(JR.registerType "LoadedShaderManager" LoadedShaderManager%)
 
 (define LoadedShaderManager.jcell_instance 'jnone)
 (define (LoadedShaderManager.jstatic_instance)

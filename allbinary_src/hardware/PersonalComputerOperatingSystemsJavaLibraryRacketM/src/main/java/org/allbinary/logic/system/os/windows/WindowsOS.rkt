@@ -23,11 +23,13 @@
 (define WindowsOS%
   (class GenericOperatingSystem%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.windows.WindowsOS")
     (define/override (jm_isAutoHide_0)
     (let ()
       (let/ec jreturn
         (jreturn #t))))))
 (define (WindowsOS.jclassValue) WindowsOS%)
+(JR.registerType "WindowsOS" WindowsOS%)
 
 (JR.registerClass! WindowsOS% GenericOperatingSystem% #f)
 

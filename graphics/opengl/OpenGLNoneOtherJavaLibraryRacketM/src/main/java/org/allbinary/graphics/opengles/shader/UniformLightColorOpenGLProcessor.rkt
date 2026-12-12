@@ -23,10 +23,12 @@
 (define UniformLightColorOpenGLProcessor%
   (class OpenGLObject3dProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.shader.UniformLightColorOpenGLProcessor")
     (define/override (jm_process_2 _gl _unused)
     (let ()
       (let/ec jreturn (void))))))
 (define (UniformLightColorOpenGLProcessor.jclassValue) UniformLightColorOpenGLProcessor%)
+(JR.registerType "UniformLightColorOpenGLProcessor" UniformLightColorOpenGLProcessor%)
 
 (JR.registerClass! UniformLightColorOpenGLProcessor% OpenGLObject3dProcessor% #f)
 

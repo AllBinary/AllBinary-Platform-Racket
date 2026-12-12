@@ -21,8 +21,10 @@
 
 (define LastKeyAIVisitorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.LastKeyAIVisitorFactory")))
 (define (LastKeyAIVisitorFactory.jclassValue) LastKeyAIVisitorFactory%)
+(JR.registerType "LastKeyAIVisitorFactory" LastKeyAIVisitorFactory%)
 
 (define LastKeyAIVisitorFactory.jcell_instance 'jnone)
 (define (LastKeyAIVisitorFactory.jstatic_instance)

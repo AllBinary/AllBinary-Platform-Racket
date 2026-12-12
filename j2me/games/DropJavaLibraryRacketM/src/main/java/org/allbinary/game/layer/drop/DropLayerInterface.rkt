@@ -23,9 +23,11 @@
 (define DropLayerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.drop.DropLayerInterface")
     (define/public (jm_getDroppedLayer_0)
       (raise (JR.newException "AbstractMethodError" "getDroppedLayer")))))
 (define (DropLayerInterface.jclassValue) DropLayerInterface%)
+(JR.registerType "DropLayerInterface" DropLayerInterface%)
 
 (define (DropLayerInterface.jinit_0 this)
   (void))

@@ -21,11 +21,13 @@
 (define PickupBehaviorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupBehaviorInterface")
     (define/public (jm_doPickup_1 _pickupProcessorInterface)
       (raise (JR.newException "AbstractMethodError" "doPickup")))
     (define/public (jm_doPickupLayer_1 _pickupLayerInterface)
       (raise (JR.newException "AbstractMethodError" "doPickupLayer")))))
 (define (PickupBehaviorInterface.jclassValue) PickupBehaviorInterface%)
+(JR.registerType "PickupBehaviorInterface" PickupBehaviorInterface%)
 
 (define (PickupBehaviorInterface.jinit_0 this)
   (void))

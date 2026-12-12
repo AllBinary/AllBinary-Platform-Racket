@@ -20,8 +20,10 @@
 
 (define EthernetInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface")))
 (define (EthernetInterface.jclassValue) EthernetInterface%)
+(JR.registerType "EthernetInterface" EthernetInterface%)
 
 (define (EthernetInterface.jinit_0 this)
   (void))

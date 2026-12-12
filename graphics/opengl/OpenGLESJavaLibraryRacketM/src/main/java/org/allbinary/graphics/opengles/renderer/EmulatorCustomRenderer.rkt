@@ -27,6 +27,7 @@
 (define EmulatorCustomRenderer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.renderer.EmulatorCustomRenderer")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_renderStrings JR.null])
@@ -37,19 +38,20 @@
         (set! _initEmulatorFactory (InitEmulatorFactory.jm_getInstance_0))
         (when (not (JR.send _initEmulatorFactory jm_isInitEmulator_0))
             (begin
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e))])
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)) _e)))])
                 (set! _WAIT_FOR_EMULATOR "Waiting on Emulator Initialization")
                 (let/ec jbreak (let jloop () (when (not (JR.send _initEmulatorFactory jm_isInitEmulator_0))
                         (let/ec jcontinue
                     (PreLogUtil.jm_put_3 _WAIT_FOR_EMULATOR this (JR.get-field f_ON_SURFACE_CREATED (JR.get-field f_renderStrings this)))
                     (Thread.jm_sleep_1 180)) (jloop))))))))))))
 (define (EmulatorCustomRenderer.jclassValue) EmulatorCustomRenderer%)
+(JR.registerType "EmulatorCustomRenderer" EmulatorCustomRenderer%)
 
 (define (EmulatorCustomRenderer.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_renderStrings this (RendererStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_renderStrings this (RendererStrings.jm_getInstance_0))
   (void))
 (define (EmulatorCustomRenderer.jnew_0)
   (define this (new EmulatorCustomRenderer% [jclass "EmulatorCustomRenderer"]))

@@ -53,8 +53,8 @@
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-                    (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) janonSelf (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
-                    (JR.send this jm_close2_0)))))]
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
+                    (send this jm_close2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
     (JR.clinitChain (ARunnable.jclassValue))
@@ -78,8 +78,8 @@
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-                    (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) janonSelf (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
-                    (JR.send this jm_start2_0)))))]
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
+                    (send this jm_start2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
     (JR.clinitChain (ARunnable.jclassValue))
@@ -107,8 +107,8 @@
     (let ()
       (let/ec jreturn
                 (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-                    (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) janonSelf (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)) _e)))])
-                    (JR.send this jm_stop2_0)))))]
+                    (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) janonSelf (get-field f_PROCESS (get-field f_commonStrings this)) _e)))])
+                    (send this jm_stop2_0)))))]
       [janon (new (class (ARunnable.jclassValue) (super-new)
         (define/override (jm_run_0) (janon_m1 this))) [jclass "ARunnable"])])
     (JR.clinitChain (ARunnable.jclassValue))
@@ -135,7 +135,7 @@
     (let ([_masterGainFloatControl JR.null])
       (let/ec jreturn
         (set! _masterGainFloatControl (JR.send (JR.get-field f_clip this) jm_getControl_1 (JR.get-field f_MASTER_GAIN (FloatControl.jstatic_Type))))
-        (jreturn (pow 10.0 (/ (JR.send _masterGainFloatControl jm_getValue_0) 20.0))))))
+        (jreturn (JR.toDouble (pow 10.0 (/ (JR.send _masterGainFloatControl jm_getValue_0) 20.0)))))))
     (define/public (jm_setVolumeF_1 _volume)
     (let ([_masterGainFloatControl JR.null])
       (let/ec jreturn
@@ -143,7 +143,7 @@
             (begin
             (raise (JR.newException "IllegalArgumentException" (JR.concat "Volume: " (JR.float _volume))))))
         (set! _masterGainFloatControl (JR.send (JR.get-field f_clip this) jm_getControl_1 (JR.get-field f_MASTER_GAIN (FloatControl.jstatic_Type))))
-        (JR.send _masterGainFloatControl jm_setValue_1 (* 20.0 (log10 _volume))))))
+        (JR.send _masterGainFloatControl jm_setValue_1 (* 20.0 (JR.toDouble (log10 _volume)))))))
     (define/override (jm_getDuration_0)
     (let ()
       (let/ec jreturn
@@ -168,7 +168,7 @@
 
 (define (PCClipWavPlayer.jinit_1 this _inputStream)
   (BasicPlayer.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ([_audioInputStream JR.null][_clip JR.null])

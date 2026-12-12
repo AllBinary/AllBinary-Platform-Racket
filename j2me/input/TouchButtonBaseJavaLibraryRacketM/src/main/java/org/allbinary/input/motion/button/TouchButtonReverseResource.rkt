@@ -22,8 +22,10 @@
 
 (define TouchButtonReverseResource%
   (class TouchButtonResource%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonReverseResource")))
 (define (TouchButtonReverseResource.jclassValue) TouchButtonReverseResource%)
+(JR.registerType "TouchButtonReverseResource" TouchButtonReverseResource%)
 
 (JR.registerClass! TouchButtonReverseResource% TouchButtonResource% #f)
 

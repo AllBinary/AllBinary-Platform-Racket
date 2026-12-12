@@ -43,6 +43,7 @@
 (define CollidableDestroyableDamageableLayer%
   (class CollidableCompositeLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.CollidableDestroyableDamageableLayer")
     (field [f_groupInterface JR.null])
     (field [f_readyForExplosion #f])
     (field [f_initWidth 0])
@@ -237,6 +238,7 @@
         (JR.send this jm_toStringAppend_1 _stringBuffer)
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (CollidableDestroyableDamageableLayer.jclassValue) CollidableDestroyableDamageableLayer%)
+(JR.registerType "CollidableDestroyableDamageableLayer" CollidableDestroyableDamageableLayer%)
 
 (JR.registerClass! CollidableDestroyableDamageableLayer% CollidableCompositeLayer% #f)
 
@@ -265,12 +267,12 @@
     
     
     
-    (JR.set-field! f_partInterfaceArrayP this (PartInterfaceUtil.jm_getZeroArray_0))
+    (set-field! f_partInterfaceArrayP this (PartInterfaceUtil.jm_getZeroArray_0))
     
-    (JR.set-field! f_allBinaryGameLayerManagerP this (AllBinaryGameLayerManager.jm_getNullInstance_0))
-    (JR.set-field! f_isDraggable this #f)
-    (JR.set-field! f_isDragged this #f)
-    (JR.set-field! f_isDropped this #f)
+    (set-field! f_allBinaryGameLayerManagerP this (AllBinaryGameLayerManager.jm_getNullInstance_0))
+    (set-field! f_isDraggable this #f)
+    (set-field! f_isDragged this #f)
+    (set-field! f_isDropped this #f)
     (let ()
       (let/ec jreturn
         (void)

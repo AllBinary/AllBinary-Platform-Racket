@@ -76,8 +76,8 @@
 
 (define (KeylessBasicArrayListCache.jinit_0 this)
   (IndexedBasicArrayListCache.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (KeylessBasicArrayListCache.jnew_0)

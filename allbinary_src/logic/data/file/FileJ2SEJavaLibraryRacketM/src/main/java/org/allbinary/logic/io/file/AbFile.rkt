@@ -31,6 +31,7 @@
 (define AbFile%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.AbFile")
     (field [f_file JR.null])
     (define/public (jm_getFile_0)
     (let ()
@@ -107,7 +108,7 @@
     (define/public (jm_length_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.send (JR.get-field f_file this) jm_length_0)))))
+        (jreturn (JR.valueCall (JR.get-field f_file this) 'jm_length_0)))))
     (define/public (jm_createNewFile_0)
     (let ()
       (let/ec jreturn
@@ -211,12 +212,13 @@
     (define/override (jm_hashCode_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.send (JR.get-field f_file this) jm_hashCode_0)))))
+        (jreturn (JR.valueCall (JR.get-field f_file this) 'jm_hashCode_0)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.get-field f_file this) jm_toString_0)))))))
 (define (AbFile.jclassValue) AbFile%)
+(JR.registerType "AbFile" AbFile%)
 
 (define AbFile.jcell_NULL_FILE 'jnone)
 (define (AbFile.jstatic_NULL_FILE)

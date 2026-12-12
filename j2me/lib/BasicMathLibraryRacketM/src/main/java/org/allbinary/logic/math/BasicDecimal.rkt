@@ -23,6 +23,7 @@
 (define BasicDecimal%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.BasicDecimal")
     (field [f_units 0])
     (field [f_scaled 0])
     (field [f_factor 0])
@@ -30,7 +31,7 @@
     (define/public (jm_setint_1 _value)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_units this _value)
+        (JR.set-field! f_units this (JR.castIntegral 'LONG _value))
         (JR.send this jm_updateScaled_0))))
     (define/public (jm_setlong_1 _value)
     (let ()
@@ -109,7 +110,7 @@
     (define/public (jm_updateScaled_0)
     (let ()
       (let/ec jreturn
-        (JR.set-field! f_scaled this (JR.i32 (JR.ldiv (JR.get-field f_units this) (JR.get-field f_factorValue this)))))))
+        (JR.set-field! f_scaled this (JR.castIntegral 'INT (JR.ldiv (JR.get-field f_units this) (JR.get-field f_factorValue this)))))))
     (define/public (jm_getScaled_0)
     (let ()
       (let/ec jreturn
@@ -127,6 +128,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_factorValue this)))))))
 (define (BasicDecimal.jclassValue) BasicDecimal%)
+(JR.registerType "BasicDecimal" BasicDecimal%)
 
 (define BasicDecimal.jcell_ZERO_BIGDECIMAL 'jnone)
 (define (BasicDecimal.jstatic_ZERO_BIGDECIMAL)
@@ -137,8 +139,8 @@
 (define (BasicDecimal.jinit_1 this _units)
     
     
-    (JR.set-field! f_factor this (JR.get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
-    (JR.set-field! f_factorValue this (JR.get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
+    (set-field! f_factor this (JR.get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
+    (set-field! f_factorValue this (JR.get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_units this _units)

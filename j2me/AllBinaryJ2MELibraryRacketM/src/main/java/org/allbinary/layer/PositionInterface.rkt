@@ -21,9 +21,11 @@
 (define PositionInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.PositionInterface")
     (define/public (jm_setPosition_3 _x _y _z)
       (raise (JR.newException "AbstractMethodError" "setPosition")))))
 (define (PositionInterface.jclassValue) PositionInterface%)
+(JR.registerType "PositionInterface" PositionInterface%)
 
 (define (PositionInterface.jinit_0 this)
   (void))

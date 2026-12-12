@@ -23,8 +23,10 @@
 
 (define DamageWeaponLayer%
   (class WeaponLayer%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.weapon.DamageWeaponLayer")))
 (define (DamageWeaponLayer.jclassValue) DamageWeaponLayer%)
+(JR.registerType "DamageWeaponLayer" DamageWeaponLayer%)
 
 (JR.registerClass! DamageWeaponLayer% WeaponLayer% #f)
 

@@ -22,12 +22,14 @@
 (define CountedPickedUpLayerInterfaceFactoryPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.CountedPickedUpLayerInterfaceFactoryPool")
     (field [f_list JR.null])
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_list this)))))))
 (define (CountedPickedUpLayerInterfaceFactoryPool.jclassValue) CountedPickedUpLayerInterfaceFactoryPool%)
+(JR.registerType "CountedPickedUpLayerInterfaceFactoryPool" CountedPickedUpLayerInterfaceFactoryPool%)
 
 (define CountedPickedUpLayerInterfaceFactoryPool.jcell_SINGLETON 'jnone)
 (define (CountedPickedUpLayerInterfaceFactoryPool.jstatic_SINGLETON)

@@ -33,6 +33,7 @@
 (define MotionGestureRecognizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.MotionGestureRecognizer")
     (field [f_logUtil JR.null])
     (field [f_j2seMath JR.null])
     (field [f_origin JR.null])
@@ -72,12 +73,12 @@
         (JR.send (JR.get-field f_line this) jm_setP1_1 (JR.get-field f_previous this))
         (JR.send (JR.get-field f_line this) jm_setP2_1 _current)
         (set! _minimumMotionGesture (JR.send (MotionGestureConfigurationFactory.jm_getInstance_0) jm_getMinimumMotionGesture_0))
-        (when (and (< (JR.send (JR.get-field f_j2seMath this) jm_abs_1 (JR.send (JR.get-field f_line this) jm_getDeltaX_0)) (JR.toDouble _minimumMotionGesture)) (< (JR.send (JR.get-field f_j2seMath this) jm_abs_1 (JR.send (JR.get-field f_line this) jm_getDeltaY_0)) (JR.toDouble _minimumMotionGesture)))
+        (when (and (< (JR.send (JR.get-field f_j2seMath this) jm_abs_1 (JR.toDouble (JR.send (JR.get-field f_line this) jm_getDeltaX_0))) (JR.toDouble _minimumMotionGesture)) (< (JR.send (JR.get-field f_j2seMath this) jm_abs_1 (JR.toDouble (JR.send (JR.get-field f_line this) jm_getDeltaY_0))) (JR.toDouble _minimumMotionGesture)))
             (begin
             (JR.set-field! f_intermediate this _current)
             (jreturn (void))))
         (set! _gradient (JR.send (JR.get-field f_line this) jm_getGradient_0))
-        (set! _absGradient (JR.send (JR.get-field f_j2seMath this) jm_abs_1 _gradient))
+        (set! _absGradient (JR.toDouble (JR.send (JR.get-field f_j2seMath this) jm_abs_1 (JR.toDouble _gradient))))
         (set! _conf (MotionGestureConfigurationFactory.jm_getInstance_0))
         (set! _touchMotionGestureFactory (TouchMotionGestureFactory.jm_getInstance_0))
         (set! _newMotionGesture (JR.get-field f_NO_MOTION _touchMotionGestureFactory))
@@ -152,14 +153,15 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_motionGesturesHandler this)))))))
 (define (MotionGestureRecognizer.jclassValue) MotionGestureRecognizer%)
+(JR.registerType "MotionGestureRecognizer" MotionGestureRecognizer%)
 
 (define (MotionGestureRecognizer.jinit_1 this _id)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
-    (JR.set-field! f_origin this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
-    (JR.set-field! f_previous this (JR.get-field f_origin this))
-    (JR.set-field! f_intermediate this (JR.get-field f_origin this))
-    (JR.set-field! f_line this (Line.jnew_2 (JR.get-field f_origin this) (JR.get-field f_origin this)))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
+    (set-field! f_origin this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (set-field! f_previous this (JR.get-field f_origin this))
+    (set-field! f_intermediate this (JR.get-field f_origin this))
+    (set-field! f_line this (Line.jnew_2 (JR.get-field f_origin this) (JR.get-field f_origin this)))
     
     
     
@@ -170,9 +172,9 @@
         (set! _motionGesturesHandler (BasicEventHandler.jnew_0))
         (set! _movedMotionGesturesHandler _motionGesturesHandler)
         (set! _scrolledMotionGesturesHandler _motionGesturesHandler)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)))])
             (set! _motionGesturesHandler (BasicMotionGesturesHandler.jm_getInstance_0))
             (set! _movedMotionGesturesHandler (MovedMotionGesturesHandler.jm_getInstance_0))
             (set! _scrolledMotionGesturesHandler (ScrolledMotionGesturesHandler.jm_getInstance_0)))

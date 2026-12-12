@@ -143,7 +143,7 @@
 (define (GameConfigurationCentral.jsetstatic_SINGLETON value) (set! GameConfigurationCentral.jcell_SINGLETON value))
 
 (define (GameConfigurationCentral.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
@@ -159,7 +159,7 @@
     
     
     
-    (JR.set-field! f_gameControlFidelity this 36)
+    (set-field! f_gameControlFidelity this 36)
     (let ([_smallIntegerSingletonFactory JR.null])
       (let/ec jreturn
         (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))

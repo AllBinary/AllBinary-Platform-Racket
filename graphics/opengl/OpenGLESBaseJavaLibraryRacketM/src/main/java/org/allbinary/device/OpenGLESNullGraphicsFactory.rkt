@@ -9,8 +9,10 @@
 
 (define OpenGLESNullGraphicsFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.OpenGLESNullGraphicsFactory")))
 (define (OpenGLESNullGraphicsFactory.jclassValue) OpenGLESNullGraphicsFactory%)
+(JR.registerType "OpenGLESNullGraphicsFactory" OpenGLESNullGraphicsFactory%)
 
 (define OpenGLESNullGraphicsFactory.jcell_instance 'jnone)
 (define (OpenGLESNullGraphicsFactory.jstatic_instance)

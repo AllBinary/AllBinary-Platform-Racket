@@ -22,6 +22,7 @@
 (define GameKeyUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.GameKeyUtil")
     (define/public (jm_isDirectionKey_1 _key)
     (let ()
       (let/ec jreturn
@@ -31,6 +32,7 @@
             (begin
             (jreturn #f))))))))
 (define (GameKeyUtil.jclassValue) GameKeyUtil%)
+(JR.registerType "GameKeyUtil" GameKeyUtil%)
 
 (define GameKeyUtil.jcell_instance 'jnone)
 (define (GameKeyUtil.jstatic_instance)

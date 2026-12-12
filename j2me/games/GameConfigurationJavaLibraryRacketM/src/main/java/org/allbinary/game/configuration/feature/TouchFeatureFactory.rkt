@@ -22,11 +22,13 @@
 (define TouchFeatureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.feature.TouchFeatureFactory")
     (field [f_TOUCH_ENABLED JR.null])
     (field [f_SHOW_SCREEN_BUTTONS JR.null])
     (field [f_AUTO_HIDE_SHOW_SCREEN_BUTTONS JR.null])
     (field [f_HIDE_SCREEN_BUTTONS JR.null])))
 (define (TouchFeatureFactory.jclassValue) TouchFeatureFactory%)
+(JR.registerType "TouchFeatureFactory" TouchFeatureFactory%)
 
 (define TouchFeatureFactory.jcell_instance 'jnone)
 (define (TouchFeatureFactory.jstatic_instance)
@@ -35,10 +37,10 @@
 (define (TouchFeatureFactory.jsetstatic_instance value) (set! TouchFeatureFactory.jcell_instance value))
 
 (define (TouchFeatureFactory.jinit_0 this)
-    (JR.set-field! f_TOUCH_ENABLED this (TouchFeature.jnew_1 "Touch Enabled"))
-    (JR.set-field! f_SHOW_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Show"))
-    (JR.set-field! f_AUTO_HIDE_SHOW_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Auto Hide (One Level)"))
-    (JR.set-field! f_HIDE_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Hide"))
+    (set-field! f_TOUCH_ENABLED this (TouchFeature.jnew_1 "Touch Enabled"))
+    (set-field! f_SHOW_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Show"))
+    (set-field! f_AUTO_HIDE_SHOW_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Auto Hide (One Level)"))
+    (set-field! f_HIDE_SCREEN_BUTTONS this (TouchFeature.jnew_1 "Hide"))
     (let ()
       (let/ec jreturn (void))))
 (define (TouchFeatureFactory.jnew_0)

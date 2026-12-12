@@ -20,8 +20,10 @@
 
 (define MonitorInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface")))
 (define (MonitorInterface.jclassValue) MonitorInterface%)
+(JR.registerType "MonitorInterface" MonitorInterface%)
 
 (define (MonitorInterface.jinit_0 this)
   (void))

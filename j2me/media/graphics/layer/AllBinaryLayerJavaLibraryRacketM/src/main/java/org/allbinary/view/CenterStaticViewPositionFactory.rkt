@@ -23,12 +23,14 @@
 (define CenterStaticViewPositionFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.CenterStaticViewPositionFactory")
     (define/public (jm_getInstance_1 _z)
     (let ([_displayInfoSingleton JR.null])
       (let/ec jreturn
         (set! _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
         (jreturn (StaticViewPosition.jnew_3 (arithmetic-shift (JR.send _displayInfoSingleton jm_getLastWidth_0) (- (bitwise-and 1 31))) (arithmetic-shift (JR.send _displayInfoSingleton jm_getLastHeight_0) (- (bitwise-and 1 31))) _z)))))))
 (define (CenterStaticViewPositionFactory.jclassValue) CenterStaticViewPositionFactory%)
+(JR.registerType "CenterStaticViewPositionFactory" CenterStaticViewPositionFactory%)
 
 (define (CenterStaticViewPositionFactory.jinit_0 this)
     (let ()

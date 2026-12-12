@@ -21,6 +21,7 @@
 (define HighScoresFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresFactoryInterface")
     (define/public (jm_fetchHighScores_2 _gameInfo _highScoresResultsListener)
       (raise (JR.newException "AbstractMethodError" "fetchHighScores")))
     (define/public (jm_fetchHighScoresPreload_3 _gameInfo _highScoresResultsListener _preload)
@@ -28,6 +29,7 @@
     (define/public (jm_createHighScoresHelper_0)
       (raise (JR.newException "AbstractMethodError" "createHighScoresHelper")))))
 (define (HighScoresFactoryInterface.jclassValue) HighScoresFactoryInterface%)
+(JR.registerType "HighScoresFactoryInterface" HighScoresFactoryInterface%)
 
 (define (HighScoresFactoryInterface.jinit_0 this)
   (void))

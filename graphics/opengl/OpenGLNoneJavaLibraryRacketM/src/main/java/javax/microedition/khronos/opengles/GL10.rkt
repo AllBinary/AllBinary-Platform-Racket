@@ -14,6 +14,7 @@
 (define GL10%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.opengles.GL10")
     (define/public (jm_glActiveTexture_1 _texture)
       (raise (JR.newException "AbstractMethodError" "glActiveTexture")))
     (define/public (jm_glAlphaFunc_2 _func _ref)
@@ -203,6 +204,7 @@
     (define/public (jm_glPolygonMode_2 _i _i1)
       (raise (JR.newException "AbstractMethodError" "glPolygonMode")))))
 (define (GL10.jclassValue) GL10%)
+(JR.registerType "GL10" GL10%)
 
 (define GL10.jcell_GL_ADD 'jnone)
 (define (GL10.jstatic_GL_ADD)

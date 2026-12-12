@@ -21,11 +21,13 @@
 (define GameStateCompositeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.state.GameStateCompositeInterface")
     (define/public (jm_setGameState_1 _gameState)
       (raise (JR.newException "AbstractMethodError" "setGameState")))
     (define/public (jm_getGameState_0)
       (raise (JR.newException "AbstractMethodError" "getGameState")))))
 (define (GameStateCompositeInterface.jclassValue) GameStateCompositeInterface%)
+(JR.registerType "GameStateCompositeInterface" GameStateCompositeInterface%)
 
 (define (GameStateCompositeInterface.jinit_0 this)
   (void))

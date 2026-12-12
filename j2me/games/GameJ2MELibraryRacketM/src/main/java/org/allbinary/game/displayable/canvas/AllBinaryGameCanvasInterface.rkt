@@ -23,9 +23,11 @@
 (define AllBinaryGameCanvasInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.AllBinaryGameCanvasInterface")
     (define/public (jm_getLayerManager_0)
       (raise (JR.newException "AbstractMethodError" "getLayerManager")))))
 (define (AllBinaryGameCanvasInterface.jclassValue) AllBinaryGameCanvasInterface%)
+(JR.registerType "AllBinaryGameCanvasInterface" AllBinaryGameCanvasInterface%)
 
 (define (AllBinaryGameCanvasInterface.jinit_0 this)
   (void))

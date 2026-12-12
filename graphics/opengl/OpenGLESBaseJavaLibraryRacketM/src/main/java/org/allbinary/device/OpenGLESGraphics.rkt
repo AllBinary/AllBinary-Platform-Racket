@@ -16,6 +16,7 @@
 (define OpenGLESGraphics%
   (class Graphics%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.device.OpenGLESGraphics")
     (field [f_commonStrings JR.null])
     (field [f_gl JR.null])
     (define/public (jm_updateGL_1 _gl)
@@ -45,13 +46,14 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLESGraphics.jclassValue) OpenGLESGraphics%)
+(JR.registerType "OpenGLESGraphics" OpenGLESGraphics%)
 
 (JR.registerClass! OpenGLESGraphics% Graphics% #f)
 
 (define (OpenGLESGraphics.jinit_0 this)
   (Graphics.jinit_0 this)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLESGraphics.jnew_0)

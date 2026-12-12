@@ -26,6 +26,7 @@
 (define StdUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.StdUtil")
     (field [f_EMPTY_VECTOR JR.null])
     (field [f_NULL_TABLE JR.null])
     (field [f_NULL_MAP JR.null])
@@ -46,6 +47,7 @@
       (let/ec jreturn
         (jreturn (ABHashMap.jnew_0)))))))
 (define (StdUtil.jclassValue) StdUtil%)
+(JR.registerType "StdUtil" StdUtil%)
 
 (define StdUtil.jcell_instance 'jnone)
 (define (StdUtil.jstatic_instance)
@@ -54,9 +56,9 @@
 (define (StdUtil.jsetstatic_instance value) (set! StdUtil.jcell_instance value))
 
 (define (StdUtil.jinit_0 this)
-    (JR.set-field! f_EMPTY_VECTOR this (JR.send this jm_createVector_0))
-    (JR.set-field! f_NULL_TABLE this (JR.send this jm_createHashtable_0))
-    (JR.set-field! f_NULL_MAP this (JR.send this jm_createHashMap_0))
+    (set-field! f_EMPTY_VECTOR this (JR.send this jm_createVector_0))
+    (set-field! f_NULL_TABLE this (JR.send this jm_createHashtable_0))
+    (set-field! f_NULL_MAP this (JR.send this jm_createHashMap_0))
   (void))
 (define (StdUtil.jnew_0)
   (define this (new StdUtil% [jclass "StdUtil"]))

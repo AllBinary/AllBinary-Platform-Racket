@@ -24,12 +24,14 @@
 (define PointsLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.points.PointsLayerFactory")
     (field [f_points 0])
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (PointsLayer.jnew_1 (JR.get-field f_points this))))))))
 (define (PointsLayerFactory.jclassValue) PointsLayerFactory%)
+(JR.registerType "PointsLayerFactory" PointsLayerFactory%)
 
 (define (PointsLayerFactory.jinit_1 this _points)
     

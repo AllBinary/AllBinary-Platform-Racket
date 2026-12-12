@@ -23,10 +23,12 @@
 (define NullHealthListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.NullHealthListener")
     (define/public (jm_onHealthChange_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (NullHealthListener.jclassValue) NullHealthListener%)
+(JR.registerType "NullHealthListener" NullHealthListener%)
 
 (define NullHealthListener.jcell_NULL_HEALTH_LISTENER 'jnone)
 (define (NullHealthListener.jstatic_NULL_HEALTH_LISTENER)

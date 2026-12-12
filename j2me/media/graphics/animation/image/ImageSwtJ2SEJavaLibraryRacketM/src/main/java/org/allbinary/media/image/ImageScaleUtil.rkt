@@ -26,6 +26,7 @@
 (define ImageScaleUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.image.ImageScaleUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_imageCopyUtil JR.null])
@@ -47,7 +48,7 @@
         (set! _height (JR.send _originalImage jm_getHeight_0))
         (set! _scaleX (/ _scaleNominatorX _scaleDenominatorX))
         (set! _scaleY (/ _scaleNominatorY _scaleDenominatorY))
-        (set! _scaledImage (JR.send (JR.get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.d2i (* _scaleX (JR.toDouble _width))) (JR.d2i (* _scaleY (JR.toDouble _height))) _mutable))
+        (set! _scaledImage (JR.send (JR.get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.castIntegral 'INT (* _scaleX (JR.toDouble _width))) (JR.castIntegral 'INT (* _scaleY (JR.toDouble _height))) _mutable))
         (jreturn _scaledImage))))
     (define/public (jm_scale2_8 _originalImage _originalImageArray _ximageToShowArray _unused _scaleX _scaleY _maxScaleX _maxScaleY)
     (let ()
@@ -58,9 +59,10 @@
       (let/ec jreturn
         (set! _width (JR.send _originalImage jm_getWidth_0))
         (set! _height (JR.send _originalImage jm_getHeight_0))
-        (set! _scaledImage (JR.send (JR.get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.d2i (* _scaleX (JR.toDouble _width))) (JR.d2i (* _scaleY (JR.toDouble _height))) _mutable))
+        (set! _scaledImage (JR.send (JR.get-field f_imageCopyUtil this) jm_createImageWH_4 _originalImage (JR.castIntegral 'INT (* _scaleX (JR.toDouble _width))) (JR.castIntegral 'INT (* _scaleY (JR.toDouble _height))) _mutable))
         (vector-set! _originalImageArray 0 _scaledImage))))))
 (define (ImageScaleUtil.jclassValue) ImageScaleUtil%)
+(JR.registerType "ImageScaleUtil" ImageScaleUtil%)
 
 (define ImageScaleUtil.jcell_instance 'jnone)
 (define (ImageScaleUtil.jstatic_instance)
@@ -69,12 +71,12 @@
 (define (ImageScaleUtil.jsetstatic_instance value) (set! ImageScaleUtil.jcell_instance value))
 
 (define (ImageScaleUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_imageCopyUtil this (ImageCopyUtil.jm_getInstance_0))
-    (JR.set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
-    (JR.set-field! f_features this (Features.jm_getInstance_0))
-    (JR.set-field! f_NO_COPY this "SWT should not copy images after initial loading as the alpha is not honored")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_imageCopyUtil this (ImageCopyUtil.jm_getInstance_0))
+    (set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
+    (set-field! f_features this (Features.jm_getInstance_0))
+    (set-field! f_NO_COPY this "SWT should not copy images after initial loading as the alpha is not honored")
     (let ()
       (let/ec jreturn (void))))
 (define (ImageScaleUtil.jnew_0)

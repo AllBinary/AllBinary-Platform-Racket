@@ -121,12 +121,12 @@
 
 (define (OpenGLESGL11VBOImage.jinit_3 this _image _bitmapFactory _textureFactory)
   (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
-    (JR.set-field! f_glUtil this (GLUtil.jm_getInstance_0))
-    (JR.set-field! f_textureVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
-    (JR.set-field! f_regionRectangleFloatArray this (JR.typedArray #\F (vector 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)))
-    (JR.set-field! f_regionRectangleVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
-    (JR.set-field! f_regionTextureRectangleFloatArray this (JR.newTypedArray #\F 0.0 8))
-    (JR.set-field! f_regionTextureVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
+    (set-field! f_glUtil this (GLUtil.jm_getInstance_0))
+    (set-field! f_textureVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
+    (set-field! f_regionRectangleFloatArray this (JR.typedArray #\F (vector 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0)))
+    (set-field! f_regionRectangleVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 3))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
+    (set-field! f_regionTextureRectangleFloatArray this (JR.newTypedArray #\F 0.0 8))
+    (set-field! f_regionTextureVertexFloatBuffer this (JR.send (JR.send (ByteBuffer.jm_allocateDirect_1 (JR.i32 (* (JR.i32 (* 4 4)) 2))) jm_order_1 (ByteOrder.jm_nativeOrder_0)) jm_asFloatBuffer_0))
     (let ()
       (let/ec jreturn
         (void)

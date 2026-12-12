@@ -11,11 +11,13 @@
 (define NullIndexedAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.NullIndexedAnimation")
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
         (jreturn 0))))))
 (define (NullIndexedAnimation.jclassValue) NullIndexedAnimation%)
+(JR.registerType "NullIndexedAnimation" NullIndexedAnimation%)
 
 (JR.registerClass! NullIndexedAnimation% IndexedAnimation% #f)
 

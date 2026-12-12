@@ -106,12 +106,12 @@
 
 (define (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
   (ArtificialIntelligence.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     
     
-    (JR.set-field! f_lastKey this (JR.i32 (- 1)))
+    (set-field! f_lastKey this (JR.i32 (- 1)))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_ownerLayerInterface this _ownerLayerInterface)

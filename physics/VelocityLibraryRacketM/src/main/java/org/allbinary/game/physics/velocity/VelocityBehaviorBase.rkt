@@ -21,6 +21,7 @@
 (define VelocityBehaviorBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.physics.velocity.VelocityBehaviorBase")
     (define/public (jm_reduce_3 _velocityProperties _nominator _denominator)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (VelocityBehaviorBase.jclassValue) VelocityBehaviorBase%)
+(JR.registerType "VelocityBehaviorBase" VelocityBehaviorBase%)
 
 (define (VelocityBehaviorBase.jinit_0 this)
   (void))

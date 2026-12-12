@@ -27,6 +27,7 @@
 (define CompositeGroup%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.identification.CompositeGroup")
     (field [f_logUtil JR.null])
     (field [f_groupInterface JR.null])
     (field [f_list JR.null])
@@ -59,11 +60,12 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_groupInterface this)))))))
 (define (CompositeGroup.jclassValue) CompositeGroup%)
+(JR.registerType "CompositeGroup" CompositeGroup%)
 
 (define (CompositeGroup.jinit_1 this _groupInterface)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_groupInterface this _groupInterface))))

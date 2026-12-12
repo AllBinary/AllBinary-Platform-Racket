@@ -23,9 +23,11 @@
 (define ScrollMapEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.event.ScrollMapEventListenerInterface")
     (define/public (jm_onMoveEvent_1 _layerManagerEvent)
       (raise (JR.newException "AbstractMethodError" "onMoveEvent")))))
 (define (ScrollMapEventListenerInterface.jclassValue) ScrollMapEventListenerInterface%)
+(JR.registerType "ScrollMapEventListenerInterface" ScrollMapEventListenerInterface%)
 
 (define (ScrollMapEventListenerInterface.jinit_0 this)
   (void))

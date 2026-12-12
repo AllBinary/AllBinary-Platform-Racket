@@ -8,8 +8,10 @@
 
 (define GL%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.opengles.GL")))
 (define (GL.jclassValue) GL%)
+(JR.registerType "GL" GL%)
 
 (define (GL.jinit_0 this)
   (void))

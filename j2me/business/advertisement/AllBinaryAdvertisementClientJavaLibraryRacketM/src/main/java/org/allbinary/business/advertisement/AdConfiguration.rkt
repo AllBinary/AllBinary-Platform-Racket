@@ -21,6 +21,7 @@
 (define AdConfiguration%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.AdConfiguration")
     (field [f_INNERACTIVE JR.null])
     (field [f_LEADBOLT JR.null])
     (field [f_ADMOB JR.null])
@@ -45,6 +46,7 @@
       (let/ec jreturn
         (jreturn #t))))))
 (define (AdConfiguration.jclassValue) AdConfiguration%)
+(JR.registerType "AdConfiguration" AdConfiguration%)
 
 (define (AdConfiguration.jinit_1 this _advertIdArray)
     

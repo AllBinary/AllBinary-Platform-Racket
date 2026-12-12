@@ -23,6 +23,7 @@
 (define CaptionAnimationHelperBase%
   (class Animation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.caption.CaptionAnimationHelperBase")
     (define/public (jm_isShowing_0)
     (let ()
       (let/ec jreturn
@@ -37,6 +38,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (CaptionAnimationHelperBase.jclassValue) CaptionAnimationHelperBase%)
+(JR.registerType "CaptionAnimationHelperBase" CaptionAnimationHelperBase%)
 
 (JR.registerClass! CaptionAnimationHelperBase% Animation% #f)
 

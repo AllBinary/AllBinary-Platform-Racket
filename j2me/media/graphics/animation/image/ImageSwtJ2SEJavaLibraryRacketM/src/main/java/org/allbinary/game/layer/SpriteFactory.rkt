@@ -25,12 +25,14 @@
 (define SpriteFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SpriteFactory")
     (field [f_logUtil JR.null])
     (define/public (jm_createSprite_3 _image _frameWidth _frameHeight)
     (let ()
       (let/ec jreturn
         (jreturn (Sprite.jnew_3 _image _frameWidth _frameHeight)))))))
 (define (SpriteFactory.jclassValue) SpriteFactory%)
+(JR.registerType "SpriteFactory" SpriteFactory%)
 
 (define SpriteFactory.jcell_instance 'jnone)
 (define (SpriteFactory.jstatic_instance)
@@ -39,7 +41,7 @@
 (define (SpriteFactory.jsetstatic_instance value) (set! SpriteFactory.jcell_instance value))
 
 (define (SpriteFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (SpriteFactory.jnew_0)
   (define this (new SpriteFactory% [jclass "SpriteFactory"]))

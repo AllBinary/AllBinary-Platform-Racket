@@ -23,11 +23,13 @@
 (define ResourceRelativeRelationshipFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.resource.ResourceRelativeRelationshipFactoryInterface")
     (define/public (jm_getResourceRelativeRelationshipList_1 _resource)
       (raise (JR.newException "AbstractMethodError" "getResourceRelativeRelationshipList")))
     (define/public (jm_addResourceRelativeRelationship_2 _resource _relativeRelationship)
       (raise (JR.newException "AbstractMethodError" "addResourceRelativeRelationship")))))
 (define (ResourceRelativeRelationshipFactoryInterface.jclassValue) ResourceRelativeRelationshipFactoryInterface%)
+(JR.registerType "ResourceRelativeRelationshipFactoryInterface" ResourceRelativeRelationshipFactoryInterface%)
 
 (define (ResourceRelativeRelationshipFactoryInterface.jinit_0 this)
   (void))

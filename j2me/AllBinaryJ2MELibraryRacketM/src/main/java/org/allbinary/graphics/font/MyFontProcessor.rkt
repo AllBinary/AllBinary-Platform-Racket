@@ -21,10 +21,12 @@
 (define MyFontProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.font.MyFontProcessor")
     (define/public (jm_process_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (MyFontProcessor.jclassValue) MyFontProcessor%)
+(JR.registerType "MyFontProcessor" MyFontProcessor%)
 
 (define MyFontProcessor.jcell_instance 'jnone)
 (define (MyFontProcessor.jstatic_instance)

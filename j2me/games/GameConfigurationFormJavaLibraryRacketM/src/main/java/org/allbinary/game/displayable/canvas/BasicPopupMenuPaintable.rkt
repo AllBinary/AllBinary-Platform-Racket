@@ -119,11 +119,11 @@
 
 (define (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
   (Paintable.jinit_0 this)
-    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (JR.set-field! f_drawStringUtil this (DrawVerticalStringUtil.jm_getInstance_0))
+    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (set-field! f_drawStringUtil this (DrawVerticalStringUtil.jm_getInstance_0))
     
     
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
     

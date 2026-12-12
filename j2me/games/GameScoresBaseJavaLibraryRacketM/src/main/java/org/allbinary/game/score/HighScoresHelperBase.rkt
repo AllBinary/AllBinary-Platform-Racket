@@ -28,6 +28,7 @@
 (define HighScoresHelperBase%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoresHelperBase")
     (field [f_logUtil JR.null])
     (field [f_highScoresArrayP JR.null])
     (define/public (jm_setHighScoresArray_1 _highScoresArrayP)
@@ -64,10 +65,11 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (HighScoresHelperBase.jclassValue) HighScoresHelperBase%)
+(JR.registerType "HighScoresHelperBase" HighScoresHelperBase%)
 
 (define (HighScoresHelperBase.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_highScoresArrayP this (JR.get-field f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0)))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_highScoresArrayP this (JR.get-field f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0)))
   (void))
 (define (HighScoresHelperBase.jnew_0)
   (define this (new HighScoresHelperBase% [jclass "HighScoresHelperBase"]))

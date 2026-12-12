@@ -23,12 +23,14 @@
 (define GameInitializedEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.configuration.event.GameInitializedEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_gameInitializedListenerInterface JR.null])
       (let/ec jreturn
         (set! _gameInitializedListenerInterface _eventListenerInterface)
         (JR.send _gameInitializedListenerInterface jm_onGameInitialized_1 _eventObject))))))
 (define (GameInitializedEventHandler.jclassValue) GameInitializedEventHandler%)
+(JR.registerType "GameInitializedEventHandler" GameInitializedEventHandler%)
 
 (JR.registerClass! GameInitializedEventHandler% BasicEventHandler% #f)
 

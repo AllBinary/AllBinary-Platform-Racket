@@ -27,6 +27,7 @@
 (define BaseGameBehavior%
   (class DemoGameBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.canvas.BaseGameBehavior")
     (define/override (jm_init_0)
     (let ([_gameAdState JR.null])
       (let/ec jreturn
@@ -81,6 +82,7 @@
       (let/ec jreturn
         (JR.send _allBinaryGameCanvas jm_setHighScore2_5 _abeClientInformation _name _score _autoSubmit _isLast))))))
 (define (BaseGameBehavior.jclassValue) BaseGameBehavior%)
+(JR.registerType "BaseGameBehavior" BaseGameBehavior%)
 
 (JR.registerClass! BaseGameBehavior% DemoGameBehavior% #f)
 

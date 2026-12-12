@@ -24,6 +24,7 @@
 (define IndexedAnimationBehaviorFactory%
   (class AnimationBehaviorFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndexedAnimationBehaviorFactory")
     (field [f_frameDelayTime 0])
     (field [f_loopTotal 0])
     (define/override (jm_getOrCreateInstance_0)
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (IndexedAnimationBehavior.jnew_2 (JR.get-field f_loopTotal this) (JR.get-field f_frameDelayTime this))))))))
 (define (IndexedAnimationBehaviorFactory.jclassValue) IndexedAnimationBehaviorFactory%)
+(JR.registerType "IndexedAnimationBehaviorFactory" IndexedAnimationBehaviorFactory%)
 
 (JR.registerClass! IndexedAnimationBehaviorFactory% AnimationBehaviorFactory% #f)
 

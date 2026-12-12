@@ -21,12 +21,14 @@
 (define CharArrayFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.java.character.CharArrayFactory")
     (field [f_zeroCharArray JR.null])
     (define/public (jm_getZeroCharArray_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_zeroCharArray this)))))))
 (define (CharArrayFactory.jclassValue) CharArrayFactory%)
+(JR.registerType "CharArrayFactory" CharArrayFactory%)
 
 (define CharArrayFactory.jcell_instance 'jnone)
 (define (CharArrayFactory.jstatic_instance)
@@ -35,7 +37,7 @@
 (define (CharArrayFactory.jsetstatic_instance value) (set! CharArrayFactory.jcell_instance value))
 
 (define (CharArrayFactory.jinit_0 this)
-    (JR.set-field! f_zeroCharArray this (JR.newTypedArray #\C 0 0))
+    (set-field! f_zeroCharArray this (JR.newTypedArray #\C 0 0))
   (void))
 (define (CharArrayFactory.jnew_0)
   (define this (new CharArrayFactory% [jclass "CharArrayFactory"]))

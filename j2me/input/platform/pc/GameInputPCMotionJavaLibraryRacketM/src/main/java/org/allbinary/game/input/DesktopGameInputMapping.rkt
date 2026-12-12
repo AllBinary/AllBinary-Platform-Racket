@@ -24,11 +24,13 @@
 (define DesktopGameInputMapping%
   (class PCGameInputMapping%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.DesktopGameInputMapping")
     (define/override (jm_getDefault_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (DesktopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (DesktopGameInputMapping.jclassValue) DesktopGameInputMapping%)
+(JR.registerType "DesktopGameInputMapping" DesktopGameInputMapping%)
 
 (JR.registerClass! DesktopGameInputMapping% PCGameInputMapping% #f)
 

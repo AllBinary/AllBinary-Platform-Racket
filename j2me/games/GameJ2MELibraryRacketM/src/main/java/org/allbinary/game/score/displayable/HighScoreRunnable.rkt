@@ -55,7 +55,7 @@
                 (let/ec jbreak (let jloop () (when (not (JR.get-field f_hasPainted _highScoresCanvas))
                         (let/ec jcontinue
                     (void)) (jloop))))))
-            (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+            (JR.send _stringMaker jm_delete_2 0 (JR.valueCall _stringMaker 'jm_length_0))
             (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (JR.get-field f_RUN _commonStrings))
             (JR.send _highScoresCanvas jm_executeUpdate_0)))))))
 (define (HighScoreRunnable.jclassValue) HighScoreRunnable%)

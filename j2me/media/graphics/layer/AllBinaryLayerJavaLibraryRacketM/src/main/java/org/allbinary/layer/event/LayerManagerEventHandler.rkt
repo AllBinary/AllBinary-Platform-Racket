@@ -100,9 +100,9 @@
 
 (define (LayerManagerEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_CREATE this "Create")
-    (JR.set-field! f_DELETE this "Delete")
+    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_CREATE this "Create")
+    (set-field! f_DELETE this "Delete")
     (let ()
       (let/ec jreturn (void))))
 (define (LayerManagerEventHandler.jnew_0)

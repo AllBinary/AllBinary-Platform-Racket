@@ -11,16 +11,18 @@
 (define OpenGLProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.opengles.OpenGLProcessor")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (define/public (jm_process_1 _gl)
     (let ()
       (let/ec jreturn (void))))))
 (define (OpenGLProcessor.jclassValue) OpenGLProcessor%)
+(JR.registerType "OpenGLProcessor" OpenGLProcessor%)
 
 (define (OpenGLProcessor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (OpenGLProcessor.jnew_0)
   (define this (new OpenGLProcessor% [jclass "OpenGLProcessor"]))

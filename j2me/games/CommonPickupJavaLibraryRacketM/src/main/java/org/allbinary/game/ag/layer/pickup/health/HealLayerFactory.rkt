@@ -24,11 +24,13 @@
 (define HealLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.health.HealLayerFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (HealLayer.jnew_0)))))))
 (define (HealLayerFactory.jclassValue) HealLayerFactory%)
+(JR.registerType "HealLayerFactory" HealLayerFactory%)
 
 (define (HealLayerFactory.jinit_0 this)
   (void))

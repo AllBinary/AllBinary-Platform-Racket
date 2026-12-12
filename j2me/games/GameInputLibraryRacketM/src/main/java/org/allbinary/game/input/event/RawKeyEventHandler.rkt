@@ -26,6 +26,7 @@
 (define RawKeyEventHandler%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.RawKeyEventHandler")
     (field [f_logUtil JR.null])
     (field [f_eventListenerInterfaceList JR.null])
     (define/public (jm_removeAllListeners_0)
@@ -71,9 +72,9 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e))])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_get_1 _index))
                 (JR.send this jm_process_4 _keyCode _deviceId _repeated _eventListenerInterface))
             (set! _index (JR.i32 (+ _index 1)))) (jloop)))))))
@@ -95,15 +96,16 @@
         (set! _index 0)
         (let/ec jbreak (let jloop () (when (< _index (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_size_0))
                 (let/ec jcontinue
-            (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+            (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_TOSTRING _commonStrings) _e))])
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_TOSTRING _commonStrings) _e)))])
                 (set! _eventListenerInterface (JR.send (JR.get-field f_eventListenerInterfaceList this) jm_get_1 _index))
                 (JR.send _stringBuffer jm_append_1 (RawKeyEventHandler.jstatic_LISTENER_LABEL))
                 (JR.send _stringBuffer jm_append_1 (JR.send _eventListenerInterface jm_toString_0)))
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (RawKeyEventHandler.jclassValue) RawKeyEventHandler%)
+(JR.registerType "RawKeyEventHandler" RawKeyEventHandler%)
 
 (define RawKeyEventHandler.jcell_instance 'jnone)
 (define (RawKeyEventHandler.jstatic_instance)
@@ -124,7 +126,7 @@
 (define (RawKeyEventHandler.jsetstatic_LISTENER_LABEL value) (set! RawKeyEventHandler.jcell_LISTENER_LABEL value))
 
 (define (RawKeyEventHandler.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

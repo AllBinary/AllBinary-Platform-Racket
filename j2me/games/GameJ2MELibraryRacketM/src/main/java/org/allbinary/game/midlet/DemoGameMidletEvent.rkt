@@ -23,6 +23,7 @@
 (define DemoGameMidletEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.DemoGameMidletEvent")
     (field [f_demoGameMidletState JR.null])
     (define/public (jm_init_1 _anyType)
     (let ()
@@ -37,6 +38,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_demoGameMidletState this)))))))
 (define (DemoGameMidletEvent.jclassValue) DemoGameMidletEvent%)
+(JR.registerType "DemoGameMidletEvent" DemoGameMidletEvent%)
 
 (JR.registerClass! DemoGameMidletEvent% AllBinaryEventObject% #f)
 

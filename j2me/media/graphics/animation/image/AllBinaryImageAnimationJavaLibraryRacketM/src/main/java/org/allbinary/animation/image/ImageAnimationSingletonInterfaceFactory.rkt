@@ -25,8 +25,10 @@
 
 (define ImageAnimationSingletonInterfaceFactory%
   (class SingletonAnimationInterfaceFactory%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageAnimationSingletonInterfaceFactory")))
 (define (ImageAnimationSingletonInterfaceFactory.jclassValue) ImageAnimationSingletonInterfaceFactory%)
+(JR.registerType "ImageAnimationSingletonInterfaceFactory" ImageAnimationSingletonInterfaceFactory%)
 
 (JR.registerClass! ImageAnimationSingletonInterfaceFactory% SingletonAnimationInterfaceFactory% #f)
 

@@ -21,6 +21,7 @@
 (define ShakeAnimationListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.shake.ShakeAnimationListener")
     (define/public (jm_onSmallShakeEvent_0)
     (let ()
       (let/ec jreturn (void))))
@@ -38,6 +39,7 @@
       (let/ec jreturn
         (jreturn 0))))))
 (define (ShakeAnimationListener.jclassValue) ShakeAnimationListener%)
+(JR.registerType "ShakeAnimationListener" ShakeAnimationListener%)
 
 (define (ShakeAnimationListener.jinit_0 this)
   (void))

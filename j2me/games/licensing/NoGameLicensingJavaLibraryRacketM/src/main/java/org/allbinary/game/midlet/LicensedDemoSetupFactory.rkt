@@ -22,11 +22,13 @@
 (define LicensedDemoSetupFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.LicensedDemoSetupFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (DemoSetup.jnew_0)))))))
 (define (LicensedDemoSetupFactory.jclassValue) LicensedDemoSetupFactory%)
+(JR.registerType "LicensedDemoSetupFactory" LicensedDemoSetupFactory%)
 
 (define (LicensedDemoSetupFactory.jinit_0 this)
   (void))

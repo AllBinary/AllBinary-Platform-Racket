@@ -20,8 +20,10 @@
 
 (define DomData%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.data.tree.dom.DomData")))
 (define (DomData.jclassValue) DomData%)
+(JR.registerType "DomData" DomData%)
 
 (define DomData.jcell_ID 'jnone)
 (define (DomData.jstatic_ID)

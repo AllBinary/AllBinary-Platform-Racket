@@ -29,8 +29,10 @@
 
 (define DatabaseEncoder%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.crypt.DatabaseEncoder")))
 (define (DatabaseEncoder.jclassValue) DatabaseEncoder%)
+(JR.registerType "DatabaseEncoder" DatabaseEncoder%)
 
 (define (DatabaseEncoder.jinit_0 this)
     (let ()
@@ -43,17 +45,17 @@
 (define (DatabaseEncoder.jm_encode_1 _value)
     (let ([_array JR.null][_stringBuffer JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) "DatabaseEncoder" "decode" _e)
-            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))])
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))])
             (set! _array _value)
             (set! _stringBuffer (StringMaker.jnew_0))
             (begin
                 (set! _index 0)
                 (let/ec jbreak (let jloop () (when (< _index (JR.length _array))
                     (let/ec jcontinue
-                (JR.send _stringBuffer jm_append_1 (JR.send (vector-ref _array _index) jm_toString_0))
+                (JR.send _stringBuffer jm_append_1 (JR.str (vector-ref _array _index)))
                 (when (< _index (JR.i32 (- (JR.length _array) 1)))
                     (begin
                     (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))))))
@@ -63,10 +65,10 @@
 (define (DatabaseEncoder.jm_decode_1 _value)
     (let ([_tokenizer JR.null][_vector JR.null][_size JR.null][_decode JR.null][_byteOfData JR.null][_index JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (PreLogUtil.jm_putSE_4 (JR.get-field f_EXCEPTION _commonStrings) "DatabaseEncoder" "decode" _e)
-            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))])
+            (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)))))])
             (set! _tokenizer (Tokenizer.jnew_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))))
             (set! _vector (JR.send _tokenizer jm_getTokensFromString_2 _value (BasicArrayListD.jnew_0)))
             (set! _size (JR.send _vector jm_size_0))

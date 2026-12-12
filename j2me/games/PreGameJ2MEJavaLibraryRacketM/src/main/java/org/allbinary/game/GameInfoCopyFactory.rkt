@@ -21,8 +21,10 @@
 
 (define GameInfoCopyFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.GameInfoCopyFactory")))
 (define (GameInfoCopyFactory.jclassValue) GameInfoCopyFactory%)
+(JR.registerType "GameInfoCopyFactory" GameInfoCopyFactory%)
 
 (define (GameInfoCopyFactory.jinit_0 this)
   (void))

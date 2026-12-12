@@ -21,6 +21,7 @@
 (define ScoreableInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.ScoreableInterface")
     (define/public (jm_getPoints_0)
       (raise (JR.newException "AbstractMethodError" "getPoints")))
     (define/public (jm_addPoints_1 _points)
@@ -28,6 +29,7 @@
     (define/public (jm_removePoints_1 _points)
       (raise (JR.newException "AbstractMethodError" "removePoints")))))
 (define (ScoreableInterface.jclassValue) ScoreableInterface%)
+(JR.registerType "ScoreableInterface" ScoreableInterface%)
 
 (define (ScoreableInterface.jinit_0 this)
   (void))

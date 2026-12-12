@@ -25,6 +25,7 @@
 (define GameKeyEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.event.GameKeyEvent")
     (field [f_sourceId 0])
     (field [f_repeated #f])
     (field [f_key 0])
@@ -74,6 +75,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_sourceId this)))))))
 (define (GameKeyEvent.jclassValue) GameKeyEvent%)
+(JR.registerType "GameKeyEvent" GameKeyEvent%)
 
 (JR.registerClass! GameKeyEvent% AllBinaryEventObject% #f)
 

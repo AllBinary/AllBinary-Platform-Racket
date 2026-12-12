@@ -24,6 +24,7 @@
 (define InputMappingEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.event.InputMappingEvent")
     (field [f_inputToGameKeyMapping JR.null])
     (define/public (jm_setInputToGameKeyMapping_1 _inputToGameKeyMapping)
     (let ()
@@ -34,12 +35,13 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_inputToGameKeyMapping this)))))))
 (define (InputMappingEvent.jclassValue) InputMappingEvent%)
+(JR.registerType "InputMappingEvent" InputMappingEvent%)
 
 (JR.registerClass! InputMappingEvent% AllBinaryEventObject% #f)
 
 (define (InputMappingEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (JR.set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
+    (set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

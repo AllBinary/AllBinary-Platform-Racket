@@ -21,8 +21,10 @@
 
 (define NullImage%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.lcdui.NullImage")))
 (define (NullImage.jclassValue) NullImage%)
+(JR.registerType "NullImage" NullImage%)
 
 (define NullImage.jcell_NULL_IMAGE_ARRAY 'jnone)
 (define (NullImage.jstatic_NULL_IMAGE_ARRAY)

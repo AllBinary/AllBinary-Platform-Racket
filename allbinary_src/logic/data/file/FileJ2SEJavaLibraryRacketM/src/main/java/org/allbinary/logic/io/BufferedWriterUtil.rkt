@@ -30,12 +30,56 @@
 (define BufferedWriterUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.BufferedWriterUtil")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_commonLabels JR.null])
     (field [f_REMOVING_OLD JR.null])
     (define/public (jm_overwrite_2 jp1 jp2)
-      (cond))
+      (cond
+        [(and (or (JR.null? jp1) (string? jp1)) (or (JR.null? jp2) (string? jp2)))
+         ((lambda (_path _data)
+    (let ([_abFile JR.null][_name JR.null][_abFileDirectory JR.null][_stringBuilder JR.null][_result JR.null])
+      (let/ec jreturn
+        (set! _abFile (AbFile.jm_createAbFile_1 _path))
+        (if (JR.send _abFile jm_exists_0)
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_REMOVING_OLD this) _path) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))
+            (JR.send _abFile jm_delete_0))
+            (begin
+            (set! _name (JR.send (AbPathData.jm_getInstance_0) jm_removeNameFromPath_1 _path))
+            (set! _abFileDirectory (AbFile.jm_createAbFile_1 _name))
+            (if (JR.send _abFileDirectory jm_exists_0)
+                (begin
+                (void))
+                (begin
+                (set! _stringBuilder (StringMaker.jnew_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send _stringBuilder jm_append_1 (JR.get-field f_CREATE (JR.get-field f_commonStrings this))) jm_append_1 (JR.get-field f_COLON_SEP (JR.get-field f_commonLabels this))) jm_append_1 _name) jm_toString_0) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))
+                (set! _result (JR.send _abFileDirectory jm_mkdirs_0))
+                (JR.send _stringBuilder jm_delete_2 0 (JR.valueCall _stringBuilder 'jm_length_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringBuilder jm_append_1 (JR.get-field f_RESULT_ (JR.get-field f_commonLabels this))) jm_appendboolean_1 _result) jm_toString_0) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))))))
+        (JR.send this jm_write_2 _abFile _data)))) jp1 jp2)]
+        [else
+         ((lambda (_abFile _data)
+    (let ([_name JR.null][_abFileDirectory JR.null][_stringBuilder JR.null][_result JR.null])
+      (let/ec jreturn
+        (if (JR.send _abFile jm_exists_0)
+            (begin
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.concat (JR.get-field f_REMOVING_OLD this) (JR.send _abFile jm_getPath_0)) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))
+            (JR.send _abFile jm_delete_0))
+            (begin
+            (set! _name (JR.send (AbPathData.jm_getInstance_0) jm_removeNameFromPath_1 (JR.send _abFile jm_getAbsolutePath_0)))
+            (set! _abFileDirectory (AbFile.jm_createAbFile_1 _name))
+            (if (JR.send _abFileDirectory jm_exists_0)
+                (begin
+                (void))
+                (begin
+                (set! _stringBuilder (StringMaker.jnew_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (JR.send _stringBuilder jm_append_1 (JR.get-field f_CREATE (JR.get-field f_commonStrings this))) jm_append_1 (JR.get-field f_COLON_SEP (JR.get-field f_commonLabels this))) jm_append_1 _name) jm_toString_0) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))
+                (set! _result (JR.send _abFileDirectory jm_mkdirs_0))
+                (JR.send _stringBuilder jm_delete_2 0 (JR.valueCall _stringBuilder 'jm_length_0))
+                (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send _stringBuilder jm_append_1 (JR.get-field f_RESULT_ (JR.get-field f_commonLabels this))) jm_appendboolean_1 _result) jm_toString_0) this (JR.get-field f_CREATE (JR.get-field f_commonStrings this)))))))
+        (JR.send this jm_write_2 _abFile _data)))) jp1 jp2)]))
     (define/public (jm_write_2 _abFile _data)
     (let ([_fileOut JR.null])
       (let/ec jreturn
@@ -44,6 +88,7 @@
         (JR.send _fileOut jm_newLine_0)
         (JR.send _fileOut jm_flush_0))))))
 (define (BufferedWriterUtil.jclassValue) BufferedWriterUtil%)
+(JR.registerType "BufferedWriterUtil" BufferedWriterUtil%)
 
 (define BufferedWriterUtil.jcell_instance 'jnone)
 (define (BufferedWriterUtil.jstatic_instance)
@@ -52,10 +97,10 @@
 (define (BufferedWriterUtil.jsetstatic_instance value) (set! BufferedWriterUtil.jcell_instance value))
 
 (define (BufferedWriterUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
-    (JR.set-field! f_REMOVING_OLD this "Remove old for overwriting: ")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
+    (set-field! f_REMOVING_OLD this "Remove old for overwriting: ")
   (void))
 (define (BufferedWriterUtil.jnew_0)
   (define this (new BufferedWriterUtil% [jclass "BufferedWriterUtil"]))

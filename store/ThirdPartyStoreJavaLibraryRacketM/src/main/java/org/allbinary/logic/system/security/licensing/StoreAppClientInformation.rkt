@@ -25,12 +25,14 @@
 (define StoreAppClientInformation%
   (class AbeClientInformation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.StoreAppClientInformation")
     (field [f_longArrayIdentifier JR.null])
     (define/public (jm_getLongArrayIdentifier_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_longArrayIdentifier this)))))))
 (define (StoreAppClientInformation.jclassValue) StoreAppClientInformation%)
+(JR.registerType "StoreAppClientInformation" StoreAppClientInformation%)
 
 (JR.registerClass! StoreAppClientInformation% AbeClientInformation% #f)
 

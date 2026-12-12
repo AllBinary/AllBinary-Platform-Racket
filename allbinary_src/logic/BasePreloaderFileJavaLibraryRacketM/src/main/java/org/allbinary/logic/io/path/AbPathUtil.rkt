@@ -22,8 +22,10 @@
 (define AbPathUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.path.AbPathUtil")
     (field [f_NO_ABPATH JR.null])))
 (define (AbPathUtil.jclassValue) AbPathUtil%)
+(JR.registerType "AbPathUtil" AbPathUtil%)
 
 (define AbPathUtil.jcell_instance 'jnone)
 (define (AbPathUtil.jstatic_instance)
@@ -32,7 +34,7 @@
 (define (AbPathUtil.jsetstatic_instance value) (set! AbPathUtil.jcell_instance value))
 
 (define (AbPathUtil.jinit_0 this)
-    (JR.set-field! f_NO_ABPATH this (AbPath.jm_createAbPath_0))
+    (set-field! f_NO_ABPATH this (AbPath.jm_createAbPath_0))
   (void))
 (define (AbPathUtil.jnew_0)
   (define this (new AbPathUtil% [jclass "AbPathUtil"]))

@@ -58,7 +58,7 @@
 (JR.registerType "Log" Log%)
 
 (define (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
-    (JR.set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
     
     
     

@@ -21,9 +21,11 @@
 (define GDResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.gd.resource.GDResources")
     (field [f_resourceStringArray JR.null])
     (field [f_currentLayoutRequiredTotal 0])))
 (define (GDResources.jclassValue) GDResources%)
+(JR.registerType "GDResources" GDResources%)
 
 (define GDResources.jcell_instance 'jnone)
 (define (GDResources.jstatic_instance)
@@ -32,7 +34,7 @@
 (define (GDResources.jsetstatic_instance value) (set! GDResources.jcell_instance value))
 
 (define (GDResources.jinit_0 this)
-    (JR.set-field! f_resourceStringArray this (vector))
+    (set-field! f_resourceStringArray this (vector))
     
   (void))
 (define (GDResources.jnew_0)

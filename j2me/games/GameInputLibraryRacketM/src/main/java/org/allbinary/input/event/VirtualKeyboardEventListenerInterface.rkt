@@ -23,9 +23,11 @@
 (define VirtualKeyboardEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.event.VirtualKeyboardEventListenerInterface")
     (define/public (jm_onVirtualKeyboardEvent_1 _virtualKeyboardEvent)
       (raise (JR.newException "AbstractMethodError" "onVirtualKeyboardEvent")))))
 (define (VirtualKeyboardEventListenerInterface.jclassValue) VirtualKeyboardEventListenerInterface%)
+(JR.registerType "VirtualKeyboardEventListenerInterface" VirtualKeyboardEventListenerInterface%)
 
 (define (VirtualKeyboardEventListenerInterface.jinit_0 this)
   (void))

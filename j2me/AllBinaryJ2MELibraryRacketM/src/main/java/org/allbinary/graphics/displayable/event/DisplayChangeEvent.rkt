@@ -22,8 +22,10 @@
 
 (define DisplayChangeEvent%
   (class AllBinaryEventObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.displayable.event.DisplayChangeEvent")))
 (define (DisplayChangeEvent.jclassValue) DisplayChangeEvent%)
+(JR.registerType "DisplayChangeEvent" DisplayChangeEvent%)
 
 (JR.registerClass! DisplayChangeEvent% AllBinaryEventObject% #f)
 

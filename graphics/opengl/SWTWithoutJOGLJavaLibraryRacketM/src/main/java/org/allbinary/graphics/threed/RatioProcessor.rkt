@@ -21,10 +21,12 @@
 (define RatioProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.threed.RatioProcessor")
     (define/public (jm_setCustom_3 _width _height _ratio)
     (let ()
       (let/ec jreturn (void))))))
 (define (RatioProcessor.jclassValue) RatioProcessor%)
+(JR.registerType "RatioProcessor" RatioProcessor%)
 
 (define (RatioProcessor.jinit_0 this)
   (void))

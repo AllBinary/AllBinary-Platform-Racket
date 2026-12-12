@@ -23,10 +23,12 @@
 (define DamageFloaters%
   (class Paintable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.combat.damage.DamageFloaters")
     (define/public (jm_add_1 _damage)
     (let ()
       (let/ec jreturn (void))))))
 (define (DamageFloaters.jclassValue) DamageFloaters%)
+(JR.registerType "DamageFloaters" DamageFloaters%)
 
 (JR.registerClass! DamageFloaters% Paintable% #f)
 

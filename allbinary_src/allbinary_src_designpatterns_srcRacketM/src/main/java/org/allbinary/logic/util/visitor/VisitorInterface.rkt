@@ -21,9 +21,11 @@
 (define VisitorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.visitor.VisitorInterface")
     (define/public (jm_visit_1 _anyType)
       (raise (JR.newException "AbstractMethodError" "visit")))))
 (define (VisitorInterface.jclassValue) VisitorInterface%)
+(JR.registerType "VisitorInterface" VisitorInterface%)
 
 (define (VisitorInterface.jinit_0 this)
   (void))

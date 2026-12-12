@@ -26,6 +26,7 @@
 (define LayerPlacer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.LayerPlacer")
     (field [f_enumerationUtil JR.null])
     (field [f_layerInterfaceVisitor JR.null])
     (field [f_dimension JR.null])
@@ -85,9 +86,10 @@
             (begin
             (raise (JR.newException "Exception" "PlacementType Not Recognized"))))))))))
 (define (LayerPlacer.jclassValue) LayerPlacer%)
+(JR.registerType "LayerPlacer" LayerPlacer%)
 
 (define (LayerPlacer.jinit_2 this _layerInterfaceVisitor _dimension)
-    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
     
     
     (let ()

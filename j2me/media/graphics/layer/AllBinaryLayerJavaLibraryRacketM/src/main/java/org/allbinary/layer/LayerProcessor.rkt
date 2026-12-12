@@ -24,6 +24,7 @@
 (define LayerProcessor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.LayerProcessor")
     (field [f_commonStrings JR.null])
     (field [f_layerManager JR.null])
     (define/public (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
@@ -50,9 +51,10 @@
             (JR.send this jm_processAt_3 _allBinaryLayerManager (JR.send _layerManager jm_getLayerAt_1 _index) _index))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (LayerProcessor.jclassValue) LayerProcessor%)
+(JR.registerType "LayerProcessor" LayerProcessor%)
 
 (define (LayerProcessor.jinit_1 this _layerManager)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

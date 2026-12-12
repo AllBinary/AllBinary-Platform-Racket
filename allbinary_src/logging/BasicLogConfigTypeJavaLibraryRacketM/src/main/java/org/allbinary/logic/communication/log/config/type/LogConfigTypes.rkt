@@ -21,8 +21,10 @@
 
 (define LogConfigTypes%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.config.type.LogConfigTypes")))
 (define (LogConfigTypes.jclassValue) LogConfigTypes%)
+(JR.registerType "LogConfigTypes" LogConfigTypes%)
 
 (define LogConfigTypes.jcell_LOGGING 'jnone)
 (define (LogConfigTypes.jstatic_LOGGING)

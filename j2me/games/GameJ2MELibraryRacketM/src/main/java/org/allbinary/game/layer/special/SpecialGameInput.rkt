@@ -23,6 +23,7 @@
 (define SpecialGameInput%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.SpecialGameInput")
     (define/public (jm_up_0)
     (let ()
       (let/ec jreturn (void))))
@@ -66,6 +67,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (SpecialGameInput.jclassValue) SpecialGameInput%)
+(JR.registerType "SpecialGameInput" SpecialGameInput%)
 
 (define (SpecialGameInput.jinit_0 this)
   (void))

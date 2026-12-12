@@ -27,6 +27,7 @@
 (define InputFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.InputFactory")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (field [f_KEY_CODE_LABEL JR.null])
@@ -50,6 +51,7 @@
             (jreturn (JR.get-field f_NO_INPUT this))))
         (jreturn (vector-ref (JR.get-field f_inputIntegerArray this) _id)))))))
 (define (InputFactory.jclassValue) InputFactory%)
+(JR.registerType "InputFactory" InputFactory%)
 
 (define InputFactory.jcell_instance 'jnone)
 (define (InputFactory.jstatic_instance)
@@ -58,13 +60,13 @@
 (define (InputFactory.jsetstatic_instance value) (set! InputFactory.jcell_instance value))
 
 (define (InputFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_KEY_CODE_LABEL this "KeyCode: ")
-    (JR.set-field! f_DEVICE_ID_LABEL this "DeviceId: ")
-    (JR.set-field! f_MAX this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getMin_0))
-    (JR.set-field! f_inputIntegerArray this (JR.newArray JR.null (JR.get-field f_MAX this)))
-    (JR.set-field! f_NO_INPUT this (Input.jnew_2 0 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this))))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_KEY_CODE_LABEL this "KeyCode: ")
+    (set-field! f_DEVICE_ID_LABEL this "DeviceId: ")
+    (set-field! f_MAX this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getMin_0))
+    (set-field! f_inputIntegerArray this (JR.newArray JR.null (JR.get-field f_MAX this)))
+    (set-field! f_NO_INPUT this (Input.jnew_2 0 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this))))
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _size (JR.length (JR.get-field f_inputIntegerArray this)))

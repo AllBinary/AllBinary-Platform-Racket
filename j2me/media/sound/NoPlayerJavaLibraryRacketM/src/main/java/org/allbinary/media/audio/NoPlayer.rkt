@@ -25,6 +25,7 @@
 (define NoPlayer%
   (class BasicPlayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NoPlayer")
     (define/override (jm_close_0)
     (let ()
       (let/ec jreturn (void))))
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (jreturn (JR.newArray JR.null 0)))))))
 (define (NoPlayer.jclassValue) NoPlayer%)
+(JR.registerType "NoPlayer" NoPlayer%)
 
 (JR.registerClass! NoPlayer% BasicPlayer% #f)
 

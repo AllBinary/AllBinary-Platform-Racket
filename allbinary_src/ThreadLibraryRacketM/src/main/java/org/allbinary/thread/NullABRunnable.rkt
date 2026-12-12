@@ -23,11 +23,13 @@
 (define NullABRunnable%
   (class ABRunnable%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.thread.NullABRunnable")
     (define/override (jm_isRunning_0)
     (let ()
       (let/ec jreturn
         (jreturn #f))))))
 (define (NullABRunnable.jclassValue) NullABRunnable%)
+(JR.registerType "NullABRunnable" NullABRunnable%)
 
 (JR.registerClass! NullABRunnable% ABRunnable% #f)
 

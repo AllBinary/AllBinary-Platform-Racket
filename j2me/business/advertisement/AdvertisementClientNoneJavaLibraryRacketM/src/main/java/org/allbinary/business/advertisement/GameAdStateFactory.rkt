@@ -13,6 +13,7 @@
 (define GameAdStateFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.GameAdStateFactory")
     (field [f_gameAdStateArray JR.null])
     (field [f_gameAdState JR.null])
     (define/public (jm_getCurrentInstance_0)
@@ -29,6 +30,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (GameAdStateFactory.jclassValue) GameAdStateFactory%)
+(JR.registerType "GameAdStateFactory" GameAdStateFactory%)
 
 (define GameAdStateFactory.jcell_instance 'jnone)
 (define (GameAdStateFactory.jstatic_instance)
@@ -37,8 +39,8 @@
 (define (GameAdStateFactory.jsetstatic_instance value) (set! GameAdStateFactory.jcell_instance value))
 
 (define (GameAdStateFactory.jinit_0 this)
-    (JR.set-field! f_gameAdStateArray this (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
-    (JR.set-field! f_gameAdState this (vector-ref (JR.get-field f_gameAdStateArray this) 0))
+    (set-field! f_gameAdStateArray this (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
+    (set-field! f_gameAdState this (vector-ref (JR.get-field f_gameAdStateArray this) 0))
   (void))
 (define (GameAdStateFactory.jnew_0)
   (define this (new GameAdStateFactory% [jclass "GameAdStateFactory"]))

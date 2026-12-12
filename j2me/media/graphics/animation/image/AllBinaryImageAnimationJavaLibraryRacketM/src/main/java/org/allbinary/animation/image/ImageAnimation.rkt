@@ -26,6 +26,7 @@
 (define ImageAnimation%
   (class IndexedAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.image.ImageAnimation")
     (field [f_image JR.null])
     (field [f_anchor 0])
     (define/override (jm_getAnimationSize_0)
@@ -73,13 +74,14 @@
       (let/ec jreturn
         (JR.send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (JR.get-field f_image this)))))))
 (define (ImageAnimation.jclassValue) ImageAnimation%)
+(JR.registerType "ImageAnimation" ImageAnimation%)
 
 (JR.registerClass! ImageAnimation% IndexedAnimation% #f)
 
 (define (ImageAnimation.jinit_2 this _image _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

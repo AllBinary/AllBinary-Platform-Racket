@@ -24,6 +24,7 @@
 (define LineAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.vector.LineAnimationFactory")
     (field [f_basicColor JR.null])
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (LineAnimationFactory.jclassValue) LineAnimationFactory%)
+(JR.registerType "LineAnimationFactory" LineAnimationFactory%)
 
 (define (LineAnimationFactory.jinit_1 this _basicColor)
     

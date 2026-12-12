@@ -124,13 +124,13 @@
 
 (define (AllBinaryMidlet.jinit_0 this)
   (MIDlet.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_SET_DISPLAY this "setDisplay")
-    (JR.set-field! f_SETTING_ this "Setting: ")
-    (JR.set-field! f__DISPLAY_ this " Display: ")
-    (JR.set-field! f_SETTING_NO_TITLE this "Setting: No Title, Display: ")
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_SET_DISPLAY this "setDisplay")
+    (set-field! f_SETTING_ this "Setting: ")
+    (set-field! f__DISPLAY_ this " Display: ")
+    (set-field! f_SETTING_NO_TITLE this "Setting: No Title, Display: ")
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     
     (let ()
       (let/ec jreturn

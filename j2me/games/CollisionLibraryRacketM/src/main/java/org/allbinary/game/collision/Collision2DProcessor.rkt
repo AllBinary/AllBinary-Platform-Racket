@@ -11,6 +11,7 @@
 (define Collision2DProcessor%
   (class CollisionProcessor%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.Collision2DProcessor")
     (define/override (jm_isCollision_2 _myLayer _myLayer2)
     (let ()
       (let/ec jreturn
@@ -20,6 +21,7 @@
             (begin
             (jreturn #t))))))))
 (define (Collision2DProcessor.jclassValue) Collision2DProcessor%)
+(JR.registerType "Collision2DProcessor" Collision2DProcessor%)
 
 (JR.registerClass! Collision2DProcessor% CollisionProcessor% #f)
 

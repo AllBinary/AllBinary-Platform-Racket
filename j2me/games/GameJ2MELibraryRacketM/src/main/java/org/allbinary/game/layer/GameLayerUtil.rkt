@@ -21,8 +21,10 @@
 
 (define GameLayerUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.GameLayerUtil")))
 (define (GameLayerUtil.jclassValue) GameLayerUtil%)
+(JR.registerType "GameLayerUtil" GameLayerUtil%)
 
 (define (GameLayerUtil.jinit_0 this)
     (let ()

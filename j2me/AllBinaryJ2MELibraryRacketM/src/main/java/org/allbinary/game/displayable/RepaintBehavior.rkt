@@ -27,6 +27,7 @@
 (define RepaintBehavior%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.displayable.RepaintBehavior")
     (field [f_logUtil JR.null])
     (field [f_NAME JR.null])
     (define/public (jm_repaint_1 _canvas)
@@ -44,6 +45,7 @@
             (set! _thread (Thread.jnew_2 (RepaintRunnable.jnew_1 _canvas) (JR.get-field f_NAME this)))
             (JR.send _thread jm_start_0))))))))
 (define (RepaintBehavior.jclassValue) RepaintBehavior%)
+(JR.registerType "RepaintBehavior" RepaintBehavior%)
 
 (define RepaintBehavior.jcell_instance 'jnone)
 (define (RepaintBehavior.jstatic_instance)
@@ -52,8 +54,8 @@
 (define (RepaintBehavior.jsetstatic_instance value) (set! RepaintBehavior.jcell_instance value))
 
 (define (RepaintBehavior.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_NAME this "RepaintBehavior")
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_NAME this "RepaintBehavior")
   (void))
 (define (RepaintBehavior.jnew_0)
   (define this (new RepaintBehavior% [jclass "RepaintBehavior"]))

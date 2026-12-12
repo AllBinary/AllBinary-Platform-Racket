@@ -25,19 +25,21 @@
 (define PlatformInputMappingFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlatformInputMappingFactory")
     (field [f_logUtil JR.null])
     (field [f_inputToGameKeyMapping JR.null])
     (define/public (jm_getPersistentInputMappingInstance_0)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))])
             (when (eq? (JR.get-field f_inputToGameKeyMapping this) (PersistentInputMapping.jm_getNullInstance_0))
                 (begin
                 (JR.set-field! f_inputToGameKeyMapping this (NormalJ2MEGameInputMapping.jnew_0)))))
         (jreturn (JR.get-field f_inputToGameKeyMapping this)))))))
 (define (PlatformInputMappingFactory.jclassValue) PlatformInputMappingFactory%)
+(JR.registerType "PlatformInputMappingFactory" PlatformInputMappingFactory%)
 
 (define PlatformInputMappingFactory.jcell_instance 'jnone)
 (define (PlatformInputMappingFactory.jstatic_instance)
@@ -46,8 +48,8 @@
 (define (PlatformInputMappingFactory.jsetstatic_instance value) (set! PlatformInputMappingFactory.jcell_instance value))
 
 (define (PlatformInputMappingFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_inputToGameKeyMapping this (PersistentInputMapping.jm_getNullInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_inputToGameKeyMapping this (PersistentInputMapping.jm_getNullInstance_0))
   (void))
 (define (PlatformInputMappingFactory.jnew_0)
   (define this (new PlatformInputMappingFactory% [jclass "PlatformInputMappingFactory"]))

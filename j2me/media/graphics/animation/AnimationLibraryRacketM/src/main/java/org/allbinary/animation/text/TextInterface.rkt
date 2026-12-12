@@ -21,6 +21,7 @@
 (define TextInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.text.TextInterface")
     (define/public (jm_setTextWithOnMeasure_2 _text _textChangeListener)
       (raise (JR.newException "AbstractMethodError" "setTextWithOnMeasure")))
     (define/public (jm_getText_0)
@@ -32,6 +33,7 @@
     (define/public (jm_getWidth_0)
       (raise (JR.newException "AbstractMethodError" "getWidth")))))
 (define (TextInterface.jclassValue) TextInterface%)
+(JR.registerType "TextInterface" TextInterface%)
 
 (define (TextInterface.jinit_0 this)
   (void))

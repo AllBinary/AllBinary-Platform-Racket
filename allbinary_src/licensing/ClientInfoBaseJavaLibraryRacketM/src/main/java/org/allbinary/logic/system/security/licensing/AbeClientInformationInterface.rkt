@@ -21,6 +21,7 @@
 (define AbeClientInformationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.AbeClientInformationInterface")
     (define/public (jm_init_0)
       (raise (JR.newException "AbstractMethodError" "init")))
     (define/public (jm_getOperatingSystemInterface_0)
@@ -50,6 +51,7 @@
     (define/public (jm_toShortString_0)
       (raise (JR.newException "AbstractMethodError" "toShortString")))))
 (define (AbeClientInformationInterface.jclassValue) AbeClientInformationInterface%)
+(JR.registerType "AbeClientInformationInterface" AbeClientInformationInterface%)
 
 (define (AbeClientInformationInterface.jinit_0 this)
   (void))

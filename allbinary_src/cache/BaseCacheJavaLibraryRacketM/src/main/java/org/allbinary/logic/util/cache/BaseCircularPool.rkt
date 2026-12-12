@@ -23,6 +23,7 @@
 (define BaseCircularPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.util.cache.BaseCircularPool")
     (field [f_circularIndexUtil JR.null])
     (field [f_OBJECT_ARRAY JR.null])
     (define/public (jm_getNextInstance_0)
@@ -47,10 +48,11 @@
       (let/ec jreturn
         (jreturn (vector-ref (JR.get-field f_OBJECT_ARRAY this) _index)))))))
 (define (BaseCircularPool.jclassValue) BaseCircularPool%)
+(JR.registerType "BaseCircularPool" BaseCircularPool%)
 
 (define (BaseCircularPool.jinit_0 this)
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
-    (JR.set-field! f_OBJECT_ARRAY this (JR.get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
+    (set-field! f_OBJECT_ARRAY this (JR.get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
   (void))
 (define (BaseCircularPool.jnew_0)
   (define this (new BaseCircularPool% [jclass "BaseCircularPool"]))

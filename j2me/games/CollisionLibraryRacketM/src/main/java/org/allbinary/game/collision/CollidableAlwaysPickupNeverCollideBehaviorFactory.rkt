@@ -24,12 +24,14 @@
 (define CollidableAlwaysPickupNeverCollideBehaviorFactory%
   (class CollidableBaseBehaviorFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableAlwaysPickupNeverCollideBehaviorFactory")
     (field [f_instance JR.null])
     (define/override (jm_createBehavior_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_instance this)))))))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jclassValue) CollidableAlwaysPickupNeverCollideBehaviorFactory%)
+(JR.registerType "CollidableAlwaysPickupNeverCollideBehaviorFactory" CollidableAlwaysPickupNeverCollideBehaviorFactory%)
 
 (JR.registerClass! CollidableAlwaysPickupNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
 
@@ -43,7 +45,7 @@
 
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
-    (JR.set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
+    (set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
   (void))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew_0)
   (JR.clinitChain CollidableBaseBehaviorFactory%)

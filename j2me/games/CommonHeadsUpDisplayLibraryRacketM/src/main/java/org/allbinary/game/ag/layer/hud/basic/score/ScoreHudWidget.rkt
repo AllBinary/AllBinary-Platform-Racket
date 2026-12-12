@@ -24,6 +24,7 @@
 (define ScoreHudWidget%
   (class NumberStringHud%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.score.ScoreHudWidget")
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
@@ -31,6 +32,7 @@
         (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send _font jm_getSize_0) 5)))
         (super jm_updateMeasurement_1 _graphics))))))
 (define (ScoreHudWidget.jclassValue) ScoreHudWidget%)
+(JR.registerType "ScoreHudWidget" ScoreHudWidget%)
 
 (JR.registerClass! ScoreHudWidget% NumberStringHud% #f)
 

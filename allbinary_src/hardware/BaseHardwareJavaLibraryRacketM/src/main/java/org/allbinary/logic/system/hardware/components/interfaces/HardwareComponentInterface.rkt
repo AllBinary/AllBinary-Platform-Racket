@@ -21,11 +21,13 @@
 (define HardwareComponentInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface")
     (define/public (jm_compareTo_1 _componentInterface)
       (raise (JR.newException "AbstractMethodError" "compareTo")))
     (define/override (jm_toString_0)
       (raise (JR.newException "AbstractMethodError" "toString")))))
 (define (HardwareComponentInterface.jclassValue) HardwareComponentInterface%)
+(JR.registerType "HardwareComponentInterface" HardwareComponentInterface%)
 
 (define (HardwareComponentInterface.jinit_0 this)
   (void))

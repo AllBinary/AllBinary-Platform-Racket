@@ -63,7 +63,7 @@
 (define (SolarisOperatingSystemFactory.jsetstatic_instance value) (set! SolarisOperatingSystemFactory.jcell_instance value))
 
 (define (SolarisOperatingSystemFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SolarisOperatingSystemFactory.jnew_0)

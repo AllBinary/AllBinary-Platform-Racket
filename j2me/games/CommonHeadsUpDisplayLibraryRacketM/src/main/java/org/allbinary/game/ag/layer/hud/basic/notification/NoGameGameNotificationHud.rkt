@@ -24,8 +24,10 @@
 
 (define NoGameGameNotificationHud%
   (class GameNotificationHud%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.hud.basic.notification.NoGameGameNotificationHud")))
 (define (NoGameGameNotificationHud.jclassValue) NoGameGameNotificationHud%)
+(JR.registerType "NoGameGameNotificationHud" NoGameGameNotificationHud%)
 
 (JR.registerClass! NoGameGameNotificationHud% GameNotificationHud% #f)
 

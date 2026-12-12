@@ -26,6 +26,7 @@
 (define FileStreamFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.FileStreamFactory")
     (define/public (jm_getFileInputStreamInstance_2 _path _fileName)
     (let ([_FILEABPATH JR.null][_file JR.null])
       (let/ec jreturn
@@ -49,6 +50,7 @@
         (set! _file (AbFile.jm_createAbFileFromAbPath_1 _FILEABPATH))
         (JR.send _file jm_delete_0))))))
 (define (FileStreamFactory.jclassValue) FileStreamFactory%)
+(JR.registerType "FileStreamFactory" FileStreamFactory%)
 
 (define FileStreamFactory.jcell_SINGLETON 'jnone)
 (define (FileStreamFactory.jstatic_SINGLETON)

@@ -22,6 +22,7 @@
 (define AxisMathVectorUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.math.vector.AxisMathVectorUtil")
     (field [f_noDecimalTrigTable JR.null])
     (define/public (jm_calculateX_2 _magnitude _angle)
     (let ()
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (jreturn (JR.ldiv (JR.i64 (* _magnitude (JR.send (JR.get-field f_noDecimalTrigTable this) jm_sin_1 _otherAngle))) 10)))))))
 (define (AxisMathVectorUtil.jclassValue) AxisMathVectorUtil%)
+(JR.registerType "AxisMathVectorUtil" AxisMathVectorUtil%)
 
 (define AxisMathVectorUtil.jcell_instance 'jnone)
 (define (AxisMathVectorUtil.jstatic_instance)
@@ -44,7 +46,7 @@
 (define (AxisMathVectorUtil.jsetstatic_instance value) (set! AxisMathVectorUtil.jcell_instance value))
 
 (define (AxisMathVectorUtil.jinit_0 this)
-    (JR.set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
   (void))
 (define (AxisMathVectorUtil.jnew_0)
   (define this (new AxisMathVectorUtil% [jclass "AxisMathVectorUtil"]))

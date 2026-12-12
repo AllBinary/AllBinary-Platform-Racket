@@ -24,6 +24,7 @@
 (define Advertisements%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.business.advertisement.Advertisements")
     (field [f_bannerList JR.null])
     (field [f_pageList JR.null])
     (field [f_myRandomFactory JR.null])
@@ -97,11 +98,12 @@
         (JR.send this jm_stopAllBanner_0)
         (JR.send this jm_stopAllPage_0))))))
 (define (Advertisements.jclassValue) Advertisements%)
+(JR.registerType "Advertisements" Advertisements%)
 
 (define (Advertisements.jinit_0 this)
-    (JR.set-field! f_bannerList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_pageList this (BasicArrayListD.jnew_0))
-    (JR.set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (set-field! f_bannerList this (BasicArrayListD.jnew_0))
+    (set-field! f_pageList this (BasicArrayListD.jnew_0))
+    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
   (void))
 (define (Advertisements.jnew_0)
   (define this (new Advertisements% [jclass "Advertisements"]))

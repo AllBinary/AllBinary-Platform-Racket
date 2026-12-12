@@ -153,10 +153,10 @@
     
     
     
-    (JR.set-field! f_EARLY_RESOURCES this 0)
-    (JR.set-field! f_GAME_RESOURCES this 1)
-    (JR.set-field! f_EARLY_CHANGABLE_RESOURCES this 2)
-    (JR.set-field! f_GAME_CHANGABLE_RESOURCES this 3)
+    (set-field! f_EARLY_RESOURCES this 0)
+    (set-field! f_GAME_RESOURCES this 1)
+    (set-field! f_EARLY_CHANGABLE_RESOURCES this 2)
+    (set-field! f_GAME_CHANGABLE_RESOURCES this 3)
     
     
     (let ()

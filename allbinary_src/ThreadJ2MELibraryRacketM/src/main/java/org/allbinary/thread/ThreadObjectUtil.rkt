@@ -42,7 +42,7 @@
 (define (ThreadObjectUtil.jsetstatic_instance value) (set! ThreadObjectUtil.jcell_instance value))
 
 (define (ThreadObjectUtil.jinit_0 this)
-    (JR.set-field! f_NULL_PRIORITY_RUNNABLE this (NullPriorityRunnable.jnew_0))
+    (set-field! f_NULL_PRIORITY_RUNNABLE this (NullPriorityRunnable.jnew_0))
   (void))
 (define (ThreadObjectUtil.jnew_0)
   (define this (new ThreadObjectUtil% [jclass "ThreadObjectUtil"]))

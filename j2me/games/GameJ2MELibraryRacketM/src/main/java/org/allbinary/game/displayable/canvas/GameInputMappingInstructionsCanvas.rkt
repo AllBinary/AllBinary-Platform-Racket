@@ -82,11 +82,11 @@
 
 (define (GameInputMappingInstructionsCanvas.jinit_2 this _commandListener _allBinaryGameLayerManager)
   (GameCommandCanvas.jinit_4 this _commandListener (GameInputMappingInstructionsCanvas.jstatic_NAME) (JR.send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (JR.send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
-    (JR.set-field! f_drawStringUtil this (DrawStringUtil.jm_getInstance_0))
-    (JR.set-field! f_TITLE this "Input Instructions")
-    (JR.set-field! f_instructions this (vector "Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."))
+    (set-field! f_drawStringUtil this (DrawStringUtil.jm_getInstance_0))
+    (set-field! f_TITLE this "Input Instructions")
+    (set-field! f_instructions this (vector "Add Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the '1' key to select the Fire action)" "2. Make the newly desired input for the selected action." "(Example: Press 'f' to add it to the selected action)" "Note: If the input is already mapped to another action then it will not be added. You" "will need to deleted from the other action before adding it to another." "Warning: Not all keys map for a given platform and show as Unknown." (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Remove Input Mapping:" "1. Select the desired action by generating a currently defined input for a given action." "(Example: Press the key '1' to select the Fire action)" "2. Select a mapped input for the selected action." "(Example: Press the key '1' to select the '1' key input for the selected Fire action)" "3. Press the Delete Key."))
     
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)

@@ -22,9 +22,11 @@
 (define FilePathData%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.file.FilePathData")
     (field [f_SEPARATORCHAR 0])
     (field [f_PATH_START JR.null])))
 (define (FilePathData.jclassValue) FilePathData%)
+(JR.registerType "FilePathData" FilePathData%)
 
 (define FilePathData.jcell_instance 'jnone)
 (define (FilePathData.jstatic_instance)
@@ -33,8 +35,8 @@
 (define (FilePathData.jsetstatic_instance value) (set! FilePathData.jcell_instance value))
 
 (define (FilePathData.jinit_0 this)
-    (JR.set-field! f_SEPARATORCHAR this (File.jstatic_separatorChar))
-    (JR.set-field! f_PATH_START this (File.jstatic_separator))
+    (set-field! f_SEPARATORCHAR this (File.jstatic_separatorChar))
+    (set-field! f_PATH_START this (File.jstatic_separator))
     (let ()
       (let/ec jreturn
         (when (eq? (File.jstatic_separatorChar) 92)

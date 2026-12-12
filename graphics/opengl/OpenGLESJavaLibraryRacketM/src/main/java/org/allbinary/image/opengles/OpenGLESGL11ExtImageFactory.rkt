@@ -24,11 +24,13 @@
 (define OpenGLESGL11ExtImageFactory%
   (class OpenGLImageFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.image.opengles.OpenGLESGL11ExtImageFactory")
     (define/override (jm_getInstance_3 _image _bitmapFactory _textureFactory)
     (let ()
       (let/ec jreturn
         (jreturn (OpenGLESGL11ExtImage.jnew_3 _image _bitmapFactory _textureFactory)))))))
 (define (OpenGLESGL11ExtImageFactory.jclassValue) OpenGLESGL11ExtImageFactory%)
+(JR.registerType "OpenGLESGL11ExtImageFactory" OpenGLESGL11ExtImageFactory%)
 
 (JR.registerClass! OpenGLESGL11ExtImageFactory% OpenGLImageFactory% #f)
 

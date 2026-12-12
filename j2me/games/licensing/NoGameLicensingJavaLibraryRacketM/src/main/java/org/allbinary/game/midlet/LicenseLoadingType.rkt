@@ -20,8 +20,10 @@
 
 (define LicenseLoadingType%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.midlet.LicenseLoadingType")))
 (define (LicenseLoadingType.jclassValue) LicenseLoadingType%)
+(JR.registerType "LicenseLoadingType" LicenseLoadingType%)
 
 (define (LicenseLoadingType.jinit_1 this _name)
     (let ()

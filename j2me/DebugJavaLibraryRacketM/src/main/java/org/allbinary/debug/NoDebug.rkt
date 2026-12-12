@@ -23,6 +23,7 @@
 (define NoDebug%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.debug.NoDebug")
     (define/public (jm_start_0)
     (let ()
       (let/ec jreturn (void))))
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (NoDebug.jclassValue) NoDebug%)
+(JR.registerType "NoDebug" NoDebug%)
 
 (define NoDebug.jcell_SINGLETON 'jnone)
 (define (NoDebug.jstatic_SINGLETON)

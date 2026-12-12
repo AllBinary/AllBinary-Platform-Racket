@@ -21,6 +21,7 @@
 (define TouchScreenType%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchScreenType")
     (field [f_name JR.null])
     (define/public (jm_getName_0)
     (let ()
@@ -31,6 +32,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_getName_0)))))))
 (define (TouchScreenType.jclassValue) TouchScreenType%)
+(JR.registerType "TouchScreenType" TouchScreenType%)
 
 (define (TouchScreenType.jinit_1 this _name)
     

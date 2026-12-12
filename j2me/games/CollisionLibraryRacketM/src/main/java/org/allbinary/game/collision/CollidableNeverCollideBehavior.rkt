@@ -23,6 +23,7 @@
 (define CollidableNeverCollideBehavior%
   (class CollidableBaseBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.collision.CollidableNeverCollideBehavior")
     (define/override (jm_isCollision_2 _ownerLayer _allbinaryCollidableLayer)
     (let ()
       (let/ec jreturn
@@ -38,6 +39,7 @@
       (let/ec jreturn
         (jreturn #f))))))
 (define (CollidableNeverCollideBehavior.jclassValue) CollidableNeverCollideBehavior%)
+(JR.registerType "CollidableNeverCollideBehavior" CollidableNeverCollideBehavior%)
 
 (JR.registerClass! CollidableNeverCollideBehavior% CollidableBaseBehavior% #f)
 

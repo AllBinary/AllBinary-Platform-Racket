@@ -20,8 +20,10 @@
 
 (define SWTUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SWTUtil")))
 (define (SWTUtil.jclassValue) SWTUtil%)
+(JR.registerType "SWTUtil" SWTUtil%)
 
 (define SWTUtil.jcell_isSWT 'jnone)
 (define (SWTUtil.jstatic_isSWT)

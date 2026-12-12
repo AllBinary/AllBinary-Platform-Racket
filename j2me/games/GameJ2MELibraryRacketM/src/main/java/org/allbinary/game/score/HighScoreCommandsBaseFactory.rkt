@@ -22,6 +22,7 @@
 (define HighScoreCommandsBaseFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.score.HighScoreCommandsBaseFactory")
     (field [f_logUtil JR.null])
     (field [f_HIGH_SCORE_COMMANDS JR.null])
     (define/public (jm_isHighScoreCommand_1 _command)
@@ -49,9 +50,10 @@
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (raise (JR.newException "Exception" "No Such Command")))))))
 (define (HighScoreCommandsBaseFactory.jclassValue) HighScoreCommandsBaseFactory%)
+(JR.registerType "HighScoreCommandsBaseFactory" HighScoreCommandsBaseFactory%)
 
 (define (HighScoreCommandsBaseFactory.jinit_1 this _HIGH_SCORE_COMMANDS)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn

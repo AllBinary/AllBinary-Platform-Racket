@@ -23,6 +23,7 @@
 (define NullEmulatorView%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.view.NullEmulatorView")
     (define/public (jm_setMidlet_1 _midlet)
     (let ()
       (let/ec jreturn (void))))
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (NullEmulatorView.jclassValue) NullEmulatorView%)
+(JR.registerType "NullEmulatorView" NullEmulatorView%)
 
 (define NullEmulatorView.jcell_NULL_EMULATOR_VIEW 'jnone)
 (define (NullEmulatorView.jstatic_NULL_EMULATOR_VIEW)

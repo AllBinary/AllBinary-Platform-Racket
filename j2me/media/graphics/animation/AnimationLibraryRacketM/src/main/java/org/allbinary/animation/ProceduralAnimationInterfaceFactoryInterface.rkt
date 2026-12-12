@@ -23,9 +23,11 @@
 (define ProceduralAnimationInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface")
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
       (raise (JR.newException "AbstractMethodError" "getInstanceAnimation")))))
 (define (ProceduralAnimationInterfaceFactoryInterface.jclassValue) ProceduralAnimationInterfaceFactoryInterface%)
+(JR.registerType "ProceduralAnimationInterfaceFactoryInterface" ProceduralAnimationInterfaceFactoryInterface%)
 
 (define (ProceduralAnimationInterfaceFactoryInterface.jinit_0 this)
   (void))

@@ -23,6 +23,7 @@
 (define NullTickable%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tick.NullTickable")
     (field [f_NAME JR.null])
     (define/public (jm_processTick_1 _allBinaryLayerManager)
     (let ()
@@ -32,6 +33,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NAME this)))))))
 (define (NullTickable.jclassValue) NullTickable%)
+(JR.registerType "NullTickable" NullTickable%)
 
 (define NullTickable.jcell_SINGLETON 'jnone)
 (define (NullTickable.jstatic_SINGLETON)
@@ -40,7 +42,7 @@
 (define (NullTickable.jsetstatic_SINGLETON value) (set! NullTickable.jcell_SINGLETON value))
 
 (define (NullTickable.jinit_0 this)
-    (JR.set-field! f_NAME this "NulLTickable")
+    (set-field! f_NAME this "NulLTickable")
   (void))
 (define (NullTickable.jnew_0)
   (define this (new NullTickable% [jclass "NullTickable"]))

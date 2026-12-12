@@ -23,6 +23,7 @@
 (define GameTickTimeDelayHelper%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.GameTickTimeDelayHelper")
     (field [f_timeDelta 0])
     (field [f_startTime 0])
     (field [f_lastStartTime 0])
@@ -44,6 +45,7 @@
       (let/ec jreturn
         (jreturn (JR.i64 (- (JR.get-field f_startTime this) (JR.get-field f_lastStartTime this)))))))))
 (define (GameTickTimeDelayHelper.jclassValue) GameTickTimeDelayHelper%)
+(JR.registerType "GameTickTimeDelayHelper" GameTickTimeDelayHelper%)
 
 (define (GameTickTimeDelayHelper.jinit_1 this _startTime)
     

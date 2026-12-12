@@ -21,6 +21,7 @@
 (define ScreenCapture%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.ScreenCapture")
     (define/public (jm_saveFrame_0)
     (let ()
       (let/ec jreturn (void))))
@@ -31,6 +32,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (ScreenCapture.jclassValue) ScreenCapture%)
+(JR.registerType "ScreenCapture" ScreenCapture%)
 
 (define (ScreenCapture.jinit_0 this)
   (void))

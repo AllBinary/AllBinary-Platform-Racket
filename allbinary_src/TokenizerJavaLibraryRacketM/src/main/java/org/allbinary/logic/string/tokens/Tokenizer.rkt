@@ -25,6 +25,7 @@
 (define Tokenizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.tokens.Tokenizer")
     (field [f_sep JR.null])
     (field [f_endSep JR.null])
     (define/public (jm_setSep_1 _sep)
@@ -91,10 +92,11 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _tokenHashtable))))))
 (define (Tokenizer.jclassValue) Tokenizer%)
+(JR.registerType "Tokenizer" Tokenizer%)
 
 (define (Tokenizer.jinit_1 this _sep)
     
-    (JR.set-field! f_endSep this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_endSep this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (when (= (JR.send (TsUtil.jm_getInstance_0) jm_compareTo_2 _sep (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))) 0)

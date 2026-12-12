@@ -22,11 +22,13 @@
 (define MidletFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.midlet.MidletFactoryInterface")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (AllBinaryMidlet.jm_getNullInstance_0)))))))
 (define (MidletFactoryInterface.jclassValue) MidletFactoryInterface%)
+(JR.registerType "MidletFactoryInterface" MidletFactoryInterface%)
 
 (define (MidletFactoryInterface.jinit_0 this)
   (void))

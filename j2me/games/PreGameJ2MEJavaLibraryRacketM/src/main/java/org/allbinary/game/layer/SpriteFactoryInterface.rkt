@@ -21,9 +21,11 @@
 (define SpriteFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.SpriteFactoryInterface")
     (define/public (jm_createSprite_3 _image _frameWidth _frameHeight)
       (raise (JR.newException "AbstractMethodError" "createSprite")))))
 (define (SpriteFactoryInterface.jclassValue) SpriteFactoryInterface%)
+(JR.registerType "SpriteFactoryInterface" SpriteFactoryInterface%)
 
 (define (SpriteFactoryInterface.jinit_0 this)
   (void))

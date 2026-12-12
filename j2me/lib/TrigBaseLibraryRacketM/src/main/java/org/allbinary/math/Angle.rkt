@@ -21,12 +21,14 @@
 (define Angle%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.math.Angle")
     (field [f_value 0])
     (define/public (jm_getValue_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.get-field f_value this)))))))
 (define (Angle.jclassValue) Angle%)
+(JR.registerType "Angle" Angle%)
 
 (define (Angle.jinit_1 this _angle)
     

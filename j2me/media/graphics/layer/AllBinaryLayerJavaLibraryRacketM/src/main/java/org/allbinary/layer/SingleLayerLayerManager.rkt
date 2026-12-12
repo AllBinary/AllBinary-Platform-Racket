@@ -23,8 +23,10 @@
 
 (define SingleLayerLayerManager%
   (class LayerManager%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.layer.SingleLayerLayerManager")))
 (define (SingleLayerLayerManager.jclassValue) SingleLayerLayerManager%)
+(JR.registerType "SingleLayerLayerManager" SingleLayerLayerManager%)
 
 (JR.registerClass! SingleLayerLayerManager% LayerManager% #f)
 

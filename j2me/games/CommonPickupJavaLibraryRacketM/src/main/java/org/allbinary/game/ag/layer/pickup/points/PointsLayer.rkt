@@ -27,6 +27,7 @@
 (define PointsLayer%
   (class AllBinaryLayer%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.pickup.points.PointsLayer")
     (field [f_points 0])
     (define/override (jm_paint_1 _graphics)
     (let ()
@@ -36,6 +37,7 @@
       (let/ec jreturn
         (JR.send _scoreableInterface jm_addPoints_1 (JR.get-field f_points this)))))))
 (define (PointsLayer.jclassValue) PointsLayer%)
+(JR.registerType "PointsLayer" PointsLayer%)
 
 (JR.registerClass! PointsLayer% AllBinaryLayer% #f)
 

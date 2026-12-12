@@ -24,8 +24,10 @@
 
 (define NoSound%
   (class Sound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.NoSound")))
 (define (NoSound.jclassValue) NoSound%)
+(JR.registerType "NoSound" NoSound%)
 
 (JR.registerClass! NoSound% Sound% #f)
 

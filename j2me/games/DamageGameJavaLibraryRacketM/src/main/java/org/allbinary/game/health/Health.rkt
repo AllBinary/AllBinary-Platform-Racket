@@ -27,6 +27,7 @@
 (define Health%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.health.Health")
     (field [f_health 0])
     (field [f_maxHealth 0])
     (field [f_healthListenerInterface JR.null])
@@ -113,6 +114,7 @@
         (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_maxHealth this))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (Health.jclassValue) Health%)
+(JR.registerType "Health" Health%)
 
 (define Health.jcell_NULL_HEALTH 'jnone)
 (define (Health.jstatic_NULL_HEALTH)
@@ -141,7 +143,7 @@
 (define (Health.jinit_1 this _maxHealth)
     
     
-    (JR.set-field! f_healthListenerInterface this (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
+    (set-field! f_healthListenerInterface this (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
     (let ()
       (let/ec jreturn
         (JR.send this jm_setMaxHealth_1 _maxHealth)

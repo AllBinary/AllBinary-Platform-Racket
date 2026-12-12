@@ -22,8 +22,10 @@
 
 (define PasswordValidator%
   (class TextFieldItemValidator%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.item.validation.PasswordValidator")))
 (define (PasswordValidator.jclassValue) PasswordValidator%)
+(JR.registerType "PasswordValidator" PasswordValidator%)
 
 (JR.registerClass! PasswordValidator% TextFieldItemValidator% #f)
 

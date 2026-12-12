@@ -21,6 +21,7 @@
 (define StringUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.string.StringUtil")
     (field [f_INIT_STRING JR.null])
     (field [f_NULL_STRING JR.null])
     (field [f_EMPTY_STRING JR.null])
@@ -58,6 +59,7 @@
             (begin
             (jreturn (JR.get-field f_NULL_STRING this)))))))))
 (define (StringUtil.jclassValue) StringUtil%)
+(JR.registerType "StringUtil" StringUtil%)
 
 (define StringUtil.jcell_instance 'jnone)
 (define (StringUtil.jstatic_instance)
@@ -66,12 +68,12 @@
 (define (StringUtil.jsetstatic_instance value) (set! StringUtil.jcell_instance value))
 
 (define (StringUtil.jinit_0 this)
-    (JR.set-field! f_INIT_STRING this "")
-    (JR.set-field! f_NULL_STRING this "null")
-    (JR.set-field! f_EMPTY_STRING this "")
-    (JR.set-field! f_ONE_EMPTY_STRING_ARRAY this (vector (JR.get-field f_EMPTY_STRING this)))
-    (JR.set-field! f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS this (JR.newArray JR.null 0 0))
-    (JR.set-field! f_stringArray this (JR.newArray JR.null 0))
+    (set-field! f_INIT_STRING this (JR.copyString ""))
+    (set-field! f_NULL_STRING this "null")
+    (set-field! f_EMPTY_STRING this "")
+    (set-field! f_ONE_EMPTY_STRING_ARRAY this (vector (JR.get-field f_EMPTY_STRING this)))
+    (set-field! f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS this (JR.newArray JR.null 0 0))
+    (set-field! f_stringArray this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (StringUtil.jnew_0)

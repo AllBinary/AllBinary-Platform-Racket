@@ -21,10 +21,12 @@
 (define NotificationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.content.NotificationUtil")
     (define/public (jm_notify_3 _command _resource _message)
     (let ()
       (let/ec jreturn (void))))))
 (define (NotificationUtil.jclassValue) NotificationUtil%)
+(JR.registerType "NotificationUtil" NotificationUtil%)
 
 (define NotificationUtil.jcell_SINGLETON 'jnone)
 (define (NotificationUtil.jstatic_SINGLETON)

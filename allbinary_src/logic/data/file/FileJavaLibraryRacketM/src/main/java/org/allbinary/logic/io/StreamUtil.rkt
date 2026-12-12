@@ -27,6 +27,7 @@
 (define StreamUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.StreamUtil")
     (field [f_logUtil JR.null])
     (define/public (jm_get_3 _inputStream _outputStream _buffer)
     (let ([_len JR.null])
@@ -46,8 +47,8 @@
     (let ([_outputStream JR.null])
       (let/ec jreturn
         (set! _outputStream _outputStream2)
-        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (JR.send this jm_get_3 _inputStream _outputStream _byteArray)
             (jreturn (JR.send _outputStream jm_toByteArray_0))))
             (lambda ()
@@ -55,15 +56,16 @@
     (define/public (jm_close_1 _closeable)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CLOSE _commonStrings) _e)
-            (jreturn #f))])
+            (jreturn #f)))])
             (when (not (JR.null? _closeable))
                 (begin
                 (JR.send _closeable jm_close_0)))
             (jreturn #t)))))))
 (define (StreamUtil.jclassValue) StreamUtil%)
+(JR.registerType "StreamUtil" StreamUtil%)
 
 (define StreamUtil.jcell_instance 'jnone)
 (define (StreamUtil.jstatic_instance)
@@ -72,7 +74,7 @@
 (define (StreamUtil.jsetstatic_instance value) (set! StreamUtil.jcell_instance value))
 
 (define (StreamUtil.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (StreamUtil.jnew_0)

@@ -21,6 +21,7 @@
 (define LifeInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.life.LifeInterface")
     (define/public (jm_get_0)
       (raise (JR.newException "AbstractMethodError" "get")))
     (define/public (jm_set_1 _lives)
@@ -36,6 +37,7 @@
     (define/public (jm_isAlive_0)
       (raise (JR.newException "AbstractMethodError" "isAlive")))))
 (define (LifeInterface.jclassValue) LifeInterface%)
+(JR.registerType "LifeInterface" LifeInterface%)
 
 (define (LifeInterface.jinit_0 this)
   (void))

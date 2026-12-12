@@ -202,10 +202,10 @@
 
 (define (InputToGameKeyMapping.jinit_0 this)
   (InputMapping.jinit_0 this)
-    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
-    (JR.set-field! f_mappedGameKeys this (vector (JR.get-field f_UP (JR.get-field f_gameKeyFactory this)) (JR.get-field f_DOWN (JR.get-field f_gameKeyFactory this)) (JR.get-field f_LEFT (JR.get-field f_gameKeyFactory this)) (JR.get-field f_RIGHT (JR.get-field f_gameKeyFactory this))))
-    (JR.set-field! f_platformToGameKeyMapping this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
-    (JR.set-field! f_negativePlatformToGameKeyMapping this (JR.newArray JR.null 0))
+    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (set-field! f_mappedGameKeys this (vector (JR.get-field f_UP (JR.get-field f_gameKeyFactory this)) (JR.get-field f_DOWN (JR.get-field f_gameKeyFactory this)) (JR.get-field f_LEFT (JR.get-field f_gameKeyFactory this)) (JR.get-field f_RIGHT (JR.get-field f_gameKeyFactory this))))
+    (set-field! f_platformToGameKeyMapping this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_negativePlatformToGameKeyMapping this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)))

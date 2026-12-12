@@ -80,8 +80,8 @@
 (define (PlayerQueue.jsetstatic_TOTAL value) (set! PlayerQueue.jcell_TOTAL value))
 
 (define (PlayerQueue.jinit_1 this _max)
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn

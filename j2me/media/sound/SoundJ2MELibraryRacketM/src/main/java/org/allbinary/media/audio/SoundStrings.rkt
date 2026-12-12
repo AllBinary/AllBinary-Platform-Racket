@@ -21,6 +21,7 @@
 (define SoundStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.audio.SoundStrings")
     (field [f_STOP_ALL JR.null])
     (field [f_CLOSE_ALL JR.null])
     (field [f_SOUND JR.null])
@@ -28,6 +29,7 @@
     (field [f_STOPPING_SOUND JR.null])
     (field [f_CLOSING_SOUND JR.null])))
 (define (SoundStrings.jclassValue) SoundStrings%)
+(JR.registerType "SoundStrings" SoundStrings%)
 
 (define SoundStrings.jcell_instance 'jnone)
 (define (SoundStrings.jstatic_instance)
@@ -36,12 +38,12 @@
 (define (SoundStrings.jsetstatic_instance value) (set! SoundStrings.jcell_instance value))
 
 (define (SoundStrings.jinit_0 this)
-    (JR.set-field! f_STOP_ALL this "stopAll")
-    (JR.set-field! f_CLOSE_ALL this "closeAll")
-    (JR.set-field! f_SOUND this " Sound: ")
-    (JR.set-field! f_INIT_SOUND this "Initializing Sound: ")
-    (JR.set-field! f_STOPPING_SOUND this "Stopping Sound: ")
-    (JR.set-field! f_CLOSING_SOUND this "Closing Sound: ")
+    (set-field! f_STOP_ALL this "stopAll")
+    (set-field! f_CLOSE_ALL this "closeAll")
+    (set-field! f_SOUND this " Sound: ")
+    (set-field! f_INIT_SOUND this "Initializing Sound: ")
+    (set-field! f_STOPPING_SOUND this "Stopping Sound: ")
+    (set-field! f_CLOSING_SOUND this "Closing Sound: ")
   (void))
 (define (SoundStrings.jnew_0)
   (define this (new SoundStrings% [jclass "SoundStrings"]))

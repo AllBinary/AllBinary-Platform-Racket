@@ -20,8 +20,10 @@
 
 (define J2MEUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.J2MEUtil")))
 (define (J2MEUtil.jclassValue) J2MEUtil%)
+(JR.registerType "J2MEUtil" J2MEUtil%)
 
 (define (J2MEUtil.jinit_0 this)
     (let ()

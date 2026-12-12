@@ -38,8 +38,8 @@
 (define (GravityUtil.jsetstatic_instance value) (set! GravityUtil.jcell_instance value))
 
 (define (GravityUtil.jinit_0 this)
-    (JR.set-field! f_GAME_GRAVITY_VELOCITY this 1800)
-    (JR.set-field! f_MAX_GAME_VELOCITY this 18000)
+    (set-field! f_GAME_GRAVITY_VELOCITY this 1800)
+    (set-field! f_MAX_GAME_VELOCITY this 18000)
   (void))
 (define (GravityUtil.jnew_0)
   (define this (new GravityUtil% [jclass "GravityUtil"]))

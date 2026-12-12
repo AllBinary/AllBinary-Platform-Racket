@@ -26,6 +26,7 @@
 (define AllBinarySensor%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.AllBinarySensor")
     (field [f_logUtil JR.null])
     (field [f_commonStrings JR.null])
     (define/public (jm_init_0)
@@ -47,6 +48,7 @@
       (let/ec jreturn
         (ForcedLogUtil.jm_log_2 (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)) this))))))
 (define (AllBinarySensor.jclassValue) AllBinarySensor%)
+(JR.registerType "AllBinarySensor" AllBinarySensor%)
 
 (define AllBinarySensor.jcell_NULL_ALLBINARY_SENSOR 'jnone)
 (define (AllBinarySensor.jstatic_NULL_ALLBINARY_SENSOR)
@@ -61,8 +63,8 @@
 (define (AllBinarySensor.jsetstatic_max value) (set! AllBinarySensor.jcell_max value))
 
 (define (AllBinarySensor.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinarySensor.jnew_0)

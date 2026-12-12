@@ -22,6 +22,7 @@
 (define ColorTemperatureUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.color.ColorTemperatureUtil")
     (field [f_basicColorFactory JR.null])
     (define/public (jm_getBasicColor_1 _thirdTemp)
     (let ([_basicColor JR.null])
@@ -50,6 +51,7 @@
             (set! _basicColor (JR.get-field f_ORANGE (JR.get-field f_basicColorFactory this)))))))))))
         (jreturn _basicColor))))))
 (define (ColorTemperatureUtil.jclassValue) ColorTemperatureUtil%)
+(JR.registerType "ColorTemperatureUtil" ColorTemperatureUtil%)
 
 (define ColorTemperatureUtil.jcell_instance 'jnone)
 (define (ColorTemperatureUtil.jstatic_instance)
@@ -58,7 +60,7 @@
 (define (ColorTemperatureUtil.jsetstatic_instance value) (set! ColorTemperatureUtil.jcell_instance value))
 
 (define (ColorTemperatureUtil.jinit_0 this)
-    (JR.set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
   (void))
 (define (ColorTemperatureUtil.jnew_0)
   (define this (new ColorTemperatureUtil% [jclass "ColorTemperatureUtil"]))

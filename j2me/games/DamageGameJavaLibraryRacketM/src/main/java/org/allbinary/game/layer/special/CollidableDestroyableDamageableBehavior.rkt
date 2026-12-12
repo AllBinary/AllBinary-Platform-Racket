@@ -25,6 +25,7 @@
 (define CollidableDestroyableDamageableBehavior%
   (class CollidableBaseBehavior%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.special.CollidableDestroyableDamageableBehavior")
     (field [f_damageUtil JR.null])
     (define/override (jm_isCollision_2 _ownerLayer _collisionLayer)
     (let ()
@@ -49,12 +50,13 @@
       (let/ec jreturn
         (ForcedLogUtil.jm_log_2 "No Longer Used" this))))))
 (define (CollidableDestroyableDamageableBehavior.jclassValue) CollidableDestroyableDamageableBehavior%)
+(JR.registerType "CollidableDestroyableDamageableBehavior" CollidableDestroyableDamageableBehavior%)
 
 (JR.registerClass! CollidableDestroyableDamageableBehavior% CollidableBaseBehavior% #f)
 
 (define (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
   (CollidableBaseBehavior.jinit_1 this _collidable)
-    (JR.set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
+    (set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

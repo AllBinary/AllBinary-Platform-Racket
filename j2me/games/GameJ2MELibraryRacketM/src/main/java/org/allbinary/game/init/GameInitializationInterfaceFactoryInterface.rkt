@@ -21,9 +21,11 @@
 (define GameInitializationInterfaceFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.init.GameInitializationInterfaceFactoryInterface")
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (GameInitializationInterfaceFactoryInterface.jclassValue) GameInitializationInterfaceFactoryInterface%)
+(JR.registerType "GameInitializationInterfaceFactoryInterface" GameInitializationInterfaceFactoryInterface%)
 
 (define (GameInitializationInterfaceFactoryInterface.jinit_0 this)
   (void))

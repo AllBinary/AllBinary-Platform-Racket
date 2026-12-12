@@ -25,6 +25,7 @@
 (define DelayedConstantVelocityMovement%
   (class BasicConstantVelocityMovement%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.physics.movement.DelayedConstantVelocityMovement")
     (field [f_timeDelayHelper JR.null])
     (define/override (jm_init_3 _speedBasicDecimal _angle _otherAngle)
     (let ()
@@ -36,12 +37,13 @@
             (begin
             (super jm_process_1 _layer))))))))
 (define (DelayedConstantVelocityMovement.jclassValue) DelayedConstantVelocityMovement%)
+(JR.registerType "DelayedConstantVelocityMovement" DelayedConstantVelocityMovement%)
 
 (JR.registerClass! DelayedConstantVelocityMovement% BasicConstantVelocityMovement% #f)
 
 (define (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
     (let ()
       (let/ec jreturn
         (void))))

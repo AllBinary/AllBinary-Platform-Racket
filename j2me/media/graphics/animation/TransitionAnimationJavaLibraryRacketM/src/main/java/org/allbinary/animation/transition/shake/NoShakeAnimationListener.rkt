@@ -22,8 +22,10 @@
 
 (define NoShakeAnimationListener%
   (class ShakeAnimationListener%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.transition.shake.NoShakeAnimationListener")))
 (define (NoShakeAnimationListener.jclassValue) NoShakeAnimationListener%)
+(JR.registerType "NoShakeAnimationListener" NoShakeAnimationListener%)
 
 (JR.registerClass! NoShakeAnimationListener% ShakeAnimationListener% #f)
 

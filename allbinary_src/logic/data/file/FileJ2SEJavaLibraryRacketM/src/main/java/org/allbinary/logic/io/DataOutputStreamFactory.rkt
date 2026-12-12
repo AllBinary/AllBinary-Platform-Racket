@@ -24,6 +24,7 @@
 (define DataOutputStreamFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.io.DataOutputStreamFactory")
     (define/public (jm_getInstanceForAbFile_1 _file)
     (let ([_idFileOutputStream JR.null][_idOutData JR.null])
       (let/ec jreturn
@@ -38,6 +39,7 @@
         (set! _idOutData (AbDataOutputStream.jnew_1 _fileOutputStream))
         (jreturn _idOutData))))))
 (define (DataOutputStreamFactory.jclassValue) DataOutputStreamFactory%)
+(JR.registerType "DataOutputStreamFactory" DataOutputStreamFactory%)
 
 (define DataOutputStreamFactory.jcell_instance 'jnone)
 (define (DataOutputStreamFactory.jstatic_instance)

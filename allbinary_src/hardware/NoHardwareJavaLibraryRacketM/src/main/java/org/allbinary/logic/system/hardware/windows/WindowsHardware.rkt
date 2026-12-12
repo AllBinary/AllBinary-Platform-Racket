@@ -25,6 +25,7 @@
 (define WindowsHardware%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.hardware.windows.WindowsHardware")
     (define/public (jm_getMultimedia_1 _index)
     (let ()
       (let/ec jreturn
@@ -86,6 +87,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
 (define (WindowsHardware.jclassValue) WindowsHardware%)
+(JR.registerType "WindowsHardware" WindowsHardware%)
 
 (define (WindowsHardware.jinit_0 this)
     (let ()
