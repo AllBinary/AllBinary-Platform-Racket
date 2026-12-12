@@ -26,14 +26,14 @@
     (define/public (jm_getRole_1 _role)
     (let ([_roleVector JR.null][_size JR.null][_userRole JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _roleVector (send this jm_getAll_0))
-        (set! _size (send _roleVector jm_size_0))
+        (set! _roleVector (JR.send this jm_getAll_0))
+        (set! _size (JR.send _roleVector jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _userRole (send _roleVector jm_get_1 _index))
-            (when (eq? (JR.compareTo _role (send _userRole jm_toString_0)) 0)
+            (set! _userRole (JR.send _roleVector jm_get_1 _index))
+            (when (eq? (JR.compareTo _role (JR.send _userRole jm_toString_0)) 0)
                 (begin
                 (jreturn _userRole))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -41,7 +41,7 @@
     (define/public (jm_getAll_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_roleVector this)))))))
+        (jreturn (JR.get-field f_roleVector this)))))))
 (define (BasicUserRoles.jclassValue) BasicUserRoles%)
 
 (define BasicUserRoles.jcell_instance 'jnone)
@@ -51,7 +51,7 @@
 (define (BasicUserRoles.jsetstatic_instance value) (set! BasicUserRoles.jcell_instance value))
 
 (define (BasicUserRoles.jinit_0 this)
-    (set-field! f_roleVector this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_roleVector this (BasicArrayListD.jnew_0))
   (void))
 (define (BasicUserRoles.jnew_0)
   (define this (new BasicUserRoles% [jclass "BasicUserRoles"]))

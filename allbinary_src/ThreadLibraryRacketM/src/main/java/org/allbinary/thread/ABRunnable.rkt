@@ -31,11 +31,11 @@
     (define/public (jm_isRunning_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_running this)))))
+        (jreturn (JR.get-field f_running this)))))
     (define/public (jm_setRunning_1 _running)
     (let ()
       (let/ec jreturn
-        (set-field! f_running this _running))))
+        (JR.set-field! f_running this _running))))
     (define/public (jm_run_0)
     (let ()
       (let/ec jreturn (void))))
@@ -46,7 +46,7 @@
 (define (ABRunnable.jclassValue) ABRunnable%)
 
 (define (ABRunnable.jinit_0 this)
-    (set-field! f_running this #f)
+    (JR.set-field! f_running this #f)
   (void))
 (define (ABRunnable.jnew_0)
   (define this (new ABRunnable% [jclass "ABRunnable"]))

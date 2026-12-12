@@ -33,22 +33,22 @@
     (define/override (jm_getWebappPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_path this)))))
+        (jreturn (JR.get-field f_path this)))))
     (define/public (jm_setWebappPath_1 _path)
     (let ()
       (let/ec jreturn
-        (set-field! f_path this _path)
-        (when (not (or (JR.endsWith (get-field f_path this) "\\") (JR.endsWith (get-field f_path this) "/")))
+        (JR.set-field! f_path this _path)
+        (when (not (or (JR.endsWith (JR.get-field f_path this) "\\") (JR.endsWith (JR.get-field f_path this) "/")))
             (begin
-            (set-field! f_path this (JR.concat (get-field f_path this) "\\")))))))
+            (JR.set-field! f_path this (JR.concat (JR.get-field f_path this) "\\")))))))
     (define/override (jm_getTestHtmlPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/override (jm_getMainPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_path this)))))))
+        (jreturn (JR.get-field f_path this)))))))
 (define (AppUrlGlobals.jclassValue) AppUrlGlobals%)
 
 (JR.registerClass! AppUrlGlobals% UrlGlobalsInterface% #f)
@@ -63,7 +63,7 @@
 
 (define (AppUrlGlobals.jinit_0 this)
   (UrlGlobalsInterface.jinit_0 this)
-    (set-field! f_path this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_path this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
   (void))
 (define (AppUrlGlobals.jnew_0)
   (JR.clinitChain UrlGlobalsInterface%)

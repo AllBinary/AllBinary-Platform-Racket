@@ -36,7 +36,7 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) _anyType "log" _e))])
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) _anyType "log" _e))])
             (raise (JR.newException "Exception" _message))))))
 
 

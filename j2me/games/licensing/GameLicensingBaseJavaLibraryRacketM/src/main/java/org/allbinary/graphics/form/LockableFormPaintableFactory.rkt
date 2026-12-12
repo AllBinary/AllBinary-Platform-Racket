@@ -28,7 +28,7 @@
     (define/override (jm_getInstanceItemPaintable_1 _paintableForm)
     (let ()
       (let/ec jreturn
-        (jreturn (LockablePaintable.jnew_1 (get-field f_lockedIndex this))))))))
+        (jreturn (LockablePaintable.jnew_1 (JR.get-field f_lockedIndex this))))))))
 (define (LockableFormPaintableFactory.jclassValue) LockableFormPaintableFactory%)
 
 (JR.registerClass! LockableFormPaintableFactory% ItemPaintableFactory% #f)
@@ -38,7 +38,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_lockedIndex this _lockedIndex))))
+        (JR.set-field! f_lockedIndex this _lockedIndex))))
 (define (LockableFormPaintableFactory.jnew_1 _lockedIndex)
   (JR.clinitChain ItemPaintableFactory%)
   (define this (new LockableFormPaintableFactory% [jclass "LockableFormPaintableFactory"]))

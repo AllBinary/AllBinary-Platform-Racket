@@ -39,7 +39,7 @@
     (define/public (jm_getGl10_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gl this)))))
+        (jreturn (JR.get-field f_gl this)))))
     (define/public (jm_setFontDebug_2 _font _fontDebug)
     (let ()
       (let/ec jreturn
@@ -50,8 +50,8 @@
 
 (define (OpenGLESGraphics.jinit_0 this)
   (Graphics.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLESGraphics.jnew_0)

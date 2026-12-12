@@ -34,16 +34,16 @@
 (define MineWeaponResources.jcell_instance 'jnone)
 (define (MineWeaponResources.jstatic_instance)
   (JR.clinitChain BasicGameResources%)
-  (when (eq? MineWeaponResources.jcell_instance 'jnone) (set! MineWeaponResources.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? MineWeaponResources.jcell_instance 'jnone) (set! MineWeaponResources.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   MineWeaponResources.jcell_instance)
 (define (MineWeaponResources.jsetstatic_instance value)
   (JR.clinitChain BasicGameResources%) (set! MineWeaponResources.jcell_instance value))
 
 (define (MineWeaponResources.jinit_0 this)
   (BasicGameResources.jinit_0 this)
-    (set-field! f_DROP_TEXT_RESOURCE this "/mine_drop_text_20_by_20.png")
-    (set-field! f_DROP_RESOURCE this "/mine_drop_20_by_20.png")
-    (set-field! f_DROP_ICON_RESOURCE this "/mine_drop_icon_20_by_20.png")
+    (JR.set-field! f_DROP_TEXT_RESOURCE this "/mine_drop_text_20_by_20.png")
+    (JR.set-field! f_DROP_RESOURCE this "/mine_drop_20_by_20.png")
+    (JR.set-field! f_DROP_ICON_RESOURCE this "/mine_drop_icon_20_by_20.png")
     (let ([_ROOT JR.null][_SMALL JR.null][_MEDIUM JR.null][_SIZE_FOUR JR.null][_SIZE_FIVE JR.null][_SIZE_SIX JR.null][_SIZE JR.null])
       (let/ec jreturn
         (set! _ROOT "/mine")
@@ -53,7 +53,7 @@
         (set! _SIZE_FIVE _SMALL)
         (set! _SIZE_SIX _SMALL)
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
-        (send this jm_init_2 _ROOT _SIZE))))
+        (JR.send this jm_init_2 _ROOT _SIZE))))
 (define (MineWeaponResources.jnew_0)
   (JR.clinitChain BasicGameResources%)
   (define this (new MineWeaponResources% [jclass "MineWeaponResources"]))
@@ -64,7 +64,7 @@
   (JR.clinitChain BasicGameResources%)
     (let ()
       (let/ec jreturn
-        (when (eq? (MineWeaponResources.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (MineWeaponResources.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! MineWeaponResources.jcell_instance (MineWeaponResources.jnew_0))))
         (jreturn (MineWeaponResources.jstatic_instance)))))

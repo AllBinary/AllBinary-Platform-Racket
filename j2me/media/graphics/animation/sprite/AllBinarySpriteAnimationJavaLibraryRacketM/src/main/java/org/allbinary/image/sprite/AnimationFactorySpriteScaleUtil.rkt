@@ -44,13 +44,13 @@
             (set! _scaleY (/ (JR.toDouble _scaleHeight) (JR.toDouble _height)))
             (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
                 (begin
-                (set! _scaledImage (send (get-field f_openGLUtil this) jm_addImage_1 _image))
-                (set! _sprite (send _spriteFactory jm_createSprite_3 _scaledImage _width _height)))
+                (set! _scaledImage (JR.send (JR.get-field f_openGLUtil this) jm_addImage_1 _image))
+                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage _width _height)))
                 (begin
-                (when (send (get-field f_openGLESImageExclusionUtil this) jm_isCustomScaling_1 _image)
+                (when (JR.send (JR.get-field f_openGLESImageExclusionUtil this) jm_isCustomScaling_1 _image)
                     (begin
-                    (set! _width2 (send (get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleWidth) 0.5)))
-                    (set! _height2 (send (get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleHeight) 0.5)))
+                    (set! _width2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleWidth) 0.5)))
+                    (set! _height2 (JR.send (JR.get-field f_j2seMath this) jm_round_1 (- (JR.toDouble _scaleHeight) 0.5)))
                     (set! _multiplesOf16Width (JR.idiv _width2 16))
                     (set! _by16Width (JR.i32 (* _multiplesOf16Width 16)))
                     (set! _scaleX (/ (JR.toDouble _by16Width) (JR.toDouble _width)))
@@ -63,11 +63,11 @@
                     (when (< _scaleHeight _height)
                         (begin
                         (set! _scaleY (* _scaleY 2.35))))))
-                (set! _scaledImage (send (get-field f_imageScaleUtil this) jm_createImage2_7 (get-field f_imageCache this) _image _scaleX 1.0 _scaleY 1.0 #t))
-                (set! _sprite (send _spriteFactory jm_createSprite_3 _scaledImage (JR.d2i (* (JR.toDouble _width) _scaleX)) (JR.d2i (* (JR.toDouble _height) _scaleY)))))))
+                (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_createImage2_7 (JR.get-field f_imageCache this) _image _scaleX 1.0 _scaleY 1.0 #t))
+                (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage (JR.d2i (* (JR.toDouble _width) _scaleX)) (JR.d2i (* (JR.toDouble _height) _scaleY)))))))
             (begin
-            (set! _scaledImage (send (get-field f_openGLUtil this) jm_addImage_1 _image))
-            (set! _sprite (send _spriteFactory jm_createSprite_3 _scaledImage _width _height))))
+            (set! _scaledImage (JR.send (JR.get-field f_openGLUtil this) jm_addImage_1 _image))
+            (set! _sprite (JR.send _spriteFactory jm_createSprite_3 _scaledImage _width _height))))
         (jreturn _sprite))))))
 (define (AnimationFactorySpriteScaleUtil.jclassValue) AnimationFactorySpriteScaleUtil%)
 
@@ -78,11 +78,11 @@
 (define (AnimationFactorySpriteScaleUtil.jsetstatic_instance value) (set! AnimationFactorySpriteScaleUtil.jcell_instance value))
 
 (define (AnimationFactorySpriteScaleUtil.jinit_0 this)
-    (set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
-    (set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
-    (set-field! f_openGLUtil this (OpenGLUtil.jm_getInstance_0))
-    (set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
-    (set-field! f_openGLESImageExclusionUtil this (OpenGLESImageExclusionUtil.jm_getInstance_0))
+    (JR.set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
+    (JR.set-field! f_imageScaleUtil this (ImageScaleUtil.jm_getInstance_0))
+    (JR.set-field! f_openGLUtil this (OpenGLUtil.jm_getInstance_0))
+    (JR.set-field! f_j2seMath this (J2SEMath.jm_getInstance_0))
+    (JR.set-field! f_openGLESImageExclusionUtil this (OpenGLESImageExclusionUtil.jm_getInstance_0))
   (void))
 (define (AnimationFactorySpriteScaleUtil.jnew_0)
   (define this (new AnimationFactorySpriteScaleUtil% [jclass "AnimationFactorySpriteScaleUtil"]))

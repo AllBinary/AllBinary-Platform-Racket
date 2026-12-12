@@ -27,7 +27,7 @@
 
 (define NullHighScoresSingletonFactory.jcell_SINGLETON 'jnone)
 (define (NullHighScoresSingletonFactory.jstatic_SINGLETON)
-  (when (eq? NullHighScoresSingletonFactory.jcell_SINGLETON 'jnone) (set! NullHighScoresSingletonFactory.jcell_SINGLETON (HighScores.jnew_3 (get-field f_LOADING (CommonStrings.jm_getInstance_0)) "High Scores Not Loaded" (get-field f_PERIODS (CommonStrings.jm_getInstance_0)))))
+  (when (eq? NullHighScoresSingletonFactory.jcell_SINGLETON 'jnone) (set! NullHighScoresSingletonFactory.jcell_SINGLETON (HighScores.jnew_3 (JR.get-field f_LOADING (CommonStrings.jm_getInstance_0)) "High Scores Not Loaded" (JR.get-field f_PERIODS (CommonStrings.jm_getInstance_0)))))
   NullHighScoresSingletonFactory.jcell_SINGLETON)
 (define (NullHighScoresSingletonFactory.jsetstatic_SINGLETON value) (set! NullHighScoresSingletonFactory.jcell_SINGLETON value))
 

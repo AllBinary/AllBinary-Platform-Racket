@@ -33,32 +33,32 @@
     (let ([_mainFeatureFactory JR.null][_gameInitializationInterface JR.null][_features JR.null][_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _mainFeatureFactory (MainFeatureFactory.jm_getInstance_0))
-        (when (send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (get-field f_STATIC _mainFeatureFactory))
+        (when (JR.send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (JR.get-field f_STATIC _mainFeatureFactory))
             (begin
-            (set! _gameInitializationInterface (send _gameInitializationInterfaceFactoryInterface jm_getInstance_0))
+            (set! _gameInitializationInterface (JR.send _gameInitializationInterfaceFactoryInterface jm_getInstance_0))
             (set! _features (Features.jm_getInstance_0))
-            (if (send _features jm_isFeature_1 (get-field f_LOAD_ALL _mainFeatureFactory))
+            (if (JR.send _features jm_isFeature_1 (JR.get-field f_LOAD_ALL _mainFeatureFactory))
                 (begin
-                (send this jm_initGame_3 _abeClientInformation _canvas _gameInitializationInterfaceFactoryInterface))
-                (if (send _features jm_isFeature_1 (get-field f_LOAD_ONDEMAND _mainFeatureFactory))
+                (JR.send this jm_initGame_3 _abeClientInformation _canvas _gameInitializationInterfaceFactoryInterface))
+                (if (JR.send _features jm_isFeature_1 (JR.get-field f_LOAD_ONDEMAND _mainFeatureFactory))
                 (begin
                 (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-                (send _gameInitializationInterface jm_init_3 _abeClientInformation (send _canvas jm_getCustomCommandListener_0) (send (get-field f_LOAD_EARLY _resourceLoadingLevelFactory) jm_getLevel_0))
-                (send (get-field f_EVENT this) jm_setResourceLoadingLevel_1 (get-field f_LOAD_EARLY _resourceLoadingLevelFactory)))
+                (JR.send _gameInitializationInterface jm_init_3 _abeClientInformation (JR.send _canvas jm_getCustomCommandListener_0) (JR.send (JR.get-field f_LOAD_EARLY _resourceLoadingLevelFactory) jm_getLevel_0))
+                (JR.send (JR.get-field f_EVENT this) jm_setResourceLoadingLevel_1 (JR.get-field f_LOAD_EARLY _resourceLoadingLevelFactory)))
                 (begin
                 (raise (JR.newException "Exception" "No Loading Feature Available")))))
-            (send (GameInitializedEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_EVENT this)))))))
+            (JR.send (GameInitializedEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_EVENT this)))))))
     (define/public (jm_initGame_3 _abeClientInformation _canvas _gameInitializationInterfaceFactoryInterface)
     (let ([_gameInitializationInterface JR.null][_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
-        (when (send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (get-field f_STATIC (MainFeatureFactory.jm_getInstance_0)))
+        (when (JR.send (ChangedGameFeatureListener.jm_getInstance_0) jm_isChangedFeature_1 (JR.get-field f_STATIC (MainFeatureFactory.jm_getInstance_0)))
             (begin
-            (set! _gameInitializationInterface (send _gameInitializationInterfaceFactoryInterface jm_getInstance_0))
+            (set! _gameInitializationInterface (JR.send _gameInitializationInterfaceFactoryInterface jm_getInstance_0))
             (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-            (send _gameInitializationInterface jm_init_3 _abeClientInformation (send _canvas jm_getCustomCommandListener_0) (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0))
-            (send (get-field f_EVENT this) jm_setResourceLoadingLevel_1 (get-field f_LOAD_ALL _resourceLoadingLevelFactory))
-            (send (GameInitializedEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_EVENT this))
-            (send (ChangedGameFeatureListener.jm_getInstance_0) jm_remove_1 (get-field f_STATIC (MainFeatureFactory.jm_getInstance_0))))))))))
+            (JR.send _gameInitializationInterface jm_init_3 _abeClientInformation (JR.send _canvas jm_getCustomCommandListener_0) (JR.send (JR.get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0))
+            (JR.send (JR.get-field f_EVENT this) jm_setResourceLoadingLevel_1 (JR.get-field f_LOAD_ALL _resourceLoadingLevelFactory))
+            (JR.send (GameInitializedEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_EVENT this))
+            (JR.send (ChangedGameFeatureListener.jm_getInstance_0) jm_remove_1 (JR.get-field f_STATIC (MainFeatureFactory.jm_getInstance_0))))))))))
 (define (GameInitializationUtil.jclassValue) GameInitializationUtil%)
 (JR.registerType "GameInitializationUtil" GameInitializationUtil%)
 
@@ -69,7 +69,7 @@
 (define (GameInitializationUtil.jsetstatic_instance value) (set! GameInitializationUtil.jcell_instance value))
 
 (define (GameInitializationUtil.jinit_0 this)
-    (set-field! f_EVENT this (GameInitializedEvent.jnew_1 this))
+    (JR.set-field! f_EVENT this (GameInitializedEvent.jnew_1 this))
   (void))
 (define (GameInitializationUtil.jnew_0)
   (define this (new GameInitializationUtil% [jclass "GameInitializationUtil"]))

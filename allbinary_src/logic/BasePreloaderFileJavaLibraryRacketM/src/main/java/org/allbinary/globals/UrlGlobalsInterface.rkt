@@ -25,15 +25,15 @@
     (define/public (jm_getMainPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_getTestHtmlPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_getWebappPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_isTestingMode_0)
     (let ()
       (let/ec jreturn

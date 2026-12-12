@@ -30,33 +30,33 @@
     (define/public (jm_getLayerInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_layerInterface this)))))
+        (jreturn (JR.get-field f_layerInterface this)))))
     (define/public (jm_setLayerInterface_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_layerInterface this _layerInterface))))
+        (JR.set-field! f_layerInterface this _layerInterface))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "LayerManagerEvent: \n")
-        (send _stringBuffer jm_append_1 "LayerInterface: ")
-        (send _stringBuffer jm_append_1 (send (send this jm_getLayerInterface_0) jm_toString_0))
-        (send _stringBuffer jm_append_1 "\nCRUD: ")
-        (send _stringBuffer jm_append_1 (get-field f_crud this))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send _stringBuffer jm_append_1 "LayerManagerEvent: \n")
+        (JR.send _stringBuffer jm_append_1 "LayerInterface: ")
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getLayerInterface_0) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 "\nCRUD: ")
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_crud this))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (LayerManagerEvent.jclassValue) LayerManagerEvent%)
 
 (JR.registerClass! LayerManagerEvent% AllBinaryEventObject% #f)
 
 (define (LayerManagerEvent.jinit_2 this _layerManager _crud)
   (AllBinaryEventObject.jinit_1 this _layerManager)
-    (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (JR.set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_crud this _crud))))
+        (JR.set-field! f_crud this _crud))))
 (define (LayerManagerEvent.jnew_2 _layerManager _crud)
   (JR.clinitChain AllBinaryEventObject%)
   (define this (new LayerManagerEvent% [jclass "LayerManagerEvent"]))

@@ -25,7 +25,7 @@
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_FLOAT_ARRAY (NullUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_FLOAT_ARRAY (NullUtil.jm_getInstance_0))))))))
 (define (ModelViewProjection.jclassValue) ModelViewProjection%)
 
 (define ModelViewProjection.jcell_instance 'jnone)

@@ -31,11 +31,11 @@
     (let ()
       (let/ec jreturn
         (super jm_addPoints_1 _points)
-        (send (send this jm_getScoreHudWidget_0) jm_add_1 _points))))
+        (JR.send (JR.send this jm_getScoreHudWidget_0) jm_add_1 _points))))
     (define/public (jm_getScoreHudWidget_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_scoreHudWidget this)))))))
+        (jreturn (JR.get-field f_scoreHudWidget this)))))))
 (define (ScoreableAddOnlyForHud.jclassValue) ScoreableAddOnlyForHud%)
 
 (JR.registerClass! ScoreableAddOnlyForHud% Scoreable% #f)
@@ -46,8 +46,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_scoreHudWidget this _scoreVectorGraphic)
-        (send (send this jm_getScoreHudWidget_0) jm_set_1 0))))
+        (JR.set-field! f_scoreHudWidget this _scoreVectorGraphic)
+        (JR.send (JR.send this jm_getScoreHudWidget_0) jm_set_1 0))))
 (define (ScoreableAddOnlyForHud.jnew_1 _scoreVectorGraphic)
   (JR.clinitChain Scoreable%)
   (define this (new ScoreableAddOnlyForHud% [jclass "ScoreableAddOnlyForHud"]))

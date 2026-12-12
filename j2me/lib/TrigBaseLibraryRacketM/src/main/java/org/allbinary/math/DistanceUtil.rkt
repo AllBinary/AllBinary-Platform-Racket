@@ -28,7 +28,7 @@
       (let/ec jreturn
         (set! _dx (JR.i32 (- _x1 _x2)))
         (set! _dy (JR.i32 (- _y1 _y2)))
-        (jreturn (send (get-field f_mathUtil this) jm_sqrt_1 (JR.i32 (+ (JR.i32 (* _dx _dx)) (JR.i32 (* _dy _dy)))))))))))
+        (jreturn (JR.send (JR.get-field f_mathUtil this) jm_sqrt_1 (JR.i32 (+ (JR.i32 (* _dx _dx)) (JR.i32 (* _dy _dy)))))))))))
 (define (DistanceUtil.jclassValue) DistanceUtil%)
 
 (define DistanceUtil.jcell_instance 'jnone)
@@ -38,7 +38,7 @@
 (define (DistanceUtil.jsetstatic_instance value) (set! DistanceUtil.jcell_instance value))
 
 (define (DistanceUtil.jinit_0 this)
-    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (JR.set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
   (void))
 (define (DistanceUtil.jnew_0)
   (define this (new DistanceUtil% [jclass "DistanceUtil"]))

@@ -27,7 +27,7 @@
     (define/override (jm_paint_5 _graphics _index _item _dx _dy)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_multipleScrollSelectionForm this) jm_paintVertical_5 _graphics _index _item _dx _dy)))))))
+        (jreturn (JR.send (JR.get-field f_multipleScrollSelectionForm this) jm_paintVertical_5 _graphics _index _item _dx _dy)))))))
 (define (MultipleScrollSelectionFormVerticalPaintable.jclassValue) MultipleScrollSelectionFormVerticalPaintable%)
 
 (JR.registerClass! MultipleScrollSelectionFormVerticalPaintable% ItemIndexPaintable% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
+        (JR.set-field! f_multipleScrollSelectionForm this _multipleScrollSelectionForm))))
 (define (MultipleScrollSelectionFormVerticalPaintable.jnew_1 _multipleScrollSelectionForm)
   (JR.clinitChain ItemIndexPaintable%)
   (define this (new MultipleScrollSelectionFormVerticalPaintable% [jclass "MultipleScrollSelectionFormVerticalPaintable"]))

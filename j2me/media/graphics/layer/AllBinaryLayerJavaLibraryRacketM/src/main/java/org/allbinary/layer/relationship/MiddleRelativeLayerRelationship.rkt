@@ -30,7 +30,7 @@
 (JR.registerClass! MiddleRelativeLayerRelationship% RelativeLayerRelationship% #f)
 
 (define (MiddleRelativeLayerRelationship.jinit_1 this _layer)
-  (RelativeLayerRelationship.jinit_3 this _layer (send (PointFactory.jm_getInstance_0) jm_createXY_2 (send _layer jm_getHalfWidth_0) (send _layer jm_getHalfHeight_0)) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+  (RelativeLayerRelationship.jinit_3 this _layer (JR.send (PointFactory.jm_getInstance_0) jm_createXY_2 (JR.send _layer jm_getHalfWidth_0) (JR.send _layer jm_getHalfHeight_0)) (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

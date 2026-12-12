@@ -33,25 +33,25 @@
     (define/override (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (set! _array (send this jm_mutilate_1 _array))
-        (send (get-field f_cipher this) jm_init_2 (Cipher.jstatic_ENCRYPT_MODE) (get-field f_secretKey this))
-        (jreturn (send (get-field f_cipher this) jm_doFinal_1 _array)))))
+        (set! _array (JR.send this jm_mutilate_1 _array))
+        (JR.send (JR.get-field f_cipher this) jm_init_2 (Cipher.jstatic_ENCRYPT_MODE) (JR.get-field f_secretKey this))
+        (jreturn (JR.send (JR.get-field f_cipher this) jm_doFinal_1 _array)))))
     (define/override (jm_decrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (send (get-field f_cipher this) jm_init_2 (Cipher.jstatic_DECRYPT_MODE) (get-field f_secretKey this))
-        (jreturn (send this jm_mutilate_1 (send (get-field f_cipher this) jm_doFinal_1 _array))))))
+        (JR.send (JR.get-field f_cipher this) jm_init_2 (Cipher.jstatic_DECRYPT_MODE) (JR.get-field f_secretKey this))
+        (jreturn (JR.send this jm_mutilate_1 (JR.send (JR.get-field f_cipher this) jm_doFinal_1 _array))))))
     (define/public (jm_mutilate_1 _array)
     (let ([_value JR.null][_index JR.null])
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_key this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_key this)))
                 (let/ec jcontinue
-            (set! _value (vector-ref (get-field f_key this) _index))
+            (set! _value (vector-ref (JR.get-field f_key this) _index))
             (when (and (< _value 8) (> _value 0))
                 (begin
-                (set! _array (send (get-field f_byteUtil this) jm_xorByte_2 _array _value)))))
+                (set! _array (JR.send (JR.get-field f_byteUtil this) jm_xorByte_2 _array _value)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _array))))))
 (define (SecretComposite.jclassValue) SecretComposite%)
@@ -60,15 +60,15 @@
 
 (define (SecretComposite.jinit_3 this _secretKey _cipher _key)
   (BaseSecretComposite.jinit_0 this)
-    (set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
+    (JR.set-field! f_byteUtil this (ByteUtil.jm_getInstance_0))
     
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_secretKey this _secretKey)
-        (set-field! f_cipher this _cipher)
-        (set-field! f_key this _key))))
+        (JR.set-field! f_secretKey this _secretKey)
+        (JR.set-field! f_cipher this _cipher)
+        (JR.set-field! f_key this _key))))
 (define (SecretComposite.jnew_3 _secretKey _cipher _key)
   (JR.clinitChain BaseSecretComposite%)
   (define this (new SecretComposite% [jclass "SecretComposite"]))

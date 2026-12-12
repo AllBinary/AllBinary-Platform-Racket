@@ -31,7 +31,7 @@
 (define (HealthResources.jsetstatic_SINGLETON value) (set! HealthResources.jcell_SINGLETON value))
 
 (define (HealthResources.jinit_0 this)
-    (set-field! f_RESOURCE this "health_drop_20_by_20.png")
+    (JR.set-field! f_RESOURCE this "health_drop_20_by_20.png")
     (let ()
       (let/ec jreturn (void))))
 (define (HealthResources.jnew_0)

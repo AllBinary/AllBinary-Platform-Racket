@@ -33,31 +33,31 @@
     (define/public (jm_init_1 _size)
     (let ([_index JR.null])
       (let/ec jreturn
-        (when (< (get-field f_size this) _size)
+        (when (< (JR.get-field f_size this) _size)
             (begin
-            (send (get-field f_list this) jm_ensureCapacity_1 _size)
+            (JR.send (JR.get-field f_list this) jm_ensureCapacity_1 _size)
             (begin
                 (set! _index (JR.i32 (- _size 1)))
-                (let/ec jbreak (let jloop () (when (>= _index (get-field f_size this))
+                (let/ec jbreak (let jloop () (when (>= _index (JR.get-field f_size this))
                     (let/ec jcontinue
-                (send this jm_addDefault_0))
+                (JR.send this jm_addDefault_0))
                     (set! _index (JR.i32 (- _index 1))) (jloop)))))
-            (set-field! f_size this _size))))))
+            (JR.set-field! f_size this _size))))))
     (define/public (jm_getAt_1 _index)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_objectArray (get-field f_list this)) _index)))))
+        (jreturn (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index)))))
     (define/public (jm_addDefault_0)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_addObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _anyType))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _anyType))))
     (define/public (jm_add_1 _cacheableInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _cacheableInterface))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _cacheableInterface))))
     (define/public (jm_addArray_1 _cacheableInterfaces)
     (let ()
       (let/ec jreturn
@@ -65,7 +65,7 @@
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_index this 0))))))
+        (JR.set-field! f_index this 0))))))
 (define (IndexedBasicArrayListCache.jclassValue) IndexedBasicArrayListCache%)
 (JR.registerType "IndexedBasicArrayListCache" IndexedBasicArrayListCache%)
 
@@ -73,9 +73,9 @@
 
 (define (IndexedBasicArrayListCache.jinit_0 this)
   (BaseBasicArrayListCache.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_size this 0)
-    (set-field! f_index this 0)
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_size this 0)
+    (JR.set-field! f_index this 0)
     (let ()
       (let/ec jreturn (void))))
 (define (IndexedBasicArrayListCache.jnew_0)
@@ -89,7 +89,7 @@
     (let ([_indexedBasicArrayListCache JR.null])
       (let/ec jreturn
         (set! _indexedBasicArrayListCache (IndexedBasicArrayListCache.jnew_0))
-        (send _indexedBasicArrayListCache jm_init_1 _size)
+        (JR.send _indexedBasicArrayListCache jm_init_1 _size)
         (jreturn _indexedBasicArrayListCache))))
 
 

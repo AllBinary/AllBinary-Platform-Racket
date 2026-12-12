@@ -35,13 +35,13 @@
 (define RightTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (RightTouchInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? RightTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! RightTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? RightTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! RightTouchInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   RightTouchInputToGameKeyEventAction.jcell_instance)
 (define (RightTouchInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RightTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (RightTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (get-field f_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Right Action" (JR.get-field f_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (RightTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (RightTouchInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! RightTouchInputToGameKeyEventAction.jcell_instance (RightTouchInputToGameKeyEventAction.jnew_0))))
         (jreturn (RightTouchInputToGameKeyEventAction.jstatic_instance)))))

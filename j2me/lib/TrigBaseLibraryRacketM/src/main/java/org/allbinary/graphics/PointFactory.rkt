@@ -43,7 +43,7 @@
 (define (PointFactory.jsetstatic_instance value) (set! PointFactory.jcell_instance value))
 
 (define (PointFactory.jinit_0 this)
-    (set-field! f_ZERO_ZERO this (send this jm_createXYZ_3 0 0 0))
+    (JR.set-field! f_ZERO_ZERO this (JR.send this jm_createXYZ_3 0 0 0))
     (let ()
       (let/ec jreturn (void))))
 (define (PointFactory.jnew_0)

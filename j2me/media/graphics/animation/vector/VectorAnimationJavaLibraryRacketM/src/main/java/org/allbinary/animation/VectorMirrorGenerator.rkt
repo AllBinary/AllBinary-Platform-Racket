@@ -41,8 +41,8 @@
 (define (VectorMirrorGenerator.jsetstatic_instance value) (set! VectorMirrorGenerator.jcell_instance value))
 
 (define (VectorMirrorGenerator.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (VectorMirrorGenerator.jnew_0)

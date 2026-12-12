@@ -32,7 +32,7 @@
     (define/public (jm_isDestroyed_0)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
     (define/public (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn (void))))))

@@ -39,15 +39,15 @@
 (define (BufferedIOUtil.jm_copy_2 _backupFile _backupFileBak)
     (let ([_line JR.null][_tmpOut JR.null][_tmpIn JR.null])
       (let/ec jreturn
-        (set! _line (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (set! _line (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
         (set! _tmpOut (BufferedWriter.jnew_1 (FileWriter.jnew_1 (AbFileNativeUtil.jm_get_1 _backupFileBak))))
         (set! _tmpIn (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _backupFile))))
-        (let/ec jbreak (let jloop () (when (send _tmpIn jm_ready_0)
+        (let/ec jbreak (let jloop () (when (JR.send _tmpIn jm_ready_0)
                 (let/ec jcontinue
-            (set! _line (send _tmpIn jm_readLine_0))
-            (send _tmpOut jm_write_3 _line 0 (string-length _line))
-            (send _tmpOut jm_newLine_0)) (jloop))))
-        (send _tmpOut jm_flush_0))))
+            (set! _line (JR.send _tmpIn jm_readLine_0))
+            (JR.send _tmpOut jm_write_3 _line 0 (string-length _line))
+            (JR.send _tmpOut jm_newLine_0)) (jloop))))
+        (JR.send _tmpOut jm_flush_0))))
 
 
 

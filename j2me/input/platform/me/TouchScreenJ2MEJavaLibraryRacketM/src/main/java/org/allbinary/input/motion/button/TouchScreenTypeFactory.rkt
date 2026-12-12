@@ -34,7 +34,7 @@
     (let ([_touchScreenFactory JR.null])
       (let/ec jreturn
         (set! _touchScreenFactory (TouchScreenFactory.jm_getInstance_0))
-        (send _touchScreenFactory jm_setTouch_1 #t))))
+        (JR.send _touchScreenFactory jm_setTouch_1 #t))))
 (define (TouchScreenTypeFactory.jnew_0)
   (define this (new TouchScreenTypeFactory% [jclass "TouchScreenTypeFactory"]))
   (TouchScreenTypeFactory.jinit_0 this)

@@ -38,7 +38,7 @@
     (define/public (jm_getSensorNamesList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))
+        (jreturn (JR.get-field f_list this)))))
     (define/public (jm_shutdown_0)
     (let ()
       (let/ec jreturn (void))))))
@@ -46,20 +46,20 @@
 
 (define AllBinarySensorManager.jcell_instance 'jnone)
 (define (AllBinarySensorManager.jstatic_instance)
-  (when (eq? AllBinarySensorManager.jcell_instance 'jnone) (set! AllBinarySensorManager.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? AllBinarySensorManager.jcell_instance 'jnone) (set! AllBinarySensorManager.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   AllBinarySensorManager.jcell_instance)
 (define (AllBinarySensorManager.jsetstatic_instance value) (set! AllBinarySensorManager.jcell_instance value))
 
 (define (AllBinarySensorManager.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
-    (set-field! f_ORIENTATION_TYPE this "Orientation Type")
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_ORIENTATION_SENSOR_INPUT this "Orientation Sensor Input")
+    (JR.set-field! f_ORIENTATION_TYPE this "Orientation Type")
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e))])
             (GyroSensorFactory.jm_init_0)
             (AccelerometerSensorFactory.jm_init_0)))))
 (define (AllBinarySensorManager.jnew_0)
@@ -70,7 +70,7 @@
 (define (AllBinarySensorManager.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (AllBinarySensorManager.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (AllBinarySensorManager.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! AllBinarySensorManager.jcell_instance (AllBinarySensorManager.jnew_0))))
         (jreturn (AllBinarySensorManager.jstatic_instance)))))

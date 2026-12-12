@@ -24,7 +24,7 @@
     (define/public (jm_process_3 _midletCommandListener _command _canvas)
     (let ()
       (let/ec jreturn
-        (send _midletCommandListener jm_commandAction_2 _command _canvas))))))
+        (JR.send _midletCommandListener jm_commandAction_2 _command _canvas))))))
 (define (AboutCommandProcessor.jclassValue) AboutCommandProcessor%)
 
 (define AboutCommandProcessor.jcell_instance 'jnone)

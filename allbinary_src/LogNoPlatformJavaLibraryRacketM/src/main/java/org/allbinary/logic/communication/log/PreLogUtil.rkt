@@ -36,7 +36,7 @@
 (define (PreLogUtil.jm_put_3 _specialMessage _anyType _functionName)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+        (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
 
 (define (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName _exception)
     (let ()

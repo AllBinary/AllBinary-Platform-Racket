@@ -33,21 +33,21 @@
     (let ([_virtualKeyboardEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _virtualKeyboardEventListenerInterface _eventListenerInterface)
-        (send _virtualKeyboardEventListenerInterface jm_onVirtualKeyboardEvent_1 _eventObject))))
+        (JR.send _virtualKeyboardEventListenerInterface jm_onVirtualKeyboardEvent_1 _eventObject))))
     (define/public (jm_open_0)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "open" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "open" _e)))])
             (Thread.jm_sleep_1 120)
-            (send this jm_fireEvent_1 (get-field f_SHOW_EVENT this))))))
+            (JR.send this jm_fireEvent_1 (JR.get-field f_SHOW_EVENT this))))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CLOSE (get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CLOSE (JR.get-field f_commonStrings this)) _e)))])
             (Thread.jm_sleep_1 120)
-            (send this jm_fireEvent_1 (get-field f_HIDE_EVENT this))))))))
+            (JR.send this jm_fireEvent_1 (JR.get-field f_HIDE_EVENT this))))))))
 (define (VirtualKeyboardEventHandler.jclassValue) VirtualKeyboardEventHandler%)
 (JR.registerType "VirtualKeyboardEventHandler" VirtualKeyboardEventHandler%)
 
@@ -63,8 +63,8 @@
 
 (define (VirtualKeyboardEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (set-field! f_SHOW_EVENT this (VirtualKeyboardEvent.jnew_1 (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
-    (set-field! f_HIDE_EVENT this (VirtualKeyboardEvent.jnew_1 (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+    (JR.set-field! f_SHOW_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+    (JR.set-field! f_HIDE_EVENT this (VirtualKeyboardEvent.jnew_1 (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
     (let ()
       (let/ec jreturn (void))))
 (define (VirtualKeyboardEventHandler.jnew_0)

@@ -31,10 +31,10 @@
     (define/public (jm_drawCenterString_6 _graphics _string _offset _length _x _y)
     (let ([_width JR.null])
       (let/ec jreturn
-        (set! _width (arithmetic-shift (send (send _graphics jm_getFont_0) jm_substringWidth_3 _string _offset _length) (- (bitwise-and 1 31))))
+        (set! _width (arithmetic-shift (JR.send (JR.send _graphics jm_getFont_0) jm_substringWidth_3 _string _offset _length) (- (bitwise-and 1 31))))
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (PreLogUtil.jm_put_3 (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "Exception: stringLength: ") jm_appendint_1 (string-length _string)) jm_append_1 " offset: ") jm_appendint_1 _offset) jm_append_1 " currentLength: ") jm_appendint_1 _length) jm_toString_0) this "drawCenterString")))])
-            (send _graphics jm_drawSubstring_6 _string _offset _length (JR.i32 (- _x _width)) _y (get-field f_anchor this))))))
+            (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Exception: stringLength: ") jm_appendint_1 (string-length _string)) jm_append_1 " offset: ") jm_appendint_1 _offset) jm_append_1 " currentLength: ") jm_appendint_1 _length) jm_toString_0) this "drawCenterString")))])
+            (JR.send _graphics jm_drawSubstring_6 _string _offset _length (JR.i32 (- _x _width)) _y (JR.get-field f_anchor this))))))
     (define/public (jm_drawCenterStrings_6 _graphics _stringArray _maxWidth _charHeight _x _y)
     (let ([_extraLines JR.null][_string JR.null][_width JR.null][_minTotalLines JR.null][_linePortion JR.null][_offset JR.null][_currentLength JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
@@ -44,9 +44,9 @@
             (let/ec jbreak (let jloop () (when (< _index (JR.length _stringArray))
                 (let/ec jcontinue
             (set! _string (vector-ref _stringArray _index))
-            (when (not (eq? _string (get-field f_EMPTY_STRING this)))
+            (when (not (eq? _string (JR.get-field f_EMPTY_STRING this)))
                 (begin
-                (set! _width (send (send _graphics jm_getFont_0) jm_stringWidth_1 _string))
+                (set! _width (JR.send (JR.send _graphics jm_getFont_0) jm_stringWidth_1 _string))
                 (set! _minTotalLines 1)
                 (when (> _width _maxWidth)
                     (begin
@@ -62,13 +62,13 @@
                         (set! _currentLength (JR.i32 (- _size _offset)))))
                     (when (not (= (JR.i32 (+ _offset _currentLength)) _size))
                         (begin
-                        (let/ec jbreak (let jloop () (when (and (> _currentLength 0) (not (eq? (send (vector-ref _stringArray _index) jm_charAt_1 (JR.i32 (+ _offset _currentLength))) 32)))
+                        (let/ec jbreak (let jloop () (when (and (> _currentLength 0) (not (eq? (JR.send (vector-ref _stringArray _index) jm_charAt_1 (JR.i32 (+ _offset _currentLength))) 32)))
                                 (let/ec jcontinue
                             (set! _currentLength (JR.i32 (- _currentLength 1)))) (jloop))))
                         (when (<= _currentLength 4)
                             (begin
                             (set! _currentLength _linePortion)))))
-                    (send this jm_drawCenterString_6 _graphics _string _offset _currentLength _x (JR.i32 (+ _y (JR.i32 (* (JR.i32 (+ _index (let ([jvalue _extraLines]) (set! _extraLines (JR.i32 (+ _extraLines 1))) jvalue))) _charHeight)))))
+                    (JR.send this jm_drawCenterString_6 _graphics _string _offset _currentLength _x (JR.i32 (+ _y (JR.i32 (* (JR.i32 (+ _index (let ([jvalue _extraLines]) (set! _extraLines (JR.i32 (+ _extraLines 1))) jvalue))) _charHeight)))))
                     (set! _offset (JR.i32 (+ _offset _currentLength)))
                     (set! _currentLength _linePortion)) (jloop))))
                 (set! _extraLines (JR.i32 (- _extraLines 1))))))
@@ -83,8 +83,8 @@
 (define (DrawStringUtil.jsetstatic_instance value) (set! DrawStringUtil.jcell_instance value))
 
 (define (DrawStringUtil.jinit_0 this)
-    (set-field! f_EMPTY_STRING this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_EMPTY_STRING this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
   (void))
 (define (DrawStringUtil.jnew_0)
   (define this (new DrawStringUtil% [jclass "DrawStringUtil"]))

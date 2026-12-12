@@ -30,12 +30,12 @@
             (set! _index (JR.length _images))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (vector-set! _scaledImages _index (send this jm_scale_3 (vector-ref _images _index) _width _height))) (jloop)))))
+            (vector-set! _scaledImages _index (JR.send this jm_scale_3 (vector-ref _images _index) _width _height))) (jloop)))))
         (jreturn _scaledImages))))
     (define/public (jm_scale_3 _image _width _height)
     (let ([_scaledImage JR.null])
       (let/ec jreturn
-        (set! _scaledImage (send (ImageCopyUtil.jm_getInstance_0) jm_createImageWH_4 _image _width _height #t))
+        (set! _scaledImage (JR.send (ImageCopyUtil.jm_getInstance_0) jm_createImageWH_4 _image _width _height #t))
         (jreturn _scaledImage))))))
 (define (ImageJ2MEScaleUtil.jclassValue) ImageJ2MEScaleUtil%)
 

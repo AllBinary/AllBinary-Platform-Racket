@@ -32,8 +32,8 @@
 (define (HudResources.jsetstatic_instance value) (set! HudResources.jcell_instance value))
 
 (define (HudResources.jinit_0 this)
-    (set-field! f_RESOURCE_LIFE this "/hud_life_10_by_10.png")
-    (set-field! f_RESOURCE_HEALTH this "/hud_health_10_by_10.png")
+    (JR.set-field! f_RESOURCE_LIFE this "/hud_life_10_by_10.png")
+    (JR.set-field! f_RESOURCE_HEALTH this "/hud_health_10_by_10.png")
     (let ()
       (let/ec jreturn (void))))
 (define (HudResources.jnew_0)

@@ -32,7 +32,7 @@
 (define (GDResources.jsetstatic_instance value) (set! GDResources.jcell_instance value))
 
 (define (GDResources.jinit_0 this)
-    (set-field! f_resourceStringArray this (vector))
+    (JR.set-field! f_resourceStringArray this (vector))
     
   (void))
 (define (GDResources.jnew_0)

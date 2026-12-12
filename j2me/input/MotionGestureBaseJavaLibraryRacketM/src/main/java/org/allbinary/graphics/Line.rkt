@@ -29,38 +29,38 @@
     (define/public (jm_getGradient_0)
     (let ()
       (let/ec jreturn
-        (jreturn (/ (send this jm_getDeltaY_0) (send this jm_getDeltaX_0))))))
+        (jreturn (/ (JR.send this jm_getDeltaY_0) (JR.send this jm_getDeltaX_0))))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_deltaX this (- (JR.toDouble (send (send this jm_getP1_0) jm_getX_0)) (JR.toDouble (send (send this jm_getP2_0) jm_getX_0))))
-        (set-field! f_deltaY this (- (JR.toDouble (send (send this jm_getP1_0) jm_getY_0)) (JR.toDouble (send (send this jm_getP2_0) jm_getY_0)))))))
+        (JR.set-field! f_deltaX this (- (JR.toDouble (JR.send (JR.send this jm_getP1_0) jm_getX_0)) (JR.toDouble (JR.send (JR.send this jm_getP2_0) jm_getX_0))))
+        (JR.set-field! f_deltaY this (- (JR.toDouble (JR.send (JR.send this jm_getP1_0) jm_getY_0)) (JR.toDouble (JR.send (JR.send this jm_getP2_0) jm_getY_0)))))))
     (define/public (jm_getDeltaX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_deltaX this)))))
+        (jreturn (JR.get-field f_deltaX this)))))
     (define/public (jm_getDeltaY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_deltaY this)))))
+        (jreturn (JR.get-field f_deltaY this)))))
     (define/public (jm_getP1_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_p1 this)))))
+        (jreturn (JR.get-field f_p1 this)))))
     (define/public (jm_getP2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_p2 this)))))
+        (jreturn (JR.get-field f_p2 this)))))
     (define/public (jm_setP1_1 _p1)
     (let ()
       (let/ec jreturn
-        (set-field! f_p1 this _p1)
-        (send this jm_update_0))))
+        (JR.set-field! f_p1 this _p1)
+        (JR.send this jm_update_0))))
     (define/public (jm_setP2_1 _p2)
     (let ()
       (let/ec jreturn
-        (set-field! f_p2 this _p2)
-        (send this jm_update_0))))))
+        (JR.set-field! f_p2 this _p2)
+        (JR.send this jm_update_0))))))
 (define (Line.jclassValue) Line%)
 
 (define (Line.jinit_2 this _p1 _p2)
@@ -70,10 +70,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_p1 this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
-        (set-field! f_p2 this (get-field f_p1 this))
-        (send this jm_setP1_1 _p1)
-        (send this jm_setP2_1 _p2))))
+        (JR.set-field! f_p1 this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+        (JR.set-field! f_p2 this (JR.get-field f_p1 this))
+        (JR.send this jm_setP1_1 _p1)
+        (JR.send this jm_setP2_1 _p2))))
 (define (Line.jnew_2 _p1 _p2)
   (define this (new Line% [jclass "Line"]))
   (Line.jinit_2 this _p1 _p2)

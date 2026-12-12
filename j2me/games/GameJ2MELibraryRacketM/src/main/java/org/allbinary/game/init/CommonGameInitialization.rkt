@@ -37,23 +37,23 @@
       (let/ec jreturn
         (super jm_init_3 _abeClientInformation _commandListener _level)
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (when (and (not (send this jm_isGameInitialized_0)) (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)))
+        (when (and (not (JR.send this jm_isGameInitialized_0)) (= _level (JR.send (JR.get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0)))
             (begin
-            (send this jm_setGameInitialized_1 #t)
+            (JR.send this jm_setGameInitialized_1 #t)
             (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
-            (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_init_0)
-            (send _progressCanvas jm_addNormalPortion_2 50 "Integers")
-            (send (PointFactory.jm_getInstance_0) jm_init_0)
-            (send _progressCanvas jm_addNormalPortion_2 50 "Points")
+            (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_init_0)
+            (JR.send _progressCanvas jm_addNormalPortion_2 50 "Integers")
+            (JR.send (PointFactory.jm_getInstance_0) jm_init_0)
+            (JR.send _progressCanvas jm_addNormalPortion_2 50 "Points")
             (AngleFactory.jm_getInstance_0)
-            (send _progressCanvas jm_addNormalPortion_2 50 "Angles")
-            (send this jm_initGame_0)
-            (send (vector-ref (get-field f_resourceInitializationArray this) (get-field f_GAME_RESOURCES this)) jm_init_0)))
+            (JR.send _progressCanvas jm_addNormalPortion_2 50 "Angles")
+            (JR.send this jm_initGame_0)
+            (JR.send (vector-ref (JR.get-field f_resourceInitializationArray this) (JR.get-field f_GAME_RESOURCES this)) jm_init_0)))
         (super jm_resourceInitialization_1 _level))))
     (define/public (jm_initGame_0)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))))
 (define (CommonGameInitialization.jclassValue) CommonGameInitialization%)
 (JR.registerType "CommonGameInitialization" CommonGameInitialization%)
 
@@ -61,7 +61,7 @@
 
 (define (CommonGameInitialization.jinit_2 this _resourceInitializationArray _portion)
   (BaseGameInitialization.jinit_2 this _resourceInitializationArray _portion)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

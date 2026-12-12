@@ -32,18 +32,18 @@
     (define/public (jm_onMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn
-        (send (get-field f_motionGestureEventList this) jm_add_1 _motionGestureEvent))))
+        (JR.send (JR.get-field f_motionGestureEventList this) jm_add_1 _motionGestureEvent))))
     (define/public (jm_onScrolledMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_setCanvas_1 _canvas)
     (let ()
       (let/ec jreturn
-        (set-field! f_canvas this _canvas))))
+        (JR.set-field! f_canvas this _canvas))))
     (define/public (jm_getCanvas_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_canvas this)))))
+        (jreturn (JR.get-field f_canvas this)))))
     (define/public (jm_processInputList_0)
     (let ()
       (let/ec jreturn
@@ -54,12 +54,12 @@
 
 (define (BasicMenuInputProcessor.jinit_3 this _gameKeyEventList _playerInputId _gameCanvas)
   (PlayerGameInput.jinit_3 this _gameKeyEventList (BasicArrayListD.jnew_0) _playerInputId)
-    (set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
-    (set-field! f_canvas this (NullCanvas.jstatic_NULL_CANVAS))
+    (JR.set-field! f_motionGestureEventList this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_canvas this (NullCanvas.jstatic_NULL_CANVAS))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_canvas this _gameCanvas))))
+        (JR.set-field! f_canvas this _gameCanvas))))
 (define (BasicMenuInputProcessor.jnew_3 _gameKeyEventList _playerInputId _gameCanvas)
   (JR.clinitChain PlayerGameInput%)
   (define this (new BasicMenuInputProcessor% [jclass "BasicMenuInputProcessor"]))

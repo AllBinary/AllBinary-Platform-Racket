@@ -31,7 +31,7 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_INIT _commonStrings) _e)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_INIT _commonStrings) _e)
             (jreturn (CommandForm.jm_getNullCommandForm_0)))])
             (jreturn (GameOptionsForm.jnew_4 _commandListener _title _backgrounBasicColor _foregroundBasicColor))))))))
 (define (GameOptionsFormFactory.jclassValue) GameOptionsFormFactory%)
@@ -43,7 +43,7 @@
 (define (GameOptionsFormFactory.jsetstatic_instance value) (set! GameOptionsFormFactory.jcell_instance value))
 
 (define (GameOptionsFormFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (GameOptionsFormFactory.jnew_0)

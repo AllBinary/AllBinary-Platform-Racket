@@ -28,7 +28,7 @@
     (define/override (jm_createBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_instance this)))))))
+        (jreturn (JR.get-field f_instance this)))))))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jclassValue) CollidableAlwaysPickupNeverCollideBehaviorFactory%)
 
 (JR.registerClass! CollidableAlwaysPickupNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
@@ -43,7 +43,7 @@
 
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
-    (set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
+    (JR.set-field! f_instance this (CollidableAlwaysPickupNeverCollideBehavior.jnew_0))
   (void))
 (define (CollidableAlwaysPickupNeverCollideBehaviorFactory.jnew_0)
   (JR.clinitChain CollidableBaseBehaviorFactory%)

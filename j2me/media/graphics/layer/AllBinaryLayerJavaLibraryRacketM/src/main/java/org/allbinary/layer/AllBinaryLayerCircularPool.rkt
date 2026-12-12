@@ -27,13 +27,13 @@
     (define/public (jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total)
     (let ([_localIndex JR.null])
       (let/ec jreturn
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _total))
-        (set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _total))
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _total))
+        (JR.set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _total))
         (begin
             (set! _localIndex 0)
             (let/ec jbreak (let jloop () (when (< _localIndex _total)
                 (let/ec jcontinue
-            (vector-set! (get-field f_OBJECT_ARRAY this) _localIndex (send _allbinaryLayerFactoryInterface jm_getInstance_0)))
+            (vector-set! (JR.get-field f_OBJECT_ARRAY this) _localIndex (JR.send _allbinaryLayerFactoryInterface jm_getInstance_0)))
                 (set! _localIndex (JR.i32 (+ _localIndex 1))) (jloop))))))))))
 (define (AllBinaryLayerCircularPool.jclassValue) AllBinaryLayerCircularPool%)
 

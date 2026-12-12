@@ -35,13 +35,13 @@
 (define UpOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (UpOrientationInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? UpOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! UpOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? UpOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! UpOrientationInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   UpOrientationInputToGameKeyEventAction.jcell_instance)
 (define (UpOrientationInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! UpOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (UpOrientationInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (get-field f_UP (OrientationMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Up Action" (JR.get-field f_UP (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (UpOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (UpOrientationInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! UpOrientationInputToGameKeyEventAction.jcell_instance (UpOrientationInputToGameKeyEventAction.jnew_0))))
         (jreturn (UpOrientationInputToGameKeyEventAction.jstatic_instance)))))

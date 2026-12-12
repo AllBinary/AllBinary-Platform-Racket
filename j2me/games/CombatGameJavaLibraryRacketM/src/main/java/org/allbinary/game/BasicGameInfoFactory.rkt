@@ -15,13 +15,13 @@
     (define/public (jm_init_1 _total)
     (let ()
       (let/ec jreturn
-        (set-field! f_currentReleaseIndex this 0)
-        (set-field! f_currentDestroyIndex this 0)
-        (set-field! f_total this _total))))
+        (JR.set-field! f_currentReleaseIndex this 0)
+        (JR.set-field! f_currentDestroyIndex this 0)
+        (JR.set-field! f_total this _total))))
     (define/public (jm_isPeaked_0)
     (let ()
       (let/ec jreturn
-        (if (>= (get-field f_currentDestroyIndex this) (get-field f_total this))
+        (if (>= (JR.get-field f_currentDestroyIndex this) (JR.get-field f_total this))
             (begin
             (jreturn #t))
             (begin
@@ -29,7 +29,7 @@
     (define/public (jm_howManyLeft_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (- (get-field f_total this) (get-field f_currentDestroyIndex this)))))))))
+        (jreturn (JR.i32 (- (JR.get-field f_total this) (JR.get-field f_currentDestroyIndex this)))))))))
 (define (BasicGameInfoFactory.jclassValue) BasicGameInfoFactory%)
 
 (define BasicGameInfoFactory.jcell_SINGLETON 'jnone)

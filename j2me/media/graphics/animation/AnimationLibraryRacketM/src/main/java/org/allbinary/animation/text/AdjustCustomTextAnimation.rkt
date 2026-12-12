@@ -28,23 +28,23 @@
     (define/override (jm_getDx_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dx this)))))
+        (jreturn (JR.get-field f_dx this)))))
     (define/override (jm_setDx_1 _dx)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this _dx))))
+        (JR.set-field! f_dx this _dx))))
     (define/override (jm_getDy_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dy this)))))
+        (jreturn (JR.get-field f_dy this)))))
     (define/override (jm_setDy_1 _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dy this _dy))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
+        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))))
 (define (AdjustCustomTextAnimation.jclassValue) AdjustCustomTextAnimation%)
 
 (JR.registerClass! AdjustCustomTextAnimation% CustomTextAnimation% #f)
@@ -56,8 +56,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (AdjustCustomTextAnimation.jnew_5 _text _fontSize _dx _dy _animationBehavior)
   (JR.clinitChain CustomTextAnimation%)
   (define this (new AdjustCustomTextAnimation% [jclass "AdjustCustomTextAnimation"]))

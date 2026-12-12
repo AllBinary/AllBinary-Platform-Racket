@@ -33,26 +33,26 @@
     (let ([_originalImage2 JR.null][_openGLESImage JR.null][_originalSwtImage JR.null][_gc JR.null][_copySwtImage JR.null][_swtImage JR.null])
       (let/ec jreturn
         (set! _originalImage2 _originalImage)
-        (when (send (get-field f_features this) jm_isFeature_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_features this) jm_isFeature_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
-            (if (>= (send _image jm_getType_0) (OpenGLESImage.jstatic_TYPE))
+            (if (>= (JR.send _image jm_getType_0) (OpenGLESImage.jstatic_TYPE))
                 (begin
                 (set! _openGLESImage (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _image))
-                (set-field! f_angle (get-field f_openGLESImageProperties _openGLESImage) _totalAngle)
+                (JR.set-field! f_angle (JR.get-field f_openGLESImageProperties _openGLESImage) _totalAngle)
                 (jreturn (void)))
                 (begin
-                (PreLogUtil.jm_put_3 (JR.concat (JR.concat (JR.concat "OpenGL but image is: " (JR.str _image)) " type: ") (JR.str (send _image jm_getType_0))) this "rotateImage")))))
-        (set! _originalSwtImage (send _originalImage2 jm_getImage_0))
+                (PreLogUtil.jm_put_3 (JR.concat (JR.concat (JR.concat "OpenGL but image is: " (JR.str _image)) " type: ") (JR.str (JR.send _image jm_getType_0))) this "rotateImage")))))
+        (set! _originalSwtImage (JR.send _originalImage2 jm_getImage_0))
         (set! _gc JR.null)
         (set! _copySwtImage JR.null)
-        (if (send _image jm_isMutable_0)
+        (if (JR.send _image jm_isMutable_0)
             (begin
             (set! _swtImage _image)
-            (set! _copySwtImage (send _swtImage jm_getImage_0))
-            (set! _gc (send _swtImage jm_getGc_0))
-            (send (get-field f_imageSwtRotationUtil this) jm_rotateImage_4 _originalSwtImage _copySwtImage _gc _totalAngle))
+            (set! _copySwtImage (JR.send _swtImage jm_getImage_0))
+            (set! _gc (JR.send _swtImage jm_getGc_0))
+            (JR.send (JR.get-field f_imageSwtRotationUtil this) jm_rotateImage_4 _originalSwtImage _copySwtImage _gc _totalAngle))
             (begin
-            (PreLogUtil.jm_put_3 (JR.concat "No rotation for: " (send _image jm_toString_0)) this "rotateImage"))))))
+            (PreLogUtil.jm_put_3 (JR.concat "No rotation for: " (JR.send _image jm_toString_0)) this "rotateImage"))))))
     (define/public (jm_createRotatedImage_2 _originalImage _rotationInDegrees)
     (let ()
       (let/ec jreturn
@@ -66,8 +66,8 @@
 (define (ImageRotationUtil.jsetstatic_instance value) (set! ImageRotationUtil.jcell_instance value))
 
 (define (ImageRotationUtil.jinit_0 this)
-    (set-field! f_imageSwtRotationUtil this (ImageSwtRotationUtil.jm_getInstance_0))
-    (set-field! f_features this (Features.jm_getInstance_0))
+    (JR.set-field! f_imageSwtRotationUtil this (ImageSwtRotationUtil.jm_getInstance_0))
+    (JR.set-field! f_features this (Features.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (ImageRotationUtil.jnew_0)

@@ -43,20 +43,20 @@
     (define/override (jm_addListener_1 _renderer)
     (let ()
       (let/ec jreturn
-        (set-field! f_renderer this _renderer))))
+        (JR.set-field! f_renderer this _renderer))))
     (define/public (jm_update_1 _gl)
     (let ([_openGLESImage JR.null][_index JR.null])
       (let/ec jreturn
-        (set-field! f_gl this _gl)
+        (JR.set-field! f_gl this _gl)
         (begin
             (begin
-                (set! _index (JR.i32 (- (send (get-field f_list this) jm_size_0) 1)))
+                (set! _index (JR.i32 (- (JR.send (JR.get-field f_list this) jm_size_0) 1)))
                 (let/ec jbreak (let jloop () (when (>= _index 0)
                     (let/ec jcontinue
-                (set! _openGLESImage (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
+                (set! _openGLESImage (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
                 (when (not (eq? _openGLESImage (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE)))
                     (begin
-                    (send _openGLESImage jm_set_1 _gl))))
+                    (JR.send _openGLESImage jm_set_1 _gl))))
                     (set! _index (JR.i32 (- _index 1))) (jloop)))))))))
     (define/override (jm_createImage_3 _caller _width _height)
     (let ([_textureSize JR.null][_image2 JR.null][_image JR.null])
@@ -70,38 +70,38 @@
             (set! _textureSize (JR.i32 (+ _textureSize 1)))) (jloop))))
         (set! _width _textureSize)
         (set! _height _textureSize)
-        (set! _image2 (send (get-field f_imageCache this) jm_get_3 _caller _width _height))
-        (set! _image (send (get-field f_preResourceImageUtil this) jm_encapsulate_1 _image2))
+        (set! _image2 (JR.send (JR.get-field f_imageCache this) jm_get_3 _caller _width _height))
+        (set! _image (JR.send (JR.get-field f_preResourceImageUtil this) jm_encapsulate_1 _image2))
         (begin
             (when (not (eq? _image (NullImage.jstatic_NULL_IMAGE)))
                 (begin
-                (send (get-field f_list this) jm_add_1 _image))))
+                (JR.send (JR.get-field f_list this) jm_add_1 _image))))
         (jreturn _image))))
     (define/override (jm_createImageFromInputStream_2 _key _inputStream)
     (let ([_cachedImage JR.null][_image JR.null])
       (let/ec jreturn
-        (set! _cachedImage (send (get-field f_imageCache this) jm_getWithKey_1 _key))
-        (set! _image (send (get-field f_preResourceImageUtil this) jm_encapsulate_1 _cachedImage))
+        (set! _cachedImage (JR.send (JR.get-field f_imageCache this) jm_getWithKey_1 _key))
+        (set! _image (JR.send (JR.get-field f_preResourceImageUtil this) jm_encapsulate_1 _cachedImage))
         (begin
             (when (not (eq? _image (NullImage.jstatic_NULL_IMAGE)))
                 (begin
-                (send (get-field f_list this) jm_add_1 _image))))
+                (JR.send (JR.get-field f_list this) jm_add_1 _image))))
         (jreturn _image))))
     (define/public (jm_getGlP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gl this)))))
+        (jreturn (JR.get-field f_gl this)))))
     (define/override (jm_init_1 _image)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)) _e)))])
             (begin
-                (when (send (get-field f_list this) jm_contains_1 _image)
+                (when (JR.send (JR.get-field f_list this) jm_contains_1 _image)
                     (begin
                     (raise (JR.newException "RuntimeException"))))
-                (send (get-field f_list this) jm_add_1 _image))
-            (send (get-field f_renderer this) jm_add_1 _image)))))))
+                (JR.send (JR.get-field f_list this) jm_add_1 _image))
+            (JR.send (JR.get-field f_renderer this) jm_add_1 _image)))))))
 (define (OpenGLImageCache.jclassValue) OpenGLImageCache%)
 (JR.registerType "OpenGLImageCache" OpenGLImageCache%)
 
@@ -109,12 +109,12 @@
 
 (define (OpenGLImageCache.jinit_0 this)
   (ImageCache.jinit_0 this)
-    (set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
-    (set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
-    (set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
-    (set-field! f_lock this (SynchObject.jnew_0))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
-    (set-field! f_renderer this (AllBinaryRendererBase3.jnew_0))
+    (JR.set-field! f_imageCache this (ImageCacheFactory.jm_getInstance_0))
+    (JR.set-field! f_preResourceImageUtil this (PreResourceImageUtil.jm_getInstance_0))
+    (JR.set-field! f_gl this (NullGL10.jstatic_NULL_GL10))
+    (JR.set-field! f_lock this (SynchObject.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_renderer this (AllBinaryRendererBase3.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLImageCache.jnew_0)

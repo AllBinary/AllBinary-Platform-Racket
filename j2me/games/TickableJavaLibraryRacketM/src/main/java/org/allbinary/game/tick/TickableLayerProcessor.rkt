@@ -28,11 +28,11 @@
     (let ([_tickableInterface JR.null])
       (let/ec jreturn
         (set! _tickableInterface _layerInterface)
-        (send _tickableInterface jm_processTick_1 _allBinaryLayerManager))))
+        (JR.send _tickableInterface jm_processTick_1 _allBinaryLayerManager))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (if (send _layerInterface jm_implmentsTickableInterface_0)
+        (if (JR.send _layerInterface jm_implmentsTickableInterface_0)
             (begin
             (jreturn #t))
             (begin

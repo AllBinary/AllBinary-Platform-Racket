@@ -35,19 +35,19 @@
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_list this (BasicArrayListD.jnew_0)))))
+        (JR.set-field! f_list this (BasicArrayListD.jnew_0)))))
     (define/public (jm_getNexInstance_4 _hashtable _x _y _z)
     (let ([_commonStrings JR.null][_typeInteger JR.null][_layerInterfaceFactoryInterface JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_HASHTABLE_LABEL this)) jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable)) jm_toString_0) this (get-field f_GET_INSTANCE _commonStrings))
-        (set! _typeInteger (send _hashtable jm_get_1 (Layer.jstatic_ID)))
-        (set! _layerInterfaceFactoryInterface (vector-ref (get-field f_objectArray (get-field f_list this)) (JR.i32 (- (JR.i32 (JR.toIntegral _typeInteger)) 1))))
-        (jreturn (send _layerInterfaceFactoryInterface jm_getNextInstance_4 _hashtable _x _y _z)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_HASHTABLE_LABEL this)) jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _hashtable)) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings))
+        (set! _typeInteger (JR.send _hashtable jm_get_1 (Layer.jstatic_ID)))
+        (set! _layerInterfaceFactoryInterface (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) (JR.i32 (- (JR.i32 (JR.toIntegral _typeInteger)) 1))))
+        (jreturn (JR.send _layerInterfaceFactoryInterface jm_getNextInstance_4 _hashtable _x _y _z)))))
     (define/public (jm_add_1 _layerInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))))
 (define (LayerInterfaceFactory.jclassValue) LayerInterfaceFactory%)
 
 (define LayerInterfaceFactory.jcell_SINGLETON 'jnone)
@@ -57,9 +57,9 @@
 (define (LayerInterfaceFactory.jsetstatic_SINGLETON value) (set! LayerInterfaceFactory.jcell_SINGLETON value))
 
 (define (LayerInterfaceFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_list this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
-    (set-field! f_HASHTABLE_LABEL this "Hashtable: ")
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (JR.set-field! f_HASHTABLE_LABEL this "Hashtable: ")
   (void))
 (define (LayerInterfaceFactory.jnew_0)
   (define this (new LayerInterfaceFactory% [jclass "LayerInterfaceFactory"]))

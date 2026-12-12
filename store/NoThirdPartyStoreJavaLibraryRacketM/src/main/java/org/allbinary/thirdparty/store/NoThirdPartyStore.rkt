@@ -27,13 +27,13 @@
     (define/override (jm_authorize_1 _clientInformationInterface)
     (let ()
       (let/ec jreturn
-        (send this jm_setAuthorized_1 #t))))))
+        (JR.send this jm_setAuthorized_1 #t))))))
 (define (NoThirdPartyStore.jclassValue) NoThirdPartyStore%)
 
 (JR.registerClass! NoThirdPartyStore% ThirdPartyStore% #f)
 
 (define (NoThirdPartyStore.jinit_0 this)
-  (ThirdPartyStore.jinit_1 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+  (ThirdPartyStore.jinit_1 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

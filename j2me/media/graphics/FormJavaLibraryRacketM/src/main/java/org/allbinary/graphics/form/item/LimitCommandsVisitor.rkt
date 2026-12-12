@@ -33,11 +33,11 @@
       (let/ec jreturn
         (set! _command _anyType)
         (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
-        (if (or (or (or (get-field f_isNotSmallDisplay this) (= (send _command jm_getPriority_0) 1)) (eq? _command (get-field f_EXIT_COMMAND (GameCommandsFactory.jm_getInstance_0)))) (eq? _command (get-field f_EXIT_WITHOUT_PROGRESS_COMMAND (GameCommandsFactory.jm_getInstance_0))))
+        (if (or (or (or (JR.get-field f_isNotSmallDisplay this) (= (JR.send _command jm_getPriority_0) 1)) (eq? _command (JR.get-field f_EXIT_COMMAND (GameCommandsFactory.jm_getInstance_0)))) (eq? _command (JR.get-field f_EXIT_WITHOUT_PROGRESS_COMMAND (GameCommandsFactory.jm_getInstance_0))))
             (begin
-            (jreturn (get-field f_TRUE _booleanFactory)))
+            (jreturn (JR.get-field f_TRUE _booleanFactory)))
             (begin
-            (jreturn (get-field f_FALSE _booleanFactory)))))))))
+            (jreturn (JR.get-field f_FALSE _booleanFactory)))))))))
 (define (LimitCommandsVisitor.jclassValue) LimitCommandsVisitor%)
 
 (JR.registerClass! LimitCommandsVisitor% Visitor% #f)
@@ -48,7 +48,7 @@
     (let ([_displayInfo JR.null])
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set-field! f_isNotSmallDisplay this (or (and (send _displayInfo jm_isPortrait_0) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (send _displayInfo jm_isPortrait_0)) (> (send _displayInfo jm_getLastHeight_0) (get-field f_SMALL_HEIGHT (ScreenInfo.jm_getInstance_0)))))))))
+        (JR.set-field! f_isNotSmallDisplay this (or (and (JR.send _displayInfo jm_isPortrait_0) (> (JR.send _displayInfo jm_getLastHeight_0) (JR.get-field f_SMALL_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (JR.send _displayInfo jm_isPortrait_0)) (> (JR.send _displayInfo jm_getLastHeight_0) (JR.get-field f_SMALL_HEIGHT (ScreenInfo.jm_getInstance_0)))))))))
 (define (LimitCommandsVisitor.jnew_0)
   (JR.clinitChain Visitor%)
   (define this (new LimitCommandsVisitor% [jclass "LimitCommandsVisitor"]))

@@ -34,12 +34,12 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
-            (when (eq? (get-field f_hardwareInterface this) (NoHardware.jm_getInstance_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e))])
+            (when (eq? (JR.get-field f_hardwareInterface this) (NoHardware.jm_getInstance_0))
                 (begin
-                (set-field! f_hardwareInterface this (send (HardwareFactory.jm_getInstance_0) jm_getInstance_1 _operatingSystemInterface))))
-            (send (get-field f_logUtil this) jm_putF_3 "Found Hardware" this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))
-        (jreturn (get-field f_hardwareInterface this)))))))
+                (JR.set-field! f_hardwareInterface this (JR.send (HardwareFactory.jm_getInstance_0) jm_getInstance_1 _operatingSystemInterface))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Found Hardware" this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))
+        (jreturn (JR.get-field f_hardwareInterface this)))))))
 (define (SystemHardwareFactory.jclassValue) SystemHardwareFactory%)
 
 (define SystemHardwareFactory.jcell_instance 'jnone)
@@ -49,9 +49,9 @@
 (define (SystemHardwareFactory.jsetstatic_instance value) (set! SystemHardwareFactory.jcell_instance value))
 
 (define (SystemHardwareFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_hardwareInterface this (NoHardware.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_hardwareInterface this (NoHardware.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SystemHardwareFactory.jnew_0)
@@ -69,13 +69,13 @@
       (let/ec jreturn
         (set! _systemHardwareFactory (SystemHardwareFactory.jm_getInstance_0))
         (set! _osBuffer (StringMaker.jnew_0))
-        (send _osBuffer jm_append_1 "Hardware Info: \n")
-        (if (not (JR.null? (get-field f_hardwareInterface _systemHardwareFactory)))
+        (JR.send _osBuffer jm_append_1 "Hardware Info: \n")
+        (if (not (JR.null? (JR.get-field f_hardwareInterface _systemHardwareFactory)))
             (begin
-            (send _osBuffer jm_append_1 (JR.toString (get-field f_hardwareInterface _systemHardwareFactory))))
+            (JR.send _osBuffer jm_append_1 (JR.toString (JR.get-field f_hardwareInterface _systemHardwareFactory))))
             (begin
-            (send _osBuffer jm_append_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
-        (jreturn (send _osBuffer jm_toString_0)))))
+            (JR.send _osBuffer jm_append_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
+        (jreturn (JR.send _osBuffer jm_toString_0)))))
 
 
 

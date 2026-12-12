@@ -40,7 +40,7 @@
     (define/public (jm_difference_1 _hardwareInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
 (define (NoHardware.jclassValue) NoHardware%)
 
 (define NoHardware.jcell_instance 'jnone)

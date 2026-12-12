@@ -47,22 +47,22 @@
 (define (URLGLOBALS.jm_isTestingMode_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_isTestingMode_0)))))
+        (jreturn (JR.send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_isTestingMode_0)))))
 
 (define (URLGLOBALS.jm_getWebappPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getWebappPath_0)))))
+        (jreturn (JR.send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getWebappPath_0)))))
 
 (define (URLGLOBALS.jm_getTestHtmlPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getTestHtmlPath_0)))))
+        (jreturn (JR.send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getTestHtmlPath_0)))))
 
 (define (URLGLOBALS.jm_getMainPath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getMainPath_0)))))
+        (jreturn (JR.send (URLGLOBALS.jstatic_urlGlobalsInterface) jm_getMainPath_0)))))
 
 
 

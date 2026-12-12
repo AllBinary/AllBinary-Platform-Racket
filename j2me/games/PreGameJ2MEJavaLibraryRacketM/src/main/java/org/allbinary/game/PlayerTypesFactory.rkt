@@ -34,9 +34,9 @@
 (define (PlayerTypesFactory.jsetstatic_SINGLETON value) (set! PlayerTypesFactory.jcell_SINGLETON value))
 
 (define (PlayerTypesFactory.jinit_0 this)
-    (set-field! f_PLAYER_TYPE_ONE this (PlayerType.jnew_2 "Player Type One" 0))
-    (set-field! f_PLAYER_TYPE_TWO this (PlayerType.jnew_2 "Player Type Two" 1))
-    (set-field! f_PLAYER_TYPE_THREE this (PlayerType.jnew_2 "Player Type Three" 2))
+    (JR.set-field! f_PLAYER_TYPE_ONE this (PlayerType.jnew_2 "Player Type One" 0))
+    (JR.set-field! f_PLAYER_TYPE_TWO this (PlayerType.jnew_2 "Player Type Two" 1))
+    (JR.set-field! f_PLAYER_TYPE_THREE this (PlayerType.jnew_2 "Player Type Three" 2))
   (void))
 (define (PlayerTypesFactory.jnew_0)
   (define this (new PlayerTypesFactory% [jclass "PlayerTypesFactory"]))

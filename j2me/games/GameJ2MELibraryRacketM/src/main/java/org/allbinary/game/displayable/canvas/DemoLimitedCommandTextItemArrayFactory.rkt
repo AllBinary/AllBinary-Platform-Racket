@@ -27,7 +27,7 @@
     (define/public (jm_getCommandTextItemArrayFactory_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_commandTextItemArrayFactory this)))))))
+        (jreturn (JR.get-field f_commandTextItemArrayFactory this)))))))
 (define (DemoLimitedCommandTextItemArrayFactory.jclassValue) DemoLimitedCommandTextItemArrayFactory%)
 
 (define DemoLimitedCommandTextItemArrayFactory.jcell_instance 'jnone)
@@ -37,7 +37,7 @@
 (define (DemoLimitedCommandTextItemArrayFactory.jsetstatic_instance value) (set! DemoLimitedCommandTextItemArrayFactory.jcell_instance value))
 
 (define (DemoLimitedCommandTextItemArrayFactory.jinit_0 this)
-    (set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
+    (JR.set-field! f_commandTextItemArrayFactory this (CommandTextItemArrayFactory.jnew_1 (LimitCommandsVisitor.jnew_0)))
   (void))
 (define (DemoLimitedCommandTextItemArrayFactory.jnew_0)
   (define this (new DemoLimitedCommandTextItemArrayFactory% [jclass "DemoLimitedCommandTextItemArrayFactory"]))

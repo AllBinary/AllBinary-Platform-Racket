@@ -47,18 +47,18 @@
     (define/public (jm_init_0)
     (let ([_pooledThread JR.null][_i JR.null])
       (let/ec jreturn
-        (when (not (get-field f_isAlive this))
+        (when (not (JR.get-field f_isAlive this))
             (begin
-            (set-field! f_isAlive this #t)
-            (set-field! f_taskQueue this (BasicArrayListD.jnew_0))
+            (JR.set-field! f_isAlive this #t)
+            (JR.set-field! f_taskQueue this (BasicArrayListD.jnew_0))
             (set! _pooledThread JR.null)
             (begin
                 (set! _i 0)
-                (let/ec jbreak (let jloop () (when (< _i (get-field f_numThreads this))
+                (let/ec jbreak (let jloop () (when (< _i (JR.get-field f_numThreads this))
                     (let/ec jcontinue
                 (set! _pooledThread (PooledThread.jnew_1 this))
-                (send _pooledThread jm_setPriority_1 (get-field f_priority this))
-                (send _pooledThread jm_start_0))
+                (JR.send _pooledThread jm_setPriority_1 (JR.get-field f_priority this))
+                (JR.send _pooledThread jm_start_0))
                     (set! _i (JR.i32 (+ _i 1))) (jloop))))))))))
     (define/public (jm_runAPriorityTask_0)
     (let ()
@@ -68,86 +68,86 @@
     (let ([_size JR.null][_runnable JR.null][_lowerPriorityRunnable JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (when (not (get-field f_isAlive this))
+            (when (not (JR.get-field f_isAlive this))
                 (begin
-                (send this jm_init_0)))
+                (JR.send this jm_init_0)))
             (when (not (JR.null? _task))
                 (begin
-                (set! _size (send (get-field f_taskQueue this) jm_size_0))
+                (set! _size (JR.send (JR.get-field f_taskQueue this) jm_size_0))
                 (set! _runnable JR.null)
-                (set! _lowerPriorityRunnable (get-field f_NULL_PRIORITY_RUNNABLE (get-field f_threadObjectUtil this)))
+                (set! _lowerPriorityRunnable (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
                 (begin
                     (set! _index 0)
                     (let/ec jbreak (let jloop () (when (< _index _size)
                         (let/ec jcontinue
-                    (set! _runnable (send (get-field f_taskQueue this) jm_get_1 _index))
-                    (when (> (send _runnable jm_getPriority_0) (send _task jm_getPriority_0))
+                    (set! _runnable (JR.send (JR.get-field f_taskQueue this) jm_get_1 _index))
+                    (when (> (JR.send _runnable jm_getPriority_0) (JR.send _task jm_getPriority_0))
                         (begin
                         (set! _lowerPriorityRunnable _runnable)
                         (jbreak (void)))))
                         (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-                (if (eq? _lowerPriorityRunnable (get-field f_NULL_PRIORITY_RUNNABLE (get-field f_threadObjectUtil this)))
+                (if (eq? _lowerPriorityRunnable (JR.get-field f_NULL_PRIORITY_RUNNABLE (JR.get-field f_threadObjectUtil this)))
                     (begin
-                    (send (get-field f_taskQueue this) jm_add_1 _task))
+                    (JR.send (JR.get-field f_taskQueue this) jm_add_1 _task))
                     (begin
-                    (set! _index (send (get-field f_taskQueue this) jm_indexOf_1 _lowerPriorityRunnable))
-                    (send (get-field f_taskQueue this) jm_addAt_2 _index _task)))
-                (send this jm_notify_0)))))))
+                    (set! _index (JR.send (JR.get-field f_taskQueue this) jm_indexOf_1 _lowerPriorityRunnable))
+                    (JR.send (JR.get-field f_taskQueue this) jm_addAt_2 _index _task)))
+                (JR.send this jm_notify_0)))))))
     (define/public (jm_runTask_1 _task)
     (let ()
       (let/ec jreturn
         (begin
-            (when (not (get-field f_isAlive this))
+            (when (not (JR.get-field f_isAlive this))
                 (begin
-                (send this jm_init_0)))
+                (JR.send this jm_init_0)))
             (when (not (JR.null? _task))
                 (begin
-                (send (get-field f_taskQueue this) jm_add_1 _task)
-                (send this jm_notify_0)))))))
+                (JR.send (JR.get-field f_taskQueue this) jm_add_1 _task)
+                (JR.send this jm_notify_0)))))))
     (define/public (jm_getTask_0)
     (let ([_runnable JR.null])
       (let/ec jreturn
         (begin
-            (let/ec jbreak (let jloop () (when (= (send (get-field f_taskQueue this) jm_size_0) 0)
+            (let/ec jbreak (let jloop () (when (= (JR.send (JR.get-field f_taskQueue this) jm_size_0) 0)
                     (let/ec jcontinue
-                (when (not (get-field f_isAlive this))
+                (when (not (JR.get-field f_isAlive this))
                     (begin
-                    (jreturn (get-field f_NULL_RUNNABLE this))))
-                (send this jm_wait_0)) (jloop))))
-            (set! _runnable (send (get-field f_taskQueue this) jm_removeAt_1 0))
+                    (jreturn (JR.get-field f_NULL_RUNNABLE this))))
+                (JR.send this jm_wait_0)) (jloop))))
+            (set! _runnable (JR.send (JR.get-field f_taskQueue this) jm_removeAt_1 0))
             (jreturn _runnable)))))
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
         (begin
-            (when (get-field f_isAlive this)
+            (when (JR.get-field f_isAlive this)
                 (begin
-                (send (get-field f_taskQueue this) jm_clear_0)))))))
+                (JR.send (JR.get-field f_taskQueue this) jm_clear_0)))))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
         (begin
-            (when (get-field f_isAlive this)
+            (when (JR.get-field f_isAlive this)
                 (begin
-                (set-field! f_isAlive this #f)
-                (send (get-field f_taskQueue this) jm_clear_0)))))))
+                (JR.set-field! f_isAlive this #f)
+                (JR.send (JR.get-field f_taskQueue this) jm_clear_0)))))))
     (define/public (jm_join_0)
     (let ()
       (let/ec jreturn
         (begin
-            (set-field! f_isAlive this #f)
-            (send (get-field f_taskQueue this) jm_clear_0)
-            (send this jm_notifyAll_0)))))
+            (JR.set-field! f_isAlive this #f)
+            (JR.send (JR.get-field f_taskQueue this) jm_clear_0)
+            (JR.send this jm_notifyAll_0)))))
     (define/public (jm_isBusy_0)
     (let ()
       (let/ec jreturn
-        (when (not (get-field f_isAlive this))
+        (when (not (JR.get-field f_isAlive this))
             (begin
             (jreturn #f)))
-        (when (> (send (get-field f_taskQueue this) jm_size_0) 0)
+        (when (> (JR.send (JR.get-field f_taskQueue this) jm_size_0) 0)
             (begin
             (jreturn #t)))
-        (when (get-field f_runningTask this)
+        (when (JR.get-field f_runningTask this)
             (begin
             (jreturn #t)))
         (jreturn #f))))
@@ -157,10 +157,10 @@
     (define/public (jm_threadStopped_0)
     (let ()
       (let/ec jreturn
-        (when (= (get-field f_numThreads this) 1)
+        (when (= (JR.get-field f_numThreads this) 1)
             (begin
-            (set-field! f_isAlive this #f)
-            (send (get-field f_taskQueue this) jm_clear_0))))))
+            (JR.set-field! f_isAlive this #f)
+            (JR.send (JR.get-field f_taskQueue this) jm_clear_0))))))
     (define/public (jm_startTask_1 _task)
     (let ()
       (let/ec jreturn (void))))
@@ -170,7 +170,7 @@
     (define/public (jm_createName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_poolName this)) jm_append_1 (ThreadPool.jstatic_ROOT_NAME)) jm_appendint_1 (let ([jvalue (get-field f_threadID this)]) (set-field! f_threadID this (JR.i32 (+ (get-field f_threadID this) 1))) jvalue)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_poolName this)) jm_append_1 (ThreadPool.jstatic_ROOT_NAME)) jm_appendint_1 (let ([jvalue (JR.get-field f_threadID this)]) (JR.set-field! f_threadID this (JR.i32 (+ (JR.get-field f_threadID this) 1))) jvalue)) jm_toString_0)))))))
 (define (ThreadPool.jclassValue) ThreadPool%)
 
 (define ThreadPool.jcell_ROOT_NAME 'jnone)
@@ -186,23 +186,23 @@
 (define (ThreadPool.jsetstatic_NORMAL_PRIORITY value) (set! ThreadPool.jcell_NORMAL_PRIORITY value))
 
 (define (ThreadPool.jinit_3 this _poolName _numThreads _priority)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_NULL_RUNNABLE this (NullRunnable.jm_getInstance_0))
-    (set-field! f_threadPoolStrings this (ThreadPoolStrings.jm_getInstance_0))
-    (set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_NULL_RUNNABLE this (NullRunnable.jm_getInstance_0))
+    (JR.set-field! f_threadPoolStrings this (ThreadPoolStrings.jm_getInstance_0))
+    (JR.set-field! f_threadObjectUtil this (ThreadObjectUtil.jm_getInstance_0))
     
     
-    (set-field! f_isAlive this #f)
-    (set-field! f_taskQueue this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (JR.set-field! f_isAlive this #f)
+    (JR.set-field! f_taskQueue this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
     
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_poolName this _poolName)
-        (set-field! f_priority this _priority)
-        (set-field! f_numThreads this _numThreads))))
+        (JR.set-field! f_poolName this _poolName)
+        (JR.set-field! f_priority this _priority)
+        (JR.set-field! f_numThreads this _numThreads))))
 (define (ThreadPool.jnew_3 _poolName _numThreads _priority)
   (define this (new ThreadPool% [jclass "ThreadPool"]))
   (ThreadPool.jinit_3 this _poolName _numThreads _priority)

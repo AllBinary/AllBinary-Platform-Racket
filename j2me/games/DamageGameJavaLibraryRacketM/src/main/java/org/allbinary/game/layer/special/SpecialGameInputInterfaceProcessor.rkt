@@ -33,7 +33,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_specialGameInputInterface this _collidableDestroyableDamageableLayer))))
+        (JR.set-field! f_specialGameInputInterface this _collidableDestroyableDamageableLayer))))
 (define (SpecialGameInputInterfaceProcessor.jnew_1 _collidableDestroyableDamageableLayer)
   (JR.clinitChain GameInputProcessor%)
   (define this (new SpecialGameInputInterfaceProcessor% [jclass "SpecialGameInputInterfaceProcessor"]))

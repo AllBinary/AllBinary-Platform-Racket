@@ -29,7 +29,7 @@
     (define/public (jm_getInstanceForDevice_1 _deviceId)
     (let ([_playerInputId JR.null])
       (let/ec jreturn
-        (set! _playerInputId (send (get-field f_playerInputIdFactory this) jm_getPlayerForDevice_1 _deviceId))
+        (set! _playerInputId (JR.send (JR.get-field f_playerInputIdFactory this) jm_getPlayerForDevice_1 _deviceId))
         (jreturn (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _playerInputId)))))
     (define/public (jm_getInstanceForPlayer_1 _playerInputId)
     (let ()
@@ -43,7 +43,7 @@
             (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeAllListeners_0))
+            (JR.send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeAllListeners_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_removeListenerSingleThreaded_1 _eventListenerInterface)
     (let ([_index JR.null])
@@ -53,7 +53,7 @@
             (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListenerSingleThreaded_1 _eventListenerInterface))
+            (JR.send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListenerSingleThreaded_1 _eventListenerInterface))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ([_index JR.null])
@@ -63,7 +63,7 @@
             (set! _index (JR.i32 (- (JR.length (DownGameKeyEventHandler.jstatic_instanceArray)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListener_1 _eventListenerInterface))
+            (JR.send (vector-ref (DownGameKeyEventHandler.jstatic_instanceArray) _index) jm_removeListener_1 _eventListenerInterface))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (DownGameKeyEventHandler.jclassValue) DownGameKeyEventHandler%)
 (JR.registerType "DownGameKeyEventHandler" DownGameKeyEventHandler%)
@@ -88,7 +88,7 @@
 
 (define (DownGameKeyEventHandler.jinit_0 this)
   (DownGameKeyEventHandlerBase.jinit_0 this)
-    (set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
+    (JR.set-field! f_playerInputIdFactory this (LocalPlayerInputIdFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (DownGameKeyEventHandler.jnew_0)

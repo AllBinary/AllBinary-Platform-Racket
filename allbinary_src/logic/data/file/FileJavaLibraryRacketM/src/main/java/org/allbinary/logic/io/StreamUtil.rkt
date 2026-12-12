@@ -34,13 +34,13 @@
         (set! _len 0)
         (let/ec jbreak (let jloop () (when #t
                 (let/ec jcontinue
-            (set! _len (send _inputStream jm_read_3 _buffer 0 (JR.length _buffer)))
+            (set! _len (JR.send _inputStream jm_read_3 _buffer 0 (JR.length _buffer)))
             (if (not (= _len (JR.i32 (- 1))))
                 (begin
                 (void))
                 (begin
                 (jbreak (void))))
-            (send _outputStream jm_write_3 _buffer 0 _len)) (jloop))))
+            (JR.send _outputStream jm_write_3 _buffer 0 _len)) (jloop))))
         (jreturn _outputStream))))
     (define/public (jm_getByteArray_3 _inputStream _outputStream2 _byteArray)
     (let ([_outputStream JR.null])
@@ -48,20 +48,20 @@
         (set! _outputStream _outputStream2)
         (dynamic-wind void (lambda () (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (raise _e))])
-            (send this jm_get_3 _inputStream _outputStream _byteArray)
-            (jreturn (send _outputStream jm_toByteArray_0))))
+            (JR.send this jm_get_3 _inputStream _outputStream _byteArray)
+            (jreturn (JR.send _outputStream jm_toByteArray_0))))
             (lambda ()
-            (send this jm_close_1 _outputStream))))))
+            (JR.send this jm_close_1 _outputStream))))))
     (define/public (jm_close_1 _closeable)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CLOSE _commonStrings) _e)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CLOSE _commonStrings) _e)
             (jreturn #f))])
             (when (not (JR.null? _closeable))
                 (begin
-                (send _closeable jm_close_0)))
+                (JR.send _closeable jm_close_0)))
             (jreturn #t)))))))
 (define (StreamUtil.jclassValue) StreamUtil%)
 
@@ -72,7 +72,7 @@
 (define (StreamUtil.jsetstatic_instance value) (set! StreamUtil.jcell_instance value))
 
 (define (StreamUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (StreamUtil.jnew_0)

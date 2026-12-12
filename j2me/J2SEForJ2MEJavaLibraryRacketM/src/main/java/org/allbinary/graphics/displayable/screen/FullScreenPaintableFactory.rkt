@@ -32,7 +32,7 @@
 (define (FullScreenPaintableFactory.jsetstatic_instance value) (set! FullScreenPaintableFactory.jcell_instance value))
 
 (define (FullScreenPaintableFactory.jinit_0 this)
-    (set-field! f_paintable this (NullPaintable.jm_getInstance_0))
+    (JR.set-field! f_paintable this (NullPaintable.jm_getInstance_0))
   (void))
 (define (FullScreenPaintableFactory.jnew_0)
   (define this (new FullScreenPaintableFactory% [jclass "FullScreenPaintableFactory"]))

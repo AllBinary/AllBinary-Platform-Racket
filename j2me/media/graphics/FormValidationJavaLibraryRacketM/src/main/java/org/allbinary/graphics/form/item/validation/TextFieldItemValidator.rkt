@@ -35,38 +35,38 @@
     (let ([_booleanFactory JR.null][_result JR.null][_string JR.null][_textLength JR.null])
       (let/ec jreturn
         (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
-        (set! _result (get-field f_TRUE _booleanFactory))
-        (set! _string (send (get-field f_textFieldItem this) jm_getString_0))
+        (set! _result (JR.get-field f_TRUE _booleanFactory))
+        (set! _string (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))
         (set! _textLength (string-length _string))
-        (if (or (and (= _textLength 0) (get-field f_allowOnEmpty this)) (and (> _textLength (get-field f_min this)) (< _textLength (get-field f_max this))))
+        (if (or (and (= _textLength 0) (JR.get-field f_allowOnEmpty this)) (and (> _textLength (JR.get-field f_min this)) (< _textLength (JR.get-field f_max this))))
             (begin
             (void))
             (begin
-            (if (< _textLength (get-field f_min this))
+            (if (< _textLength (JR.get-field f_min this))
                 (begin
-                (set! _result (get-field f_FALSE _booleanFactory)))
-                (when (> _textLength (get-field f_max this))
+                (set! _result (JR.get-field f_FALSE _booleanFactory)))
+                (when (> _textLength (JR.get-field f_max this))
                 (begin
-                (set! _result (get-field f_FALSE _booleanFactory)))))))
+                (set! _result (JR.get-field f_FALSE _booleanFactory)))))))
         (jreturn _result))))
     (define/override (jm_toList_0)
     (let ([_list JR.null][_string JR.null][_textLength JR.null][_label JR.null][_name JR.null])
       (let/ec jreturn
         (set! _list (BasicArrayListD.jnew_0))
-        (set! _string (send (get-field f_textFieldItem this) jm_getString_0))
+        (set! _string (JR.send (JR.get-field f_textFieldItem this) jm_getString_0))
         (set! _textLength (string-length _string))
-        (if (and (> _textLength (get-field f_min this)) (< _textLength (get-field f_max this)))
+        (if (and (> _textLength (JR.get-field f_min this)) (< _textLength (JR.get-field f_max this)))
             (begin
             (void))
             (begin
-            (set! _label (send (get-field f_textFieldItem this) jm_getLabel_0))
+            (set! _label (JR.send (JR.get-field f_textFieldItem this) jm_getLabel_0))
             (set! _name (JR.substring _label 0 (JR.i32 (- (string-length _label) 2))))
-            (if (< _textLength (get-field f_min this))
+            (if (< _textLength (JR.get-field f_min this))
                 (begin
-                (send _list jm_add_1 (send (send (send (StringMaker.jnew_0) jm_append_1 _name) jm_append_1 " is to short") jm_toString_0)))
-                (when (> _textLength (get-field f_max this))
+                (JR.send _list jm_add_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _name) jm_append_1 " is to short") jm_toString_0)))
+                (when (> _textLength (JR.get-field f_max this))
                 (begin
-                (send _list jm_add_1 (send (send (send (StringMaker.jnew_0) jm_append_1 _name) jm_append_1 " is to long") jm_toString_0)))))))
+                (JR.send _list jm_add_1 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 _name) jm_append_1 " is to long") jm_toString_0)))))))
         (jreturn _list))))))
 (define (TextFieldItemValidator.jclassValue) TextFieldItemValidator%)
 
@@ -80,10 +80,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_textFieldItem this _textFieldItem)
-        (set-field! f_min this _min)
-        (set-field! f_max this _max)
-        (set-field! f_allowOnEmpty this _allowOnEmpty))))
+        (JR.set-field! f_textFieldItem this _textFieldItem)
+        (JR.set-field! f_min this _min)
+        (JR.set-field! f_max this _max)
+        (JR.set-field! f_allowOnEmpty this _allowOnEmpty))))
 (define (TextFieldItemValidator.jnew_4 _textFieldItem _min _max _allowOnEmpty)
   (JR.clinitChain ValidatorBase%)
   (define this (new TextFieldItemValidator% [jclass "TextFieldItemValidator"]))

@@ -39,26 +39,26 @@
     (define/public (jm_getFilesAsStringArrayForPath_1 _currentDirPath)
     (let ()
       (let/ec jreturn
-        (jreturn (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
+        (jreturn (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
     (define/public (jm_readAsString_1 _fileName)
     (let ([_bytes JR.null])
       (let/ec jreturn
         (set! _bytes (JR.newTypedArray #\B 0 1000000))
-        (jreturn (send this jm_readAsString_2 _fileName _bytes)))))
+        (jreturn (JR.send this jm_readAsString_2 _fileName _bytes)))))
     (define/public (jm_readAsString_2 _fileName _bytes)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_close_1 _closeable)
     (let ([_inputStream JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CLOSE (get-field f_commonStrings this)) _e)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CLOSE (JR.get-field f_commonStrings this)) _e)
             (jreturn #f))])
             (when (not (JR.null? _closeable))
                 (begin
                 (set! _inputStream _closeable)
-                (send _inputStream jm_close_0)))
+                (JR.send _inputStream jm_close_0)))
             (jreturn #t)))))))
 (define (AbFileSystem.jclassValue) AbFileSystem%)
 
@@ -69,8 +69,8 @@
 (define (AbFileSystem.jsetstatic_instance value) (set! AbFileSystem.jcell_instance value))
 
 (define (AbFileSystem.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (AbFileSystem.jnew_0)
   (define this (new AbFileSystem% [jclass "AbFileSystem"]))

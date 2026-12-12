@@ -30,14 +30,14 @@
 (JR.registerClass! BasicArrayListS% BasicArrayList% #f)
 
 (define (BasicArrayListS.jinit_1 this _size)
-  (BasicArrayList.jinit_1 this (get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
+  (BasicArrayList.jinit_1 this (JR.get-field f_NULL_OBJECT_ARRAY (NullUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
         (when (< _size 0)
             (begin
-            (raise (JR.newException "IllegalArgumentException" (send (send (send (StringMaker.jnew_0) jm_append_1 "Init Size Exception: ") jm_appendint_1 _size) jm_toString_0)))))
-        (set-field! f_objectArray this (JR.newArray JR.null _size)))))
+            (raise (JR.newException "IllegalArgumentException" (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Init Size Exception: ") jm_appendint_1 _size) jm_toString_0)))))
+        (JR.set-field! f_objectArray this (JR.newArray JR.null _size)))))
 (define (BasicArrayListS.jnew_1 _size)
   (JR.clinitChain BasicArrayList%)
   (define this (new BasicArrayListS% [jclass "BasicArrayListS"]))

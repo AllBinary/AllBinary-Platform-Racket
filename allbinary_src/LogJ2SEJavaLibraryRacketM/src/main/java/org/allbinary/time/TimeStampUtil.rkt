@@ -30,8 +30,8 @@
     (let ([_calendar JR.null][_date JR.null])
       (let/ec jreturn
         (set! _calendar (Calendar.jm_getInstance_0))
-        (set! _date (send _calendar jm_getTime_0))
-        (jreturn (send (get-field f_simpleDataFormat this) jm_format_1 _date)))))))
+        (set! _date (JR.send _calendar jm_getTime_0))
+        (jreturn (JR.send (JR.get-field f_simpleDataFormat this) jm_format_1 _date)))))))
 (define (TimeStampUtil.jclassValue) TimeStampUtil%)
 
 (define TimeStampUtil.jcell_instance 'jnone)
@@ -41,7 +41,7 @@
 (define (TimeStampUtil.jsetstatic_instance value) (set! TimeStampUtil.jcell_instance value))
 
 (define (TimeStampUtil.jinit_0 this)
-    (set-field! f_simpleDataFormat this (SimpleDateFormat.jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
+    (JR.set-field! f_simpleDataFormat this (SimpleDateFormat.jnew_1 "yyyy-MM-dd HH:mm:ss.SSS"))
     (let ()
       (let/ec jreturn (void))))
 (define (TimeStampUtil.jnew_0)

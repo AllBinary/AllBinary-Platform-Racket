@@ -35,7 +35,7 @@
   (GenericOperatingSystem.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (set-field! f_scalable this #t))))
+        (JR.set-field! f_scalable this #t))))
 (define (SolarisOS.jnew_0)
   (JR.clinitChain GenericOperatingSystem%)
   (define this (new SolarisOS% [jclass "SolarisOS"]))

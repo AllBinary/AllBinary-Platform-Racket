@@ -37,11 +37,11 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "Memory: Free: ")
-        (send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
-        (send _stringBuffer jm_append_1 " Total: ")
-        (send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 "Memory: Free: ")
+        (JR.send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
+        (JR.send _stringBuffer jm_append_1 " Total: ")
+        (JR.send _stringBuffer jm_appendlong_1 (JR.className (Runtime.jm_getRuntime_0)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

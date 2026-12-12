@@ -35,7 +35,7 @@
 (JR.registerClass! NullRotationAnimation2% NullRotationAnimation% #f)
 
 (define (NullRotationAnimation2.jinit_0 this)
-  (NullRotationAnimation.jinit_3 this (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) (IndexedAnimationBehavior.jnew_2 1 250))
+  (NullRotationAnimation.jinit_3 this (AngleInfo.jm_getInstance_1 (JR.get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) (IndexedAnimationBehavior.jnew_2 1 250))
     (let ()
       (let/ec jreturn
         (void))))

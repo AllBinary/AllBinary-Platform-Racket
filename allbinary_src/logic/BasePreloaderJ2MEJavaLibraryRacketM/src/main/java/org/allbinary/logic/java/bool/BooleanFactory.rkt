@@ -34,9 +34,9 @@
       (let/ec jreturn
         (if _bool
             (begin
-            (jreturn (get-field f_TRUE_STRING this)))
+            (jreturn (JR.get-field f_TRUE_STRING this)))
             (begin
-            (jreturn (get-field f_FALSE_STRING this)))))))))
+            (jreturn (JR.get-field f_FALSE_STRING this)))))))))
 (define (BooleanFactory.jclassValue) BooleanFactory%)
 (JR.registerType "BooleanFactory" BooleanFactory%)
 
@@ -47,12 +47,12 @@
 (define (BooleanFactory.jsetstatic_instance value) (set! BooleanFactory.jcell_instance value))
 
 (define (BooleanFactory.jinit_0 this)
-    (set-field! f_TRUE this #t)
-    (set-field! f_FALSE this #f)
-    (set-field! f_TRUE_STRING this (JR.str (get-field f_TRUE this)))
-    (set-field! f_FALSE_STRING this (JR.str (get-field f_FALSE this)))
-    (set-field! f_YES this "yes")
-    (set-field! f_NO this "no")
+    (JR.set-field! f_TRUE this #t)
+    (JR.set-field! f_FALSE this #f)
+    (JR.set-field! f_TRUE_STRING this (JR.str (JR.get-field f_TRUE this)))
+    (JR.set-field! f_FALSE_STRING this (JR.str (JR.get-field f_FALSE this)))
+    (JR.set-field! f_YES this "yes")
+    (JR.set-field! f_NO this "no")
   (void))
 (define (BooleanFactory.jnew_0)
   (define this (new BooleanFactory% [jclass "BooleanFactory"]))

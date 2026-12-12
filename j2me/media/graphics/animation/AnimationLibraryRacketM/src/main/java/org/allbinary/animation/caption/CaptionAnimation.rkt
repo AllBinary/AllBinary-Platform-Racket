@@ -35,13 +35,13 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_captionDx this))) (JR.i32 (+ _y (get-field f_captionDy this))))
-        (send (get-field f_overlayAnimationInterface this) jm_paintXY_3 _graphics (JR.i32 (+ (JR.i32 (+ _x (get-field f_captionDx this))) (get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (get-field f_captionDy this))) (get-field f_dy this)))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.i32 (+ _y (JR.get-field f_captionDy this))))
+        (JR.send (JR.get-field f_overlayAnimationInterface this) jm_paintXY_3 _graphics (JR.i32 (+ (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (JR.get-field f_captionDy this))) (JR.get-field f_dy this)))))))
     (define/override (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ _x (get-field f_captionDx this))) (JR.i32 (+ _y (get-field f_captionDy this))) _z)
-        (send (get-field f_overlayAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (get-field f_captionDx this))) (get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (get-field f_captionDy this))) (get-field f_dy this))) _z))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.i32 (+ _y (JR.get-field f_captionDy this))) _z)
+        (JR.send (JR.get-field f_overlayAnimationInterface this) jm_paintThreedXYZ_4 _graphics (JR.i32 (+ (JR.i32 (+ _x (JR.get-field f_captionDx this))) (JR.get-field f_dx this))) (JR.i32 (+ (JR.i32 (+ _y (JR.get-field f_captionDy this))) (JR.get-field f_dy this))) _z))))))
 (define (CaptionAnimation.jclassValue) CaptionAnimation%)
 
 (JR.registerClass! CaptionAnimation% Animation% #f)
@@ -56,12 +56,12 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_overlayAnimationInterface this _overlayAnimationInterface)
-        (set-field! f_captionDx this _captionDx)
-        (set-field! f_captionDy this _captionDy)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_overlayAnimationInterface this _overlayAnimationInterface)
+        (JR.set-field! f_captionDx this _captionDx)
+        (JR.set-field! f_captionDy this _captionDy)
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (CaptionAnimation.jnew_6 _animationInterface _overlayAnimationInterface _captionDx _captionDy _dx _dy)
   (JR.clinitChain Animation%)
   (define this (new CaptionAnimation% [jclass "CaptionAnimation"]))

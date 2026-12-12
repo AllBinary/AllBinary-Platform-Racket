@@ -27,7 +27,7 @@
     (define/override (jm_getDefault_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (MotionLaptopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
+        (jreturn (JR.send (MotionLaptopDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (MotionLaptopGameInputMapping.jclassValue) MotionLaptopGameInputMapping%)
 
 (JR.registerClass! MotionLaptopGameInputMapping% PCGameInputMapping% #f)

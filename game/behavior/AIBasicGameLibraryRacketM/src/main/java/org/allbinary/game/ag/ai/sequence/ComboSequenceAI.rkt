@@ -26,13 +26,13 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_artificialIntelligenceInterfaceArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _artificialIntelligenceInterfaceArray (send this jm_getArtificialIntelligenceInterface_0))
+        (set! _artificialIntelligenceInterfaceArray (JR.send this jm_getArtificialIntelligenceInterface_0))
         (set! _size (JR.length _artificialIntelligenceInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send this jm_setIndex_1 _index)
+            (JR.send this jm_setIndex_1 _index)
             (super jm_processAI_1 _allBinaryLayerManager))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (ComboSequenceAI.jclassValue) ComboSequenceAI%)

@@ -37,30 +37,30 @@
     (define/public (jm_createImageForRotation_1 _originalImage)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_createImage_1 _originalImage)))))
+        (jreturn (JR.send this jm_createImage_1 _originalImage)))))
     (define/public (jm_createImage_1 _originalImage)
     (let ([_image JR.null])
       (let/ec jreturn
-        (when (not (send (get-field f_features this) jm_isFeature_1 (get-field f_POST_IMAGE_LOADING_MODIFICATION (get-field f_gameFeatureFactory this))))
+        (when (not (JR.send (JR.get-field f_features this) jm_isFeature_1 (JR.get-field f_POST_IMAGE_LOADING_MODIFICATION (JR.get-field f_gameFeatureFactory this))))
             (begin
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_NO_COPY this) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) (JR.newException "Exception"))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_NO_COPY this) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) (JR.newException "Exception"))
             (jreturn _originalImage)))
-        (set! _image (send (get-field f_imageCreationUtil this) jm_createImageWH_2 (send _originalImage jm_getWidth_0) (send _originalImage jm_getHeight_0)))
-        (if (send _image jm_isMutable_0)
+        (set! _image (JR.send (JR.get-field f_imageCreationUtil this) jm_createImageWH_2 (JR.send _originalImage jm_getWidth_0) (JR.send _originalImage jm_getHeight_0)))
+        (if (JR.send _image jm_isMutable_0)
             (begin
-            (JR.className (send _image jm_getGraphics_0))
+            (JR.className (JR.send _image jm_getGraphics_0))
             (jreturn _image))
             (begin
             (raise (JR.newException "Exception" "Not Mutable")))))))
     (define/public (jm_createImageScale_3 _originalImage _canvasScale _resize)
     (let ([_newWidth JR.null][_newHeight JR.null][_image JR.null][_halfWidthDelta JR.null][_halfHeightDelta JR.null][_graphics JR.null])
       (let/ec jreturn
-        (when (not (send (get-field f_features this) jm_isFeature_1 (get-field f_POST_IMAGE_LOADING_MODIFICATION (get-field f_gameFeatureFactory this))))
+        (when (not (JR.send (JR.get-field f_features this) jm_isFeature_1 (JR.get-field f_POST_IMAGE_LOADING_MODIFICATION (JR.get-field f_gameFeatureFactory this))))
             (begin
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_NO_COPY this) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) (JR.newException "Exception"))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_NO_COPY this) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) (JR.newException "Exception"))
             (jreturn _originalImage)))
-        (set! _newWidth (JR.d2i (* (JR.toDouble (send _originalImage jm_getWidth_0)) _canvasScale)))
-        (set! _newHeight (JR.d2i (* (JR.toDouble (send _originalImage jm_getHeight_0)) _canvasScale)))
+        (set! _newWidth (JR.d2i (* (JR.toDouble (JR.send _originalImage jm_getWidth_0)) _canvasScale)))
+        (set! _newHeight (JR.d2i (* (JR.toDouble (JR.send _originalImage jm_getHeight_0)) _canvasScale)))
         (when _resize
             (begin
             (when (< _newWidth _newHeight)
@@ -69,13 +69,13 @@
             (when (< _newHeight _newWidth)
                 (begin
                 (set! _newHeight _newWidth)))))
-        (set! _image (send (get-field f_imageCreationUtil this) jm_createImageWH_2 _newWidth _newHeight))
-        (if (send _image jm_isMutable_0)
+        (set! _image (JR.send (JR.get-field f_imageCreationUtil this) jm_createImageWH_2 _newWidth _newHeight))
+        (if (JR.send _image jm_isMutable_0)
             (begin
-            (set! _halfWidthDelta (JR.idiv (JR.i32 (- _newWidth (send _originalImage jm_getWidth_0))) 2))
-            (set! _halfHeightDelta (JR.idiv (JR.i32 (- _newHeight (send _originalImage jm_getHeight_0))) 2))
-            (set! _graphics (send _image jm_getGraphics_0))
-            (send _graphics jm_drawImage_4 _originalImage _halfWidthDelta _halfHeightDelta (get-field f_anchor this))
+            (set! _halfWidthDelta (JR.idiv (JR.i32 (- _newWidth (JR.send _originalImage jm_getWidth_0))) 2))
+            (set! _halfHeightDelta (JR.idiv (JR.i32 (- _newHeight (JR.send _originalImage jm_getHeight_0))) 2))
+            (set! _graphics (JR.send _image jm_getGraphics_0))
+            (JR.send _graphics jm_drawImage_4 _originalImage _halfWidthDelta _halfHeightDelta (JR.get-field f_anchor this))
             (jreturn _image))
             (begin
             (raise (JR.newException "Exception" "Not Mutable")))))))))
@@ -88,13 +88,13 @@
 (define (ImageCopyUtil.jsetstatic_instance value) (set! ImageCopyUtil.jcell_instance value))
 
 (define (ImageCopyUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
-    (set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
-    (set-field! f_features this (Features.jm_getInstance_0))
-    (set-field! f_NO_COPY this "J2ME does not need to copy images after initial loading")
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_imageCreationUtil this (ImageCreationUtil.jm_getInstance_0))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_gameFeatureFactory this (GameFeatureFactory.jm_getInstance_0))
+    (JR.set-field! f_features this (Features.jm_getInstance_0))
+    (JR.set-field! f_NO_COPY this "J2ME does not need to copy images after initial loading")
     (let ()
       (let/ec jreturn (void))))
 (define (ImageCopyUtil.jnew_0)

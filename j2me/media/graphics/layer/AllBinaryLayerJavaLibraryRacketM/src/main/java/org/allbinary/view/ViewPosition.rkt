@@ -28,38 +28,38 @@
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_allbinaryLayer this) jm_getXP_0)))))
+        (jreturn (JR.send (JR.get-field f_allbinaryLayer this) jm_getXP_0)))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_allbinaryLayer this) jm_getYP_0)))))
+        (jreturn (JR.send (JR.get-field f_allbinaryLayer this) jm_getYP_0)))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_allbinaryLayer this) jm_getZP_0)))))
+        (jreturn (JR.send (JR.get-field f_allbinaryLayer this) jm_getZP_0)))))
     (define/override (jm_getX2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (send this jm_getX_0) (send (get-field f_allbinaryLayer this) jm_getWidth_0)))))))
+        (jreturn (JR.i32 (+ (JR.send this jm_getX_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getWidth_0)))))))
     (define/override (jm_getY2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (send this jm_getY_0) (send (get-field f_allbinaryLayer this) jm_getHeight_0)))))))
+        (jreturn (JR.i32 (+ (JR.send this jm_getY_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getHeight_0)))))))
     (define/override (jm_getZ2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (JR.i64 (+ (send this jm_getZ_0) (send (get-field f_allbinaryLayer this) jm_getDepth_0))))))))
+        (jreturn (JR.i32 (JR.i64 (+ (JR.send this jm_getZ_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getDepth_0))))))))
     (define/override (jm_setAllbinaryLayer_1 _allbinaryLayer)
     (let ()
       (let/ec jreturn
-        (set-field! f_allbinaryLayer this _allbinaryLayer))))))
+        (JR.set-field! f_allbinaryLayer this _allbinaryLayer))))))
 (define (ViewPosition.jclassValue) ViewPosition%)
 
 (JR.registerClass! ViewPosition% ViewPositionBase% #f)
 
 (define (ViewPosition.jinit_3 this _x _y _z)
   (ViewPositionBase.jinit_3 this _x _y _z)
-    (set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (JR.set-field! f_allbinaryLayer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void))))

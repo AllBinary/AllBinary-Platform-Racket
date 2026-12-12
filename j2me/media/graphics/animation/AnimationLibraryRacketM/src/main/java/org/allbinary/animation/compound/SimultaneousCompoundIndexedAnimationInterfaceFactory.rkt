@@ -32,7 +32,7 @@
     (define/override (jm_createAnimation_1 _animationArray)
     (let ()
       (let/ec jreturn
-        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (SimultaneousCompoundIndexedAnimation.jnew_2 _animationArray (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (SimultaneousCompoundIndexedAnimationInterfaceFactory.jclassValue) SimultaneousCompoundIndexedAnimationInterfaceFactory%)
 (JR.registerType "SimultaneousCompoundIndexedAnimationInterfaceFactory" SimultaneousCompoundIndexedAnimationInterfaceFactory%)
 

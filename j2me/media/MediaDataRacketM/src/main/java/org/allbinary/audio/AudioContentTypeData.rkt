@@ -25,14 +25,14 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (AudioContentTypeData.jclassValue) AudioContentTypeData%)
 
 (define (AudioContentTypeData.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (AudioContentTypeData.jnew_1 _name)
   (define this (new AudioContentTypeData% [jclass "AudioContentTypeData"]))
   (AudioContentTypeData.jinit_1 this _name)

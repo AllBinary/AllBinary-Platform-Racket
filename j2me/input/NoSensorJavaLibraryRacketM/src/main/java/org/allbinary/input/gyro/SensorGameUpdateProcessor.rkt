@@ -26,11 +26,11 @@
     (define/public (jm_setInputSensor_1 _inputSensor)
     (let ()
       (let/ec jreturn
-        (set-field! f_inputSensor this _inputSensor))))
+        (JR.set-field! f_inputSensor this _inputSensor))))
     (define/public (jm_getInputSensor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_inputSensor this)))))
+        (jreturn (JR.get-field f_inputSensor this)))))
     (define/public (jm_process_1 _anyType)
     (let ()
       (let/ec jreturn (void))))
@@ -40,7 +40,7 @@
     (define/public (jm_isAnySensor_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (get-field f_inputSensor this) (NoAllBinarySensor.jm_getInstance_0))
+        (if (eq? (JR.get-field f_inputSensor this) (NoAllBinarySensor.jm_getInstance_0))
             (begin
             (jreturn #f))
             (begin
@@ -48,11 +48,11 @@
     (define/public (jm_setNoSensors_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
+        (JR.send this jm_setInputSensor_1 (NoAllBinarySensor.jm_getInstance_0)))))))
 (define (SensorGameUpdateProcessor.jclassValue) SensorGameUpdateProcessor%)
 
 (define (SensorGameUpdateProcessor.jinit_0 this)
-    (set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
+    (JR.set-field! f_inputSensor this (NoAllBinarySensor.jm_getInstance_0))
   (void))
 (define (SensorGameUpdateProcessor.jnew_0)
   (define this (new SensorGameUpdateProcessor% [jclass "SensorGameUpdateProcessor"]))

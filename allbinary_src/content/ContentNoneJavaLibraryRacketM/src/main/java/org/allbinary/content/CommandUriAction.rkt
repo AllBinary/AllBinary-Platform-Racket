@@ -38,7 +38,7 @@
 (define (CommandUriAction.jsetstatic_instance value) (set! CommandUriAction.jcell_instance value))
 
 (define (CommandUriAction.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (CommandUriAction.jnew_0)
   (define this (new CommandUriAction% [jclass "CommandUriAction"]))

@@ -34,7 +34,7 @@
       (let/ec jreturn
         (void)
         (set! _inputFactory (InputFactory.jm_getInstance_0))
-        (send _inputFactory jm_add_2 (send this jm_getId_0) this))))
+        (JR.send _inputFactory jm_add_2 (JR.send this jm_getId_0) this))))
 (define (MotionGestureInput.jnew_2 _id _name)
   (JR.clinitChain Input%)
   (define this (new MotionGestureInput% [jclass "MotionGestureInput"]))

@@ -33,9 +33,9 @@
 (define (ThirdPartyMessageFactory.jsetstatic_instance value) (set! ThirdPartyMessageFactory.jcell_instance value))
 
 (define (ThirdPartyMessageFactory.jinit_0 this)
-    (set-field! f_AUTHORIZED this "Authorized")
-    (set-field! f_NOT_AUTHORIZED this "Not Authorized")
-    (set-field! f_LINKAGE_ERROR this "Linkage Error")
+    (JR.set-field! f_AUTHORIZED this "Authorized")
+    (JR.set-field! f_NOT_AUTHORIZED this "Not Authorized")
+    (JR.set-field! f_LINKAGE_ERROR this "Linkage Error")
   (void))
 (define (ThirdPartyMessageFactory.jnew_0)
   (define this (new ThirdPartyMessageFactory% [jclass "ThirdPartyMessageFactory"]))

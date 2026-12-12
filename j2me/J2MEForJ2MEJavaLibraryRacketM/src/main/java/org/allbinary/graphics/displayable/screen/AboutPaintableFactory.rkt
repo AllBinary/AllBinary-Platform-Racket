@@ -34,12 +34,12 @@
 (define (AboutPaintableFactory.jsetstatic_instance value) (set! AboutPaintableFactory.jcell_instance value))
 
 (define (AboutPaintableFactory.jinit_0 this)
-    (set-field! f_paintableArray this (vector (NullPaintable.jm_getInstance_0)))
+    (JR.set-field! f_paintableArray this (vector (NullPaintable.jm_getInstance_0)))
     (let ([_INFO JR.null][_DEVELOPERS JR.null])
       (let/ec jreturn
-        (set! _INFO (vector "Built with the" "AllBinary Platform" (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Comments or Questions:" "support@allbinary.com"))
+        (set! _INFO (vector "Built with the" "AllBinary Platform" (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) "Comments or Questions:" "support@allbinary.com"))
         (set! _DEVELOPERS (vector "Developed By:" "Travis Berthelot"))
-        (set-field! f_paintableArray this (send (AboutPaintable.jm_getInstance_2 _INFO _DEVELOPERS) jm_getPaintableArrayInstance_0)))))
+        (JR.set-field! f_paintableArray this (JR.send (AboutPaintable.jm_getInstance_2 _INFO _DEVELOPERS) jm_getPaintableArrayInstance_0)))))
 (define (AboutPaintableFactory.jnew_0)
   (define this (new AboutPaintableFactory% [jclass "AboutPaintableFactory"]))
   (AboutPaintableFactory.jinit_0 this)

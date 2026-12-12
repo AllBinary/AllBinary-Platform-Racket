@@ -35,13 +35,13 @@
 (define LeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (LeftOrientationInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? LeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! LeftOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? LeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! LeftOrientationInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   LeftOrientationInputToGameKeyEventAction.jcell_instance)
 (define (LeftOrientationInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! LeftOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (LeftOrientationInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (OrientationMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (JR.get-field f_LEFT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (LeftOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (LeftOrientationInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! LeftOrientationInputToGameKeyEventAction.jcell_instance (LeftOrientationInputToGameKeyEventAction.jnew_0))))
         (jreturn (LeftOrientationInputToGameKeyEventAction.jstatic_instance)))))

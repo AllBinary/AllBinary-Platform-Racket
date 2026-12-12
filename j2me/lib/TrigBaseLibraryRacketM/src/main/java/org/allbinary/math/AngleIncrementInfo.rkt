@@ -36,31 +36,31 @@
     (define/public (jm_getFrameAngle_1 _frame)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_frameUtil this) jm_getFrameAngle_2 _frame (get-field f_angleIncrement this))))))
+        (jreturn (JR.send (JR.get-field f_frameUtil this) jm_getFrameAngle_2 _frame (JR.get-field f_angleIncrement this))))))
     (define/public (jm_getAngleIncrement_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_angleIncrement this)))))
+        (jreturn (JR.get-field f_angleIncrement this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 (AngleIncrementInfo.jstatic_INCREMENT)) jm_appendshort_1 (get-field f_angleIncrement this)) jm_toString_0)))))
+        (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (AngleIncrementInfo.jstatic_INCREMENT)) jm_appendshort_1 (JR.get-field f_angleIncrement this)) jm_toString_0)))))
     (define/public (jm_getClosestGeneralDirection_1 _angle)
     (let ([_closestDirection JR.null])
       (let/ec jreturn
-        (set! _closestDirection (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 360))
-        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (get-field f_UP_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
+        (set! _closestDirection (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 360))
+        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (JR.get-field f_UP_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
             (begin
-            (set! _closestDirection (get-field f_UP_FRAME this))))
-        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (get-field f_DOWN_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
+            (set! _closestDirection (JR.get-field f_UP_FRAME this))))
+        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (JR.get-field f_DOWN_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
             (begin
-            (set! _closestDirection (get-field f_DOWN_FRAME this))))
-        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (get-field f_LEFT_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
+            (set! _closestDirection (JR.get-field f_DOWN_FRAME this))))
+        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (JR.get-field f_LEFT_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
             (begin
-            (set! _closestDirection (get-field f_LEFT_FRAME this))))
-        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (get-field f_RIGHT_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
+            (set! _closestDirection (JR.get-field f_LEFT_FRAME this))))
+        (when (< (JR.i32 (- (JR.i32 (JR.toIntegral (JR.get-field f_RIGHT_FRAME this))) _angle)) (JR.i32 (- (JR.i32 (JR.toIntegral _closestDirection)) _angle)))
             (begin
-            (set! _closestDirection (get-field f_RIGHT_FRAME this))))
+            (set! _closestDirection (JR.get-field f_RIGHT_FRAME this))))
         (jreturn (JR.i32 (JR.toIntegral _closestDirection))))))))
 (define (AngleIncrementInfo.jclassValue) AngleIncrementInfo%)
 (JR.registerType "AngleIncrementInfo" AngleIncrementInfo%)
@@ -77,16 +77,16 @@
     
     
     
-    (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
+    (JR.set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
     (let ([_angleFactory JR.null][_smallIntegerSingletonFactory JR.null])
       (let/ec jreturn
-        (set-field! f_angleIncrement this _angleIncrement)
+        (JR.set-field! f_angleIncrement this _angleIncrement)
         (set! _angleFactory (AngleFactory.jm_getInstance_0))
         (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
-        (set-field! f_DOWN_FRAME this (send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (send (get-field f_DOWN _angleFactory) jm_getValue_0) (get-field f_angleIncrement this))))
-        (set-field! f_UP_FRAME this (send _smallIntegerSingletonFactory jm_getAt_1 (send (get-field f_UP _angleFactory) jm_getValue_0)))
-        (set-field! f_LEFT_FRAME this (send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (send (get-field f_LEFT _angleFactory) jm_getValue_0) (get-field f_angleIncrement this))))
-        (set-field! f_RIGHT_FRAME this (send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (send (get-field f_RIGHT _angleFactory) jm_getValue_0) (get-field f_angleIncrement this)))))))
+        (JR.set-field! f_DOWN_FRAME this (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (JR.send (JR.get-field f_DOWN _angleFactory) jm_getValue_0) (JR.get-field f_angleIncrement this))))
+        (JR.set-field! f_UP_FRAME this (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.send (JR.get-field f_UP _angleFactory) jm_getValue_0)))
+        (JR.set-field! f_LEFT_FRAME this (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (JR.send (JR.get-field f_LEFT _angleFactory) jm_getValue_0) (JR.get-field f_angleIncrement this))))
+        (JR.set-field! f_RIGHT_FRAME this (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.idiv (JR.send (JR.get-field f_RIGHT _angleFactory) jm_getValue_0) (JR.get-field f_angleIncrement this)))))))
 (define (AngleIncrementInfo.jnew_1 _angleIncrement)
   (define this (new AngleIncrementInfo% [jclass "AngleIncrementInfo"]))
   (AngleIncrementInfo.jinit_1 this _angleIncrement)

@@ -27,7 +27,7 @@
     (let ([_gameInitializedListenerInterface JR.null])
       (let/ec jreturn
         (set! _gameInitializedListenerInterface _eventListenerInterface)
-        (send _gameInitializedListenerInterface jm_onGameInitialized_1 _eventObject))))))
+        (JR.send _gameInitializedListenerInterface jm_onGameInitialized_1 _eventObject))))))
 (define (GameInitializedEventHandler.jclassValue) GameInitializedEventHandler%)
 
 (JR.registerClass! GameInitializedEventHandler% BasicEventHandler% #f)

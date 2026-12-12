@@ -36,7 +36,7 @@
 
 (define MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR 'jnone)
 (define (MultiplayerBehavior.jstatic_NULL_MULTIPLAYER_BEHAVIOR)
-  (when (eq? MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR 'jnone) (set! MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR (MultiplayerBehavior.jnew_1 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
+  (when (eq? MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR 'jnone) (set! MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR (MultiplayerBehavior.jnew_1 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))))
   MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR)
 (define (MultiplayerBehavior.jsetstatic_NULL_MULTIPLAYER_BEHAVIOR value) (set! MultiplayerBehavior.jcell_NULL_MULTIPLAYER_BEHAVIOR value))
 

@@ -37,14 +37,14 @@
     (define/public (jm_setAlpha_1 _alpha)
     (let ()
       (let/ec jreturn
-        (set-field! f_alphaP this _alpha))))
+        (JR.set-field! f_alphaP this _alpha))))
     (define/public (jm_nextFrame_0)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0)))))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.send this jm_getBasicColorP_0) (JR.send this jm_getColor_0)))))
     (define/public (jm_paintThreedXYZ_4 _graphics _x _y _z)
     (let ()
       (let/ec jreturn (void))))
@@ -55,32 +55,32 @@
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))
+        (jreturn (JR.get-field f_basicColor this)))))
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor)
-        (set-field! f_colorP this (JR.valueCall (get-field f_basicColor this) 'jm_intValue_0)))))
+        (JR.set-field! f_basicColor this _basicColor)
+        (JR.set-field! f_colorP this (JR.valueCall (JR.get-field f_basicColor this) 'jm_intValue_0)))))
     (define/public (jm_setBackgroundBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getChangeBasicColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_changeBasicColorP this)))))
+        (jreturn (JR.get-field f_changeBasicColorP this)))))
     (define/public (jm_changeBasicColor_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_changeBasicColorP this _basicColor)
-        (set-field! f_changeColorP this (JR.valueCall (get-field f_changeBasicColorP this) 'jm_intValue_0)))))
+        (JR.set-field! f_changeBasicColorP this _basicColor)
+        (JR.set-field! f_changeColorP this (JR.valueCall (JR.get-field f_changeBasicColorP this) 'jm_intValue_0)))))
     (define/public (jm_getChangeColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_changeColorP this)))))
+        (jreturn (JR.get-field f_changeColorP this)))))
     (define/public (jm_getColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_colorP this)))))
+        (jreturn (JR.get-field f_colorP this)))))
     (define/public (jm_setScale_2 _scaleX _scaleY)
     (let ()
       (let/ec jreturn (void))))
@@ -108,10 +108,10 @@
 (JR.registerType "Animation" Animation%)
 
 (define (Animation.jinit_0 this)
-    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
-    (set-field! f_changeBasicColorP this (get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_changeBasicColorP this (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0)))
     
     
     (let ()

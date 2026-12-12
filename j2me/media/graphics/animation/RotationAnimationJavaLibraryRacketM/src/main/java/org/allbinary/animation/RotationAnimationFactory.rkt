@@ -35,11 +35,11 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (NullRotationAnimation.jm_createTotalAngle_3 (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_totalAngle this) (AnimationBehavior.jm_getInstance_0))))))
+        (jreturn (NullRotationAnimation.jm_createTotalAngle_3 (AngleInfo.jm_getInstance_1 (JR.get-field f_angleIncrement this)) (JR.get-field f_totalAngle this) (AnimationBehavior.jm_getInstance_0))))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (NullRotationAnimation.jm_createTotalAngle_3 (AngleInfo.jm_getInstance_1 (get-field f_angleIncrement this)) (get-field f_totalAngle this) (AnimationBehavior.jm_getInstance_0))))))
+        (jreturn (NullRotationAnimation.jm_createTotalAngle_3 (AngleInfo.jm_getInstance_1 (JR.get-field f_angleIncrement this)) (JR.get-field f_totalAngle this) (AnimationBehavior.jm_getInstance_0))))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -50,8 +50,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_totalAngle this _totalAngle)
-        (set-field! f_angleIncrement this _angleIncrement))))
+        (JR.set-field! f_totalAngle this _totalAngle)
+        (JR.set-field! f_angleIncrement this _angleIncrement))))
 (define (RotationAnimationFactory.jnew_2 _totalAngle _angleIncrement)
   (define this (new RotationAnimationFactory% [jclass "RotationAnimationFactory"]))
   (RotationAnimationFactory.jinit_2 this _totalAngle _angleIncrement)
@@ -60,8 +60,8 @@
 (define (RotationAnimationFactory.jm_createFactory_0)
     (let ([_totalAngle JR.null])
       (let/ec jreturn
-        (set! _totalAngle (get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
-        (jreturn (RotationAnimationFactory.jnew_2 _totalAngle (JR.i16 (JR.idiv _totalAngle (send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))))))))
+        (set! _totalAngle (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)))
+        (jreturn (RotationAnimationFactory.jnew_2 _totalAngle (JR.i16 (JR.idiv _totalAngle (JR.send (GameConfigurationCentral.jm_getInstance_0) jm_getGameControlFidelity_0))))))))
 
 
 

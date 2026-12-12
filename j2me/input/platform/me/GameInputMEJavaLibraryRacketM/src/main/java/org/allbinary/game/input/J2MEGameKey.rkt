@@ -29,7 +29,7 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 "J2MEGameKey: ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "J2MEGameKey: ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
 (define (J2MEGameKey.jclassValue) J2MEGameKey%)
 
 (JR.registerClass! J2MEGameKey% Input% #f)
@@ -39,11 +39,11 @@
     (let ([_id JR.null][_inputFactory JR.null])
       (let/ec jreturn
         (void)
-        (set! _id (send this jm_getId_0))
+        (set! _id (JR.send this jm_getId_0))
         (when (>= _id 0)
             (begin
             (set! _inputFactory (InputFactory.jm_getInstance_0))
-            (send _inputFactory jm_add_2 _id this))))))
+            (JR.send _inputFactory jm_add_2 _id this))))))
 (define (J2MEGameKey.jnew_2 _key _keyName)
   (JR.clinitChain Input%)
   (define this (new J2MEGameKey% [jclass "J2MEGameKey"]))
@@ -54,12 +54,12 @@
   (JR.clinitChain Input%)
     (let ([_input JR.null])
       (let/ec jreturn
-        (set! _input (send (InputFactory.jm_getInstance_0) jm_getInstanceById_1 _keyCode))
+        (set! _input (JR.send (InputFactory.jm_getInstance_0) jm_getInstanceById_1 _keyCode))
         (if (not (JR.null? _input))
             (begin
-            (jreturn (send _input jm_getName_0)))
+            (jreturn (JR.send _input jm_getName_0)))
             (begin
-            (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 
 
 

@@ -32,7 +32,7 @@
     (let ([_features JR.null])
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
-        (if (or (send _features jm_isFeature_1 (get-field f_SINGLE_KEY_REPEAT_PRESS this)) (send _features jm_isFeature_1 (get-field f_SINGLE_KEY_PRESS this)))
+        (if (or (JR.send _features jm_isFeature_1 (JR.get-field f_SINGLE_KEY_REPEAT_PRESS this)) (JR.send _features jm_isFeature_1 (JR.get-field f_SINGLE_KEY_PRESS this)))
             (begin
             (jreturn #t))
             (begin
@@ -46,11 +46,11 @@
 (define (InputFeatureFactory.jsetstatic_instance value) (set! InputFeatureFactory.jcell_instance value))
 
 (define (InputFeatureFactory.jinit_0 this)
-    (set-field! f_REMOVE_DUPLICATE_KEY_PRESSES this (InputFeature.jnew_1 "Remove Duplicate Key Presses"))
-    (set-field! f_INPUT_MAPPING this (InputFeature.jnew_1 "Input Mapping"))
-    (set-field! f_MULTI_KEY_PRESS this (InputFeature.jnew_1 "Multi Key Press"))
-    (set-field! f_SINGLE_KEY_REPEAT_PRESS this (InputFeature.jnew_1 "Single Key Repeat Press"))
-    (set-field! f_SINGLE_KEY_PRESS this (InputFeature.jnew_1 "Single Key Press"))
+    (JR.set-field! f_REMOVE_DUPLICATE_KEY_PRESSES this (InputFeature.jnew_1 "Remove Duplicate Key Presses"))
+    (JR.set-field! f_INPUT_MAPPING this (InputFeature.jnew_1 "Input Mapping"))
+    (JR.set-field! f_MULTI_KEY_PRESS this (InputFeature.jnew_1 "Multi Key Press"))
+    (JR.set-field! f_SINGLE_KEY_REPEAT_PRESS this (InputFeature.jnew_1 "Single Key Repeat Press"))
+    (JR.set-field! f_SINGLE_KEY_PRESS this (InputFeature.jnew_1 "Single Key Press"))
     (let ()
       (let/ec jreturn (void))))
 (define (InputFeatureFactory.jnew_0)

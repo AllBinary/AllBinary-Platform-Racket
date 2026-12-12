@@ -29,25 +29,25 @@
     (define/public (jm_setText_1 _text)
     (let ()
       (let/ec jreturn
-        (set-field! f_text this _text))))
+        (JR.set-field! f_text this _text))))
     (define/public (jm_getText_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_text this)))))
+        (jreturn (JR.get-field f_text this)))))
     (define/public (jm_setLabel_1 _label)
     (let ()
       (let/ec jreturn
-        (set-field! f_label this _label))))
+        (JR.set-field! f_label this _label))))
     (define/public (jm_getLabel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_label this)))))))
+        (jreturn (JR.get-field f_label this)))))))
 (define (GameConfigurationTextInput.jclassValue) GameConfigurationTextInput%)
 (JR.registerType "GameConfigurationTextInput" GameConfigurationTextInput%)
 
 (define GameConfigurationTextInput.jcell_hashtable 'jnone)
 (define (GameConfigurationTextInput.jstatic_hashtable)
-  (when (eq? GameConfigurationTextInput.jcell_hashtable 'jnone) (set! GameConfigurationTextInput.jcell_hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
+  (when (eq? GameConfigurationTextInput.jcell_hashtable 'jnone) (set! GameConfigurationTextInput.jcell_hashtable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
   GameConfigurationTextInput.jcell_hashtable)
 (define (GameConfigurationTextInput.jsetstatic_hashtable value) (set! GameConfigurationTextInput.jcell_hashtable value))
 
@@ -64,13 +64,13 @@
 (define (GameConfigurationTextInput.jsetstatic_SIMULATOR_PORT value) (set! GameConfigurationTextInput.jcell_SIMULATOR_PORT value))
 
 (define (GameConfigurationTextInput.jinit_2 this _label _text)
-    (set-field! f_label this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (set-field! f_text this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_label this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_text this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (send this jm_setText_1 _text)
-        (send this jm_setLabel_1 _label)
-        (send (GameConfigurationTextInput.jstatic_hashtable) jm_put_2 (send this jm_getLabel_0) this))))
+        (JR.send this jm_setText_1 _text)
+        (JR.send this jm_setLabel_1 _label)
+        (JR.send (GameConfigurationTextInput.jstatic_hashtable) jm_put_2 (JR.send this jm_getLabel_0) this))))
 (define (GameConfigurationTextInput.jnew_2 _label _text)
   (define this (new GameConfigurationTextInput% [jclass "GameConfigurationTextInput"]))
   (GameConfigurationTextInput.jinit_2 this _label _text)
@@ -79,9 +79,9 @@
 (define (GameConfigurationTextInput.jm_update_1 _textField)
     (let ([_anyType JR.null][_gameConfigurationTextInput JR.null])
       (let/ec jreturn
-        (set! _anyType (send _textField jm_getLabel_0))
-        (set! _gameConfigurationTextInput (send (GameConfigurationTextInput.jstatic_hashtable) jm_get_1 _anyType))
-        (send _gameConfigurationTextInput jm_setText_1 (send _textField jm_getString_0)))))
+        (set! _anyType (JR.send _textField jm_getLabel_0))
+        (set! _gameConfigurationTextInput (JR.send (GameConfigurationTextInput.jstatic_hashtable) jm_get_1 _anyType))
+        (JR.send _gameConfigurationTextInput jm_setText_1 (JR.send _textField jm_getString_0)))))
 
 (define (GameConfigurationTextInput.jm_getHashtable_0)
     (let ()

@@ -41,12 +41,12 @@
     (let ([_progressCanvas JR.null][_paintableArray JR.null])
       (let/ec jreturn
         (set! _progressCanvas (ProgressCanvasFactory.jm_getInstance_0))
-        (send _progressCanvas jm_startBackground_1 _background)
+        (JR.send _progressCanvas jm_startBackground_1 _background)
         (set! _paintableArray (JR.newArray JR.null 2))
         (vector-set! _paintableArray 0 _progressCanvas)
-        (vector-set! _paintableArray 1 (send _demoCanvas jm_getDefaultPaintableInterface_0))
-        (send _demoCanvas jm_setDefaultPaintableInterface_1 (PaintableComposite.jnew_1 _paintableArray))
-        (send _demoCanvas jm_setPaintableInterface_1 (send _demoCanvas jm_getDefaultPaintableInterface_0)))))
+        (vector-set! _paintableArray 1 (JR.send _demoCanvas jm_getDefaultPaintableInterface_0))
+        (JR.send _demoCanvas jm_setDefaultPaintableInterface_1 (PaintableComposite.jnew_1 _paintableArray))
+        (JR.send _demoCanvas jm_setPaintableInterface_1 (JR.send _demoCanvas jm_getDefaultPaintableInterface_0)))))
 
 
 

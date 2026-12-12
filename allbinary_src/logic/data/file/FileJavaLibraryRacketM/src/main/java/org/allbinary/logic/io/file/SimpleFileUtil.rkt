@@ -44,7 +44,7 @@
     (define/public (jm_loadFileAsList_3 _inputStream _max _byteArray1)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_loadFileAsListReturnLine_4 _inputStream _max _byteArray1 0)))))
+        (jreturn (JR.send this jm_loadFileAsListReturnLine_4 _inputStream _max _byteArray1 0)))))
     (define/public (jm_loadFileAsListReturnLine_4 _inputStream _max _byteArray1 _includeReturnLine)
     (let ([_stringList JR.null][_byteArray JR.null][_outputStream2 JR.null][_size JR.null][_index JR.null][_startIndex JR.null][_returnLine JR.null][_s JR.null])
       (let/ec jreturn
@@ -52,13 +52,13 @@
         (when (JR.null? _inputStream)
             (begin
             (jreturn _stringList)))
-        (set! _byteArray (get-field f_NULL_BYTE_ARRAY (get-field f_nullUtil this)))
+        (set! _byteArray (JR.get-field f_NULL_BYTE_ARRAY (JR.get-field f_nullUtil this)))
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_streamUtil this) jm_close_1 _inputStream)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD (get-field f_commonStrings this)) _e))])
+            (JR.send (JR.get-field f_streamUtil this) jm_close_1 _inputStream)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)) _e))])
             (set! _outputStream2 (ByteArrayOutputStream.jnew_1 _max))
-            (set! _byteArray (send (get-field f_streamUtil this) jm_getByteArray_3 _inputStream _outputStream2 _byteArray1))
-            (send (get-field f_streamUtil this) jm_close_1 _inputStream))
+            (set! _byteArray (JR.send (JR.get-field f_streamUtil this) jm_getByteArray_3 _inputStream _outputStream2 _byteArray1))
+            (JR.send (JR.get-field f_streamUtil this) jm_close_1 _inputStream))
         (when (JR.null? _byteArray)
             (begin
             (jreturn _stringList)))
@@ -80,7 +80,7 @@
                     (begin
                     (set! _returnLine 0)))))
             (set! _s (JR.fromChars _byteArray _startIndex (JR.i32 (- (JR.i32 (- (JR.i32 (+ _index _includeReturnLine)) _returnLine)) _startIndex))))
-            (send _stringList jm_add_1 _s)
+            (JR.send _stringList jm_add_1 _s)
             (set! _index (JR.i32 (+ _index 1)))) (jloop))))
         (jreturn _stringList))))
     (define/public (jm_createStringFromArrayOfStrings_1 _stringArray)
@@ -92,9 +92,9 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send _stringMaker jm_append_1 (vector-ref _stringArray _index)))
+            (JR.send _stringMaker jm_append_1 (vector-ref _stringArray _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (jreturn (send _stringMaker jm_toString_0)))))))
+        (jreturn (JR.send _stringMaker jm_toString_0)))))))
 (define (SimpleFileUtil.jclassValue) SimpleFileUtil%)
 
 (define SimpleFileUtil.jcell_instance 'jnone)
@@ -104,12 +104,12 @@
 (define (SimpleFileUtil.jsetstatic_instance value) (set! SimpleFileUtil.jcell_instance value))
 
 (define (SimpleFileUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_NULL_WRITER this (SimpleFileUtil.jm_nullWriter_0))
-    (set-field! f_NULL_READER this (SimpleFileUtil.jm_nullReader_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
-    (set-field! f_streamUtil this (StreamUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_NULL_WRITER this (SimpleFileUtil.jm_nullWriter_0))
+    (JR.set-field! f_NULL_READER this (SimpleFileUtil.jm_nullReader_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (JR.set-field! f_streamUtil this (StreamUtil.jm_getInstance_0))
   (void))
 (define (SimpleFileUtil.jnew_0)
   (define this (new SimpleFileUtil% [jclass "SimpleFileUtil"]))

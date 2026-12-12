@@ -27,15 +27,15 @@
     (define/public (jm_init_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send this jm_setSource_1 _anyType))))
+        (JR.send this jm_setSource_1 _anyType))))
     (define/public (jm_setDemoGameMidletState_1 _demoGameMidletState)
     (let ()
       (let/ec jreturn
-        (set-field! f_demoGameMidletState this _demoGameMidletState))))
+        (JR.set-field! f_demoGameMidletState this _demoGameMidletState))))
     (define/public (jm_getDemoGameMidletState_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_demoGameMidletState this)))))))
+        (jreturn (JR.get-field f_demoGameMidletState this)))))))
 (define (DemoGameMidletEvent.jclassValue) DemoGameMidletEvent%)
 
 (JR.registerClass! DemoGameMidletEvent% AllBinaryEventObject% #f)
@@ -46,7 +46,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_demoGameMidletState this _demoGameMidletState))))
+        (JR.set-field! f_demoGameMidletState this _demoGameMidletState))))
 (define (DemoGameMidletEvent.jnew_2 _anyType _demoGameMidletState)
   (JR.clinitChain AllBinaryEventObject%)
   (define this (new DemoGameMidletEvent% [jclass "DemoGameMidletEvent"]))

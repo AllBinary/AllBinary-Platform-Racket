@@ -29,11 +29,11 @@
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_visitor JR.null][_inputProbability JR.null])
       (let/ec jreturn
-        (set! _visitor (send _hashtable jm_get_1 (BasicAI.jstatic_AI_VISITOR)))
+        (set! _visitor (JR.send _hashtable jm_get_1 (BasicAI.jstatic_AI_VISITOR)))
         (when (JR.null? _visitor)
             (begin
             (raise (JR.newException "Exception" "No Visitor Provided"))))
-        (set! _inputProbability (send _hashtable jm_get_1 (InputProbability.jstatic_INPUT_PROBABILITY)))
+        (set! _inputProbability (JR.send _hashtable jm_get_1 (InputProbability.jstatic_INPUT_PROBABILITY)))
         (jreturn (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)))))))
 (define (BasicRandomAIFactory.jclassValue) BasicRandomAIFactory%)
 

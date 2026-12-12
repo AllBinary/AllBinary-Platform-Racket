@@ -37,25 +37,25 @@
                 (begin
                 (set! _scaledWidth (JR.d2i (* _scaleX (JR.toDouble _width))))
                 (set! _scaledHeight (JR.d2i (* _scaleY (JR.toDouble _height))))
-                (set! _scaledImage (send (get-field f_imageScaleUtil this) jm_scale_3 _image _scaledWidth _scaledHeight)))))
+                (set! _scaledImage (JR.send (JR.get-field f_imageScaleUtil this) jm_scale_3 _image _scaledWidth _scaledHeight)))))
             (begin
             (set! _scaledImage _image)))
         (jreturn _scaledImage))))
     (define/public (jm_processAdjust_1 _baseImageAnimationFactory)
     (let ([_scaleProperties JR.null][_animationFactoryInitializationVisitor JR.null][_scaleX JR.null][_scaleY JR.null])
       (let/ec jreturn
-        (set! _scaleProperties (send _baseImageAnimationFactory jm_getScalePropertiesP_0))
-        (if (and (not (= (get-field f_scaleWidth _scaleProperties) 0)) (not (= (get-field f_scaleHeight _scaleProperties) 0)))
+        (set! _scaleProperties (JR.send _baseImageAnimationFactory jm_getScalePropertiesP_0))
+        (if (and (not (= (JR.get-field f_scaleWidth _scaleProperties) 0)) (not (= (JR.get-field f_scaleHeight _scaleProperties) 0)))
             (begin
-            (set! _animationFactoryInitializationVisitor (send _baseImageAnimationFactory jm_getAnimationFactoryInitializationVisitorP_0))
-            (set! _scaleX (/ (JR.toDouble (get-field f_scaleWidth _scaleProperties)) (JR.toDouble (get-field f_width _animationFactoryInitializationVisitor))))
-            (set! _scaleY (/ (JR.toDouble (get-field f_scaleHeight _scaleProperties)) (JR.toDouble (get-field f_height _animationFactoryInitializationVisitor))))
+            (set! _animationFactoryInitializationVisitor (JR.send _baseImageAnimationFactory jm_getAnimationFactoryInitializationVisitorP_0))
+            (set! _scaleX (/ (JR.toDouble (JR.get-field f_scaleWidth _scaleProperties)) (JR.toDouble (JR.get-field f_width _animationFactoryInitializationVisitor))))
+            (set! _scaleY (/ (JR.toDouble (JR.get-field f_scaleHeight _scaleProperties)) (JR.toDouble (JR.get-field f_height _animationFactoryInitializationVisitor))))
             (if (or (and (= _scaleX 1.0) (= _scaleY 1.0)) (or (= _scaleX 0.0) (= _scaleY 0.0)))
                 (begin
                 (void))
                 (begin
-                (set-field! f_dx _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX)))
-                (set-field! f_dy _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY))))))
+                (JR.set-field! f_dx _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (JR.get-field f_originalDx _animationFactoryInitializationVisitor)) _scaleX)))
+                (JR.set-field! f_dy _animationFactoryInitializationVisitor (JR.d2i (* (JR.toDouble (JR.get-field f_originalDy _animationFactoryInitializationVisitor)) _scaleY))))))
             (begin
             (void))))))))
 (define (AnimationFactoryImageScaleUtil.jclassValue) AnimationFactoryImageScaleUtil%)
@@ -67,7 +67,7 @@
 (define (AnimationFactoryImageScaleUtil.jsetstatic_instance value) (set! AnimationFactoryImageScaleUtil.jcell_instance value))
 
 (define (AnimationFactoryImageScaleUtil.jinit_0 this)
-    (set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
+    (JR.set-field! f_imageScaleUtil this (ImageJ2MEScaleUtil.jm_getInstance_0))
   (void))
 (define (AnimationFactoryImageScaleUtil.jnew_0)
   (define this (new AnimationFactoryImageScaleUtil% [jclass "AnimationFactoryImageScaleUtil"]))

@@ -24,7 +24,7 @@
     (define/public (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 _vector _pointsPerFrame)
     (let ([_size JR.null][_points JR.null][_nextBasicArrayList JR.null][_framePoints JR.null][_pointIndex JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _vector jm_size_0))
+        (set! _size (JR.send _vector jm_size_0))
         (set! _points (JR.newTypedArray #\I 0 _size _pointsPerFrame 2))
         (set! _nextBasicArrayList JR.null)
         (set! _framePoints JR.null)
@@ -32,8 +32,8 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _nextBasicArrayList (vector-ref (get-field f_objectArray _vector) _index))
-            (set! _framePoints (send this jm_toFrameArrayFromPointBasicArrayList_1 _nextBasicArrayList))
+            (set! _nextBasicArrayList (vector-ref (JR.get-field f_objectArray _vector) _index))
+            (set! _framePoints (JR.send this jm_toFrameArrayFromPointBasicArrayList_1 _nextBasicArrayList))
             (begin
                 (set! _pointIndex 0)
                 (let/ec jbreak (let jloop () (when (< _pointIndex (JR.length _framePoints))
@@ -46,7 +46,7 @@
     (define/public (jm_toAnimationArrayFromListOfPointList_1 _vector)
     (let ([_size JR.null][_points JR.null][_nextBasicArrayList JR.null][_framePoints JR.null][_pointIndex JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _vector jm_size_0))
+        (set! _size (JR.send _vector jm_size_0))
         (set! _points (JR.newTypedArray #\I 0 _size 0 0))
         (set! _nextBasicArrayList JR.null)
         (set! _framePoints JR.null)
@@ -54,8 +54,8 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _nextBasicArrayList (vector-ref (get-field f_objectArray _vector) _index))
-            (set! _framePoints (send this jm_toFrameArrayFromPointBasicArrayList_1 _nextBasicArrayList))
+            (set! _nextBasicArrayList (vector-ref (JR.get-field f_objectArray _vector) _index))
+            (set! _framePoints (JR.send this jm_toFrameArrayFromPointBasicArrayList_1 _nextBasicArrayList))
             (vector-set! _points _index (JR.newTypedArray #\I 0 (JR.length _framePoints) 2))
             (begin
                 (set! _pointIndex 0)
@@ -69,15 +69,15 @@
     (define/public (jm_toFrameArrayFromPointBasicArrayList_1 _list)
     (let ([_points JR.null][_size JR.null][_nextPoint JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _points (JR.newTypedArray #\I 0 (send _list jm_size_0) 2))
-        (set! _size (send _list jm_size_0))
+        (set! _points (JR.newTypedArray #\I 0 (JR.send _list jm_size_0) 2))
+        (set! _size (JR.send _list jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _nextPoint (vector-ref (get-field f_objectArray _list) _index))
-            (vector-set! (vector-ref _points _index) 0 (send _nextPoint jm_getX_0))
-            (vector-set! (vector-ref _points _index) 1 (send _nextPoint jm_getY_0)))
+            (set! _nextPoint (vector-ref (JR.get-field f_objectArray _list) _index))
+            (vector-set! (vector-ref _points _index) 0 (JR.send _nextPoint jm_getX_0))
+            (vector-set! (vector-ref _points _index) 1 (JR.send _nextPoint jm_getY_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _points))))))
 (define (VectorAnimationUtil.jclassValue) VectorAnimationUtil%)

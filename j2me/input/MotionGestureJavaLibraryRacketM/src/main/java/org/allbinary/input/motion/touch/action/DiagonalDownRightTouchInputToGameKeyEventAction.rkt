@@ -35,13 +35,13 @@
 (define DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DiagonalDownRightTouchInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance)
 (define (DiagonalDownRightTouchInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (DiagonalDownRightTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Down Right Action" (get-field f_DIAGONAL_DOWN_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Down Right Action" (JR.get-field f_DIAGONAL_DOWN_RIGHT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (DiagonalDownRightTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (DiagonalDownRightTouchInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! DiagonalDownRightTouchInputToGameKeyEventAction.jcell_instance (DiagonalDownRightTouchInputToGameKeyEventAction.jnew_0))))
         (jreturn (DiagonalDownRightTouchInputToGameKeyEventAction.jstatic_instance)))))

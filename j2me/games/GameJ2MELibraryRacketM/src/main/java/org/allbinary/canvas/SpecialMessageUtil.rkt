@@ -32,17 +32,17 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (Memory.jm_getInfo_0))
-        (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 (send (GameStatisticsFactory.jm_getInstance_0) jm_toString_0))
-        (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 " Option: ")
-        (if (send (Features.jm_getInstance_0) jm_isDefault_1 (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (Memory.jm_getInfo_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send (GameStatisticsFactory.jm_getInstance_0) jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 " Option: ")
+        (if (JR.send (Features.jm_getInstance_0) jm_isDefault_1 (JR.get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
-            (send _stringBuffer jm_append_1 (send (get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0)))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_OPENGL_AUTO_SELECT (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0)))
             (begin
-            (send _stringBuffer jm_append_1 (send (get-field f_OPENGL_MINIMUM (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0))))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+            (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_OPENGL_MINIMUM (OpenGLFeatureFactory.jm_getInstance_0)) jm_getName_0))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (SpecialMessageUtil.jclassValue) SpecialMessageUtil%)
 (JR.registerType "SpecialMessageUtil" SpecialMessageUtil%)
 

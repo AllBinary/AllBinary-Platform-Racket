@@ -27,8 +27,8 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_scrollCurrentSelectionForm this) jm_processTempHorizontalForm_0)
-        (set-field! f_processor (get-field f_scrollCurrentSelectionForm this) (Processor.jm_getInstance_0)))))))
+        (JR.send (JR.get-field f_scrollCurrentSelectionForm this) jm_processTempHorizontalForm_0)
+        (JR.set-field! f_processor (JR.get-field f_scrollCurrentSelectionForm this) (Processor.jm_getInstance_0)))))))
 (define (TempHorizontalFormProcessor.jclassValue) TempHorizontalFormProcessor%)
 
 (JR.registerClass! TempHorizontalFormProcessor% Processor% #f)
@@ -38,7 +38,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
+        (JR.set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
 (define (TempHorizontalFormProcessor.jnew_1 _scrollCurrentSelectionForm)
   (JR.clinitChain Processor%)
   (define this (new TempHorizontalFormProcessor% [jclass "TempHorizontalFormProcessor"]))

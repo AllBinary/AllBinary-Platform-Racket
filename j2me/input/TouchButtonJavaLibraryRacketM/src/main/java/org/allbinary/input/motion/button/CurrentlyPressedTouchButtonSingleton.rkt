@@ -26,27 +26,27 @@
     (define/public (jm_size_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_size_0)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_size_0)))))
     (define/public (jm_removeAt_1 _index)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_removeAt_1 _index)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_removeAt_1 _index)))))
     (define/public (jm_remove_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_remove_1 _touchButtonInput)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_remove_1 _touchButtonInput)))))
     (define/public (jm_get_1 _index)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_objectArray (get-field f_list this)) _index)))))
+        (jreturn (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index)))))
     (define/public (jm_contains_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_contains_1 _touchButtonInput)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_contains_1 _touchButtonInput)))))
     (define/public (jm_add_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _touchButtonInput))))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _touchButtonInput))))))
 (define (CurrentlyPressedTouchButtonSingleton.jclassValue) CurrentlyPressedTouchButtonSingleton%)
 
 (define CurrentlyPressedTouchButtonSingleton.jcell_instance 'jnone)
@@ -56,7 +56,7 @@
 (define (CurrentlyPressedTouchButtonSingleton.jsetstatic_instance value) (set! CurrentlyPressedTouchButtonSingleton.jcell_instance value))
 
 (define (CurrentlyPressedTouchButtonSingleton.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (CurrentlyPressedTouchButtonSingleton.jnew_0)

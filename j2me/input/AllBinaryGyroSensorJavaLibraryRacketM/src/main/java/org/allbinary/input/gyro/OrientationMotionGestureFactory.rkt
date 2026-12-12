@@ -34,7 +34,7 @@
 
 (define OrientationMotionGestureFactory.jcell_instance 'jnone)
 (define (OrientationMotionGestureFactory.jstatic_instance)
-  (when (eq? OrientationMotionGestureFactory.jcell_instance 'jnone) (set! OrientationMotionGestureFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? OrientationMotionGestureFactory.jcell_instance 'jnone) (set! OrientationMotionGestureFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   OrientationMotionGestureFactory.jcell_instance)
 (define (OrientationMotionGestureFactory.jsetstatic_instance value) (set! OrientationMotionGestureFactory.jcell_instance value))
 
@@ -47,13 +47,13 @@
     
     (let ([_MAX JR.null])
       (let/ec jreturn
-        (set! _MAX (get-field f_MAX (InputFactory.jm_getInstance_0)))
-        (set-field! f_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 20)) "Left Orient"))
-        (set-field! f_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 21)) "Right Orient"))
-        (set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 22)) "Up Orient"))
-        (set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 23)) "Down Orient"))
-        (set-field! f_ROLL_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 24)) "Roll Left"))
-        (set-field! f_ROLL_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 25)) "Roll Right")))))
+        (set! _MAX (JR.get-field f_MAX (InputFactory.jm_getInstance_0)))
+        (JR.set-field! f_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 20)) "Left Orient"))
+        (JR.set-field! f_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 21)) "Right Orient"))
+        (JR.set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 22)) "Up Orient"))
+        (JR.set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 23)) "Down Orient"))
+        (JR.set-field! f_ROLL_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 24)) "Roll Left"))
+        (JR.set-field! f_ROLL_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 25)) "Roll Right")))))
 (define (OrientationMotionGestureFactory.jnew_0)
   (define this (new OrientationMotionGestureFactory% [jclass "OrientationMotionGestureFactory"]))
   (OrientationMotionGestureFactory.jinit_0 this)
@@ -62,7 +62,7 @@
 (define (OrientationMotionGestureFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (OrientationMotionGestureFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (OrientationMotionGestureFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! OrientationMotionGestureFactory.jcell_instance (OrientationMotionGestureFactory.jnew_0))))
         (jreturn (OrientationMotionGestureFactory.jstatic_instance)))))

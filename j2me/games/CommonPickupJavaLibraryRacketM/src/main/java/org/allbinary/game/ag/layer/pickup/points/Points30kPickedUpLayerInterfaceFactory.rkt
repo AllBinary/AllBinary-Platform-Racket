@@ -42,7 +42,7 @@
     (define/public (jm_process_1 _sourceLayerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
+        (JR.send (JR.get-field f_pool this) jm_visit_1 _sourceLayerInterface))))))
 (define (Points30kPickedUpLayerInterfaceFactory.jclassValue) Points30kPickedUpLayerInterfaceFactory%)
 (JR.registerType "Points30kPickedUpLayerInterfaceFactory" Points30kPickedUpLayerInterfaceFactory%)
 
@@ -57,8 +57,8 @@
   (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! Points30kPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (Points30kPickedUpLayerInterfaceFactory.jinit_0 this)
-  (PickedUpLayerInterfaceFactory.jinit_3 this (get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0))
-    (set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 30000))) 1))
+  (PickedUpLayerInterfaceFactory.jinit_3 this (JR.get-field f_POINTS (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE_3 (PointsResources.jm_getInstance_0))) jm_getInstance_1 0))
+    (JR.set-field! f_pool this (PointsLayerCircularStaticPool.jnew_2 (PointsLayerFactory.jnew_1 (JR.i32 (* (JR.send (GameConfigurationUtil.jm_getInstance_0) jm_getCompetitionValue_0) 30000))) 1))
     (let ()
       (let/ec jreturn
         (void))))

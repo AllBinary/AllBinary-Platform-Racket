@@ -28,7 +28,7 @@
     (define/override (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setPlayerP_1 (PlayerComposite.jnew_2 (AllBinaryMediaManager.jm_createPlayer_1 (send this jm_getResource_0)) 570)))))))
+        (JR.send this jm_setPlayerP_1 (PlayerComposite.jnew_2 (AllBinaryMediaManager.jm_createPlayer_1 (JR.send this jm_getResource_0)) 570)))))))
 (define (CompositeSound.jclassValue) CompositeSound%)
 
 (JR.registerClass! CompositeSound% Sound% #f)

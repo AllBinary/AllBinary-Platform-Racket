@@ -30,8 +30,8 @@
     (define/override (jm_fetchHighScores_2 _gameInfo _highScoresResultsListener)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 "Getting No HighScores" this "fetchHighScores")
-        (send _highScoresResultsListener jm_setHighScoresArray_1 (get-field f_NO_HIGH_SCORES this)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Getting No HighScores" this "fetchHighScores")
+        (JR.send _highScoresResultsListener jm_setHighScoresArray_1 (JR.get-field f_NO_HIGH_SCORES this)))))
     (define/override (jm_createHighScoresHelper_0)
     (let ()
       (let/ec jreturn
@@ -50,8 +50,8 @@
 
 (define (NoHighScoresFactory.jinit_0 this)
   (HighScoresBase.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_NO_HIGH_SCORES this (JR.newArray JR.null 0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_NO_HIGH_SCORES this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (NoHighScoresFactory.jnew_0)

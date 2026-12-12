@@ -28,7 +28,7 @@
     (define/public (jm_isAnyThreed_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_anyThreed this)))))))
+        (jreturn (JR.get-field f_anyThreed this)))))))
 (define (OpenGLFeatureUtil.jclassValue) OpenGLFeatureUtil%)
 
 (define OpenGLFeatureUtil.jcell_instance 'jnone)
@@ -44,7 +44,7 @@
         (set! _openGLConfiguration (OpenGLConfiguration.jm_getInstance_0))
         (set! _features (Features.jm_getInstance_0))
         (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
-        (set-field! f_anyThreed this (and (send _openGLConfiguration jm_isOpenGL_0) (or (send _features jm_isFeature_1 (get-field f_OPENGL_2D_AND_3D _openGLFeatureFactory)) (send _features jm_isFeature_1 (get-field f_OPENGL_3D _openGLFeatureFactory))))))))
+        (JR.set-field! f_anyThreed this (and (JR.send _openGLConfiguration jm_isOpenGL_0) (or (JR.send _features jm_isFeature_1 (JR.get-field f_OPENGL_2D_AND_3D _openGLFeatureFactory)) (JR.send _features jm_isFeature_1 (JR.get-field f_OPENGL_3D _openGLFeatureFactory))))))))
 (define (OpenGLFeatureUtil.jnew_0)
   (define this (new OpenGLFeatureUtil% [jclass "OpenGLFeatureUtil"]))
   (OpenGLFeatureUtil.jinit_0 this)

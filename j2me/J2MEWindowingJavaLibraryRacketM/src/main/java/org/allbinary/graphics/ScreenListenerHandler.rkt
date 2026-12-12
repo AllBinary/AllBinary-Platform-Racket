@@ -26,15 +26,15 @@
     (define/public (jm_setListener_1 _screenListenerInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_screenListenerInterface this _screenListenerInterface))))
+        (JR.set-field! f_screenListenerInterface this _screenListenerInterface))))
     (define/public (jm_fireWithState_1 _isFullScreen)
     (let ()
       (let/ec jreturn
-        (send (get-field f_screenListenerInterface this) jm_onFullScreen_1 _isFullScreen))))
+        (JR.send (JR.get-field f_screenListenerInterface this) jm_onFullScreen_1 _isFullScreen))))
     (define/public (jm_fire_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_screenListenerInterface this) jm_onFullScreenDisplay_0))))))
+        (JR.send (JR.get-field f_screenListenerInterface this) jm_onFullScreenDisplay_0))))))
 (define (ScreenListenerHandler.jclassValue) ScreenListenerHandler%)
 
 (define ScreenListenerHandler.jcell_instance 'jnone)
@@ -44,7 +44,7 @@
 (define (ScreenListenerHandler.jsetstatic_instance value) (set! ScreenListenerHandler.jcell_instance value))
 
 (define (ScreenListenerHandler.jinit_0 this)
-    (set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
+    (JR.set-field! f_screenListenerInterface this (ScreenEmptyListener.jnew_0))
   (void))
 (define (ScreenListenerHandler.jnew_0)
   (define this (new ScreenListenerHandler% [jclass "ScreenListenerHandler"]))

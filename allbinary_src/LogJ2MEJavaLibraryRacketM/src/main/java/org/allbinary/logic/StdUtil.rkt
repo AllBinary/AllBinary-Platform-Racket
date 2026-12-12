@@ -48,8 +48,8 @@
 (define (StdUtil.jsetstatic_instance value) (set! StdUtil.jcell_instance value))
 
 (define (StdUtil.jinit_0 this)
-    (set-field! f_EMPTY_VECTOR this (send this jm_createVector_0))
-    (set-field! f_NULL_TABLE this (send this jm_createHashtable_0))
+    (JR.set-field! f_EMPTY_VECTOR this (JR.send this jm_createVector_0))
+    (JR.set-field! f_NULL_TABLE this (JR.send this jm_createHashtable_0))
   (void))
 (define (StdUtil.jnew_0)
   (define this (new StdUtil% [jclass "StdUtil"]))

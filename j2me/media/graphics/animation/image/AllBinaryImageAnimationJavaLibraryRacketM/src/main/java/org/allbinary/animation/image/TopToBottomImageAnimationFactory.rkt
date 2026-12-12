@@ -28,15 +28,15 @@
     (define/override (jm_getInstance_1 _instanceId)
     (let ([_scaledImage JR.null])
       (let/ec jreturn
-        (set! _scaledImage (send (get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 (send this jm_getImage_0) (get-field f_width (get-field f_animationFactoryInitializationVisitor this)) (get-field f_height (get-field f_animationFactoryInitializationVisitor this)) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (jreturn (TopToBottomImageAnimation.jnew_3 _scaledImage (send this jm_getSequenceArray_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (set! _scaledImage (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 (JR.send this jm_getImage_0) (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this))))
+        (jreturn (TopToBottomImageAnimation.jnew_3 _scaledImage (JR.send this jm_getSequenceArray_0) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (TopToBottomImageAnimationFactory.jclassValue) TopToBottomImageAnimationFactory%)
 (JR.registerType "TopToBottomImageAnimationFactory" TopToBottomImageAnimationFactory%)
 
 (JR.registerClass! TopToBottomImageAnimationFactory% BaseImageAnimationFactory% #f)
 
 (define (TopToBottomImageAnimationFactory.jinit_3 this _image _sequenceArray _animationBehaviorFactory)
-  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray (send _image jm_getWidth_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)
+  (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)
     (let ()
       (let/ec jreturn
         (void))))

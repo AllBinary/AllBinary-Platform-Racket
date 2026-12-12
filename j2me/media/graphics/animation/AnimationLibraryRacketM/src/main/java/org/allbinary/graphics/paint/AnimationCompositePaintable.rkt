@@ -27,11 +27,11 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
     (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (AnimationCompositePaintable.jclassValue) AnimationCompositePaintable%)
 
 (JR.registerClass! AnimationCompositePaintable% InitUpdatePaintable% #f)
@@ -41,7 +41,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface))))
+        (JR.set-field! f_animationInterface this _animationInterface))))
 (define (AnimationCompositePaintable.jnew_1 _animationInterface)
   (JR.clinitChain InitUpdatePaintable%)
   (define this (new AnimationCompositePaintable% [jclass "AnimationCompositePaintable"]))

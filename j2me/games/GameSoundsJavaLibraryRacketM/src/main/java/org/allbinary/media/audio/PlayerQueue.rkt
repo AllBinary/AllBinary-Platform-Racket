@@ -35,41 +35,41 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (PreLogUtil.jm_put_3 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ADD (get-field f_commonStrings this)))))])
-            (when (not (send (get-field f_list this) jm_contains_1 _sound))
+            (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ADD (JR.get-field f_commonStrings this)))))])
+            (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _sound))
                 (begin
-                (send (get-field f_list this) jm_add_1 _sound)))))))
+                (JR.send (JR.get-field f_list this) jm_add_1 _sound)))))))
     (define/public (jm_process_0)
     (let ([_sound JR.null][_played JR.null][_resource JR.null])
       (let/ec jreturn
         (set! _sound (NoSound.jm_getInstance_0))
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (set! _resource (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+            (set! _resource (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
             (when (not (JR.null? _sound))
                 (begin
-                (set! _resource (send _sound jm_getResource_0))))
-            (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_EXCEPTION_LABEL (get-field f_commonStrings this))) jm_append_1 _resource) jm_toString_0) this (get-field f_PROCESS (get-field f_commonStrings this)))
+                (set! _resource (JR.send _sound jm_getResource_0))))
+            (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_EXCEPTION_LABEL (JR.get-field f_commonStrings this))) jm_append_1 _resource) jm_toString_0) this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))
             (jreturn #f)))])
             (set! _played #f)
-            (when (> (send (get-field f_list this) jm_size_0) 0)
+            (when (> (JR.send (JR.get-field f_list this) jm_size_0) 0)
                 (begin
-                (set! _sound (send (get-field f_list this) jm_removeAt_1 0))
+                (set! _sound (JR.send (JR.get-field f_list this) jm_removeAt_1 0))
                 (when (not (JR.null? _sound))
                     (begin
-                    (send (send _sound jm_getPlayerP_0) jm_start_0)))
-                (let/ec jbreak (let jloop () (when (> (send (get-field f_list this) jm_size_0) (get-field f_max this))
+                    (JR.send (JR.send _sound jm_getPlayerP_0) jm_start_0)))
+                (let/ec jbreak (let jloop () (when (> (JR.send (JR.get-field f_list this) jm_size_0) (JR.get-field f_max this))
                         (let/ec jcontinue
-                    (send (get-field f_list this) jm_removeAt_1 0)) (jloop))))
+                    (JR.send (JR.get-field f_list this) jm_removeAt_1 0)) (jloop))))
                 (set! _played #t)))
             (jreturn _played)))))
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 (PlayerQueue.jstatic_TOTAL)) jm_appendint_1 (send (get-field f_list this) jm_size_0)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (PlayerQueue.jstatic_TOTAL)) jm_appendint_1 (JR.send (JR.get-field f_list this) jm_size_0)) jm_toString_0)))))))
 (define (PlayerQueue.jclassValue) PlayerQueue%)
 (JR.registerType "PlayerQueue" PlayerQueue%)
 
@@ -80,12 +80,12 @@
 (define (PlayerQueue.jsetstatic_TOTAL value) (set! PlayerQueue.jcell_TOTAL value))
 
 (define (PlayerQueue.jinit_1 this _max)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_max this _max))))
+        (JR.set-field! f_max this _max))))
 (define (PlayerQueue.jnew_1 _max)
   (define this (new PlayerQueue% [jclass "PlayerQueue"]))
   (PlayerQueue.jinit_1 this _max)

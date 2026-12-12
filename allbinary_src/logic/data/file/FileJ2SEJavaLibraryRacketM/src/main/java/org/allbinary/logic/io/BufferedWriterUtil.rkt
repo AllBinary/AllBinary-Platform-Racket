@@ -40,9 +40,9 @@
     (let ([_fileOut JR.null])
       (let/ec jreturn
         (set! _fileOut (BufferedWriter.jnew_1 (FileWriter.jnew_1 (AbFileNativeUtil.jm_get_1 _abFile))))
-        (send _fileOut jm_write_3 _data 0 (string-length _data))
-        (send _fileOut jm_newLine_0)
-        (send _fileOut jm_flush_0))))))
+        (JR.send _fileOut jm_write_3 _data 0 (string-length _data))
+        (JR.send _fileOut jm_newLine_0)
+        (JR.send _fileOut jm_flush_0))))))
 (define (BufferedWriterUtil.jclassValue) BufferedWriterUtil%)
 
 (define BufferedWriterUtil.jcell_instance 'jnone)
@@ -52,10 +52,10 @@
 (define (BufferedWriterUtil.jsetstatic_instance value) (set! BufferedWriterUtil.jcell_instance value))
 
 (define (BufferedWriterUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
-    (set-field! f_REMOVING_OLD this "Remove old for overwriting: ")
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonLabels this (CommonLabels.jm_getInstance_0))
+    (JR.set-field! f_REMOVING_OLD this "Remove old for overwriting: ")
   (void))
 (define (BufferedWriterUtil.jnew_0)
   (define this (new BufferedWriterUtil% [jclass "BufferedWriterUtil"]))

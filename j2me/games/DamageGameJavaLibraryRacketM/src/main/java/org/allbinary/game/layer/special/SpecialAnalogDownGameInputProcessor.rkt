@@ -27,7 +27,7 @@
     (define/override (jm_processAnalog_3 _allbinaryLayerManager _gameKeyEvent _yAnalogValue)
     (let ()
       (let/ec jreturn
-        (send (get-field f_collidableDestroyableDamageableLayer this) jm_downAnalog_1 _yAnalogValue))))))
+        (JR.send (JR.get-field f_collidableDestroyableDamageableLayer this) jm_downAnalog_1 _yAnalogValue))))))
 (define (SpecialAnalogDownGameInputProcessor.jclassValue) SpecialAnalogDownGameInputProcessor%)
 (JR.registerType "SpecialAnalogDownGameInputProcessor" SpecialAnalogDownGameInputProcessor%)
 

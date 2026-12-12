@@ -38,10 +38,10 @@
     (let ([_id JR.null])
       (let/ec jreturn
         (void)
-        (set! _id (send this jm_getId_0))
+        (set! _id (JR.send this jm_getId_0))
         (when (>= _id 0)
             (begin
-            (send (InputFactory.jm_getInstance_0) jm_add_2 _id this))))))
+            (JR.send (InputFactory.jm_getInstance_0) jm_add_2 _id this))))))
 (define (PCGameKey.jnew_2 _keyCode _name)
   (JR.clinitChain Input%)
   (define this (new PCGameKey% [jclass "PCGameKey"]))
@@ -52,12 +52,12 @@
   (JR.clinitChain Input%)
     (let ([_input JR.null])
       (let/ec jreturn
-        (set! _input (send (InputFactory.jm_getInstance_0) jm_getInstanceById_1 _keyCode))
+        (set! _input (JR.send (InputFactory.jm_getInstance_0) jm_getInstanceById_1 _keyCode))
         (if (not (JR.null? _input))
             (begin
-            (jreturn (send _input jm_getName_0)))
+            (jreturn (JR.send _input jm_getName_0)))
             (begin
-            (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
+            (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))))
 
 
 

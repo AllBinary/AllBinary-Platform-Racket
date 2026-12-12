@@ -35,12 +35,12 @@
     (let ([_vectorUtil JR.null][_size JR.null][_textItem JR.null][_priorityLimit JR.null][_displayInfo JR.null][_isLargeEnoughDisplayForBigMenu JR.null][_command JR.null][_aBoolean JR.null][_index JR.null][_textItemArray JR.null][_size2 JR.null])
       (let/ec jreturn
         (set! _vectorUtil (VectorUtil.jm_getInstance_0))
-        (set! _size (send _vectorUtil jm_getSize_1 _vector))
-        (send (get-field f_list this) jm_clear_0)
+        (set! _size (JR.send _vectorUtil jm_getSize_1 _vector))
+        (JR.send (JR.get-field f_list this) jm_clear_0)
         (set! _textItem JR.null)
         (set! _priorityLimit 7)
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set! _isLargeEnoughDisplayForBigMenu (or (and (send _displayInfo jm_isPortrait_0) (>= (send _displayInfo jm_getLastHeight_0) (get-field f_MEDIUM_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (send _displayInfo jm_isPortrait_0)) (>= (send _displayInfo jm_getLastWidth_0) (get-field f_MEDIUM_WIDTH (ScreenInfo.jm_getInstance_0))))))
+        (set! _isLargeEnoughDisplayForBigMenu (or (and (JR.send _displayInfo jm_isPortrait_0) (>= (JR.send _displayInfo jm_getLastHeight_0) (JR.get-field f_MEDIUM_WIDTH (ScreenInfo.jm_getInstance_0)))) (and (not (JR.send _displayInfo jm_isPortrait_0)) (>= (JR.send _displayInfo jm_getLastWidth_0) (JR.get-field f_MEDIUM_WIDTH (ScreenInfo.jm_getInstance_0))))))
         (when (and (not _isLargeEnoughDisplayForBigMenu) (> _size 3))
             (begin
             (set! _priorityLimit 3)))
@@ -49,32 +49,32 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _command (send _vectorUtil jm_elementAt_2 _vector _index))
-            (when (< (send _command jm_getPriority_0) _priorityLimit)
+            (set! _command (JR.send _vectorUtil jm_elementAt_2 _vector _index))
+            (when (< (JR.send _command jm_getPriority_0) _priorityLimit)
                 (begin
-                (set! _aBoolean (send (get-field f_visitorInterface this) jm_visit_1 _command))
+                (set! _aBoolean (JR.send (JR.get-field f_visitorInterface this) jm_visit_1 _command))
                 (when _aBoolean
                     (begin
-                    (set! _textItem (CommandTextItem.jnew_5 _command (ImageItem.jstatic_LAYOUT_DEFAULT) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _backgroundBasicColor _foregroundBasicColor))
-                    (send (get-field f_list this) jm_add_1 _textItem))))))
+                    (set! _textItem (CommandTextItem.jnew_5 _command (ImageItem.jstatic_LAYOUT_DEFAULT) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _backgroundBasicColor _foregroundBasicColor))
+                    (JR.send (JR.get-field f_list this) jm_add_1 _textItem))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _textItemArray (JR.newArray JR.null (send (get-field f_list this) jm_size_0)))
+        (set! _textItemArray (JR.newArray JR.null (JR.send (JR.get-field f_list this) jm_size_0)))
         (set! _size2 (JR.length _textItemArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size2)
                 (let/ec jcontinue
-            (vector-set! _textItemArray _index (vector-ref (get-field f_objectArray (get-field f_list this)) _index)))
+            (vector-set! _textItemArray _index (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _textItemArray))))))
 (define (CommandTextItemArrayFactory.jclassValue) CommandTextItemArrayFactory%)
 
 (define (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_visitorInterface this _visitorInterface))))
+        (JR.set-field! f_visitorInterface this _visitorInterface))))
 (define (CommandTextItemArrayFactory.jnew_1 _visitorInterface)
   (define this (new CommandTextItemArrayFactory% [jclass "CommandTextItemArrayFactory"]))
   (CommandTextItemArrayFactory.jinit_1 this _visitorInterface)

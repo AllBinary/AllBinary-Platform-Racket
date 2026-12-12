@@ -44,7 +44,7 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonStrings) (AllBinaryMediaManagerShutdown.jstatic_instance) "shutdown")
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonStrings) (AllBinaryMediaManagerShutdown.jstatic_instance) "shutdown")
         (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface))))
 
 

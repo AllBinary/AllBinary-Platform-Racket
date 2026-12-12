@@ -30,27 +30,27 @@
     (define/public (jm_init_2 _lower _higher)
     (let ()
       (let/ec jreturn
-        (set-field! f_lower this _lower)
-        (set-field! f_higher this _higher))))
+        (JR.set-field! f_lower this _lower)
+        (JR.set-field! f_higher this _higher))))
     (define/public (jm_update_0)
     (let ([_displayInfo JR.null][_gameAdState JR.null])
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set! _gameAdState (send (GameAdStateFactory.jm_getInstance_0) jm_getCurrentInstance_0))
-        (if (send _gameAdState jm_isShowingAt_0)
+        (set! _gameAdState (JR.send (GameAdStateFactory.jm_getInstance_0) jm_getCurrentInstance_0))
+        (if (JR.send _gameAdState jm_isShowingAt_0)
             (begin
-            (set-field! f_deltaY this (get-field f_higher this)))
+            (JR.set-field! f_deltaY this (JR.get-field f_higher this)))
             (begin
-            (set-field! f_deltaY this (get-field f_lower this))))
-        (set-field! f_bottom this (JR.i32 (- (send _displayInfo jm_getLastHeight_0) (get-field f_deltaY this)))))))
+            (JR.set-field! f_deltaY this (JR.get-field f_lower this))))
+        (JR.set-field! f_bottom this (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) (JR.get-field f_deltaY this)))))))
     (define/public (jm_getDeltaY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_deltaY this)))))
+        (jreturn (JR.get-field f_deltaY this)))))
     (define/public (jm_getBottom_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_bottom this)))))))
+        (jreturn (JR.get-field f_bottom this)))))))
 (define (BottomLimiter.jclassValue) BottomLimiter%)
 
 (define BottomLimiter.jcell_instance 'jnone)

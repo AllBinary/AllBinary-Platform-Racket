@@ -45,46 +45,46 @@
     (define/public (jm_update_0)
     (let ([_index JR.null])
       (let/ec jreturn
-        (when (not (JR.null? (get-field f_xArray this)))
+        (when (not (JR.null? (JR.get-field f_xArray this)))
             (begin
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_xArray this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_xArray this)))
                     (let/ec jcontinue
-                (vector-set! (get-field f_xArray this) _index (JR.i32 (+ (send this jm_getX_0) (JR.i32 (* _index 16))))))
+                (vector-set! (JR.get-field f_xArray this) _index (JR.i32 (+ (JR.send this jm_getX_0) (JR.i32 (* _index 16))))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/override (jm_setX_1 _x)
     (let ()
       (let/ec jreturn
         (super jm_setX_1 _x)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/public (jm_onHealthChange_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_max this (JR.idiv (send (get-field f_healthInterface this) jm_getHealth_0) (get-field f_healthScale this)))
-        (set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
-        (when (and (<= (get-field f_max this) 1) (send (get-field f_healthInterface this) jm_isAlive_0))
+        (JR.set-field! f_max this (JR.idiv (JR.send (JR.get-field f_healthInterface this) jm_getHealth_0) (JR.get-field f_healthScale this)))
+        (JR.set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
+        (when (and (<= (JR.get-field f_max this) 1) (JR.send (JR.get-field f_healthInterface this) jm_isAlive_0))
             (begin
-            (set-field! f_max this 1)
-            (if (> (JR.i32 (- (get-field f_healthScale this) (send (get-field f_healthInterface this) jm_getHealth_0))) (JR.idiv (JR.i32 (* (get-field f_healthScale this) 2)) 3))
+            (JR.set-field! f_max this 1)
+            (if (> (JR.i32 (- (JR.get-field f_healthScale this) (JR.send (JR.get-field f_healthInterface this) jm_getHealth_0))) (JR.idiv (JR.i32 (* (JR.get-field f_healthScale this) 2)) 3))
                 (begin
-                (set-field! f_timeDelayHelper this (get-field f_slowBeatTimeDelayHelper this)))
-                (if (> (JR.i32 (- (get-field f_healthScale this) (send (get-field f_healthInterface this) jm_getHealth_0))) (JR.idiv (get-field f_healthScale this) 3))
+                (JR.set-field! f_timeDelayHelper this (JR.get-field f_slowBeatTimeDelayHelper this)))
+                (if (> (JR.i32 (- (JR.get-field f_healthScale this) (JR.send (JR.get-field f_healthInterface this) jm_getHealth_0))) (JR.idiv (JR.get-field f_healthScale this) 3))
                 (begin
-                (set-field! f_timeDelayHelper this (get-field f_mediumBeatTimeDelayHelper this)))
+                (JR.set-field! f_timeDelayHelper this (JR.get-field f_mediumBeatTimeDelayHelper this)))
                 (begin
-                (set-field! f_timeDelayHelper this (get-field f_fastBeatTimeDelayHelper this))))))))))
+                (JR.set-field! f_timeDelayHelper this (JR.get-field f_fastBeatTimeDelayHelper this))))))))))
     (define/public (jm_paint_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (get-field f_max this))
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_max this))
                 (let/ec jcontinue
-            (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (get-field f_gameTickTimeDelayHelper this)))
+            (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this)))
                 (begin
-                (send (get-field f_animationInterface this) jm_paintXY_3 _graphics (vector-ref (get-field f_xArray this) _index) (send this jm_getY_0)))))
+                (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics (vector-ref (JR.get-field f_xArray this) _index) (JR.send this jm_getY_0)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
@@ -95,29 +95,29 @@
 (JR.registerClass! HealthHudWidget% BasicHud% #f)
 
 (define (HealthHudWidget.jinit_4 this _animationInterface _healthInterface _location _direction)
-  (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+  (BasicHud.jinit_4 this _location _direction 2 (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     
     
     
     
-    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
-    (set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
-    (set-field! f_slowBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 1280))
-    (set-field! f_mediumBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 640))
-    (set-field! f_fastBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 320))
+    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (JR.set-field! f_timeDelayHelper this (NoTimeDelayHelper.jstatic_SINGLETON))
+    (JR.set-field! f_slowBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 1280))
+    (JR.set-field! f_mediumBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 640))
+    (JR.set-field! f_fastBeatTimeDelayHelper this (TimeDelayHelper.jnew_1 320))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_healthInterface this _healthInterface)
-        (send (get-field f_healthInterface this) jm_addListener_1 this)
-        (set-field! f_healthScale this (JR.i32 (+ (JR.idiv (send (get-field f_healthInterface this) jm_getMaxHealth_0) 6) 1)))
-        (send this jm_onHealthChange_0)
-        (set-field! f_updateMaxWidth this (JR.i32 (* (send _healthInterface jm_getMaxHealth_0) 16)))
-        (set-field! f_updateMaxHeight this 16)
-        (set-field! f_xArray this (JR.newTypedArray #\I 0 30))
-        (send this jm_update_0))))
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_healthInterface this _healthInterface)
+        (JR.send (JR.get-field f_healthInterface this) jm_addListener_1 this)
+        (JR.set-field! f_healthScale this (JR.i32 (+ (JR.idiv (JR.send (JR.get-field f_healthInterface this) jm_getMaxHealth_0) 6) 1)))
+        (JR.send this jm_onHealthChange_0)
+        (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send _healthInterface jm_getMaxHealth_0) 16)))
+        (JR.set-field! f_updateMaxHeight this 16)
+        (JR.set-field! f_xArray this (JR.newTypedArray #\I 0 30))
+        (JR.send this jm_update_0))))
 (define (HealthHudWidget.jnew_4 _animationInterface _healthInterface _location _direction)
   (JR.clinitChain BasicHud%)
   (define this (new HealthHudWidget% [jclass "HealthHudWidget"]))

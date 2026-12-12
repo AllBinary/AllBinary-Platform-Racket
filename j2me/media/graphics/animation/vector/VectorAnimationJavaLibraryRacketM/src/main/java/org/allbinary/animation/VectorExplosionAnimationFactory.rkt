@@ -33,28 +33,28 @@
     (let ([_vectorRotationAnimationInterface JR.null][_frame JR.null][_framePoints JR.null][_points JR.null])
       (let/ec jreturn
         (set! _vectorRotationAnimationInterface _animationInterface)
-        (set! _frame (send _vectorRotationAnimationInterface jm_getFrame_0))
-        (set! _framePoints (send _vectorRotationAnimationInterface jm_getPoints_1 _frame))
-        (set! _points (send (get-field f_vectorExplosionGenerator this) jm_getInstance_3 _framePoints 6 (get-field f_ROTATION (get-field f_vectorExplosionGenerator this))))
-        (jreturn (VectorRotationAnimation.jnew_3 _points (send this jm_getBasicColorP_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+        (set! _frame (JR.send _vectorRotationAnimationInterface jm_getFrame_0))
+        (set! _framePoints (JR.send _vectorRotationAnimationInterface jm_getPoints_1 _frame))
+        (set! _points (JR.send (JR.get-field f_vectorExplosionGenerator this) jm_getInstance_3 _framePoints 6 (JR.get-field f_ROTATION (JR.get-field f_vectorExplosionGenerator this))))
+        (jreturn (VectorRotationAnimation.jnew_3 _points (JR.send this jm_getBasicColorP_0) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor))))
+        (JR.set-field! f_basicColor this _basicColor))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))))
+        (jreturn (JR.get-field f_basicColor this)))))))
 (define (VectorExplosionAnimationFactory.jclassValue) VectorExplosionAnimationFactory%)
 
 (define (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)
-    (set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
+    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (send this jm_setBasicColorP_1 _basicColor))))
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
 (define (VectorExplosionAnimationFactory.jnew_2 _basicColor _animationBehaviorFactory)
   (define this (new VectorExplosionAnimationFactory% [jclass "VectorExplosionAnimationFactory"]))
   (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)

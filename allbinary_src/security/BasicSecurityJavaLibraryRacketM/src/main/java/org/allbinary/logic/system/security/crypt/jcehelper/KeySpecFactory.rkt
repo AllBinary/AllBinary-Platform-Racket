@@ -35,13 +35,13 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_GET_INSTANCE _commonStrings) _e)
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
             (raise (JR.newException "RuntimeException")))])
             (set! _tsUtil (TsUtil.jm_getInstance_0))
-            (if (= (send _tsUtil jm_compareTo_2 _algorithm (get-field f_DES this)) 0)
+            (if (= (JR.send _tsUtil jm_compareTo_2 _algorithm (JR.get-field f_DES this)) 0)
                 (begin
                 (jreturn (DESKeySpec.jnew_1 _keyData)))
-                (if (= (send _tsUtil jm_compareTo_2 _algorithm (get-field f_DESEDE this)) 0)
+                (if (= (JR.send _tsUtil jm_compareTo_2 _algorithm (JR.get-field f_DESEDE this)) 0)
                 (begin
                 (jreturn (DESedeKeySpec.jnew_1 _keyData)))
                 (begin
@@ -55,9 +55,9 @@
 (define (KeySpecFactory.jsetstatic_instance value) (set! KeySpecFactory.jcell_instance value))
 
 (define (KeySpecFactory.jinit_0 this)
-    (set-field! f_DES this "DES")
-    (set-field! f_DESEDE this "DESede")
-    (set-field! f_BLOWFISH this "Blowfish")
+    (JR.set-field! f_DES this "DES")
+    (JR.set-field! f_DESEDE this "DESede")
+    (JR.set-field! f_BLOWFISH this "Blowfish")
     (let ()
       (let/ec jreturn (void))))
 (define (KeySpecFactory.jnew_0)

@@ -53,10 +53,10 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_features JR.null][_isOpenGL JR.null][_BORDER JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
+        (set! _font (JR.send _graphics jm_getFont_0))
         (set! _features (Features.jm_getInstance_0))
-        (set! _isOpenGL (send _features jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
-        (send (get-field f_drawStringUtil this) jm_updateMeasurement_2 _graphics (get-field f_label this))
+        (set! _isOpenGL (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
+        (JR.send (JR.get-field f_drawStringUtil this) jm_updateMeasurement_2 _graphics (JR.get-field f_label this))
         (set! _BORDER 0)
         (if (or (J2MEUtil.jm_isHTML_0) _isOpenGL)
             (begin
@@ -66,44 +66,44 @@
             (set! _BORDER (MyFontProcessor.jm_defaultCharWidth_1 _font)))
             (begin
             (set! _BORDER (JR.i32 (* (MyFontProcessor.jm_defaultCharWidth_1 _font) 2))))))
-        (set-field! f_BORDER this _BORDER)
-        (set-field! f_heightOffset this (JR.i32 (- (send (get-field f_rectangle this) jm_getHeight_0) (JR.i32 (* (send _font jm_getHeight_0) (JR.valueCall (BasicPopupMenuPaintable.jstatic_NAME) 'jm_length_0))))))
-        (when (send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0)
+        (JR.set-field! f_BORDER this _BORDER)
+        (JR.set-field! f_heightOffset this (JR.i32 (- (JR.send (JR.get-field f_rectangle this) jm_getHeight_0) (JR.i32 (* (JR.send _font jm_getHeight_0) (JR.valueCall (BasicPopupMenuPaintable.jstatic_NAME) 'jm_length_0))))))
+        (when (JR.send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0)
             (begin
-            (set-field! f_heightOffset this (JR.i32 (- (get-field f_heightOffset this) (JR.i32 (+ (send _font jm_getHeight_0) 2)))))
+            (JR.set-field! f_heightOffset this (JR.i32 (- (JR.get-field f_heightOffset this) (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))
             (if (AndroidUtil.jm_isAndroid_0)
                 (begin
-                (set-field! f_heightOffset this (send _font jm_getHeight_0)))
+                (JR.set-field! f_heightOffset this (JR.send _font jm_getHeight_0)))
                 (begin
-                (set-field! f_heightOffset this (JR.i32 (- (get-field f_heightOffset this) (JR.i32 (+ (send _font jm_getHeight_0) 2)))))))))
-        (set-field! f_offset this (JR.i32 (+ (arithmetic-shift (get-field f_heightOffset this) (- (bitwise-and 1 31))) (if (send (SWTJOGLProcessor.jm_getInstance_0) jm_isJOGL_0) 4 0))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+                (JR.set-field! f_heightOffset this (JR.i32 (- (JR.get-field f_heightOffset this) (JR.i32 (+ (JR.send _font jm_getHeight_0) 2)))))))))
+        (JR.set-field! f_offset this (JR.i32 (+ (arithmetic-shift (JR.get-field f_heightOffset this) (- (bitwise-and 1 31))) (if (JR.send (SWTJOGLProcessor.jm_getInstance_0) jm_isJOGL_0) 4 0))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_init_1 _rectangle)
     (let ([_width JR.null][_height JR.null][_rectangleFilledAnimation JR.null])
       (let/ec jreturn
-        (set-field! f_rectangle this _rectangle)
-        (set! _width (send (get-field f_rectangle this) jm_getWidth_0))
-        (set! _height (send (get-field f_rectangle this) jm_getHeight_0))
+        (JR.set-field! f_rectangle this _rectangle)
+        (set! _width (JR.send (JR.get-field f_rectangle this) jm_getWidth_0))
+        (set! _height (JR.send (JR.get-field f_rectangle this) jm_getHeight_0))
         (if (or (J2MEUtil.jm_isJ2ME_0) (J2MEUtil.jm_isHTML_0))
             (begin
             (void))
             (begin
-            (set! _rectangleFilledAnimation (get-field f_animationInterface this))
-            (send _rectangleFilledAnimation jm_setWidth_1 _width)
-            (send _rectangleFilledAnimation jm_setHeight_1 _height))))))
+            (set! _rectangleFilledAnimation (JR.get-field f_animationInterface this))
+            (JR.send _rectangleFilledAnimation jm_setWidth_1 _width)
+            (JR.send _rectangleFilledAnimation jm_setHeight_1 _height))))))
     (define/override (jm_paint_1 _graphics)
     (let ([_point JR.null][_x JR.null][_y JR.null][_width JR.null][_height JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-        (set! _point (send (get-field f_rectangle this) jm_getPoint_0))
-        (set! _x (send _point jm_getX_0))
-        (set! _y (send _point jm_getY_0))
-        (set! _width (send (get-field f_rectangle this) jm_getWidth_0))
-        (set! _height (send (get-field f_rectangle this) jm_getHeight_0))
-        (send (get-field f_animationInterface this) jm_paintXY_3 _graphics _x _y)
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (get-field f_foregroundBasicColor this))
-        (send (get-field f_drawStringUtil this) jm_paintVerticle_5 _graphics (get-field f_label this) (JR.i32 (+ _x (get-field f_BORDER this))) (JR.i32 (+ _y (get-field f_offset this))) 0)
-        (send _graphics jm_drawRect_4 _x _y _width _height))))))
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (set! _point (JR.send (JR.get-field f_rectangle this) jm_getPoint_0))
+        (set! _x (JR.send _point jm_getX_0))
+        (set! _y (JR.send _point jm_getY_0))
+        (set! _width (JR.send (JR.get-field f_rectangle this) jm_getWidth_0))
+        (set! _height (JR.send (JR.get-field f_rectangle this) jm_getHeight_0))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics _x _y)
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (JR.get-field f_foregroundBasicColor this))
+        (JR.send (JR.get-field f_drawStringUtil this) jm_paintVerticle_5 _graphics (JR.get-field f_label this) (JR.i32 (+ _x (JR.get-field f_BORDER this))) (JR.i32 (+ _y (JR.get-field f_offset this))) 0)
+        (JR.send _graphics jm_drawRect_4 _x _y _width _height))))))
 (define (BasicPopupMenuPaintable.jclassValue) BasicPopupMenuPaintable%)
 (JR.registerType "BasicPopupMenuPaintable" BasicPopupMenuPaintable%)
 
@@ -119,11 +119,11 @@
 
 (define (BasicPopupMenuPaintable.jinit_3 this _rectangle _backgroundBasicColor _foregroundBasicColor)
   (Paintable.jinit_0 this)
-    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (set-field! f_drawStringUtil this (DrawVerticalStringUtil.jm_getInstance_0))
+    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (JR.set-field! f_drawStringUtil this (DrawVerticalStringUtil.jm_getInstance_0))
     
     
-    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
     
@@ -131,15 +131,15 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_foregroundBasicColor this _foregroundBasicColor)
-        (set-field! f_label this (BasicPopupMenuPaintable.jstatic_NAME))
-        (set-field! f_rectangle this _rectangle)
+        (JR.set-field! f_foregroundBasicColor this _foregroundBasicColor)
+        (JR.set-field! f_label this (BasicPopupMenuPaintable.jstatic_NAME))
+        (JR.set-field! f_rectangle this _rectangle)
         (if (or (J2MEUtil.jm_isJ2ME_0) (J2MEUtil.jm_isHTML_0))
             (begin
-            (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))
+            (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))
             (begin
-            (set-field! f_animationInterface this (RectangleFilledAnimation.jnew_3 (send (get-field f_rectangle this) jm_getWidth_0) (send (get-field f_rectangle this) jm_getHeight_0) (get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))))
-        (send this jm_init_1 _rectangle))))
+            (JR.set-field! f_animationInterface this (RectangleFilledAnimation.jnew_3 (JR.send (JR.get-field f_rectangle this) jm_getWidth_0) (JR.send (JR.get-field f_rectangle this) jm_getHeight_0) (JR.get-field f_TRANSPARENT_GREY (BasicColorFactory.jm_getInstance_0))))))
+        (JR.send this jm_init_1 _rectangle))))
 (define (BasicPopupMenuPaintable.jnew_3 _rectangle _backgroundBasicColor _foregroundBasicColor)
   (JR.clinitChain Paintable%)
   (define this (new BasicPopupMenuPaintable% [jclass "BasicPopupMenuPaintable"]))

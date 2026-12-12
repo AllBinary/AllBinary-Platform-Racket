@@ -32,17 +32,17 @@
     (define/override (jm_paint_4 _graphics _currentIndex _x _y)
     (let ()
       (let/ec jreturn
-        (when (and (send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (>= _currentIndex (send this jm_getLockedIndex_0)))
+        (when (and (JR.send (LockedUtil.jm_getInstance_0) jm_isLocked_0) (>= _currentIndex (JR.send this jm_getLockedIndex_0)))
             (begin
-            (send (send this jm_getAnimation_0) jm_paintXY_3 _graphics _x _y))))))
+            (JR.send (JR.send this jm_getAnimation_0) jm_paintXY_3 _graphics _x _y))))))
     (define/public (jm_getLockedIndex_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_lockedIndex this)))))
+        (jreturn (JR.get-field f_lockedIndex this)))))
     (define/public (jm_getAnimation_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animation this)))))))
+        (jreturn (JR.get-field f_animation this)))))))
 (define (LockablePaintable.jclassValue) LockablePaintable%)
 (JR.registerType "LockablePaintable" LockablePaintable%)
 
@@ -50,11 +50,11 @@
 
 (define (LockablePaintable.jinit_1 this _lockedIndex)
   (ItemPaintable.jinit_0 this)
-    (set-field! f_animation this (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getInstance_1 0))
+    (JR.set-field! f_animation this (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getInstance_1 0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_lockedIndex this _lockedIndex))))
+        (JR.set-field! f_lockedIndex this _lockedIndex))))
 (define (LockablePaintable.jnew_1 _lockedIndex)
   (JR.clinitChain ItemPaintable%)
   (define this (new LockablePaintable% [jclass "LockablePaintable"]))

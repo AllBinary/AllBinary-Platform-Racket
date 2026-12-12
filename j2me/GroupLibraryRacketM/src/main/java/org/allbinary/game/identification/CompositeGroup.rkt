@@ -33,23 +33,23 @@
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))
     (define/public (jm_add_1 _groupInterface)
     (let ([_commonStrings JR.null][_groupCommonFactory JR.null][_stringBuffer JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _groupCommonFactory (GroupCommonFactory.jm_getInstance_0))
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (get-field f_ADDING_LABEL _groupCommonFactory))
-        (send _stringBuffer jm_append_1 (send _groupInterface jm_toString_0))
-        (send _stringBuffer jm_append_1 (get-field f_TO_LABEL _groupCommonFactory))
-        (send _stringBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (get-field f_groupInterface this)))
-        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_ADD _commonStrings))
-        (send (get-field f_list this) jm_add_1 _groupInterface))))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_ADDING_LABEL _groupCommonFactory))
+        (JR.send _stringBuffer jm_append_1 (JR.send _groupInterface jm_toString_0))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_TO_LABEL _groupCommonFactory))
+        (JR.send _stringBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.get-field f_groupInterface this)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_ADD _commonStrings))
+        (JR.send (JR.get-field f_list this) jm_add_1 _groupInterface))))
     (define/public (jm_isInGroup_1 _groupInterface)
     (let ()
       (let/ec jreturn
-        (if (send (get-field f_list this) jm_contains_1 _groupInterface)
+        (if (JR.send (JR.get-field f_list this) jm_contains_1 _groupInterface)
             (begin
             (jreturn #t))
             (begin
@@ -57,16 +57,16 @@
     (define/public (jm_getGroup_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_groupInterface this)))))))
+        (jreturn (JR.get-field f_groupInterface this)))))))
 (define (CompositeGroup.jclassValue) CompositeGroup%)
 
 (define (CompositeGroup.jinit_1 this _groupInterface)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_groupInterface this _groupInterface))))
+        (JR.set-field! f_groupInterface this _groupInterface))))
 (define (CompositeGroup.jnew_1 _groupInterface)
   (define this (new CompositeGroup% [jclass "CompositeGroup"]))
   (CompositeGroup.jinit_1 this _groupInterface)

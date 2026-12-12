@@ -20,10 +20,10 @@
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
-            (send (send this jm_getCollidableInferface_0) jm_collide_2 this this)
-            (set-field! f_totalDamage this (JR.i32 (+ (send this jm_getInitDamage_0) 1)))))
+            (JR.send (JR.send this jm_getCollidableInferface_0) jm_collide_2 this this)
+            (JR.set-field! f_totalDamage this (JR.i32 (+ (JR.send this jm_getInitDamage_0) 1)))))
         (super jm_processTick_1 _allBinaryLayerManager))))))
 (define (TempExplosionWeaponLayer.jclassValue) TempExplosionWeaponLayer%)
 (JR.registerType "TempExplosionWeaponLayer" TempExplosionWeaponLayer%)
@@ -32,12 +32,12 @@
 
 (define (TempExplosionWeaponLayer.jinit_6 this _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   (SimpleWeaponLayer.jinit_8 this _name (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) _movement _animationInterface (SimpleWeaponLayer.jm_createDestroyed_0) _rectangle _viewPosition)
-    (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.i16 0)))
-    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 1000 (JR.i16 0)))
+    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_delay (get-field f_timeDelayHelper this) _timeDelay))))
+        (JR.set-field! f_delay (JR.get-field f_timeDelayHelper this) _timeDelay))))
 (define (TempExplosionWeaponLayer.jnew_6 _name _movement _animationInterface _rectangle _viewPosition _timeDelay)
   (JR.clinitChain SimpleWeaponLayer%)
   (define this (new TempExplosionWeaponLayer% [jclass "TempExplosionWeaponLayer"]))

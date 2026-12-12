@@ -30,10 +30,10 @@
     (let ([_commonStrings JR.null][_featuredResourceFactory JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START _commonStrings) this (get-field f_INIT _commonStrings))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this (JR.get-field f_INIT _commonStrings))
         (set! _featuredResourceFactory (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0))
-        (send _featuredResourceFactory jm_init_1 _level)
-        (send (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0) jm_init_1 _level))))))
+        (JR.send _featuredResourceFactory jm_init_1 _level)
+        (JR.send (FeaturedResourceRelativeRelationshipFactory.jm_getInstance_0) jm_init_1 _level))))))
 (define (FeatureResourceInitializationUtil.jclassValue) FeatureResourceInitializationUtil%)
 
 (define FeatureResourceInitializationUtil.jcell_instance 'jnone)
@@ -43,7 +43,7 @@
 (define (FeatureResourceInitializationUtil.jsetstatic_instance value) (set! FeatureResourceInitializationUtil.jcell_instance value))
 
 (define (FeatureResourceInitializationUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (FeatureResourceInitializationUtil.jnew_0)
   (define this (new FeatureResourceInitializationUtil% [jclass "FeatureResourceInitializationUtil"]))

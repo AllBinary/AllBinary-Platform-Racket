@@ -27,8 +27,8 @@
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_updateMaxWidth this (JR.i32 (* (send _font jm_getSize_0) 5)))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send _font jm_getSize_0) 5)))
         (super jm_updateMeasurement_1 _graphics))))))
 (define (ScoreHudWidget.jclassValue) ScoreHudWidget%)
 
@@ -39,7 +39,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_updateMaxHeight this 14))))
+        (JR.set-field! f_updateMaxHeight this 14))))
 (define (ScoreHudWidget.jnew_5 _maxscore _location _direction _bufferZone _basicColor)
   (JR.clinitChain NumberStringHud%)
   (define this (new ScoreHudWidget% [jclass "ScoreHudWidget"]))
@@ -50,7 +50,7 @@
   (JR.clinitChain NumberStringHud%)
     (let ()
       (let/ec jreturn
-        (jreturn (ScoreHudWidget.jnew_5 _maxscore _location _direction 2 (get-field f_GREY (BasicColorFactory.jm_getInstance_0)))))))
+        (jreturn (ScoreHudWidget.jnew_5 _maxscore _location _direction 2 (JR.get-field f_GREY (BasicColorFactory.jm_getInstance_0)))))))
 
 
 

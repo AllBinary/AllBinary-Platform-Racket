@@ -27,8 +27,8 @@
     (define/public (jm_getInstance_2 _basicColor _forThreedCanvas)
     (let ([_operatingSystem JR.null])
       (let/ec jreturn
-        (set! _operatingSystem (send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0))
-        (if (send _operatingSystem jm_isOverScan_0)
+        (set! _operatingSystem (JR.send (OperatingSystemFactory.jm_getInstance_0) jm_getOperatingSystemInstance_0))
+        (if (JR.send _operatingSystem jm_isOverScan_0)
             (begin
             (jreturn (OverScanColorFillPaintable.jnew_1 _basicColor)))
             (begin

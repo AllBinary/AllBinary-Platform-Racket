@@ -27,7 +27,7 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_gameCanvas this) jm_processPlayingGame_0))))))
+        (JR.send (JR.get-field f_gameCanvas this) jm_processPlayingGame_0))))))
 (define (GameProcessor.jclassValue) GameProcessor%)
 
 (JR.registerClass! GameProcessor% Processor% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (GameProcessor.jnew_1 _gameCanvas)
   (JR.clinitChain Processor%)
   (define this (new GameProcessor% [jclass "GameProcessor"]))

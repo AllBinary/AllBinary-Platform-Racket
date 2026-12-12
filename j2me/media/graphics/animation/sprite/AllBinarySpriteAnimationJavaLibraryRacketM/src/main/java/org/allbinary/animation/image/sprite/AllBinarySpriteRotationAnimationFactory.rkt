@@ -36,27 +36,27 @@
     (define/public (jm_init_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) _dx)
-        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) _dy))))
+        (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) _dx)
+        (JR.set-field! f_dy (JR.get-field f_animationFactoryInitializationVisitor this) _dy))))
     (define/public (jm_initWH_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (send this jm_init_2 _dx _dy)
-        (set-field! f_dx (get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (JR.idiv (JR.i32 (- (get-field f_width (get-field f_animationFactoryInitializationVisitor this)))) 5))))
-        (set-field! f_dy (get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (JR.idiv (JR.i32 (- (get-field f_height (get-field f_animationFactoryInitializationVisitor this)))) 5)))))))
+        (JR.send this jm_init_2 _dx _dy)
+        (JR.set-field! f_dx (JR.get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.idiv (JR.i32 (- (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)))) 5))))
+        (JR.set-field! f_dy (JR.get-field f_animationFactoryInitializationVisitor this) (JR.i32 (+ (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.idiv (JR.i32 (- (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this)))) 5)))))))
     (define/override (jm_getInstance_1 _instanceId)
     (let ([_sprite JR.null])
       (let/ec jreturn
-        (set! _sprite (send (get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (send this jm_getImage_0) (get-field f_width (get-field f_animationFactoryInitializationVisitor this)) (get-field f_height (get-field f_animationFactoryInitializationVisitor this)) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (if (or (not (= (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) 0)))
+        (set! _sprite (JR.send (JR.get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (JR.send this jm_getImage_0) (JR.get-field f_width (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_height (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this))))
+        (if (or (not (= (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) 0)) (not (= (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) 0)))
             (begin
-            (jreturn (AllBinaryAdjustedSpriteRotationAnimation.jnew_5 _sprite (send this jm_getImage_0) (get-field f_dx (get-field f_animationFactoryInitializationVisitor this)) (get-field f_dy (get-field f_animationFactoryInitializationVisitor this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AllBinaryAdjustedSpriteRotationAnimation.jnew_5 _sprite (JR.send this jm_getImage_0) (JR.get-field f_dx (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.get-field f_dy (JR.get-field f_animationFactoryInitializationVisitor this)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
             (begin
-            (jreturn (AllBinarySpriteRotationAnimation.jnew_3 _sprite (send this jm_getImage_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+            (jreturn (AllBinarySpriteRotationAnimation.jnew_3 _sprite (JR.send this jm_getImage_0) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getInstance_1 0)))))))
+        (jreturn (JR.send this jm_getInstance_1 0)))))))
 (define (AllBinarySpriteRotationAnimationFactory.jclassValue) AllBinarySpriteRotationAnimationFactory%)
 (JR.registerType "AllBinarySpriteRotationAnimationFactory" AllBinarySpriteRotationAnimationFactory%)
 
@@ -64,7 +64,7 @@
 
 (define (AllBinarySpriteRotationAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
   (BaseImageAnimationFactory.jinit_7 this _image _sequenceArray _width _height _dx _dy _animationBehaviorFactory)
-    (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (JR.set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
@@ -81,8 +81,8 @@
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
-        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
-        (send _spriteRotationAnimationFactory jm_initWH_2 _dx _dy)
+        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
+        (JR.send _spriteRotationAnimationFactory jm_initWH_2 _dx _dy)
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createWH_2 _image _animationBehaviorFactory)
@@ -95,29 +95,29 @@
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
-        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory))
-        (send _spriteRotationAnimationFactory jm_init_2 _dx _dy)
+        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (JR.send _image jm_getHeight_0) (JR.send _image jm_getHeight_0) 0 0 _animationBehaviorFactory))
+        (JR.send _spriteRotationAnimationFactory jm_init_2 _dx _dy)
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createDXYQ_4 _image _dx _dy _animationBehaviorFactory)
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ([_spriteRotationAnimationFactory JR.null])
       (let/ec jreturn
-        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
-        (send _spriteRotationAnimationFactory jm_init_2 _dx _dy)
+        (set! _spriteRotationAnimationFactory (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory))
+        (JR.send _spriteRotationAnimationFactory jm_init_2 _dx _dy)
         (jreturn _spriteRotationAnimationFactory))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createQ_2 _image _animationBehaviorFactory)
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
-        (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory)))))
+        (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) (arithmetic-shift (JR.send _image jm_getHeight_0) (- (bitwise-and 2 31))) 0 0 _animationBehaviorFactory)))))
 
 (define (AllBinarySpriteRotationAnimationFactory.jm_createWHF_2 _image _animationBehaviorFactory)
   (JR.clinitChain BaseImageAnimationFactory%)
     (let ()
       (let/ec jreturn
-        (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (send _image jm_getHeight_0) (send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)))))
+        (jreturn (AllBinarySpriteRotationAnimationFactory.jnew_7 _image (PrimitiveIntUtil.jm_getArrayInstance_0) (JR.send _image jm_getHeight_0) (JR.send _image jm_getHeight_0) 0 0 _animationBehaviorFactory)))))
 
 
 

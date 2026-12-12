@@ -28,23 +28,23 @@
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))
     (define/public (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_size_0)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_size_0)))))
     (define/public (jm_getRandomInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_basicArrayListUtil this) jm_getRandom_1 (get-field f_list this))))))
+        (jreturn (JR.send (JR.get-field f_basicArrayListUtil this) jm_getRandom_1 (JR.get-field f_list this))))))
     (define/public (jm_add_1 _layerInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _layerInterfaceFactoryInterface))))
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (DropLayerFactory.jclassValue) DropLayerFactory%)
 
 (define DropLayerFactory.jcell_DROP_LAYER_FACTORY 'jnone)
@@ -54,8 +54,8 @@
 (define (DropLayerFactory.jsetstatic_DROP_LAYER_FACTORY value) (set! DropLayerFactory.jcell_DROP_LAYER_FACTORY value))
 
 (define (DropLayerFactory.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
-    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (DropLayerFactory.jnew_0)

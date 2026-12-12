@@ -37,19 +37,19 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_osName this)))))
+        (jreturn (JR.get-field f_osName this)))))
     (define/public (jm_getVersion_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_osVersion this)))))
+        (jreturn (JR.get-field f_osVersion this)))))
     (define/public (jm_getArch_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_osArch this)))))
+        (jreturn (JR.get-field f_osArch this)))))
     (define/public (jm_getCharacterSet_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_characterSet this)))))
+        (jreturn (JR.get-field f_characterSet this)))))
     (define/public (jm_isOverScan_0)
     (let ()
       (let/ec jreturn
@@ -65,7 +65,7 @@
     (define/public (jm_isScalable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_scalable this)))))
+        (jreturn (JR.get-field f_scalable this)))))
     (define/public (jm_isAutoHide_0)
     (let ()
       (let/ec jreturn
@@ -73,46 +73,46 @@
     (define/override (jm_toString_0)
     (let ([_NEW_LINE JR.null][_osBuffer JR.null])
       (let/ec jreturn
-        (set! _NEW_LINE (get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
+        (set! _NEW_LINE (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
         (set! _osBuffer (StringMaker.jnew_0))
-        (send _osBuffer jm_append_1 "Operating System Info: \n")
-        (send _osBuffer jm_append_1 (send this jm_getName_0))
-        (send _osBuffer jm_append_1 _NEW_LINE)
-        (send _osBuffer jm_append_1 (send this jm_getArch_0))
-        (send _osBuffer jm_append_1 _NEW_LINE)
-        (send _osBuffer jm_append_1 (send this jm_getVersion_0))
-        (send _osBuffer jm_append_1 _NEW_LINE)
-        (send _osBuffer jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 (send this jm_getCharacterSet_0)))
-        (send _osBuffer jm_append_1 _NEW_LINE)
-        (jreturn (send _osBuffer jm_toString_0)))))))
+        (JR.send _osBuffer jm_append_1 "Operating System Info: \n")
+        (JR.send _osBuffer jm_append_1 (JR.send this jm_getName_0))
+        (JR.send _osBuffer jm_append_1 _NEW_LINE)
+        (JR.send _osBuffer jm_append_1 (JR.send this jm_getArch_0))
+        (JR.send _osBuffer jm_append_1 _NEW_LINE)
+        (JR.send _osBuffer jm_append_1 (JR.send this jm_getVersion_0))
+        (JR.send _osBuffer jm_append_1 _NEW_LINE)
+        (JR.send _osBuffer jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 (JR.send this jm_getCharacterSet_0)))
+        (JR.send _osBuffer jm_append_1 _NEW_LINE)
+        (jreturn (JR.send _osBuffer jm_toString_0)))))))
 (define (GenericOperatingSystem.jclassValue) GenericOperatingSystem%)
 
 (define (GenericOperatingSystem.jinit_0 this)
     
     
     
-    (set-field! f_characterSet this (CharacterSet.jnew_0))
-    (set-field! f_scalable this #f)
+    (JR.set-field! f_characterSet this (CharacterSet.jnew_0))
+    (JR.set-field! f_scalable this #f)
     (let ([_systemProperties JR.null][_stringValidationUtil JR.null][_EMPTY_STRING JR.null])
       (let/ec jreturn
         (set! _systemProperties (SystemProperties.jm_getInstance_0))
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
-        (set! _EMPTY_STRING (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-        (if (send _stringValidationUtil jm_isEmpty_1 (send _systemProperties jm_getName_0))
+        (set! _EMPTY_STRING (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+        (if (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _systemProperties jm_getName_0))
             (begin
-            (set-field! f_osName this _EMPTY_STRING))
+            (JR.set-field! f_osName this _EMPTY_STRING))
             (begin
-            (set-field! f_osName this (send _systemProperties jm_getName_0))))
-        (if (send _stringValidationUtil jm_isEmpty_1 (send _systemProperties jm_getArch_0))
+            (JR.set-field! f_osName this (JR.send _systemProperties jm_getName_0))))
+        (if (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _systemProperties jm_getArch_0))
             (begin
-            (set-field! f_osArch this _EMPTY_STRING))
+            (JR.set-field! f_osArch this _EMPTY_STRING))
             (begin
-            (set-field! f_osArch this (send _systemProperties jm_getArch_0))))
-        (if (send _stringValidationUtil jm_isEmpty_1 (send _systemProperties jm_getVersion_0))
+            (JR.set-field! f_osArch this (JR.send _systemProperties jm_getArch_0))))
+        (if (JR.send _stringValidationUtil jm_isEmpty_1 (JR.send _systemProperties jm_getVersion_0))
             (begin
-            (set-field! f_osVersion this _EMPTY_STRING))
+            (JR.set-field! f_osVersion this _EMPTY_STRING))
             (begin
-            (set-field! f_osVersion this (send _systemProperties jm_getVersion_0)))))))
+            (JR.set-field! f_osVersion this (JR.send _systemProperties jm_getVersion_0)))))))
 (define (GenericOperatingSystem.jnew_0)
   (define this (new GenericOperatingSystem% [jclass "GenericOperatingSystem"]))
   (GenericOperatingSystem.jinit_0 this)

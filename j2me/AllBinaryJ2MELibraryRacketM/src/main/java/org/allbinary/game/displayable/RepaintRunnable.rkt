@@ -33,9 +33,9 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _logUtil (LogUtil.jm_getInstance_0))
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
-            (send (get-field f_canvas this) jm_repaint_0)
-            (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0)))))))
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
+            (JR.send (JR.get-field f_canvas this) jm_repaint_0)
+            (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0)))))))
 (define (RepaintRunnable.jclassValue) RepaintRunnable%)
 
 (JR.registerClass! RepaintRunnable% ARunnable% #f)
@@ -45,7 +45,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_canvas this _canvas))))
+        (JR.set-field! f_canvas this _canvas))))
 (define (RepaintRunnable.jnew_1 _canvas)
   (JR.clinitChain ARunnable%)
   (define this (new RepaintRunnable% [jclass "RepaintRunnable"]))

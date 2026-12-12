@@ -32,8 +32,8 @@
 (define (FileExtensionData.jsetstatic_instance value) (set! FileExtensionData.jcell_instance value))
 
 (define (FileExtensionData.jinit_0 this)
-    (set-field! f_DOT_JAVA_SOURCE this ".java")
-    (set-field! f_JAVA_SOURCE this "java")
+    (JR.set-field! f_DOT_JAVA_SOURCE this ".java")
+    (JR.set-field! f_JAVA_SOURCE this "java")
     (let ()
       (let/ec jreturn (void))))
 (define (FileExtensionData.jnew_0)

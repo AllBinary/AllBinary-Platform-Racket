@@ -83,29 +83,29 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonString (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (get-field f_INIT _commonString))
-        (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString))
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
 
 (define (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
-        (send (TsUtil.jm_getInstance_0) jm_gc_0))))
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
+        (JR.send (TsUtil.jm_getInstance_0) jm_gc_0))))
 
 (define (AllBinaryMediaManager.jm_createPlayer_1 _resource)
     (let ([_inputStream JR.null][_bufferedInputStream JR.null][_logUtil JR.null][_commonString JR.null])
       (let/ec jreturn
         (if (JR.startsWith _resource (Manager.jstatic_TONE_DEVICE_LOCATOR))
             (begin
-            (jreturn (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 (ByteArrayInputStream.jnew_1 (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (send (get-field f_MIME_AUDIO_TONE (AudioContentTypeDataFactory.jm_getInstance_0)) jm_getName_0))))
-            (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
+            (jreturn (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 (ByteArrayInputStream.jnew_1 (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))) (JR.send (JR.get-field f_MIME_AUDIO_TONE (AudioContentTypeDataFactory.jm_getInstance_0)) jm_getName_0))))
+            (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_SOUND (GameFeatureFactory.jm_getInstance_0)))
             (begin
             (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
                 (set! _logUtil (LogUtil.jm_getInstance_0))
                 (set! _commonString (CommonStrings.jm_getInstance_0))
-                (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonString) (AllBinaryMediaManager.jstatic_THIS) (AllBinaryMediaManager.jstatic_CREATE_PLAYER) _e)
+                (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonString) (AllBinaryMediaManager.jstatic_THIS) (AllBinaryMediaManager.jstatic_CREATE_PLAYER) _e)
                 (jreturn (NoPlayer.jstatic_NO_PLAYER))))])
                 (set! _inputStream (JR.classCall (ResourceUtil.jm_getInstance_0) 'jm_getResourceAsStream_1 _resource))
                 (set! _bufferedInputStream (BufferedInputStream.jnew_1 _inputStream))

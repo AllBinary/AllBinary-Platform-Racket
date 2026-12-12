@@ -32,43 +32,43 @@
     (define/public (jm_right_2 _collidableDestroyableDamageableLayer _xAnalogValue)
     (let ()
       (let/ec jreturn
-        (set-field! f_delay (get-field f_rightTimeElapsedHelper this) (arithmetic-shift (JR.i32 (- (get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (get-field f_reduceTimeFactor this) 31))))
-        (when (send (get-field f_rightTimeElapsedHelper this) jm_isTimeTNT_0)
+        (JR.set-field! f_delay (JR.get-field f_rightTimeElapsedHelper this) (arithmetic-shift (JR.i32 (- (JR.get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (JR.get-field f_reduceTimeFactor this) 31))))
+        (when (JR.send (JR.get-field f_rightTimeElapsedHelper this) jm_isTimeTNT_0)
             (begin
-            (send _collidableDestroyableDamageableLayer jm_right_0))))))
+            (JR.send _collidableDestroyableDamageableLayer jm_right_0))))))
     (define/public (jm_left_2 _collidableDestroyableDamageableLayer _xAnalogValue)
     (let ()
       (let/ec jreturn
-        (set-field! f_delay (get-field f_leftTimeElapsedHelper this) (arithmetic-shift (JR.i32 (+ (get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (get-field f_reduceTimeFactor this) 31))))
-        (when (send (get-field f_leftTimeElapsedHelper this) jm_isTimeTNT_0)
+        (JR.set-field! f_delay (JR.get-field f_leftTimeElapsedHelper this) (arithmetic-shift (JR.i32 (+ (JR.get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (JR.get-field f_reduceTimeFactor this) 31))))
+        (when (JR.send (JR.get-field f_leftTimeElapsedHelper this) jm_isTimeTNT_0)
             (begin
-            (send _collidableDestroyableDamageableLayer jm_left_0))))))
+            (JR.send _collidableDestroyableDamageableLayer jm_left_0))))))
     (define/public (jm_up_2 _collidableDestroyableDamageableLayer _xAnalogValue)
     (let ()
       (let/ec jreturn
-        (set-field! f_delay (get-field f_upTimeElapsedHelper this) (arithmetic-shift (JR.i32 (- (get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (get-field f_reduceTimeFactor this) 31))))
-        (when (send (get-field f_upTimeElapsedHelper this) jm_isTimeTNT_0)
+        (JR.set-field! f_delay (JR.get-field f_upTimeElapsedHelper this) (arithmetic-shift (JR.i32 (- (JR.get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (JR.get-field f_reduceTimeFactor this) 31))))
+        (when (JR.send (JR.get-field f_upTimeElapsedHelper this) jm_isTimeTNT_0)
             (begin
-            (send _collidableDestroyableDamageableLayer jm_up_0))))))
+            (JR.send _collidableDestroyableDamageableLayer jm_up_0))))))
     (define/public (jm_down_2 _collidableDestroyableDamageableLayer _xAnalogValue)
     (let ()
       (let/ec jreturn
-        (set-field! f_delay (get-field f_downTimeElapsedHelper this) (arithmetic-shift (JR.i32 (+ (get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (get-field f_reduceTimeFactor this) 31))))
-        (when (send (get-field f_downTimeElapsedHelper this) jm_isTimeTNT_0)
+        (JR.set-field! f_delay (JR.get-field f_downTimeElapsedHelper this) (arithmetic-shift (JR.i32 (+ (JR.get-field f_SCALE_VALUE this) _xAnalogValue)) (- (bitwise-and (JR.get-field f_reduceTimeFactor this) 31))))
+        (when (JR.send (JR.get-field f_downTimeElapsedHelper this) jm_isTimeTNT_0)
             (begin
-            (send _collidableDestroyableDamageableLayer jm_down_0))))))))
+            (JR.send _collidableDestroyableDamageableLayer jm_down_0))))))))
 (define (AnalogControllerHelper.jclassValue) AnalogControllerHelper%)
 
 (define (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)
     
-    (set-field! f_SCALE_VALUE this (get-field f_SCALE_VALUE (AnalogControllerConfigurationFactory.jm_getInstance_0)))
-    (set-field! f_rightTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (set-field! f_leftTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (set-field! f_downTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (set-field! f_upTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_SCALE_VALUE this (JR.get-field f_SCALE_VALUE (AnalogControllerConfigurationFactory.jm_getInstance_0)))
+    (JR.set-field! f_rightTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_leftTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_downTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_upTimeElapsedHelper this (TimeDelayHelper.jnew_1 0))
     (let ()
       (let/ec jreturn
-        (set-field! f_reduceTimeFactor this _reduceTimeFactor))))
+        (JR.set-field! f_reduceTimeFactor this _reduceTimeFactor))))
 (define (AnalogControllerHelper.jnew_1 _reduceTimeFactor)
   (define this (new AnalogControllerHelper% [jclass "AnalogControllerHelper"]))
   (AnalogControllerHelper.jinit_1 this _reduceTimeFactor)

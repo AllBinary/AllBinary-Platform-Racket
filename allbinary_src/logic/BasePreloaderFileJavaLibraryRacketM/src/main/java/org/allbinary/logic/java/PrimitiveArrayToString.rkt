@@ -39,9 +39,9 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.length _floats))
                 (let/ec jcontinue
-            (send _stringBuffer jm_appendfloat_1 (vector-ref _floats _index)))
+            (JR.send _stringBuffer jm_appendfloat_1 (vector-ref _floats _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

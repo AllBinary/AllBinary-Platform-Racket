@@ -36,18 +36,18 @@
     (define/public (jm_visit_1 _healthInterface)
     (let ()
       (let/ec jreturn
-        (if (send _healthInterface jm_isAlive_0)
+        (if (JR.send _healthInterface jm_isAlive_0)
             (begin
-            (send _healthInterface jm_healMax_0))
+            (JR.send _healthInterface jm_healMax_0))
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 "Heal attempt on dead: Does not currently occur" this "visit"))))))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Heal attempt on dead: Does not currently occur" this "visit"))))))))
 (define (HealLayer.jclassValue) HealLayer%)
 (JR.registerType "HealLayer" HealLayer%)
 
 (JR.registerClass! HealLayer% AllBinaryLayer% #f)
 
 (define (HealLayer.jinit_0 this)
-  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
+  (AllBinaryLayer.jinit_3 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
         (void))))

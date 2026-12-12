@@ -29,7 +29,7 @@
     (define/override (jm_isCollision_2 _ownerLayer _collisionLayer)
     (let ()
       (let/ec jreturn
-        (when (not (eq? (vector-ref (send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (send _collisionLayer jm_getGroupInterface_0) 0)))
+        (when (not (eq? (vector-ref (JR.send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (JR.send _collisionLayer jm_getGroupInterface_0) 0)))
             (begin
             (jreturn (super jm_isCollision_2 _ownerLayer _collisionLayer))))
         (jreturn #f))))
@@ -38,7 +38,7 @@
       (let/ec jreturn
         (set! _ownerCollidableDestroyableDamageableLayer _ownerLayer)
         (set! _collidableDestroyableDamageableLayer _collidableInterfaceCompositeInterface)
-        (send _ownerCollidableDestroyableDamageableLayer jm_damage_2 (send _collidableDestroyableDamageableLayer jm_getDamage_1 0) 0))))
+        (JR.send _ownerCollidableDestroyableDamageableLayer jm_damage_2 (JR.send _collidableDestroyableDamageableLayer jm_getDamage_1 0) 0))))
     (define/override (jm_isCollisionInterface_2 _ownerLayer _collidableInterfaceCompositeInterface)
     (let ()
       (let/ec jreturn
@@ -54,7 +54,7 @@
 
 (define (CollidableDestroyableDamageableBehavior.jinit_1 this _collidable)
   (CollidableBaseBehavior.jinit_1 this _collidable)
-    (set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
+    (JR.set-field! f_damageUtil this (DamageUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

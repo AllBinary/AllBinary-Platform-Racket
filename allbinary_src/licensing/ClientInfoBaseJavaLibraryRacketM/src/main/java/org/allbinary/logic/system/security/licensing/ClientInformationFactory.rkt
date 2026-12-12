@@ -30,9 +30,9 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_NOT_IMPLEMENTED _commonStrings) this (get-field f_GET_INSTANCE _commonStrings))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_NOT_IMPLEMENTED _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings))
         (set! _stringUtil (StringUtil.jm_getInstance_0))
-        (jreturn (ClientInformation.jnew_4 (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil) (get-field f_NULL_STRING _stringUtil))))))))
+        (jreturn (ClientInformation.jnew_4 (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil) (JR.get-field f_NULL_STRING _stringUtil))))))))
 (define (ClientInformationFactory.jclassValue) ClientInformationFactory%)
 
 (define (ClientInformationFactory.jinit_0 this)

@@ -29,7 +29,7 @@
     (define/override (jm_getOrCreateInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (IndexedAnimationBehavior.jnew_2 (get-field f_loopTotal this) (get-field f_frameDelayTime this))))))))
+        (jreturn (IndexedAnimationBehavior.jnew_2 (JR.get-field f_loopTotal this) (JR.get-field f_frameDelayTime this))))))))
 (define (IndexedAnimationBehaviorFactory.jclassValue) IndexedAnimationBehaviorFactory%)
 
 (JR.registerClass! IndexedAnimationBehaviorFactory% AnimationBehaviorFactory% #f)
@@ -40,8 +40,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_loopTotal this _loopTotal)
-        (set-field! f_frameDelayTime this _frameDelayTime))))
+        (JR.set-field! f_loopTotal this _loopTotal)
+        (JR.set-field! f_frameDelayTime this _frameDelayTime))))
 (define (IndexedAnimationBehaviorFactory.jnew_2 _loopTotal _frameDelayTime)
   (JR.clinitChain AnimationBehaviorFactory%)
   (define this (new IndexedAnimationBehaviorFactory% [jclass "IndexedAnimationBehaviorFactory"]))

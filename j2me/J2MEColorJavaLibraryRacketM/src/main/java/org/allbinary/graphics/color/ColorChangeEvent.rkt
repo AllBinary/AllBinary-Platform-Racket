@@ -28,18 +28,18 @@
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor))))
+        (JR.set-field! f_basicColor this _basicColor))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))))
+        (jreturn (JR.get-field f_basicColor this)))))))
 (define (ColorChangeEvent.jclassValue) ColorChangeEvent%)
 
 (JR.registerClass! ColorChangeEvent% AllBinaryEventObject% #f)
 
 (define (ColorChangeEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

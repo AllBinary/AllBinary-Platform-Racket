@@ -73,7 +73,7 @@
         (when (= _index 7)
             (begin
             (set! _mask (JR.i8 (JR.i32 (- 127))))))
-        (jreturn (send this jm_xor_2 _array _mask)))))
+        (jreturn (JR.send this jm_xor_2 _array _mask)))))
     (define/public (jm_compare_2 _newByteArray _oldByteArray)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn

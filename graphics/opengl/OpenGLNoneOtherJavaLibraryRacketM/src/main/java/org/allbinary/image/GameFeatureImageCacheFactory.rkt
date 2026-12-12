@@ -44,7 +44,7 @@
 (define (GameFeatureImageCacheFactory.jm_releaseAll_0)
     (let ()
       (let/ec jreturn
-        (send (ImageCacheFactory.jm_getInstance_0) jm_releaseAll_0))))
+        (JR.send (ImageCacheFactory.jm_getInstance_0) jm_releaseAll_0))))
 
 
 

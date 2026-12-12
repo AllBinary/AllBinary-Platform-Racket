@@ -29,8 +29,8 @@
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_list JR.null][_size JR.null][_destroyedEventHandler JR.null][_destroyEventCircularStaticPool JR.null][_destroyedEvent JR.null][_layerInterface JR.null][_layerInterfaceCanBeNull JR.null][_commonStrings JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _list (send this jm_getList_0))
-        (set! _size (send _list jm_size_0))
+        (set! _list (JR.send this jm_getList_0))
+        (set! _size (JR.send _list jm_size_0))
         (set! _destroyedEventHandler (DestroyedEventHandler.jm_getInstance_0))
         (set! _destroyEventCircularStaticPool (DestroyEventCircularStaticPool.jm_getInstance_0))
         (set! _destroyedEvent JR.null)
@@ -39,17 +39,17 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _layerInterfaceCanBeNull (vector-ref (get-field f_objectArray _list) _index))
+            (set! _layerInterfaceCanBeNull (vector-ref (JR.get-field f_objectArray _list) _index))
             (if (not (JR.null? _layerInterfaceCanBeNull))
                 (begin
                 (set! _layerInterface _layerInterfaceCanBeNull)
-                (send _allBinaryLayerManager jm_remove_1 _layerInterface)
-                (set! _destroyedEvent (send _destroyEventCircularStaticPool jm_getInstanceForLayer_1 _layerInterface))
-                (send _destroyedEventHandler jm_fireEvent_1 _destroyedEvent))
+                (JR.send _allBinaryLayerManager jm_remove_1 _layerInterface)
+                (set! _destroyedEvent (JR.send _destroyEventCircularStaticPool jm_getInstanceForLayer_1 _layerInterface))
+                (JR.send _destroyedEventHandler jm_fireEvent_1 _destroyedEvent))
                 (begin
                 (set! _commonStrings (CommonStrings.jm_getInstance_0)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (send _list jm_clear_0))))))
+        (JR.send _list jm_clear_0))))))
 (define (DestroyedLayerProcessor.jclassValue) DestroyedLayerProcessor%)
 
 (JR.registerClass! DestroyedLayerProcessor% BasicLayerProcessor% #f)

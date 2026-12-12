@@ -34,7 +34,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (NamedAngle.jnew_2 _angle _name)
   (JR.clinitChain Angle%)
   (define this (new NamedAngle% [jclass "NamedAngle"]))

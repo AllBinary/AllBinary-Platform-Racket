@@ -28,18 +28,18 @@
     (define/public (jm_isMultiTouch_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_multiTouch this)))))
+        (jreturn (JR.get-field f_multiTouch this)))))
     (define/public (jm_setTouch_1 _touch)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_isTouch_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_touch this)))))
+        (jreturn (JR.get-field f_touch this)))))
     (define/public (jm_getTouchScreenType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_touchScreenType this)))))))
+        (jreturn (JR.get-field f_touchScreenType this)))))))
 (define (TouchScreenFactory.jclassValue) TouchScreenFactory%)
 
 (define TouchScreenFactory.jcell_SINGLETON 'jnone)
@@ -51,7 +51,7 @@
 (define (TouchScreenFactory.jinit_0 this)
     
     
-    (set-field! f_touchScreenType this (get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
+    (JR.set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (TouchScreenFactory.jnew_0)

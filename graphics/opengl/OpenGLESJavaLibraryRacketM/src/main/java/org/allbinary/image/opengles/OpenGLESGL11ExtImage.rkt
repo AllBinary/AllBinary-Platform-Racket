@@ -38,28 +38,28 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "onResize" _e)))])
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "onResize")
-            (set-field! f_a this (JR.i32 (- (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHeight_0) (send this jm_getHeight_0))))))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "onResize" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "onResize")
+            (JR.set-field! f_a this (JR.i32 (- (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHeight_0) (JR.send this jm_getHeight_0))))))))
     (define/override (jm_set_1 _gl)
     (let ([_gl11 JR.null])
       (let/ec jreturn
-        (send this jm_onDisplayChangeEvent_1 (get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
+        (JR.send this jm_onDisplayChangeEvent_1 (JR.get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
         (set! _gl11 _gl)
         (when (super jm_initTexture_1 _gl11)
             (begin
-            (send (get-field f_textureFactory this) jm_load_6 _gl11 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 #t)
-            (send _gl11 jm_glTexParameteriv_4 (GL10.jstatic_GL_TEXTURE_2D) (GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES) (get-field f_rectangle this) 0)
-            (send _gl11 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
-            (send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl11 this))))))
+            (JR.send (JR.get-field f_textureFactory this) jm_load_6 _gl11 (GL10.jstatic_GL_TEXTURE_2D) 0 this 0 #t)
+            (JR.send _gl11 jm_glTexParameteriv_4 (GL10.jstatic_GL_TEXTURE_2D) (GL11Ext.jstatic_GL_TEXTURE_CROP_RECT_OES) (JR.get-field f_rectangle this) 0)
+            (JR.send _gl11 jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D))
+            (JR.send (OpenGLLogUtil.jm_getInstance_0) jm_logError_2 _gl11 this))))))
     (define/override (jm_draw_4 _gl _x _y _z)
     (let ([_gl11Ext JR.null])
       (let/ec jreturn
-        (send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
-        (send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (get-field f_textureID (get-field f_openGLESImageProperties this)))
+        (JR.send _gl jm_glEnable_1 (GL10.jstatic_GL_TEXTURE_2D))
+        (JR.send _gl jm_glBindTexture_2 (GL10.jstatic_GL_TEXTURE_2D) (JR.get-field f_textureID (JR.get-field f_openGLESImageProperties this)))
         (set! _gl11Ext _gl)
-        (send _gl11Ext jm_glDrawTexfOES_5 (JR.toDouble _x) (JR.toDouble (JR.i32 (- (get-field f_a this) _y))) (JR.toDouble _z) (JR.toDouble (send this jm_getWidth_0)) (JR.toDouble (send this jm_getHeight_0)))
-        (send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D)))))))
+        (JR.send _gl11Ext jm_glDrawTexfOES_5 (JR.toDouble _x) (JR.toDouble (JR.i32 (- (JR.get-field f_a this) _y))) (JR.toDouble _z) (JR.toDouble (JR.send this jm_getWidth_0)) (JR.toDouble (JR.send this jm_getHeight_0)))
+        (JR.send _gl jm_glDisable_1 (GL10.jstatic_GL_TEXTURE_2D)))))))
 (define (OpenGLESGL11ExtImage.jclassValue) OpenGLESGL11ExtImage%)
 (JR.registerType "OpenGLESGL11ExtImage" OpenGLESGL11ExtImage%)
 
@@ -67,14 +67,14 @@
 
 (define (OpenGLESGL11ExtImage.jinit_3 this _image _bitmapFactory _textureFactory)
   (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_onDisplayChangeEvent_1 (get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
-        (set-field! f_rectangle this (JR.typedArray #\I (vector 0 (send this jm_getHeight_0) (send this jm_getWidth_0) (JR.i32 (- (send this jm_getHeight_0)))))))))
+        (JR.send this jm_onDisplayChangeEvent_1 (JR.get-field f_displayChangeEvent (DisplayInfoSingleton.jm_getInstance_0)))
+        (JR.set-field! f_rectangle this (JR.typedArray #\I (vector 0 (JR.send this jm_getHeight_0) (JR.send this jm_getWidth_0) (JR.i32 (- (JR.send this jm_getHeight_0)))))))))
 (define (OpenGLESGL11ExtImage.jnew_3 _image _bitmapFactory _textureFactory)
   (JR.clinitChain OpenGLESImage%)
   (define this (new OpenGLESGL11ExtImage% [jclass "OpenGLESGL11ExtImage"]))

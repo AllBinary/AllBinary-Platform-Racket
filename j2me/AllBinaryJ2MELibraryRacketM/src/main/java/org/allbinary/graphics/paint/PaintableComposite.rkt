@@ -29,19 +29,19 @@
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (JR.get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_paintableArray this) _index) jm_paint_1 _graphics))
+            (JR.send (vector-ref (JR.get-field f_paintableArray this) _index) jm_paint_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
     (define/override (jm_paintThreed_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (JR.get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_paintableArray this) _index) jm_paintThreed_1 _graphics))
+            (JR.send (vector-ref (JR.get-field f_paintableArray this) _index) jm_paintThreed_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (PaintableComposite.jclassValue) PaintableComposite%)
 (JR.registerType "PaintableComposite" PaintableComposite%)
@@ -53,7 +53,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_paintableArray this _paintableArray))))
+        (JR.set-field! f_paintableArray this _paintableArray))))
 (define (PaintableComposite.jnew_1 _paintableArray)
   (JR.clinitChain Paintable%)
   (define this (new PaintableComposite% [jclass "PaintableComposite"]))

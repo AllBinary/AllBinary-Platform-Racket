@@ -27,7 +27,7 @@
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_put_3 "No Touch Button = No Compound Motion Gestures" this (get-field f_INIT (get-field f_commonStrings this))))))))
+        (PreLogUtil.jm_put_3 "No Touch Button = No Compound Motion Gestures" this (JR.get-field f_INIT (JR.get-field f_commonStrings this))))))))
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jclassValue) CompleteMotionGestureInputToGameMotionGestureInput%)
 
 (define CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance 'jnone)
@@ -37,7 +37,7 @@
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jsetstatic_instance value) (set! CompleteMotionGestureInputToGameMotionGestureInput.jcell_instance value))
 
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (CompleteMotionGestureInputToGameMotionGestureInput.jnew_0)
   (define this (new CompleteMotionGestureInputToGameMotionGestureInput% [jclass "CompleteMotionGestureInputToGameMotionGestureInput"]))

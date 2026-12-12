@@ -28,14 +28,14 @@
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (PointsLayer.jnew_1 (get-field f_points this))))))))
+        (jreturn (PointsLayer.jnew_1 (JR.get-field f_points this))))))))
 (define (PointsLayerFactory.jclassValue) PointsLayerFactory%)
 
 (define (PointsLayerFactory.jinit_1 this _points)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points))))
+        (JR.set-field! f_points this _points))))
 (define (PointsLayerFactory.jnew_1 _points)
   (define this (new PointsLayerFactory% [jclass "PointsLayerFactory"]))
   (PointsLayerFactory.jinit_1 this _points)

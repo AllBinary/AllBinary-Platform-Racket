@@ -28,14 +28,14 @@
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (MineLayer.jnew_1 (send (get-field f_viewPositionFactoryInterface this) jm_getInstance_0))))))))
+        (jreturn (MineLayer.jnew_1 (JR.send (JR.get-field f_viewPositionFactoryInterface this) jm_getInstance_0))))))))
 (define (MineLayerFactory.jclassValue) MineLayerFactory%)
 
 (define (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_viewPositionFactoryInterface this _viewPositionFactoryInterface))))
+        (JR.set-field! f_viewPositionFactoryInterface this _viewPositionFactoryInterface))))
 (define (MineLayerFactory.jnew_1 _viewPositionFactoryInterface)
   (define this (new MineLayerFactory% [jclass "MineLayerFactory"]))
   (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)

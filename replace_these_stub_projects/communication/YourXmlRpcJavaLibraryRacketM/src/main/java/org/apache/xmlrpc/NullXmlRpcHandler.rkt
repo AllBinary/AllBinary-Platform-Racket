@@ -27,7 +27,7 @@
     (define/public (jm_execute_2 _method _params)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))))
 (define (NullXmlRpcHandler.jclassValue) NullXmlRpcHandler%)
 
 (define NullXmlRpcHandler.jcell_NULL_XML_RPC_HANDLER 'jnone)

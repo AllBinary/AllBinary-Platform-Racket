@@ -25,7 +25,7 @@
     (define/public (jm_getZeroCharArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_zeroCharArray this)))))))
+        (jreturn (JR.get-field f_zeroCharArray this)))))))
 (define (CharArrayFactory.jclassValue) CharArrayFactory%)
 
 (define CharArrayFactory.jcell_instance 'jnone)
@@ -35,7 +35,7 @@
 (define (CharArrayFactory.jsetstatic_instance value) (set! CharArrayFactory.jcell_instance value))
 
 (define (CharArrayFactory.jinit_0 this)
-    (set-field! f_zeroCharArray this (JR.newTypedArray #\C 0 0))
+    (JR.set-field! f_zeroCharArray this (JR.newTypedArray #\C 0 0))
   (void))
 (define (CharArrayFactory.jnew_0)
   (define this (new CharArrayFactory% [jclass "CharArrayFactory"]))

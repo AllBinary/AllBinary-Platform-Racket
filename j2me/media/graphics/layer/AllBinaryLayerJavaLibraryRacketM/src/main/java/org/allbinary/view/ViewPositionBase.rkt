@@ -26,15 +26,15 @@
     (define/public (jm_getX2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getX_0)))))
+        (jreturn (JR.send this jm_getX_0)))))
     (define/public (jm_getY2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getY_0)))))
+        (jreturn (JR.send this jm_getY_0)))))
     (define/public (jm_getZ2_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getZ_0)))))
+        (jreturn (JR.send this jm_getZ_0)))))
     (define/public (jm_setAllbinaryLayer_1 _allbinaryLayer)
     (let ()
       (let/ec jreturn (void))))))

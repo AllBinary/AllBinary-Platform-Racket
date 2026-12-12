@@ -27,11 +27,11 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_form this) jm_paint_1 _graphics))))
+        (JR.send (JR.get-field f_form this) jm_paint_1 _graphics))))
     (define/public (jm_getForm_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_form this)))))))
+        (jreturn (JR.get-field f_form this)))))))
 (define (FormPaintable.jclassValue) FormPaintable%)
 
 (JR.registerClass! FormPaintable% Paintable% #f)
@@ -41,7 +41,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_form this _form))))
+        (JR.set-field! f_form this _form))))
 (define (FormPaintable.jnew_1 _form)
   (JR.clinitChain Paintable%)
   (define this (new FormPaintable% [jclass "FormPaintable"]))

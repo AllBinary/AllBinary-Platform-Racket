@@ -27,7 +27,7 @@
     (define/public (jm_process_1 _display)
     (let ()
       (let/ec jreturn
-        (send _display jm_sleep_0))))))
+        (JR.send _display jm_sleep_0))))))
 (define (SWTProcessor.jclassValue) SWTProcessor%)
 
 (define SWTProcessor.jcell_instance 'jnone)
@@ -37,7 +37,7 @@
 (define (SWTProcessor.jsetstatic_instance value) (set! SWTProcessor.jcell_instance value))
 
 (define (SWTProcessor.jinit_0 this)
-    (set-field! f_runnable this (NullRunnable.jm_getInstance_0))
+    (JR.set-field! f_runnable this (NullRunnable.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SWTProcessor.jnew_0)

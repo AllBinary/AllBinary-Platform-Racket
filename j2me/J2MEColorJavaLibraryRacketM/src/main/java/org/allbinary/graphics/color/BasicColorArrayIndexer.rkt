@@ -27,15 +27,15 @@
     (define/public (jm_next_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_next_0))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_next_0))))
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_basicColorArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0))))))
+        (jreturn (vector-ref (JR.get-field f_basicColorArray this) (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))))))
     (define/public (jm_getBasicColorArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColorArray this)))))))
+        (jreturn (JR.get-field f_basicColorArray this)))))))
 (define (BasicColorArrayIndexer.jclassValue) BasicColorArrayIndexer%)
 
 (define (BasicColorArrayIndexer.jinit_1 this _basicColorArray)
@@ -43,8 +43,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColorArray this _basicColorArray)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_basicColorArray this)))))))
+        (JR.set-field! f_basicColorArray this _basicColorArray)
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (JR.get-field f_basicColorArray this)))))))
 (define (BasicColorArrayIndexer.jnew_1 _basicColorArray)
   (define this (new BasicColorArrayIndexer% [jclass "BasicColorArrayIndexer"]))
   (BasicColorArrayIndexer.jinit_1 this _basicColorArray)

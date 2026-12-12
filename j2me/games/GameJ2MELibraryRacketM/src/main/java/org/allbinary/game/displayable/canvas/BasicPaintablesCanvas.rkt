@@ -30,13 +30,13 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
-        (send (get-field f_colorFillPaintable this) jm_paint_1 _graphics)
-        (send _graphics jm_setColor_1 (get-field f_foregroundColor this))
+        (JR.send (JR.get-field f_colorFillPaintable this) jm_paint_1 _graphics)
+        (JR.send _graphics jm_setColor_1 (JR.get-field f_foregroundColor this))
         (begin
-            (set! _index (JR.i32 (- (JR.length (get-field f_paintableArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (JR.get-field f_paintableArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_paintableArray this) _index) jm_paint_1 _graphics))
+            (JR.send (vector-ref (JR.get-field f_paintableArray this) _index) jm_paint_1 _graphics))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (super jm_paint_1 _graphics))))))
 (define (BasicPaintablesCanvas.jclassValue) BasicPaintablesCanvas%)
@@ -45,14 +45,14 @@
 (JR.registerClass! BasicPaintablesCanvas% GameCommandCanvas% #f)
 
 (define (BasicPaintablesCanvas.jinit_4 this _cmdListener _name _allBinaryGameLayerManager _paintableArray)
-  (GameCommandCanvas.jinit_4 this _cmdListener _name (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
+  (GameCommandCanvas.jinit_4 this _cmdListener _name (JR.send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) (JR.send _allBinaryGameLayerManager jm_getForegroundBasicColor_0))
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_paintableArray this _paintableArray)
-        (set-field! f_colorFillPaintable this (send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
+        (JR.set-field! f_paintableArray this _paintableArray)
+        (JR.set-field! f_colorFillPaintable this (JR.send (ColorFillPaintableFactory.jm_getInstance_0) jm_getInstance_2 (JR.send _allBinaryGameLayerManager jm_getBackgroundBasicColor_0) #f)))))
 (define (BasicPaintablesCanvas.jnew_4 _cmdListener _name _allBinaryGameLayerManager _paintableArray)
   (JR.clinitChain GameCommandCanvas%)
   (define this (new BasicPaintablesCanvas% [jclass "BasicPaintablesCanvas"]))

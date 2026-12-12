@@ -32,24 +32,24 @@
     (define/public (jm_init_1 _level)
     (let ()
       (let/ec jreturn
-        (send this jm_setInitialized_1 #t))))
+        (JR.send this jm_setInitialized_1 #t))))
     (define/public (jm_getResourceRelativeRelationshipList_1 _resource)
     (let ([_listCanBeNull JR.null])
       (let/ec jreturn
-        (set! _listCanBeNull (send (get-field f_hashtable this) jm_get_1 _resource))
+        (set! _listCanBeNull (JR.send (JR.get-field f_hashtable this) jm_get_1 _resource))
         (when (JR.null? _listCanBeNull)
             (begin
-            (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
+            (jreturn (JR.send (JR.get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))))
         (jreturn _listCanBeNull))))
     (define/public (jm_addResourceRelativeRelationship_2 _resource _hardPoint)
     (let ([_list JR.null])
       (let/ec jreturn
-        (set! _list (send this jm_getResourceRelativeRelationshipList_1 _resource))
-        (when (eq? _list (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))
+        (set! _list (JR.send this jm_getResourceRelativeRelationshipList_1 _resource))
+        (when (eq? _list (JR.send (JR.get-field f_basicArrayListUtil this) jm_getImmutableInstance_0))
             (begin
             (set! _list (BasicArrayListD.jnew_0))))
-        (send _list jm_add_1 _hardPoint)
-        (send (get-field f_hashtable this) jm_put_2 _resource _list))))
+        (JR.send _list jm_add_1 _hardPoint)
+        (JR.send (JR.get-field f_hashtable this) jm_put_2 _resource _list))))
     (define/public (jm_isLoadingLevel_1 _level)
     (let ()
       (let/ec jreturn
@@ -61,16 +61,16 @@
     (define/public (jm_setInitialized_1 _initialized)
     (let ()
       (let/ec jreturn
-        (set-field! f_initialized this _initialized))))
+        (JR.set-field! f_initialized this _initialized))))
     (define/public (jm_isInitialized_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_initialized this)))))))
+        (jreturn (JR.get-field f_initialized this)))))))
 (define (ResourceRelativeRelationshipFactory.jclassValue) ResourceRelativeRelationshipFactory%)
 
 (define (ResourceRelativeRelationshipFactory.jinit_0 this)
-    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     
   (void))
 (define (ResourceRelativeRelationshipFactory.jnew_0)

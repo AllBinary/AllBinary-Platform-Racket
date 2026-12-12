@@ -56,7 +56,7 @@
     (define/public (jm_getUserName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_isEnabled_0)
     (let ()
       (let/ec jreturn

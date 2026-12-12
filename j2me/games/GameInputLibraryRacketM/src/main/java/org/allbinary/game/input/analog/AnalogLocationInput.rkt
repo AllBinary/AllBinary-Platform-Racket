@@ -18,35 +18,35 @@
     (define/public (jm_getPlayerId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_playerId this)))))
+        (jreturn (JR.get-field f_playerId this)))))
     (define/public (jm_getCustomGPoint_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_customGPoint this)))))
+        (jreturn (JR.get-field f_customGPoint this)))))
     (define/public (jm_getRz_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rz this)))))
+        (jreturn (JR.get-field f_rz this)))))
     (define/public (jm_setRz_1 _rz)
     (let ()
       (let/ec jreturn
-        (set-field! f_rz this _rz))))
+        (JR.set-field! f_rz this _rz))))
     (define/public (jm_getRightTrigger_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rightTrigger this)))))
+        (jreturn (JR.get-field f_rightTrigger this)))))
     (define/public (jm_setRightTrigger_1 _rightTrigger)
     (let ()
       (let/ec jreturn
-        (set-field! f_rightTrigger this _rightTrigger))))
+        (JR.set-field! f_rightTrigger this _rightTrigger))))
     (define/public (jm_getLeftTrigger_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_leftTrigger this)))))
+        (jreturn (JR.get-field f_leftTrigger this)))))
     (define/public (jm_setLeftTrigger_1 _leftTrigger)
     (let ()
       (let/ec jreturn
-        (set-field! f_leftTrigger this _leftTrigger))))))
+        (JR.set-field! f_leftTrigger this _leftTrigger))))))
 (define (AnalogLocationInput.jclassValue) AnalogLocationInput%)
 
 (define AnalogLocationInput.jcell_NULL_ANALOG_LOCATION_INPUT 'jnone)
@@ -63,8 +63,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_playerId this _playerId)
-        (set-field! f_customGPoint this (CustomGPoint.jnew_3 0 0 0)))))
+        (JR.set-field! f_playerId this _playerId)
+        (JR.set-field! f_customGPoint this (CustomGPoint.jnew_3 0 0 0)))))
 (define (AnalogLocationInput.jnew_1 _playerId)
   (define this (new AnalogLocationInput% [jclass "AnalogLocationInput"]))
   (AnalogLocationInput.jinit_1 this _playerId)

@@ -38,64 +38,64 @@
     (define/override (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (when (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)
+        (when (JR.send (JR.get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)
             (begin
-            (set-field! f_touchButtonProcessing this #t)))
-        (when (not (get-field f_touchButtonProcessing this))
+            (JR.set-field! f_touchButtonProcessing this #t)))
+        (when (not (JR.get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
-            (send _point jm_setX_1 _x)
-            (send _point jm_setY_1 _y)
-            (send (get-field f_motionGestureRecognizer this) jm_processPressedMotionEvent_3 _point _deviceId _modifiers))))))
+            (set! _point (JR.send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
+            (JR.send _point jm_setX_1 _x)
+            (JR.send _point jm_setY_1 _y)
+            (JR.send (JR.get-field f_motionGestureRecognizer this) jm_processPressedMotionEvent_3 _point _deviceId _modifiers))))))
     (define/override (jm_processEndMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (when (send (get-field f_touchButtonRecognizer this) jm_releaseTouchButtonInput_3 _x _y _deviceId)
+        (when (JR.send (JR.get-field f_touchButtonRecognizer this) jm_releaseTouchButtonInput_3 _x _y _deviceId)
             (begin
             (void)))
-        (when (not (get-field f_touchButtonProcessing this))
+        (when (not (JR.get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
-            (send _point jm_setX_1 _x)
-            (send _point jm_setY_1 _y)
-            (send (get-field f_motionGestureRecognizer this) jm_processReleasedMotionEvent_3 _point _deviceId _modifiers)))
-        (when (get-field f_touchButtonProcessing this)
+            (set! _point (JR.send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
+            (JR.send _point jm_setX_1 _x)
+            (JR.send _point jm_setY_1 _y)
+            (JR.send (JR.get-field f_motionGestureRecognizer this) jm_processReleasedMotionEvent_3 _point _deviceId _modifiers)))
+        (when (JR.get-field f_touchButtonProcessing this)
             (begin
-            (set-field! f_touchButtonProcessing this #f))))))
+            (JR.set-field! f_touchButtonProcessing this #f))))))
     (define/override (jm_processDraggedMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (when (get-field f_touchButtonProcessing this)
+        (when (JR.get-field f_touchButtonProcessing this)
             (begin
-            (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)))
-        (when (not (get-field f_touchButtonProcessing this))
+            (JR.send (JR.get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)))
+        (when (not (JR.get-field f_touchButtonProcessing this))
             (begin
-            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
-            (send _point jm_setX_1 _x)
-            (send _point jm_setY_1 _y)
-            (send (get-field f_motionGestureRecognizer this) jm_processDraggedMotionEvent_3 _point _deviceId _modifiers))))))
+            (set! _point (JR.send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
+            (JR.send _point jm_setX_1 _x)
+            (JR.send _point jm_setY_1 _y)
+            (JR.send (JR.get-field f_motionGestureRecognizer this) jm_processDraggedMotionEvent_3 _point _deviceId _modifiers))))))
     (define/public (jm_processMovedMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (when (or (not (= _x (get-field f_lastX this))) (not (= _y (get-field f_lastY this))))
+        (when (or (not (= _x (JR.get-field f_lastX this))) (not (= _y (JR.get-field f_lastY this))))
             (begin
-            (set-field! f_lastX this _x)
-            (set-field! f_lastY this _y)
-            (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
-            (send _point jm_setX_1 _x)
-            (send _point jm_setY_1 _y)
-            (send (get-field f_motionGestureRecognizer this) jm_processMovedMotionEvent_3 _point _deviceId _modifiers))))))
+            (JR.set-field! f_lastX this _x)
+            (JR.set-field! f_lastY this _y)
+            (set! _point (JR.send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
+            (JR.send _point jm_setX_1 _x)
+            (JR.send _point jm_setY_1 _y)
+            (JR.send (JR.get-field f_motionGestureRecognizer this) jm_processMovedMotionEvent_3 _point _deviceId _modifiers))))))
     (define/public (jm_processScrolledMotionEvent_4 _x _y _deviceId _modifiers)
     (let ([_point JR.null])
       (let/ec jreturn
-        (set! _point (send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
-        (send _point jm_setX_1 _x)
-        (send _point jm_setY_1 _y)
-        (send (get-field f_motionGestureRecognizer this) jm_processScrolledMotionEvent_3 _point _deviceId _modifiers))))
+        (set! _point (JR.send (AllMotionRecognizer.jstatic_pointCircularPool) jm_getNextInstance_0))
+        (JR.send _point jm_setX_1 _x)
+        (JR.send _point jm_setY_1 _y)
+        (JR.send (JR.get-field f_motionGestureRecognizer this) jm_processScrolledMotionEvent_3 _point _deviceId _modifiers))))
     (define/public (jm_getMotionGestureRecognizer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_motionGestureRecognizer this)))))))
+        (jreturn (JR.get-field f_motionGestureRecognizer this)))))))
 (define (AllMotionRecognizer.jclassValue) AllMotionRecognizer%)
 (JR.registerType "AllMotionRecognizer" AllMotionRecognizer%)
 
@@ -119,18 +119,18 @@
 
 (define (AllMotionRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (set-field! f_touchButtonProcessing this #f)
+    (JR.set-field! f_touchButtonProcessing this #f)
     
     
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_id this (let ([jvalue (AllMotionRecognizer.jstatic_index)]) (set! AllMotionRecognizer.jcell_index (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1))) jvalue))
-        (set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (get-field f_id this)))
-        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
+        (JR.set-field! f_id this (let ([jvalue (AllMotionRecognizer.jstatic_index)]) (set! AllMotionRecognizer.jcell_index (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1))) jvalue))
+        (JR.set-field! f_motionGestureRecognizer this (MotionGestureRecognizer.jnew_1 (JR.get-field f_id this)))
+        (JR.set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
 (define (AllMotionRecognizer.jnew_0)
   (JR.clinitChain MotionRecognizer%)
   (define this (new AllMotionRecognizer% [jclass "AllMotionRecognizer"]))

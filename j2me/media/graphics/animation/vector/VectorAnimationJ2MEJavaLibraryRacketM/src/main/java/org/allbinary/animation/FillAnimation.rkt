@@ -19,35 +19,35 @@
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getBasicColorP_0)) (not (= (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
+        (when (or (JR.null? (JR.send this jm_getBasicColorP_0)) (not (= (JR.valueCall (JR.send this jm_getBasicColorP_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_setBasicColorP_1 _basicColor)
         (when _changed
             (begin
-            (send this jm_updateModifiers_0))))))
+            (JR.send this jm_updateModifiers_0))))))
     (define/override (jm_changeBasicColor_1 _basicColor)
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (or (JR.null? (send this jm_getChangeBasicColor_0)) (not (= (JR.valueCall (send this jm_getChangeBasicColor_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
+        (when (or (JR.null? (JR.send this jm_getChangeBasicColor_0)) (not (= (JR.valueCall (JR.send this jm_getChangeBasicColor_0) 'jm_intValue_0) (JR.valueCall _basicColor 'jm_intValue_0))))
             (begin
             (set! _changed #t)))
         (super jm_changeBasicColor_1 _basicColor)
         (when _changed
             (begin
-            (send this jm_updateModifiers_0))))))
+            (JR.send this jm_updateModifiers_0))))))
     (define/override (jm_setAlpha_1 _alpha)
     (let ([_changed JR.null])
       (let/ec jreturn
         (set! _changed #f)
-        (when (not (eq? (get-field f_alphaP this) _alpha))
+        (when (not (eq? (JR.get-field f_alphaP this) _alpha))
             (begin
             (set! _changed #t)))
         (super jm_setAlpha_1 _alpha)
         (when _changed
             (begin
-            (send this jm_updateModifiers_0))))))
+            (JR.send this jm_updateModifiers_0))))))
     (define/override (jm_setScale_2 _scaleX _scaleY)
     (let ()
       (let/ec jreturn (void))))
@@ -60,7 +60,7 @@
     (define/public (jm_paint_1 _g)
     (let ()
       (let/ec jreturn
-        (send _g jm_drawRGB_8 (get-field f_pixelBuffer this) 0 (get-field f_width this) 0 0 (get-field f_width this) (get-field f_height this) #t))))))
+        (JR.send _g jm_drawRGB_8 (JR.get-field f_pixelBuffer this) 0 (JR.get-field f_width this) 0 0 (JR.get-field f_width this) (JR.get-field f_height this) #t))))))
 (define (FillAnimation.jclassValue) FillAnimation%)
 (JR.registerType "FillAnimation" FillAnimation%)
 
@@ -74,9 +74,9 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_width this 100)
-        (set-field! f_height this 100)
-        (set-field! f_pixelBuffer this _pixelBuffer))))
+        (JR.set-field! f_width this 100)
+        (JR.set-field! f_height this 100)
+        (JR.set-field! f_pixelBuffer this _pixelBuffer))))
 (define (FillAnimation.jnew_4 _pixelBuffer _width _height _animationBehavior)
   (JR.clinitChain IndexedAnimation%)
   (define this (new FillAnimation% [jclass "FillAnimation"]))

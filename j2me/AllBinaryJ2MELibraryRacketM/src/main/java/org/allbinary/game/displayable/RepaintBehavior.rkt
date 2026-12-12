@@ -37,12 +37,12 @@
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
         (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
-        (if (send _features jm_isFeature_1 (get-field f_OPENGL _openGLFeatureFactory))
+        (if (JR.send _features jm_isFeature_1 (JR.get-field f_OPENGL _openGLFeatureFactory))
             (begin
-            (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))
+            (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))
             (begin
-            (set! _thread (Thread.jnew_2 (RepaintRunnable.jnew_1 _canvas) (get-field f_NAME this)))
-            (send _thread jm_start_0))))))))
+            (set! _thread (Thread.jnew_2 (RepaintRunnable.jnew_1 _canvas) (JR.get-field f_NAME this)))
+            (JR.send _thread jm_start_0))))))))
 (define (RepaintBehavior.jclassValue) RepaintBehavior%)
 
 (define RepaintBehavior.jcell_instance 'jnone)
@@ -52,8 +52,8 @@
 (define (RepaintBehavior.jsetstatic_instance value) (set! RepaintBehavior.jcell_instance value))
 
 (define (RepaintBehavior.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_NAME this "RepaintBehavior")
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_NAME this "RepaintBehavior")
   (void))
 (define (RepaintBehavior.jnew_0)
   (define this (new RepaintBehavior% [jclass "RepaintBehavior"]))

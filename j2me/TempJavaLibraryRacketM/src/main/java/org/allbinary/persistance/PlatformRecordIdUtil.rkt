@@ -27,7 +27,7 @@
     (define/public (jm_getRecordId_2 _abeClientInformation _baseRecordId)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (send _abeClientInformation jm_toShortString_0)) jm_append_1 (get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_PLATFORM_SHORT_NAME this)) jm_append_1 _baseRecordId) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.send _abeClientInformation jm_toShortString_0)) jm_append_1 (JR.get-field f_UNDERSCORE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_PLATFORM_SHORT_NAME this)) jm_append_1 _baseRecordId) jm_toString_0)))))))
 (define (PlatformRecordIdUtil.jclassValue) PlatformRecordIdUtil%)
 
 (define PlatformRecordIdUtil.jcell_instance 'jnone)
@@ -37,7 +37,7 @@
 (define (PlatformRecordIdUtil.jsetstatic_instance value) (set! PlatformRecordIdUtil.jcell_instance value))
 
 (define (PlatformRecordIdUtil.jinit_0 this)
-    (set-field! f_PLATFORM_SHORT_NAME this "AVN")
+    (JR.set-field! f_PLATFORM_SHORT_NAME this "AVN")
   (void))
 (define (PlatformRecordIdUtil.jnew_0)
   (define this (new PlatformRecordIdUtil% [jclass "PlatformRecordIdUtil"]))

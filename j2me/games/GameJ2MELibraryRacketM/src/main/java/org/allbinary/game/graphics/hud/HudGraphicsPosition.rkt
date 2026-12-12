@@ -27,34 +27,34 @@
     (define/public (jm_getAnchor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_anchor this)))))
+        (jreturn (JR.get-field f_anchor this)))))
     (define/public (jm_setAnchor_1 _anchor)
     (let ()
       (let/ec jreturn
-        (set-field! f_anchor this _anchor))))
+        (JR.set-field! f_anchor this _anchor))))
     (define/public (jm_getPoint_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_point this)))))
+        (jreturn (JR.get-field f_point this)))))
     (define/public (jm_setPoint_1 _point)
     (let ()
       (let/ec jreturn
-        (set-field! f_point this _point))))))
+        (JR.set-field! f_point this _point))))))
 (define (HudGraphicsPosition.jclassValue) HudGraphicsPosition%)
 
 (define HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION 'jnone)
 (define (HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION)
-  (when (eq? HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION 'jnone) (set! HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION (HudGraphicsPosition.jnew_2 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 9)))
+  (when (eq? HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION 'jnone) (set! HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION (HudGraphicsPosition.jnew_2 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 9)))
   HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION)
 (define (HudGraphicsPosition.jsetstatic_NULL_HUD_GRAPHICS_POSITION value) (set! HudGraphicsPosition.jcell_NULL_HUD_GRAPHICS_POSITION value))
 
 (define (HudGraphicsPosition.jinit_2 this _point _anchor)
     
-    (set-field! f_point this (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
+    (JR.set-field! f_point this (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (send this jm_setAnchor_1 _anchor)
-        (send this jm_setPoint_1 _point))))
+        (JR.send this jm_setAnchor_1 _anchor)
+        (JR.send this jm_setPoint_1 _point))))
 (define (HudGraphicsPosition.jnew_2 _point _anchor)
   (define this (new HudGraphicsPosition% [jclass "HudGraphicsPosition"]))
   (HudGraphicsPosition.jinit_2 this _point _anchor)

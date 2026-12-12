@@ -189,7 +189,7 @@
     (define/public (jm_glGetString_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_glHint_2 _target _mode)
     (let ()
       (let/ec jreturn

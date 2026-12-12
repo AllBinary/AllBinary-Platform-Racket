@@ -26,13 +26,13 @@
     (define/public (jm_getSpeed_0)
     (let ([_speedGameConfiguration JR.null])
       (let/ec jreturn
-        (set! _speedGameConfiguration (get-field f_SPEED (GameConfigurationCentral.jm_getInstance_0)))
-        (jreturn (JR.i32 (+ (JR.i32 (- (JR.valueCall (send _speedGameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (send _speedGameConfiguration jm_getValue_0) 'jm_intValue_0))) 1))))))
+        (set! _speedGameConfiguration (JR.get-field f_SPEED (GameConfigurationCentral.jm_getInstance_0)))
+        (jreturn (JR.i32 (+ (JR.i32 (- (JR.valueCall (JR.send _speedGameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (JR.send _speedGameConfiguration jm_getValue_0) 'jm_intValue_0))) 1))))))
     (define/public (jm_getDelay_0)
     (let ([_speedGameConfiguration JR.null])
       (let/ec jreturn
-        (set! _speedGameConfiguration (get-field f_SPEED (GameConfigurationCentral.jm_getInstance_0)))
-        (jreturn (JR.i32 (* 19 (JR.i32 (- (JR.valueCall (send _speedGameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (send _speedGameConfiguration jm_getValue_0) 'jm_intValue_0)))))))))))
+        (set! _speedGameConfiguration (JR.get-field f_SPEED (GameConfigurationCentral.jm_getInstance_0)))
+        (jreturn (JR.i32 (* 19 (JR.i32 (- (JR.valueCall (JR.send _speedGameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (JR.send _speedGameConfiguration jm_getValue_0) 'jm_intValue_0)))))))))))
 (define (GameSpeed.jclassValue) GameSpeed%)
 (JR.registerType "GameSpeed" GameSpeed%)
 

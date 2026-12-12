@@ -27,24 +27,24 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_ownerLayerInterface JR.null][_x JR.null][_y JR.null][_halfWidth JR.null][_halfHeight JR.null][_displayInfo JR.null])
       (let/ec jreturn
-        (set! _ownerLayerInterface (send this jm_getOwnerLayerInterface_0))
-        (set! _x (send _ownerLayerInterface jm_getXP_0))
-        (set! _y (send _ownerLayerInterface jm_getYP_0))
-        (set! _halfWidth (send _ownerLayerInterface jm_getHalfWidth_0))
-        (set! _halfHeight (send _ownerLayerInterface jm_getHalfHeight_0))
+        (set! _ownerLayerInterface (JR.send this jm_getOwnerLayerInterface_0))
+        (set! _x (JR.send _ownerLayerInterface jm_getXP_0))
+        (set! _y (JR.send _ownerLayerInterface jm_getYP_0))
+        (set! _halfWidth (JR.send _ownerLayerInterface jm_getHalfWidth_0))
+        (set! _halfHeight (JR.send _ownerLayerInterface jm_getHalfHeight_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (when (> _x (JR.i32 (- (send _displayInfo jm_getLastWidth_0) _halfWidth)))
+        (when (> _x (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) _halfWidth)))
             (begin
-            (send _ownerLayerInterface jm_setPosition_3 (JR.i32 (+ _halfWidth 1)) _y (send _ownerLayerInterface jm_getZP_0))))
-        (when (> _y (JR.i32 (- (send _displayInfo jm_getLastHeight_0) _halfHeight)))
+            (JR.send _ownerLayerInterface jm_setPosition_3 (JR.i32 (+ _halfWidth 1)) _y (JR.send _ownerLayerInterface jm_getZP_0))))
+        (when (> _y (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) _halfHeight)))
             (begin
-            (send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (+ _halfHeight 1)) (send _ownerLayerInterface jm_getZP_0))))
+            (JR.send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (+ _halfHeight 1)) (JR.send _ownerLayerInterface jm_getZP_0))))
         (when (< _x (JR.i32 (- _halfWidth)))
             (begin
-            (send _ownerLayerInterface jm_setPosition_3 (JR.i32 (- (send _displayInfo jm_getLastWidth_0) _halfWidth)) _y (send _ownerLayerInterface jm_getZP_0))))
+            (JR.send _ownerLayerInterface jm_setPosition_3 (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) _halfWidth)) _y (JR.send _ownerLayerInterface jm_getZP_0))))
         (when (< _y (JR.i32 (- _halfHeight)))
             (begin
-            (send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (send _displayInfo jm_getLastHeight_0) _halfHeight)) (send _ownerLayerInterface jm_getZP_0)))))))))
+            (JR.send _ownerLayerInterface jm_setPosition_3 _x (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) _halfHeight)) (JR.send _ownerLayerInterface jm_getZP_0)))))))))
 (define (ScrollOverAtHalfAI.jclassValue) ScrollOverAtHalfAI%)
 
 (JR.registerClass! ScrollOverAtHalfAI% BasicAI% #f)

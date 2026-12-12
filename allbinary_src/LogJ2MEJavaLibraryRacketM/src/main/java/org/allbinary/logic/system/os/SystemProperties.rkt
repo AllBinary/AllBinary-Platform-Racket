@@ -30,19 +30,19 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (System.jm_getProperty_1 (get-field f_OS_NAME this))))))
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_NAME this))))))
     (define/public (jm_getArch_0)
     (let ()
       (let/ec jreturn
-        (jreturn (System.jm_getProperty_1 (get-field f_OS_ARCH this))))))
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_ARCH this))))))
     (define/public (jm_getVersion_0)
     (let ()
       (let/ec jreturn
-        (jreturn (System.jm_getProperty_1 (get-field f_OS_VERSION this))))))
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_OS_VERSION this))))))
     (define/public (jm_getUserHomePath_0)
     (let ()
       (let/ec jreturn
-        (jreturn (System.jm_getProperty_1 (get-field f_USER_HOME this))))))))
+        (jreturn (System.jm_getProperty_1 (JR.get-field f_USER_HOME this))))))))
 (define (SystemProperties.jclassValue) SystemProperties%)
 
 (define SystemProperties.jcell_instance 'jnone)
@@ -52,10 +52,10 @@
 (define (SystemProperties.jsetstatic_instance value) (set! SystemProperties.jcell_instance value))
 
 (define (SystemProperties.jinit_0 this)
-    (set-field! f_OS_NAME this "os.name")
-    (set-field! f_OS_ARCH this "os.arch")
-    (set-field! f_OS_VERSION this "os.version")
-    (set-field! f_USER_HOME this "user.home")
+    (JR.set-field! f_OS_NAME this "os.name")
+    (JR.set-field! f_OS_ARCH this "os.arch")
+    (JR.set-field! f_OS_VERSION this "os.version")
+    (JR.set-field! f_USER_HOME this "user.home")
     (let ()
       (let/ec jreturn (void))))
 (define (SystemProperties.jnew_0)

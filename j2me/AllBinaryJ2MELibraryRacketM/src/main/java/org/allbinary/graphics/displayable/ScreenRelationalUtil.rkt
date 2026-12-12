@@ -13,18 +13,18 @@
     (define/public (jm_getScaleImage_1 _image)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getScaleWH_2 (send _image jm_getWidth_0) (send _image jm_getHeight_0))))))
+        (jreturn (JR.send this jm_getScaleWH_2 (JR.send _image jm_getWidth_0) (JR.send _image jm_getHeight_0))))))
     (define/public (jm_getScaleWH_2 _aWidth _aHeight)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getScaleWHA_3 _aWidth _aHeight 20)))))
+        (jreturn (JR.send this jm_getScaleWHA_3 _aWidth _aHeight 20)))))
     (define/public (jm_getScaleWHA_3 _aWidth _aHeight _add)
     (let ([_displayInfoSingleton JR.null][_last JR.null][_width JR.null][_height JR.null][_largestSize JR.null][_scale JR.null])
       (let/ec jreturn
         (set! _displayInfoSingleton (DisplayInfoSingleton.jm_getInstance_0))
-        (set! _last (send _displayInfoSingleton jm_getLast_0))
-        (set! _width (JR.toDouble (vector-ref _last (get-field f_WIDTH _displayInfoSingleton))))
-        (set! _height (JR.toDouble (vector-ref _last (get-field f_HEIGHT _displayInfoSingleton))))
+        (set! _last (JR.send _displayInfoSingleton jm_getLast_0))
+        (set! _width (JR.toDouble (vector-ref _last (JR.get-field f_WIDTH _displayInfoSingleton))))
+        (set! _height (JR.toDouble (vector-ref _last (JR.get-field f_HEIGHT _displayInfoSingleton))))
         (set! _largestSize _width)
         (when (< _largestSize _height)
             (begin
@@ -34,11 +34,11 @@
     (define/public (jm_getScaledHeight_2 _aWidth _aHeight)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.d2i (* (send this jm_getScaleWH_2 _aWidth _aHeight) (JR.toDouble _aHeight)))))))
+        (jreturn (JR.d2i (* (JR.send this jm_getScaleWH_2 _aWidth _aHeight) (JR.toDouble _aHeight)))))))
     (define/public (jm_getScaledHeightAdd_3 _aWidth _aHeight _add)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.d2i (* (send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.toDouble _aHeight)))))))))
+        (jreturn (JR.d2i (* (JR.send this jm_getScaleWHA_3 _aWidth _aHeight _add) (JR.toDouble _aHeight)))))))))
 (define (ScreenRelationalUtil.jclassValue) ScreenRelationalUtil%)
 
 (define ScreenRelationalUtil.jcell_instance 'jnone)

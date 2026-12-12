@@ -43,68 +43,68 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (send this jm_setXOffset_1 (JR.i32 (+ (send _font jm_charsWidth_3 (get-field f_totalString this) 0 (send (get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0)) (arithmetic-shift (send _font jm_getSize_0) (- (bitwise-and 1 31))))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.send this jm_setXOffset_1 (JR.i32 (+ (JR.send _font jm_charsWidth_3 (JR.get-field f_totalString this) 0 (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0)) (arithmetic-shift (JR.send _font jm_getSize_0) (- (bitwise-and 1 31))))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_init_2 _total _countedPickedUpLayerInterfaceFactory)
     (let ()
       (let/ec jreturn
-        (send this jm_setCountedPickedUpLayerInterfaceFactory_1 _countedPickedUpLayerInterfaceFactory)
-        (set-field! f_total this _total))))
+        (JR.send this jm_setCountedPickedUpLayerInterfaceFactory_1 _countedPickedUpLayerInterfaceFactory)
+        (JR.set-field! f_total this _total))))
     (define/public (jm_getInstance_4 _hashtable _x _y _z)
     (let ()
       (let/ec jreturn
-        (if (> (get-field f_total this) 0)
+        (if (> (JR.get-field f_total this) 0)
             (begin
-            (send this jm_setTotal_1 (JR.i32 (- (get-field f_total this) 1)))
-            (jreturn (send (send this jm_getCountedPickedUpLayerInterfaceFactory_0) jm_getNextInstance_4 _hashtable _x _y _z)))
+            (JR.send this jm_setTotal_1 (JR.i32 (- (JR.get-field f_total this) 1)))
+            (jreturn (JR.send (JR.send this jm_getCountedPickedUpLayerInterfaceFactory_0) jm_getNextInstance_4 _hashtable _x _y _z)))
             (begin
             (raise (JR.newException "Exception" "No more left. Could use a listener to automatically remove")))))))
     (define/public (jm_getTotal_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_total this)))))
+        (jreturn (JR.get-field f_total this)))))
     (define/public (jm_setTotal_1 _total)
     (let ()
       (let/ec jreturn
-        (set-field! f_total this _total)
-        (set-field! f_totalString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 _total))
-        (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
+        (JR.set-field! f_total this _total)
+        (JR.set-field! f_totalString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 _total))
+        (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this)))))
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics))))
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getAnimationInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterface this)))))
+        (jreturn (JR.get-field f_animationInterface this)))))
     (define/public (jm_setAnimationInterface_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface))))
+        (JR.set-field! f_animationInterface this _animationInterface))))
     (define/public (jm_getXOffset_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_xOffset this)))))
+        (jreturn (JR.get-field f_xOffset this)))))
     (define/public (jm_setXOffset_1 _totalStringWidth)
     (let ()
       (let/ec jreturn
-        (set-field! f_xOffset this _totalStringWidth))))
+        (JR.set-field! f_xOffset this _totalStringWidth))))
     (define/public (jm_getTotalString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_totalString this)))))
+        (jreturn (JR.get-field f_totalString this)))))
     (define/public (jm_getCountedPickedUpLayerInterfaceFactory_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_countedPickedUpLayerInterfaceFactory this)))))
+        (jreturn (JR.get-field f_countedPickedUpLayerInterfaceFactory this)))))
     (define/public (jm_setCountedPickedUpLayerInterfaceFactory_1 _countedPickedUpLayerInterfaceFactory)
     (let ()
       (let/ec jreturn
-        (set-field! f_countedPickedUpLayerInterfaceFactory this _countedPickedUpLayerInterfaceFactory))))))
+        (JR.set-field! f_countedPickedUpLayerInterfaceFactory this _countedPickedUpLayerInterfaceFactory))))))
 (define (CountedLayerInterfaceFactoryPart.jclassValue) CountedLayerInterfaceFactoryPart%)
 (JR.registerType "CountedLayerInterfaceFactoryPart" CountedLayerInterfaceFactoryPart%)
 
@@ -115,18 +115,18 @@
 (define (CountedLayerInterfaceFactoryPart.jsetstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY value) (set! CountedLayerInterfaceFactoryPart.jcell_NULL_COUNTED_LAYER_INTERFACE_FACTORY value))
 
 (define (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)
-    (set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this))
-    (set-field! f_animationInterface this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (JR.set-field! f_updateMyFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this))
+    (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     
-    (set-field! f_totalString this (get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_totalString this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
     
-    (set-field! f_countedPickedUpLayerInterfaceFactory this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
+    (JR.set-field! f_countedPickedUpLayerInterfaceFactory this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
-        (send this jm_init_2 _total _countedPickedUpLayerInterfaceFactory))))
+        (JR.set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
+        (JR.send this jm_init_2 _total _countedPickedUpLayerInterfaceFactory))))
 (define (CountedLayerInterfaceFactoryPart.jnew_2 _total _countedPickedUpLayerInterfaceFactory)
   (define this (new CountedLayerInterfaceFactoryPart% [jclass "CountedLayerInterfaceFactoryPart"]))
   (CountedLayerInterfaceFactoryPart.jinit_2 this _total _countedPickedUpLayerInterfaceFactory)

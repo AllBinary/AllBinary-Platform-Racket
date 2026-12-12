@@ -32,20 +32,20 @@
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor)
-        (send this jm_setColor_1 (JR.valueCall (send this jm_getBasicColorP_0) 'jm_intValue_0)))))
+        (JR.set-field! f_basicColor this _basicColor)
+        (JR.send this jm_setColor_1 (JR.valueCall (JR.send this jm_getBasicColorP_0) 'jm_intValue_0)))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))
+        (jreturn (JR.get-field f_basicColor this)))))
     (define/public (jm_getColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_colorP this)))))
+        (jreturn (JR.get-field f_colorP this)))))
     (define/public (jm_setColor_1 _color)
     (let ()
       (let/ec jreturn
-        (set-field! f_colorP this _color))))
+        (JR.set-field! f_colorP this _color))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
@@ -56,11 +56,11 @@
 
 (define (ColorFillBasePaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
-        (send this jm_setBasicColorP_1 _basicColor))))
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
 (define (ColorFillBasePaintable.jnew_1 _basicColor)
   (JR.clinitChain Paintable%)
   (define this (new ColorFillBasePaintable% [jclass "ColorFillBasePaintable"]))

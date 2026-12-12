@@ -29,18 +29,18 @@
     (define/override (jm_paintFrame_4 _graphics _frame _x _y)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 _frame)
-        (send (get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this))))
+        (JR.send this jm_setFrame_1 _frame)
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this))))
         (super jm_paint_1 _graphics))))
     (define/override (jm_paintXY_3 _g _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this))))
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this))))
         (super jm_paint_1 _g))))
     (define/override (jm_paint_1 _g)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setPosition_2 (get-field f_dx this) (get-field f_dy this))
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 (JR.get-field f_dx this) (JR.get-field f_dy this))
         (super jm_paint_1 _g))))))
 (define (AdjustedSpriteIndexedAnimation.jclassValue) AdjustedSpriteIndexedAnimation%)
 (JR.registerType "AdjustedSpriteIndexedAnimation" AdjustedSpriteIndexedAnimation%)
@@ -54,8 +54,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (AdjustedSpriteIndexedAnimation.jnew_6 _sprite _image _basicColorArray _dx _dy _animationBehavior)
   (JR.clinitChain SpriteIndexedAnimation%)
   (define this (new AdjustedSpriteIndexedAnimation% [jclass "AdjustedSpriteIndexedAnimation"]))

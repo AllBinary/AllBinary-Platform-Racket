@@ -37,29 +37,29 @@
     (define/override (jm_add_1 _damage)
     (let ([_i JR.null])
       (let/ec jreturn
-        (set! _i (send (get-field f_circularIndexUtil this) jm_getIndex_0))
-        (send (vector-ref (get-field f_animationInterfaceArray this) _i) jm_setFrame_1 0)
-        (send (get-field f_circularIndexUtil this) jm_next_0))))
+        (set! _i (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
+        (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _i) jm_setFrame_1 0)
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_next_0))))
     (define/override (jm_paint_1 _graphics)
     (let ([_viewPosition JR.null][_x JR.null][_y JR.null][_animationInterface JR.null][_delta JR.null][_index JR.null][_commonStrings JR.null][_canvasStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_PAINT _canvasStrings) _e)))])
-            (set! _viewPosition (send (get-field f_layerInterface this) jm_getViewPosition_0))
-            (set! _x (send _viewPosition jm_getX_0))
-            (set! _y (send _viewPosition jm_getY_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PAINT _canvasStrings) _e)))])
+            (set! _viewPosition (JR.send (JR.get-field f_layerInterface this) jm_getViewPosition_0))
+            (set! _x (JR.send _viewPosition jm_getX_0))
+            (set! _y (JR.send _viewPosition jm_getY_0))
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_animationInterfaceArray this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_animationInterfaceArray this)))
                     (let/ec jcontinue
-                (set! _animationInterface (vector-ref (get-field f_animationInterfaceArray this) _index))
-                (when (< (send _animationInterface jm_getFrame_0) (JR.i32 (- (send _animationInterface jm_getAnimationSize_0) 1)))
+                (set! _animationInterface (vector-ref (JR.get-field f_animationInterfaceArray this) _index))
+                (when (< (JR.send _animationInterface jm_getFrame_0) (JR.i32 (- (JR.send _animationInterface jm_getAnimationSize_0) 1)))
                     (begin
-                    (set! _delta (JR.i32 (* (send _animationInterface jm_getFrame_0) 20)))
-                    (send _animationInterface jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ (JR.i32 (- _y _delta)) (get-field f_dy this))))
-                    (send _animationInterface jm_nextFrame_0))))
+                    (set! _delta (JR.i32 (* (JR.send _animationInterface jm_getFrame_0) 20)))
+                    (JR.send _animationInterface jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ (JR.i32 (- _y _delta)) (JR.get-field f_dy this))))
+                    (JR.send _animationInterface jm_nextFrame_0))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop)))))))))))
 (define (AnimationDamageFloaters.jclassValue) AnimationDamageFloaters%)
 (JR.registerType "AnimationDamageFloaters" AnimationDamageFloaters%)
@@ -68,7 +68,7 @@
 
 (define (AnimationDamageFloaters.jinit_4 this _layerInterface _animationInterfaceArray _dx _dy)
   (DamageFloaters.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
@@ -76,17 +76,17 @@
     
     (let ([_index JR.null])
       (let/ec jreturn
-        (set-field! f_animationInterfaceArray this _animationInterfaceArray)
+        (JR.set-field! f_animationInterfaceArray this _animationInterfaceArray)
         (begin
-            (set! _index (JR.i32 (- (JR.length (get-field f_animationInterfaceArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (JR.get-field f_animationInterfaceArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_setFrame_1 (JR.i32 (- (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_getSize_0) 1))))
+            (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _index) jm_setFrame_1 (JR.i32 (- (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _index) jm_getSize_0) 1))))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (set-field! f_layerInterface this _layerInterface)
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (get-field f_animationInterfaceArray this))))
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_layerInterface this _layerInterface)
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.length (JR.get-field f_animationInterfaceArray this))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (AnimationDamageFloaters.jnew_4 _layerInterface _animationInterfaceArray _dx _dy)
   (JR.clinitChain DamageFloaters%)
   (define this (new AnimationDamageFloaters% [jclass "AnimationDamageFloaters"]))

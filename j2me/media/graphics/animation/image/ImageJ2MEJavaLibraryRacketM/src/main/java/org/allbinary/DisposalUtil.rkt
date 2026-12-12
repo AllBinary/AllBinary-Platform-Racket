@@ -27,9 +27,9 @@
     (define/public (jm_disposeResource_1 _resource)
     (let ()
       (let/ec jreturn
-        (when (not (send _resource jm_isDisposed_0))
+        (when (not (JR.send _resource jm_isDisposed_0))
             (begin
-            (send _resource jm_dispose_0))))))))
+            (JR.send _resource jm_dispose_0))))))))
 (define (DisposalUtil.jclassValue) DisposalUtil%)
 
 (define DisposalUtil.jcell_instance 'jnone)

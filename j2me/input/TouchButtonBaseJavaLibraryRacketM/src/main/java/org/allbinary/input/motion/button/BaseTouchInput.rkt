@@ -29,7 +29,7 @@
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))))
+        (jreturn (JR.send (JR.get-field f_basicArrayListUtil this) jm_getImmutableInstance_0)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
@@ -38,8 +38,8 @@
 (JR.registerType "BaseTouchInput" BaseTouchInput%)
 
 (define (BaseTouchInput.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_basicArrayListUtil this (BasicArrayListUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BaseTouchInput.jnew_0)

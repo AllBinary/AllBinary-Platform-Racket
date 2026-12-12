@@ -35,13 +35,13 @@
 (define LeftTrackballInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (LeftTrackballInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? LeftTrackballInputToGameKeyEventAction.jcell_instance 'jnone) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? LeftTrackballInputToGameKeyEventAction.jcell_instance 'jnone) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   LeftTrackballInputToGameKeyEventAction.jcell_instance)
 (define (LeftTrackballInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! LeftTrackballInputToGameKeyEventAction.jcell_instance value))
 
 (define (LeftTrackballInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (get-field f_LEFT (TrackballMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Left Action" (JR.get-field f_LEFT (TrackballMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (LeftTrackballInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (LeftTrackballInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! LeftTrackballInputToGameKeyEventAction.jcell_instance (LeftTrackballInputToGameKeyEventAction.jnew_0))))
         (jreturn (LeftTrackballInputToGameKeyEventAction.jstatic_instance)))))

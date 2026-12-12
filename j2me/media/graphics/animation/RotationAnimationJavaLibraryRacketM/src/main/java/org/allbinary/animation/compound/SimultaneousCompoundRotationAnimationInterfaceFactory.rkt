@@ -34,7 +34,7 @@
     (define/override (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (SimultaneousCompoundRotationAnimation.jnew_2 _animationInterfaceArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (SimultaneousCompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (SimultaneousCompoundRotationAnimationInterfaceFactory.jclassValue) SimultaneousCompoundRotationAnimationInterfaceFactory%)
 (JR.registerType "SimultaneousCompoundRotationAnimationInterfaceFactory" SimultaneousCompoundRotationAnimationInterfaceFactory%)
 

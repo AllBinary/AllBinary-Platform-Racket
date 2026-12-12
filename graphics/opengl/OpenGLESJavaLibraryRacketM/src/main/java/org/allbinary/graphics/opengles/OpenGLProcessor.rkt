@@ -19,8 +19,8 @@
 (define (OpenGLProcessor.jclassValue) OpenGLProcessor%)
 
 (define (OpenGLProcessor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (OpenGLProcessor.jnew_0)
   (define this (new OpenGLProcessor% [jclass "OpenGLProcessor"]))

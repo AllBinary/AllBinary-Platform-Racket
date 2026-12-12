@@ -27,24 +27,24 @@
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))
+        (jreturn (JR.get-field f_id this)))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getName_0)))))))
+        (jreturn (JR.send this jm_getName_0)))))))
 (define (PlayerType.jclassValue) PlayerType%)
 
 (define (PlayerType.jinit_2 this _name _value)
     
-    (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)
-        (set-field! f_id this _value))))
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_id this _value))))
 (define (PlayerType.jnew_2 _name _value)
   (define this (new PlayerType% [jclass "PlayerType"]))
   (PlayerType.jinit_2 this _name _value)

@@ -35,7 +35,7 @@
     (let ([_gameKeyEvent JR.null])
       (let/ec jreturn
         (set! _gameKeyEvent _anyType)
-        (jreturn (send _gameKeyEvent jm_getKey_0)))))
+        (jreturn (JR.send _gameKeyEvent jm_getKey_0)))))
 
 
 

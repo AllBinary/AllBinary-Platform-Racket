@@ -32,29 +32,29 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (VectorRotationAnimation.jnew_3 (get-field f_currentPoints this) (send this jm_getBasicColorP_0) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+        (jreturn (VectorRotationAnimation.jnew_3 (JR.get-field f_currentPoints this) (JR.send this jm_getBasicColorP_0) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor))))
+        (JR.set-field! f_basicColor this _basicColor))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))
+        (jreturn (JR.get-field f_basicColor this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
 (define (VectorRotationAnimationInterfaceFactory.jclassValue) VectorRotationAnimationInterfaceFactory%)
 
 (define (VectorRotationAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
-    (set-field! f_currentPoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (set-field! f_basicColor this (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_currentPoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_currentPoints this _currentPoints)
-        (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+        (JR.set-field! f_currentPoints this _currentPoints)
+        (JR.send this jm_setBasicColorP_1 _basicColor)
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
 (define (VectorRotationAnimationInterfaceFactory.jnew_3 _currentPoints _basicColor _animationBehaviorFactory)
   (define this (new VectorRotationAnimationInterfaceFactory% [jclass "VectorRotationAnimationInterfaceFactory"]))
   (VectorRotationAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)

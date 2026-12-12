@@ -18,20 +18,20 @@
     (define/public (jm_notifyObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send _anyType jm_notify_0))))
+        (JR.send _anyType jm_notify_0))))
     (define/public (jm_waitObject_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send _anyType jm_wait_0))))
+        (JR.send _anyType jm_wait_0))))
     (define/public (jm_waitObjectFor_2 _anyType _delay)
     (let ()
       (let/ec jreturn
-        (send (TsUtil.jm_getInstance_0) jm_waitFor_2 _anyType _delay))))
+        (JR.send (TsUtil.jm_getInstance_0) jm_waitFor_2 _anyType _delay))))
     (define/public (jm_processThread_1 _runnable)
     (let ([_thread JR.null])
       (let/ec jreturn
         (set! _thread (Thread.jnew_1 _runnable))
-        (send _thread jm_start_0))))))
+        (JR.send _thread jm_start_0))))))
 (define (ThreadObjectUtil.jclassValue) ThreadObjectUtil%)
 (JR.registerType "ThreadObjectUtil" ThreadObjectUtil%)
 
@@ -42,7 +42,7 @@
 (define (ThreadObjectUtil.jsetstatic_instance value) (set! ThreadObjectUtil.jcell_instance value))
 
 (define (ThreadObjectUtil.jinit_0 this)
-    (set-field! f_NULL_PRIORITY_RUNNABLE this (NullPriorityRunnable.jnew_0))
+    (JR.set-field! f_NULL_PRIORITY_RUNNABLE this (NullPriorityRunnable.jnew_0))
   (void))
 (define (ThreadObjectUtil.jnew_0)
   (define this (new ThreadObjectUtil% [jclass "ThreadObjectUtil"]))

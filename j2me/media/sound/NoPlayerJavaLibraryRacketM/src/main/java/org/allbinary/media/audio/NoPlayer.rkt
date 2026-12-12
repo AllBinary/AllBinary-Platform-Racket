@@ -31,7 +31,7 @@
     (define/override (jm_getContentType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))))
     (define/override (jm_getControl_1 _controlType)
     (let ()
       (let/ec jreturn

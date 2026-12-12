@@ -33,12 +33,12 @@
     (let ([_inputFactory JR.null][_input JR.null])
       (let/ec jreturn
         (set! _inputFactory (InputFactory.jm_getInstance_0))
-        (set! _input (send _inputFactory jm_getInstanceById_1 (let ([jvalue (MotionEventFactory.jstatic_index)]) (set! MotionEventFactory.jcell_index (JR.i32 (+ (MotionEventFactory.jstatic_index) 1))) jvalue)))
-        (if (eq? _input (get-field f_NO_INPUT _inputFactory))
+        (set! _input (JR.send _inputFactory jm_getInstanceById_1 (let ([jvalue (MotionEventFactory.jstatic_index)]) (set! MotionEventFactory.jcell_index (JR.i32 (+ (MotionEventFactory.jstatic_index) 1))) jvalue)))
+        (if (eq? _input (JR.get-field f_NO_INPUT _inputFactory))
             (begin
-            (jreturn (MotionGestureEvent.jnew_3 (get-field f_source this) (get-field f_id this) (get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))))
+            (jreturn (MotionGestureEvent.jnew_3 (JR.get-field f_source this) (JR.get-field f_id this) (JR.get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))))
             (begin
-            (jreturn (MotionGestureEvent.jnew_3 (get-field f_source this) (get-field f_id this) _input)))))))))
+            (jreturn (MotionGestureEvent.jnew_3 (JR.get-field f_source this) (JR.get-field f_id this) _input)))))))))
 (define (MotionEventFactory.jclassValue) MotionEventFactory%)
 (JR.registerType "MotionEventFactory" MotionEventFactory%)
 
@@ -53,9 +53,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_source this _source)
-        (set-field! f_id this _id)
-        (set! MotionEventFactory.jcell_index (send (get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0)) jm_getId_0)))))
+        (JR.set-field! f_source this _source)
+        (JR.set-field! f_id this _id)
+        (set! MotionEventFactory.jcell_index (JR.send (JR.get-field f_LAST_MOTION (TouchMotionGestureFactory.jm_getInstance_0)) jm_getId_0)))))
 (define (MotionEventFactory.jnew_2 _source _id)
   (define this (new MotionEventFactory% [jclass "MotionEventFactory"]))
   (MotionEventFactory.jinit_2 this _source _id)

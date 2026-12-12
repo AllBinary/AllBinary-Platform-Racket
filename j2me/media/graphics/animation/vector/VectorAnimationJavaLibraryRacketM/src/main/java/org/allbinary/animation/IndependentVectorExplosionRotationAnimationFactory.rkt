@@ -34,7 +34,7 @@
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_framePoints this (send (VectorRotationGenerator.jm_getInstance_0) jm_getInstance_1 (get-field f_vectorInfo this))))))
+        (JR.set-field! f_framePoints this (JR.send (VectorRotationGenerator.jm_getInstance_0) jm_getInstance_1 (JR.get-field f_vectorInfo this))))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ([_frame JR.null][_rotationAnimationInterface JR.null][_points JR.null])
       (let/ec jreturn
@@ -42,23 +42,23 @@
         (when (not (JR.null? _animationInterface))
             (begin
             (set! _rotationAnimationInterface _animationInterface)
-            (set! _frame (send _rotationAnimationInterface jm_getFrame_0))))
-        (set! _points (send (get-field f_vectorExplosionGenerator this) jm_getInstance_3 (vector-ref (get-field f_framePoints this) _frame) 6 (get-field f_ROTATION (get-field f_vectorExplosionGenerator this))))
-        (jreturn (send (get-field f_vectorAnimationFactoryInterface this) jm_getInstance_2 _points (get-field f_basicColor this))))))))
+            (set! _frame (JR.send _rotationAnimationInterface jm_getFrame_0))))
+        (set! _points (JR.send (JR.get-field f_vectorExplosionGenerator this) jm_getInstance_3 (vector-ref (JR.get-field f_framePoints this) _frame) 6 (JR.get-field f_ROTATION (JR.get-field f_vectorExplosionGenerator this))))
+        (jreturn (JR.send (JR.get-field f_vectorAnimationFactoryInterface this) jm_getInstance_2 _points (JR.get-field f_basicColor this))))))))
 (define (IndependentVectorExplosionRotationAnimationFactory.jclassValue) IndependentVectorExplosionRotationAnimationFactory%)
 
 (define (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
-    (set-field! f_framePoints this (get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_framePoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     
     
     
-    (set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
+    (JR.set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_vectorInfo this _vectorInfo)
-        (set-field! f_basicColor this _basicColor)
-        (set-field! f_vectorAnimationFactoryInterface this _vectorAnimationFactoryInterface)
-        (send this jm_init_0))))
+        (JR.set-field! f_vectorInfo this _vectorInfo)
+        (JR.set-field! f_basicColor this _basicColor)
+        (JR.set-field! f_vectorAnimationFactoryInterface this _vectorAnimationFactoryInterface)
+        (JR.send this jm_init_0))))
 (define (IndependentVectorExplosionRotationAnimationFactory.jnew_3 _vectorInfo _basicColor _vectorAnimationFactoryInterface)
   (define this (new IndependentVectorExplosionRotationAnimationFactory% [jclass "IndependentVectorExplosionRotationAnimationFactory"]))
   (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)

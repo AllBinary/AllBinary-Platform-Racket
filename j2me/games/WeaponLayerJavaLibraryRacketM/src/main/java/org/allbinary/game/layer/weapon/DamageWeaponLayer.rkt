@@ -33,7 +33,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setCollidableInferface_1 (CollidableDamageWeaponBehavior.jnew_1 #t)))))
+        (JR.send this jm_setCollidableInferface_1 (CollidableDamageWeaponBehavior.jnew_1 #t)))))
 (define (DamageWeaponLayer.jnew_11 _name _remoteInfo _movement _animationInterface _destroyedAnimationInterface _rectangle _viewPosition _username _actorSessionId _id _multiPlayerType)
   (JR.clinitChain WeaponLayer%)
   (define this (new DamageWeaponLayer% [jclass "DamageWeaponLayer"]))

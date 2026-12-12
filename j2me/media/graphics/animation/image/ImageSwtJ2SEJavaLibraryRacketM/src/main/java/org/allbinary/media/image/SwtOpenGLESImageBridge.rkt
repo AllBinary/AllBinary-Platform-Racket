@@ -25,12 +25,12 @@
 (define (SwtOpenGLESImageBridge.jm_addImage_2 _util _image)
     (let ()
       (let/ec jreturn
-        (jreturn (send _util jm_addImage_1 _image)))))
+        (jreturn (JR.send _util jm_addImage_1 _image)))))
 
 (define (SwtOpenGLESImageBridge.jm_isCustomScaling_2 _util _image)
     (let ()
       (let/ec jreturn
-        (jreturn (send _util jm_isCustomScaling_1 _image)))))
+        (jreturn (JR.send _util jm_isCustomScaling_1 _image)))))
 
 (define (SwtOpenGLESImageBridge.jm_getOpenGLESImage_1 _image)
     (let ()
@@ -40,7 +40,7 @@
 (define (SwtOpenGLESImageBridge.jm_getBitmapImage_1 _image)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_openGLBitmap _image) jm_getImage_0)))))
+        (jreturn (JR.send (JR.get-field f_openGLBitmap _image) jm_getImage_0)))))
 
 (define (SwtOpenGLESImageBridge.jm_asImage_1 _image)
     (let ()

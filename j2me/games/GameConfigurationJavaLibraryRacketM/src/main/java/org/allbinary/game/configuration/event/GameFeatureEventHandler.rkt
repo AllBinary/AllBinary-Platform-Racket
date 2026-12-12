@@ -27,7 +27,7 @@
     (let ([_gameFeatureListenerInterface JR.null])
       (let/ec jreturn
         (set! _gameFeatureListenerInterface _eventListenerInterface)
-        (send _gameFeatureListenerInterface jm_onGameFeatureChange_1 _eventObject))))))
+        (JR.send _gameFeatureListenerInterface jm_onGameFeatureChange_1 _eventObject))))))
 (define (GameFeatureEventHandler.jclassValue) GameFeatureEventHandler%)
 
 (JR.registerClass! GameFeatureEventHandler% BasicEventHandler% #f)

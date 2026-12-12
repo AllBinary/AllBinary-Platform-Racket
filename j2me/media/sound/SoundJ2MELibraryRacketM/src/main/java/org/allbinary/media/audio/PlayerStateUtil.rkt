@@ -34,20 +34,20 @@
       (let/ec jreturn
         (if (= _state (Player.jstatic_UNREALIZED))
             (begin
-            (jreturn (get-field f_UNREALIZED this)))
+            (jreturn (JR.get-field f_UNREALIZED this)))
             (if (= _state (Player.jstatic_REALIZED))
             (begin
-            (jreturn (get-field f_REALIZED this)))
+            (jreturn (JR.get-field f_REALIZED this)))
             (if (= _state (Player.jstatic_PREFETCHED))
             (begin
-            (jreturn (get-field f_PREFETCHED this)))
+            (jreturn (JR.get-field f_PREFETCHED this)))
             (if (= _state (Player.jstatic_STARTED))
             (begin
-            (jreturn (get-field f_STARTED this)))
+            (jreturn (JR.get-field f_STARTED this)))
             (when (= _state (Player.jstatic_CLOSED))
             (begin
-            (jreturn (get-field f_CLOSED this))))))))
-        (jreturn (get-field f_UNKNOWN (get-field f_commonStrings this))))))))
+            (jreturn (JR.get-field f_CLOSED this))))))))
+        (jreturn (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this))))))))
 (define (PlayerStateUtil.jclassValue) PlayerStateUtil%)
 
 (define PlayerStateUtil.jcell_instance 'jnone)
@@ -57,12 +57,12 @@
 (define (PlayerStateUtil.jsetstatic_instance value) (set! PlayerStateUtil.jcell_instance value))
 
 (define (PlayerStateUtil.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_UNREALIZED this "UNREALIZED")
-    (set-field! f_REALIZED this "REALIZED")
-    (set-field! f_PREFETCHED this "PREFETCHED")
-    (set-field! f_STARTED this "STARTED")
-    (set-field! f_CLOSED this "CLOSED")
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_UNREALIZED this "UNREALIZED")
+    (JR.set-field! f_REALIZED this "REALIZED")
+    (JR.set-field! f_PREFETCHED this "PREFETCHED")
+    (JR.set-field! f_STARTED this "STARTED")
+    (JR.set-field! f_CLOSED this "CLOSED")
   (void))
 (define (PlayerStateUtil.jnew_0)
   (define this (new PlayerStateUtil% [jclass "PlayerStateUtil"]))

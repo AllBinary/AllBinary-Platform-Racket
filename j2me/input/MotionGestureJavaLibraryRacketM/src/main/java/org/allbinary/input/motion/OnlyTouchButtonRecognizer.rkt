@@ -29,24 +29,24 @@
     (define/override (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)
+        (when (JR.send (JR.get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId)
             (begin
-            (set-field! f_touchButtonProcessing this #t))))))
+            (JR.set-field! f_touchButtonProcessing this #t))))))
     (define/override (jm_processEndMotionEvent_4 _x _y _deviceId _modifiers)
     (let ()
       (let/ec jreturn
-        (when (get-field f_touchButtonProcessing this)
+        (when (JR.get-field f_touchButtonProcessing this)
             (begin
-            (set-field! f_touchButtonProcessing this #f)))
-        (when (send (get-field f_touchButtonRecognizer this) jm_releaseTouchButtonInput_3 _x _y _deviceId)
+            (JR.set-field! f_touchButtonProcessing this #f)))
+        (when (JR.send (JR.get-field f_touchButtonRecognizer this) jm_releaseTouchButtonInput_3 _x _y _deviceId)
             (begin
             (jreturn (void)))))))
     (define/override (jm_processDraggedMotionEvent_4 _x _y _deviceId _modifiers)
     (let ()
       (let/ec jreturn
-        (when (get-field f_touchButtonProcessing this)
+        (when (JR.get-field f_touchButtonProcessing this)
             (begin
-            (send (get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId))))))))
+            (JR.send (JR.get-field f_touchButtonRecognizer this) jm_pressTouchButtonInput_3 _x _y _deviceId))))))))
 (define (OnlyTouchButtonRecognizer.jclassValue) OnlyTouchButtonRecognizer%)
 
 (JR.registerClass! OnlyTouchButtonRecognizer% MotionRecognizer% #f)
@@ -54,10 +54,10 @@
 (define (OnlyTouchButtonRecognizer.jinit_0 this)
   (MotionRecognizer.jinit_0 this)
     
-    (set-field! f_touchButtonProcessing this #f)
+    (JR.set-field! f_touchButtonProcessing this #f)
     (let ()
       (let/ec jreturn
-        (set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
+        (JR.set-field! f_touchButtonRecognizer this (TouchButtonRecognizer.jnew_0)))))
 (define (OnlyTouchButtonRecognizer.jnew_0)
   (JR.clinitChain MotionRecognizer%)
   (define this (new OnlyTouchButtonRecognizer% [jclass "OnlyTouchButtonRecognizer"]))

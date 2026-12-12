@@ -30,7 +30,7 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NAME this)))))))
+        (jreturn (JR.get-field f_NAME this)))))))
 (define (NullTickable.jclassValue) NullTickable%)
 
 (define NullTickable.jcell_SINGLETON 'jnone)
@@ -40,7 +40,7 @@
 (define (NullTickable.jsetstatic_SINGLETON value) (set! NullTickable.jcell_SINGLETON value))
 
 (define (NullTickable.jinit_0 this)
-    (set-field! f_NAME this "NulLTickable")
+    (JR.set-field! f_NAME this "NulLTickable")
   (void))
 (define (NullTickable.jnew_0)
   (define this (new NullTickable% [jclass "NullTickable"]))

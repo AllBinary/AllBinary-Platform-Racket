@@ -29,7 +29,7 @@
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (set! _pointFactory (PointFactory.jm_getInstance_0))
-        (set! _rectangle (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 30 10) (JR.i32 (- (send _displayInfo jm_getLastWidth_0) 30)) (JR.i32 (- (send _displayInfo jm_getLastHeight_0) 35))))
+        (set! _rectangle (Rectangle.jnew_3 (JR.send _pointFactory jm_createXY_2 30 10) (JR.i32 (- (JR.send _displayInfo jm_getLastWidth_0) 30)) (JR.i32 (- (JR.send _displayInfo jm_getLastHeight_0) 35))))
         (jreturn _rectangle))))))
 (define (FormUtil.jclassValue) FormUtil%)
 

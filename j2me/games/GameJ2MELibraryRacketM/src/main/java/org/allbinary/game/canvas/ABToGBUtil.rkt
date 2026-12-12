@@ -34,8 +34,8 @@
 (define (ABToGBUtil.jsetstatic_instance value) (set! ABToGBUtil.jcell_instance value))
 
 (define (ABToGBUtil.jinit_0 this)
-    (set-field! f_abCanvas this (NullCanvas.jstatic_NULL_CANVAS))
-    (set-field! f_allBinaryGameLayerManager this (AllBinaryGameLayerManager.jm_getNullInstance_0))
+    (JR.set-field! f_abCanvas this (NullCanvas.jstatic_NULL_CANVAS))
+    (JR.set-field! f_allBinaryGameLayerManager this (AllBinaryGameLayerManager.jm_getNullInstance_0))
   (void))
 (define (ABToGBUtil.jnew_0)
   (define this (new ABToGBUtil% [jclass "ABToGBUtil"]))

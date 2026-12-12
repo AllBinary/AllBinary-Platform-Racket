@@ -41,11 +41,11 @@
     (define/public (jm_shutdown_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "shutdown"))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "shutdown"))))
     (define/public (jm_onSensorChange_0)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this))))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)) this))))))
 (define (AllBinarySensor.jclassValue) AllBinarySensor%)
 
 (define AllBinarySensor.jcell_NULL_ALLBINARY_SENSOR 'jnone)
@@ -61,8 +61,8 @@
 (define (AllBinarySensor.jsetstatic_max value) (set! AllBinarySensor.jcell_max value))
 
 (define (AllBinarySensor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (AllBinarySensor.jnew_0)

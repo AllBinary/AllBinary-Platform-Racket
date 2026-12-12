@@ -38,13 +38,13 @@
     
     
     
-    (set-field! f_URL_LABEL this "Url: ")
+    (JR.set-field! f_URL_LABEL this "Url: ")
     (let ([_commonSeps JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (set-field! f_EQUALS this (get-field f_EQUALS _commonSeps))
-        (set-field! f_PARAM_SEP this (get-field f_AMPERSAND _commonSeps))
-        (set-field! f_URL_PARAM_SEP this (get-field f_QUESTION _commonSeps)))))
+        (JR.set-field! f_EQUALS this (JR.get-field f_EQUALS _commonSeps))
+        (JR.set-field! f_PARAM_SEP this (JR.get-field f_AMPERSAND _commonSeps))
+        (JR.set-field! f_URL_PARAM_SEP this (JR.get-field f_QUESTION _commonSeps)))))
 (define (HttpData.jnew_0)
   (define this (new HttpData% [jclass "HttpData"]))
   (HttpData.jinit_0 this)

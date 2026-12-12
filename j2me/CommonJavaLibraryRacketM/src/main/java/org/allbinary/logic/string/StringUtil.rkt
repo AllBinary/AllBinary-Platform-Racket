@@ -34,7 +34,7 @@
     (define/public (jm_getArrayInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_stringArray this)))))
+        (jreturn (JR.get-field f_stringArray this)))))
     (define/public (jm_count_2 _string _aChar)
     (let ([_count JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
@@ -56,7 +56,7 @@
             (begin
             (jreturn (JR.toString _anyType)))
             (begin
-            (jreturn (get-field f_NULL_STRING this)))))))))
+            (jreturn (JR.get-field f_NULL_STRING this)))))))))
 (define (StringUtil.jclassValue) StringUtil%)
 
 (define StringUtil.jcell_instance 'jnone)
@@ -66,12 +66,12 @@
 (define (StringUtil.jsetstatic_instance value) (set! StringUtil.jcell_instance value))
 
 (define (StringUtil.jinit_0 this)
-    (set-field! f_INIT_STRING this "")
-    (set-field! f_NULL_STRING this "null")
-    (set-field! f_EMPTY_STRING this "")
-    (set-field! f_ONE_EMPTY_STRING_ARRAY this (vector (get-field f_EMPTY_STRING this)))
-    (set-field! f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS this (JR.newArray JR.null 0 0))
-    (set-field! f_stringArray this (JR.newArray JR.null 0))
+    (JR.set-field! f_INIT_STRING this "")
+    (JR.set-field! f_NULL_STRING this "null")
+    (JR.set-field! f_EMPTY_STRING this "")
+    (JR.set-field! f_ONE_EMPTY_STRING_ARRAY this (vector (JR.get-field f_EMPTY_STRING this)))
+    (JR.set-field! f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS this (JR.newArray JR.null 0 0))
+    (JR.set-field! f_stringArray this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (StringUtil.jnew_0)

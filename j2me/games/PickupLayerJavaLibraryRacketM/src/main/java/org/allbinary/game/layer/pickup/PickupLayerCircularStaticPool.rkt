@@ -26,9 +26,9 @@
     (define/public (jm_getInstanceXYZ_4 _pickedUpLayerInterfaceFactoryInterface _x _y _z)
     (let ([_pickupLayer JR.null])
       (let/ec jreturn
-        (set! _pickupLayer (send this jm_getNextInstance_0))
-        (send _pickupLayer jm_initXYZ_3 _x _y _z)
-        (send _pickupLayer jm_init_2 _pickedUpLayerInterfaceFactoryInterface (send _pickedUpLayerInterfaceFactoryInterface jm_getAnimationInterface_0))
+        (set! _pickupLayer (JR.send this jm_getNextInstance_0))
+        (JR.send _pickupLayer jm_initXYZ_3 _x _y _z)
+        (JR.send _pickupLayer jm_init_2 _pickedUpLayerInterfaceFactoryInterface (JR.send _pickedUpLayerInterfaceFactoryInterface jm_getAnimationInterface_0))
         (jreturn _pickupLayer))))))
 (define (PickupLayerCircularStaticPool.jclassValue) PickupLayerCircularStaticPool%)
 

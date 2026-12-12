@@ -34,21 +34,21 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_VISIT _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_VISIT _commonStrings) _e))])
             (set! _basicAI _anyType)
-            (set! _key (send _basicAI jm_getLastKey_0))
+            (set! _key (JR.send _basicAI jm_getLastKey_0))
             (when (not (= _key (JR.i32 (- 1))))
                 (begin
-                (send _basicAI jm_processKeyAI_1 _key))))
-        (jreturn (get-field f_TRUE this)))))))
+                (JR.send _basicAI jm_processKeyAI_1 _key))))
+        (jreturn (JR.get-field f_TRUE this)))))))
 (define (LastKeyAIVisitor.jclassValue) LastKeyAIVisitor%)
 
 (JR.registerClass! LastKeyAIVisitor% Visitor% #f)
 
 (define (LastKeyAIVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_TRUE this (get-field f_TRUE (BooleanFactory.jm_getInstance_0)))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_TRUE this (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (LastKeyAIVisitor.jnew_0)

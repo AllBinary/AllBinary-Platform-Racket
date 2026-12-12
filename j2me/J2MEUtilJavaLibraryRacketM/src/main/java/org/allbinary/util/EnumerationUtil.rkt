@@ -27,19 +27,19 @@
     (define/public (jm_hasMoreElements_1 _enumeration)
     (let ()
       (let/ec jreturn
-        (jreturn (send _enumeration jm_hasMoreElements_0)))))
+        (jreturn (JR.send _enumeration jm_hasMoreElements_0)))))
     (define/public (jm_nextElement_1 _enumeration)
     (let ()
       (let/ec jreturn
-        (jreturn (send _enumeration jm_nextElement_0)))))
+        (jreturn (JR.send _enumeration jm_nextElement_0)))))
     (define/public (jm_getAsArray_1 _enumeration)
     (let ([_basicArrayList JR.null])
       (let/ec jreturn
         (set! _basicArrayList (BasicArrayListD.jnew_0))
-        (let/ec jbreak (let jloop () (when (send this jm_hasMoreElements_1 _enumeration)
+        (let/ec jbreak (let jloop () (when (JR.send this jm_hasMoreElements_1 _enumeration)
                 (let/ec jcontinue
-            (send _basicArrayList jm_add_1 (send this jm_nextElement_1 _enumeration))) (jloop))))
-        (jreturn (send _basicArrayList jm_toArray_0)))))))
+            (JR.send _basicArrayList jm_add_1 (JR.send this jm_nextElement_1 _enumeration))) (jloop))))
+        (jreturn (JR.send _basicArrayList jm_toArray_0)))))))
 (define (EnumerationUtil.jclassValue) EnumerationUtil%)
 
 (define EnumerationUtil.jcell_instance 'jnone)

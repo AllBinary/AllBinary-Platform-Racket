@@ -40,7 +40,7 @@
 (define (HighScoresBase.jclassValue) HighScoresBase%)
 
 (define (HighScoresBase.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (HighScoresBase.jnew_0)

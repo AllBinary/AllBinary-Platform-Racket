@@ -26,10 +26,10 @@
     (define/public (jm_get_1 _key)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_MAP this) jm_containsKey_1 _key))
+        (when (not (JR.send (JR.get-field f_MAP this) jm_containsKey_1 _key))
             (begin
             (jreturn _key)))
-        (jreturn (send (get-field f_MAP this) jm_get_1 _key)))))))
+        (jreturn (JR.send (JR.get-field f_MAP this) jm_get_1 _key)))))))
 (define (KeyValueFactory.jclassValue) KeyValueFactory%)
 
 (define KeyValueFactory.jcell_instance 'jnone)
@@ -39,7 +39,7 @@
 (define (KeyValueFactory.jsetstatic_instance value) (set! KeyValueFactory.jcell_instance value))
 
 (define (KeyValueFactory.jinit_0 this)
-    (set-field! f_MAP this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (JR.set-field! f_MAP this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
   (void))
 (define (KeyValueFactory.jnew_0)
   (define this (new KeyValueFactory% [jclass "KeyValueFactory"]))

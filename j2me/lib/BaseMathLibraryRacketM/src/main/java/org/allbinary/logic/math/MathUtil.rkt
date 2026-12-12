@@ -45,7 +45,7 @@
         (set! _result (JR.toDouble _x))
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (get-field f_ACCURACY this))
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_ACCURACY this))
                 (let/ec jcontinue
             (set! _result (/ (+ _result (/ (JR.toDouble _x) _result)) 2.0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -75,7 +75,7 @@
 (define (MathUtil.jsetstatic_instance value) (set! MathUtil.jcell_instance value))
 
 (define (MathUtil.jinit_0 this)
-    (set-field! f_ACCURACY this 100)
+    (JR.set-field! f_ACCURACY this 100)
   (void))
 (define (MathUtil.jnew_0)
   (define this (new MathUtil% [jclass "MathUtil"]))

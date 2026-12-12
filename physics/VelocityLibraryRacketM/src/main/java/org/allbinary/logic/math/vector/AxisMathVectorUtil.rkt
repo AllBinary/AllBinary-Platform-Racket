@@ -26,15 +26,15 @@
     (define/public (jm_calculateX_2 _magnitude _angle)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.ldiv (JR.i64 (* _magnitude (send (get-field f_noDecimalTrigTable this) jm_cos_1 _angle))) 10)))))
+        (jreturn (JR.ldiv (JR.i64 (* _magnitude (JR.send (JR.get-field f_noDecimalTrigTable this) jm_cos_1 _angle))) 10)))))
     (define/public (jm_calculateY_2 _magnitude _angle)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.ldiv (JR.i64 (* _magnitude (send (get-field f_noDecimalTrigTable this) jm_sin_1 _angle))) 10)))))
+        (jreturn (JR.ldiv (JR.i64 (* _magnitude (JR.send (JR.get-field f_noDecimalTrigTable this) jm_sin_1 _angle))) 10)))))
     (define/public (jm_calculateZ_2 _magnitude _otherAngle)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.ldiv (JR.i64 (* _magnitude (send (get-field f_noDecimalTrigTable this) jm_sin_1 _otherAngle))) 10)))))))
+        (jreturn (JR.ldiv (JR.i64 (* _magnitude (JR.send (JR.get-field f_noDecimalTrigTable this) jm_sin_1 _otherAngle))) 10)))))))
 (define (AxisMathVectorUtil.jclassValue) AxisMathVectorUtil%)
 
 (define AxisMathVectorUtil.jcell_instance 'jnone)
@@ -44,7 +44,7 @@
 (define (AxisMathVectorUtil.jsetstatic_instance value) (set! AxisMathVectorUtil.jcell_instance value))
 
 (define (AxisMathVectorUtil.jinit_0 this)
-    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+    (JR.set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
   (void))
 (define (AxisMathVectorUtil.jnew_0)
   (define this (new AxisMathVectorUtil% [jclass "AxisMathVectorUtil"]))

@@ -30,31 +30,31 @@
     (define/public (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_x this)))))
+        (jreturn (JR.get-field f_x this)))))
     (define/public (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_y this)))))
+        (jreturn (JR.get-field f_y this)))))
     (define/public (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_z this)))))
+        (jreturn (JR.get-field f_z this)))))
     (define/public (jm_getRawX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_x this)))))
+        (jreturn (JR.get-field f_x this)))))
     (define/public (jm_getRawY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_y this)))))
+        (jreturn (JR.get-field f_y this)))))
     (define/public (jm_getRawZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_z this)))))
+        (jreturn (JR.get-field f_z this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (GPoint.jm_toStringStatic_3 (send this jm_getX_0) (send this jm_getY_0) (send this jm_getZ_0))))))))
+        (jreturn (GPoint.jm_toStringStatic_3 (JR.send this jm_getX_0) (JR.send this jm_getY_0) (JR.send this jm_getZ_0))))))))
 (define (GPoint.jclassValue) GPoint%)
 
 (define GPoint.jcell_POINT_LABEL 'jnone)
@@ -69,9 +69,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_x this _x)
-        (set-field! f_y this _y)
-        (set-field! f_z this _z))))
+        (JR.set-field! f_x this _x)
+        (JR.set-field! f_y this _y)
+        (JR.set-field! f_z this _z))))
 (define (GPoint.jnew_3 _x _y _z)
   (define this (new GPoint% [jclass "GPoint"]))
   (GPoint.jinit_3 this _x _y _z)
@@ -80,23 +80,23 @@
 (define (GPoint.jm_getInstance_1 _point)
     (let ()
       (let/ec jreturn
-        (jreturn (GPoint.jnew_3 (send _point jm_getX_0) (send _point jm_getY_0) (send _point jm_getZ_0))))))
+        (jreturn (GPoint.jnew_3 (JR.send _point jm_getX_0) (JR.send _point jm_getY_0) (JR.send _point jm_getZ_0))))))
 
 (define (GPoint.jm_toStringStatic_3 _x _y _z)
     (let ([_stringBuffer JR.null][_positionStrings JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (set! _positionStrings (PositionStrings.jm_getInstance_0))
-        (send _stringBuffer jm_append_1 (GPoint.jstatic_POINT_LABEL))
-        (send _stringBuffer jm_append_1 (get-field f_X_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _x)
-        (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 (get-field f_Y_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _y)
-        (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 (get-field f_Z_LABEL _positionStrings))
-        (send _stringBuffer jm_appendint_1 _z)
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 (GPoint.jstatic_POINT_LABEL))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_X_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _x)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_Y_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _y)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_Z_LABEL _positionStrings))
+        (JR.send _stringBuffer jm_appendint_1 _z)
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

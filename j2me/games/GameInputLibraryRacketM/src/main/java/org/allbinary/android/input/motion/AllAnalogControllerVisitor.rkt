@@ -27,14 +27,14 @@
     (define/override (jm_process_2 _allbinaryLayerManager _analogLocationInputProcessor)
     (let ([_analogLocationInputList JR.null][_analogLocationInput JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _analogLocationInputList (send (AnalogLocationInputFactory.jm_getInstance_0) jm_getList_0))
+        (set! _analogLocationInputList (JR.send (AnalogLocationInputFactory.jm_getInstance_0) jm_getList_0))
         (set! _analogLocationInput JR.null)
         (begin
-            (set! _index (JR.i32 (- (send _analogLocationInputList jm_size_0) 1)))
+            (set! _index (JR.i32 (- (JR.send _analogLocationInputList jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _analogLocationInput (send _analogLocationInputList jm_get_1 _index))
-            (send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))
+            (set! _analogLocationInput (JR.send _analogLocationInputList jm_get_1 _index))
+            (JR.send _analogLocationInputProcessor jm_process_2 _allbinaryLayerManager _analogLocationInput))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (AllAnalogControllerVisitor.jclassValue) AllAnalogControllerVisitor%)
 

@@ -20,13 +20,13 @@
     (define/override (jm_paintXY_3 _graphics _unusedX _unusedY)
     (let ()
       (let/ec jreturn
-        (super jm_paintXY_3 _graphics (get-field f_x this) (get-field f_y this)))))))
+        (super jm_paintXY_3 _graphics (JR.get-field f_x this) (JR.get-field f_y this)))))))
 (define (ARectangleFilledAnimation.jclassValue) ARectangleFilledAnimation%)
 
 (JR.registerClass! ARectangleFilledAnimation% RectangleFilledAnimation% #f)
 
 (define (ARectangleFilledAnimation.jinit_0 this)
-  (RectangleFilledAnimation.jinit_3 this 0 0 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+  (RectangleFilledAnimation.jinit_3 this 0 0 (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     
     (let ()

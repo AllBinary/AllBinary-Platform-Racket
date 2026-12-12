@@ -32,16 +32,16 @@
     (define/public (jm_createImage_3 _caller _width _height)
     (let ()
       (let/ec jreturn
-        (jreturn (send (MIDPUtil.jm_getInstance_0) jm_createImageWH_2 _width _height)))))
+        (jreturn (JR.send (MIDPUtil.jm_getInstance_0) jm_createImageWH_2 _width _height)))))
     (define/public (jm_createImageFromInputStream_2 _key _inputStream)
     (let ([_image JR.null])
       (let/ec jreturn
-        (set! _image (send (MIDPUtil.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream))
+        (set! _image (JR.send (MIDPUtil.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream))
         (jreturn _image))))
     (define/public (jm_createImageFromInputStream_1 _inputStream)
     (let ()
       (let/ec jreturn
-        (jreturn (send (MIDPUtil.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream)))))))
+        (jreturn (JR.send (MIDPUtil.jm_getInstance_0) jm_createImageFromInputStream_1 _inputStream)))))))
 (define (ImageFactory.jclassValue) ImageFactory%)
 
 (define ImageFactory.jcell_instance 'jnone)

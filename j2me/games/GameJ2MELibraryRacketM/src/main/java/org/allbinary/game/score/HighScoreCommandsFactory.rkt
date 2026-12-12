@@ -37,7 +37,7 @@
   (JR.clinitChain HighScoreCommandsBaseFactory%) (set! HighScoreCommandsFactory.jcell_instance value))
 
 (define (HighScoreCommandsFactory.jinit_0 this)
-  (HighScoreCommandsBaseFactory.jinit_1 this (vector (get-field f_PERSONAL (HighScoreCommands.jm_getInstance_0)) (get-field f_WORLD (HighScoreCommands.jm_getInstance_0))))
+  (HighScoreCommandsBaseFactory.jinit_1 this (vector (JR.get-field f_PERSONAL (HighScoreCommands.jm_getInstance_0)) (JR.get-field f_WORLD (HighScoreCommands.jm_getInstance_0))))
     (let ()
       (let/ec jreturn
         (void))))

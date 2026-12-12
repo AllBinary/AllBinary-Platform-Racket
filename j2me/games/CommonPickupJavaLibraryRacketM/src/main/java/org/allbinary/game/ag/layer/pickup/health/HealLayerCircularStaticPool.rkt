@@ -26,10 +26,10 @@
     (define/public (jm_visit_1 _sourceLayerInterface)
     (let ([_healLayer JR.null][_healthInterfaceCompositeInterface JR.null][_healthInterface JR.null])
       (let/ec jreturn
-        (set! _healLayer (send this jm_getNextInstance_0))
+        (set! _healLayer (JR.send this jm_getNextInstance_0))
         (set! _healthInterfaceCompositeInterface _sourceLayerInterface)
-        (set! _healthInterface (send _healthInterfaceCompositeInterface jm_getHealthInterface_0))
-        (send _healLayer jm_visit_1 _healthInterface))))))
+        (set! _healthInterface (JR.send _healthInterfaceCompositeInterface jm_getHealthInterface_0))
+        (JR.send _healLayer jm_visit_1 _healthInterface))))))
 (define (HealLayerCircularStaticPool.jclassValue) HealLayerCircularStaticPool%)
 
 (JR.registerClass! HealLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
@@ -38,7 +38,7 @@
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
+        (JR.send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
 (define (HealLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
   (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new HealLayerCircularStaticPool% [jclass "HealLayerCircularStaticPool"]))

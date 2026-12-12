@@ -27,7 +27,7 @@
     (let ([_displayChangeEventListener JR.null])
       (let/ec jreturn
         (set! _displayChangeEventListener _eventListenerInterface)
-        (send _displayChangeEventListener jm_onDisplayChangeEvent_1 _eventObject))))))
+        (JR.send _displayChangeEventListener jm_onDisplayChangeEvent_1 _eventObject))))))
 (define (DisplayChangeEventHandler.jclassValue) DisplayChangeEventHandler%)
 
 (JR.registerClass! DisplayChangeEventHandler% BasicEventHandler% #f)

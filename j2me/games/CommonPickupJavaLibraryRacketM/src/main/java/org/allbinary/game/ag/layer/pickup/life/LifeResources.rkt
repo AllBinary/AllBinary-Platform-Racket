@@ -31,7 +31,7 @@
 (define (LifeResources.jsetstatic_SINGLETON value) (set! LifeResources.jcell_SINGLETON value))
 
 (define (LifeResources.jinit_0 this)
-    (set-field! f_RESOURCE this "life_drop_20_by_20.png")
+    (JR.set-field! f_RESOURCE this "life_drop_20_by_20.png")
     (let ()
       (let/ec jreturn (void))))
 (define (LifeResources.jnew_0)

@@ -27,8 +27,8 @@
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_layerManager JR.null])
       (let/ec jreturn
-        (set! _layerManager (send this jm_getLayerManager_0))
-        (send this jm_processAt_3 _allBinaryLayerManager (send _layerManager jm_getLayerAt_1 0) 0))))))
+        (set! _layerManager (JR.send this jm_getLayerManager_0))
+        (JR.send this jm_processAt_3 _allBinaryLayerManager (JR.send _layerManager jm_getLayerAt_1 0) 0))))))
 (define (SingleLayerLayerProcessor.jclassValue) SingleLayerLayerProcessor%)
 
 (JR.registerClass! SingleLayerLayerProcessor% LayerProcessor% #f)

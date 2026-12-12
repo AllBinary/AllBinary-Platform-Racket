@@ -29,7 +29,7 @@
 
 (define LogFactory.jcell_LOG 'jnone)
 (define (LogFactory.jstatic_LOG)
-  (when (eq? LogFactory.jcell_LOG 'jnone) (set! LogFactory.jcell_LOG (Log.jnew_4 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
+  (when (eq? LogFactory.jcell_LOG 'jnone) (set! LogFactory.jcell_LOG (Log.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
   LogFactory.jcell_LOG)
 (define (LogFactory.jsetstatic_LOG value) (set! LogFactory.jcell_LOG value))
 
@@ -45,7 +45,7 @@
       (let/ec jreturn
         (set! _stringUtil (StringUtil.jm_getInstance_0))
         (set! _nullUtil (NullUtil.jm_getInstance_0))
-        (jreturn (Log.jnew_4 (get-field f_EMPTY_STRING _stringUtil) (get-field f_NULL_OBJECT _nullUtil) (get-field f_EMPTY_STRING _stringUtil) (get-field f_NULL_OBJECT _nullUtil))))))
+        (jreturn (Log.jnew_4 (JR.get-field f_EMPTY_STRING _stringUtil) (JR.get-field f_NULL_OBJECT _nullUtil) (JR.get-field f_EMPTY_STRING _stringUtil) (JR.get-field f_NULL_OBJECT _nullUtil))))))
 
 (define (LogFactory.jm_getInstance_4 _specialMessage _anyType _functionName _exception)
     (let ()

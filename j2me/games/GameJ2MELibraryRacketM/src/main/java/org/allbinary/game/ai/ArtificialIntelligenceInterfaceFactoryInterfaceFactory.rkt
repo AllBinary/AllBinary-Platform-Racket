@@ -29,18 +29,18 @@
     (define/public (jm_clear_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_list this (BasicArrayListD.jnew_0)))))
+        (JR.set-field! f_list this (BasicArrayListD.jnew_0)))))
     (define/public (jm_getInstanceFromCollection_1 _hashtable)
     (let ([_typeInteger JR.null][_type JR.null][_artificialIntelligenceInterfaceFactoryInterface JR.null])
       (let/ec jreturn
-        (set! _typeInteger (send _hashtable jm_get_1 (BasicAI.jstatic_ID)))
+        (set! _typeInteger (JR.send _hashtable jm_get_1 (BasicAI.jstatic_ID)))
         (set! _type (JR.i32 (JR.toIntegral _typeInteger)))
-        (set! _artificialIntelligenceInterfaceFactoryInterface (vector-ref (get-field f_objectArray (get-field f_list this)) (JR.i32 (- _type 1))))
+        (set! _artificialIntelligenceInterfaceFactoryInterface (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) (JR.i32 (- _type 1))))
         (jreturn _artificialIntelligenceInterfaceFactoryInterface))))
     (define/public (jm_add_1 _artificialIntelligenceInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _artificialIntelligenceInterfaceFactoryInterface))))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _artificialIntelligenceInterfaceFactoryInterface))))))
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jclassValue) ArtificialIntelligenceInterfaceFactoryInterfaceFactory%)
 
 (define ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON 'jnone)
@@ -50,7 +50,7 @@
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jsetstatic_SINGLETON value) (set! ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jcell_SINGLETON value))
 
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jinit_0 this)
-    (set-field! f_list this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
+    (JR.set-field! f_list this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))
   (void))
 (define (ArtificialIntelligenceInterfaceFactoryInterfaceFactory.jnew_0)
   (define this (new ArtificialIntelligenceInterfaceFactoryInterfaceFactory% [jclass "ArtificialIntelligenceInterfaceFactoryInterfaceFactory"]))

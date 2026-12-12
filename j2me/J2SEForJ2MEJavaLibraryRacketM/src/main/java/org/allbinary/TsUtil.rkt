@@ -44,16 +44,16 @@
     (let ([_anyType JR.null])
       (let/ec jreturn
         (set! _anyType _any)
-        (send _anyType jm_wait_1 _timeoutMillis))))
+        (JR.send _anyType jm_wait_1 _timeoutMillis))))
     (define/public (jm_getRecord_2 _anyType _recordId)
     (let ([_recordStore JR.null][_data JR.null])
       (let/ec jreturn
         (set! _recordStore _anyType)
         (set! _data JR.null)
         (begin
-            (set! _data (JR.newTypedArray #\B 0 (send _recordStore jm_getRecordSize_1 _recordId)))
-            (send _recordStore jm_getRecord_3 _recordId _data 0))
-        (jreturn (if (< (JR.length _data) 1) (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
+            (set! _data (JR.newTypedArray #\B 0 (JR.send _recordStore jm_getRecordSize_1 _recordId)))
+            (JR.send _recordStore jm_getRecord_3 _recordId _data 0))
+        (jreturn (if (< (JR.length _data) 1) (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0)) _data)))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
       (let/ec jreturn

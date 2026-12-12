@@ -48,32 +48,32 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_beginWidth this (arithmetic-shift (send (send _graphics jm_getFont_0) jm_stringWidth_1 (get-field f_startString this)) (- (bitwise-and 1 31))))
-        (set-field! f_line this (JR.i32 (+ (JR.i32 (* 4 (MyFontProcessor.jm_defaultCharWidth_1 _font))) (arithmetic-shift (send _font jm_getHeight_0) (- (bitwise-and 1 31))))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_beginWidth this (arithmetic-shift (JR.send (JR.send _graphics jm_getFont_0) jm_stringWidth_1 (JR.get-field f_startString this)) (- (bitwise-and 1 31))))
+        (JR.set-field! f_line this (JR.i32 (+ (JR.i32 (* 4 (MyFontProcessor.jm_defaultCharWidth_1 _font))) (arithmetic-shift (JR.send _font jm_getHeight_0) (- (bitwise-and 1 31))))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_timeDelayHelper this) jm_isTimeTNT_0)
+        (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTimeTNT_0)
             (begin
-            (if (send this jm_isFlash_0)
+            (if (JR.send this jm_isFlash_0)
                 (begin
-                (send this jm_setFlash_1 #f))
+                (JR.send this jm_setFlash_1 #f))
                 (begin
-                (send this jm_setFlash_1 #t)))))
-        (when (send this jm_isFlash_0)
+                (JR.send this jm_setFlash_1 #t)))))
+        (when (JR.send this jm_isFlash_0)
             (begin
-            (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-            (send _graphics jm_drawString_4 (get-field f_startString this) (JR.i32 (- (send (get-field f_displayInfo this) jm_getLastHalfWidth_0) (get-field f_beginWidth this))) (JR.i32 (- (send (get-field f_displayInfo this) jm_getLastHeight_0) (get-field f_line this))) (get-field f_anchor this)))))))
+            (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
+            (JR.send _graphics jm_drawString_4 (JR.get-field f_startString this) (JR.i32 (- (JR.send (JR.get-field f_displayInfo this) jm_getLastHalfWidth_0) (JR.get-field f_beginWidth this))) (JR.i32 (- (JR.send (JR.get-field f_displayInfo this) jm_getLastHeight_0) (JR.get-field f_line this))) (JR.get-field f_anchor this)))))))
     (define/public (jm_setFlash_1 _flash)
     (let ()
       (let/ec jreturn
-        (set-field! f_flash this _flash))))
+        (JR.set-field! f_flash this _flash))))
     (define/public (jm_isFlash_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_flash this)))))))
+        (jreturn (JR.get-field f_flash this)))))))
 (define (PressStartMenuPaintable.jclassValue) PressStartMenuPaintable%)
 (JR.registerType "PressStartMenuPaintable" PressStartMenuPaintable%)
 
@@ -81,27 +81,27 @@
 
 (define (PressStartMenuPaintable.jinit_0 this)
   (Paintable.jinit_0 this)
-    (set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
-    (set-field! f_PRESS_START this "Press Screen To Start")
-    (set-field! f_KEY_START this "Press or Click F2 To Begin")
-    (set-field! f_MENU_START this "Press Start From The Menu To Begin")
-    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (set-field! f_startString this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 1100))
+    (JR.set-field! f_displayInfo this (DisplayInfoSingleton.jm_getInstance_0))
+    (JR.set-field! f_PRESS_START this "Press Screen To Start")
+    (JR.set-field! f_KEY_START this "Press or Click F2 To Begin")
+    (JR.set-field! f_MENU_START this "Press Start From The Menu To Begin")
+    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (JR.set-field! f_startString this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 1100))
     
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
     
     (let ()
       (let/ec jreturn
-        (if (send (TouchScreenFactory.jm_getInstance_0) jm_isTouch_0)
+        (if (JR.send (TouchScreenFactory.jm_getInstance_0) jm_isTouch_0)
             (begin
-            (set-field! f_startString this (get-field f_PRESS_START this)))
+            (JR.set-field! f_startString this (JR.get-field f_PRESS_START this)))
             (if (AppletUtil.jm_isAppletLoader_1 this)
             (begin
-            (set-field! f_startString this (get-field f_KEY_START this)))
+            (JR.set-field! f_startString this (JR.get-field f_KEY_START this)))
             (begin
-            (set-field! f_startString this (get-field f_MENU_START this))))))))
+            (JR.set-field! f_startString this (JR.get-field f_MENU_START this))))))))
 (define (PressStartMenuPaintable.jnew_0)
   (JR.clinitChain Paintable%)
   (define this (new PressStartMenuPaintable% [jclass "PressStartMenuPaintable"]))

@@ -35,13 +35,13 @@
 (define RollLeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (RollLeftOrientationInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? RollLeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! RollLeftOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? RollLeftOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! RollLeftOrientationInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   RollLeftOrientationInputToGameKeyEventAction.jcell_instance)
 (define (RollLeftOrientationInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! RollLeftOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (RollLeftOrientationInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Roll Left Action" (get-field f_ROLL_LEFT (OrientationMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Roll Left Action" (JR.get-field f_ROLL_LEFT (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (RollLeftOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (RollLeftOrientationInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! RollLeftOrientationInputToGameKeyEventAction.jcell_instance (RollLeftOrientationInputToGameKeyEventAction.jnew_0))))
         (jreturn (RollLeftOrientationInputToGameKeyEventAction.jstatic_instance)))))

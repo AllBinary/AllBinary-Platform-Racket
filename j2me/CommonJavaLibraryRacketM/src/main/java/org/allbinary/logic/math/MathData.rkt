@@ -39,18 +39,18 @@
 
 (define (MathData.jinit_0 this)
     
-    (set-field! f_PLUS this "+")
-    (set-field! f_GREATER_THAN this ">")
+    (JR.set-field! f_PLUS this "+")
+    (JR.set-field! f_GREATER_THAN this ">")
     
     
     
     (let ([_commonSeps JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (set-field! f_EQUALS this (get-field f_EQUALS _commonSeps))
-        (set-field! f_MINUS this (get-field f_DASH _commonSeps))
-        (set-field! f_DIVIDE this (get-field f_FORWARD_SLASH _commonSeps))
-        (set-field! f_MULTIPLY this (get-field f_STAR (CommonPhoneStrings.jm_getInstance_0))))))
+        (JR.set-field! f_EQUALS this (JR.get-field f_EQUALS _commonSeps))
+        (JR.set-field! f_MINUS this (JR.get-field f_DASH _commonSeps))
+        (JR.set-field! f_DIVIDE this (JR.get-field f_FORWARD_SLASH _commonSeps))
+        (JR.set-field! f_MULTIPLY this (JR.get-field f_STAR (CommonPhoneStrings.jm_getInstance_0))))))
 (define (MathData.jnew_0)
   (define this (new MathData% [jclass "MathData"]))
   (MathData.jinit_0 this)

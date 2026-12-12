@@ -29,7 +29,7 @@
     (define/public (jm_getLongArrayIdentifier_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_longArrayIdentifier this)))))))
+        (jreturn (JR.get-field f_longArrayIdentifier this)))))))
 (define (StoreAppClientInformation.jclassValue) StoreAppClientInformation%)
 
 (JR.registerClass! StoreAppClientInformation% AbeClientInformation% #f)
@@ -40,7 +40,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_longArrayIdentifier this _longArrayIdentifier))))
+        (JR.set-field! f_longArrayIdentifier this _longArrayIdentifier))))
 (define (StoreAppClientInformation.jnew_5 _name _version _specialName _shortName _longArrayIdentifier)
   (JR.clinitChain AbeClientInformation%)
   (define this (new StoreAppClientInformation% [jclass "StoreAppClientInformation"]))

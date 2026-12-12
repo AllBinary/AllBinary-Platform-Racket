@@ -33,11 +33,11 @@
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_GET_INSTANCE _commonStrings) _e))])
-            (set! _osString (send (send (send (StringMaker.jnew_0) jm_append_1 "OperatingSystem Info: ") jm_append_1 (send (get-field f_genericOperatingSystem this) jm_toString_0)) jm_toString_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e))])
+            (set! _osString (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "OperatingSystem Info: ") jm_append_1 (JR.send (JR.get-field f_genericOperatingSystem this) jm_toString_0)) jm_toString_0))
             (JR.println _osString)
-            (send (get-field f_logUtil this) jm_putF_3 _osString this (get-field f_GET_INSTANCE _commonStrings)))
-        (jreturn (get-field f_genericOperatingSystem this)))))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 _osString this (JR.get-field f_GET_INSTANCE _commonStrings)))
+        (jreturn (JR.get-field f_genericOperatingSystem this)))))))
 (define (OperatingSystemFactory.jclassValue) OperatingSystemFactory%)
 
 (define OperatingSystemFactory.jcell_instance 'jnone)
@@ -47,8 +47,8 @@
 (define (OperatingSystemFactory.jsetstatic_instance value) (set! OperatingSystemFactory.jcell_instance value))
 
 (define (OperatingSystemFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_genericOperatingSystem this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_genericOperatingSystem this (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))
     (let ()
       (let/ec jreturn (void))))
 (define (OperatingSystemFactory.jnew_0)

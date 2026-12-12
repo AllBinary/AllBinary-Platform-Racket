@@ -26,19 +26,19 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/public (jm_getDescription_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_description this)))))
+        (jreturn (JR.get-field f_description this)))))
     (define/public (jm_setName_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _value))))
+        (JR.set-field! f_name this _value))))
     (define/public (jm_setDescription_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_description this _value))))))
+        (JR.set-field! f_description this _value))))))
 (define (LogConfigType.jclassValue) LogConfigType%)
 
 (define (LogConfigType.jinit_2 this _name _description)
@@ -46,8 +46,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)
-        (set-field! f_description this _description))))
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_description this _description))))
 (define (LogConfigType.jnew_2 _name _description)
   (define this (new LogConfigType% [jclass "LogConfigType"]))
   (LogConfigType.jinit_2 this _name _description)

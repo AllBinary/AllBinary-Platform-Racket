@@ -26,19 +26,19 @@
     (define/public (jm_setLoaded_1 _loaded)
     (let ()
       (let/ec jreturn
-        (set-field! f_loaded this _loaded))))
+        (JR.set-field! f_loaded this _loaded))))
     (define/public (jm_isLoaded_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_loaded this)))))
+        (jreturn (JR.get-field f_loaded this)))))
     (define/public (jm_setSurfaceChanged_1 _initialized)
     (let ()
       (let/ec jreturn
-        (set-field! f_surfaceChanged this _initialized))))
+        (JR.set-field! f_surfaceChanged this _initialized))))
     (define/public (jm_isSurfaceChanged_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_surfaceChanged this)))))))
+        (jreturn (JR.get-field f_surfaceChanged this)))))))
 (define (RendererStateFactory.jclassValue) RendererStateFactory%)
 
 (define RendererStateFactory.jcell_instance 'jnone)
@@ -48,8 +48,8 @@
 (define (RendererStateFactory.jsetstatic_instance value) (set! RendererStateFactory.jcell_instance value))
 
 (define (RendererStateFactory.jinit_0 this)
-    (set-field! f_loaded this #f)
-    (set-field! f_surfaceChanged this #f)
+    (JR.set-field! f_loaded this #f)
+    (JR.set-field! f_surfaceChanged this #f)
   (void))
 (define (RendererStateFactory.jnew_0)
   (define this (new RendererStateFactory% [jclass "RendererStateFactory"]))

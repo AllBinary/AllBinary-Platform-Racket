@@ -40,7 +40,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_runnable this _runnable))))
+        (JR.set-field! f_runnable this _runnable))))
 (define (RunAtEndAnimationListener.jnew_1 _runnable)
   (define this (new RunAtEndAnimationListener% [jclass "RunAtEndAnimationListener"]))
   (RunAtEndAnimationListener.jinit_1 this _runnable)

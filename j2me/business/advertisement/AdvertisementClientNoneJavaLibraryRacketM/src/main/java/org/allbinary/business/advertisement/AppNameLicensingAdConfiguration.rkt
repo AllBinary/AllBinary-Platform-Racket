@@ -17,7 +17,7 @@
 (JR.registerClass! AppNameLicensingAdConfiguration% AdConfiguration% #f)
 
 (define (AppNameLicensingAdConfiguration.jinit_0 this)
-  (AdConfiguration.jinit_1 this (vector (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
+  (AdConfiguration.jinit_1 this (vector (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))
     (let ()
       (let/ec jreturn
         (void))))

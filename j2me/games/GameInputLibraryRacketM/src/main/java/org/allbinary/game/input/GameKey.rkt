@@ -28,7 +28,7 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 "GameKey ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "GameKey ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
 (define (GameKey.jclassValue) GameKey%)
 
 (JR.registerClass! GameKey% Input% #f)
@@ -36,7 +36,7 @@
 (define GameKey.jcell_NULL_GAME_KEY 'jnone)
 (define (GameKey.jstatic_NULL_GAME_KEY)
   (JR.clinitChain Input%)
-  (when (eq? GameKey.jcell_NULL_GAME_KEY 'jnone) (set! GameKey.jcell_NULL_GAME_KEY (GameKey.jnew_2 (JR.i32 (- 1)) (get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
+  (when (eq? GameKey.jcell_NULL_GAME_KEY 'jnone) (set! GameKey.jcell_NULL_GAME_KEY (GameKey.jnew_2 (JR.i32 (- 1)) (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
   GameKey.jcell_NULL_GAME_KEY)
 (define (GameKey.jsetstatic_NULL_GAME_KEY value)
   (JR.clinitChain Input%) (set! GameKey.jcell_NULL_GAME_KEY value))

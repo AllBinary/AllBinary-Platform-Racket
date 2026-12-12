@@ -32,17 +32,17 @@
     (define/override (jm_processInputList_0)
     (let ([_list JR.null][_size JR.null][_gameKeyEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _list (send this jm_getGameKeyEventList_0))
-        (set! _size (send _list jm_size_0))
+        (set! _list (JR.send this jm_getGameKeyEventList_0))
+        (set! _size (JR.send _list jm_size_0))
         (set! _gameKeyEvent JR.null)
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _gameKeyEvent (vector-ref (get-field f_objectArray _list) _index))
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Start GameKey: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _gameKeyEvent)) jm_toString_0) this (get-field f_PROCESS_INPUT (GameInputStrings.jm_getInstance_0))))
+            (set! _gameKeyEvent (vector-ref (JR.get-field f_objectArray _list) _index))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Start GameKey: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _gameKeyEvent)) jm_toString_0) this (JR.get-field f_PROCESS_INPUT (GameInputStrings.jm_getInstance_0))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (send (send (send this jm_getCanvas_0) jm_getCustomCommandListener_0) jm_commandAction_2 (get-field f_START_COMMAND (GameCommandsFactory.jm_getInstance_0)) (NullCanvas.jstatic_NULL_CANVAS))
+        (JR.send (JR.send (JR.send this jm_getCanvas_0) jm_getCustomCommandListener_0) jm_commandAction_2 (JR.get-field f_START_COMMAND (GameCommandsFactory.jm_getInstance_0)) (NullCanvas.jstatic_NULL_CANVAS))
         (jreturn _size))))))
 (define (DemoCanvasBasicStartInputProcessor.jclassValue) DemoCanvasBasicStartInputProcessor%)
 (JR.registerType "DemoCanvasBasicStartInputProcessor" DemoCanvasBasicStartInputProcessor%)

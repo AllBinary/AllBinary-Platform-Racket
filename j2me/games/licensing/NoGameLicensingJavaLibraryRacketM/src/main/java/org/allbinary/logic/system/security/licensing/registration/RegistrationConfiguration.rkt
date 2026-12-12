@@ -33,15 +33,15 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (StringMaker.jnew_0) jm_append_1 "Registration Code: ") jm_append_1 (send this jm_getRegistrationCode_0)) jm_toString_0)))))
+        (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Registration Code: ") jm_append_1 (JR.send this jm_getRegistrationCode_0)) jm_toString_0)))))
     (define/public (jm_setRegistrationCode_1 _registrationCode)
     (let ()
       (let/ec jreturn
-        (set-field! f_registrationCode this _registrationCode))))
+        (JR.set-field! f_registrationCode this _registrationCode))))
     (define/public (jm_getRegistrationCode_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_registrationCode this)))))))
+        (jreturn (JR.get-field f_registrationCode this)))))))
 (define (RegistrationConfiguration.jclassValue) RegistrationConfiguration%)
 
 (define RegistrationConfiguration.jcell_SINGLETON 'jnone)
@@ -51,8 +51,8 @@
 (define (RegistrationConfiguration.jsetstatic_SINGLETON value) (set! RegistrationConfiguration.jcell_SINGLETON value))
 
 (define (RegistrationConfiguration.jinit_0 this)
-    (set-field! f_registrationCode this "No Registration Code")
-    (set-field! f_NAME this "registrationid")
+    (JR.set-field! f_registrationCode this "No Registration Code")
+    (JR.set-field! f_NAME this "registrationid")
     (let ()
       (let/ec jreturn (void))))
 (define (RegistrationConfiguration.jnew_0)

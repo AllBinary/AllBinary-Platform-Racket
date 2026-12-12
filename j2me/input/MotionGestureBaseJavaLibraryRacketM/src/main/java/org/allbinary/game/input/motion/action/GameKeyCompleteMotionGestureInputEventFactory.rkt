@@ -30,17 +30,17 @@
     (define/public (jm_add_1 _gameKeyCompleteMotionGestureInputEvent)
     (let ()
       (let/ec jreturn
-        (send (get-field f_eventList this) jm_add_1 _gameKeyCompleteMotionGestureInputEvent))))
+        (JR.send (JR.get-field f_eventList this) jm_add_1 _gameKeyCompleteMotionGestureInputEvent))))
     (define/public (jm_updateAll_0)
     (let ([_gameKeyCompleteMotionGestureInputEvent JR.null][_index JR.null])
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (send (get-field f_eventList this) jm_size_0)) jm_toString_0) this "updateAll")
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (JR.send (JR.get-field f_eventList this) jm_size_0)) jm_toString_0) this "updateAll")
         (begin
-            (set! _index (JR.i32 (- (send (get-field f_eventList this) jm_size_0) 1)))
+            (set! _index (JR.i32 (- (JR.send (JR.get-field f_eventList this) jm_size_0) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _gameKeyCompleteMotionGestureInputEvent (vector-ref (get-field f_objectArray (get-field f_eventList this)) _index))
-            (send _gameKeyCompleteMotionGestureInputEvent jm_update_0))
+            (set! _gameKeyCompleteMotionGestureInputEvent (vector-ref (JR.get-field f_objectArray (JR.get-field f_eventList this)) _index))
+            (JR.send _gameKeyCompleteMotionGestureInputEvent jm_update_0))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (GameKeyCompleteMotionGestureInputEventFactory.jclassValue) GameKeyCompleteMotionGestureInputEventFactory%)
 
@@ -51,8 +51,8 @@
 (define (GameKeyCompleteMotionGestureInputEventFactory.jsetstatic_SINGLETON value) (set! GameKeyCompleteMotionGestureInputEventFactory.jcell_SINGLETON value))
 
 (define (GameKeyCompleteMotionGestureInputEventFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_eventList this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_eventList this (BasicArrayListD.jnew_0))
   (void))
 (define (GameKeyCompleteMotionGestureInputEventFactory.jnew_0)
   (define this (new GameKeyCompleteMotionGestureInputEventFactory% [jclass "GameKeyCompleteMotionGestureInputEventFactory"]))

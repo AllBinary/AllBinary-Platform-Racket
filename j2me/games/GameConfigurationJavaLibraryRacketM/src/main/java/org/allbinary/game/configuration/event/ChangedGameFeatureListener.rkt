@@ -27,7 +27,7 @@
     (define/public (jm_isChangedGameConfiguration_1 _gameConfiguration)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_contains_1 _gameConfiguration)))))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_contains_1 _gameConfiguration)))))))
 (define (ChangedGameFeatureListener.jclassValue) ChangedGameFeatureListener%)
 (JR.registerType "ChangedGameFeatureListener" ChangedGameFeatureListener%)
 

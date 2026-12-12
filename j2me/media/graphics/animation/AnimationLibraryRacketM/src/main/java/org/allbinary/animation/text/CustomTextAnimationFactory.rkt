@@ -42,12 +42,12 @@
     (let ([_customTextAnimation JR.null])
       (let/ec jreturn
         (set! _customTextAnimation JR.null)
-        (if (or (not (= (get-field f_dx this) 0)) (not (= (get-field f_dy this) 0)))
+        (if (or (not (= (JR.get-field f_dx this) 0)) (not (= (JR.get-field f_dy this) 0)))
             (begin
-            (set! _customTextAnimation (AdjustCustomTextAnimation.jnew_5 (get-field f_text this) (get-field f_scaleHeight (get-field f_scaleProperties this)) (get-field f_dx this) (get-field f_dy this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (set! _customTextAnimation (AdjustCustomTextAnimation.jnew_5 (JR.get-field f_text this) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this)) (JR.get-field f_dx this) (JR.get-field f_dy this) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
             (begin
-            (set! _customTextAnimation (CustomTextAnimation.jnew_3 (get-field f_text this) (get-field f_scaleHeight (get-field f_scaleProperties this)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))))
-        (send _customTextAnimation jm_setBasicColorP_1 (get-field f_basicColor this))
+            (set! _customTextAnimation (CustomTextAnimation.jnew_3 (JR.get-field f_text this) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))))
+        (JR.send _customTextAnimation jm_setBasicColorP_1 (JR.get-field f_basicColor this))
         (jreturn _customTextAnimation))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
@@ -55,31 +55,31 @@
     (define/public (jm_getWidth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_font this) jm_stringWidth_1 (get-field f_text this))))))
+        (jreturn (JR.send (JR.get-field f_font this) jm_stringWidth_1 (JR.get-field f_text this))))))
     (define/public (jm_getHeight_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_font this) jm_getHeight_0)))))))
+        (jreturn (JR.send (JR.get-field f_font this) jm_getHeight_0)))))))
 (define (CustomTextAnimationFactory.jclassValue) CustomTextAnimationFactory%)
 
 (define (CustomTextAnimationFactory.jinit_3 this _text _fontSize _animationBehaviorFactory)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (set-field! f_basicColor this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     
-    (set-field! f_dx this 0)
-    (set-field! f_dy this 0)
+    (JR.set-field! f_dx this 0)
+    (JR.set-field! f_dy this 0)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scaleProperties this (ScaleProperties.jnew_0))
-        (set-field! f_text this _text)
-        (set-field! f_scaleHeight (get-field f_scaleProperties this) (JR.i32 (- _fontSize (JR.idiv _fontSize 4))))
-        (set-field! f_initScaleHeight this (get-field f_scaleHeight (get-field f_scaleProperties this)))
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (get-field f_initScaleHeight this))))))
+        (JR.set-field! f_scaleProperties this (ScaleProperties.jnew_0))
+        (JR.set-field! f_text this _text)
+        (JR.set-field! f_scaleHeight (JR.get-field f_scaleProperties this) (JR.i32 (- _fontSize (JR.idiv _fontSize 4))))
+        (JR.set-field! f_initScaleHeight this (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this)))
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
+        (JR.set-field! f_font this (Font.jm_getFont_3 (Font.jstatic_FACE_SYSTEM) (Font.jstatic_STYLE_PLAIN) (JR.get-field f_initScaleHeight this))))))
 (define (CustomTextAnimationFactory.jnew_3 _text _fontSize _animationBehaviorFactory)
   (define this (new CustomTextAnimationFactory% [jclass "CustomTextAnimationFactory"]))
   (CustomTextAnimationFactory.jinit_3 this _text _fontSize _animationBehaviorFactory)
@@ -89,8 +89,8 @@
     (let ([_customTextAnimationFactory JR.null])
       (let/ec jreturn
         (set! _customTextAnimationFactory (CustomTextAnimationFactory.jnew_3 _text _fontSize _animationBehaviorFactory))
-        (set-field! f_dx _customTextAnimationFactory _dx)
-        (set-field! f_dy _customTextAnimationFactory _dy)
+        (JR.set-field! f_dx _customTextAnimationFactory _dx)
+        (JR.set-field! f_dy _customTextAnimationFactory _dy)
         (jreturn _customTextAnimationFactory))))
 
 

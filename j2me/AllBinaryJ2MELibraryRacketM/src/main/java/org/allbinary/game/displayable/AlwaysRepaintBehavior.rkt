@@ -33,12 +33,12 @@
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
         (set! _openGLFeatureFactory (OpenGLFeatureFactory.jm_getInstance_0))
-        (if (send _features jm_isFeature_1 (get-field f_OPENGL _openGLFeatureFactory))
+        (if (JR.send _features jm_isFeature_1 (JR.get-field f_OPENGL _openGLFeatureFactory))
             (begin
-            (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))
+            (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))
             (begin
-            (set! _thread (Thread.jnew_2 (RepaintRunnable.jnew_1 _canvas) (get-field f_NAME this)))
-            (send _thread jm_start_0))))))
+            (set! _thread (Thread.jnew_2 (RepaintRunnable.jnew_1 _canvas) (JR.get-field f_NAME this)))
+            (JR.send _thread jm_start_0))))))
     (define/override (jm_onChangeRepaint_1 _canvas)
     (let ()
       (let/ec jreturn (void))))))
@@ -56,7 +56,7 @@
 
 (define (AlwaysRepaintBehavior.jinit_0 this)
   (RepaintBehavior.jinit_0 this)
-    (set-field! f_NAME this "AlwaysRepaintBehavior")
+    (JR.set-field! f_NAME this "AlwaysRepaintBehavior")
   (void))
 (define (AlwaysRepaintBehavior.jnew_0)
   (JR.clinitChain RepaintBehavior%)

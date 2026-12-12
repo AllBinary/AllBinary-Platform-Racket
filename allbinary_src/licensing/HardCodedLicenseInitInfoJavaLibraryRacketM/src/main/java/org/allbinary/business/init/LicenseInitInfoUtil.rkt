@@ -35,13 +35,13 @@
     (define/public (jm_read_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_readAgain_1 0)))))
+        (jreturn (JR.send this jm_readAgain_1 0)))))
     (define/public (jm_readAgain_1 _initializeCounter)
     (let ([_licenseInitInfo JR.null])
       (let/ec jreturn
         (set! _licenseInitInfo (LicenseInitInfo.jnew_0))
-        (send _licenseInitInfo jm_clearServers_0)
-        (send _licenseInitInfo jm_addServer_1 (get-field f_OFFICIAL_ALLBINARY_SERVICES_SERVER this))
+        (JR.send _licenseInitInfo jm_clearServers_0)
+        (JR.send _licenseInitInfo jm_addServer_1 (JR.get-field f_OFFICIAL_ALLBINARY_SERVICES_SERVER this))
         (jreturn _licenseInitInfo))))))
 (define (LicenseInitInfoUtil.jclassValue) LicenseInitInfoUtil%)
 
@@ -52,10 +52,10 @@
 (define (LicenseInitInfoUtil.jsetstatic_instance value) (set! LicenseInitInfoUtil.jcell_instance value))
 
 (define (LicenseInitInfoUtil.jinit_0 this)
-    (set-field! f_INITFILENAME this "licenseinitdata.dat")
-    (set-field! f_ABOUT this "about")
-    (set-field! f_PRIVACY_POLICY this "privacy_policy")
-    (set-field! f_OFFICIAL_ALLBINARY_SERVICES_SERVER this "https://services.allbinary.com/LicServ/serverssl.php")
+    (JR.set-field! f_INITFILENAME this "licenseinitdata.dat")
+    (JR.set-field! f_ABOUT this "about")
+    (JR.set-field! f_PRIVACY_POLICY this "privacy_policy")
+    (JR.set-field! f_OFFICIAL_ALLBINARY_SERVICES_SERVER this "https://services.allbinary.com/LicServ/serverssl.php")
     (let ()
       (let/ec jreturn (void))))
 (define (LicenseInitInfoUtil.jnew_0)

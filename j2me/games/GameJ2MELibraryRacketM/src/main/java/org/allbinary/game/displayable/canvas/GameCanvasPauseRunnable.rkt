@@ -37,23 +37,23 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
             (set! _features (Features.jm_getInstance_0))
-            (set! _isOpenGL (send _features jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
+            (set! _isOpenGL (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
             (when _isOpenGL
                 (begin
-                (send (get-field f_allBinaryGameCanvas this) jm_processSleep_0)))))))))
+                (JR.send (JR.get-field f_allBinaryGameCanvas this) jm_processSleep_0)))))))))
 (define (GameCanvasPauseRunnable.jclassValue) GameCanvasPauseRunnable%)
 
 (JR.registerClass! GameCanvasPauseRunnable% GameRunnable% #f)
 
 (define (GameCanvasPauseRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
+        (JR.set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
 (define (GameCanvasPauseRunnable.jnew_1 _allBinaryGameCanvas)
   (JR.clinitChain GameRunnable%)
   (define this (new GameCanvasPauseRunnable% [jclass "GameCanvasPauseRunnable"]))

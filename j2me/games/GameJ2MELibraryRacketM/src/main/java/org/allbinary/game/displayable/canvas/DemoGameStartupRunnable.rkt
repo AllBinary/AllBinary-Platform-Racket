@@ -31,14 +31,14 @@
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send this jm_setRunning_1 #f)
+            (JR.send this jm_setRunning_1 #f)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
-            (send this jm_setRunning_1 #t)
-            (send (get-field f_demoCanvas this) jm_stopGameDemo_0)
-            (send (get-field f_demoCanvas this) jm_create_0)
-            (send (get-field f_demoCanvas this) jm_start_0)
-            (send this jm_setRunning_1 #f)))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
+            (JR.send this jm_setRunning_1 #t)
+            (JR.send (JR.get-field f_demoCanvas this) jm_stopGameDemo_0)
+            (JR.send (JR.get-field f_demoCanvas this) jm_create_0)
+            (JR.send (JR.get-field f_demoCanvas this) jm_start_0)
+            (JR.send this jm_setRunning_1 #f)))))
     (define/override (jm_getType_0)
     (let ()
       (let/ec jreturn
@@ -57,11 +57,11 @@
 
 (define (DemoGameStartupRunnable.jinit_1 this _demoCanvas)
   (ABRunnable.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_demoCanvas this _demoCanvas))))
+        (JR.set-field! f_demoCanvas this _demoCanvas))))
 (define (DemoGameStartupRunnable.jnew_1 _demoCanvas)
   (JR.clinitChain ABRunnable%)
   (define this (new DemoGameStartupRunnable% [jclass "DemoGameStartupRunnable"]))

@@ -39,19 +39,19 @@
         (set! _commonPhoneStrings (CommonPhoneStrings.jm_getInstance_0))
         (if (= _key (Canvas.jstatic_UP))
             (begin
-            (jreturn (get-field f_UP _commonPhoneStrings)))
+            (jreturn (JR.get-field f_UP _commonPhoneStrings)))
             (if (= _key (Canvas.jstatic_DOWN))
             (begin
-            (jreturn (get-field f_DOWN _commonPhoneStrings)))
+            (jreturn (JR.get-field f_DOWN _commonPhoneStrings)))
             (if (= _key (Canvas.jstatic_RIGHT))
             (begin
-            (jreturn (get-field f_RIGHT _commonPhoneStrings)))
+            (jreturn (JR.get-field f_RIGHT _commonPhoneStrings)))
             (if (= _key (Canvas.jstatic_LEFT))
             (begin
-            (jreturn (get-field f_LEFT _commonPhoneStrings)))
+            (jreturn (JR.get-field f_LEFT _commonPhoneStrings)))
             (when (= _key (Canvas.jstatic_FIRE))
             (begin
-            (jreturn (get-field f_FIRE _commonPhoneStrings))))))))
+            (jreturn (JR.get-field f_FIRE _commonPhoneStrings))))))))
         (jreturn "UNKNOWN KEY"))))
 
 

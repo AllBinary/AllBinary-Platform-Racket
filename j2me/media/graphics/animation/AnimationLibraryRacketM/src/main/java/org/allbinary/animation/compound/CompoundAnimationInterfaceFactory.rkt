@@ -30,36 +30,36 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ([_size JR.null][_animationInterfaceArray JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
-        (set! _animationInterfaceArray (send this jm_createArray_1 _size))
+        (set! _size (JR.length (JR.get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
+        (set! _animationInterfaceArray (JR.send this jm_createArray_1 _size))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! _animationInterfaceArray _index (send (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_getInstance_1 _instanceId)))
+            (vector-set! _animationInterfaceArray _index (JR.send (vector-ref (JR.get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_getInstance_1 _instanceId)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (jreturn (send this jm_createAnimation_1 _animationInterfaceArray)))))
+        (jreturn (JR.send this jm_createAnimation_1 _animationInterfaceArray)))))
     (define/public (jm_createArray_1 _size)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_ARRAY (NullAnimationFactory.jm_getFactoryInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_ARRAY (NullAnimationFactory.jm_getFactoryInstance_0))))))
     (define/public (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
+        (jreturn (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
     (define/public (jm_getBasicAnimationInterfaceFactoryInterfaceArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))))
+        (jreturn (JR.get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
+        (set! _size (JR.length (JR.get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_setInitialScale_1 _scaleProperties))
+            (JR.send (vector-ref (JR.get-field f_basicAnimationInterfaceFactoryInterfaceArrayP this) _index) jm_setInitialScale_1 _scaleProperties))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CompoundAnimationInterfaceFactory.jclassValue) CompoundAnimationInterfaceFactory%)
 (JR.registerType "CompoundAnimationInterfaceFactory" CompoundAnimationInterfaceFactory%)
@@ -69,8 +69,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_basicAnimationInterfaceFactoryInterfaceArrayP this _basicAnimationInterfaceFactoryInterfaceArray)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+        (JR.set-field! f_basicAnimationInterfaceFactoryInterfaceArrayP this _basicAnimationInterfaceFactoryInterfaceArray)
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
 (define (CompoundAnimationInterfaceFactory.jnew_2 _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)
   (define this (new CompoundAnimationInterfaceFactory% [jclass "CompoundAnimationInterfaceFactory"]))
   (CompoundAnimationInterfaceFactory.jinit_2 this _basicAnimationInterfaceFactoryInterfaceArray _animationBehaviorFactory)

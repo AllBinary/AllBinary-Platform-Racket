@@ -45,7 +45,7 @@
     (let ()
       (let/ec jreturn
         (MineCountedPickedUpLayerInterfaceFactory.jm_init_0)
-        (send (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) jm_initAllBinaryLayerCircularPool_2 (MineLayerFactory.jnew_1 _viewPositionFactoryInterface) 20))))
+        (JR.send (MineLayerCircularStaticPool.jstatic_WEAPON_LAYER_CIRCULAR_STATIC_POOL) jm_initAllBinaryLayerCircularPool_2 (MineLayerFactory.jnew_1 _viewPositionFactoryInterface) 20))))
 
 (define (MineLayerCircularStaticPool.jm_getInstance_0)
     (let ()

@@ -32,43 +32,43 @@
     (define/public (jm_getSpecialMessage_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_specialMessage this)))))
+        (jreturn (JR.get-field f_specialMessage this)))))
     (define/public (jm_getObject_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_anyType this)))))
+        (jreturn (JR.get-field f_anyType this)))))
     (define/public (jm_getFunctionName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_functionName this)))))
+        (jreturn (JR.get-field f_functionName this)))))
     (define/public (jm_getThrowable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_exception this)))))
+        (jreturn (JR.get-field f_exception this)))))
     (define/override (jm_toString_0)
     (let ([_className JR.null][_clazz JR.null])
       (let/ec jreturn
-        (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (set! _clazz (JR.javaClass (get-field f_anyType this)))
+        (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
+        (set! _clazz (JR.javaClass (JR.get-field f_anyType this)))
         (when (not (JR.null? _clazz))
             (begin
             (set! _className _clazz)))
-        (jreturn (send (get-field f_logFormatUtil this) jm_get_4 _className (get-field f_functionName this) (get-field f_specialMessage this) (get-field f_exception this))))))))
+        (jreturn (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _className (JR.get-field f_functionName this) (JR.get-field f_specialMessage this) (JR.get-field f_exception this))))))))
 (define (Log.jclassValue) Log%)
 (JR.registerType "Log" Log%)
 
 (define (Log.jinit_4 this _specialMessage _anyType _functionName _exception)
-    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (JR.set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
     
     
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_specialMessage this _specialMessage)
-        (set-field! f_anyType this _anyType)
-        (set-field! f_functionName this _functionName)
-        (set-field! f_exception this _exception))))
+        (JR.set-field! f_specialMessage this _specialMessage)
+        (JR.set-field! f_anyType this _anyType)
+        (JR.set-field! f_functionName this _functionName)
+        (JR.set-field! f_exception this _exception))))
 (define (Log.jnew_4 _specialMessage _anyType _functionName _exception)
   (define this (new Log% [jclass "Log"]))
   (Log.jinit_4 this _specialMessage _anyType _functionName _exception)

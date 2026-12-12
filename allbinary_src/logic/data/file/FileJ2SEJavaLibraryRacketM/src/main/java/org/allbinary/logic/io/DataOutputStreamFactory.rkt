@@ -34,7 +34,7 @@
     (let ([_fileStreamFactory JR.null][_fileOutputStream JR.null][_idOutData JR.null])
       (let/ec jreturn
         (set! _fileStreamFactory (FileStreamFactory.jm_getInstance_0))
-        (set! _fileOutputStream (send _fileStreamFactory jm_getFileOutputStreamInstance_2 _filePath _fileName))
+        (set! _fileOutputStream (JR.send _fileStreamFactory jm_getFileOutputStreamInstance_2 _filePath _fileName))
         (set! _idOutData (AbDataOutputStream.jnew_1 _fileOutputStream))
         (jreturn _idOutData))))))
 (define (DataOutputStreamFactory.jclassValue) DataOutputStreamFactory%)

@@ -29,15 +29,15 @@
     (define/override (jm_getIconLayer_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_iconLayer this)))))
+        (jreturn (JR.get-field f_iconLayer this)))))
     (define/override (jm_getAnimationInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterface this)))))
+        (jreturn (JR.get-field f_animationInterface this)))))
     (define/override (jm_getPickedUpLayerType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_pickedUpLayerType this)))))))
+        (jreturn (JR.get-field f_pickedUpLayerType this)))))))
 (define (PickedUpLayerInterfaceFactory.jclassValue) PickedUpLayerInterfaceFactory%)
 
 (JR.registerClass! PickedUpLayerInterfaceFactory% PickedUpLayerInterfaceFactoryBase% #f)
@@ -49,9 +49,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_pickedUpLayerType this _pickeUpLayerType)
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_iconLayer this _iconLayer))))
+        (JR.set-field! f_pickedUpLayerType this _pickeUpLayerType)
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_iconLayer this _iconLayer))))
 (define (PickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
   (JR.clinitChain PickedUpLayerInterfaceFactoryBase%)
   (define this (new PickedUpLayerInterfaceFactory% [jclass "PickedUpLayerInterfaceFactory"]))

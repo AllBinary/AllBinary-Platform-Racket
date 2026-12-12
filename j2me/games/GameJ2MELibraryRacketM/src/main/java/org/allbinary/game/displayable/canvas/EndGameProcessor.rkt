@@ -33,24 +33,24 @@
     (define/override (jm_process_0)
     (let ([_highScoresBase JR.null][_highScores JR.null])
       (let/ec jreturn
-        (when (send (get-field f_gameCanvas this) jm_isHighScoreSubmitted_0)
+        (when (JR.send (JR.get-field f_gameCanvas this) jm_isHighScoreSubmitted_0)
             (begin
-            (when (send (send (get-field f_gameCanvas this) jm_getGameStateTimeHelper_0) jm_isElapsedTNT_1 (get-field f_WAIT this))
+            (when (JR.send (JR.send (JR.get-field f_gameCanvas this) jm_getGameStateTimeHelper_0) jm_isElapsedTNT_1 (JR.get-field f_WAIT this))
                 (begin
-                (if (eq? (send (get-field f_gameCanvas this) jm_getGameState_0) (get-field f_SHOW_END_RESULT_GAME_STATE (get-field f_gameStateFactory this)))
+                (if (eq? (JR.send (JR.get-field f_gameCanvas this) jm_getGameState_0) (JR.get-field f_SHOW_END_RESULT_GAME_STATE (JR.get-field f_gameStateFactory this)))
                     (begin
-                    (set! _highScoresBase (get-field f_highScoresHelper (get-field f_gameCanvas this)))
-                    (set! _highScores (send _highScoresBase jm_getSelectedHighScores_0))
+                    (set! _highScoresBase (JR.get-field f_highScoresHelper (JR.get-field f_gameCanvas this)))
+                    (set! _highScores (JR.send _highScoresBase jm_getSelectedHighScores_0))
                     (when (not (eq? _highScores (NullHighScoresSingletonFactory.jm_getInstance_0)))
                         (begin
-                        (send _highScoresBase jm_selectHighScores_0)
-                        (send (send (get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0) jm_setHighScores_1 _highScores)
-                        (send (get-field f_gameCanvas this) jm_setGameState_1 (get-field f_SHOW_HIGH_SCORE_GAME_STATE (get-field f_gameStateFactory this)))
-                        (send (get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (send (get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0)))))
-                    (when (eq? (send (get-field f_gameCanvas this) jm_getGameState_0) (get-field f_SHOW_HIGH_SCORE_GAME_STATE (get-field f_gameStateFactory this)))
+                        (JR.send _highScoresBase jm_selectHighScores_0)
+                        (JR.send (JR.send (JR.get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0) jm_setHighScores_1 _highScores)
+                        (JR.send (JR.get-field f_gameCanvas this) jm_setGameState_1 (JR.get-field f_SHOW_HIGH_SCORE_GAME_STATE (JR.get-field f_gameStateFactory this)))
+                        (JR.send (JR.get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (JR.send (JR.get-field f_gameCanvas this) jm_getRealHighScoresPaintable_0)))))
+                    (when (eq? (JR.send (JR.get-field f_gameCanvas this) jm_getGameState_0) (JR.get-field f_SHOW_HIGH_SCORE_GAME_STATE (JR.get-field f_gameStateFactory this)))
                     (begin
-                    (send (get-field f_gameCanvas this) jm_setGameState_1 (get-field f_SHOW_END_RESULT_GAME_STATE (get-field f_gameStateFactory this)))
-                    (send (get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (NullPaintable.jm_getInstance_0))))))))))))))
+                    (JR.send (JR.get-field f_gameCanvas this) jm_setGameState_1 (JR.get-field f_SHOW_END_RESULT_GAME_STATE (JR.get-field f_gameStateFactory this)))
+                    (JR.send (JR.get-field f_gameCanvas this) jm_setHighScoresPaintable_1 (NullPaintable.jm_getInstance_0))))))))))))))
 (define (EndGameProcessor.jclassValue) EndGameProcessor%)
 (JR.registerType "EndGameProcessor" EndGameProcessor%)
 
@@ -58,12 +58,12 @@
 
 (define (EndGameProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
-    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+    (JR.set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
     
-    (set-field! f_WAIT this 5000)
+    (JR.set-field! f_WAIT this 5000)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (EndGameProcessor.jnew_1 _gameCanvas)
   (JR.clinitChain Processor%)
   (define this (new EndGameProcessor% [jclass "EndGameProcessor"]))

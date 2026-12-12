@@ -35,28 +35,28 @@
     (define/public (jm_setLoadingPaths_2 _path _ext)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)) this "setLoadingPaths"))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)) this "setLoadingPaths"))))
     (define/public (jm_setClassLoader_1 _classLoader)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Resource Loader: ") jm_append_1 (JR.javaClass _classLoader)) jm_toString_0) this "setClassLoader")
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Resource Loader: ") jm_append_1 (JR.javaClass _classLoader)) jm_toString_0) this "setClassLoader")
         (set! ResourceUtil.jcell_classLoader _classLoader))))
     (define/public (jm_getResourceAsStream_1 _resource)
     (let ([_inputStream JR.null])
       (let/ec jreturn
-        (set! _inputStream (send this jm_getResourceAsStreamAtStart_2 _resource 2))
+        (set! _inputStream (JR.send this jm_getResourceAsStreamAtStart_2 _resource 2))
         (when (JR.null? _inputStream)
             (begin
-            (set! _inputStream (send this jm_getResourceAsStreamAtStart_2 _resource 1))
+            (set! _inputStream (JR.send this jm_getResourceAsStreamAtStart_2 _resource 1))
             (when (JR.null? _inputStream)
                 (begin
-                (raise (JR.newException "Exception" (send (send (send (StringMaker.jnew_0) jm_append_1 "Unable to obtain: ") jm_append_1 _resource) jm_toString_0)))))))
+                (raise (JR.newException "Exception" (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Unable to obtain: ") jm_append_1 _resource) jm_toString_0)))))))
         (jreturn _inputStream))))
     (define/public (jm_getResourceAsStreamAtStart_2 _resource _startIndex)
     (let ([_commonSeps JR.null][_index JR.null][_resourcePath JR.null][_inputStream JR.null][_classLoader JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (set! _index (JR.indexOf _resource (get-field f_COLON _commonSeps)))
+        (set! _index (JR.indexOf _resource (JR.get-field f_COLON _commonSeps)))
         (set! _resourcePath (JR.substring _resource (JR.i32 (+ _index _startIndex))))
         (set! _inputStream (JR.classCall (JR.javaClass _resource) 'jm_getResourceAsStream_1 _resourcePath))
         (when (not (JR.null? _inputStream))
@@ -67,7 +67,7 @@
         (when (not (JR.null? _inputStream))
             (begin
             (jreturn _inputStream)))
-        (set! _inputStream (JR.classCall (send (Thread.jm_currentThread_0) jm_getContextClassLoader_0) 'jm_getResourceAsStream_1 _resourcePath))
+        (set! _inputStream (JR.classCall (JR.send (Thread.jm_currentThread_0) jm_getContextClassLoader_0) 'jm_getResourceAsStream_1 _resourcePath))
         (when (not (JR.null? _inputStream))
             (begin
             (jreturn _inputStream)))
@@ -80,7 +80,7 @@
 
 (define ResourceUtil.jcell_classLoader 'jnone)
 (define (ResourceUtil.jstatic_classLoader)
-  (when (eq? ResourceUtil.jcell_classLoader 'jnone) (set! ResourceUtil.jcell_classLoader (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? ResourceUtil.jcell_classLoader 'jnone) (set! ResourceUtil.jcell_classLoader (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ResourceUtil.jcell_classLoader)
 (define (ResourceUtil.jsetstatic_classLoader value) (set! ResourceUtil.jcell_classLoader value))
 
@@ -91,7 +91,7 @@
 (define (ResourceUtil.jsetstatic_instance value) (set! ResourceUtil.jcell_instance value))
 
 (define (ResourceUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (ResourceUtil.jnew_0)

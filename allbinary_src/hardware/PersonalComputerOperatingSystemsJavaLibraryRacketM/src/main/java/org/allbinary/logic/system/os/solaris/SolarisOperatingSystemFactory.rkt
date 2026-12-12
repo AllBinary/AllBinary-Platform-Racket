@@ -35,19 +35,19 @@
     (let ([_operatingSystems JR.null][_osName JR.null][_operatingSystemInterface JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (when (send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
+            (when (JR.send (LogConfigTypes.jstatic_LOGGING) jm_contains_1 (JR.get-field f_FACTORYERROR (LogConfigTypeFactory.jm_getInstance_0)))
                 (begin
                 (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_GET_INSTANCE _commonStrings) _e)))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)))
             (jreturn (NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM))))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
-            (set! _osName (send (SystemProperties.jm_getInstance_0) jm_getName_0))
+            (set! _osName (JR.send (SystemProperties.jm_getInstance_0) jm_getName_0))
             (set! _operatingSystemInterface JR.null)
-            (if (eq? (JR.compareTo _osName (get-field f_SOLARIS _operatingSystems)) 0)
+            (if (eq? (JR.compareTo _osName (JR.get-field f_SOLARIS _operatingSystems)) 0)
                 (begin
                 (set! _operatingSystemInterface (SolarisOS.jnew_0)))
                 (begin
-                (if (send _operatingSystems jm_isUnknownSpecificOSAllowed_0)
+                (if (JR.send _operatingSystems jm_isUnknownSpecificOSAllowed_0)
                     (begin
                     (set! _operatingSystemInterface (SolarisOS.jnew_0)))
                     (begin
@@ -63,7 +63,7 @@
 (define (SolarisOperatingSystemFactory.jsetstatic_instance value) (set! SolarisOperatingSystemFactory.jcell_instance value))
 
 (define (SolarisOperatingSystemFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (SolarisOperatingSystemFactory.jnew_0)

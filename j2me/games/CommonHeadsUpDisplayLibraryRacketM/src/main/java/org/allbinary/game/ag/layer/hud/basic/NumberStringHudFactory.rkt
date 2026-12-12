@@ -35,9 +35,9 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_CONSTRUCTOR _commonStrings) _e)
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_CONSTRUCTOR _commonStrings) _e)
             (raise (JR.newException "RuntimeException")))])
-            (jreturn (NumberStringHud.jnew_6 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 9 (get-field f_ABSOLUTE (BasicHudFactory.jm_getInstance_0)) 1 0 (get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0))))))))))
+            (jreturn (NumberStringHud.jnew_6 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) 9 (JR.get-field f_ABSOLUTE (BasicHudFactory.jm_getInstance_0)) 1 0 (JR.get-field f_NULL_COLOR (BasicColorFactory.jm_getInstance_0))))))))))
 (define (NumberStringHudFactory.jclassValue) NumberStringHudFactory%)
 
 (define NumberStringHudFactory.jcell_instance 'jnone)
@@ -47,7 +47,7 @@
 (define (NumberStringHudFactory.jsetstatic_instance value) (set! NumberStringHudFactory.jcell_instance value))
 
 (define (NumberStringHudFactory.jinit_0 this)
-    (set-field! f_NULL_NUMBER_STRING_HUD this (send this jm_createHud_0))
+    (JR.set-field! f_NULL_NUMBER_STRING_HUD this (JR.send this jm_createHud_0))
   (void))
 (define (NumberStringHudFactory.jnew_0)
   (define this (new NumberStringHudFactory% [jclass "NumberStringHudFactory"]))

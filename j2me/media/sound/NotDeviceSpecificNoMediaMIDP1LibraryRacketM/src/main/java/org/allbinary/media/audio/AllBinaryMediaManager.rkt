@@ -65,23 +65,23 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonString (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (get-field f_INIT _commonString))
-        (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) (JR.get-field f_INIT _commonString))
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Media Manager")
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_init_0))))
 
 (define (AllBinaryMediaManager.jm_shutdown_1 _soundsFactoryInterface)
     (let ()
       (let/ec jreturn
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
-        (send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
-        (send (TsUtil.jm_getInstance_0) jm_gc_0))))
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_stopAll_0)
+        (JR.send (Sounds.jnew_1 _soundsFactoryInterface) jm_closeAll_0)
+        (JR.send (TsUtil.jm_getInstance_0) jm_gc_0))))
 
 (define (AllBinaryMediaManager.jm_createPlayerFromInputStream_2 _stream _type)
     (let ([_logUtil JR.null][_commonString JR.null])
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonString (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "creatPlayer(InputStream)")
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "creatPlayer(InputStream)")
         (jreturn (NoPlayer.jstatic_NO_PLAYER)))))
 
 (define (AllBinaryMediaManager.jm_createPlayer_1 _locator)
@@ -89,7 +89,7 @@
       (let/ec jreturn
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (set! _commonString (CommonStrings.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "creatPlayer(locator)")
+        (JR.send _logUtil jm_putF_3 (JR.get-field f_START _commonString) (AllBinaryMediaManager.jstatic_THIS) "creatPlayer(locator)")
         (jreturn (NoPlayer.jstatic_NO_PLAYER)))))
 
 (define (AllBinaryMediaManager.jm_playTone_3 _frequency _time _volume)
@@ -99,12 +99,12 @@
 (define (AllBinaryMediaManager.jm_getSupportedContentTypes_1 _protocol)
     (let ()
       (let/ec jreturn
-        (jreturn (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
+        (jreturn (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
 
 (define (AllBinaryMediaManager.jm_getSupportedProtocols_1 _content_type)
     (let ()
       (let/ec jreturn
-        (jreturn (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
+        (jreturn (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0)))))
 
 
 

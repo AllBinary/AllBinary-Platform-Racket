@@ -35,31 +35,31 @@
     (define/public (jm_getLoopCount_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_loopCount this)))))
+        (jreturn (JR.get-field f_loopCount this)))))
     (define/public (jm_setLastFrame_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_setIndex_1 (JR.i32 (- (send (get-field f_circularIndexUtil this) jm_getSize_0) 1))))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_setIndex_1 (JR.i32 (- (JR.send (JR.get-field f_circularIndexUtil this) jm_getSize_0) 1))))))
     (define/override (jm_reset_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1)))
-        (set-field! f_loopCount this 0))))
+        (JR.send this jm_setFrame_1 (JR.i32 (- (JR.send this jm_getSize_0) 1)))
+        (JR.set-field! f_loopCount this 0))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (when (> (send this jm_getFrame_0) 0)
+        (when (> (JR.send this jm_getFrame_0) 0)
             (begin
-            (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+            (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
                 (begin
-                (send this jm_previousFrame_0)
-                (when (= (send this jm_getFrame_0) 0)
+                (JR.send this jm_previousFrame_0)
+                (when (= (JR.send this jm_getFrame_0) 0)
                     (begin
-                    (set-field! f_loopCount this (JR.i32 (+ (get-field f_loopCount this) 1))))))))))))
+                    (JR.set-field! f_loopCount this (JR.i32 (+ (JR.get-field f_loopCount this) 1))))))))))))
     (define/public (jm_isComplete_0)
     (let ()
       (let/ec jreturn
-        (if (or (< (get-field f_loopCount this) (get-field f_loopCountTotal this)) (not (= (send this jm_getFrame_0) 0)))
+        (if (or (< (JR.get-field f_loopCount this) (JR.get-field f_loopCountTotal this)) (not (= (JR.send this jm_getFrame_0) 0)))
             (begin
             (jreturn #f))
             (begin
@@ -67,7 +67,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (set! _x (JR.i32 (- (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfWidth_0) (arithmetic-shift (send (send this jm_getImage_1 (send (get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getWidth_0) (- (bitwise-and 1 31))))))
+        (set! _x (JR.i32 (- (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHalfWidth_0) (arithmetic-shift (JR.send (JR.send this jm_getImage_1 (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0)) jm_getWidth_0) (- (bitwise-and 1 31))))))
         (set! _y 5)
         (super jm_paintXY_3 _graphics _x _y))))))
 (define (ImageArraySpecialAnimation.jclassValue) ImageArraySpecialAnimation%)
@@ -77,13 +77,13 @@
 
 (define (ImageArraySpecialAnimation.jinit_2 this _imageArray _animationBehavior)
   (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
-    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
-    (set-field! f_loopCount this 0)
-    (set-field! f_loopCountTotal this 1)
+    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 270))
+    (JR.set-field! f_loopCount this 0)
+    (JR.set-field! f_loopCountTotal this 1)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_reset_0))))
+        (JR.send this jm_reset_0))))
 (define (ImageArraySpecialAnimation.jnew_2 _imageArray _animationBehavior)
   (JR.clinitChain ImageArrayAnimation%)
   (define this (new ImageArraySpecialAnimation% [jclass "ImageArraySpecialAnimation"]))

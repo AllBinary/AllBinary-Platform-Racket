@@ -37,20 +37,20 @@
             (begin
             (set! _charValue (JR.charAt _value 0))
             (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
-            (if (send _stringValidationUtil jm_isNumber_1 _value)
+            (if (JR.send _stringValidationUtil jm_isNumber_1 _value)
                 (begin
-                (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
-                (if (send this jm_isLetter_1 _charValue)
+                (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+                (if (JR.send this jm_isLetter_1 _charValue)
                 (begin
-                (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+                (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
                 (begin
                 (with-handlers ([(lambda (jerror) #t) (lambda (_e)
                     (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                    (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_VISIT _commonStrings) _e))])
-                    (send (TextNotificationUtil.jm_getInstance_0) jm_fireError_1 "Only Letters & Numbers Allowed"))
-                (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_VISIT _commonStrings) _e))])
+                    (JR.send (TextNotificationUtil.jm_getInstance_0) jm_fireError_1 "Only Letters & Numbers Allowed"))
+                (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0)))))))
             (begin
-            (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))
+            (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))
     (define/public (jm_isLetter_1 _charValue)
     (let ([_value JR.null])
       (let/ec jreturn
@@ -62,7 +62,7 @@
 
 (define (TextItemUserIdentifierVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (TextItemUserIdentifierVisitor.jnew_0)

@@ -31,21 +31,21 @@
     (define/public (jm_createGameState_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (GameState.jnew_2 _name (let ([jvalue (get-field f_index this)]) (set-field! f_index this (JR.i32 (+ (get-field f_index this) 1))) jvalue))))))))
+        (jreturn (GameState.jnew_2 _name (let ([jvalue (JR.get-field f_index this)]) (JR.set-field! f_index this (JR.i32 (+ (JR.get-field f_index this) 1))) jvalue))))))))
 (define (GameStateFactory.jclassValue) GameStateFactory%)
 
 (define GameStateFactory.jcell_instance 'jnone)
 (define (GameStateFactory.jstatic_instance)
-  (when (eq? GameStateFactory.jcell_instance 'jnone) (set! GameStateFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? GameStateFactory.jcell_instance 'jnone) (set! GameStateFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   GameStateFactory.jcell_instance)
 (define (GameStateFactory.jsetstatic_instance value) (set! GameStateFactory.jcell_instance value))
 
 (define (GameStateFactory.jinit_0 this)
-    (set-field! f_index this 0)
-    (set-field! f_NO_GAME_STATE this (send this jm_createGameState_1 "NO_GAME_STATE"))
-    (set-field! f_PLAYING_GAME_STATE this (send this jm_createGameState_1 "PLAYING_GAME_STATE"))
-    (set-field! f_SHOW_END_RESULT_GAME_STATE this (send this jm_createGameState_1 "SHOW_END_RESULT_GAME_STATE"))
-    (set-field! f_SHOW_HIGH_SCORE_GAME_STATE this (send this jm_createGameState_1 "SHOW_HIGH_SCORE_GAME_STATE"))
+    (JR.set-field! f_index this 0)
+    (JR.set-field! f_NO_GAME_STATE this (JR.send this jm_createGameState_1 "NO_GAME_STATE"))
+    (JR.set-field! f_PLAYING_GAME_STATE this (JR.send this jm_createGameState_1 "PLAYING_GAME_STATE"))
+    (JR.set-field! f_SHOW_END_RESULT_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_END_RESULT_GAME_STATE"))
+    (JR.set-field! f_SHOW_HIGH_SCORE_GAME_STATE this (JR.send this jm_createGameState_1 "SHOW_HIGH_SCORE_GAME_STATE"))
     (let ()
       (let/ec jreturn (void))))
 (define (GameStateFactory.jnew_0)
@@ -56,7 +56,7 @@
 (define (GameStateFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (GameStateFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (GameStateFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! GameStateFactory.jcell_instance (GameStateFactory.jnew_0))))
         (jreturn (GameStateFactory.jstatic_instance)))))

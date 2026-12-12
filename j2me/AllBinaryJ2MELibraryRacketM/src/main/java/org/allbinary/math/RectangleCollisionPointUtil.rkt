@@ -38,11 +38,11 @@
         (set! _rectangleCollisionUtil (RectangleCollisionUtil.jm_getInstance_0))
         (set! _point JR.null)
         (begin
-            (set! _index (send _list jm_size_0))
+            (set! _index (JR.send _list jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _point (vector-ref (get-field f_objectArray _list) _index))
-            (when (not (send _rectangleCollisionUtil jm_isInside_6 _rectX1 _rectY1 _rectX2 _rectY2 (send _point jm_getX_0) (send _point jm_getY_0)))
+            (set! _point (vector-ref (JR.get-field f_objectArray _list) _index))
+            (when (not (JR.send _rectangleCollisionUtil jm_isInside_6 _rectX1 _rectY1 _rectX2 _rectY2 (JR.send _point jm_getX_0) (JR.send _point jm_getY_0)))
                 (begin
                 (jreturn #f)))) (jloop)))))
         (jreturn #t))))
@@ -53,11 +53,11 @@
         (set! _rectangleCollisionUtil (RectangleCollisionUtil.jm_getInstance_0))
         (set! _point JR.null)
         (begin
-            (set! _index (send _list jm_size_0))
+            (set! _index (JR.send _list jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _point (vector-ref (get-field f_objectArray _list) _index))
-            (when (not (send _rectangleCollisionUtil jm_isInside_6 _rectX1 _rectY1 _rectX2 _rectY2 (JR.i32 (* (send _point jm_getX_0) _xCellSize)) (JR.i32 (* (send _point jm_getY_0) _yCellSize))))
+            (set! _point (vector-ref (JR.get-field f_objectArray _list) _index))
+            (when (not (JR.send _rectangleCollisionUtil jm_isInside_6 _rectX1 _rectY1 _rectX2 _rectY2 (JR.i32 (* (JR.send _point jm_getX_0) _xCellSize)) (JR.i32 (* (JR.send _point jm_getY_0) _yCellSize))))
                 (begin
                 (jreturn #f)))) (jloop)))))
         (jreturn #t))))

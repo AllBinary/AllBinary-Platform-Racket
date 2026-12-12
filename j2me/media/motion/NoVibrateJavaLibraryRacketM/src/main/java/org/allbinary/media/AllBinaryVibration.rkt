@@ -62,7 +62,7 @@
   (JR.clinitChain AllBinaryVibrationME%)
     (let ()
       (let/ec jreturn
-        (if (eq? (JR.valueCall (send (get-field f_VIBRATION (GameConfigurationCentral.jm_getInstance_0)) jm_getValue_0) 'jm_intValue_0) 0)
+        (if (eq? (JR.valueCall (JR.send (JR.get-field f_VIBRATION (GameConfigurationCentral.jm_getInstance_0)) jm_getValue_0) 'jm_intValue_0) 0)
             (begin
             (set! AllBinaryVibration.jcell_VIBRATION (AllBinaryNoVibration.jstatic_NO_VIBRATION)))
             (begin

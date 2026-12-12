@@ -31,19 +31,19 @@
     (define/public (jm_isValid_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))
     (define/public (jm_validationInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_toHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
     (define/public (jm_toList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))))))
+        (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))))))
 (define (ValidatorBase.jclassValue) ValidatorBase%)
 
 (define ValidatorBase.jcell_instance 'jnone)

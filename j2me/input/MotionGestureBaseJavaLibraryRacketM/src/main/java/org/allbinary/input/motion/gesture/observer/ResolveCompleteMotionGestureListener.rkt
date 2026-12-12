@@ -33,28 +33,28 @@
     (let ([_configuration JR.null][_commandActionsList JR.null][_size JR.null][_association JR.null][_completeMotionGestureInputEvent JR.null][_index JR.null])
       (let/ec jreturn
         (set! _configuration (MotionGestureConfigurationFactory.jm_getInstance_0))
-        (set! _commandActionsList (send _configuration jm_getAssociateCommandActionsList_0))
-        (set! _size (send _commandActionsList jm_size_0))
+        (set! _commandActionsList (JR.send _configuration jm_getAssociateCommandActionsList_0))
+        (set! _size (JR.send _commandActionsList jm_size_0))
         (begin
             (set! _index (JR.i32 (- _size 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (set! _association (vector-ref (get-field f_objectArray _commandActionsList) _index))
-            (when (eq? (send _association jm_isMotionGestureArrayEquals_1 _list) #t)
+            (set! _association (vector-ref (JR.get-field f_objectArray _commandActionsList) _index))
+            (when (eq? (JR.send _association jm_isMotionGestureArrayEquals_1 _list) #t)
                 (begin
-                (set! _completeMotionGestureInputEvent (send _association jm_getCommandAction_0))
-                (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_fireEvent_1 _completeMotionGestureInputEvent)
+                (set! _completeMotionGestureInputEvent (JR.send _association jm_getCommandAction_0))
+                (JR.send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_fireEvent_1 _completeMotionGestureInputEvent)
                 (jbreak (void)))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (ResolveCompleteMotionGestureListener.jclassValue) ResolveCompleteMotionGestureListener%)
 
 (define (ResolveCompleteMotionGestureListener.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 "MotionGesture to CompleteMotionGesture Reciever" this (get-field f_CONSTRUCTOR _commonStrings))
-        (send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListener_1 (GameKeyFromMotionGestureEventListener.jnew_0)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "MotionGesture to CompleteMotionGesture Reciever" this (JR.get-field f_CONSTRUCTOR _commonStrings))
+        (JR.send (CompleteMotionGestureInputEventHandler.jm_getInstance_0) jm_addListener_1 (GameKeyFromMotionGestureEventListener.jnew_0)))))
 (define (ResolveCompleteMotionGestureListener.jnew_0)
   (define this (new ResolveCompleteMotionGestureListener% [jclass "ResolveCompleteMotionGestureListener"]))
   (ResolveCompleteMotionGestureListener.jinit_0 this)

@@ -26,20 +26,20 @@
     (define/override (jm_process_1 _allBinaryLayerManager)
     (let ([_list JR.null][_size JR.null][_layerInterface JR.null][_dropLayerInterface JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _list (send this jm_getList_0))
-        (set! _size (send _list jm_size_0))
+        (set! _list (JR.send this jm_getList_0))
+        (set! _size (JR.send _list jm_size_0))
         (set! _layerInterface JR.null)
         (set! _dropLayerInterface JR.null)
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _layerInterface (vector-ref (get-field f_objectArray _list) _index))
+            (set! _layerInterface (vector-ref (JR.get-field f_objectArray _list) _index))
             (set! _dropLayerInterface _layerInterface)
-            (set! _layerInterface (send _dropLayerInterface jm_getDroppedLayer_0))
-            (send _allBinaryLayerManager jm_append_1 _layerInterface))
+            (set! _layerInterface (JR.send _dropLayerInterface jm_getDroppedLayer_0))
+            (JR.send _allBinaryLayerManager jm_append_1 _layerInterface))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (send _list jm_clear_0))))))
+        (JR.send _list jm_clear_0))))))
 (define (DropLayerProcessor.jclassValue) DropLayerProcessor%)
 
 (JR.registerClass! DropLayerProcessor% BasicLayerProcessor% #f)

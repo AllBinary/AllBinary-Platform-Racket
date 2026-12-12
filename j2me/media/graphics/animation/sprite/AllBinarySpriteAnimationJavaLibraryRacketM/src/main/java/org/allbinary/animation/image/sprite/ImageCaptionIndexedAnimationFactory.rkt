@@ -49,24 +49,24 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ([_scaledImage JR.null][_animationInterface JR.null][_sprite JR.null][_movieIndexedAnimationInterface JR.null][_player JR.null])
       (let/ec jreturn
-        (set! _scaledImage (send (get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 (get-field f_captionImage this) (send (get-field f_captionImage this) jm_getWidth_0) (send (get-field f_captionImage this) jm_getHeight_0) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (set! _animationInterface (ImageAnimation.jnew_2 _scaledImage (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))
-        (set! _sprite (send (get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (get-field f_spriteMovieImage this) (get-field f_frameWidth this) (get-field f_frameHeight this) (get-field f_scaleWidth (get-field f_scaleProperties this)) (get-field f_scaleHeight (get-field f_scaleProperties this))))
-        (set! _movieIndexedAnimationInterface (SpriteIndexedAnimation.jnew_4 _sprite (get-field f_spriteMovieImage this) (get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))
-        (set! _player (send (get-field f_soundInterface this) jm_getPlayerP_0))
+        (set! _scaledImage (JR.send (JR.get-field f_animationFactoryImageScaleUtil this) jm_createImage_5 (JR.get-field f_captionImage this) (JR.send (JR.get-field f_captionImage this) jm_getWidth_0) (JR.send (JR.get-field f_captionImage this) jm_getHeight_0) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this))))
+        (set! _animationInterface (ImageAnimation.jnew_2 _scaledImage (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))
+        (set! _sprite (JR.send (JR.get-field f_animationFactorySpriteScaleUtil this) jm_createImage_5 (JR.get-field f_spriteMovieImage this) (JR.get-field f_frameWidth this) (JR.get-field f_frameHeight this) (JR.get-field f_scaleWidth (JR.get-field f_scaleProperties this)) (JR.get-field f_scaleHeight (JR.get-field f_scaleProperties this))))
+        (set! _movieIndexedAnimationInterface (SpriteIndexedAnimation.jnew_4 _sprite (JR.get-field f_spriteMovieImage this) (JR.get-field f_ZERO_ARRAY (BasicColorUtil.jm_getInstance_0)) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0)))
+        (set! _player (JR.send (JR.get-field f_soundInterface this) jm_getPlayerP_0))
         (when (JR.null? _player)
             (begin
             (raise (JR.newException "Exception" "Sound Was not Initialized"))))
-        (jreturn (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player (get-field f_captionDx this) (get-field f_captionDy this) (get-field f_dx this) (get-field f_dy this) (get-field f_time this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
+        (jreturn (CaptionIndexedAnimation.jnew_9 _animationInterface _movieIndexedAnimationInterface _player (JR.get-field f_captionDx this) (JR.get-field f_captionDy this) (JR.get-field f_dx this) (JR.get-field f_dy this) (JR.get-field f_time this) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn
-        (set-field! f_scaleProperties this _scaleProperties))))))
+        (JR.set-field! f_scaleProperties this _scaleProperties))))))
 (define (ImageCaptionIndexedAnimationFactory.jclassValue) ImageCaptionIndexedAnimationFactory%)
 
 (define (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
-    (set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
-    (set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
+    (JR.set-field! f_animationFactoryImageScaleUtil this (AnimationFactoryImageScaleUtil.jm_getInstance_0))
+    (JR.set-field! f_animationFactorySpriteScaleUtil this (AnimationFactorySpriteScaleUtil.jm_getInstance_0))
     
     
     
@@ -77,24 +77,24 @@
     
     
     
-    (set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
+    (JR.set-field! f_scaleProperties this (ScaleProperties.jstatic_instance))
     
     (let ()
       (let/ec jreturn
         (when (eq? _animationBehaviorFactory (AnimationBehaviorFactory.jm_getInstance_0))
             (begin
             (ForcedLogUtil.jm_log_2 "Using default AnimationBehaviorFactory with IndexedAnimationFactory" this)))
-        (set-field! f_captionImage this _captionImage)
-        (set-field! f_spriteMovieImage this _spriteMovieImage)
-        (set-field! f_frameWidth this _frameWidth)
-        (set-field! f_frameHeight this _frameHeight)
-        (set-field! f_captionDx this _captionDx)
-        (set-field! f_captionDy this _captionDy)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy)
-        (set-field! f_time this _time)
-        (set-field! f_soundInterface this _soundInterface)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
+        (JR.set-field! f_captionImage this _captionImage)
+        (JR.set-field! f_spriteMovieImage this _spriteMovieImage)
+        (JR.set-field! f_frameWidth this _frameWidth)
+        (JR.set-field! f_frameHeight this _frameHeight)
+        (JR.set-field! f_captionDx this _captionDx)
+        (JR.set-field! f_captionDy this _captionDy)
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy)
+        (JR.set-field! f_time this _time)
+        (JR.set-field! f_soundInterface this _soundInterface)
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory))))
 (define (ImageCaptionIndexedAnimationFactory.jnew_11 _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)
   (define this (new ImageCaptionIndexedAnimationFactory% [jclass "ImageCaptionIndexedAnimationFactory"]))
   (ImageCaptionIndexedAnimationFactory.jinit_11 this _captionImage _spriteMovieImage _soundInterface _frameWidth _frameHeight _captionDx _captionDy _dx _dy _time _animationBehaviorFactory)

@@ -31,7 +31,7 @@
 (define (LicenseStrings.jsetstatic_instance value) (set! LicenseStrings.jcell_instance value))
 
 (define (LicenseStrings.jinit_0 this)
-    (set-field! f_LOCKED this "Demo Locked Feature")
+    (JR.set-field! f_LOCKED this "Demo Locked Feature")
   (void))
 (define (LicenseStrings.jnew_0)
   (define this (new LicenseStrings% [jclass "LicenseStrings"]))

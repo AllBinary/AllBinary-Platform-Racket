@@ -28,24 +28,24 @@
     (define/public (jm_setDx_1 _dx)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this _dx))))
+        (JR.set-field! f_dx this _dx))))
     (define/public (jm_getDx_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dx this)))))
+        (jreturn (JR.get-field f_dx this)))))
     (define/public (jm_setDy_1 _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dy this _dy))))
     (define/public (jm_getDy_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dy this)))))
+        (jreturn (JR.get-field f_dy this)))))
     (define/public (jm_setDxDy_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))))
 (define (ScrollMapEvent.jclassValue) ScrollMapEvent%)
 
 (JR.registerClass! ScrollMapEvent% AllBinaryEventObject% #f)

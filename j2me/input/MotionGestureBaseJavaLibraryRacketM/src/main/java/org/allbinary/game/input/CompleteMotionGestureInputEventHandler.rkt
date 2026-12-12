@@ -30,36 +30,36 @@
     (define/public (jm_addListener_1 _completeMotionGestureInputEventListener)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_list this) jm_contains_1 _completeMotionGestureInputEventListener))
+        (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _completeMotionGestureInputEventListener))
             (begin
-            (send (get-field f_list this) jm_add_1 _completeMotionGestureInputEventListener))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _completeMotionGestureInputEventListener))))))
     (define/override (jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_clear_0)
+        (JR.send (JR.get-field f_list this) jm_clear_0)
         (super jm_removeAllListeners_0))))
     (define/override (jm_removeListener_1 _eventListenerInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_remove_1 _eventListenerInterface)
+        (JR.send (JR.get-field f_list this) jm_remove_1 _eventListenerInterface)
         (super jm_removeListener_1 _eventListenerInterface))))
     (define/override (jm_fireEvent_1 _eventObject)
     (let ([_completeMotionGestureInputEventListener JR.null][_index JR.null])
       (let/ec jreturn
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
             (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-                (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
-                (set! _completeMotionGestureInputEventListener (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
-                (send _completeMotionGestureInputEventListener jm_onCompleteMotionGestureInputEvent_1 _eventObject))) (jloop)))))
+                (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_FIRE_EVENT (EventStrings.jm_getInstance_0)) _e)))])
+                (set! _completeMotionGestureInputEventListener (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
+                (JR.send _completeMotionGestureInputEventListener jm_onCompleteMotionGestureInputEvent_1 _eventObject))) (jloop)))))
         (super jm_fireEvent_1 _eventObject))))
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_completeMotionGestureInputEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _completeMotionGestureInputEventListenerInterface _eventListenerInterface)
-        (send _completeMotionGestureInputEventListenerInterface jm_onCompleteMotionGestureInputEvent_1 _eventObject))))))
+        (JR.send _completeMotionGestureInputEventListenerInterface jm_onCompleteMotionGestureInputEvent_1 _eventObject))))))
 (define (CompleteMotionGestureInputEventHandler.jclassValue) CompleteMotionGestureInputEventHandler%)
 (JR.registerType "CompleteMotionGestureInputEventHandler" CompleteMotionGestureInputEventHandler%)
 
@@ -75,7 +75,7 @@
 
 (define (CompleteMotionGestureInputEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (CompleteMotionGestureInputEventHandler.jnew_0)

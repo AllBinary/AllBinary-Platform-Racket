@@ -30,7 +30,7 @@
     (define/public (jm_isCollision_2 _myLayer _myLayer2)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_collisionProcessor this) jm_isCollision_2 _myLayer _myLayer2)))))))
+        (jreturn (JR.send (JR.get-field f_collisionProcessor this) jm_isCollision_2 _myLayer _myLayer2)))))))
 (define (LayerCollisionUtil.jclassValue) LayerCollisionUtil%)
 
 (define LayerCollisionUtil.jcell_instance 'jnone)
@@ -45,11 +45,11 @@
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
         (set! _gameFeatureFactory (GameFeatureFactory.jm_getInstance_0))
-        (if (and (send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0) (not (send _features jm_isFeature_1 (get-field f_COLLISIONS_FORCED_TWO_DIMENSIONAL _gameFeatureFactory))))
+        (if (and (JR.send (OpenGLFeatureUtil.jm_getInstance_0) jm_isAnyThreed_0) (not (JR.send _features jm_isFeature_1 (JR.get-field f_COLLISIONS_FORCED_TWO_DIMENSIONAL _gameFeatureFactory))))
             (begin
-            (set-field! f_collisionProcessor this (CollisionThreedProcessor.jnew_0)))
+            (JR.set-field! f_collisionProcessor this (CollisionThreedProcessor.jnew_0)))
             (begin
-            (set-field! f_collisionProcessor this (Collision2DProcessor.jnew_0)))))))
+            (JR.set-field! f_collisionProcessor this (Collision2DProcessor.jnew_0)))))))
 (define (LayerCollisionUtil.jnew_0)
   (define this (new LayerCollisionUtil% [jclass "LayerCollisionUtil"]))
   (LayerCollisionUtil.jinit_0 this)

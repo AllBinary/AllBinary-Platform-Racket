@@ -26,33 +26,33 @@
     (define/public (jm_initOnRun_2 _fullScreenInterface _commandListener)
     (let ()
       (let/ec jreturn
-        (send _fullScreenInterface jm_waitOnNotify_1 0)
+        (JR.send _fullScreenInterface jm_waitOnNotify_1 0)
         (when (not (JR.null? _commandListener))
             (begin
-            (send this jm_init_1 _fullScreenInterface))))))
+            (JR.send this jm_init_1 _fullScreenInterface))))))
     (define/public (jm_init_1 _fullScreenInterface)
     (let ([_mainFeatureFactory JR.null][_features JR.null])
       (let/ec jreturn
         (set! _mainFeatureFactory (MainFeatureFactory.jm_getInstance_0))
         (set! _features (Features.jm_getInstance_0))
-        (if (send _features jm_isFeature_1 (get-field f_FULL_SCREEN _mainFeatureFactory))
+        (if (JR.send _features jm_isFeature_1 (JR.get-field f_FULL_SCREEN _mainFeatureFactory))
             (begin
-            (send _fullScreenInterface jm_setFullScreenMode_1 #t))
+            (JR.send _fullScreenInterface jm_setFullScreenMode_1 #t))
             (begin
-            (send _fullScreenInterface jm_setFullScreenMode_1 #f))))))
+            (JR.send _fullScreenInterface jm_setFullScreenMode_1 #f))))))
     (define/public (jm_isScreenChange_1 _isFullScreen)
     (let ([_mainFeatureFactory JR.null][_features JR.null])
       (let/ec jreturn
         (set! _mainFeatureFactory (MainFeatureFactory.jm_getInstance_0))
         (set! _features (Features.jm_getInstance_0))
-        (when (not (eq? (send _features jm_isFeature_1 (get-field f_FULL_SCREEN _mainFeatureFactory)) _isFullScreen))
+        (when (not (eq? (JR.send _features jm_isFeature_1 (JR.get-field f_FULL_SCREEN _mainFeatureFactory)) _isFullScreen))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isScreenChangeCanvas_1 _fullScreenInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_isScreenChange_1 (send _fullScreenInterface jm_isFullScreenMode_0))))))))
+        (jreturn (JR.send this jm_isScreenChange_1 (JR.send _fullScreenInterface jm_isFullScreenMode_0))))))))
 (define (FullScreenUtil.jclassValue) FullScreenUtil%)
 
 (define FullScreenUtil.jcell_instance 'jnone)

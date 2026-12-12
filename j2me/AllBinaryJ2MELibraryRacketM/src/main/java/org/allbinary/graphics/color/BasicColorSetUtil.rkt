@@ -25,11 +25,11 @@
     (define/public (jm_setBasicColorP_2 _graphics _basicColor)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 (JR.valueCall _basicColor 'jm_intValue_0)))))
+        (JR.send _graphics jm_setColor_1 (JR.valueCall _basicColor 'jm_intValue_0)))))
     (define/public (jm_setBasicColorP3_3 _graphics _basicColor _value)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 _value))))))
+        (JR.send _graphics jm_setColor_1 _value))))))
 (define (BasicColorSetUtil.jclassValue) BasicColorSetUtil%)
 (JR.registerType "BasicColorSetUtil" BasicColorSetUtil%)
 

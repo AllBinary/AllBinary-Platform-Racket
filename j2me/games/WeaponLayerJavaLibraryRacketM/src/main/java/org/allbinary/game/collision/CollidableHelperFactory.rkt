@@ -38,7 +38,7 @@
 (define (CollidableHelperFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_COLLISIONS_WITH_SOURCE (GameFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_COLLISIONS_WITH_SOURCE (GameFeatureFactory.jm_getInstance_0)))
             (begin
             (jreturn (CollisionHelper.jnew_1 (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))))
             (begin

@@ -25,28 +25,28 @@
     (define/public (jm_getFrameForAngle_2 _angle _angleIncrement)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.idiv (send this jm_adjustAngleToFrameAngle_1 _angle) _angleIncrement)))))
+        (jreturn (JR.idiv (JR.send this jm_adjustAngleToFrameAngle_1 _angle) _angleIncrement)))))
     (define/public (jm_getFrameAngle_2 _frame _angleIncrement)
     (let ([_frameAngle JR.null])
       (let/ec jreturn
         (set! _frameAngle (JR.i32 (- (JR.i32 (* _angleIncrement _frame)) 90)))
-        (jreturn (send this jm_adjustAngleToFrameAngle_1 _frameAngle)))))
+        (jreturn (JR.send this jm_adjustAngleToFrameAngle_1 _frameAngle)))))
     (define/public (jm_adjustAngleToFrameAngle_1 _currentAngle)
     (let ([_angleFactory JR.null])
       (let/ec jreturn
         (set! _angleFactory (AngleFactory.jm_getInstance_0))
         (when (> _currentAngle 359)
             (begin
-            (set! _currentAngle (JR.i32 (- _currentAngle (get-field f_TOTAL_ANGLE _angleFactory))))
+            (set! _currentAngle (JR.i32 (- _currentAngle (JR.get-field f_TOTAL_ANGLE _angleFactory))))
             (let/ec jbreak (let jloop () (when (> _currentAngle 359)
                     (let/ec jcontinue
-                (set! _currentAngle (JR.i32 (- _currentAngle (get-field f_TOTAL_ANGLE _angleFactory))))) (jloop))))))
+                (set! _currentAngle (JR.i32 (- _currentAngle (JR.get-field f_TOTAL_ANGLE _angleFactory))))) (jloop))))))
         (when (< _currentAngle 0)
             (begin
-            (set! _currentAngle (JR.i32 (+ _currentAngle (get-field f_TOTAL_ANGLE _angleFactory))))
+            (set! _currentAngle (JR.i32 (+ _currentAngle (JR.get-field f_TOTAL_ANGLE _angleFactory))))
             (let/ec jbreak (let jloop () (when (< _currentAngle 0)
                     (let/ec jcontinue
-                (set! _currentAngle (JR.i32 (+ _currentAngle (get-field f_TOTAL_ANGLE _angleFactory))))) (jloop))))))
+                (set! _currentAngle (JR.i32 (+ _currentAngle (JR.get-field f_TOTAL_ANGLE _angleFactory))))) (jloop))))))
         (jreturn _currentAngle))))))
 (define (FrameUtil.jclassValue) FrameUtil%)
 

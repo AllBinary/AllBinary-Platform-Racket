@@ -29,7 +29,7 @@
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_timeElapsedHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_timeElapsedHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
             (super jm_nextFrame_0))))))))
 (define (TimedVectorAnimation.jclassValue) TimedVectorAnimation%)
@@ -38,7 +38,7 @@
 
 (define (TimedVectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
-    (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 200))
+    (JR.set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 200))
     (let ()
       (let/ec jreturn
         (void))))

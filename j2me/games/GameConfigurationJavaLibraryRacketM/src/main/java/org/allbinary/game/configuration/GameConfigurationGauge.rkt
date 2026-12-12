@@ -29,7 +29,7 @@
 (JR.registerClass! GameConfigurationGauge% Gauge% #f)
 
 (define (GameConfigurationGauge.jinit_1 this _gameConfiguration)
-  (Gauge.jinit_4 this (send _gameConfiguration jm_getName_0) (JR.valueCall (send _gameConfiguration jm_isModifiable_0) 'jm_booleanValue_0) (JR.i32 (- (JR.valueCall (send _gameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))) (JR.i32 (- (JR.valueCall (send _gameConfiguration jm_getValue_0) 'jm_intValue_0) (JR.valueCall (send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))))
+  (Gauge.jinit_4 this (JR.send _gameConfiguration jm_getName_0) (JR.valueCall (JR.send _gameConfiguration jm_isModifiable_0) 'jm_booleanValue_0) (JR.i32 (- (JR.valueCall (JR.send _gameConfiguration jm_getMaxValue_0) 'jm_intValue_0) (JR.valueCall (JR.send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))) (JR.i32 (- (JR.valueCall (JR.send _gameConfiguration jm_getValue_0) 'jm_intValue_0) (JR.valueCall (JR.send _gameConfiguration jm_getMinValue_0) 'jm_intValue_0))))
     (let ()
       (let/ec jreturn
         (void))))

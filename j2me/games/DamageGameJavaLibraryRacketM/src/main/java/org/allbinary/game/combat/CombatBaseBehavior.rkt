@@ -29,19 +29,19 @@
     (define/public (jm_getDamageableBaseBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_damageableBaseBehavior this)))))
+        (jreturn (JR.get-field f_damageableBaseBehavior this)))))
     (define/public (jm_getDestroyableBaseBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_destroyableBaseBehavior this)))))
+        (jreturn (JR.get-field f_destroyableBaseBehavior this)))))
     (define/public (jm_isReadyForExplosion_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_readyForExplosion this)))))
+        (jreturn (JR.get-field f_readyForExplosion this)))))
     (define/public (jm_setReadyForExplosion_1 _readyForExplosion)
     (let ()
       (let/ec jreturn
-        (set-field! f_readyForExplosion this _readyForExplosion))))))
+        (JR.set-field! f_readyForExplosion this _readyForExplosion))))))
 (define (CombatBaseBehavior.jclassValue) CombatBaseBehavior%)
 
 (define CombatBaseBehavior.jcell_NULL_COMBAT_BEHAVIOR 'jnone)
@@ -56,8 +56,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_damageableBaseBehavior this _damageableBaseBehavior)
-        (set-field! f_destroyableBaseBehavior this _destroyableBaseBehavior))))
+        (JR.set-field! f_damageableBaseBehavior this _damageableBaseBehavior)
+        (JR.set-field! f_destroyableBaseBehavior this _destroyableBaseBehavior))))
 (define (CombatBaseBehavior.jnew_2 _damageableBaseBehavior _destroyableBaseBehavior)
   (define this (new CombatBaseBehavior% [jclass "CombatBaseBehavior"]))
   (CombatBaseBehavior.jinit_2 this _damageableBaseBehavior _destroyableBaseBehavior)

@@ -34,7 +34,7 @@
 (define (AbFileNativeUtil.jm_get_1 _file)
     (let ()
       (let/ec jreturn
-        (jreturn (send _file jm_getFile_0)))))
+        (jreturn (JR.send _file jm_getFile_0)))))
 
 
 

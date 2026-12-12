@@ -28,7 +28,7 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (LineAnimation.jnew_1 (get-field f_basicColor this))))))
+        (jreturn (LineAnimation.jnew_1 (JR.get-field f_basicColor this))))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -38,7 +38,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor))))
+        (JR.set-field! f_basicColor this _basicColor))))
 (define (LineAnimationFactory.jnew_1 _basicColor)
   (define this (new LineAnimationFactory% [jclass "LineAnimationFactory"]))
   (LineAnimationFactory.jinit_1 this _basicColor)

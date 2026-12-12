@@ -43,29 +43,29 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_processKeyAI_1 _key)
     (let ()
       (let/ec jreturn
         (when (not (= _key (JR.i32 (- 1))))
             (begin
-            (send (get-field f_gameInput this) jm_add_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))))
+            (JR.send (JR.get-field f_gameInput this) jm_add_1 (JR.send (JR.get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))))
     (define/public (jm_setLastKey_1 _lastKey)
     (let ()
       (let/ec jreturn
-        (set-field! f_lastKey this _lastKey))))
+        (JR.set-field! f_lastKey this _lastKey))))
     (define/public (jm_getLastKey_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_lastKey this)))))
+        (jreturn (JR.get-field f_lastKey this)))))
     (define/public (jm_getOwnerLayerInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_ownerLayerInterface this)))))
+        (jreturn (JR.get-field f_ownerLayerInterface this)))))
     (define/public (jm_getGameInput_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameInput this)))))
+        (jreturn (JR.get-field f_gameInput this)))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -74,11 +74,11 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
-        (send _stringBuffer jm_append_1 (send this jm_getName_0))
-        (send _stringBuffer jm_append_1 " LastKey: ")
-        (send _stringBuffer jm_append_1 (CanvasUtil.jm_getKeyName_1 (send this jm_getLastKey_0)))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE (CommonSeps.jm_getInstance_0)))
+        (JR.send _stringBuffer jm_append_1 (JR.send this jm_getName_0))
+        (JR.send _stringBuffer jm_append_1 " LastKey: ")
+        (JR.send _stringBuffer jm_append_1 (CanvasUtil.jm_getKeyName_1 (JR.send this jm_getLastKey_0)))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
     (define/public (jm_getSourceId_0)
     (let ()
       (let/ec jreturn
@@ -91,7 +91,7 @@
 (define BasicAI.jcell_AI_VISITOR 'jnone)
 (define (BasicAI.jstatic_AI_VISITOR)
   (JR.clinitChain ArtificialIntelligence%)
-  (when (eq? BasicAI.jcell_AI_VISITOR 'jnone) (set! BasicAI.jcell_AI_VISITOR (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2)))
+  (when (eq? BasicAI.jcell_AI_VISITOR 'jnone) (set! BasicAI.jcell_AI_VISITOR (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 2)))
   BasicAI.jcell_AI_VISITOR)
 (define (BasicAI.jsetstatic_AI_VISITOR value)
   (JR.clinitChain ArtificialIntelligence%) (set! BasicAI.jcell_AI_VISITOR value))
@@ -99,23 +99,23 @@
 (define BasicAI.jcell_ID 'jnone)
 (define (BasicAI.jstatic_ID)
   (JR.clinitChain ArtificialIntelligence%)
-  (when (eq? BasicAI.jcell_ID 'jnone) (set! BasicAI.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 1)))
+  (when (eq? BasicAI.jcell_ID 'jnone) (set! BasicAI.jcell_ID (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 1)))
   BasicAI.jcell_ID)
 (define (BasicAI.jsetstatic_ID value)
   (JR.clinitChain ArtificialIntelligence%) (set! BasicAI.jcell_ID value))
 
 (define (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
   (ArtificialIntelligence.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_gameKeyEventFactory this (GameKeyEventFactory.jm_getInstance_0))
     
     
-    (set-field! f_lastKey this (JR.i32 (- 1)))
+    (JR.set-field! f_lastKey this (JR.i32 (- 1)))
     (let ()
       (let/ec jreturn
-        (set-field! f_ownerLayerInterface this _ownerLayerInterface)
-        (set-field! f_gameInput this _gameInput))))
+        (JR.set-field! f_ownerLayerInterface this _ownerLayerInterface)
+        (JR.set-field! f_gameInput this _gameInput))))
 (define (BasicAI.jnew_2 _ownerLayerInterface _gameInput)
   (JR.clinitChain ArtificialIntelligence%)
   (define this (new BasicAI% [jclass "BasicAI"]))

@@ -33,10 +33,10 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (when (send (send (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_getTimeDelayHelper_0) jm_isElapsedTNT_1 (get-field f_WAIT this))
+        (when (JR.send (JR.send (JR.send (JR.get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_getTimeDelayHelper_0) jm_isElapsedTNT_1 (JR.get-field f_WAIT this))
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 "Intermission End" this (get-field f_PROCESS (get-field f_commonStrings this)))
-            (send (send (get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_setEnabled_1 #f))))))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Intermission End" this (JR.get-field f_PROCESS (JR.get-field f_commonStrings this)))
+            (JR.send (JR.send (JR.get-field f_gameCanvas this) jm_getStartIntermissionInterface_0) jm_setEnabled_1 #f))))))))
 (define (StartIntermissionProcessor.jclassValue) StartIntermissionProcessor%)
 (JR.registerType "StartIntermissionProcessor" StartIntermissionProcessor%)
 
@@ -44,13 +44,13 @@
 
 (define (StartIntermissionProcessor.jinit_1 this _gameCanvas)
   (Processor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
-    (set-field! f_WAIT this 5000)
+    (JR.set-field! f_WAIT this 5000)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (StartIntermissionProcessor.jnew_1 _gameCanvas)
   (JR.clinitChain Processor%)
   (define this (new StartIntermissionProcessor% [jclass "StartIntermissionProcessor"]))

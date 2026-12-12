@@ -36,11 +36,11 @@
         (if (not (JR.null? _highScoresArrayP))
             (begin
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START _commonStrings)) jm_appendint_1 (JR.length _highScoresArrayP)) jm_toString_0) this "setHighScoresArray"))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START _commonStrings)) jm_appendint_1 (JR.length _highScoresArrayP)) jm_toString_0) this "setHighScoresArray"))
             (begin
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START _commonStrings) this "setHighScoresArray")))
-        (set-field! f_highScoresArrayP this _highScoresArrayP))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START _commonStrings) this "setHighScoresArray")))
+        (JR.set-field! f_highScoresArrayP this _highScoresArrayP))))
     (define/public (jm_getNextHighScores_0)
     (let ()
       (let/ec jreturn
@@ -59,15 +59,15 @@
     (define/public (jm_getHighScoresArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_highScoresArrayP this)))))
+        (jreturn (JR.get-field f_highScoresArrayP this)))))
     (define/public (jm_selectHighScores_0)
     (let ()
       (let/ec jreturn (void))))))
 (define (HighScoresHelperBase.jclassValue) HighScoresHelperBase%)
 
 (define (HighScoresHelperBase.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_highScoresArrayP this (get-field f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0)))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_highScoresArrayP this (JR.get-field f_highScoresArray (LastFetchHighScoresFactory.jm_getInstance_0)))
   (void))
 (define (HighScoresHelperBase.jnew_0)
   (define this (new HighScoresHelperBase% [jclass "HighScoresHelperBase"]))

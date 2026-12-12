@@ -18,12 +18,12 @@
     (define/public (jm_getCurrentInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameAdState this)))))
+        (jreturn (JR.get-field f_gameAdState this)))))
     (define/public (jm_getInstanceForApp_1 _softwareInformation)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameAdState this (vector-ref (get-field f_gameAdStateArray this) 0))
-        (jreturn (vector-ref (get-field f_gameAdStateArray this) 0)))))
+        (JR.set-field! f_gameAdState this (vector-ref (JR.get-field f_gameAdStateArray this) 0))
+        (jreturn (vector-ref (JR.get-field f_gameAdStateArray this) 0)))))
     (define/public (jm_isEnabled_0)
     (let ()
       (let/ec jreturn
@@ -37,8 +37,8 @@
 (define (GameAdStateFactory.jsetstatic_instance value) (set! GameAdStateFactory.jcell_instance value))
 
 (define (GameAdStateFactory.jinit_0 this)
-    (set-field! f_gameAdStateArray this (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
-    (set-field! f_gameAdState this (vector-ref (get-field f_gameAdStateArray this) 0))
+    (JR.set-field! f_gameAdStateArray this (vector (GameAdState.jnew_1 (AppNameLicensingAdConfiguration.jnew_0))))
+    (JR.set-field! f_gameAdState this (vector-ref (JR.get-field f_gameAdStateArray this) 0))
   (void))
 (define (GameAdStateFactory.jnew_0)
   (define this (new GameAdStateFactory% [jclass "GameAdStateFactory"]))

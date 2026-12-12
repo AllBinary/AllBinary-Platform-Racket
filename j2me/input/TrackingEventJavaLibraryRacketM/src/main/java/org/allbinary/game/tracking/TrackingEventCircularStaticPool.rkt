@@ -27,12 +27,12 @@
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (TrackingEventFactory.jnew_0)))))
+        (JR.send (JR.get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (TrackingEventFactory.jnew_0)))))
     (define/public (jm_getNextInstance_1 _layerInterface)
     (let ([_trackingEvent JR.null])
       (let/ec jreturn
-        (set! _trackingEvent (send (get-field f_EVENT_POOL this) jm_getNextInstance_0))
-        (send _trackingEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
+        (set! _trackingEvent (JR.send (JR.get-field f_EVENT_POOL this) jm_getNextInstance_0))
+        (JR.send _trackingEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
         (jreturn _trackingEvent))))))
 (define (TrackingEventCircularStaticPool.jclassValue) TrackingEventCircularStaticPool%)
 
@@ -43,7 +43,7 @@
 (define (TrackingEventCircularStaticPool.jsetstatic_instance value) (set! TrackingEventCircularStaticPool.jcell_instance value))
 
 (define (TrackingEventCircularStaticPool.jinit_0 this)
-    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+    (JR.set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
   (void))
 (define (TrackingEventCircularStaticPool.jnew_0)
   (define this (new TrackingEventCircularStaticPool% [jclass "TrackingEventCircularStaticPool"]))

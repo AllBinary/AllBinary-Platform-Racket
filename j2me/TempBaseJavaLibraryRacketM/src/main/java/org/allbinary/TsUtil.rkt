@@ -41,7 +41,7 @@
     (let ([_anyType JR.null])
       (let/ec jreturn
         (set! _anyType _any)
-        (send _anyType jm_wait_1 _timeoutMillis))))
+        (JR.send _anyType jm_wait_1 _timeoutMillis))))
     (define/public (jm_compareTo_2 _a _b)
     (let ()
       (let/ec jreturn

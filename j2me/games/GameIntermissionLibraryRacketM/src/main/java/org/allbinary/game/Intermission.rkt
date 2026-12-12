@@ -31,29 +31,29 @@
     (define/public (jm_setListener_1 _enableListener)
     (let ()
       (let/ec jreturn
-        (set-field! f_intermissionEnableListener this _enableListener))))
+        (JR.set-field! f_intermissionEnableListener this _enableListener))))
     (define/public (jm_getTimeDelayHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_timeElapsedHelper this)))))
+        (jreturn (JR.get-field f_timeElapsedHelper this)))))
     (define/public (jm_setEnabled_1 _enabled)
     (let ()
       (let/ec jreturn
-        (set-field! f_enabled this _enabled)
-        (when (send this jm_isEnabled_0)
+        (JR.set-field! f_enabled this _enabled)
+        (when (JR.send this jm_isEnabled_0)
             (begin
-            (send (send this jm_getTimeDelayHelper_0) jm_setStartTimeTNT_0)))
-        (send (get-field f_intermissionEnableListener this) jm_notifyIntermission_1 _enabled))))
+            (JR.send (JR.send this jm_getTimeDelayHelper_0) jm_setStartTimeTNT_0)))
+        (JR.send (JR.get-field f_intermissionEnableListener this) jm_notifyIntermission_1 _enabled))))
     (define/public (jm_isEnabled_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_enabled this)))))))
+        (jreturn (JR.get-field f_enabled this)))))))
 (define (Intermission.jclassValue) Intermission%)
 
 (define (Intermission.jinit_0 this)
     
-    (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 0))
-    (set-field! f_intermissionEnableListener this (NullIntermissionEnableListener.jm_getInstance_0))
+    (JR.set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 0))
+    (JR.set-field! f_intermissionEnableListener this (NullIntermissionEnableListener.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (Intermission.jnew_0)

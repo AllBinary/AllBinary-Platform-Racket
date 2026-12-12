@@ -30,7 +30,7 @@
 
 (define ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN 'jnone)
 (define (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN)
-  (when (eq? ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN 'jnone) (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN 'jnone) (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN)
 (define (ProgressCanvasFactory.jsetstatic_PROGRESS_FORM_SCREEN value) (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN value))
 
@@ -44,9 +44,9 @@
 (define (ProgressCanvasFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
-            (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN (ProgressCanvas.jnew_3 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
+            (set! ProgressCanvasFactory.jcell_PROGRESS_FORM_SCREEN (ProgressCanvas.jnew_3 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
         (jreturn (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN)))))
 
 (define (ProgressCanvasFactory.jm_getLazyInstance_0)

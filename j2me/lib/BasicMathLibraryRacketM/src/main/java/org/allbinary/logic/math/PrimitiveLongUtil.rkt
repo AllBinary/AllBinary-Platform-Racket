@@ -38,14 +38,14 @@
       (let/ec jreturn
         (when (< _value 10)
             (begin
-            (send this jm_setCurrentTotalDigits_1 1)
-            (jreturn (vector-ref (get-field f_NUMBER_CHAR_ARRAYS (get-field f_primitiveLongSingleton this)) _value))))
-        (when (> _value (get-field f_maxValue this))
+            (JR.send this jm_setCurrentTotalDigits_1 1)
+            (jreturn (vector-ref (JR.get-field f_NUMBER_CHAR_ARRAYS (JR.get-field f_primitiveLongSingleton this)) _value))))
+        (when (> _value (JR.get-field f_maxValue this))
             (begin
-            (send this jm_setCurrentTotalDigits_1 3)
-            (jreturn (get-field f_UNK (get-field f_primitiveLongSingleton this)))))
+            (JR.send this jm_setCurrentTotalDigits_1 3)
+            (jreturn (JR.get-field f_UNK (JR.get-field f_primitiveLongSingleton this)))))
         (set! _index 0)
-        (set! _div (get-field f_powerOfTen this))
+        (set! _div (JR.get-field f_powerOfTen this))
         (set! _lastValue 0)
         (let/ec jbreak (let jloop () (when (>= _div 1)
                 (let/ec jcontinue
@@ -56,39 +56,39 @@
                     (begin
                     (void))
                     (begin
-                    (vector-set! (get-field f_charArray this) (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (vector-ref (get-field f_NUMBER_CHAR_ARRAY (get-field f_primitiveLongSingleton this)) _digit))))
+                    (vector-set! (JR.get-field f_charArray this) (let ([jvalue _index]) (set! _index (JR.i32 (+ _index 1))) jvalue) (vector-ref (JR.get-field f_NUMBER_CHAR_ARRAY (JR.get-field f_primitiveLongSingleton this)) _digit))))
                 (set! _lastValue (JR.i32 (+ _lastValue (JR.i32 (* _digit _div)))))))
             (set! _div (JR.idiv _div 10))) (jloop))))
-        (send this jm_setCurrentTotalDigits_1 _index)
-        (jreturn (get-field f_charArray this)))))
+        (JR.send this jm_setCurrentTotalDigits_1 _index)
+        (jreturn (JR.get-field f_charArray this)))))
     (define/public (jm_setCurrentTotalDigits_1 _currentTotalDigits)
     (let ()
       (let/ec jreturn
-        (set-field! f_currentTotalDigits this _currentTotalDigits))))
+        (JR.set-field! f_currentTotalDigits this _currentTotalDigits))))
     (define/public (jm_getCurrentTotalDigits_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_currentTotalDigits this)))))
+        (jreturn (JR.get-field f_currentTotalDigits this)))))
     (define/public (jm_getMaxDigits_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxDigits this)))))))
+        (jreturn (JR.get-field f_maxDigits this)))))))
 (define (PrimitiveLongUtil.jclassValue) PrimitiveLongUtil%)
 
 (define (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     
     
     
-    (set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
+    (JR.set-field! f_primitiveLongSingleton this (PrimitiveLongSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_maxDigits this (send (MathUtil.jm_getInstance_0) jm_getTotalDigits_1 _powerOfTen))
-        (set-field! f_powerOfTen this _powerOfTen)
-        (set-field! f_maxValue this (JR.i32 (- (JR.i32 (* _powerOfTen 10)) 1)))
-        (set-field! f_charArray this (JR.newTypedArray #\C 0 (get-field f_maxDigits this))))))
+        (JR.set-field! f_maxDigits this (JR.send (MathUtil.jm_getInstance_0) jm_getTotalDigits_1 _powerOfTen))
+        (JR.set-field! f_powerOfTen this _powerOfTen)
+        (JR.set-field! f_maxValue this (JR.i32 (- (JR.i32 (* _powerOfTen 10)) 1)))
+        (JR.set-field! f_charArray this (JR.newTypedArray #\C 0 (JR.get-field f_maxDigits this))))))
 (define (PrimitiveLongUtil.jnew_2 _powerOfTen _unused)
   (define this (new PrimitiveLongUtil% [jclass "PrimitiveLongUtil"]))
   (PrimitiveLongUtil.jinit_2 this _powerOfTen _unused)
@@ -97,12 +97,12 @@
 (define (PrimitiveLongUtil.jm_createPowerOfTen_1 _powerOfTen)
     (let ([_primitiveLongUtil JR.null][_logUtil JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (set! _primitiveLongUtil (PrimitiveLongUtil.jnew_2 _powerOfTen (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+        (set! _primitiveLongUtil (PrimitiveLongUtil.jnew_2 _powerOfTen (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
         (when (not (= (remainder _powerOfTen 10) 0))
             (begin
             (set! _logUtil (LogUtil.jm_getInstance_0))
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) _primitiveLongUtil (get-field f_CONSTRUCTOR _commonStrings) (JR.newException "Exception" "Max must be power of 10"))))
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) _primitiveLongUtil (JR.get-field f_CONSTRUCTOR _commonStrings) (JR.newException "Exception" "Max must be power of 10"))))
         (jreturn _primitiveLongUtil))))
 
 

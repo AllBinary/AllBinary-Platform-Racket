@@ -29,29 +29,29 @@
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_lives this)))))
+        (jreturn (JR.get-field f_lives this)))))
     (define/public (jm_set_1 _lives)
     (let ()
       (let/ec jreturn
-        (set-field! f_lives this _lives))))
+        (JR.set-field! f_lives this _lives))))
     (define/public (jm_reset_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_lives this (get-field f_startLives this)))))
+        (JR.set-field! f_lives this (JR.get-field f_startLives this)))))
     (define/public (jm_add_1 _lives)
     (let ()
       (let/ec jreturn
-        (when (not (send this jm_reachedLimit_0))
+        (when (not (JR.send this jm_reachedLimit_0))
             (begin
-            (if (<= (JR.i32 (+ (get-field f_lives this) _lives)) (send this jm_getMaxlives_0))
+            (if (<= (JR.i32 (+ (JR.get-field f_lives this) _lives)) (JR.send this jm_getMaxlives_0))
                 (begin
-                (set-field! f_lives this (JR.i16 (JR.i32 (+ (get-field f_lives this) _lives)))))
+                (JR.set-field! f_lives this (JR.i16 (JR.i32 (+ (JR.get-field f_lives this) _lives)))))
                 (begin
-                (set-field! f_lives this (send this jm_getMaxlives_0)))))))))
+                (JR.set-field! f_lives this (JR.send this jm_getMaxlives_0)))))))))
     (define/public (jm_isAlive_0)
     (let ()
       (let/ec jreturn
-        (if (<= (get-field f_lives this) 0)
+        (if (<= (JR.get-field f_lives this) 0)
             (begin
             (jreturn #f))
             (begin
@@ -59,11 +59,11 @@
     (define/public (jm_getMaxlives_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxlives this)))))
+        (jreturn (JR.get-field f_maxlives this)))))
     (define/public (jm_reachedLimit_0)
     (let ()
       (let/ec jreturn
-        (if (or (> (get-field f_lives this) (get-field f_maxlives this)) (< (get-field f_lives this) 0))
+        (if (or (> (JR.get-field f_lives this) (JR.get-field f_maxlives this)) (< (JR.get-field f_lives this) 0))
             (begin
             (jreturn #t))
             (begin
@@ -71,21 +71,21 @@
     (define/public (jm_deaths_1 _lives)
     (let ()
       (let/ec jreturn
-        (when (not (send this jm_reachedLimit_0))
+        (when (not (JR.send this jm_reachedLimit_0))
             (begin
-            (if (>= (JR.i32 (- (get-field f_lives this) _lives)) 0)
+            (if (>= (JR.i32 (- (JR.get-field f_lives this) _lives)) 0)
                 (begin
-                (set-field! f_lives this (JR.i16 (JR.i32 (- (get-field f_lives this) _lives)))))
+                (JR.set-field! f_lives this (JR.i16 (JR.i32 (- (JR.get-field f_lives this) _lives)))))
                 (begin
-                (set-field! f_lives this 0))))))))
+                (JR.set-field! f_lives this 0))))))))
     (define/public (jm_getStartLives_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_startLives this)))))
+        (jreturn (JR.get-field f_startLives this)))))
     (define/public (jm_setStartLives_1 _startLives)
     (let ()
       (let/ec jreturn
-        (set-field! f_startLives this _startLives))))))
+        (JR.set-field! f_startLives this _startLives))))))
 (define (Life.jclassValue) Life%)
 
 (define Life.jcell_NO_LIFE 'jnone)
@@ -100,12 +100,12 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_maxlives this _maxlives)
-        (when (> _lives (get-field f_maxlives this))
+        (JR.set-field! f_maxlives this _maxlives)
+        (when (> _lives (JR.get-field f_maxlives this))
             (begin
             (raise (JR.newException "Exception" "To Many Lives"))))
-        (set-field! f_lives this _lives)
-        (set-field! f_startLives this _lives))))
+        (JR.set-field! f_lives this _lives)
+        (JR.set-field! f_startLives this _lives))))
 (define (Life.jnew_2 _lives _maxlives)
   (define this (new Life% [jclass "Life"]))
   (Life.jinit_2 this _lives _maxlives)

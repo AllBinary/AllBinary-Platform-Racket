@@ -28,18 +28,18 @@
     (define/public (jm_setInputToGameKeyMapping_1 _inputToGameKeyMapping)
     (let ()
       (let/ec jreturn
-        (set-field! f_inputToGameKeyMapping this _inputToGameKeyMapping))))
+        (JR.set-field! f_inputToGameKeyMapping this _inputToGameKeyMapping))))
     (define/public (jm_getInputToGameKeyMapping_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_inputToGameKeyMapping this)))))))
+        (jreturn (JR.get-field f_inputToGameKeyMapping this)))))))
 (define (InputMappingEvent.jclassValue) InputMappingEvent%)
 
 (JR.registerClass! InputMappingEvent% AllBinaryEventObject% #f)
 
 (define (InputMappingEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
+    (JR.set-field! f_inputToGameKeyMapping this (InputToGameKeyMapping.jm_getNullInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

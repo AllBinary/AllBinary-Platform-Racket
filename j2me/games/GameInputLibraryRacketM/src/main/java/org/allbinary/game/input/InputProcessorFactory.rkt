@@ -26,7 +26,7 @@
     (define/public (jm_getInputProcessor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_inputProcessor this)))))))
+        (jreturn (JR.get-field f_inputProcessor this)))))))
 (define (InputProcessorFactory.jclassValue) InputProcessorFactory%)
 
 (define InputProcessorFactory.jcell_instance 'jnone)
@@ -36,7 +36,7 @@
 (define (InputProcessorFactory.jsetstatic_instance value) (set! InputProcessorFactory.jcell_instance value))
 
 (define (InputProcessorFactory.jinit_0 this)
-    (set-field! f_inputProcessor this (InputProcessor.jnew_0))
+    (JR.set-field! f_inputProcessor this (InputProcessor.jnew_0))
   (void))
 (define (InputProcessorFactory.jnew_0)
   (define this (new InputProcessorFactory% [jclass "InputProcessorFactory"]))

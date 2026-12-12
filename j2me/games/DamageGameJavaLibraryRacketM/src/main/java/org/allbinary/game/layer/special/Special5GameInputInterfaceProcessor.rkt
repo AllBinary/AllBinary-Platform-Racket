@@ -27,7 +27,7 @@
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send (get-field f_specialGameInputInterface this) jm_special5_2 _allbinaryLayerManager _gameKeyEvent))))))
+        (JR.send (JR.get-field f_specialGameInputInterface this) jm_special5_2 _allbinaryLayerManager _gameKeyEvent))))))
 (define (Special5GameInputInterfaceProcessor.jclassValue) Special5GameInputInterfaceProcessor%)
 (JR.registerType "Special5GameInputInterfaceProcessor" Special5GameInputInterfaceProcessor%)
 

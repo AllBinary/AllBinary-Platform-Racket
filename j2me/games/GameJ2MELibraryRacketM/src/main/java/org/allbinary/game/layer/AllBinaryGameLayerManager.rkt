@@ -45,49 +45,49 @@
     (define/public (jm_getBackgroundBasicColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_backgroundBasicColor this)))))
+        (jreturn (JR.get-field f_backgroundBasicColor this)))))
     (define/public (jm_setBackgroundBasicColor_1 _backgroundBasicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (set-field! f_INVERT_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0)))))
+        (JR.set-field! f_backgroundBasicColor this _backgroundBasicColor)
+        (JR.set-field! f_INVERT_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (JR.get-field f_backgroundBasicColor this) 'jm_intValue_0)))))
     (define/public (jm_getForegroundBasicColor_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_foregroundBasicColor this)))))
+        (jreturn (JR.get-field f_foregroundBasicColor this)))))
     (define/public (jm_setForegroundBasicColor_1 _foregroundBasicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_foregroundBasicColor this _foregroundBasicColor)
-        (set-field! f_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (get-field f_foregroundBasicColor this) 'jm_intValue_0)))))
+        (JR.set-field! f_foregroundBasicColor this _foregroundBasicColor)
+        (JR.set-field! f_PAINT (ItemColorFactory.jm_getInstance_0) (JR.valueCall (JR.get-field f_foregroundBasicColor this) 'jm_intValue_0)))))
     (define/public (jm_getGameInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameInfo this)))))
+        (jreturn (JR.get-field f_gameInfo this)))))
     (define/public (jm_setGameInfo_1 _gameInfo)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameInfo this _gameInfo))))
+        (JR.set-field! f_gameInfo this _gameInfo))))
     (define/public (jm_setLayerProcessorList_1 _list)
     (let ([_layerProcessorInterfaceArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _layerProcessorInterfaceArray (JR.newArray JR.null (send _list jm_size_0)))
+        (set! _layerProcessorInterfaceArray (JR.newArray JR.null (JR.send _list jm_size_0)))
         (set! _size (JR.length _layerProcessorInterfaceArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! _layerProcessorInterfaceArray _index (vector-ref (get-field f_objectArray _list) _index)))
+            (vector-set! _layerProcessorInterfaceArray _index (vector-ref (JR.get-field f_objectArray _list) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (send this jm_setLayerProcessorArray_1 _layerProcessorInterfaceArray))))
+        (JR.send this jm_setLayerProcessorArray_1 _layerProcessorInterfaceArray))))
     (define/public (jm_setPlayerGameInputCompositeInterface_1 _playerGameInputCompositeInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
+        (JR.set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
     (define/public (jm_getPlayerGameInputCompositeInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_playerGameInputCompositeInterface this)))))))
+        (jreturn (JR.get-field f_playerGameInputCompositeInterface this)))))))
 (define (AllBinaryGameLayerManager.jclassValue) AllBinaryGameLayerManager%)
 (JR.registerType "AllBinaryGameLayerManager" AllBinaryGameLayerManager%)
 
@@ -96,7 +96,7 @@
 (define AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER 'jnone)
 (define (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER)
   (JR.clinitChain AllBinaryLayerManager%)
-  (when (eq? AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER 'jnone) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER 'jnone) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER)
 (define (AllBinaryGameLayerManager.jsetstatic_NULL_ALLBINARY_LAYER_MANAGER value)
   (JR.clinitChain AllBinaryLayerManager%) (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER value))
@@ -104,7 +104,7 @@
 (define AllBinaryGameLayerManager.jcell_ID 'jnone)
 (define (AllBinaryGameLayerManager.jstatic_ID)
   (JR.clinitChain AllBinaryLayerManager%)
-  (when (eq? AllBinaryGameLayerManager.jcell_ID 'jnone) (set! AllBinaryGameLayerManager.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 22)))
+  (when (eq? AllBinaryGameLayerManager.jcell_ID 'jnone) (set! AllBinaryGameLayerManager.jcell_ID (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 22)))
   AllBinaryGameLayerManager.jcell_ID)
 (define (AllBinaryGameLayerManager.jsetstatic_ID value)
   (JR.clinitChain AllBinaryLayerManager%) (set! AllBinaryGameLayerManager.jcell_ID value))
@@ -114,15 +114,15 @@
     
     
     
-    (set-field! f_playerGameInputCompositeInterface this (NullPlayerGameInputComposite.jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE))
+    (JR.set-field! f_playerGameInputCompositeInterface this (NullPlayerGameInputComposite.jstatic_NULL_PLAYER_GAME_INPUT_COMPOSITE))
     (let ([_itemColorFactory JR.null])
       (let/ec jreturn
-        (set-field! f_backgroundBasicColor this _backgroundBasicColor)
-        (set-field! f_foregroundBasicColor this _foregroundBasicColor)
+        (JR.set-field! f_backgroundBasicColor this _backgroundBasicColor)
+        (JR.set-field! f_foregroundBasicColor this _foregroundBasicColor)
         (set! _itemColorFactory (ItemColorFactory.jm_getInstance_0))
-        (set-field! f_INVERT_PAINT _itemColorFactory (JR.valueCall (get-field f_backgroundBasicColor this) 'jm_intValue_0))
-        (set-field! f_PAINT _itemColorFactory (JR.valueCall (get-field f_foregroundBasicColor this) 'jm_intValue_0))
-        (set-field! f_gameInfo this _gameInfo))))
+        (JR.set-field! f_INVERT_PAINT _itemColorFactory (JR.valueCall (JR.get-field f_backgroundBasicColor this) 'jm_intValue_0))
+        (JR.set-field! f_PAINT _itemColorFactory (JR.valueCall (JR.get-field f_foregroundBasicColor this) 'jm_intValue_0))
+        (JR.set-field! f_gameInfo this _gameInfo))))
 (define (AllBinaryGameLayerManager.jnew_3 _backgroundBasicColor _foregroundBasicColor _gameInfo)
   (JR.clinitChain AllBinaryLayerManager%)
   (define this (new AllBinaryGameLayerManager% [jclass "AllBinaryGameLayerManager"]))
@@ -133,9 +133,9 @@
   (JR.clinitChain AllBinaryLayerManager%)
     (let ()
       (let/ec jreturn
-        (when (eq? (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
-            (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER (AllBinaryGameLayerManager.jnew_3 (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) (GameInfo.jstatic_NONE)))))
+            (set! AllBinaryGameLayerManager.jcell_NULL_ALLBINARY_LAYER_MANAGER (AllBinaryGameLayerManager.jnew_3 (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) (GameInfo.jstatic_NONE)))))
         (jreturn (AllBinaryGameLayerManager.jstatic_NULL_ALLBINARY_LAYER_MANAGER)))))
 
 

@@ -30,28 +30,28 @@
     (define/public (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_x this)))))
+        (jreturn (JR.get-field f_x this)))))
     (define/public (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_y this)))))
+        (jreturn (JR.get-field f_y this)))))
     (define/public (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_z this)))))
+        (jreturn (JR.get-field f_z this)))))
     (define/public (jm_getTypesAllowedList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_typesAllowedList this)))))
+        (jreturn (JR.get-field f_typesAllowedList this)))))
     (define/public (jm_setTypesAllowedList_1 _typesAllowedList)
     (let ()
       (let/ec jreturn
-        (set-field! f_typesAllowedList this _typesAllowedList))))))
+        (JR.set-field! f_typesAllowedList this _typesAllowedList))))))
 (define (RelativeRelationship.jclassValue) RelativeRelationship%)
 
 (define RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP 'jnone)
 (define (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP)
-  (when (eq? RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP 'jnone) (set! RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP (RelativeRelationship.jnew_2 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))
+  (when (eq? RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP 'jnone) (set! RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP (RelativeRelationship.jnew_2 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0))))
   RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP)
 (define (RelativeRelationship.jsetstatic_NULL_RELATIVE_RELATIONSHIP value) (set! RelativeRelationship.jcell_NULL_RELATIVE_RELATIONSHIP value))
 
@@ -62,10 +62,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_x this (send _point jm_getX_0))
-        (set-field! f_y this (send _point jm_getY_0))
-        (set-field! f_z this (send _point jm_getZ_0))
-        (set-field! f_typesAllowedList this _typesAllowedList))))
+        (JR.set-field! f_x this (JR.send _point jm_getX_0))
+        (JR.set-field! f_y this (JR.send _point jm_getY_0))
+        (JR.set-field! f_z this (JR.send _point jm_getZ_0))
+        (JR.set-field! f_typesAllowedList this _typesAllowedList))))
 (define (RelativeRelationship.jnew_2 _point _typesAllowedList)
   (define this (new RelativeRelationship% [jclass "RelativeRelationship"]))
   (RelativeRelationship.jinit_2 this _point _typesAllowedList)

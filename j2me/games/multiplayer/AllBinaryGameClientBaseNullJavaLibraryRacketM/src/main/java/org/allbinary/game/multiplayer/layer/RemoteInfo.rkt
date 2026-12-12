@@ -24,7 +24,7 @@
 
 (define RemoteInfo.jcell_REMOTE_INFO 'jnone)
 (define (RemoteInfo.jstatic_REMOTE_INFO)
-  (when (eq? RemoteInfo.jcell_REMOTE_INFO 'jnone) (set! RemoteInfo.jcell_REMOTE_INFO (RemoteInfo.jnew_4 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.i32 (- 1)) (JR.i32 (- 1)) (RemoteInfo.jstatic_NEW_PLAYER_ID))))
+  (when (eq? RemoteInfo.jcell_REMOTE_INFO 'jnone) (set! RemoteInfo.jcell_REMOTE_INFO (RemoteInfo.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.i32 (- 1)) (JR.i32 (- 1)) (RemoteInfo.jstatic_NEW_PLAYER_ID))))
   RemoteInfo.jcell_REMOTE_INFO)
 (define (RemoteInfo.jsetstatic_REMOTE_INFO value) (set! RemoteInfo.jcell_REMOTE_INFO value))
 

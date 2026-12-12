@@ -42,7 +42,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send (VirtualKeyboardEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
+        (JR.send (VirtualKeyboardEventHandler.jm_getInstance_0) jm_addListenerInterface_1 this))))
 (define (GameAdState.jnew_1 _adConfiguration)
   (JR.clinitChain GameAdStateBase%)
   (define this (new GameAdState% [jclass "GameAdState"]))

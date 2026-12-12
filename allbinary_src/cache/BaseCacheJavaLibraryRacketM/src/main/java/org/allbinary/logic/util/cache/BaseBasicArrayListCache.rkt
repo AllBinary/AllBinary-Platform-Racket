@@ -28,13 +28,13 @@
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "S: ")
-        (send _stringBuffer jm_appendint_1 (send (get-field f_list this) jm_size_0))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send _stringBuffer jm_append_1 "S: ")
+        (JR.send _stringBuffer jm_appendint_1 (JR.send (JR.get-field f_list this) jm_size_0))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (BaseBasicArrayListCache.jclassValue) BaseBasicArrayListCache%)
 
 (define (BaseBasicArrayListCache.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (BaseBasicArrayListCache.jnew_0)
   (define this (new BaseBasicArrayListCache% [jclass "BaseBasicArrayListCache"]))

@@ -39,13 +39,13 @@
   (JR.clinitChain RotationAnimation%)
     (let ()
       (let/ec jreturn
-        (jreturn (NullRotationAnimation.jnew_3 _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)))))
+        (jreturn (NullRotationAnimation.jnew_3 _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv _totalAngle (JR.send (JR.send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)))))
 
 (define (NullRotationAnimation.jm_createQuarter_1 _animationBehavior)
   (JR.clinitChain RotationAnimation%)
     (let ()
       (let/ec jreturn
-        (jreturn (NullRotationAnimation.jnew_3 (AngleInfo.jm_getInstance_1 (get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)))))
+        (jreturn (NullRotationAnimation.jnew_3 (AngleInfo.jm_getInstance_1 (JR.get-field f_QUARTER_TOTAL_ANGLE (AngleFactory.jm_getInstance_0))) (CircularIndexUtil.jm_createInstance_1 4) _animationBehavior)))))
 
 
 

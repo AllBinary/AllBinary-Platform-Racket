@@ -29,17 +29,17 @@
     (define/public (jm_getHashMapAsArray_1 _hashMap)
     (let ([_objectArray JR.null])
       (let/ec jreturn
-        (set! _objectArray (send (send _hashMap jm_keySet_0) jm_toArray_0))
+        (set! _objectArray (JR.send (JR.send _hashMap jm_keySet_0) jm_toArray_0))
         (jreturn _objectArray))))
     (define/public (jm_getMapAsArray_1 _map)
     (let ([_objectArray JR.null])
       (let/ec jreturn
-        (set! _objectArray (send (send _map jm_keySet_0) jm_toArray_0))
+        (set! _objectArray (JR.send (JR.send _map jm_keySet_0) jm_toArray_0))
         (jreturn _objectArray))))
     (define/public (jm_getSetAsArray_1 _set)
     (let ([_objectArray JR.null])
       (let/ec jreturn
-        (set! _objectArray (send _set jm_toArray_0))
+        (set! _objectArray (JR.send _set jm_toArray_0))
         (jreturn _objectArray))))))
 (define (J2SEUtil.jclassValue) J2SEUtil%)
 (JR.registerType "J2SEUtil" J2SEUtil%)

@@ -34,23 +34,23 @@
         (set! _logUtil (LogUtil.jm_getInstance_0))
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this "run" _e)
-            (send (get-field f_progressCanvas this) jm_end_0))])
-            (if (get-field f_isLast this)
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "run" _e)
+            (JR.send (JR.get-field f_progressCanvas this) jm_end_0))])
+            (if (JR.get-field f_isLast this)
                 (begin
-                (send (get-field f_textBox this) jm_submit_0))
+                (JR.send (JR.get-field f_textBox this) jm_submit_0))
                 (begin
-                (send (get-field f_textBox this) jm_saveHighScore_0)))))))))
+                (JR.send (JR.get-field f_textBox this) jm_saveHighScore_0)))))))))
 (define (SaveHighScoreRunnable.jclassValue) SaveHighScoreRunnable%)
 
 (define (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)
-    (set-field! f_progressCanvas this (ProgressCanvasFactory.jm_getInstance_0))
+    (JR.set-field! f_progressCanvas this (ProgressCanvasFactory.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_isLast this _isLast)
-        (set-field! f_textBox this _textBox))))
+        (JR.set-field! f_isLast this _isLast)
+        (JR.set-field! f_textBox this _textBox))))
 (define (SaveHighScoreRunnable.jnew_2 _isLast _textBox)
   (define this (new SaveHighScoreRunnable% [jclass "SaveHighScoreRunnable"]))
   (SaveHighScoreRunnable.jinit_2 this _isLast _textBox)

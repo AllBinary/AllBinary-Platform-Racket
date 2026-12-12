@@ -32,23 +32,23 @@
     (define/override (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/override (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEvent)
     (let ([_gameKeyCompleteMotionGestureInputEvent JR.null][_gameKeyEvent JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "onCompleteMotionGestureInputEvent" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "onCompleteMotionGestureInputEvent" _e))])
             (set! _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
-            (set! _gameKeyEvent (send _gameKeyCompleteMotionGestureInputEvent jm_getGameKeyEvent_0))
-            (send (PressGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))
+            (set! _gameKeyEvent (JR.send _gameKeyCompleteMotionGestureInputEvent jm_getGameKeyEvent_0))
+            (JR.send (PressGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jclassValue) SingleKeyPressGameKeyFromMotionGestureEventListener%)
 
 (JR.registerClass! SingleKeyPressGameKeyFromMotionGestureEventListener% CompleteMotionGestureInputEventListener% #f)
 
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jinit_0 this)
   (CompleteMotionGestureInputEventListener.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (SingleKeyPressGameKeyFromMotionGestureEventListener.jnew_0)
   (JR.clinitChain CompleteMotionGestureInputEventListener%)

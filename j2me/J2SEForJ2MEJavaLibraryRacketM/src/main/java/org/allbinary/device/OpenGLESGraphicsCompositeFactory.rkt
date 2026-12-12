@@ -26,11 +26,11 @@
     (define/public (jm_set_1 _openGLESGraphicsFactory)
     (let ()
       (let/ec jreturn
-        (set-field! f_openGLESGraphicsFactory this _openGLESGraphicsFactory))))
+        (JR.set-field! f_openGLESGraphicsFactory this _openGLESGraphicsFactory))))
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_openGLESGraphicsFactory this)))))))
+        (jreturn (JR.get-field f_openGLESGraphicsFactory this)))))))
 (define (OpenGLESGraphicsCompositeFactory.jclassValue) OpenGLESGraphicsCompositeFactory%)
 
 (define OpenGLESGraphicsCompositeFactory.jcell_instance 'jnone)
@@ -40,7 +40,7 @@
 (define (OpenGLESGraphicsCompositeFactory.jsetstatic_instance value) (set! OpenGLESGraphicsCompositeFactory.jcell_instance value))
 
 (define (OpenGLESGraphicsCompositeFactory.jinit_0 this)
-    (set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
+    (JR.set-field! f_openGLESGraphicsFactory this (OpenGLESGraphicsFactory.jnew_0))
   (void))
 (define (OpenGLESGraphicsCompositeFactory.jnew_0)
   (define this (new OpenGLESGraphicsCompositeFactory% [jclass "OpenGLESGraphicsCompositeFactory"]))

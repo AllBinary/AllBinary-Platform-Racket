@@ -29,7 +29,7 @@
 (define (FontDebugBase.jsetstatic_instanceBase value) (set! FontDebugBase.jcell_instanceBase value))
 
 (define (FontDebugBase.jinit_0 this)
-    (set-field! f_SET_FONT this "setFont")
+    (JR.set-field! f_SET_FONT this "setFont")
   (void))
 (define (FontDebugBase.jnew_0)
   (define this (new FontDebugBase% [jclass "FontDebugBase"]))

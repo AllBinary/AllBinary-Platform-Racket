@@ -28,7 +28,7 @@
     (define/public (jm_initSpecialPaint_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_setNonBotPaintableP_1 (NullPaintable.jm_getInstance_0)))))
+        (JR.send _allBinaryGameCanvas jm_setNonBotPaintableP_1 (NullPaintable.jm_getInstance_0)))))
     (define/public (jm_initMenu_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn (void))))

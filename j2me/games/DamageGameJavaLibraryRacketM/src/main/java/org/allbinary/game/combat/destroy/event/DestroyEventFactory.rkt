@@ -28,14 +28,14 @@
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (DestroyedEvent.jnew_1 (get-field f_combatGameCanvas this))))))))
+        (jreturn (DestroyedEvent.jnew_1 (JR.get-field f_combatGameCanvas this))))))))
 (define (DestroyEventFactory.jclassValue) DestroyEventFactory%)
 
 (define (DestroyEventFactory.jinit_1 this _combatGameCanvas)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_combatGameCanvas this _combatGameCanvas))))
+        (JR.set-field! f_combatGameCanvas this _combatGameCanvas))))
 (define (DestroyEventFactory.jnew_1 _combatGameCanvas)
   (define this (new DestroyEventFactory% [jclass "DestroyEventFactory"]))
   (DestroyEventFactory.jinit_1 this _combatGameCanvas)

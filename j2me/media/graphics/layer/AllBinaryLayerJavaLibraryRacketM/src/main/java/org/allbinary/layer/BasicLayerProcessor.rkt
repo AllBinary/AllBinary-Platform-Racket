@@ -29,17 +29,17 @@
     (define/public (jm_add_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (when (not (send (get-field f_list this) jm_contains_1 _layerInterface))
+        (when (not (JR.send (JR.get-field f_list this) jm_contains_1 _layerInterface))
             (begin
-            (send (get-field f_list this) jm_add_1 _layerInterface))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _layerInterface))))))
     (define/public (jm_process_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (BasicLayerProcessor.jclassValue) BasicLayerProcessor%)
 
 (define BasicLayerProcessor.jcell_NULL_LAYER_PROCESSOR 'jnone)
@@ -49,8 +49,8 @@
 (define (BasicLayerProcessor.jsetstatic_NULL_LAYER_PROCESSOR value) (set! BasicLayerProcessor.jcell_NULL_LAYER_PROCESSOR value))
 
 (define (BasicLayerProcessor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BasicLayerProcessor.jnew_0)

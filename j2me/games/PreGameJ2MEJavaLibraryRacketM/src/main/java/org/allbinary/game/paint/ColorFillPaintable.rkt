@@ -28,15 +28,15 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setColor_1 (get-field f_colorP this))
-        (send _graphics jm_fillRect_4 0 0 (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0) (send (get-field f_displayInfoSingleton this) jm_getLastHeight_0)))))))
+        (JR.send _graphics jm_setColor_1 (JR.get-field f_colorP this))
+        (JR.send _graphics jm_fillRect_4 0 0 (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastWidth_0) (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHeight_0)))))))
 (define (ColorFillPaintable.jclassValue) ColorFillPaintable%)
 
 (JR.registerClass! ColorFillPaintable% ColorFillBasePaintable% #f)
 
 (define (ColorFillPaintable.jinit_1 this _basicColor)
   (ColorFillBasePaintable.jinit_1 this _basicColor)
-    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

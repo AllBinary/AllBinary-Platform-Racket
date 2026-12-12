@@ -45,47 +45,47 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_infoSize JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_charHeight this (send _font jm_getHeight_0))
-        (set-field! f_aboutBeginWidth this (arithmetic-shift (send _font jm_stringWidth_1 (get-field f_ABOUT this)) (- (bitwise-and 1 31))))
-        (set! _infoSize (JR.length (get-field f_info this)))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_charHeight this (JR.send _font jm_getHeight_0))
+        (JR.set-field! f_aboutBeginWidth this (arithmetic-shift (JR.send _font jm_stringWidth_1 (JR.get-field f_ABOUT this)) (- (bitwise-and 1 31))))
+        (set! _infoSize (JR.length (JR.get-field f_info this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _infoSize)
                 (let/ec jcontinue
-            (vector-set! (get-field f_infoBeginWidth this) _index (arithmetic-shift (send _font jm_stringWidth_1 (vector-ref (get-field f_info this) _index)) (- (bitwise-and 1 31)))))
+            (vector-set! (JR.get-field f_infoBeginWidth this) _index (arithmetic-shift (JR.send _font jm_stringWidth_1 (vector-ref (JR.get-field f_info this) _index)) (- (bitwise-and 1 31)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (JR.length (get-field f_developers this)))
+        (set! _size (JR.length (JR.get-field f_developers this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! (get-field f_developersBeginWidth this) _index (arithmetic-shift (send _font jm_stringWidth_1 (vector-ref (get-field f_developers this) _index)) (- (bitwise-and 1 31)))))
+            (vector-set! (JR.get-field f_developersBeginWidth this) _index (arithmetic-shift (JR.send _font jm_stringWidth_1 (vector-ref (JR.get-field f_developers this) _index)) (- (bitwise-and 1 31)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
+        (JR.set-field! f_myFontProcessor this (MyFontProcessor.jm_getInstance_0)))))
     (define/public (jm_getPaintableArrayInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_paintableArray this)))))
+        (jreturn (JR.get-field f_paintableArray this)))))
     (define/override (jm_paint_1 _graphics)
     (let ([_halfWidth JR.null][_infoSize JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
-        (set! _halfWidth (send (get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
-        (send _graphics jm_drawString_4 (get-field f_ABOUT this) (JR.i32 (- _halfWidth (get-field f_aboutBeginWidth this))) (JR.i32 (* 2 (get-field f_charHeight this))) (get-field f_anchor this))
-        (set! _infoSize (JR.length (get-field f_info this)))
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (set! _halfWidth (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_ABOUT this) (JR.i32 (- _halfWidth (JR.get-field f_aboutBeginWidth this))) (JR.i32 (* 2 (JR.get-field f_charHeight this))) (JR.get-field f_anchor this))
+        (set! _infoSize (JR.length (JR.get-field f_info this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _infoSize)
                 (let/ec jcontinue
-            (send _graphics jm_drawString_4 (vector-ref (get-field f_info this) _index) (JR.i32 (- _halfWidth (vector-ref (get-field f_infoBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ 4 _index)) (get-field f_charHeight this))) (get-field f_anchor this)))
+            (JR.send _graphics jm_drawString_4 (vector-ref (JR.get-field f_info this) _index) (JR.i32 (- _halfWidth (vector-ref (JR.get-field f_infoBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ 4 _index)) (JR.get-field f_charHeight this))) (JR.get-field f_anchor this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (set! _size (JR.length (get-field f_developers this)))
+        (set! _size (JR.length (JR.get-field f_developers this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send _graphics jm_drawString_4 (vector-ref (get-field f_developers this) _index) (JR.i32 (- _halfWidth (vector-ref (get-field f_developersBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ (JR.i32 (+ 5 _infoSize)) _index)) (get-field f_charHeight this))) (get-field f_anchor this)))
+            (JR.send _graphics jm_drawString_4 (vector-ref (JR.get-field f_developers this) _index) (JR.i32 (- _halfWidth (vector-ref (JR.get-field f_developersBeginWidth this) _index))) (JR.i32 (* (JR.i32 (+ (JR.i32 (+ 5 _infoSize)) _index)) (JR.get-field f_charHeight this))) (JR.get-field f_anchor this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AboutPaintable.jclassValue) AboutPaintable%)
 
@@ -93,23 +93,23 @@
 
 (define (AboutPaintable.jinit_2 this _info _developers)
   (Paintable.jinit_0 this)
-    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (set-field! f_ABOUT this (get-field f_ABOUT (CanvasStrings.jm_getInstance_0)))
+    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (JR.set-field! f_ABOUT this (JR.get-field f_ABOUT (CanvasStrings.jm_getInstance_0)))
     
     
-    (set-field! f_paintableArray this (vector this))
-    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (JR.set-field! f_paintableArray this (vector this))
+    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
     
     
     
     
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
-        (set-field! f_info this _info)
-        (set-field! f_infoBeginWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_info this))))
-        (set-field! f_developers this _developers)
-        (set-field! f_developersBeginWidth this (JR.newTypedArray #\I 0 (JR.length (get-field f_developers this)))))))
+        (JR.set-field! f_info this _info)
+        (JR.set-field! f_infoBeginWidth this (JR.newTypedArray #\I 0 (JR.length (JR.get-field f_info this))))
+        (JR.set-field! f_developers this _developers)
+        (JR.set-field! f_developersBeginWidth this (JR.newTypedArray #\I 0 (JR.length (JR.get-field f_developers this)))))))
 (define (AboutPaintable.jnew_2 _info _developers)
   (JR.clinitChain Paintable%)
   (define this (new AboutPaintable% [jclass "AboutPaintable"]))

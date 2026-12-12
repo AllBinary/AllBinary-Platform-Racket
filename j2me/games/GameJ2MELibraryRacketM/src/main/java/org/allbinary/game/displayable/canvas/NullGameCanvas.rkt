@@ -39,24 +39,24 @@
     (define/override (jm_setRunning_1 _running)
     (let ()
       (let/ec jreturn
-        (set-field! f_runningNull this _running))))
+        (JR.set-field! f_runningNull this _running))))
     (define/override (jm_isRunning_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_runningNull this)))))
+        (jreturn (JR.get-field f_runningNull this)))))
     (define/override (jm_pause_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setPaused_1 #t))))
+        (JR.send this jm_setPaused_1 #t))))
     (define/override (jm_unPause_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setPaused_1 #f))))
+        (JR.send this jm_setPaused_1 #f))))
     (define/override (jm_initCommands_1 _cmdListener)
     (let ()
       (let/ec jreturn
-        (send this jm_removeAllCommands_0)
-        (send this jm_setCommandListener_1 _cmdListener))))
+        (JR.send this jm_removeAllCommands_0)
+        (JR.send this jm_setCommandListener_1 _cmdListener))))
     (define/override (jm_buildGameInit_1 _isProgress)
     (let ()
       (let/ec jreturn (void))))
@@ -67,9 +67,9 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)) _e)))])
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_END_RUNNABLE (get-field f_commonStrings this)) this (get-field f_RUN (get-field f_commonStrings this)))))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_END_RUNNABLE (JR.get-field f_commonStrings this)) this (JR.get-field f_RUN (JR.get-field f_commonStrings this)))))))
     (define/override (jm_getType_0)
     (let ()
       (let/ec jreturn
@@ -82,7 +82,7 @@
 (define NullGameCanvas.jcell_instance 'jnone)
 (define (NullGameCanvas.jstatic_instance)
   (JR.clinitChain AllBinaryGameCanvas%)
-  (when (eq? NullGameCanvas.jcell_instance 'jnone) (set! NullGameCanvas.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? NullGameCanvas.jcell_instance 'jnone) (set! NullGameCanvas.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   NullGameCanvas.jcell_instance)
 (define (NullGameCanvas.jsetstatic_instance value)
   (JR.clinitChain AllBinaryGameCanvas%) (set! NullGameCanvas.jcell_instance value))
@@ -105,11 +105,11 @@
 
 (define (NullGameCanvas.jinit_1 this _gameLayerManager)
   (AllBinaryGameCanvas.jinit_5 this (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) _gameLayerManager (NoHighScoresFactory.jm_getInstance_0) (BasicBuildGameInitializerFactory.jstatic_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY) #f)
-    (set-field! f_runningNull this #t)
+    (JR.set-field! f_runningNull this #t)
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setWait_1 1200))))
+        (JR.send this jm_setWait_1 1200))))
 (define (NullGameCanvas.jnew_1 _gameLayerManager)
   (JR.clinitChain AllBinaryGameCanvas%)
   (define this (new NullGameCanvas% [jclass "NullGameCanvas"]))
@@ -121,7 +121,7 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (LogUtil.jm_getInstance_0) jm_put_4 (get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) "NullGameCanvas" (get-field f_GET_INSTANCE (CommonStrings.jm_getInstance_0)) _e)
+            (JR.send (LogUtil.jm_getInstance_0) jm_put_4 (JR.get-field f_EXCEPTION (CommonStrings.jm_getInstance_0)) "NullGameCanvas" (JR.get-field f_GET_INSTANCE (CommonStrings.jm_getInstance_0)) _e)
             (raise (JR.newException "RuntimeException"))))])
             (jreturn (NullGameCanvas.jnew_1 (AllBinaryGameLayerManager.jm_getNullInstance_0)))))))
 
@@ -129,7 +129,7 @@
   (JR.clinitChain AllBinaryGameCanvas%)
     (let ()
       (let/ec jreturn
-        (when (eq? (NullGameCanvas.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (NullGameCanvas.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! NullGameCanvas.jcell_instance (NullGameCanvas.jm_createNull_0))))
         (jreturn (NullGameCanvas.jstatic_instance)))))
@@ -139,8 +139,8 @@
     (let ([_nullGameCanvas JR.null])
       (let/ec jreturn
         (set! _nullGameCanvas (NullGameCanvas.jnew_1 _gameLayerManager))
-        (send _nullGameCanvas jm_setInitialized_1 #t)
-        (send _nullGameCanvas jm_setTitle_1 (NullGameCanvas.jstatic_NO_GAME))
+        (JR.send _nullGameCanvas jm_setInitialized_1 #t)
+        (JR.send _nullGameCanvas jm_setTitle_1 (NullGameCanvas.jstatic_NO_GAME))
         (jreturn _nullGameCanvas))))
 
 

@@ -25,11 +25,11 @@
     (define/public (jm_setLevel_1 _level)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this _level))))
+        (JR.set-field! f_level this _level))))
     (define/public (jm_getLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_level this)))))))
+        (jreturn (JR.get-field f_level this)))))))
 (define (GameDifficultyFactory.jclassValue) GameDifficultyFactory%)
 
 (define GameDifficultyFactory.jcell_instance 'jnone)
@@ -39,7 +39,7 @@
 (define (GameDifficultyFactory.jsetstatic_instance value) (set! GameDifficultyFactory.jcell_instance value))
 
 (define (GameDifficultyFactory.jinit_0 this)
-    (set-field! f_level this 0)
+    (JR.set-field! f_level this 0)
   (void))
 (define (GameDifficultyFactory.jnew_0)
   (define this (new GameDifficultyFactory% [jclass "GameDifficultyFactory"]))

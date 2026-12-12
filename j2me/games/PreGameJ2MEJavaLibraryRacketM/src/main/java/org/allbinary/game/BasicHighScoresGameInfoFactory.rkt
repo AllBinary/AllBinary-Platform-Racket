@@ -36,8 +36,8 @@
 (define (BasicHighScoresGameInfoFactory.jsetstatic_SINGLETON value) (set! BasicHighScoresGameInfoFactory.jcell_SINGLETON value))
 
 (define (BasicHighScoresGameInfoFactory.jinit_0 this)
-    (set-field! f_MULTI_PLAYER_SERVER this (GameInfo.jnew_5 (get-field f_MULTI_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
-    (set-field! f_SINGLE_PLAYER_SERVER this (GameInfo.jnew_5 (get-field f_SINGLE_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
+    (JR.set-field! f_MULTI_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_MULTI_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
+    (JR.set-field! f_SINGLE_PLAYER_SERVER this (GameInfo.jnew_5 (JR.get-field f_SINGLE_PLAYER (GameTypeFactory.jm_getInstance_0)) (GameMode.jstatic_SERVER) (JR.get-field f_PLAYER_TYPE_ONE (PlayerTypesFactory.jm_getInstance_0)) 0 0))
   (void))
 (define (BasicHighScoresGameInfoFactory.jnew_0)
   (define this (new BasicHighScoresGameInfoFactory% [jclass "BasicHighScoresGameInfoFactory"]))

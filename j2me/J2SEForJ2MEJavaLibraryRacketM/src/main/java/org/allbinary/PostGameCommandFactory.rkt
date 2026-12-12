@@ -25,7 +25,7 @@
     (define/public (jm_addCommands_1 _canvas)
     (let ()
       (let/ec jreturn
-        (send (MultiPlayerGameFeatureFactory.jm_getInstance_0) jm_addCommands_1 _canvas))))))
+        (JR.send (MultiPlayerGameFeatureFactory.jm_getInstance_0) jm_addCommands_1 _canvas))))))
 (define (PostGameCommandFactory.jclassValue) PostGameCommandFactory%)
 
 (define PostGameCommandFactory.jcell_instance 'jnone)

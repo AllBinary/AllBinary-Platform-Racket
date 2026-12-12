@@ -35,13 +35,13 @@
     (define/public (jm_visit_1 _lifeInterface)
     (let ()
       (let/ec jreturn
-        (send _lifeInterface jm_add_1 (JR.i16 1)))))))
+        (JR.send _lifeInterface jm_add_1 (JR.i16 1)))))))
 (define (LifeLayer.jclassValue) LifeLayer%)
 
 (JR.registerClass! LifeLayer% AllBinaryLayer% #f)
 
 (define (LifeLayer.jinit_0 this)
-  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
+  (AllBinaryLayer.jinit_3 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
         (void))))

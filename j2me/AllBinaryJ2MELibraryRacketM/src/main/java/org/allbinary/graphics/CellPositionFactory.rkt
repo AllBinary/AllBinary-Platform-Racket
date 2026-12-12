@@ -35,14 +35,14 @@
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 "Init: columns: ")
-        (send _stringBuffer jm_appendint_1 _columns)
-        (send _stringBuffer jm_append_1 " rows: ")
-        (send _stringBuffer jm_appendint_1 _rows)
-        (send (get-field f_logUtil this) jm_putF_3 (send _stringBuffer jm_toString_0) this (get-field f_INIT _commonStrings))
-        (set-field! f_cellPositionArray this (JR.newArray JR.null _columns _rows))
-        (set-field! f_columns this _columns)
-        (set-field! f_rows this _rows)
+        (JR.send _stringBuffer jm_append_1 "Init: columns: ")
+        (JR.send _stringBuffer jm_appendint_1 _columns)
+        (JR.send _stringBuffer jm_append_1 " rows: ")
+        (JR.send _stringBuffer jm_appendint_1 _rows)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _stringBuffer jm_toString_0) this (JR.get-field f_INIT _commonStrings))
+        (JR.set-field! f_cellPositionArray this (JR.newArray JR.null _columns _rows))
+        (JR.set-field! f_columns this _columns)
+        (JR.set-field! f_rows this _rows)
         (begin
             (set! _column 0)
             (let/ec jbreak (let jloop () (when (< _column _columns)
@@ -51,7 +51,7 @@
                 (set! _row 0)
                 (let/ec jbreak (let jloop () (when (< _row _rows)
                     (let/ec jcontinue
-                (send this jm_createInstance_2 _column _row))
+                (JR.send this jm_createInstance_2 _column _row))
                     (set! _row (JR.i32 (+ _row 1))) (jloop))))))
                 (set! _column (JR.i32 (+ _column 1))) (jloop))))))))
     (define/public (jm_getInstanceColRow_2 _i_column _i_row)
@@ -59,26 +59,26 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (send (send (send (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 "columns: ") jm_appendint_1 (send this jm_getColumns_0)) jm_append_1 " rows: ") jm_appendint_1 (send this jm_getRows_0)) jm_append_1 " col: ") jm_appendint_1 _i_column) jm_append_1 " row: ") jm_appendint_1 _i_row) jm_toString_0) this (get-field f_GET_INSTANCE _commonStrings) _e)
-            (jreturn (get-field f_NONE this)))])
-            (jreturn (vector-ref (vector-ref (get-field f_cellPositionArray this) _i_column) _i_row))))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "columns: ") jm_appendint_1 (JR.send this jm_getColumns_0)) jm_append_1 " rows: ") jm_appendint_1 (JR.send this jm_getRows_0)) jm_append_1 " col: ") jm_appendint_1 _i_column) jm_append_1 " row: ") jm_appendint_1 _i_row) jm_toString_0) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
+            (jreturn (JR.get-field f_NONE this)))])
+            (jreturn (vector-ref (vector-ref (JR.get-field f_cellPositionArray this) _i_column) _i_row))))))
     (define/public (jm_createInstance_2 _i_column _i_row)
     (let ([_cellPositionCanBeNull JR.null])
       (let/ec jreturn
-        (set! _cellPositionCanBeNull (vector-ref (vector-ref (get-field f_cellPositionArray this) _i_column) _i_row))
+        (set! _cellPositionCanBeNull (vector-ref (vector-ref (JR.get-field f_cellPositionArray this) _i_column) _i_row))
         (when (JR.null? _cellPositionCanBeNull)
             (begin
-            (set! _cellPositionCanBeNull (CellPosition.jnew_4 _i_column _i_row (get-field f_columns this) (get-field f_rows this)))
-            (vector-set! (vector-ref (get-field f_cellPositionArray this) _i_column) _i_row _cellPositionCanBeNull)))
+            (set! _cellPositionCanBeNull (CellPosition.jnew_4 _i_column _i_row (JR.get-field f_columns this) (JR.get-field f_rows this)))
+            (vector-set! (vector-ref (JR.get-field f_cellPositionArray this) _i_column) _i_row _cellPositionCanBeNull)))
         (jreturn _cellPositionCanBeNull))))
     (define/public (jm_getColumns_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_columns this)))))
+        (jreturn (JR.get-field f_columns this)))))
     (define/public (jm_getRows_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rows this)))))))
+        (jreturn (JR.get-field f_rows this)))))))
 (define (CellPositionFactory.jclassValue) CellPositionFactory%)
 
 (define CellPositionFactory.jcell_SINGLETON 'jnone)
@@ -88,9 +88,9 @@
 (define (CellPositionFactory.jsetstatic_SINGLETON value) (set! CellPositionFactory.jcell_SINGLETON value))
 
 (define (CellPositionFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_NONE this (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
-    (set-field! f_cellPositionArray this (JR.newArray JR.null 0 0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_NONE this (CellPosition.jnew_4 (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1)) (JR.i32 (- 1))))
+    (JR.set-field! f_cellPositionArray this (JR.newArray JR.null 0 0))
     
     
     (let ()

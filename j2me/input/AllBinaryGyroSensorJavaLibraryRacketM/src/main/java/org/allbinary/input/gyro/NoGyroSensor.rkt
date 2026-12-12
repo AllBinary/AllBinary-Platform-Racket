@@ -43,7 +43,7 @@
   (AllBinaryOrientationSensor.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this))))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this))))))
 (define (NoGyroSensor.jnew_0)
   (JR.clinitChain AllBinaryOrientationSensor%)
   (define this (new NoGyroSensor% [jclass "NoGyroSensor"]))

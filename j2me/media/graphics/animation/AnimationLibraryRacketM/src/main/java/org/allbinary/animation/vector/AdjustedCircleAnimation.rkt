@@ -30,24 +30,24 @@
     (define/public (jm_initXY_2 _xAdjustment _yAdjustment)
     (let ()
       (let/ec jreturn
-        (set-field! f_xAdjustment this _xAdjustment)
-        (set-field! f_yAdjustment this _yAdjustment))))
+        (JR.set-field! f_xAdjustment this _xAdjustment)
+        (JR.set-field! f_yAdjustment this _yAdjustment))))
     (define/public (jm_init_1 _innerWidth)
     (let ([_widthPortion JR.null])
       (let/ec jreturn
         (if (AndroidUtil.jm_isAndroid_0)
             (begin
             (set! _widthPortion (JR.idiv (JR.i32 (* (JR.idiv _innerWidth 3) 10)) 7))
-            (set-field! f_xAdjustment this (JR.i32 (- (JR.i32 (- (arithmetic-shift (get-field f_width this) (- (bitwise-and 1 31))) _widthPortion)))))
-            (set-field! f_yAdjustment this (get-field f_xAdjustment this)))
+            (JR.set-field! f_xAdjustment this (JR.i32 (- (JR.i32 (- (arithmetic-shift (JR.get-field f_width this) (- (bitwise-and 1 31))) _widthPortion)))))
+            (JR.set-field! f_yAdjustment this (JR.get-field f_xAdjustment this)))
             (begin
-            (set-field! f_xAdjustment this (JR.i32 (- (JR.i32 (- (arithmetic-shift (get-field f_width this) (- (bitwise-and 1 31))) _innerWidth)))))
-            (set-field! f_yAdjustment this (get-field f_xAdjustment this)))))))
+            (JR.set-field! f_xAdjustment this (JR.i32 (- (JR.i32 (- (arithmetic-shift (JR.get-field f_width this) (- (bitwise-and 1 31))) _innerWidth)))))
+            (JR.set-field! f_yAdjustment this (JR.get-field f_xAdjustment this)))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
-        (send _graphics jm_drawArc_6 (JR.i32 (+ _x (get-field f_xAdjustment this))) (JR.i32 (+ _y (get-field f_yAdjustment this))) (get-field f_width this) (get-field f_height this) 0 (get-field f_TOTAL_ANGLE this)))))))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.send this jm_getBasicColorP_0) (JR.send this jm_getColor_0))
+        (JR.send _graphics jm_drawArc_6 (JR.i32 (+ _x (JR.get-field f_xAdjustment this))) (JR.i32 (+ _y (JR.get-field f_yAdjustment this))) (JR.get-field f_width this) (JR.get-field f_height this) 0 (JR.get-field f_TOTAL_ANGLE this)))))))
 (define (AdjustedCircleAnimation.jclassValue) AdjustedCircleAnimation%)
 (JR.registerType "AdjustedCircleAnimation" AdjustedCircleAnimation%)
 
@@ -71,7 +71,7 @@
     (let ([_adjustedCircleAnimation JR.null])
       (let/ec jreturn
         (set! _adjustedCircleAnimation (AdjustedCircleAnimation.jnew_3 _width _height _basicColor))
-        (send _adjustedCircleAnimation jm_initXY_2 _xAdjustment _yAdjustment)
+        (JR.send _adjustedCircleAnimation jm_initXY_2 _xAdjustment _yAdjustment)
         (jreturn _adjustedCircleAnimation))))
 
 (define (AdjustedCircleAnimation.jm_createW_4 _width _height _innerWidth _basicColor)
@@ -79,7 +79,7 @@
     (let ([_adjustedCircleAnimation JR.null])
       (let/ec jreturn
         (set! _adjustedCircleAnimation (AdjustedCircleAnimation.jnew_3 _width _height _basicColor))
-        (send _adjustedCircleAnimation jm_init_1 _innerWidth)
+        (JR.send _adjustedCircleAnimation jm_init_1 _innerWidth)
         (jreturn _adjustedCircleAnimation))))
 
 

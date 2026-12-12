@@ -27,11 +27,11 @@
     (define/public (jm_getWhatChanged_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_whatChanged this)))))
+        (jreturn (JR.get-field f_whatChanged this)))))
     (define/public (jm_getGameOption_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSource_0)))))))
+        (jreturn (JR.send this jm_getSource_0)))))))
 (define (GameFeatureEvent.jclassValue) GameFeatureEvent%)
 
 (JR.registerClass! GameFeatureEvent% AllBinaryEventObject% #f)
@@ -42,7 +42,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_whatChanged this _whatChanged))))
+        (JR.set-field! f_whatChanged this _whatChanged))))
 (define (GameFeatureEvent.jnew_2 _anyType _whatChanged)
   (JR.clinitChain AllBinaryEventObject%)
   (define this (new GameFeatureEvent% [jclass "GameFeatureEvent"]))

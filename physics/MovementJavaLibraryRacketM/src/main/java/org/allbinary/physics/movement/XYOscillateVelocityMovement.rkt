@@ -33,28 +33,28 @@
     (let ()
       (let/ec jreturn
         (super jm_process_1 _layer)
-        (if (< (get-field f_oscillate this) (get-field f_oscillateMin this))
+        (if (< (JR.get-field f_oscillate this) (JR.get-field f_oscillateMin this))
             (begin
-            (set-field! f_oscillatePositive this #t)
-            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityYBasicDecimalP_0) jm_addint_1 3000))
-            (when (> (get-field f_oscillate this) (get-field f_oscillateMax this))
+            (JR.set-field! f_oscillatePositive this #t)
+            (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityYBasicDecimalP_0) jm_addint_1 3000))
+            (when (> (JR.get-field f_oscillate this) (JR.get-field f_oscillateMax this))
             (begin
-            (set-field! f_oscillatePositive this #f)
-            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityYBasicDecimalP_0) jm_subtractint_1 3000))))
-        (if (get-field f_oscillatePositive this)
+            (JR.set-field! f_oscillatePositive this #f)
+            (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityYBasicDecimalP_0) jm_subtractint_1 3000))))
+        (if (JR.get-field f_oscillatePositive this)
             (begin
-            (set-field! f_oscillate this (JR.i32 (+ (get-field f_oscillate this) 1)))
-            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_addint_1 5000))
+            (JR.set-field! f_oscillate this (JR.i32 (+ (JR.get-field f_oscillate this) 1)))
+            (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_addint_1 5000))
             (begin
-            (set-field! f_oscillate this (JR.i32 (- (get-field f_oscillate this) 1)))
-            (send (send (send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_subtractint_1 5000))))))))
+            (JR.set-field! f_oscillate this (JR.i32 (- (JR.get-field f_oscillate this) 1)))
+            (JR.send (JR.send (JR.send this jm_getVelocityProperties_0) jm_getVelocityXBasicDecimalP_0) jm_subtractint_1 5000))))))))
 (define (XYOscillateVelocityMovement.jclassValue) XYOscillateVelocityMovement%)
 (JR.registerType "XYOscillateVelocityMovement" XYOscillateVelocityMovement%)
 
 (JR.registerClass! XYOscillateVelocityMovement% BasicConstantVelocityMovement% #f)
 
 (define (XYOscillateVelocityMovement.jinit_3 this _speedBasicDecimal _oscillateMin _oscillateMax)
-  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (send _speedBasicDecimal jm_getUnscaled_0))))
+  (BasicConstantVelocityMovement.jinit_2 this _speedBasicDecimal (VelocityProperties.jnew_2 (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0)) (JR.i32 (JR.send _speedBasicDecimal jm_getUnscaled_0))))
     
     
     
@@ -62,8 +62,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_oscillateMin this _oscillateMin)
-        (set-field! f_oscillateMax this _oscillateMax))))
+        (JR.set-field! f_oscillateMin this _oscillateMin)
+        (JR.set-field! f_oscillateMax this _oscillateMax))))
 (define (XYOscillateVelocityMovement.jnew_3 _speedBasicDecimal _oscillateMin _oscillateMax)
   (JR.clinitChain BasicConstantVelocityMovement%)
   (define this (new XYOscillateVelocityMovement% [jclass "XYOscillateVelocityMovement"]))

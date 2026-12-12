@@ -34,14 +34,14 @@
         (when (eq? _log (LogFactory.jstatic_LOG))
             (begin
             (jreturn (void))))
-        (set! _exception (send _log jm_getThrowable_0))
+        (set! _exception (JR.send _log jm_getThrowable_0))
         (when (JR.null? _exception)
             (begin
             (jreturn (void))))
-        (set! _specialMessage (send _log jm_getSpecialMessage_0))
-        (set! _anyType (send _log jm_getObject_0))
-        (set! _functionName (send _log jm_getFunctionName_0))
-        (send this jm_put_4 _specialMessage _anyType _functionName _exception))))
+        (set! _specialMessage (JR.send _log jm_getSpecialMessage_0))
+        (set! _anyType (JR.send _log jm_getObject_0))
+        (set! _functionName (JR.send _log jm_getFunctionName_0))
+        (JR.send this jm_put_4 _specialMessage _anyType _functionName _exception))))
     (define/public (jm_putF_3 _specialMessage _anyType _functionName)
     (let ()
       (let/ec jreturn (void))))
@@ -51,12 +51,12 @@
     (define/public (jm_put_4 _specialMessage _anyType _functionName _exception)
     (let ([_className JR.null][_message JR.null])
       (let/ec jreturn
-        (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
+        (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
         (when (not (JR.null? (JR.className _anyType)))
             (begin
             (set! _className (JR.className _anyType))))
-        (set! _message (send (get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
-        (JR.print (get-field f_LOG_SUCCESS this))
+        (set! _message (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
+        (JR.print (JR.get-field f_LOG_SUCCESS this))
         (JR.println _message))))))
 (define (LogUtil.jclassValue) LogUtil%)
 
@@ -67,8 +67,8 @@
 (define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
 (define (LogUtil.jinit_0 this)
-    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
-    (set-field! f_LOG_SUCCESS this "org.allbinary: ")
+    (JR.set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (JR.set-field! f_LOG_SUCCESS this "org.allbinary: ")
     (let ()
       (let/ec jreturn (void))))
 (define (LogUtil.jnew_0)

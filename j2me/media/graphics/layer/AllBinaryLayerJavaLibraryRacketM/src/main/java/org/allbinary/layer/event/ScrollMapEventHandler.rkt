@@ -27,7 +27,7 @@
     (let ([_scrollMapEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _scrollMapEventListenerInterface _eventListenerInterface)
-        (send _scrollMapEventListenerInterface jm_onMoveEvent_1 _eventObject))))))
+        (JR.send _scrollMapEventListenerInterface jm_onMoveEvent_1 _eventObject))))))
 (define (ScrollMapEventHandler.jclassValue) ScrollMapEventHandler%)
 
 (JR.registerClass! ScrollMapEventHandler% BasicEventHandler% #f)

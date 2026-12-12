@@ -43,7 +43,7 @@
       [janon (new (class NullShaderComposite% (super-new)
         (define/override (jm_init_1 _gl) (janon_m1 this _gl))) [jclass "NullShaderComposite"])])
     (JR.clinitChain NullShaderComposite%)
-    (NullShaderComposite.jinit_8 janon (get-field f_VERSION_2_0 (OpenGLCapabilities.jm_getInstance_0)) (vector (Shader.jnew_0) (Shader.jnew_0)) (CompositeShaderUpdater.jm_getInstance_0) (ShaderInitializer.jm_getInstance_0) (ModelViewProjection.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (NullShaderComposite.jinit_8 janon (JR.get-field f_VERSION_2_0 (OpenGLCapabilities.jm_getInstance_0)) (vector (Shader.jnew_0) (Shader.jnew_0)) (CompositeShaderUpdater.jm_getInstance_0) (ShaderInitializer.jm_getInstance_0) (ModelViewProjection.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0) (NullOpenGLProcessorFactory.jm_getInstance_0))
     janon)))
   NullShaderComposite.jcell_instance)
 (define (NullShaderComposite.jsetstatic_instance value)
@@ -54,7 +54,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_useProgramShaderOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0)))))
+        (JR.set-field! f_useProgramShaderOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0)))))
 (define (NullShaderComposite.jnew_8 _requiresOpenGLVersion _shaderArray _compositeShaderUpdater _shaderInitializer _modelViewProjection _colorOpenGLProcessor _vertexOpenGLProcessor _disableProgramShaderOpenGLProcessor)
   (JR.clinitChain ShaderComposite%)
   (define this (new NullShaderComposite% [jclass "NullShaderComposite"]))

@@ -34,7 +34,7 @@
     (define/override (jm_isFeature_0)
     (let ()
       (let/ec jreturn
-        (if (send (Features.jm_getInstance_0) jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
             (jreturn #t))
             (begin

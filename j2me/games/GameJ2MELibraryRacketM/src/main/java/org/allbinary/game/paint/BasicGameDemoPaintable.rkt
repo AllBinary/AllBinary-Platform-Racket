@@ -33,32 +33,32 @@
       (let/ec jreturn
         (if (= _state 0)
             (begin
-            (send this jm_setCurrentStatePaintable_1 (send this jm_getMainDemoStatePaintable_0)))
+            (JR.send this jm_setCurrentStatePaintable_1 (JR.send this jm_getMainDemoStatePaintable_0)))
             (if (= _state 1)
             (begin
-            (send this jm_setCurrentStatePaintable_1 (get-field f_helpPaintableInterface this)))
+            (JR.send this jm_setCurrentStatePaintable_1 (JR.get-field f_helpPaintableInterface this)))
             (begin
-            (send this jm_setCurrentStatePaintable_1 (get-field f_ownershipPaintable this))))))))
+            (JR.send this jm_setCurrentStatePaintable_1 (JR.get-field f_ownershipPaintable this))))))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (send this jm_getCurrentStatePaintable_0) jm_paint_1 _graphics))))
+        (JR.send (JR.send this jm_getCurrentStatePaintable_0) jm_paint_1 _graphics))))
     (define/public (jm_getHelpPaintableInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_helpPaintableInterface this)))))
+        (jreturn (JR.get-field f_helpPaintableInterface this)))))
     (define/public (jm_setCurrentStatePaintable_1 _currentStatePaintable)
     (let ()
       (let/ec jreturn
-        (set-field! f_currentStatePaintable this _currentStatePaintable))))
+        (JR.set-field! f_currentStatePaintable this _currentStatePaintable))))
     (define/public (jm_getCurrentStatePaintable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_currentStatePaintable this)))))
+        (jreturn (JR.get-field f_currentStatePaintable this)))))
     (define/public (jm_getMainDemoStatePaintable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_mainDemoStatePaintable this)))))))
+        (jreturn (JR.get-field f_mainDemoStatePaintable this)))))))
 (define (BasicGameDemoPaintable.jclassValue) BasicGameDemoPaintable%)
 
 (JR.registerClass! BasicGameDemoPaintable% StatePaintable% #f)
@@ -68,13 +68,13 @@
     
     
     
-    (set-field! f_currentStatePaintable this (NullPaintable.jm_getInstance_0))
+    (JR.set-field! f_currentStatePaintable this (NullPaintable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_mainDemoStatePaintable this _mainDemoStatePaintable)
-        (send this jm_setCurrentStatePaintable_1 (NullPaintable.jm_getInstance_0))
-        (set-field! f_ownershipPaintable this _ownershipPaintable)
-        (set-field! f_helpPaintableInterface this _helpPaintableInterface))))
+        (JR.set-field! f_mainDemoStatePaintable this _mainDemoStatePaintable)
+        (JR.send this jm_setCurrentStatePaintable_1 (NullPaintable.jm_getInstance_0))
+        (JR.set-field! f_ownershipPaintable this _ownershipPaintable)
+        (JR.set-field! f_helpPaintableInterface this _helpPaintableInterface))))
 (define (BasicGameDemoPaintable.jnew_3 _mainDemoStatePaintable _ownershipPaintable _helpPaintableInterface)
   (JR.clinitChain StatePaintable%)
   (define this (new BasicGameDemoPaintable% [jclass "BasicGameDemoPaintable"]))

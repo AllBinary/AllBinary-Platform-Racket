@@ -26,12 +26,12 @@
     (let ([_vector JR.null])
       (let/ec jreturn
         (set! _vector _anyType)
-        (jreturn (send _vector jm_size_0)))))
+        (jreturn (JR.send _vector jm_size_0)))))
     (define/public (jm_elementAt_2 _anyType _index)
     (let ([_vector JR.null])
       (let/ec jreturn
         (set! _vector _anyType)
-        (jreturn (send _vector jm_elementAt_1 _index)))))))
+        (jreturn (JR.send _vector jm_elementAt_1 _index)))))))
 (define (VectorUtil.jclassValue) VectorUtil%)
 
 (define VectorUtil.jcell_instance 'jnone)

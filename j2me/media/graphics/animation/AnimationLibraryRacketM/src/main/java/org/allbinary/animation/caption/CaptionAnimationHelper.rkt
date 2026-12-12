@@ -38,7 +38,7 @@
     (define/override (jm_isShowing_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (get-field f_animation this) (get-field f_captionAnimation this))
+        (if (eq? (JR.get-field f_animation this) (JR.get-field f_captionAnimation this))
             (begin
             (jreturn #t))
             (begin
@@ -46,20 +46,20 @@
     (define/override (jm_tick_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_timeHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_timeHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
-            (set-field! f_animation this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))))
+            (JR.set-field! f_animation this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))))
     (define/override (jm_update_2 _message _basicColor)
     (let ()
       (let/ec jreturn
-        (send (get-field f_textAnimation this) jm_setBasicColorP_1 _basicColor)
-        (send (get-field f_textAnimation this) jm_setText_1 _message)
-        (set-field! f_animation this (get-field f_captionAnimation this))
-        (send (get-field f_timeHelper this) jm_setStartTimeTNT_0))))
+        (JR.send (JR.get-field f_textAnimation this) jm_setBasicColorP_1 _basicColor)
+        (JR.send (JR.get-field f_textAnimation this) jm_setText_1 _message)
+        (JR.set-field! f_animation this (JR.get-field f_captionAnimation this))
+        (JR.send (JR.get-field f_timeHelper this) jm_setStartTimeTNT_0))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animation this) jm_paintXY_3 _graphics _x _y))))))
+        (JR.send (JR.get-field f_animation this) jm_paintXY_3 _graphics _x _y))))))
 (define (CaptionAnimationHelper.jclassValue) CaptionAnimationHelper%)
 (JR.registerType "CaptionAnimationHelper" CaptionAnimationHelper%)
 
@@ -67,13 +67,13 @@
 
 (define (CaptionAnimationHelper.jinit_5 this _captionAnimation _captionDx _captionDy _dx _dy)
   (CaptionAnimationHelperBase.jinit_0 this)
-    (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 620))
-    (set-field! f_textAnimation this (TextAnimation.jnew_2 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (AnimationBehavior.jm_getInstance_0)))
+    (JR.set-field! f_timeHelper this (TimeDelayHelper.jnew_1 620))
+    (JR.set-field! f_textAnimation this (TextAnimation.jnew_2 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (AnimationBehavior.jm_getInstance_0)))
     
-    (set-field! f_animation this (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (JR.set-field! f_animation this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     (let ()
       (let/ec jreturn
-        (set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (get-field f_textAnimation this) _captionDx _captionDy _dx _dy)))))
+        (JR.set-field! f_captionAnimation this (CaptionAnimation.jnew_6 _captionAnimation (JR.get-field f_textAnimation this) _captionDx _captionDy _dx _dy)))))
 (define (CaptionAnimationHelper.jnew_5 _captionAnimation _captionDx _captionDy _dx _dy)
   (JR.clinitChain CaptionAnimationHelperBase%)
   (define this (new CaptionAnimationHelper% [jclass "CaptionAnimationHelper"]))

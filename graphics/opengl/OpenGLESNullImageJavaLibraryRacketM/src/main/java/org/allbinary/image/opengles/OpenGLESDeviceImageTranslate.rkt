@@ -31,11 +31,11 @@
     (define/override (jm_translate_4 _gl _openGLESImage _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (+ (get-field f_translateX this) (* (get-field f_scaleX (get-field f_openGLESImageProperties _openGLESImage)) _x)) (+ (get-field f_translateY this) (* (get-field f_scaleY (get-field f_openGLESImageProperties _openGLESImage)) _y))))))
+        (JR.send (JR.get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (+ (JR.get-field f_translateX this) (* (JR.get-field f_scaleX (JR.get-field f_openGLESImageProperties _openGLESImage)) _x)) (+ (JR.get-field f_translateY this) (* (JR.get-field f_scaleY (JR.get-field f_openGLESImageProperties _openGLESImage)) _y))))))
     (define/override (jm_translate2_2 _gl _openGLESImage)
     (let ()
       (let/ec jreturn
-        (send (get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (get-field f_translateX2 this) (get-field f_translateY2 this)))))))
+        (JR.send (JR.get-field f_imageProcessor _openGLESImage) jm_translate_3 _gl (JR.get-field f_translateX2 this) (JR.get-field f_translateY2 this)))))))
 (define (OpenGLESDeviceImageTranslate.jclassValue) OpenGLESDeviceImageTranslate%)
 (JR.registerType "OpenGLESDeviceImageTranslate" OpenGLESDeviceImageTranslate%)
 
@@ -43,10 +43,10 @@
 
 (define (OpenGLESDeviceImageTranslate.jinit_0 this)
   (OpenGLESImageTranslate.jinit_0 this)
-    (set-field! f_translateX this 0.0)
-    (set-field! f_translateY this 0.0)
-    (set-field! f_translateX2 this 0.0)
-    (set-field! f_translateY2 this 0.0)
+    (JR.set-field! f_translateX this 0.0)
+    (JR.set-field! f_translateY this 0.0)
+    (JR.set-field! f_translateX2 this 0.0)
+    (JR.set-field! f_translateY2 this 0.0)
   (void))
 (define (OpenGLESDeviceImageTranslate.jnew_0)
   (JR.clinitChain OpenGLESImageTranslate%)

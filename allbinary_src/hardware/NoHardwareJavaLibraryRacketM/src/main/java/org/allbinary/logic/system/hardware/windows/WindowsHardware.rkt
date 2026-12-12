@@ -76,7 +76,7 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_compareTo_1 _hardwareInterface)
     (let ()
       (let/ec jreturn
@@ -84,7 +84,7 @@
     (define/public (jm_difference_1 _hardwareInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))))
 (define (WindowsHardware.jclassValue) WindowsHardware%)
 
 (define (WindowsHardware.jinit_0 this)

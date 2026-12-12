@@ -39,66 +39,66 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
-            (set! _healthInterfaceCompositeInterface (get-field f_ownerLayerInterface this))
-            (when (send (send _healthInterfaceCompositeInterface jm_getHealthInterface_0) jm_isAlive_0)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
+            (set! _healthInterfaceCompositeInterface (JR.get-field f_ownerLayerInterface this))
+            (when (JR.send (JR.send _healthInterfaceCompositeInterface jm_getHealthInterface_0) jm_isAlive_0)
                 (begin
-                (send _pickupProcessorInterface jm_process_1 (get-field f_ownerLayerInterface this))))))))
+                (JR.send _pickupProcessorInterface jm_process_1 (JR.get-field f_ownerLayerInterface this))))))))
     (define/public (jm_doPickupLayer_1 _pickupLayerInterface)
     (let ([_pickedUpLayerInterfaceFactoryInterface JR.null][_pickedUpLayerType JR.null][_pickedUpLayerTypeFactory JR.null][_pickupProcessorInterface JR.null][_collidableDestroyableDamageableLayer JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_putOE_4 (get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
-            (set! _pickedUpLayerInterfaceFactoryInterface (send _pickupLayerInterface jm_getPickedUpLayerInterfaceFactoryInterface_0))
-            (set! _pickedUpLayerType (send _pickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerType_0))
+            (PreLogUtil.jm_putOE_4 (JR.get-field f_EXCEPTION _commonStrings) this "doPickup" _e)))])
+            (set! _pickedUpLayerInterfaceFactoryInterface (JR.send _pickupLayerInterface jm_getPickedUpLayerInterfaceFactoryInterface_0))
+            (set! _pickedUpLayerType (JR.send _pickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerType_0))
             (set! _pickedUpLayerTypeFactory (PickedUpLayerTypeFactory.jm_getInstance_0))
-            (if (or (or (or (eq? _pickedUpLayerType (get-field f_BEAM _pickedUpLayerTypeFactory)) (eq? _pickedUpLayerType (get-field f_MINE _pickedUpLayerTypeFactory))) (eq? _pickedUpLayerType (get-field f_PROJECTILE _pickedUpLayerTypeFactory))) (eq? _pickedUpLayerType (get-field f_ENHANCEMENT _pickedUpLayerTypeFactory)))
+            (if (or (or (or (eq? _pickedUpLayerType (JR.get-field f_BEAM _pickedUpLayerTypeFactory)) (eq? _pickedUpLayerType (JR.get-field f_MINE _pickedUpLayerTypeFactory))) (eq? _pickedUpLayerType (JR.get-field f_PROJECTILE _pickedUpLayerTypeFactory))) (eq? _pickedUpLayerType (JR.get-field f_ENHANCEMENT _pickedUpLayerTypeFactory)))
                 (begin
-                (send this jm_add_1 _pickedUpLayerInterfaceFactoryInterface))
-                (if (eq? (send _pickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerType_0) (get-field f_PART _pickedUpLayerTypeFactory))
+                (JR.send this jm_add_1 _pickedUpLayerInterfaceFactoryInterface))
+                (if (eq? (JR.send _pickedUpLayerInterfaceFactoryInterface jm_getPickedUpLayerType_0) (JR.get-field f_PART _pickedUpLayerTypeFactory))
                 (begin
-                (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
-                (send _collidableDestroyableDamageableLayer jm_addPart_1 _pickedUpLayerInterfaceFactoryInterface))
-                (if (eq? _pickedUpLayerType (get-field f_NONE _pickedUpLayerTypeFactory))
+                (set! _collidableDestroyableDamageableLayer (JR.get-field f_ownerLayerInterface this))
+                (JR.send _collidableDestroyableDamageableLayer jm_addPart_1 _pickedUpLayerInterfaceFactoryInterface))
+                (if (eq? _pickedUpLayerType (JR.get-field f_NONE _pickedUpLayerTypeFactory))
                 (begin
                 (void))
                 (begin
                 (set! _pickupProcessorInterface _pickedUpLayerInterfaceFactoryInterface)
-                (send this jm_doPickup_1 _pickupProcessorInterface)))))
-            (send _pickupLayerInterface jm_setPickedUp_0)))))
+                (JR.send this jm_doPickup_1 _pickupProcessorInterface)))))
+            (JR.send _pickupLayerInterface jm_setPickedUp_0)))))
     (define/public (jm_add_1 _countedPickedUpLayerInterfaceFactoryInterface)
     (let ([_partIndex JR.null])
       (let/ec jreturn
-        (set! _partIndex (JR.i32 (+ (send _countedPickedUpLayerInterfaceFactoryInterface jm_getId_0) (get-field f_countedIndex this))))
-        (send this jm_addAt_2 _countedPickedUpLayerInterfaceFactoryInterface _partIndex))))
+        (set! _partIndex (JR.i32 (+ (JR.send _countedPickedUpLayerInterfaceFactoryInterface jm_getId_0) (JR.get-field f_countedIndex this))))
+        (JR.send this jm_addAt_2 _countedPickedUpLayerInterfaceFactoryInterface _partIndex))))
     (define/public (jm_addAt_2 _countedPickedUpLayerInterfaceFactoryInterface _partIndex)
     (let ([_collidableDestroyableDamageableLayer JR.null][_countedLayerInterfaceFactory JR.null])
       (let/ec jreturn
-        (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
-        (set! _countedLayerInterfaceFactory (vector-ref (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _partIndex))
-        (send _countedLayerInterfaceFactory jm_setTotal_1 (JR.i32 (+ (send _countedLayerInterfaceFactory jm_getTotal_0) (send _countedPickedUpLayerInterfaceFactoryInterface jm_getTotal_0)))))))
+        (set! _collidableDestroyableDamageableLayer (JR.get-field f_ownerLayerInterface this))
+        (set! _countedLayerInterfaceFactory (vector-ref (JR.send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _partIndex))
+        (JR.send _countedLayerInterfaceFactory jm_setTotal_1 (JR.i32 (+ (JR.send _countedLayerInterfaceFactory jm_getTotal_0) (JR.send _countedPickedUpLayerInterfaceFactoryInterface jm_getTotal_0)))))))
     (define/public (jm_getFirstAvailableCountedLayerInterfaceFactory_1 _pickedUpLayerTypeArray)
     (let ([_collidableDestroyableDamageableLayer JR.null][_partInterfaceArray JR.null][_size JR.null][_nextCountedLayerInterfaceFactory JR.null][_countedPickedUpLayerInterfaceFactory JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
-        (set! _partInterfaceArray (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
+        (set! _collidableDestroyableDamageableLayer (JR.get-field f_ownerLayerInterface this))
+        (set! _partInterfaceArray (JR.send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
         (set! _size (JR.length _partInterfaceArray))
         (set! _nextCountedLayerInterfaceFactory JR.null)
         (set! _countedPickedUpLayerInterfaceFactory JR.null)
         (begin
-            (set! _index (get-field f_countedIndex this))
+            (set! _index (JR.get-field f_countedIndex this))
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _nextCountedLayerInterfaceFactory (vector-ref (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _index))
-            (set! _countedPickedUpLayerInterfaceFactory (send _nextCountedLayerInterfaceFactory jm_getCountedPickedUpLayerInterfaceFactory_0))
+            (set! _nextCountedLayerInterfaceFactory (vector-ref (JR.send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _index))
+            (set! _countedPickedUpLayerInterfaceFactory (JR.send _nextCountedLayerInterfaceFactory jm_getCountedPickedUpLayerInterfaceFactory_0))
             (begin
                 (set! _index2 (JR.length _pickedUpLayerTypeArray))
                 (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index2 1))]) (set! _index2 jvalue) jvalue) 0)
                     (let/ec jcontinue
-                (when (eq? (send _countedPickedUpLayerInterfaceFactory jm_getPickedUpLayerType_0) (vector-ref _pickedUpLayerTypeArray _index2))
+                (when (eq? (JR.send _countedPickedUpLayerInterfaceFactory jm_getPickedUpLayerType_0) (vector-ref _pickedUpLayerTypeArray _index2))
                     (begin
-                    (when (> (send _nextCountedLayerInterfaceFactory jm_getTotal_0) 0)
+                    (when (> (JR.send _nextCountedLayerInterfaceFactory jm_getTotal_0) 0)
                         (begin
                         (jreturn _nextCountedLayerInterfaceFactory)))))) (jloop))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
@@ -107,16 +107,16 @@
     (let ([_currentSlot JR.null][_collidableDestroyableDamageableLayer JR.null][_partInterfaceArray JR.null][_size JR.null][_nextCountedLayerInterfaceFactory JR.null][_index JR.null])
       (let/ec jreturn
         (set! _currentSlot 0)
-        (set! _collidableDestroyableDamageableLayer (get-field f_ownerLayerInterface this))
-        (set! _partInterfaceArray (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
+        (set! _collidableDestroyableDamageableLayer (JR.get-field f_ownerLayerInterface this))
+        (set! _partInterfaceArray (JR.send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0))
         (set! _size (JR.length _partInterfaceArray))
         (set! _nextCountedLayerInterfaceFactory JR.null)
         (begin
-            (set! _index (get-field f_countedIndex this))
+            (set! _index (JR.get-field f_countedIndex this))
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _nextCountedLayerInterfaceFactory (vector-ref (send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _index))
-            (when (> (send _nextCountedLayerInterfaceFactory jm_getTotal_0) 0)
+            (set! _nextCountedLayerInterfaceFactory (vector-ref (JR.send _collidableDestroyableDamageableLayer jm_getPartInterfaceArray_0) _index))
+            (when (> (JR.send _nextCountedLayerInterfaceFactory jm_getTotal_0) 0)
                 (begin
                 (if (= _currentSlot _slotIndex)
                     (begin
@@ -128,24 +128,24 @@
     (define/public (jm_getCountedIndex_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_countedIndex this)))))))
+        (jreturn (JR.get-field f_countedIndex this)))))))
 (define (PickupBehavior.jclassValue) PickupBehavior%)
 (JR.registerType "PickupBehavior" PickupBehavior%)
 
 (define PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR 'jnone)
 (define (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR)
-  (when (eq? PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR 'jnone) (set! PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR 'jnone) (set! PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR)
 (define (PickupBehavior.jsetstatic_NULL_PICKUP_BEHAVIOR value) (set! PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR value))
 
 (define (PickupBehavior.jinit_2 this _ownerLayerInterface _countedIndex)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_ownerLayerInterface this _ownerLayerInterface)
-        (set-field! f_countedIndex this _countedIndex))))
+        (JR.set-field! f_ownerLayerInterface this _ownerLayerInterface)
+        (JR.set-field! f_countedIndex this _countedIndex))))
 (define (PickupBehavior.jnew_2 _ownerLayerInterface _countedIndex)
   (define this (new PickupBehavior% [jclass "PickupBehavior"]))
   (PickupBehavior.jinit_2 this _ownerLayerInterface _countedIndex)
@@ -154,7 +154,7 @@
 (define (PickupBehavior.jm_getNullInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! PickupBehavior.jcell_NULL_PICKUP_BEHAVIOR (PickupBehavior.jnew_2 (CollidableCompositeLayer.jm_getNullInstance_0) 0))))
         (jreturn (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR)))))

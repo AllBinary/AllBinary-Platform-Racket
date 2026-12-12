@@ -27,13 +27,13 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send this jm_paintVectors_3 _graphics _x _y))))))
+        (JR.send this jm_paintVectors_3 _graphics _x _y))))))
 (define (ColorLessVectorAnimation.jclassValue) ColorLessVectorAnimation%)
 
 (JR.registerClass! ColorLessVectorAnimation% VectorAnimation% #f)
 
 (define (ColorLessVectorAnimation.jinit_2 this _currentPoints _animationBehavior)
-  (VectorAnimation.jinit_3 this _currentPoints (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _animationBehavior)
+  (VectorAnimation.jinit_3 this _currentPoints (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)) _animationBehavior)
     (let ()
       (let/ec jreturn
         (void))))

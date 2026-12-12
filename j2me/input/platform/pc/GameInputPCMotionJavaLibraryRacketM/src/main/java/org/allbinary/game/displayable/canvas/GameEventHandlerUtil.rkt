@@ -35,8 +35,8 @@
 (define (GameEventHandlerUtil.jm_removeAllListeners_0)
     (let ()
       (let/ec jreturn
-        (send (UpGameKeyEventHandler.jm_getInstance_0) jm_removeAllListeners_0)
-        (send (DownGameKeyEventHandler.jm_getInstance_0) jm_removeAllListeners_0))))
+        (JR.send (UpGameKeyEventHandler.jm_getInstance_0) jm_removeAllListeners_0)
+        (JR.send (DownGameKeyEventHandler.jm_getInstance_0) jm_removeAllListeners_0))))
 
 
 

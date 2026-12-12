@@ -29,8 +29,8 @@
     (let ([_bs JR.null][_output JR.null])
       (let/ec jreturn
         (set! _bs (ByteArrayOutputStream.jnew_0))
-        (send _e jm_printStackTrace_0)
-        (set! _output (send _bs jm_toString_0))
+        (JR.send _e jm_printStackTrace_0)
+        (set! _output (JR.send _bs jm_toString_0))
         (jreturn _output))))))
 (define (ExceptionUtil.jclassValue) ExceptionUtil%)
 
@@ -41,8 +41,8 @@
 (define (ExceptionUtil.jsetstatic_instance value) (set! ExceptionUtil.jcell_instance value))
 
 (define (ExceptionUtil.jinit_0 this)
-    (set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
-    (set-field! f_NONE this "No Stack Trace")
+    (JR.set-field! f_PRETEND_EXCEPTION this (JR.newException "Exception" "Not Really An Exception"))
+    (JR.set-field! f_NONE this "No Stack Trace")
     (let ()
       (let/ec jreturn (void))))
 (define (ExceptionUtil.jnew_0)

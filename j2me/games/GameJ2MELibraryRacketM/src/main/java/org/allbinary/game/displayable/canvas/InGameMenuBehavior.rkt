@@ -27,27 +27,27 @@
     (define/override (jm_onDisplayChangeEvent_2 _allBinaryGameCanvas _displayChangeEvent)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_updateMenuFromEvent_1 _displayChangeEvent))))
+        (JR.send _allBinaryGameCanvas jm_updateMenuFromEvent_1 _displayChangeEvent))))
     (define/override (jm_initSpecialPaint_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_setNonBotPaintableP_1 (GameCanvasNonBotPaintable.jnew_1 _allBinaryGameCanvas)))))
+        (JR.send _allBinaryGameCanvas jm_setNonBotPaintableP_1 (GameCanvasNonBotPaintable.jnew_1 _allBinaryGameCanvas)))))
     (define/override (jm_initMenu_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_initMenu2_0))))
+        (JR.send _allBinaryGameCanvas jm_initMenu2_0))))
     (define/override (jm_updateMenu_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_initMenu2_0))))
+        (JR.send _allBinaryGameCanvas jm_initMenu2_0))))
     (define/override (jm_popupMenu_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_popupMenu2_0))))
+        (JR.send _allBinaryGameCanvas jm_popupMenu2_0))))
     (define/override (jm_closeMenu_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_closeMenu2_0))))))
+        (JR.send _allBinaryGameCanvas jm_closeMenu2_0))))))
 (define (InGameMenuBehavior.jclassValue) InGameMenuBehavior%)
 
 (JR.registerClass! InGameMenuBehavior% BaseMenuBehavior% #f)

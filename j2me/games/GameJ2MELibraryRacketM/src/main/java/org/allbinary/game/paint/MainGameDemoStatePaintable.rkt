@@ -28,16 +28,16 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_menuPaintableInterface this) jm_paint_1 _graphics)
-        (send (get-field f_ownershipPaintableInterface this) jm_paint_1 _graphics))))
+        (JR.send (JR.get-field f_menuPaintableInterface this) jm_paint_1 _graphics)
+        (JR.send (JR.get-field f_ownershipPaintableInterface this) jm_paint_1 _graphics))))
     (define/public (jm_getOwnershipPaintableInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_ownershipPaintableInterface this)))))
+        (jreturn (JR.get-field f_ownershipPaintableInterface this)))))
     (define/public (jm_getMenuPaintableInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_menuPaintableInterface this)))))))
+        (jreturn (JR.get-field f_menuPaintableInterface this)))))))
 (define (MainGameDemoStatePaintable.jclassValue) MainGameDemoStatePaintable%)
 
 (JR.registerClass! MainGameDemoStatePaintable% Paintable% #f)
@@ -48,8 +48,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_ownershipPaintableInterface this _ownershipPaintableInterface)
-        (set-field! f_menuPaintableInterface this _menuPaintableInterface))))
+        (JR.set-field! f_ownershipPaintableInterface this _ownershipPaintableInterface)
+        (JR.set-field! f_menuPaintableInterface this _menuPaintableInterface))))
 (define (MainGameDemoStatePaintable.jnew_2 _ownershipPaintableInterface _menuPaintableInterface)
   (JR.clinitChain Paintable%)
   (define this (new MainGameDemoStatePaintable% [jclass "MainGameDemoStatePaintable"]))

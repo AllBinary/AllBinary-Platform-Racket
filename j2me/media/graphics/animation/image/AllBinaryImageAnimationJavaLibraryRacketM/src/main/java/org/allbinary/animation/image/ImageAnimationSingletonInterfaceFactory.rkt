@@ -31,7 +31,7 @@
 (JR.registerClass! ImageAnimationSingletonInterfaceFactory% SingletonAnimationInterfaceFactory% #f)
 
 (define (ImageAnimationSingletonInterfaceFactory.jinit_3 this _animationInterface _width _height)
-  (SingletonAnimationInterfaceFactory.jinit_1 this (ImageAnimation.jnew_2 (send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceWH_3 _width _height _animationInterface) (AnimationBehavior.jm_getInstance_0)))
+  (SingletonAnimationInterfaceFactory.jinit_1 this (ImageAnimation.jnew_2 (JR.send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceWH_3 _width _height _animationInterface) (AnimationBehavior.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

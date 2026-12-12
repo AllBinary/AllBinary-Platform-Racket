@@ -37,11 +37,11 @@
     (define/public (jm_getInstanceGameCanvasRunnable_1 _runnable)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getInstanceType_2 _runnable (send _runnable jm_getType_0))))))
+        (jreturn (JR.send this jm_getInstanceType_2 _runnable (JR.send _runnable jm_getType_0))))))
     (define/public (jm_getInstanceForRunnable_1 _runnable)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getInstanceType_2 _runnable (send _runnable jm_getType_0))))))
+        (jreturn (JR.send this jm_getInstanceType_2 _runnable (JR.send _runnable jm_getType_0))))))
     (define/public (jm_getInstanceType_2 _runnable _type)
     (let ([_commonStrings JR.null][_primaryThreadPool JR.null][_demoGameSingleThreadStartRunnable JR.null][_thread JR.null])
       (let/ec jreturn
@@ -51,20 +51,20 @@
             (if (or (= _type (DemoCanvas.jstatic_TYPE)) (= _type (AllBinaryGameCanvas.jstatic_TYPE)))
                 (begin
                 (set! _demoGameSingleThreadStartRunnable (RunnableCanvasSingleThreadStartRunnable.jnew_1 _runnable))
-                (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _runnable)) jm_toString_0) this (get-field f_CONSTRUCTOR _commonStrings))
+                (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _runnable)) jm_toString_0) this (JR.get-field f_CONSTRUCTOR _commonStrings))
                 (set! _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))
-                (send _primaryThreadPool jm_runTask_1 _demoGameSingleThreadStartRunnable))
+                (JR.send _primaryThreadPool jm_runTask_1 _demoGameSingleThreadStartRunnable))
                 (begin
-                (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Using Pseudo Thread for Runnable under PlayN/HTML5: ") jm_append_1 (send (StringUtil.jm_getInstance_0) jm_toString_1 _runnable)) jm_toString_0) this (get-field f_CONSTRUCTOR _commonStrings))
+                (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Using Pseudo Thread for Runnable under PlayN/HTML5: ") jm_append_1 (JR.send (StringUtil.jm_getInstance_0) jm_toString_1 _runnable)) jm_toString_0) this (JR.get-field f_CONSTRUCTOR _commonStrings))
                 (set! _primaryThreadPool (PrimaryThreadPool.jm_getInstance_0))
-                (send _primaryThreadPool jm_runTask_1 _runnable)))))
-        (set! _thread (Thread.jnew_2 _runnable (send _runnable jm_toString_0)))
-        (send (get-field f_logUtil this) jm_putF_3 (send _thread jm_toString_0) this (get-field f_CONSTRUCTOR _commonStrings))
+                (JR.send _primaryThreadPool jm_runTask_1 _runnable)))))
+        (set! _thread (Thread.jnew_2 _runnable (JR.send _runnable jm_toString_0)))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send _thread jm_toString_0) this (JR.get-field f_CONSTRUCTOR _commonStrings))
         (jreturn _thread))))
     (define/public (jm_start_1 _thread)
     (let ()
       (let/ec jreturn
-        (send _thread jm_start_0))))))
+        (JR.send _thread jm_start_0))))))
 (define (ThreadFactoryUtil.jclassValue) ThreadFactoryUtil%)
 
 (define ThreadFactoryUtil.jcell_instance 'jnone)
@@ -74,7 +74,7 @@
 (define (ThreadFactoryUtil.jsetstatic_instance value) (set! ThreadFactoryUtil.jcell_instance value))
 
 (define (ThreadFactoryUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (ThreadFactoryUtil.jnew_0)
   (define this (new ThreadFactoryUtil% [jclass "ThreadFactoryUtil"]))

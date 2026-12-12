@@ -28,8 +28,8 @@
     (let ([_calendar JR.null][_date JR.null])
       (let/ec jreturn
         (set! _calendar (Calendar.jm_getInstance_0))
-        (set! _date (send _calendar jm_getTime_0))
-        (jreturn (send _date jm_toString_0)))))))
+        (set! _date (JR.send _calendar jm_getTime_0))
+        (jreturn (JR.send _date jm_toString_0)))))))
 (define (TimeStampUtil.jclassValue) TimeStampUtil%)
 
 (define TimeStampUtil.jcell_instance 'jnone)

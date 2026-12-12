@@ -29,15 +29,15 @@
     (define/public (jm_isAuthorized_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_authorized this)))))
+        (jreturn (JR.get-field f_authorized this)))))
     (define/public (jm_setAuthorized_1 _authorized)
     (let ()
       (let/ec jreturn
-        (set-field! f_authorized this _authorized))))
+        (JR.set-field! f_authorized this _authorized))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (ThirdPartyStore.jclassValue) ThirdPartyStore%)
 
 (define (ThirdPartyStore.jinit_1 this _name)
@@ -45,7 +45,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (ThirdPartyStore.jnew_1 _name)
   (define this (new ThirdPartyStore% [jclass "ThirdPartyStore"]))
   (ThirdPartyStore.jinit_1 this _name)

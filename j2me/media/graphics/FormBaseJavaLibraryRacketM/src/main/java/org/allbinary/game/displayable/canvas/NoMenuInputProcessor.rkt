@@ -47,7 +47,7 @@
   (JR.clinitChain BasicMenuInputProcessor%) (set! NoMenuInputProcessor.jcell_SINGLETON value))
 
 (define (NoMenuInputProcessor.jinit_0 this)
-  (BasicMenuInputProcessor.jinit_3 this (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0) (JR.i32 (- 1)) (NullCanvas.jstatic_NULL_CANVAS))
+  (BasicMenuInputProcessor.jinit_3 this (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0) (JR.i32 (- 1)) (NullCanvas.jstatic_NULL_CANVAS))
     (let ()
       (let/ec jreturn
         (void))))

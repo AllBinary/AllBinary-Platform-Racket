@@ -31,9 +31,9 @@
     (let ([_list JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_GET_LIST (get-field f_commonStrings this)) _e)
-            (jreturn (send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
-            (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_GET_LIST (get-field f_commonStrings this)))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_LIST (JR.get-field f_commonStrings this)) _e)
+            (jreturn (JR.send (BasicArrayListUtil.jm_getInstance_0) jm_getImmutableInstance_0)))])
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_GET_LIST (JR.get-field f_commonStrings this)))
             (set! _list (BasicArrayListD.jnew_0))
             (jreturn _list)))))))
 (define (BasicTouchButtonsBuilder.jclassValue) BasicTouchButtonsBuilder%)
@@ -50,7 +50,7 @@
 
 (define (BasicTouchButtonsBuilder.jinit_0 this)
   (BaseTouchInput.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (BasicTouchButtonsBuilder.jnew_0)
   (JR.clinitChain BaseTouchInput%)

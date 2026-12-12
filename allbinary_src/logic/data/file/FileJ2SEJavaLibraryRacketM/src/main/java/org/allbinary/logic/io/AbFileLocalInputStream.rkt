@@ -32,7 +32,7 @@
 (JR.registerClass! AbFileLocalInputStream% AbFileInputStream% #f)
 
 (define (AbFileLocalInputStream.jinit_1 this _file)
-  (AbFileInputStream.jinit_1 this (send (AbFileNativeUtil.jm_get_1 _file) jm_getPath_0))
+  (AbFileInputStream.jinit_1 this (JR.send (AbFileNativeUtil.jm_get_1 _file) jm_getPath_0))
     (let ()
       (let/ec jreturn
         (void))))

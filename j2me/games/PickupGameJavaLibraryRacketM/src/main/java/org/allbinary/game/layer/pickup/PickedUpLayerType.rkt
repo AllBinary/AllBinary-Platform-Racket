@@ -25,14 +25,14 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (PickedUpLayerType.jclassValue) PickedUpLayerType%)
 
 (define (PickedUpLayerType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (PickedUpLayerType.jnew_1 _name)
   (define this (new PickedUpLayerType% [jclass "PickedUpLayerType"]))
   (PickedUpLayerType.jinit_1 this _name)

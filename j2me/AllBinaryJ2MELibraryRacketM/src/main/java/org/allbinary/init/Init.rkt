@@ -31,7 +31,7 @@
 (define (Init.jclassValue) Init%)
 
 (define (Init.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (Init.jnew_0)
   (define this (new Init% [jclass "Init"]))

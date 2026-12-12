@@ -27,9 +27,9 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ([_ax JR.null])
       (let/ec jreturn
-        (set! _ax (send (send (get-field f_allbinaryLayer this) jm_getViewPosition_0) jm_getX_0))
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (get-field f_basicColor this) (get-field f_colorP this))
-        (send _graphics jm_fillRect_4 _ax (JR.i32 (- (send this jm_getY_0) 1)) (get-field f_x2 this) (get-field f_thickness this)))))))
+        (set! _ax (JR.send (JR.send (JR.get-field f_allbinaryLayer this) jm_getViewPosition_0) jm_getX_0))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.get-field f_basicColor this) (JR.get-field f_colorP this))
+        (JR.send _graphics jm_fillRect_4 _ax (JR.i32 (- (JR.send this jm_getY_0) 1)) (JR.get-field f_x2 this) (JR.get-field f_thickness this)))))))
 (define (HealthBarTwodAnimation.jclassValue) HealthBarTwodAnimation%)
 (JR.registerType "HealthBarTwodAnimation" HealthBarTwodAnimation%)
 

@@ -41,27 +41,27 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/public (jm_init_1 _level)
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Available List of Animations: ") jm_append_1 (send (get-field f_hashtable this) jm_toString_0)) jm_toString_0) this (get-field f_INIT _commonStrings))
-        (send this jm_setInitialized_1 #t))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Available List of Animations: ") jm_append_1 (JR.send (JR.get-field f_hashtable this) jm_toString_0)) jm_toString_0) this (JR.get-field f_INIT _commonStrings))
+        (JR.send this jm_setInitialized_1 #t))))
     (define/public (jm_initImageCache_2 _imageCache _level)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_add_2 _resource _animationInterfaceFactoryInterface)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_hashtable this) jm_containsKey_1 _resource)
+        (when (JR.send (JR.get-field f_hashtable this) jm_containsKey_1 _resource)
             (begin
-            (raise (JR.newException "Exception" (send (send (send (StringMaker.jnew_0) jm_append_1 "Resource Already Created: ") jm_append_1 _resource) jm_toString_0)))))
-        (send (get-field f_hashtable this) jm_put_2 _resource _animationInterfaceFactoryInterface))))
+            (raise (JR.newException "Exception" (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Resource Already Created: ") jm_append_1 _resource) jm_toString_0)))))
+        (JR.send (JR.get-field f_hashtable this) jm_put_2 _resource _animationInterfaceFactoryInterface))))
     (define/public (jm_getBasicAnimationInterfaceFactoryInstance_1 _resource)
     (let ([_basicAnimationInterfaceFactoryInterfaceCanBeNull JR.null])
       (let/ec jreturn
-        (set! _basicAnimationInterfaceFactoryInterfaceCanBeNull (send (get-field f_hashtable this) jm_get_1 _resource))
+        (set! _basicAnimationInterfaceFactoryInterfaceCanBeNull (JR.send (JR.get-field f_hashtable this) jm_get_1 _resource))
         (when (JR.null? _basicAnimationInterfaceFactoryInterfaceCanBeNull)
             (begin
             (jreturn (NullAnimationFactory.jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY))))
@@ -69,7 +69,7 @@
     (define/public (jm_getRectangle_1 _resource)
     (let ([_rectangleCanBeNull JR.null])
       (let/ec jreturn
-        (set! _rectangleCanBeNull (send (get-field f_rectangleHashtable this) jm_get_1 _resource))
+        (set! _rectangleCanBeNull (JR.send (JR.get-field f_rectangleHashtable this) jm_get_1 _resource))
         (when (JR.null? _rectangleCanBeNull)
             (begin
             (jreturn (RectangleFactory.jstatic_SINGLETON))))
@@ -77,11 +77,11 @@
     (define/public (jm_addRectangle_2 _resource _rectangle)
     (let ()
       (let/ec jreturn
-        (send (get-field f_rectangleHashtable this) jm_put_2 _resource _rectangle))))
+        (JR.send (JR.get-field f_rectangleHashtable this) jm_put_2 _resource _rectangle))))
     (define/public (jm_getRectangleArrayOfArrays_1 _resource)
     (let ([_valueCanBeNull JR.null][_rectangleArrayOfArrays JR.null])
       (let/ec jreturn
-        (set! _valueCanBeNull (send (get-field f_rectangleArrayOfArraysHashtable this) jm_get_1 _resource))
+        (set! _valueCanBeNull (JR.send (JR.get-field f_rectangleArrayOfArraysHashtable this) jm_get_1 _resource))
         (if (not (JR.null? _valueCanBeNull))
             (begin
             (set! _rectangleArrayOfArrays _valueCanBeNull)
@@ -91,7 +91,7 @@
     (define/public (jm_addRectangleArrayOfArrays_2 _resource _rectangleArrayOfArrays)
     (let ()
       (let/ec jreturn
-        (send (get-field f_rectangleArrayOfArraysHashtable this) jm_put_2 _resource _rectangleArrayOfArrays))))
+        (JR.send (JR.get-field f_rectangleArrayOfArraysHashtable this) jm_put_2 _resource _rectangleArrayOfArrays))))
     (define/public (jm_isFeature_0)
     (let ()
       (let/ec jreturn
@@ -100,7 +100,7 @@
     (let ([_resourceLoadingLevelFactory JR.null])
       (let/ec jreturn
         (set! _resourceLoadingLevelFactory (ResourceLoadingLevelFactory.jm_getInstance_0))
-        (if (= _level (send (get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0))
+        (if (= _level (JR.send (JR.get-field f_LOAD_ALL _resourceLoadingLevelFactory) jm_getLevel_0))
             (begin
             (jreturn #t))
             (begin
@@ -108,33 +108,33 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (JR.javaClass this)) jm_append_1 (get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (get-field f_name this)) jm_toString_0)))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.javaClass this)) jm_append_1 (JR.get-field f_SEMICOLON (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0))) jm_append_1 (JR.get-field f_name this)) jm_toString_0)))))
     (define/public (jm_getHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_hashtable this)))))
+        (jreturn (JR.get-field f_hashtable this)))))
     (define/public (jm_getRectangleHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rectangleHashtable this)))))
+        (jreturn (JR.get-field f_rectangleHashtable this)))))
     (define/public (jm_getRectangleArrayOfArraysHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_rectangleArrayOfArraysHashtable this)))))
+        (jreturn (JR.get-field f_rectangleArrayOfArraysHashtable this)))))
     (define/public (jm_setInitialized_1 _initialized)
     (let ()
       (let/ec jreturn
-        (set-field! f_initialized this _initialized))))
+        (JR.set-field! f_initialized this _initialized))))
     (define/public (jm_isInitialized_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_initialized this)))))))
+        (jreturn (JR.get-field f_initialized this)))))))
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jclassValue) BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
 (JR.registerType "BaseResourceAnimationInterfaceFactoryInterfaceFactory" BaseResourceAnimationInterfaceFactoryInterfaceFactory%)
 
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     
@@ -142,10 +142,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_hashtable this _hashtable)
-        (set-field! f_rectangleHashtable this _rectangleHashtable)
-        (set-field! f_rectangleArrayOfArraysHashtable this _rectangleArrayHashtable)
-        (set-field! f_name this _name))))
+        (JR.set-field! f_hashtable this _hashtable)
+        (JR.set-field! f_rectangleHashtable this _rectangleHashtable)
+        (JR.set-field! f_rectangleArrayOfArraysHashtable this _rectangleArrayHashtable)
+        (JR.set-field! f_name this _name))))
 (define (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jnew_4 _name _hashtable _rectangleHashtable _rectangleArrayHashtable)
   (define this (new BaseResourceAnimationInterfaceFactoryInterfaceFactory% [jclass "BaseResourceAnimationInterfaceFactoryInterfaceFactory"]))
   (BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit_4 this _name _hashtable _rectangleHashtable _rectangleArrayHashtable)

@@ -27,7 +27,7 @@
 
 (define RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON 'jnone)
 (define (RemoteErrorHighScoresSingletonFactory.jstatic_SINGLETON)
-  (when (eq? RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON 'jnone) (set! RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON (HighScores.jnew_3 (get-field f_LOADING (CommonStrings.jm_getInstance_0)) "Remote High Scores Did Not Load" (get-field f_PERIODS (CommonStrings.jm_getInstance_0)))))
+  (when (eq? RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON 'jnone) (set! RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON (HighScores.jnew_3 (JR.get-field f_LOADING (CommonStrings.jm_getInstance_0)) "Remote High Scores Did Not Load" (JR.get-field f_PERIODS (CommonStrings.jm_getInstance_0)))))
   RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON)
 (define (RemoteErrorHighScoresSingletonFactory.jsetstatic_SINGLETON value) (set! RemoteErrorHighScoresSingletonFactory.jcell_SINGLETON value))
 

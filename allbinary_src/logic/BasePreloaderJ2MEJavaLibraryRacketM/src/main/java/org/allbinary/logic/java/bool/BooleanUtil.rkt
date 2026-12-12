@@ -31,14 +31,14 @@
       (let/ec jreturn
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
         (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
-        (when (send _stringValidationUtil jm_isEmpty_1 _booleanString)
+        (when (JR.send _stringValidationUtil jm_isEmpty_1 _booleanString)
             (begin
             (jreturn #f)))
         (set! _booleanStringLowerCase (JR.toLowerCase _booleanString))
-        (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _booleanStringLowerCase (get-field f_TRUE_STRING _booleanFactory)) 0)
+        (if (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _booleanStringLowerCase (JR.get-field f_TRUE_STRING _booleanFactory)) 0)
             (begin
             (jreturn #t))
-            (if (= (send (get-field f_tsUtil this) jm_compareTo_2 _booleanStringLowerCase (get-field f_FALSE_STRING _booleanFactory)) 0)
+            (if (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _booleanStringLowerCase (JR.get-field f_FALSE_STRING _booleanFactory)) 0)
             (begin
             (jreturn #f))
             (begin
@@ -48,7 +48,7 @@
       (let/ec jreturn
         (set! _booleanFactory (BooleanFactory.jm_getInstance_0))
         (set! _booleanStringLowerCase (JR.toLowerCase _booleanString))
-        (when (or (eq? (JR.compareTo _booleanStringLowerCase (get-field f_TRUE_STRING _booleanFactory)) 0) (eq? (JR.compareTo _booleanStringLowerCase (get-field f_FALSE_STRING _booleanFactory)) 0))
+        (when (or (eq? (JR.compareTo _booleanStringLowerCase (JR.get-field f_TRUE_STRING _booleanFactory)) 0) (eq? (JR.compareTo _booleanStringLowerCase (JR.get-field f_FALSE_STRING _booleanFactory)) 0))
             (begin
             (jreturn #t)))
         (jreturn #f))))
@@ -61,9 +61,9 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send _stringMaker jm_appendboolean_1 (vector-ref _booleanArray _index)))
+            (JR.send _stringMaker jm_appendboolean_1 (vector-ref _booleanArray _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
-        (jreturn (send _stringMaker jm_toString_0)))))))
+        (jreturn (JR.send _stringMaker jm_toString_0)))))))
 (define (BooleanUtil.jclassValue) BooleanUtil%)
 
 (define BooleanUtil.jcell_instance 'jnone)
@@ -73,7 +73,7 @@
 (define (BooleanUtil.jsetstatic_instance value) (set! BooleanUtil.jcell_instance value))
 
 (define (BooleanUtil.jinit_0 this)
-    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BooleanUtil.jnew_0)

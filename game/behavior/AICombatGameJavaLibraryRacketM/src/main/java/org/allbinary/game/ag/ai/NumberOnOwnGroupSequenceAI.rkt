@@ -30,14 +30,14 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_layerInterface JR.null][_index JR.null][_size JR.null])
       (let/ec jreturn
-        (set! _layerInterface (send this jm_getOwnerLayerInterface_0))
-        (set! _index (send this jm_getIndex_0))
-        (when (> (JR.length (get-field f_numberOnSameTeam this)) _index)
+        (set! _layerInterface (JR.send this jm_getOwnerLayerInterface_0))
+        (set! _index (JR.send this jm_getIndex_0))
+        (when (> (JR.length (JR.get-field f_numberOnSameTeam this)) _index)
             (begin
-            (set! _size (send (GroupLayerManagerListener.jm_getInstance_0) jm_getGroupSizeFromInterface_1 _layerInterface))
-            (when (> (JR.valueCall (vector-ref (get-field f_numberOnSameTeam this) _index) 'jm_intValue_0) _size)
+            (set! _size (JR.send (GroupLayerManagerListener.jm_getInstance_0) jm_getGroupSizeFromInterface_1 _layerInterface))
+            (when (> (JR.valueCall (vector-ref (JR.get-field f_numberOnSameTeam this) _index) 'jm_intValue_0) _size)
                 (begin
-                (send this jm_next_0)))))
+                (JR.send this jm_next_0)))))
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberOnOwnGroupSequenceAI.jclassValue) NumberOnOwnGroupSequenceAI%)
 (JR.registerType "NumberOnOwnGroupSequenceAI" NumberOnOwnGroupSequenceAI%)
@@ -50,7 +50,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_numberOnSameTeam this _numberOnSameTeam))))
+        (JR.set-field! f_numberOnSameTeam this _numberOnSameTeam))))
 (define (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (JR.clinitChain SequenceAI%)
   (define this (new NumberOnOwnGroupSequenceAI% [jclass "NumberOnOwnGroupSequenceAI"]))

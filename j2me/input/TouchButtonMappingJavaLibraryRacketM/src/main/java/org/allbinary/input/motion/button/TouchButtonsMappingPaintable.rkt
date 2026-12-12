@@ -41,13 +41,13 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "updateRectangle" _e)))])
-            (set-field! f_paintableTable this (send this jm_createPaintableTable_0))))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "updateRectangle" _e)))])
+            (JR.set-field! f_paintableTable this (JR.send this jm_createPaintableTable_0))))))
     (define/public (jm_createPaintableTable_0)
     (let ([_totalColumns JR.null][_totalRows JR.null][_paintableTable JR.null][_cellPositionFactory JR.null][_commonButtons JR.null][_rowIndex JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _totalColumns (send (get-field f_touchButtonLocationHelper this) jm_getTotalColumns_0))
-        (set! _totalRows (send (get-field f_touchButtonLocationHelper this) jm_getTotalRows_0))
+        (set! _totalColumns (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getTotalColumns_0))
+        (set! _totalRows (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getTotalRows_0))
         (set! _paintableTable (JR.newArray JR.null _totalColumns _totalRows))
         (set! _cellPositionFactory (CellPositionFactory.jm_getInstance_0))
         (set! _commonButtons (CommonButtons.jm_getInstance_0))
@@ -59,15 +59,15 @@
                 (set! _rowIndex (JR.i32 (- _totalRows 1)))
                 (let/ec jbreak (let jloop () (when (>= _rowIndex 0)
                     (let/ec jcontinue
-                (vector-set! (vector-ref (get-field f_paintableTable this) _index) _rowIndex (TouchButton.jm_createButton_6 (get-field f_NONE (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonBlankResource.jm_getInstance_0) (get-field f_NORMAL_BUTTON _commonButtons) (send _cellPositionFactory jm_getInstanceColRow_2 _index _rowIndex) (send (get-field f_touchButtonLocationHelper this) jm_getColumnsRemainderHalf_0) (send (get-field f_touchButtonLocationHelper this) jm_getRowsRemainderHalf_0))))
+                (vector-set! (vector-ref (JR.get-field f_paintableTable this) _index) _rowIndex (TouchButton.jm_createButton_6 (JR.get-field f_NONE (BasicTouchInputFactory.jm_getInstance_0)) (TouchButtonBlankResource.jm_getInstance_0) (JR.get-field f_NORMAL_BUTTON _commonButtons) (JR.send _cellPositionFactory jm_getInstanceColRow_2 _index _rowIndex) (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getColumnsRemainderHalf_0) (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getRowsRemainderHalf_0))))
                     (set! _rowIndex (JR.i32 (- _rowIndex 1))) (jloop))))))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
         (jreturn _paintableTable))))
     (define/override (jm_paint_1 _graphics)
     (let ([_totalColumns JR.null][_totalRows JR.null][_rowIndex JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _totalColumns (send (get-field f_touchButtonLocationHelper this) jm_getTotalColumns_0))
-        (set! _totalRows (send (get-field f_touchButtonLocationHelper this) jm_getTotalRows_0))
+        (set! _totalColumns (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getTotalColumns_0))
+        (set! _totalRows (JR.send (JR.get-field f_touchButtonLocationHelper this) jm_getTotalRows_0))
         (begin
             (set! _index (JR.i32 (- _totalColumns 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
@@ -76,7 +76,7 @@
                 (set! _rowIndex (JR.i32 (- _totalRows 1)))
                 (let/ec jbreak (let jloop () (when (>= _rowIndex 0)
                     (let/ec jcontinue
-                (send (vector-ref (vector-ref (get-field f_paintableTable this) _index) _rowIndex) jm_paint_1 _graphics))
+                (JR.send (vector-ref (vector-ref (JR.get-field f_paintableTable this) _index) _rowIndex) jm_paint_1 _graphics))
                     (set! _rowIndex (JR.i32 (- _rowIndex 1))) (jloop))))))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))))
 (define (TouchButtonsMappingPaintable.jclassValue) TouchButtonsMappingPaintable%)
@@ -86,14 +86,14 @@
 
 (define (TouchButtonsMappingPaintable.jinit_1 this _basicColor)
   (Paintable.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
-    (set-field! f_paintableTable this (JR.newArray JR.null 0 0))
-    (set-field! f_touchButtonLocationHelper this (TouchButtonLocationHelper.jnew_0))
+    (JR.set-field! f_paintableTable this (JR.newArray JR.null 0 0))
+    (JR.set-field! f_touchButtonLocationHelper this (TouchButtonLocationHelper.jnew_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0))
-        (send this jm_init_0))))
+        (JR.set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0))
+        (JR.send this jm_init_0))))
 (define (TouchButtonsMappingPaintable.jnew_1 _basicColor)
   (JR.clinitChain Paintable%)
   (define this (new TouchButtonsMappingPaintable% [jclass "TouchButtonsMappingPaintable"]))

@@ -31,14 +31,14 @@
     (define/public (jm_init_1 _sourceLayerInterface)
     (let ()
       (let/ec jreturn
-        (send this jm_setCollided_1 #f)
-        (send (get-field f_collisionHelper this) jm_setOwnerLayerInterface_1 _sourceLayerInterface))))
+        (JR.send this jm_setCollided_1 #f)
+        (JR.send (JR.get-field f_collisionHelper this) jm_setOwnerLayerInterface_1 _sourceLayerInterface))))
     (define/override (jm_isCollision_2 _ownerLayer _collisionLayer)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_collisionHelper this) jm_isCollidable_1 _collisionLayer)
+        (when (JR.send (JR.get-field f_collisionHelper this) jm_isCollidable_1 _collisionLayer)
             (begin
-            (when (not (eq? (vector-ref (send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (send _collisionLayer jm_getGroupInterface_0) 0)))
+            (when (not (eq? (vector-ref (JR.send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (JR.send _collisionLayer jm_getGroupInterface_0) 0)))
                 (begin
                 (jreturn (super jm_isCollision_2 _ownerLayer _collisionLayer))))))
         (jreturn #f))))
@@ -46,36 +46,36 @@
     (let ()
       (let/ec jreturn
         (super jm_collide_2 _ownerLayer _collisionLayer)
-        (set-field! f_collided this #t))))
+        (JR.set-field! f_collided this #t))))
     (define/override (jm_isCollisionInterface_2 _ownerLayer _collidableInterfaceCompositeInterface)
     (let ([_layerInterface JR.null])
       (let/ec jreturn
-        (when (send (get-field f_collisionHelper this) jm_isCollidable_1 _collidableInterfaceCompositeInterface)
+        (when (JR.send (JR.get-field f_collisionHelper this) jm_isCollidable_1 _collidableInterfaceCompositeInterface)
             (begin
             (set! _layerInterface _collidableInterfaceCompositeInterface)
-            (when (not (eq? (vector-ref (send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (send _layerInterface jm_getGroupInterface_0) 0)))
+            (when (not (eq? (vector-ref (JR.send _ownerLayer jm_getGroupInterface_0) 0) (vector-ref (JR.send _layerInterface jm_getGroupInterface_0) 0)))
                 (begin
-                (when (send (get-field f_layerCollisionUtil this) jm_isCollision_2 _ownerLayer _layerInterface)
+                (when (JR.send (JR.get-field f_layerCollisionUtil this) jm_isCollision_2 _ownerLayer _layerInterface)
                     (begin
                     (jreturn #t)))))))
         (jreturn #f))))
     (define/override (jm_collideInterface_2 _ownerLayer _collidableInterfaceCompositeInterface)
     (let ()
       (let/ec jreturn
-        (send (get-field f_damageUtil this) jm_process_2 _ownerLayer _collidableInterfaceCompositeInterface)
-        (set-field! f_collided this #t))))
+        (JR.send (JR.get-field f_damageUtil this) jm_process_2 _ownerLayer _collidableInterfaceCompositeInterface)
+        (JR.set-field! f_collided this #t))))
     (define/override (jm_getCollisionTypeWith_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_COLLISION (CollisionTypeFactory.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_COLLISION (CollisionTypeFactory.jm_getInstance_0))))))
     (define/public (jm_isCollided_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_collided this)))))
+        (jreturn (JR.get-field f_collided this)))))
     (define/public (jm_setCollided_1 _collided)
     (let ()
       (let/ec jreturn
-        (set-field! f_collided this _collided))))))
+        (JR.set-field! f_collided this _collided))))))
 (define (CollidableDamageWeaponBehavior.jclassValue) CollidableDamageWeaponBehavior%)
 (JR.registerType "CollidableDamageWeaponBehavior" CollidableDamageWeaponBehavior%)
 
@@ -88,9 +88,9 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setCollided_1 #f)
-        (send this jm_setCollidable_1 #t)
-        (set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0)))))
+        (JR.send this jm_setCollided_1 #f)
+        (JR.send this jm_setCollidable_1 #t)
+        (JR.set-field! f_collisionHelper this (CollidableHelperFactory.jm_getInstance_0)))))
 (define (CollidableDamageWeaponBehavior.jnew_1 _collidable)
   (JR.clinitChain CollidableDestroyableDamageableBehavior%)
   (define this (new CollidableDamageWeaponBehavior% [jclass "CollidableDamageWeaponBehavior"]))

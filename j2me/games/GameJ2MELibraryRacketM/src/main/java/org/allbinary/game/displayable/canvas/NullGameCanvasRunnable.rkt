@@ -31,7 +31,7 @@
     (define/public (jm_getTitle_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0))))))
     (define/public (jm_isInitialized_0)
     (let ()
       (let/ec jreturn
@@ -66,11 +66,11 @@
     (define/public (jm_getCurrentStateHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
     (define/public (jm_getLoadStateHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_TABLE (StdUtil.jm_getInstance_0))))))
     (define/public (jm_setLoadStateHashtable_1 _hashtable)
     (let ()
       (let/ec jreturn (void))))
@@ -84,7 +84,7 @@
     (define/public (jm_getGameState_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NO_GAME_STATE (get-field f_gameStateFactory this))))))
+        (jreturn (JR.get-field f_NO_GAME_STATE (JR.get-field f_gameStateFactory this))))))
     (define/public (jm_itemStateChanged_1 _item)
     (let ()
       (let/ec jreturn (void))))
@@ -116,7 +116,7 @@
 (define (NullGameCanvasRunnable.jsetstatic_NULL_GAME_CANVAS_RUNNABLE value) (set! NullGameCanvasRunnable.jcell_NULL_GAME_CANVAS_RUNNABLE value))
 
 (define (NullGameCanvasRunnable.jinit_0 this)
-    (set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
+    (JR.set-field! f_gameStateFactory this (GameStateFactory.jm_getInstance_0))
   (void))
 (define (NullGameCanvasRunnable.jnew_0)
   (define this (new NullGameCanvasRunnable% [jclass "NullGameCanvasRunnable"]))

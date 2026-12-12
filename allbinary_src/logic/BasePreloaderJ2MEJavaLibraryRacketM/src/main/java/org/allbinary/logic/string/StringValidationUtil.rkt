@@ -41,7 +41,7 @@
             (let/ec jbreak (let jloop () (when (< _index (string-length _value))
                 (let/ec jcontinue
             (set! _digit (JR.charAt _value _index))
-            (when (and (not (send this jm_isNumberFromChar_1 _digit)) (not (= _digit (char->integer #\.))))
+            (when (and (not (JR.send this jm_isNumberFromChar_1 _digit)) (not (= _digit (char->integer #\.))))
                 (begin
                 (jreturn #f)))
             (when (= _digit (char->integer #\.))
@@ -69,10 +69,10 @@
     (define/public (jm_isValidRequiredNumber_3 _value _min _max)
     (let ()
       (let/ec jreturn
-        (when (or (or (send this jm_isEmpty_1 _value) (< (string-length _value) _min)) (> (string-length _value) _max))
+        (when (or (or (JR.send this jm_isEmpty_1 _value) (< (string-length _value) _min)) (> (string-length _value) _max))
             (begin
             (jreturn #f)))
-        (when (not (send this jm_isNumber_1 _value))
+        (when (not (JR.send this jm_isNumber_1 _value))
             (begin
             (jreturn #f)))
         (jreturn #t))))
@@ -90,17 +90,17 @@
       (let/ec jreturn
         (when (> (string-length _value) 0)
             (begin
-            (when (or (or (= (send (get-field f_tsUtil this) jm_compareTo_2 _value (get-field f_NULL_STRING (get-field f_stringUtil this))) 0) (< (string-length _value) _min)) (> (string-length _value) _max))
+            (when (or (or (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _value (JR.get-field f_NULL_STRING (JR.get-field f_stringUtil this))) 0) (< (string-length _value) _min)) (> (string-length _value) _max))
                 (begin
                 (jreturn #f)))
-            (when (not (send this jm_isNumber_1 _value))
+            (when (not (JR.send this jm_isNumber_1 _value))
                 (begin
                 (jreturn #f)))))
         (jreturn #t))))
     (define/public (jm_isEmpty_1 _string)
     (let ()
       (let/ec jreturn
-        (if (and (not (= (send (get-field f_tsUtil this) jm_compareTo_2 _string (get-field f_NULL_STRING (get-field f_stringUtil this))) 0)) (not (= (send (get-field f_tsUtil this) jm_compareTo_2 _string (get-field f_EMPTY_STRING (get-field f_stringUtil this))) 0)))
+        (if (and (not (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _string (JR.get-field f_NULL_STRING (JR.get-field f_stringUtil this))) 0)) (not (= (JR.send (JR.get-field f_tsUtil this) jm_compareTo_2 _string (JR.get-field f_EMPTY_STRING (JR.get-field f_stringUtil this))) 0)))
             (begin
             (jreturn #f))
             (begin
@@ -114,8 +114,8 @@
 (define (StringValidationUtil.jsetstatic_instance value) (set! StringValidationUtil.jcell_instance value))
 
 (define (StringValidationUtil.jinit_0 this)
-    (set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
-    (set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
+    (JR.set-field! f_stringUtil this (StringUtil.jm_getInstance_0))
+    (JR.set-field! f_tsUtil this (TsUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (StringValidationUtil.jnew_0)

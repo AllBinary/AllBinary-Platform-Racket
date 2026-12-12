@@ -27,7 +27,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_gameCanvas this) jm_nonBotPaint_1 _graphics))))))
+        (JR.send (JR.get-field f_gameCanvas this) jm_nonBotPaint_1 _graphics))))))
 (define (GameCanvasNonBotPaintable.jclassValue) GameCanvasNonBotPaintable%)
 
 (JR.registerClass! GameCanvasNonBotPaintable% Paintable% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (GameCanvasNonBotPaintable.jnew_1 _gameCanvas)
   (JR.clinitChain Paintable%)
   (define this (new GameCanvasNonBotPaintable% [jclass "GameCanvasNonBotPaintable"]))

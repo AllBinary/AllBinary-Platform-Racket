@@ -32,7 +32,7 @@
     (define/override (jm_createAnimation_1 _animationInterfaceArray)
     (let ()
       (let/ec jreturn
-        (jreturn (AutoCompoundRotationAnimation.jnew_2 _animationInterfaceArray (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
+        (jreturn (AutoCompoundRotationAnimation.jnew_2 _animationInterfaceArray (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))))))
 (define (AutoCompoundRotationAnimationInterfaceFactory.jclassValue) AutoCompoundRotationAnimationInterfaceFactory%)
 (JR.registerType "AutoCompoundRotationAnimationInterfaceFactory" AutoCompoundRotationAnimationInterfaceFactory%)
 

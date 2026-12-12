@@ -25,7 +25,7 @@
     (define/public (jm_getVersion_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_version this)))))))
+        (jreturn (JR.get-field f_version this)))))))
 (define (AndroidInfoFactory.jclassValue) AndroidInfoFactory%)
 
 (define AndroidInfoFactory.jcell_instance 'jnone)
@@ -35,7 +35,7 @@
 (define (AndroidInfoFactory.jsetstatic_instance value) (set! AndroidInfoFactory.jcell_instance value))
 
 (define (AndroidInfoFactory.jinit_0 this)
-    (set-field! f_version this 8)
+    (JR.set-field! f_version this 8)
   (void))
 (define (AndroidInfoFactory.jnew_0)
   (define this (new AndroidInfoFactory% [jclass "AndroidInfoFactory"]))

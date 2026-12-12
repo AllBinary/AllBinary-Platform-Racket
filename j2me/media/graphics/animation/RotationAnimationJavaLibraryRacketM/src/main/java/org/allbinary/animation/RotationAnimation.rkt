@@ -42,11 +42,11 @@
     (define/public (jm_nextRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_angleInfo this) jm_adjustAngle_1 (send (get-field f_circularIndexUtil this) jm_next_0)))))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 (JR.send (JR.get-field f_circularIndexUtil this) jm_next_0)))))
     (define/public (jm_previousRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_angleInfo this) jm_adjustAngle_1 (send (get-field f_circularIndexUtil this) jm_previous_0)))))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 (JR.send (JR.get-field f_circularIndexUtil this) jm_previous_0)))))
     (define/public (jm_nextRotationZ_0)
     (let ()
       (let/ec jreturn (void))))
@@ -56,42 +56,42 @@
     (define/override (jm_setFrame_1 _index)
     (let ([_newFrame JR.null])
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_setIndex_1 _index)
-        (set! _newFrame (send (get-field f_circularIndexUtil this) jm_getIndex_0))
-        (send (get-field f_angleInfo this) jm_adjustAngle_1 _newFrame))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_setIndex_1 _index)
+        (set! _newFrame (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0))
+        (JR.send (JR.get-field f_angleInfo this) jm_adjustAngle_1 _newFrame))))
     (define/public (jm_setFrameByDirection_1 _direction)
     (let ([_angle JR.null])
       (let/ec jreturn
-        (set! _angle (send (get-field f_directionUtil this) jm_getFrameAngle_1 _direction))
-        (send this jm_adjustFrameToAngle_1 _angle))))
+        (set! _angle (JR.send (JR.get-field f_directionUtil this) jm_getFrameAngle_1 _direction))
+        (JR.send this jm_adjustFrameToAngle_1 _angle))))
     (define/public (jm_setFrameToAngle_1 _angle)
     (let ()
       (let/ec jreturn
-        (send this jm_adjustFrameToAngle_1 _angle))))
+        (JR.send this jm_adjustFrameToAngle_1 _angle))))
     (define/public (jm_adjustFrameToAngle_1 _angle)
     (let ()
       (let/ec jreturn
-        (send this jm_adjustFrame_1 (send _angle jm_getValue_0)))))
+        (JR.send this jm_adjustFrame_1 (JR.send _angle jm_getValue_0)))))
     (define/public (jm_adjustFrame_1 _angle)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 (send (get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (send (send (get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))
+        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _angle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_circularIndexUtil this) jm_getIndex_0)))))
+        (jreturn (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0)))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_circularIndexUtil this) jm_getSize_0)))))
+        (jreturn (JR.send (JR.get-field f_circularIndexUtil this) jm_getSize_0)))))
     (define/public (jm_getAngleInfoP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_angleInfo this)))))
+        (jreturn (JR.get-field f_angleInfo this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 "circularIndexUtil: ") jm_append_1 (send (get-field f_circularIndexUtil this) jm_toString_0)) jm_append_1 "angleInfo: ") jm_append_1 (send (get-field f_angleInfo this) jm_toString_0)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 "circularIndexUtil: ") jm_append_1 (JR.send (JR.get-field f_circularIndexUtil this) jm_toString_0)) jm_append_1 "angleInfo: ") jm_append_1 (JR.send (JR.get-field f_angleInfo this) jm_toString_0)) jm_toString_0)))))))
 (define (RotationAnimation.jclassValue) RotationAnimation%)
 (JR.registerType "RotationAnimation" RotationAnimation%)
 
@@ -99,15 +99,15 @@
 
 (define (RotationAnimation.jinit_3 this _angleInfo _circularIndexUtil _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
-    (set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
-    (set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
+    (JR.set-field! f_frameUtil this (FrameUtil.jm_getInstance_0))
+    (JR.set-field! f_directionUtil this (DirectionUtil.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_angleInfo this _angleInfo)
-        (set-field! f_circularIndexUtil this _circularIndexUtil))))
+        (JR.set-field! f_angleInfo this _angleInfo)
+        (JR.set-field! f_circularIndexUtil this _circularIndexUtil))))
 (define (RotationAnimation.jnew_3 _angleInfo _circularIndexUtil _animationBehavior)
   (JR.clinitChain IndexedAnimation%)
   (define this (new RotationAnimation% [jclass "RotationAnimation"]))

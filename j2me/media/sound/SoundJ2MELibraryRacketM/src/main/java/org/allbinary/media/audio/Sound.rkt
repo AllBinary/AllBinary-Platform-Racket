@@ -32,15 +32,15 @@
     (define/public (jm_getResource_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_resource this)))))
+        (jreturn (JR.get-field f_resource this)))))
     (define/public (jm_getPlayerP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_player this)))))
+        (jreturn (JR.get-field f_player this)))))
     (define/public (jm_setPlayerP_1 _player)
     (let ()
       (let/ec jreturn
-        (set-field! f_player this _player))))
+        (JR.set-field! f_player this _player))))
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -53,16 +53,16 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (PreLogUtil.jm_put_3 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings)))])
-            (send (get-field f_player this) jm_start_0)))))))
+            (PreLogUtil.jm_put_3 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings)))])
+            (JR.send (JR.get-field f_player this) jm_start_0)))))))
 (define (Sound.jclassValue) Sound%)
 
 (define (Sound.jinit_1 this _resource)
     
-    (set-field! f_player this (NoPlayer.jstatic_NO_PLAYER))
+    (JR.set-field! f_player this (NoPlayer.jstatic_NO_PLAYER))
     (let ()
       (let/ec jreturn
-        (set-field! f_resource this _resource))))
+        (JR.set-field! f_resource this _resource))))
 (define (Sound.jnew_1 _resource)
   (define this (new Sound% [jclass "Sound"]))
   (Sound.jinit_1 this _resource)

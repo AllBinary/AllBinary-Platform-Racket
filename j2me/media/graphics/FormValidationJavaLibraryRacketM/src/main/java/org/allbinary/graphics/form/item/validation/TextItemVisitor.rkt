@@ -30,9 +30,9 @@
         (set! _value _anyType)
         (if (< (string-length _value) 2)
             (begin
-            (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+            (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
             (begin
-            (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
+            (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
 (define (TextItemVisitor.jclassValue) TextItemVisitor%)
 
 (JR.registerClass! TextItemVisitor% Visitor% #f)

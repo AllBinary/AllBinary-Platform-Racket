@@ -35,21 +35,21 @@
     (define/public (jm_CombatGameCanvas_init_0)
     (let ()
       (let/ec jreturn
-        (send (DestroyEventCircularStaticPool.jm_getInstance_0) jm_init_1 this)
-        (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Destroy Events"))))
+        (JR.send (DestroyEventCircularStaticPool.jm_getInstance_0) jm_init_1 this)
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 50 "Destroy Events"))))
     (define/override (jm_initApp_1 _abeClientInformation)
     (let ()
       (let/ec jreturn
-        (send this jm_CombatGameCanvas_init_0)
+        (JR.send this jm_CombatGameCanvas_init_0)
         (super jm_initApp_1 _abeClientInformation))))
     (define/public (jm_initConfigurablePortion_1 _portion)
     (let ([_features JR.null][_gameFeatureFactory JR.null])
       (let/ec jreturn
         (DestroyedLayerProcessor.jm_init_0)
-        (send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 _portion "Basic Processors")
+        (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_addNormalPortion_2 _portion "Basic Processors")
         (set! _features (Features.jm_getInstance_0))
         (set! _gameFeatureFactory (GameFeatureFactory.jm_getInstance_0))
-        (if (and (send _features jm_isFeature_1 (get-field f_DROPPED_ITEMS _gameFeatureFactory)) (send _features jm_isFeature_1 (get-field f_DROPPED_ITEMS_FROM_DEATH _gameFeatureFactory)))
+        (if (and (JR.send _features jm_isFeature_1 (JR.get-field f_DROPPED_ITEMS _gameFeatureFactory)) (JR.send _features jm_isFeature_1 (JR.get-field f_DROPPED_ITEMS_FROM_DEATH _gameFeatureFactory)))
             (begin
             (set! CombatGameCanvas.jcell_basicLayerProcessor (JR.newArray JR.null 2))
             (vector-set! (CombatGameCanvas.jstatic_basicLayerProcessor) 0 (DestroyedLayerProcessor.jm_getInstance_0))
@@ -65,7 +65,7 @@
             (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_process_1 (get-field f_gameLayerManager this))) (jloop))))))))
+            (JR.send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_process_1 (JR.get-field f_gameLayerManager this))) (jloop))))))))
     (define/override (jm_cleanupGame_0)
     (let ([_index JR.null])
       (let/ec jreturn
@@ -74,15 +74,15 @@
             (set! _index (JR.length (CombatGameCanvas.jstatic_basicLayerProcessor)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (send (send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_getList_0) jm_clear_0)) (jloop)))))
-        (send (GroupLayerManagerListener.jm_getInstance_0) jm_clear_0)
-        (send (GroupLayerManagerListener.jm_getInstance_0) jm_log_0)
-        (send (DestroyedEventHandler.jm_getInstance_0) jm_removeAllListeners_0)
-        (send this jm_cleanupManager_0))))
+            (JR.send (JR.send (vector-ref (CombatGameCanvas.jstatic_basicLayerProcessor) _index) jm_getList_0) jm_clear_0)) (jloop)))))
+        (JR.send (GroupLayerManagerListener.jm_getInstance_0) jm_clear_0)
+        (JR.send (GroupLayerManagerListener.jm_getInstance_0) jm_log_0)
+        (JR.send (DestroyedEventHandler.jm_getInstance_0) jm_removeAllListeners_0)
+        (JR.send this jm_cleanupManager_0))))
     (define/public (jm_cleanupManager_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_gameLayerManager this) jm_cleanup_0))))))
+        (JR.send (JR.get-field f_gameLayerManager this) jm_cleanup_0))))))
 (define (CombatGameCanvas.jclassValue) CombatGameCanvas%)
 (JR.registerType "CombatGameCanvas" CombatGameCanvas%)
 

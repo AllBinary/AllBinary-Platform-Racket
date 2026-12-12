@@ -44,7 +44,7 @@
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _logUtil (LogUtil.jm_getInstance_0))
-        (send _logUtil jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "PropertyInitUtil: ") jm_appendint_1 _value) jm_toString_0) _logUtil (get-field f_CONSTRUCTOR _commonStrings))
+        (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "PropertyInitUtil: ") jm_appendint_1 _value) jm_toString_0) _logUtil (JR.get-field f_CONSTRUCTOR _commonStrings))
         (jreturn (PropertyInitUtil.jstatic_instance)))))
 
 

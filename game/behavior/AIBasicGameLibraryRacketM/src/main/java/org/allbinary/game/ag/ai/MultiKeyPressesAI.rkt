@@ -35,10 +35,10 @@
     (define/public (jm_update_0)
     (let ([_gameInput JR.null][_keys JR.null][_size JR.null][_key JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _gameInput (send this jm_getGameInput_0))
-        (set! _keys (get-field f_keys this))
+        (set! _gameInput (JR.send this jm_getGameInput_0))
+        (set! _keys (JR.get-field f_keys this))
         (set! _size (JR.length _keys))
-        (if (send this jm_isOn_0)
+        (if (JR.send this jm_isOn_0)
             (begin
             (begin
                 (set! _index 0)
@@ -47,7 +47,7 @@
                 (set! _key (JR.valueCall (vector-ref _keys _index) 'jm_intValue_0))
                 (when (not (= _key (JR.i32 (- 1))))
                     (begin
-                    (send _gameInput jm_add_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
+                    (JR.send _gameInput jm_add_1 (JR.send (JR.get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))
             (begin
             (begin
@@ -57,29 +57,29 @@
                 (set! _key (JR.valueCall (vector-ref _keys _index) 'jm_intValue_0))
                 (when (not (= _key (JR.i32 (- 1))))
                     (begin
-                    (send _gameInput jm_addForRemoval_1 (send (get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
+                    (JR.send _gameInput jm_addForRemoval_1 (JR.send (JR.get-field f_gameKeyEventFactory this) jm_getInstanceForKey_2 this _key)))))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/override (jm_toggle_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_toggleTimeHelper this) jm_isTime_1 (get-field f_startTime (get-field f_gameTickTimeDelayHelper this)))
+        (when (JR.send (JR.get-field f_toggleTimeHelper this) jm_isTime_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this)))
             (begin
             (super jm_toggle_0)
-            (send this jm_update_0))))))
+            (JR.send this jm_update_0))))))
     (define/override (jm_disable_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_toggleTimeHelper this) jm_isTime_1 (get-field f_startTime (get-field f_gameTickTimeDelayHelper this)))
+        (when (JR.send (JR.get-field f_toggleTimeHelper this) jm_isTime_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this)))
             (begin
             (super jm_disable_0)
-            (send this jm_update_0))))))
+            (JR.send this jm_update_0))))))
     (define/override (jm_enable_0)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_toggleTimeHelper this) jm_isTime_1 (get-field f_startTime (get-field f_gameTickTimeDelayHelper this)))
+        (when (JR.send (JR.get-field f_toggleTimeHelper this) jm_isTime_1 (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this)))
             (begin
             (super jm_enable_0)
-            (send this jm_update_0))))))))
+            (JR.send this jm_update_0))))))))
 (define (MultiKeyPressesAI.jclassValue) MultiKeyPressesAI%)
 (JR.registerType "MultiKeyPressesAI" MultiKeyPressesAI%)
 
@@ -87,12 +87,12 @@
 
 (define (MultiKeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
-    (set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
-    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (JR.set-field! f_toggleTimeHelper this (TimeDelayHelper.jnew_1 600))
+    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
 (define (MultiKeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
   (JR.clinitChain KeyPressesAI%)
   (define this (new MultiKeyPressesAI% [jclass "MultiKeyPressesAI"]))

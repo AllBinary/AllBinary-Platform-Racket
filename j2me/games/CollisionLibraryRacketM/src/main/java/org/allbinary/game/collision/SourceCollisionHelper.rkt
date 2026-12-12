@@ -26,7 +26,7 @@
     (define/override (jm_isCollidable_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (when (not (eq? (get-field f_sourceLayerInterface this) _layerInterface))
+        (when (not (eq? (JR.get-field f_sourceLayerInterface this) _layerInterface))
             (begin
             (jreturn #t)))
         (jreturn #f))))))

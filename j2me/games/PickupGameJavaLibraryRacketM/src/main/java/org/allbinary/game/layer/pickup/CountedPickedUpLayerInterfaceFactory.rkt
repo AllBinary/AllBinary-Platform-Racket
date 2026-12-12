@@ -35,7 +35,7 @@
     (define/public (jm_getNextInstance_4 _hashtable _x _y _z)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (CommonStrings.jm_getInstance_0)))))))
     (define/public (jm_getTotal_0)
     (let ()
       (let/ec jreturn
@@ -43,7 +43,7 @@
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))))
+        (jreturn (JR.get-field f_id this)))))))
 (define (CountedPickedUpLayerInterfaceFactory.jclassValue) CountedPickedUpLayerInterfaceFactory%)
 (JR.registerType "CountedPickedUpLayerInterfaceFactory" CountedPickedUpLayerInterfaceFactory%)
 
@@ -52,7 +52,7 @@
 (define CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone)
 (define (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY)
   (JR.clinitChain PickedUpLayerInterfaceFactory%)
-  (when (eq? CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (CountedPickedUpLayerInterfaceFactory.jnew_3 (get-field f_NONE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayer.jstatic_NULL_ICON_LAYER) (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))))
+  (when (eq? CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY 'jnone) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY (CountedPickedUpLayerInterfaceFactory.jnew_3 (JR.get-field f_NONE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayer.jstatic_NULL_ICON_LAYER) (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))))
   CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY)
 (define (CountedPickedUpLayerInterfaceFactory.jsetstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY value)
   (JR.clinitChain PickedUpLayerInterfaceFactory%) (set! CountedPickedUpLayerInterfaceFactory.jcell_NULL_COUNTED_PICKUP_LAYER_FACTORY value))
@@ -63,9 +63,9 @@
     (let ([_list JR.null])
       (let/ec jreturn
         (void)
-        (set! _list (send (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0) jm_getList_0))
-        (set-field! f_id this (send _list jm_size_0))
-        (send _list jm_add_1 this))))
+        (set! _list (JR.send (CountedPickedUpLayerInterfaceFactoryPool.jm_getInstance_0) jm_getList_0))
+        (JR.set-field! f_id this (JR.send _list jm_size_0))
+        (JR.send _list jm_add_1 this))))
 (define (CountedPickedUpLayerInterfaceFactory.jnew_3 _pickeUpLayerType _iconLayer _animationInterface)
   (JR.clinitChain PickedUpLayerInterfaceFactory%)
   (define this (new CountedPickedUpLayerInterfaceFactory% [jclass "CountedPickedUpLayerInterfaceFactory"]))

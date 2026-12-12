@@ -42,10 +42,10 @@
     (define/override (jm_getNextInstance_4 _hashtable _x _y _z)
     (let ([_sourceLayerInterface JR.null][_angle JR.null][_scoreableInterface JR.null])
       (let/ec jreturn
-        (set! _sourceLayerInterface (send _hashtable jm_get_1 (send (get-field f_smallIntegerSingletonFactory this) jm_getAt_1 0)))
-        (set! _angle (send _hashtable jm_get_1 (send (get-field f_smallIntegerSingletonFactory this) jm_getAt_1 1)))
+        (set! _sourceLayerInterface (JR.send _hashtable jm_get_1 (JR.send (JR.get-field f_smallIntegerSingletonFactory this) jm_getAt_1 0)))
+        (set! _angle (JR.send _hashtable jm_get_1 (JR.send (JR.get-field f_smallIntegerSingletonFactory this) jm_getAt_1 1)))
         (set! _scoreableInterface _sourceLayerInterface)
-        (jreturn (send (get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z (JR.i32 (JR.toIntegral _angle)) 0 (get-field f_weaponProperties this) _scoreableInterface)))))))
+        (jreturn (JR.send (JR.get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface _x _y _z (JR.i32 (JR.toIntegral _angle)) 0 (JR.get-field f_weaponProperties this) _scoreableInterface)))))))
 (define (MineCountedPickedUpLayerInterfaceFactory.jclassValue) MineCountedPickedUpLayerInterfaceFactory%)
 (JR.registerType "MineCountedPickedUpLayerInterfaceFactory" MineCountedPickedUpLayerInterfaceFactory%)
 
@@ -60,10 +60,10 @@
   (JR.clinitChain CountedPickedUpLayerInterfaceFactory%) (set! MineCountedPickedUpLayerInterfaceFactory.jcell_pickedUpLayerInterfaceFactoryInterface value))
 
 (define (MineCountedPickedUpLayerInterfaceFactory.jinit_0 this)
-  (CountedPickedUpLayerInterfaceFactory.jinit_3 this (get-field f_MINE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_ICON_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_DROP_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0))
-    (set-field! f_weaponLayerCircularStaticPool this (MineLayerCircularStaticPool.jm_getInstance_0))
-    (set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 8000 (JR.i16 10)))
-    (set-field! f_smallIntegerSingletonFactory this (SmallIntegerSingletonFactory.jm_getInstance_0))
+  (CountedPickedUpLayerInterfaceFactory.jinit_3 this (JR.get-field f_MINE (PickedUpLayerTypeFactory.jm_getInstance_0)) (IconLayerFactory.jm_getInstance_3 (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_DROP_ICON_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0) 10 10) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_DROP_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0))
+    (JR.set-field! f_weaponLayerCircularStaticPool this (MineLayerCircularStaticPool.jm_getInstance_0))
+    (JR.set-field! f_weaponProperties this (WeaponProperties.jnew_5 (JR.i64 (- 1)) (JR.i64 (- 1)) 0 8000 (JR.i16 10)))
+    (JR.set-field! f_smallIntegerSingletonFactory this (SmallIntegerSingletonFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

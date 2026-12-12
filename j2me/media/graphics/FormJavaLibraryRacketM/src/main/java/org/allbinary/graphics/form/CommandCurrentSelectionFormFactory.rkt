@@ -37,10 +37,10 @@
 (define (CommandCurrentSelectionFormFactory.jm_getInstance_8 _title _items _rectangle _formType _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor)
     (let ([_scrollSelectionForm JR.null])
       (let/ec jreturn
-        (if (send (Features.jm_getInstance_0) jm_isFeature_1 (get-field f_TOUCH_ENABLED (TouchFeatureFactory.jm_getInstance_0)))
+        (if (JR.send (Features.jm_getInstance_0) jm_isFeature_1 (JR.get-field f_TOUCH_ENABLED (TouchFeatureFactory.jm_getInstance_0)))
             (begin
             (set! _scrollSelectionForm (CommandCurrentSelectionForm.jnew_6 _title _items _border _moveForSmallScreen _backgroundBasicColor _foregroundBasicColor))
-            (send _scrollSelectionForm jm_init_2 _rectangle _formType)
+            (JR.send _scrollSelectionForm jm_init_2 _rectangle _formType)
             (jreturn _scrollSelectionForm))
             (begin
             (jreturn (ScrollSelectionFormNoneFactory.jm_getInstance_0)))))))

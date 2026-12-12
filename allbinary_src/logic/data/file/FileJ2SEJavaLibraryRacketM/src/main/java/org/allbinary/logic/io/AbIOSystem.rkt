@@ -25,11 +25,11 @@
     (define/public (jm_getType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_type this)))))
+        (jreturn (JR.get-field f_type this)))))
     (define/public (jm_isType_1 _type)
     (let ()
       (let/ec jreturn
-        (if (eq? (JR.compareTo (get-field f_type this) _type) 0)
+        (if (eq? (JR.compareTo (JR.get-field f_type this) _type) 0)
             (begin
             (jreturn #t))
             (begin
@@ -43,7 +43,7 @@
 (define (AbIOSystem.jsetstatic_instance value) (set! AbIOSystem.jcell_instance value))
 
 (define (AbIOSystem.jinit_0 this)
-    (set-field! f_type this "java.io")
+    (JR.set-field! f_type this "java.io")
   (void))
 (define (AbIOSystem.jnew_0)
   (define this (new AbIOSystem% [jclass "AbIOSystem"]))

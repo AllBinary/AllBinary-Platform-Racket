@@ -34,9 +34,9 @@
 (define (AbPathData.jsetstatic_instance value) (set! AbPathData.jcell_instance value))
 
 (define (AbPathData.jinit_0 this)
-    (set-field! f_EXTENSION_SEP this (get-field f_PERIOD (CommonSeps.jm_getInstance_0)))
-    (set-field! f_SEPARATORCHAR this (char->integer #\/))
-    (set-field! f_SEPARATOR this (get-field f_FORWARD_SLASH (CommonSeps.jm_getInstance_0)))
+    (JR.set-field! f_EXTENSION_SEP this (JR.get-field f_PERIOD (CommonSeps.jm_getInstance_0)))
+    (JR.set-field! f_SEPARATORCHAR this (char->integer #\/))
+    (JR.set-field! f_SEPARATOR this (JR.get-field f_FORWARD_SLASH (CommonSeps.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (AbPathData.jnew_0)

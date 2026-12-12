@@ -31,68 +31,68 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_ownerLayerInterface JR.null][_x JR.null])
       (let/ec jreturn
-        (set! _ownerLayerInterface (send this jm_getOwnerLayerInterface_0))
-        (set! _x (send _ownerLayerInterface jm_getXP_0))
-        (when (<= (JR.i32 (- (send _ownerLayerInterface jm_getXP_0) (get-field f_currentSpeed this))) 0)
+        (set! _ownerLayerInterface (JR.send this jm_getOwnerLayerInterface_0))
+        (set! _x (JR.send _ownerLayerInterface jm_getXP_0))
+        (when (<= (JR.i32 (- (JR.send _ownerLayerInterface jm_getXP_0) (JR.get-field f_currentSpeed this))) 0)
             (begin
-            (send this jm_reverse_0)
-            (send this jm_drop_0)))
-        (when (> (JR.i32 (+ (send _ownerLayerInterface jm_getX2_0) (get-field f_currentSpeed this))) (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))
+            (JR.send this jm_reverse_0)
+            (JR.send this jm_drop_0)))
+        (when (> (JR.i32 (+ (JR.send _ownerLayerInterface jm_getX2_0) (JR.get-field f_currentSpeed this))) (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastWidth_0))
             (begin
-            (send this jm_reverse_0)
-            (send this jm_accelerate_0)
-            (send this jm_drop_0)))
-        (if (= (get-field f_currentRelativeAngle this) 0)
+            (JR.send this jm_reverse_0)
+            (JR.send this jm_accelerate_0)
+            (JR.send this jm_drop_0)))
+        (if (= (JR.get-field f_currentRelativeAngle this) 0)
             (begin
-            (set! _x (JR.i32 (+ _x (get-field f_currentSpeed this)))))
-            (when (= (get-field f_currentRelativeAngle this) 180)
+            (set! _x (JR.i32 (+ _x (JR.get-field f_currentSpeed this)))))
+            (when (= (JR.get-field f_currentRelativeAngle this) 180)
             (begin
-            (set! _x (JR.i32 (- _x (get-field f_currentSpeed this)))))))
-        (send _ownerLayerInterface jm_setPosition_3 _x (send _ownerLayerInterface jm_getYP_0) (send _ownerLayerInterface jm_getZP_0))
-        (if (= (get-field f_currentRelativeAngle this) 0)
+            (set! _x (JR.i32 (- _x (JR.get-field f_currentSpeed this)))))))
+        (JR.send _ownerLayerInterface jm_setPosition_3 _x (JR.send _ownerLayerInterface jm_getYP_0) (JR.send _ownerLayerInterface jm_getZP_0))
+        (if (= (JR.get-field f_currentRelativeAngle this) 0)
             (begin
             (super jm_processKeyAI_1 (Canvas.jstatic_KEY_NUM0)))
-            (when (= (get-field f_currentRelativeAngle this) 180)
+            (when (= (JR.get-field f_currentRelativeAngle this) 180)
             (begin
             (super jm_processKeyAI_1 (Canvas.jstatic_KEY_POUND))))))))
     (define/public (jm_reverse_0)
     (let ()
       (let/ec jreturn
-        (if (= (get-field f_currentRelativeAngle this) 180)
+        (if (= (JR.get-field f_currentRelativeAngle this) 180)
             (begin
-            (set-field! f_currentRelativeAngle this 0))
-            (when (= (get-field f_currentRelativeAngle this) 0)
+            (JR.set-field! f_currentRelativeAngle this 0))
+            (when (= (JR.get-field f_currentRelativeAngle this) 0)
             (begin
-            (set-field! f_currentRelativeAngle this 180)))))))
+            (JR.set-field! f_currentRelativeAngle this 180)))))))
     (define/public (jm_accelerate_0)
     (let ()
       (let/ec jreturn
-        (when (< (get-field f_currentSpeed this) 20)
+        (when (< (JR.get-field f_currentSpeed this) 20)
             (begin
-            (set-field! f_currentSpeed this (JR.i32 (+ (get-field f_currentSpeed this) 1))))))))
+            (JR.set-field! f_currentSpeed this (JR.i32 (+ (JR.get-field f_currentSpeed this) 1))))))))
     (define/public (jm_drop_0)
     (let ([_ownerLayerInterface JR.null][_y JR.null])
       (let/ec jreturn
-        (set! _ownerLayerInterface (send this jm_getOwnerLayerInterface_0))
-        (set! _y (send _ownerLayerInterface jm_getYP_0))
-        (if (> (JR.i32 (+ (send _ownerLayerInterface jm_getY2_0) (send _ownerLayerInterface jm_getHeight_0))) (send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHeight_0))
+        (set! _ownerLayerInterface (JR.send this jm_getOwnerLayerInterface_0))
+        (set! _y (JR.send _ownerLayerInterface jm_getYP_0))
+        (if (> (JR.i32 (+ (JR.send _ownerLayerInterface jm_getY2_0) (JR.send _ownerLayerInterface jm_getHeight_0))) (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_getLastHeight_0))
             (begin
             (set! _y 0))
             (begin
-            (set! _y (JR.i32 (+ _y (JR.i32 (+ (send _ownerLayerInterface jm_getHeight_0) 1)))))))
-        (send _ownerLayerInterface jm_setPosition_3 (send _ownerLayerInterface jm_getXP_0) _y (send _ownerLayerInterface jm_getZP_0)))))))
+            (set! _y (JR.i32 (+ _y (JR.i32 (+ (JR.send _ownerLayerInterface jm_getHeight_0) 1)))))))
+        (JR.send _ownerLayerInterface jm_setPosition_3 (JR.send _ownerLayerInterface jm_getXP_0) _y (JR.send _ownerLayerInterface jm_getZP_0)))))))
 (define (HorizontalManeuverAI.jclassValue) HorizontalManeuverAI%)
 
 (JR.registerClass! HorizontalManeuverAI% BasicAI% #f)
 
 (define (HorizontalManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (set-field! f_currentRelativeAngle this 0)
+    (JR.set-field! f_currentRelativeAngle this 0)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_currentSpeed this 5))))
+        (JR.set-field! f_currentSpeed this 5))))
 (define (HorizontalManeuverAI.jnew_2 _ownerLayerInterface _gameInput)
   (JR.clinitChain BasicAI%)
   (define this (new HorizontalManeuverAI% [jclass "HorizontalManeuverAI"]))

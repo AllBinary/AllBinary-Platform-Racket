@@ -31,11 +31,11 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_ANIMATION this)))))
+        (jreturn (JR.get-field f_NULL_ANIMATION this)))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_ANIMATION this)))))
+        (jreturn (JR.get-field f_NULL_ANIMATION this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -48,8 +48,8 @@
 (define (NullRotationAnimationFactory.jsetstatic_NULL_ROTATION_ANIMATION_FACTORY value) (set! NullRotationAnimationFactory.jcell_NULL_ROTATION_ANIMATION_FACTORY value))
 
 (define (NullRotationAnimationFactory.jinit_0 this)
-    (set-field! f_NULL_ROTATION_ANIMATION_ARRAY this (JR.newArray JR.null 0))
-    (set-field! f_NULL_ANIMATION this (NullRotationAnimation2.jnew_0))
+    (JR.set-field! f_NULL_ROTATION_ANIMATION_ARRAY this (JR.newArray JR.null 0))
+    (JR.set-field! f_NULL_ANIMATION this (NullRotationAnimation2.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (NullRotationAnimationFactory.jnew_0)

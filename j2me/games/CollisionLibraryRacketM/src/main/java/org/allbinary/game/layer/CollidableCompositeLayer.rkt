@@ -38,16 +38,16 @@
     (define/public (jm_getArtificialIntelligenceInterface_0)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)) this)
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)) this)
         (jreturn (ArtificialIntelligence.jm_getInstance_0)))))
     (define/public (jm_getCollidableInferface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_collidableInferface this)))))
+        (jreturn (JR.get-field f_collidableInferface this)))))
     (define/public (jm_setCollidableInferface_1 _collidableInferface)
     (let ()
       (let/ec jreturn
-        (set-field! f_collidableInferface this _collidableInferface))))
+        (JR.set-field! f_collidableInferface this _collidableInferface))))
     (define/override (jm_implmentsCollidableInterface_0)
     (let ()
       (let/ec jreturn
@@ -57,14 +57,14 @@
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
         (super jm_toStringAppend_1 _stringBuffer)
-        (send _stringBuffer jm_append_1 (get-field f_NEW_LINE _commonSeps))
-        (send _stringBuffer jm_append_1 (send (send this jm_getCollidableInferface_0) jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_NEW_LINE _commonSeps))
+        (JR.send _stringBuffer jm_append_1 (JR.send (JR.send this jm_getCollidableInferface_0) jm_toString_0)))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send this jm_toStringAppend_1 _stringBuffer)
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send this jm_toStringAppend_1 _stringBuffer)
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (CollidableCompositeLayer.jclassValue) CollidableCompositeLayer%)
 
 (JR.registerClass! CollidableCompositeLayer% AllBinaryGameLayer% #f)
@@ -72,20 +72,20 @@
 (define CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER 'jnone)
 (define (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER)
   (JR.clinitChain AllBinaryGameLayer%)
-  (when (eq? CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER 'jnone) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER 'jnone) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER)
 (define (CollidableCompositeLayer.jsetstatic_NULL_COLLIDABLE_COMPOSITE_LAYER value)
   (JR.clinitChain AllBinaryGameLayer%) (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER value))
 
 (define (CollidableCompositeLayer.jinit_4 this _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   (AllBinaryGameLayer.jinit_3 this _name _layerInfo _viewPosition)
-    (set-field! f_collidableInferface this (send (CollidableNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
+    (JR.set-field! f_collidableInferface this (JR.send (CollidableNeverCollideBehaviorFactory.jm_getInstance_0) jm_createBehavior_0))
     (let ()
       (let/ec jreturn
         (void)
         (when (not (eq? _collidableBaseBehaviorFactory (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))
             (begin
-            (send this jm_setCollidableInferface_1 (send _collidableBaseBehaviorFactory jm_createBehavior_0)))))))
+            (JR.send this jm_setCollidableInferface_1 (JR.send _collidableBaseBehaviorFactory jm_createBehavior_0)))))))
 (define (CollidableCompositeLayer.jnew_4 _name _layerInfo _viewPosition _collidableBaseBehaviorFactory)
   (JR.clinitChain AllBinaryGameLayer%)
   (define this (new CollidableCompositeLayer% [jclass "CollidableCompositeLayer"]))
@@ -96,9 +96,9 @@
   (JR.clinitChain AllBinaryGameLayer%)
     (let ()
       (let/ec jreturn
-        (when (eq? (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
-            (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (CollidableCompositeLayer.jnew_4 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (RectangleFactory.jstatic_SINGLETON) (ViewPositionBase.jstatic_NULL_VIEW_POSITION) (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))))
+            (set! CollidableCompositeLayer.jcell_NULL_COLLIDABLE_COMPOSITE_LAYER (CollidableCompositeLayer.jnew_4 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (RectangleFactory.jstatic_SINGLETON) (ViewPositionBase.jstatic_NULL_VIEW_POSITION) (CollidableNeverCollideBehaviorFactory.jm_getInstance_0)))))
         (jreturn (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER)))))
 
 

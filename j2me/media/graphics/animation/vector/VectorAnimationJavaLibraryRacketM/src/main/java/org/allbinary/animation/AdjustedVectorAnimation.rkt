@@ -28,7 +28,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
+        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))))
 (define (AdjustedVectorAnimation.jclassValue) AdjustedVectorAnimation%)
 
 (JR.registerClass! AdjustedVectorAnimation% VectorAnimation% #f)
@@ -40,8 +40,8 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (AdjustedVectorAnimation.jnew_5 _currentPoints _basicColor _dx _dy _animationBehavior)
   (JR.clinitChain VectorAnimation%)
   (define this (new AdjustedVectorAnimation% [jclass "AdjustedVectorAnimation"]))

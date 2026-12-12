@@ -34,7 +34,7 @@
     (define/public (jm_shouldWait_1 _commandListener)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_isRunning_0)))))))
+        (jreturn (JR.send this jm_isRunning_0)))))))
 (define (LicenseUtil.jclassValue) LicenseUtil%)
 
 (define LicenseUtil.jcell_instance 'jnone)

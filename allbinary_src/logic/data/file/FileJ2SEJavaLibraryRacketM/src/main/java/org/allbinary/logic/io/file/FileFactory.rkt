@@ -34,7 +34,7 @@
     (let ([_file JR.null])
       (let/ec jreturn
         (set! _file (AbFile.jm_createAbFile_1 _path))
-        (if (send _file jm_exists_0)
+        (if (JR.send _file jm_exists_0)
             (begin
             (jreturn #t))
             (begin

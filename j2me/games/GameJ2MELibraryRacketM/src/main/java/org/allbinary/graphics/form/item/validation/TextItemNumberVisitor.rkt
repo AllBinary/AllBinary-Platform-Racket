@@ -36,24 +36,24 @@
         (if (< (string-length _value) 2)
             (begin
             (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
-            (if (send _stringValidationUtil jm_isNumber_1 _value)
+            (if (JR.send _stringValidationUtil jm_isNumber_1 _value)
                 (begin
-                (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
+                (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))
                 (begin
                 (with-handlers ([(lambda (jerror) #t) (lambda (_e)
                     (set! _commonStrings (CommonStrings.jm_getInstance_0))
-                    (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_VISIT _commonStrings) _e))])
-                    (send (TextNotificationUtil.jm_getInstance_0) jm_fireError_1 "Numbers Only"))
-                (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))
+                    (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_VISIT _commonStrings) _e))])
+                    (JR.send (TextNotificationUtil.jm_getInstance_0) jm_fireError_1 "Numbers Only"))
+                (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))
             (begin
-            (jreturn (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
+            (jreturn (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))))))))
 (define (TextItemNumberVisitor.jclassValue) TextItemNumberVisitor%)
 
 (JR.registerClass! TextItemNumberVisitor% Visitor% #f)
 
 (define (TextItemNumberVisitor.jinit_0 this)
   (Visitor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (TextItemNumberVisitor.jnew_0)

@@ -34,11 +34,11 @@
     (define/public (jm_setInitialized_1 _initialized)
     (let ()
       (let/ec jreturn
-        (set-field! f_initialized this _initialized))))
+        (JR.set-field! f_initialized this _initialized))))
     (define/public (jm_isInitialized_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_initialized this)))))))
+        (jreturn (JR.get-field f_initialized this)))))))
 (define (BaseSoundsFactory.jclassValue) BaseSoundsFactory%)
 
 (define (BaseSoundsFactory.jinit_0 this)

@@ -26,7 +26,7 @@
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (CountedPickedUpLayerInterfaceFactoryPool.jclassValue) CountedPickedUpLayerInterfaceFactoryPool%)
 
 (define CountedPickedUpLayerInterfaceFactoryPool.jcell_SINGLETON 'jnone)
@@ -39,7 +39,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_list this (BasicArrayListD.jnew_0)))))
+        (JR.set-field! f_list this (BasicArrayListD.jnew_0)))))
 (define (CountedPickedUpLayerInterfaceFactoryPool.jnew_0)
   (define this (new CountedPickedUpLayerInterfaceFactoryPool% [jclass "CountedPickedUpLayerInterfaceFactoryPool"]))
   (CountedPickedUpLayerInterfaceFactoryPool.jinit_0 this)

@@ -34,7 +34,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send (send this jm_getTextFieldItem_0) jm_setFocus_1 #t))))
+        (JR.send (JR.send this jm_getTextFieldItem_0) jm_setFocus_1 #t))))
 (define (CustomTextBox2.jnew_8 _cmdListener _label _text _maxSize _constraints _font _backgroundBasicColor _foregroundBasicColor)
   (JR.clinitChain CustomTextBox%)
   (define this (new CustomTextBox2% [jclass "CustomTextBox2"]))

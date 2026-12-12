@@ -25,18 +25,18 @@
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getName_0)))))))
+        (jreturn (JR.send this jm_getName_0)))))))
 (define (TouchScreenType.jclassValue) TouchScreenType%)
 
 (define (TouchScreenType.jinit_1 this _name)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (TouchScreenType.jnew_1 _name)
   (define this (new TouchScreenType% [jclass "TouchScreenType"]))
   (TouchScreenType.jinit_1 this _name)

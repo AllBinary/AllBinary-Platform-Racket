@@ -37,14 +37,14 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)))])
-            (set! _allBinaryGameCanvas (get-field f_allBinaryGameCanvas this))
-            (send (send _allBinaryGameCanvas jm_getLoopTimeHelperP_0) jm_setStartTime_1 (send (get-field f_gameTickTimeDelayHelper this) jm_setStartTime_0))
-            (send (get-field f_gameTickDisplayInfoSingleton this) jm_update_0)
-            (send _allBinaryGameCanvas jm_processGame_0)
-            (when (or (not (send _allBinaryGameCanvas jm_isRunning_0)) (send _allBinaryGameCanvas jm_isPaused_0))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
+            (set! _allBinaryGameCanvas (JR.get-field f_allBinaryGameCanvas this))
+            (JR.send (JR.send _allBinaryGameCanvas jm_getLoopTimeHelperP_0) jm_setStartTime_1 (JR.send (JR.get-field f_gameTickTimeDelayHelper this) jm_setStartTime_0))
+            (JR.send (JR.get-field f_gameTickDisplayInfoSingleton this) jm_update_0)
+            (JR.send _allBinaryGameCanvas jm_processGame_0)
+            (when (or (not (JR.send _allBinaryGameCanvas jm_isRunning_0)) (JR.send _allBinaryGameCanvas jm_isPaused_0))
                 (begin
-                (send _allBinaryGameCanvas jm_notifyDonePainting_0)))))))))
+                (JR.send _allBinaryGameCanvas jm_notifyDonePainting_0)))))))))
 (define (GameFrameRunnable.jclassValue) GameFrameRunnable%)
 (JR.registerType "GameFrameRunnable" GameFrameRunnable%)
 
@@ -52,13 +52,13 @@
 
 (define (GameFrameRunnable.jinit_1 this _allBinaryGameCanvas)
   (GameRunnable.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_gameTickDisplayInfoSingleton this (GameTickDisplayInfoSingleton.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_gameTickDisplayInfoSingleton this (GameTickDisplayInfoSingleton.jm_getInstance_0))
     
-    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
+        (JR.set-field! f_allBinaryGameCanvas this _allBinaryGameCanvas))))
 (define (GameFrameRunnable.jnew_1 _allBinaryGameCanvas)
   (JR.clinitChain GameRunnable%)
   (define this (new GameFrameRunnable% [jclass "GameFrameRunnable"]))

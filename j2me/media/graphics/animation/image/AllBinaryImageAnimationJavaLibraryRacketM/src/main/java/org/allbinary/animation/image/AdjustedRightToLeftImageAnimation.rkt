@@ -28,12 +28,12 @@
     (define/public (jm_init_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))))
+        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))))
 (define (AdjustedRightToLeftImageAnimation.jclassValue) AdjustedRightToLeftImageAnimation%)
 
 (JR.registerClass! AdjustedRightToLeftImageAnimation% RightToLeftImageAnimation% #f)
@@ -45,7 +45,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy))))
+        (JR.send this jm_init_2 _dx _dy))))
 (define (AdjustedRightToLeftImageAnimation.jnew_4 _image _dx _dy _animationBehavior)
   (JR.clinitChain RightToLeftImageAnimation%)
   (define this (new AdjustedRightToLeftImageAnimation% [jclass "AdjustedRightToLeftImageAnimation"]))

@@ -42,9 +42,9 @@
 (define (PaintableToImageUtil.jm_getImage_3 _paintableInterface _width _height)
     (let ([_image JR.null][_graphics JR.null])
       (let/ec jreturn
-        (set! _image (send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass (PaintableToImageUtil.jstatic_instance)) _width _height))
-        (set! _graphics (send _image jm_getGraphics_0))
-        (send _paintableInterface jm_paint_1 _graphics)
+        (set! _image (JR.send (GameFeatureImageCacheFactory.jm_getInstance_0) jm_get_3 (JR.javaClass (PaintableToImageUtil.jstatic_instance)) _width _height))
+        (set! _graphics (JR.send _image jm_getGraphics_0))
+        (JR.send _paintableInterface jm_paint_1 _graphics)
         (jreturn _image))))
 
 

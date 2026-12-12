@@ -31,7 +31,7 @@
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSize_0)))))
+        (jreturn (JR.send this jm_getSize_0)))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn (void))))
@@ -59,19 +59,19 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawImage_4 (get-field f_image this) _x _y (get-field f_anchor this)))))
+        (JR.send _graphics jm_drawImage_4 (JR.get-field f_image this) _x _y (JR.get-field f_anchor this)))))
     (define/public (jm_getImage_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_image this)))))
+        (jreturn (JR.get-field f_image this)))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
-        (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))
+        (JR.send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (JR.get-field f_image this)))))
     (define/public (jm_finalize_0)
     (let ()
       (let/ec jreturn
-        (send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (get-field f_image this)))))))
+        (JR.send (DisposalUtil.jm_getInstance_0) jm_disposeImage_1 (JR.get-field f_image this)))))))
 (define (ImageAnimation.jclassValue) ImageAnimation%)
 
 (JR.registerClass! ImageAnimation% IndexedAnimation% #f)
@@ -79,11 +79,11 @@
 (define (ImageAnimation.jinit_2 this _image _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
     
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_image this _image))))
+        (JR.set-field! f_image this _image))))
 (define (ImageAnimation.jnew_2 _image _animationBehavior)
   (JR.clinitChain IndexedAnimation%)
   (define this (new ImageAnimation% [jclass "ImageAnimation"]))

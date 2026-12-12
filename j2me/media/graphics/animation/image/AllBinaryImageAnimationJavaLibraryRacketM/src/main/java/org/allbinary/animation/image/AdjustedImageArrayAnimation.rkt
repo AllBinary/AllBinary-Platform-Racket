@@ -28,28 +28,28 @@
     (define/public (jm_init_2 _dx _dy)
     (let ()
       (let/ec jreturn
-        (send this jm_setDx_1 _dx)
-        (send this jm_setDy_1 _dy))))
+        (JR.send this jm_setDx_1 _dx)
+        (JR.send this jm_setDy_1 _dy))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (get-field f_dx this))) (JR.i32 (+ _y (get-field f_dy this)))))))
+        (super jm_paintXY_3 _graphics (JR.i32 (+ _x (JR.get-field f_dx this))) (JR.i32 (+ _y (JR.get-field f_dy this)))))))
     (define/override (jm_setDx_1 _dx)
     (let ()
       (let/ec jreturn
-        (set-field! f_dx this _dx))))
+        (JR.set-field! f_dx this _dx))))
     (define/override (jm_getDx_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dx this)))))
+        (jreturn (JR.get-field f_dx this)))))
     (define/override (jm_setDy_1 _dy)
     (let ()
       (let/ec jreturn
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_dy this _dy))))
     (define/override (jm_getDy_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dy this)))))))
+        (jreturn (JR.get-field f_dy this)))))))
 (define (AdjustedImageArrayAnimation.jclassValue) AdjustedImageArrayAnimation%)
 
 (JR.registerClass! AdjustedImageArrayAnimation% ImageArrayAnimation% #f)
@@ -61,7 +61,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_init_2 _dx _dy))))
+        (JR.send this jm_init_2 _dx _dy))))
 (define (AdjustedImageArrayAnimation.jnew_4 _imageArray _dx _dy _animationBehavior)
   (JR.clinitChain ImageArrayAnimation%)
   (define this (new AdjustedImageArrayAnimation% [jclass "AdjustedImageArrayAnimation"]))

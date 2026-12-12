@@ -31,42 +31,42 @@
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_PRESS_GAME_KEY (get-field f_gameInputStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_PRESS_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onPressGameKeyEvent_1 _gameKeyEvent)
-            (when (send (get-field f_timeHelper this) jm_isTimeTNT_0)
+            (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
                 (begin
-                (send this jm_processInputList_0)
-                (send (get-field f_repaintBehavior (get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (send this jm_getCanvas_0))))))))
+                (JR.send this jm_processInputList_0)
+                (JR.send (JR.get-field f_repaintBehavior (JR.get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (JR.send this jm_getCanvas_0))))))))
     (define/override (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_DOWN_GAME_KEY (get-field f_gameInputStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_DOWN_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onDownGameKeyEvent_1 _gameKeyEvent)
-            (when (send (get-field f_timeHelper this) jm_isTimeTNT_0)
+            (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
                 (begin
-                (send this jm_processInputList_0)
-                (send (get-field f_repaintBehavior (get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (send this jm_getCanvas_0))))))))
+                (JR.send this jm_processInputList_0)
+                (JR.send (JR.get-field f_repaintBehavior (JR.get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (JR.send this jm_getCanvas_0))))))))
     (define/override (jm_onUpGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_ON_UP_GAME_KEY (get-field f_gameInputStrings this)) _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_ON_UP_GAME_KEY (JR.get-field f_gameInputStrings this)) _e)))])
             (super jm_onUpGameKeyEvent_1 _gameKeyEvent)
-            (when (send (get-field f_timeHelper this) jm_isTimeTNT_0)
+            (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
                 (begin
-                (send this jm_processInputList_0)
-                (send (get-field f_repaintBehavior (get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (send this jm_getCanvas_0))))))))
+                (JR.send this jm_processInputList_0)
+                (JR.send (JR.get-field f_repaintBehavior (JR.get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (JR.send this jm_getCanvas_0))))))))
     (define/override (jm_onMotionGestureEvent_1 _motionGestureEvent)
     (let ()
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this "onMotionGestureEvent" _e)))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this "onMotionGestureEvent" _e)))])
             (super jm_onMotionGestureEvent_1 _motionGestureEvent)
-            (when (send (get-field f_timeHelper this) jm_isTimeTNT_0)
+            (when (JR.send (JR.get-field f_timeHelper this) jm_isTimeTNT_0)
                 (begin
-                (send this jm_processInputList_0)
-                (send (get-field f_repaintBehavior (get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (send this jm_getCanvas_0))))))))))
+                (JR.send this jm_processInputList_0)
+                (JR.send (JR.get-field f_repaintBehavior (JR.get-field f_gameCommandCanvas this)) jm_onChangeRepaint_1 (JR.send this jm_getCanvas_0))))))))))
 (define (ImmediateCommandFormInputProcessor.jclassValue) ImmediateCommandFormInputProcessor%)
 (JR.registerType "ImmediateCommandFormInputProcessor" ImmediateCommandFormInputProcessor%)
 
@@ -74,12 +74,12 @@
 
 (define (ImmediateCommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
   (CommandFormInputProcessor.jinit_4 this _gameKeyEventList _playerInputId _gameCommandCanvas _form)
-    (set-field! f_timeHelper this (TimeDelayHelper.jnew_1 25))
+    (JR.set-field! f_timeHelper this (TimeDelayHelper.jnew_1 25))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_gameCommandCanvas this _gameCommandCanvas))))
+        (JR.set-field! f_gameCommandCanvas this _gameCommandCanvas))))
 (define (ImmediateCommandFormInputProcessor.jnew_4 _gameKeyEventList _playerInputId _gameCommandCanvas _form)
   (JR.clinitChain CommandFormInputProcessor%)
   (define this (new ImmediateCommandFormInputProcessor% [jclass "ImmediateCommandFormInputProcessor"]))

@@ -28,9 +28,9 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (when (send (ProgressCanvasFactory.jm_getInstance_0) jm_isInGame_0)
+        (when (JR.send (ProgressCanvasFactory.jm_getInstance_0) jm_isInGame_0)
             (begin
-            (send (get-field f_gameCanvas this) jm_setProcessGameProcessorInit_0))))))))
+            (JR.send (JR.get-field f_gameCanvas this) jm_setProcessGameProcessorInit_0))))))))
 (define (InitGameProcessor.jclassValue) InitGameProcessor%)
 
 (JR.registerClass! InitGameProcessor% Processor% #f)
@@ -40,7 +40,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (InitGameProcessor.jnew_1 _gameCanvas)
   (JR.clinitChain Processor%)
   (define this (new InitGameProcessor% [jclass "InitGameProcessor"]))

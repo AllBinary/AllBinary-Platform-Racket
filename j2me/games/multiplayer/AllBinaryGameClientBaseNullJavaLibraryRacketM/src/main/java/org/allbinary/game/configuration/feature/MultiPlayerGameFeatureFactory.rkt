@@ -15,7 +15,7 @@
       (let/ec jreturn
         (set! _gameCommandsFactory (GameCommandsFactory.jm_getInstance_0))
         (set! _canvas _anyType)
-        (send _canvas jm_addCommand_1 (get-field f_QUIT_COMMAND _gameCommandsFactory)))))))
+        (JR.send _canvas jm_addCommand_1 (JR.get-field f_QUIT_COMMAND _gameCommandsFactory)))))))
 (define (MultiPlayerGameFeatureFactory.jclassValue) MultiPlayerGameFeatureFactory%)
 
 (define MultiPlayerGameFeatureFactory.jcell_instance 'jnone)

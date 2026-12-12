@@ -29,24 +29,24 @@
     (define/public (jm_addPoints_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_points this (JR.i32 (+ (get-field f_points this) _points))))))
+        (JR.set-field! f_points this (JR.i32 (+ (JR.get-field f_points this) _points))))))
     (define/public (jm_removePoints_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_points this (JR.i32 (- (get-field f_points this) _points))))))
+        (JR.set-field! f_points this (JR.i32 (- (JR.get-field f_points this) _points))))))
     (define/public (jm_setPoints_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points))))
+        (JR.set-field! f_points this _points))))
     (define/public (jm_getPoints_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_points this)))))))
+        (jreturn (JR.get-field f_points this)))))))
 (define (Scoreable.jclassValue) Scoreable%)
 
 (define Scoreable.jcell_ID 'jnone)
 (define (Scoreable.jstatic_ID)
-  (when (eq? Scoreable.jcell_ID 'jnone) (set! Scoreable.jcell_ID (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3)))
+  (when (eq? Scoreable.jcell_ID 'jnone) (set! Scoreable.jcell_ID (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3)))
   Scoreable.jcell_ID)
 (define (Scoreable.jsetstatic_ID value) (set! Scoreable.jcell_ID value))
 
@@ -54,7 +54,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points))))
+        (JR.set-field! f_points this _points))))
 (define (Scoreable.jnew_1 _points)
   (define this (new Scoreable% [jclass "Scoreable"]))
   (Scoreable.jinit_1 this _points)

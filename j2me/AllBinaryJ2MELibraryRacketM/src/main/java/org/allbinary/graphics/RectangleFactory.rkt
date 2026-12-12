@@ -27,7 +27,7 @@
 
 (define RectangleFactory.jcell_SINGLETON 'jnone)
 (define (RectangleFactory.jstatic_SINGLETON)
-  (when (eq? RectangleFactory.jcell_SINGLETON 'jnone) (set! RectangleFactory.jcell_SINGLETON (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0)))
+  (when (eq? RectangleFactory.jcell_SINGLETON 'jnone) (set! RectangleFactory.jcell_SINGLETON (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0)))
   RectangleFactory.jcell_SINGLETON)
 (define (RectangleFactory.jsetstatic_SINGLETON value) (set! RectangleFactory.jcell_SINGLETON value))
 

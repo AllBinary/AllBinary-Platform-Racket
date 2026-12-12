@@ -24,7 +24,7 @@
     (define/public (jm_setFont_2 _font _graphics)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_setFont_1 _font))))))
+        (JR.send _graphics jm_setFont_1 _font))))))
 (define (FontDebugFactory.jclassValue) FontDebugFactory%)
 
 (define FontDebugFactory.jcell_instance 'jnone)

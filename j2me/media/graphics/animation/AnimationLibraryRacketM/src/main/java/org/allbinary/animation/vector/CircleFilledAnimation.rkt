@@ -34,8 +34,8 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
-        (send _graphics jm_fillRect_4 _x _y (get-field f_width this) (get-field f_height this)))))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.send this jm_getBasicColorP_0) (JR.send this jm_getColor_0))
+        (JR.send _graphics jm_fillRect_4 _x _y (JR.get-field f_width this) (JR.get-field f_height this)))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -56,9 +56,9 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_width this _width)
-        (set-field! f_height this _height)
-        (send this jm_setBasicColorP_1 _basicColor))))
+        (JR.set-field! f_width this _width)
+        (JR.set-field! f_height this _height)
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
 (define (CircleFilledAnimation.jnew_3 _width _height _basicColor)
   (JR.clinitChain Animation%)
   (define this (new CircleFilledAnimation% [jclass "CircleFilledAnimation"]))

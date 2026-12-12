@@ -39,27 +39,27 @@
     (define/public (jm_setGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameKeyEvent this _gameKeyEvent))))
+        (JR.set-field! f_gameKeyEvent this _gameKeyEvent))))
     (define/public (jm_getGameKeyEvent_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameKeyEvent this)))))
+        (jreturn (JR.get-field f_gameKeyEvent this)))))
     (define/public (jm_setGameKey_1 _gameKey)
     (let ()
       (let/ec jreturn
-        (set-field! f_gameKey this _gameKey))))
+        (JR.set-field! f_gameKey this _gameKey))))
     (define/public (jm_getGameKey_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameKey this)))))))
+        (jreturn (JR.get-field f_gameKey this)))))))
 (define (GameKeyCompleteMotionGestureInputEvent.jclassValue) GameKeyCompleteMotionGestureInputEvent%)
 
 (JR.registerClass! GameKeyCompleteMotionGestureInputEvent% CompleteMotionGestureInputEvent% #f)
 
 (define (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
-    (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
-    (set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (JR.set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
+    (JR.set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
     (let ()
       (let/ec jreturn
         (void))))

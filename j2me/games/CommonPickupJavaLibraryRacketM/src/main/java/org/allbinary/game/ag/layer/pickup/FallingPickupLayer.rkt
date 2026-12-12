@@ -34,7 +34,7 @@
     (define/override (jm_processTick_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (send this jm_setPosition_3 (get-field f_x this) (JR.i32 (+ (get-field f_y this) 1)) (get-field f_z this)))))
+        (JR.send this jm_setPosition_3 (JR.get-field f_x this) (JR.i32 (+ (JR.get-field f_y this) 1)) (JR.get-field f_z this)))))
     (define/override (jm_implmentsTickableInterface_0)
     (let ()
       (let/ec jreturn
@@ -53,7 +53,7 @@
   (JR.clinitChain PickupLayer%) (set! FallingPickupLayer.jcell_NAME value))
 
 (define (FallingPickupLayer.jinit_1 this _remoteInfo)
-  (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
+  (PickupLayer.jinit_7 this (FallingPickupLayer.jstatic_NAME) _remoteInfo 0 (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY) (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     (let ()
       (let/ec jreturn
         (void))))

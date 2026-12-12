@@ -33,8 +33,8 @@
 (define (OrthogonalLightingOpenGLProcessorFactory.jsetstatic_instance value) (set! OrthogonalLightingOpenGLProcessorFactory.jcell_instance value))
 
 (define (OrthogonalLightingOpenGLProcessorFactory.jinit_0 this)
-    (set-field! f_sceneLightingOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
-    (set-field! f_sceneLightsOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (JR.set-field! f_sceneLightingOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
+    (JR.set-field! f_sceneLightsOrthogonalModeOpenGLProcessor this (NullOpenGLProcessorFactory.jm_getInstance_0))
   (void))
 (define (OrthogonalLightingOpenGLProcessorFactory.jnew_0)
   (define this (new OrthogonalLightingOpenGLProcessorFactory% [jclass "OrthogonalLightingOpenGLProcessorFactory"]))

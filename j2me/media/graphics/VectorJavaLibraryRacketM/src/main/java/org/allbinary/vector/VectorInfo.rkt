@@ -28,35 +28,35 @@
     (define/public (jm_getWidth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_width this)))))
+        (jreturn (JR.get-field f_width this)))))
     (define/public (jm_setWidth_1 _width)
     (let ()
       (let/ec jreturn
-        (set-field! f_width this _width))))
+        (JR.set-field! f_width this _width))))
     (define/public (jm_getHeight_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_height this)))))
+        (jreturn (JR.get-field f_height this)))))
     (define/public (jm_setHeight_1 _height)
     (let ()
       (let/ec jreturn
-        (set-field! f_height this _height))))
+        (JR.set-field! f_height this _height))))
     (define/public (jm_getPoints_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_points this)))))
+        (jreturn (JR.get-field f_points this)))))
     (define/public (jm_setPoints_1 _points)
     (let ()
       (let/ec jreturn
-        (set-field! f_points this _points))))
+        (JR.set-field! f_points this _points))))
     (define/public (jm_getTotalFrames_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_totalFrames this)))))
+        (jreturn (JR.get-field f_totalFrames this)))))
     (define/public (jm_setTotalFrames_1 _totalFrames)
     (let ()
       (let/ec jreturn
-        (set-field! f_totalFrames this _totalFrames))))))
+        (JR.set-field! f_totalFrames this _totalFrames))))))
 (define (VectorInfo.jclassValue) VectorInfo%)
 
 (define (VectorInfo.jinit_4 this _width _height _points _totalFrames)
@@ -66,10 +66,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_width this _width)
-        (set-field! f_height this _height)
-        (set-field! f_points this _points)
-        (set-field! f_totalFrames this _totalFrames))))
+        (JR.set-field! f_width this _width)
+        (JR.set-field! f_height this _height)
+        (JR.set-field! f_points this _points)
+        (JR.set-field! f_totalFrames this _totalFrames))))
 (define (VectorInfo.jnew_4 _width _height _points _totalFrames)
   (define this (new VectorInfo% [jclass "VectorInfo"]))
   (VectorInfo.jinit_4 this _width _height _points _totalFrames)

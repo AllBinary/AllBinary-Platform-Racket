@@ -28,7 +28,7 @@
       (let/ec jreturn
         (when (not (JR.null? _commandListener))
             (begin
-            (send this jm_init_1 _fullScreenInterface))))))
+            (JR.send this jm_init_1 _fullScreenInterface))))))
     (define/public (jm_init_1 _fullScreenInterface)
     (let ()
       (let/ec jreturn (void))))
@@ -37,14 +37,14 @@
       (let/ec jreturn
         (set! _mainFeatureFactory (MainFeatureFactory.jm_getInstance_0))
         (set! _features (Features.jm_getInstance_0))
-        (when (not (eq? (send _features jm_isFeature_1 (get-field f_FULL_SCREEN _mainFeatureFactory)) _isFullScreen))
+        (when (not (eq? (JR.send _features jm_isFeature_1 (JR.get-field f_FULL_SCREEN _mainFeatureFactory)) _isFullScreen))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isScreenChangeCanvas_1 _fullScreenInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_isScreenChange_1 #f)))))))
+        (jreturn (JR.send this jm_isScreenChange_1 #f)))))))
 (define (FullScreenUtil.jclassValue) FullScreenUtil%)
 
 (define FullScreenUtil.jcell_instance 'jnone)

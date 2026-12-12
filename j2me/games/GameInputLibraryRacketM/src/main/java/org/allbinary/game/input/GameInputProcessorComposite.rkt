@@ -33,13 +33,13 @@
     (let ([_list JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_UPDATE (get-field f_commonStrings this)) _e)))])
-            (set! _list (send this jm_getGameKeyEventList_0))
-            (send (get-field f_gameInputProcessorInterface this) jm_onInput_1 _list)))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_UPDATE (JR.get-field f_commonStrings this)) _e)))])
+            (set! _list (JR.send this jm_getGameKeyEventList_0))
+            (JR.send (JR.get-field f_gameInputProcessorInterface this) jm_onInput_1 _list)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (send (send (send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (get-field f_NAME_LABEL this)) jm_append_1 (get-field f_name this)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (super jm_toString_0)) jm_append_1 (JR.get-field f_NAME_LABEL this)) jm_append_1 (JR.get-field f_name this)) jm_toString_0)))))))
 (define (GameInputProcessorComposite.jclassValue) GameInputProcessorComposite%)
 (JR.registerType "GameInputProcessorComposite" GameInputProcessorComposite%)
 
@@ -49,12 +49,12 @@
   (PlayerGameInput.jinit_3 this (BasicArrayListD.jnew_0) (BasicArrayListD.jnew_0) (JR.i32 (- 1)))
     
     
-    (set-field! f_NAME_LABEL this " GameInputProcessorInterface: ")
+    (JR.set-field! f_NAME_LABEL this " GameInputProcessorInterface: ")
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_name this _name)
-        (set-field! f_gameInputProcessorInterface this _gameInputProcessorInterface))))
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_gameInputProcessorInterface this _gameInputProcessorInterface))))
 (define (GameInputProcessorComposite.jnew_2 _name _gameInputProcessorInterface)
   (JR.clinitChain PlayerGameInput%)
   (define this (new GameInputProcessorComposite% [jclass "GameInputProcessorComposite"]))

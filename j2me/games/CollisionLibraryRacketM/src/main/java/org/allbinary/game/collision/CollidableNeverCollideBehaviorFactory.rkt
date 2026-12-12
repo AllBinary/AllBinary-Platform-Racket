@@ -28,7 +28,7 @@
     (define/override (jm_createBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_instance this)))))))
+        (jreturn (JR.get-field f_instance this)))))))
 (define (CollidableNeverCollideBehaviorFactory.jclassValue) CollidableNeverCollideBehaviorFactory%)
 
 (JR.registerClass! CollidableNeverCollideBehaviorFactory% CollidableBaseBehaviorFactory% #f)
@@ -43,7 +43,7 @@
 
 (define (CollidableNeverCollideBehaviorFactory.jinit_0 this)
   (CollidableBaseBehaviorFactory.jinit_0 this)
-    (set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
+    (JR.set-field! f_instance this (CollidableNeverCollideBehavior.jnew_1 #f))
   (void))
 (define (CollidableNeverCollideBehaviorFactory.jnew_0)
   (JR.clinitChain CollidableBaseBehaviorFactory%)

@@ -36,12 +36,12 @@
     (let ([_myRandomFactory JR.null][_x JR.null][_y JR.null][_graphicsPipe JR.null])
       (let/ec jreturn
         (set! _myRandomFactory (MyRandomFactory.jm_getInstance_0))
-        (set! _x (JR.i32 (- (send _myRandomFactory jm_getNextInt_1 _howMuch))))
-        (set! _y (send _myRandomFactory jm_getNextInt_1 _howMuch))
+        (set! _x (JR.i32 (- (JR.send _myRandomFactory jm_getNextInt_1 _howMuch))))
+        (set! _y (JR.send _myRandomFactory jm_getNextInt_1 _howMuch))
         (set! _graphicsPipe (BasicGraphicsPipeline.jnew_1 _vector))
-        (send _graphicsPipe jm_createMatrix_0)
-        (send _graphicsPipe jm_translate_2 _x _y)
-        (jreturn (send _graphicsPipe jm_getMatrix_0)))))
+        (JR.send _graphicsPipe jm_createMatrix_0)
+        (JR.send _graphicsPipe jm_translate_2 _x _y)
+        (jreturn (JR.send _graphicsPipe jm_getMatrix_0)))))
 
 
 

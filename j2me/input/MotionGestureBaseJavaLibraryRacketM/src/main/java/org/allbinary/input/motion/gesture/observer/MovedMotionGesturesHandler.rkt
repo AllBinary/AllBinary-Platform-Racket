@@ -27,7 +27,7 @@
     (let ([_baseMotionGestureEventListener JR.null])
       (let/ec jreturn
         (set! _baseMotionGestureEventListener _eventListenerInterface)
-        (send _baseMotionGestureEventListener jm_onMotionGestureEvent_1 _eventObject))))))
+        (JR.send _baseMotionGestureEventListener jm_onMotionGestureEvent_1 _eventObject))))))
 (define (MovedMotionGesturesHandler.jclassValue) MovedMotionGesturesHandler%)
 
 (JR.registerClass! MovedMotionGesturesHandler% BasicEventHandler% #f)

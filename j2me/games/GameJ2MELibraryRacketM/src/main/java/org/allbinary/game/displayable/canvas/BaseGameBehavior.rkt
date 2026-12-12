@@ -30,56 +30,56 @@
     (define/override (jm_init_0)
     (let ([_gameAdState JR.null])
       (let/ec jreturn
-        (set! _gameAdState (send (GameAdStateFactory.jm_getInstance_0) jm_getCurrentInstance_0))
-        (send _gameAdState jm_playingAdState_0))))
+        (set! _gameAdState (JR.send (GameAdStateFactory.jm_getInstance_0) jm_getCurrentInstance_0))
+        (JR.send _gameAdState jm_playingAdState_0))))
     (define/override (jm_pause_1 _allBinaryGameCanvas)
     (let ([_features JR.null][_currentDisplayableFactory JR.null])
       (let/ec jreturn
         (set! _features (Features.jm_getInstance_0))
-        (when (send _features jm_isDefault_1 (get-field f_OPENGL_AS_GAME_THREAD (OpenGLFeatureFactory.jm_getInstance_0)))
+        (when (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL_AS_GAME_THREAD (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
             (set! _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
-            (send _currentDisplayableFactory jm_setRunnable_1 (get-field f_gamePauseRunnable _allBinaryGameCanvas)))))))
+            (JR.send _currentDisplayableFactory jm_setRunnable_1 (JR.get-field f_gamePauseRunnable _allBinaryGameCanvas)))))))
     (define/override (jm_unPause_1 _allBinaryGameCanvas)
     (let ([_currentDisplayableFactory JR.null])
       (let/ec jreturn
-        (when (send (Features.jm_getInstance_0) jm_isDefault_1 (get-field f_OPENGL_AS_GAME_THREAD (OpenGLFeatureFactory.jm_getInstance_0)))
+        (when (JR.send (Features.jm_getInstance_0) jm_isDefault_1 (JR.get-field f_OPENGL_AS_GAME_THREAD (OpenGLFeatureFactory.jm_getInstance_0)))
             (begin
             (set! _currentDisplayableFactory (CurrentDisplayableFactory.jm_getInstance_0))
-            (send _currentDisplayableFactory jm_setRunnable_1 (get-field f_gameRunnable _allBinaryGameCanvas))
-            (send _currentDisplayableFactory jm_setDisplayable_1 _allBinaryGameCanvas))))))
+            (JR.send _currentDisplayableFactory jm_setRunnable_1 (JR.get-field f_gameRunnable _allBinaryGameCanvas))
+            (JR.send _currentDisplayableFactory jm_setDisplayable_1 _allBinaryGameCanvas))))))
     (define/override (jm_updateTouch_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_updateTouch2_0))))
+        (JR.send _allBinaryGameCanvas jm_updateTouch2_0))))
     (define/override (jm_updateScreenButtonPaintable_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_updateScreenButtonPaintable2_0))))
+        (JR.send _allBinaryGameCanvas jm_updateScreenButtonPaintable2_0))))
     (define/override (jm_setGameState_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_updateGameState_0))))
+        (JR.send _allBinaryGameCanvas jm_updateGameState_0))))
     (define/override (jm_removeAllGameKeyInputListeners_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_removeAllGameKeyInputListeners2_0))))
+        (JR.send _allBinaryGameCanvas jm_removeAllGameKeyInputListeners2_0))))
     (define/override (jm_updateEndGameProcessor_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_updateEndGameProcessor2_0))))
+        (JR.send _allBinaryGameCanvas jm_updateEndGameProcessor2_0))))
     (define/override (jm_buildGame_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_buildGame2_0))))
+        (JR.send _allBinaryGameCanvas jm_buildGame2_0))))
     (define/override (jm_run_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_run2_0))))
+        (JR.send _allBinaryGameCanvas jm_run2_0))))
     (define/override (jm_setHighScore_6 _abeClientInformation _allBinaryGameCanvas _name _score _autoSubmit _isLast)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_setHighScore2_5 _abeClientInformation _name _score _autoSubmit _isLast))))))
+        (JR.send _allBinaryGameCanvas jm_setHighScore2_5 _abeClientInformation _name _score _autoSubmit _isLast))))))
 (define (BaseGameBehavior.jclassValue) BaseGameBehavior%)
 
 (JR.registerClass! BaseGameBehavior% DemoGameBehavior% #f)

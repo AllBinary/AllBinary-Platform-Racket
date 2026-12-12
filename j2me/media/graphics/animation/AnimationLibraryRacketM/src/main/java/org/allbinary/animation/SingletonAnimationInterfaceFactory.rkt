@@ -29,11 +29,11 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterface this)))))
+        (jreturn (JR.get-field f_animationInterface this)))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterface this)))))
+        (jreturn (JR.get-field f_animationInterface this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -43,7 +43,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterface this _animationInterface))))
+        (JR.set-field! f_animationInterface this _animationInterface))))
 (define (SingletonAnimationInterfaceFactory.jnew_1 _animationInterface)
   (define this (new SingletonAnimationInterfaceFactory% [jclass "SingletonAnimationInterfaceFactory"]))
   (SingletonAnimationInterfaceFactory.jinit_1 this _animationInterface)

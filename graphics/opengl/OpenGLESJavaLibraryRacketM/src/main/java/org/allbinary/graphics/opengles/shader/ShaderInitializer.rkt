@@ -36,7 +36,7 @@
 (define (ShaderInitializer.jsetstatic_instance value) (set! ShaderInitializer.jcell_instance value))
 
 (define (ShaderInitializer.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (ShaderInitializer.jnew_0)
   (define this (new ShaderInitializer% [jclass "ShaderInitializer"]))

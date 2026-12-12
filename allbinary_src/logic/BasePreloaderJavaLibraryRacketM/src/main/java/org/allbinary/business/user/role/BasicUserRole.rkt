@@ -32,30 +32,30 @@
     (define/public (jm_getRoleId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_m_int_RoleId this)))))
+        (jreturn (JR.get-field f_m_int_RoleId this)))))
     (define/public (jm_getRole_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_role this)))))
+        (jreturn (JR.get-field f_role this)))))
     (define/public (jm_getSessionTimeout_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_sessionTimeout this)))))
+        (jreturn (JR.get-field f_sessionTimeout this)))))
     (define/public (jm_getSessionInactivityTimeout_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_sessionInactivityTimeout this)))))
+        (jreturn (JR.get-field f_sessionInactivityTimeout this)))))
     (define/override (jm_equals_1 _basicUserRole)
     (let ()
       (let/ec jreturn
-        (when (= (send this jm_getRoleId_0) (send _basicUserRole jm_getRoleId_0))
+        (when (= (JR.send this jm_getRoleId_0) (JR.send _basicUserRole jm_getRoleId_0))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getRole_0)))))))
+        (jreturn (JR.send this jm_getRole_0)))))))
 (define (BasicUserRole.jclassValue) BasicUserRole%)
 (JR.registerType "BasicUserRole" BasicUserRole%)
 
@@ -77,12 +77,12 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_m_int_RoleId this _a_int_RoleId)
-        (set-field! f_role this _aRole)
-        (set-field! f_displayValue this _aDisplayValue)
-        (set-field! f_sessionTimeout this _aSessionTimeout)
-        (set-field! f_sessionInactivityTimeout this _aSessionInactivityTimeout)
-        (send (get-field f_roleVector (BasicUserRoles.jm_getInstance_0)) jm_add_1 this))))
+        (JR.set-field! f_m_int_RoleId this _a_int_RoleId)
+        (JR.set-field! f_role this _aRole)
+        (JR.set-field! f_displayValue this _aDisplayValue)
+        (JR.set-field! f_sessionTimeout this _aSessionTimeout)
+        (JR.set-field! f_sessionInactivityTimeout this _aSessionInactivityTimeout)
+        (JR.send (JR.get-field f_roleVector (BasicUserRoles.jm_getInstance_0)) jm_add_1 this))))
 (define (BasicUserRole.jnew_5 _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)
   (define this (new BasicUserRole% [jclass "BasicUserRole"]))
   (BasicUserRole.jinit_5 this _aRole _aDisplayValue _a_int_RoleId _aSessionTimeout _aSessionInactivityTimeout)

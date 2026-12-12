@@ -27,7 +27,7 @@
     (define/override (jm_getDx_4 _index _item _dx _dy)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_scrollCurrentSelectionForm this) jm_getXVerticalForm_4 _index _item _dx _dy)))))))
+        (jreturn (JR.send (JR.get-field f_scrollCurrentSelectionForm this) jm_getXVerticalForm_4 _index _item _dx _dy)))))))
 (define (VerticalItemIndexDx.jclassValue) VerticalItemIndexDx%)
 
 (JR.registerClass! VerticalItemIndexDx% ItemIndexDx% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
+        (JR.set-field! f_scrollCurrentSelectionForm this _scrollCurrentSelectionForm))))
 (define (VerticalItemIndexDx.jnew_1 _scrollCurrentSelectionForm)
   (JR.clinitChain ItemIndexDx%)
   (define this (new VerticalItemIndexDx% [jclass "VerticalItemIndexDx"]))

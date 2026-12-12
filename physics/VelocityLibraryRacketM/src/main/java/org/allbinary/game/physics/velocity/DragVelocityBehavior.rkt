@@ -27,32 +27,32 @@
     (define/override (jm_reduce_3 _velocityProperties _nominator _denominator)
     (let ([_basicDecimal JR.null])
       (let/ec jreturn
-        (when (not (= (send (send _velocityProperties jm_getVelocityXBasicDecimalP_0) jm_getUnscaled_0) 0))
+        (when (not (= (JR.send (JR.send _velocityProperties jm_getVelocityXBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
-            (set! _basicDecimal (send _velocityProperties jm_getVelocityXBasicDecimalP_0))
-            (send _basicDecimal jm_multiplyint_1 _nominator)
-            (send _basicDecimal jm_divideint_1 _denominator)))
-        (when (not (= (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
+            (set! _basicDecimal (JR.send _velocityProperties jm_getVelocityXBasicDecimalP_0))
+            (JR.send _basicDecimal jm_multiplyint_1 _nominator)
+            (JR.send _basicDecimal jm_divideint_1 _denominator)))
+        (when (not (= (JR.send (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
-            (set! _basicDecimal (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
-            (send _basicDecimal jm_multiplyint_1 _nominator)
-            (send _basicDecimal jm_divideint_1 _denominator))))))
+            (set! _basicDecimal (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0))
+            (JR.send _basicDecimal jm_multiplyint_1 _nominator)
+            (JR.send _basicDecimal jm_divideint_1 _denominator))))))
     (define/override (jm_reduceX_3 _velocityProperties _nominator _denominator)
     (let ([_basicDecimal JR.null])
       (let/ec jreturn
-        (set! _basicDecimal (send _velocityProperties jm_getVelocityXBasicDecimalP_0))
-        (when (not (= (send _basicDecimal jm_getUnscaled_0) 0))
+        (set! _basicDecimal (JR.send _velocityProperties jm_getVelocityXBasicDecimalP_0))
+        (when (not (= (JR.send _basicDecimal jm_getUnscaled_0) 0))
             (begin
-            (send _basicDecimal jm_multiplyint_1 _nominator)
-            (send _basicDecimal jm_divideint_1 _denominator))))))
+            (JR.send _basicDecimal jm_multiplyint_1 _nominator)
+            (JR.send _basicDecimal jm_divideint_1 _denominator))))))
     (define/override (jm_reduceY_3 _velocityProperties _nominator _denominator)
     (let ([_basicDecimal JR.null])
       (let/ec jreturn
-        (when (not (= (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
+        (when (not (= (JR.send (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0) 0))
             (begin
-            (set! _basicDecimal (send _velocityProperties jm_getVelocityYBasicDecimalP_0))
-            (send _basicDecimal jm_multiplyint_1 _nominator)
-            (send _basicDecimal jm_divideint_1 _denominator))))))))
+            (set! _basicDecimal (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0))
+            (JR.send _basicDecimal jm_multiplyint_1 _nominator)
+            (JR.send _basicDecimal jm_divideint_1 _denominator))))))))
 (define (DragVelocityBehavior.jclassValue) DragVelocityBehavior%)
 (JR.registerType "DragVelocityBehavior" DragVelocityBehavior%)
 

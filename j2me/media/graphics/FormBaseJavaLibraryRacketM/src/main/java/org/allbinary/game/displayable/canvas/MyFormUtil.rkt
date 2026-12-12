@@ -37,22 +37,22 @@
     (define/public (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null][_displayInfo JR.null][_features JR.null][_isOpenGL JR.null][_TOTAL_CHAR_WIDTH JR.null][_width JR.null][_pointFactory JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
+        (set! _font (JR.send _graphics jm_getFont_0))
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
         (set! _features (Features.jm_getInstance_0))
-        (set! _isOpenGL (send _features jm_isDefault_1 (get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
-        (set! _TOTAL_CHAR_WIDTH (if (and (send (SWTJOGLProcessor.jm_getInstance_0) jm_isJOGL_0) _isOpenGL) 2 3))
+        (set! _isOpenGL (JR.send _features jm_isDefault_1 (JR.get-field f_OPENGL (OpenGLFeatureFactory.jm_getInstance_0))))
+        (set! _TOTAL_CHAR_WIDTH (if (and (JR.send (SWTJOGLProcessor.jm_getInstance_0) jm_isJOGL_0) _isOpenGL) 2 3))
         (set! _width (MyFontProcessor.jm_defaultStringWidth_2 _font _TOTAL_CHAR_WIDTH))
         (set! _pointFactory (PointFactory.jm_getInstance_0))
-        (if (< (send _displayInfo jm_getLastHeight_0) 320)
+        (if (< (JR.send _displayInfo jm_getLastHeight_0) 320)
             (begin
-            (set-field! f_popupMenuRectangle this (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 0 25) _width (JR.i32 (+ (JR.i32 (* (send _font jm_getHeight_0) 4)) 2)))))
+            (JR.set-field! f_popupMenuRectangle this (Rectangle.jnew_3 (JR.send _pointFactory jm_createXY_2 0 25) _width (JR.i32 (+ (JR.i32 (* (JR.send _font jm_getHeight_0) 4)) 2)))))
             (begin
-            (set-field! f_popupMenuRectangle this (Rectangle.jnew_3 (send _pointFactory jm_createXY_2 0 (JR.i32 (- (send _displayInfo jm_getLastHalfHeight_0) 70))) _width (JR.i32 (* (send _font jm_getHeight_0) 5)))))))))
+            (JR.set-field! f_popupMenuRectangle this (Rectangle.jnew_3 (JR.send _pointFactory jm_createXY_2 0 (JR.i32 (- (JR.send _displayInfo jm_getLastHalfHeight_0) 70))) _width (JR.i32 (* (JR.send _font jm_getHeight_0) 5)))))))))
     (define/public (jm_getPopupMenuRectangle_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_popupMenuRectangle this)))))))
+        (jreturn (JR.get-field f_popupMenuRectangle this)))))))
 (define (MyFormUtil.jclassValue) MyFormUtil%)
 
 (define MyFormUtil.jcell_instance 'jnone)
@@ -62,9 +62,9 @@
 (define (MyFormUtil.jsetstatic_instance value) (set! MyFormUtil.jcell_instance value))
 
 (define (MyFormUtil.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_popupMenuRectangle this (RectangleFactory.jstatic_SINGLETON))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_popupMenuRectangle this (RectangleFactory.jstatic_SINGLETON))
   (void))
 (define (MyFormUtil.jnew_0)
   (define this (new MyFormUtil% [jclass "MyFormUtil"]))

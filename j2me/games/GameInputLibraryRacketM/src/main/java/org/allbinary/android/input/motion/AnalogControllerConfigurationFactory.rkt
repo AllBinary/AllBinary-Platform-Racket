@@ -31,12 +31,12 @@
     (define/public (jm_isAvailable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_available this)))))
+        (jreturn (JR.get-field f_available this)))))
     (define/public (jm_setAvailable_1 _available)
     (let ()
       (let/ec jreturn
-        (set-field! f_available this _available)
-        (send (AnalogControllerConfigurationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_analogControllerConfigurationEvent this)))))))
+        (JR.set-field! f_available this _available)
+        (JR.send (AnalogControllerConfigurationEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_analogControllerConfigurationEvent this)))))))
 (define (AnalogControllerConfigurationFactory.jclassValue) AnalogControllerConfigurationFactory%)
 
 (define AnalogControllerConfigurationFactory.jcell_instance 'jnone)
@@ -46,10 +46,10 @@
 (define (AnalogControllerConfigurationFactory.jsetstatic_instance value) (set! AnalogControllerConfigurationFactory.jcell_instance value))
 
 (define (AnalogControllerConfigurationFactory.jinit_0 this)
-    (set-field! f_SCALE_FACTOR this (get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
-    (set-field! f_SCALE_VALUE this (get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
+    (JR.set-field! f_SCALE_FACTOR this (JR.get-field f_DEFAULT_SCALE_FACTOR (ScaleFactorFactory.jm_getInstance_0)))
+    (JR.set-field! f_SCALE_VALUE this (JR.get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
     
-    (set-field! f_analogControllerConfigurationEvent this (AnalogControllerConfigurationEvent.jnew_1 this))
+    (JR.set-field! f_analogControllerConfigurationEvent this (AnalogControllerConfigurationEvent.jnew_1 this))
     (let ()
       (let/ec jreturn (void))))
 (define (AnalogControllerConfigurationFactory.jnew_0)

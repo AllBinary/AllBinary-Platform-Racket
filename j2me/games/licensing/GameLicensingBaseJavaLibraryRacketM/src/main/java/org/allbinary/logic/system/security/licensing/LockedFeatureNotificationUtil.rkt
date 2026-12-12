@@ -33,14 +33,14 @@
     (define/public (jm_fire_0)
     (let ()
       (let/ec jreturn
-        (send (PrimaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (ErrorSound.jm_getInstance_0))
-        (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_gameNotificationEvent this)))))
+        (JR.send (PrimaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (ErrorSound.jm_getInstance_0))
+        (JR.send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_gameNotificationEvent this)))))
     (define/public (jm_fireWithColor_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (send (PrimaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (ErrorSound.jm_getInstance_0))
-        (send (get-field f_gameNotificationEvent this) jm_setBasicColorP_1 _basicColor)
-        (send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_gameNotificationEvent this)))))))
+        (JR.send (PrimaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (ErrorSound.jm_getInstance_0))
+        (JR.send (JR.get-field f_gameNotificationEvent this) jm_setBasicColorP_1 _basicColor)
+        (JR.send (GameNotificationEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_gameNotificationEvent this)))))))
 (define (LockedFeatureNotificationUtil.jclassValue) LockedFeatureNotificationUtil%)
 
 (define LockedFeatureNotificationUtil.jcell_instance 'jnone)
@@ -50,7 +50,7 @@
 (define (LockedFeatureNotificationUtil.jsetstatic_instance value) (set! LockedFeatureNotificationUtil.jcell_instance value))
 
 (define (LockedFeatureNotificationUtil.jinit_0 this)
-    (set-field! f_gameNotificationEvent this (GameNotificationEvent.jnew_5 this (get-field f_LOCKED (LicenseStrings.jm_getInstance_0)) (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3) (get-field f_RED (BasicColorFactory.jm_getInstance_0)) (get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
+    (JR.set-field! f_gameNotificationEvent this (GameNotificationEvent.jnew_5 this (JR.get-field f_LOCKED (LicenseStrings.jm_getInstance_0)) (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 3) (JR.get-field f_RED (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_FALSE (BooleanFactory.jm_getInstance_0))))
   (void))
 (define (LockedFeatureNotificationUtil.jnew_0)
   (define this (new LockedFeatureNotificationUtil% [jclass "LockedFeatureNotificationUtil"]))

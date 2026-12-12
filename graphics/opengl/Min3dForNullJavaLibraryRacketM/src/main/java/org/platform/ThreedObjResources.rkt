@@ -26,7 +26,7 @@
     (define/public (jm_get_1 _resourceName)
     (let ([_resourceName2 JR.null])
       (let/ec jreturn
-        (set! _resourceName2 (send (get-field f_hashtable this) jm_get_1 _resourceName))
+        (set! _resourceName2 (JR.send (JR.get-field f_hashtable this) jm_get_1 _resourceName))
         (when (not (JR.null? _resourceName2))
             (begin
             (jreturn _resourceName2)))
@@ -40,7 +40,7 @@
 (define (ThreedObjResources.jsetstatic_instance value) (set! ThreedObjResources.jcell_instance value))
 
 (define (ThreedObjResources.jinit_0 this)
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
   (void))
 (define (ThreedObjResources.jnew_0)
   (define this (new ThreedObjResources% [jclass "ThreedObjResources"]))

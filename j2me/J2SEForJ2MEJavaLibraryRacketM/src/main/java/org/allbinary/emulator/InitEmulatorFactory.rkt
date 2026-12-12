@@ -25,11 +25,11 @@
     (define/public (jm_setInitEmulator_1 _initEmulator)
     (let ()
       (let/ec jreturn
-        (set-field! f_initEmulator this _initEmulator))))
+        (JR.set-field! f_initEmulator this _initEmulator))))
     (define/public (jm_isInitEmulator_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_initEmulator this)))))))
+        (jreturn (JR.get-field f_initEmulator this)))))))
 (define (InitEmulatorFactory.jclassValue) InitEmulatorFactory%)
 
 (define InitEmulatorFactory.jcell_instance 'jnone)
@@ -39,7 +39,7 @@
 (define (InitEmulatorFactory.jsetstatic_instance value) (set! InitEmulatorFactory.jcell_instance value))
 
 (define (InitEmulatorFactory.jinit_0 this)
-    (set-field! f_initEmulator this #f)
+    (JR.set-field! f_initEmulator this #f)
   (void))
 (define (InitEmulatorFactory.jnew_0)
   (define this (new InitEmulatorFactory% [jclass "InitEmulatorFactory"]))

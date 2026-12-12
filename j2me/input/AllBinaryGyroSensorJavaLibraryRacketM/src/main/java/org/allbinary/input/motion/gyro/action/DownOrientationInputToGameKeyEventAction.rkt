@@ -35,13 +35,13 @@
 (define DownOrientationInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DownOrientationInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? DownOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! DownOrientationInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? DownOrientationInputToGameKeyEventAction.jcell_instance 'jnone) (set! DownOrientationInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DownOrientationInputToGameKeyEventAction.jcell_instance)
 (define (DownOrientationInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DownOrientationInputToGameKeyEventAction.jcell_instance value))
 
 (define (DownOrientationInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (get-field f_DOWN (OrientationMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Down Action" (JR.get-field f_DOWN (OrientationMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (DownOrientationInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (DownOrientationInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! DownOrientationInputToGameKeyEventAction.jcell_instance (DownOrientationInputToGameKeyEventAction.jnew_0))))
         (jreturn (DownOrientationInputToGameKeyEventAction.jstatic_instance)))))

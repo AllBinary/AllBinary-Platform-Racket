@@ -27,12 +27,12 @@
     (define/public (jm_init_1 _combatGameCanvas)
     (let ()
       (let/ec jreturn
-        (send (get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (DestroyEventFactory.jnew_1 _combatGameCanvas)))))
+        (JR.send (JR.get-field f_EVENT_POOL this) jm_initAllBinaryEventCircularPool_1 (DestroyEventFactory.jnew_1 _combatGameCanvas)))))
     (define/public (jm_getInstanceForLayer_1 _layerInterface)
     (let ([_destroyedEvent JR.null])
       (let/ec jreturn
-        (set! _destroyedEvent (send (get-field f_EVENT_POOL this) jm_getNextInstance_0))
-        (send _destroyedEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
+        (set! _destroyedEvent (JR.send (JR.get-field f_EVENT_POOL this) jm_getNextInstance_0))
+        (JR.send _destroyedEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
         (jreturn _destroyedEvent))))))
 (define (DestroyEventCircularStaticPool.jclassValue) DestroyEventCircularStaticPool%)
 
@@ -43,7 +43,7 @@
 (define (DestroyEventCircularStaticPool.jsetstatic_instance value) (set! DestroyEventCircularStaticPool.jcell_instance value))
 
 (define (DestroyEventCircularStaticPool.jinit_0 this)
-    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+    (JR.set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
     (let ()
       (let/ec jreturn (void))))
 (define (DestroyEventCircularStaticPool.jnew_0)

@@ -35,32 +35,32 @@
     (define/override (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/override (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEvent)
     (let ([_gameKeyCompleteMotionGestureInputEvent JR.null][_gameKeyEvent JR.null][_commonStrings JR.null])
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "onCompleteMotionGestureInputEvent" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "onCompleteMotionGestureInputEvent" _e))])
             (set! _gameKeyCompleteMotionGestureInputEvent _completeMotionGestureInputEvent)
-            (set! _gameKeyEvent (send _gameKeyCompleteMotionGestureInputEvent jm_getGameKeyEvent_0))
-            (when (not (eq? _gameKeyEvent (get-field f_previousGameKeyEvent this)))
+            (set! _gameKeyEvent (JR.send _gameKeyCompleteMotionGestureInputEvent jm_getGameKeyEvent_0))
+            (when (not (eq? _gameKeyEvent (JR.get-field f_previousGameKeyEvent this)))
                 (begin
-                (when (not (eq? (get-field f_previousGameKeyEvent this) (GameKeyEvent.jstatic_NONE)))
+                (when (not (eq? (JR.get-field f_previousGameKeyEvent this) (GameKeyEvent.jstatic_NONE)))
                     (begin
-                    (send (UpGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 (get-field f_previousGameKeyEvent this))))
-                (set-field! f_previousGameKeyEvent this _gameKeyEvent)
+                    (JR.send (UpGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 (JR.get-field f_previousGameKeyEvent this))))
+                (JR.set-field! f_previousGameKeyEvent this _gameKeyEvent)
                 (when (and (not (JR.null? _gameKeyEvent)) (not (eq? _gameKeyEvent (GameKeyEvent.jstatic_NONE))))
                     (begin
-                    (send (DownGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))))))
+                    (JR.send (DownGameKeyEventHandler.jm_getInstance_0) jm_fireEvent_1 _gameKeyEvent)))))))))))
 (define (GameKeyFromMotionGestureEventListener.jclassValue) GameKeyFromMotionGestureEventListener%)
 
 (JR.registerClass! GameKeyFromMotionGestureEventListener% CompleteMotionGestureInputEventListener% #f)
 
 (define (GameKeyFromMotionGestureEventListener.jinit_0 this)
   (CompleteMotionGestureInputEventListener.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_previousGameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_previousGameKeyEvent this (GameKeyEvent.jstatic_NONE))
   (void))
 (define (GameKeyFromMotionGestureEventListener.jnew_0)
   (JR.clinitChain CompleteMotionGestureInputEventListener%)

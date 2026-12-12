@@ -36,20 +36,20 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)) _e))])
-            (set! _itemLabel (send _item jm_getLabel_0))
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_ITEM_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 _itemLabel) jm_toString_0) this (get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)) _e))])
+            (set! _itemLabel (JR.send _item jm_getLabel_0))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_ITEM_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 _itemLabel) jm_toString_0) this (JR.get-field f_COMMAND_ACTION (MidletStrings.jm_getInstance_0)))
             (when (is-a? _item (GameConfigurationGauge.jclassValue))
                 (begin
-                (send (GameConfigurationUtil.jm_getInstance_0) jm_change_2 (get-field f_gameOptionsForm this) _item)))))))))
+                (JR.send (GameConfigurationUtil.jm_getInstance_0) jm_change_2 (JR.get-field f_gameOptionsForm this) _item)))))))))
 (define (GameFeatureItemCommandListener.jclassValue) GameFeatureItemCommandListener%)
 
 (define (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameOptionsForm this _gameOptionsForm))))
+        (JR.set-field! f_gameOptionsForm this _gameOptionsForm))))
 (define (GameFeatureItemCommandListener.jnew_1 _gameOptionsForm)
   (define this (new GameFeatureItemCommandListener% [jclass "GameFeatureItemCommandListener"]))
   (GameFeatureItemCommandListener.jinit_1 this _gameOptionsForm)

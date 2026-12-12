@@ -37,25 +37,25 @@
     (define/override (jm_initXYZ_3 _x _y _z)
     (let ()
       (let/ec jreturn
-        (send this jm_setPosition_3 (JR.i32 (+ _x 5)) (JR.i32 (+ _y 5)) _z)
-        (send (get-field f_viewPositionEventHandler this) jm_addListener_1 this)
-        (send (SecondaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (DropWeaponSound.jm_getInstance_0)))))
+        (JR.send this jm_setPosition_3 (JR.i32 (+ _x 5)) (JR.i32 (+ _y 5)) _z)
+        (JR.send (JR.get-field f_viewPositionEventHandler this) jm_addListener_1 this)
+        (JR.send (SecondaryPlayerQueueFactory.jm_getInstance_0) jm_add_1 (DropWeaponSound.jm_getInstance_0)))))
     (define/override (jm_damage_2 _damage _damageType)
     (let ()
       (let/ec jreturn
-        (set-field! f_totalDamage this (JR.i32 (+ (send this jm_getInitDamage_0) 1))))))
+        (JR.set-field! f_totalDamage this (JR.i32 (+ (JR.send this jm_getInitDamage_0) 1))))))
     (define/override (jm_getDamage_1 _damageType)
     (let ()
       (let/ec jreturn
         (super jm_getDamage_1 _damageType)
-        (jreturn (send this jm_getInitDamage_0)))))
+        (jreturn (JR.send this jm_getInitDamage_0)))))
     (define/override (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
         (super jm_setDestroyed_1 _destroyed)
-        (when (send this jm_isDestroyed_0)
+        (when (JR.send this jm_isDestroyed_0)
             (begin
-            (send (get-field f_viewPositionEventHandler this) jm_removeListener_1 this))))))))
+            (JR.send (JR.get-field f_viewPositionEventHandler this) jm_removeListener_1 this))))))))
 (define (MineLayer.jclassValue) MineLayer%)
 (JR.registerType "MineLayer" MineLayer%)
 
@@ -70,8 +70,8 @@
   (JR.clinitChain SimpleWeaponLayer%) (set! MineLayer.jcell_NAME value))
 
 (define (MineLayer.jinit_1 this _viewPosition)
-  (SimpleWeaponLayer.jinit_8 this (MineLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) (send (NoMovementFactory.jm_getInstance_0) jm_getMovmentInstance_0) (send (send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (get-field f_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0) (SimpleWeaponLayer.jm_createDestroyed_0) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 10 10) _viewPosition)
-    (set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
+  (SimpleWeaponLayer.jinit_8 this (MineLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) (JR.send (NoMovementFactory.jm_getInstance_0) jm_getMovmentInstance_0) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0) (SimpleWeaponLayer.jm_createDestroyed_0) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 10 10) _viewPosition)
+    (JR.set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

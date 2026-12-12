@@ -37,42 +37,42 @@
     (define/public (jm_add_2 _id _input)
     (let ()
       (let/ec jreturn
-        (vector-set! (get-field f_inputIntegerArray this) _id _input))))
+        (vector-set! (JR.get-field f_inputIntegerArray this) _id _input))))
     (define/public (jm_getInstanceById_1 _id)
     (let ()
       (let/ec jreturn
         (when (< _id 0)
             (begin
             (set! _id (JR.i32 (- _id)))))
-        (when (> _id (JR.length (get-field f_inputIntegerArray this)))
+        (when (> _id (JR.length (JR.get-field f_inputIntegerArray this)))
             (begin
-            (send (get-field f_logUtil this) jm_putF_3 (send (send (send (StringMaker.jnew_0) jm_append_1 "Warning id: ") jm_appendint_1 _id) jm_toString_0) this (get-field f_GET_INSTANCE (get-field f_commonStrings this)))
-            (jreturn (get-field f_NO_INPUT this))))
-        (jreturn (vector-ref (get-field f_inputIntegerArray this) _id)))))))
+            (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "Warning id: ") jm_appendint_1 _id) jm_toString_0) this (JR.get-field f_GET_INSTANCE (JR.get-field f_commonStrings this)))
+            (jreturn (JR.get-field f_NO_INPUT this))))
+        (jreturn (vector-ref (JR.get-field f_inputIntegerArray this) _id)))))))
 (define (InputFactory.jclassValue) InputFactory%)
 
 (define InputFactory.jcell_instance 'jnone)
 (define (InputFactory.jstatic_instance)
-  (when (eq? InputFactory.jcell_instance 'jnone) (set! InputFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? InputFactory.jcell_instance 'jnone) (set! InputFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   InputFactory.jcell_instance)
 (define (InputFactory.jsetstatic_instance value) (set! InputFactory.jcell_instance value))
 
 (define (InputFactory.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_KEY_CODE_LABEL this "KeyCode: ")
-    (set-field! f_DEVICE_ID_LABEL this "DeviceId: ")
-    (set-field! f_MAX this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getMin_0))
-    (set-field! f_inputIntegerArray this (JR.newArray JR.null (get-field f_MAX this)))
-    (set-field! f_NO_INPUT this (Input.jnew_2 0 (get-field f_UNKNOWN (get-field f_commonStrings this))))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_KEY_CODE_LABEL this "KeyCode: ")
+    (JR.set-field! f_DEVICE_ID_LABEL this "DeviceId: ")
+    (JR.set-field! f_MAX this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getMin_0))
+    (JR.set-field! f_inputIntegerArray this (JR.newArray JR.null (JR.get-field f_MAX this)))
+    (JR.set-field! f_NO_INPUT this (Input.jnew_2 0 (JR.get-field f_UNKNOWN (JR.get-field f_commonStrings this))))
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_inputIntegerArray this)))
+        (set! _size (JR.length (JR.get-field f_inputIntegerArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! (get-field f_inputIntegerArray this) _index (get-field f_NO_INPUT this)))
+            (vector-set! (JR.get-field f_inputIntegerArray this) _index (JR.get-field f_NO_INPUT this)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
 (define (InputFactory.jnew_0)
   (define this (new InputFactory% [jclass "InputFactory"]))
@@ -82,7 +82,7 @@
 (define (InputFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (InputFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (InputFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! InputFactory.jcell_instance (InputFactory.jnew_0))))
         (jreturn (InputFactory.jstatic_instance)))))

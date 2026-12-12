@@ -28,8 +28,8 @@
     (let ([_weaponLayer JR.null])
       (let/ec jreturn
         (set! _weaponLayer (super jm_getNextInstance_0))
-        (send _weaponLayer jm_initXYZ_3 _x _y _z)
-        (send _weaponLayer jm_init_5 _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable)
+        (JR.send _weaponLayer jm_initXYZ_3 _x _y _z)
+        (JR.send _weaponLayer jm_init_5 _sourceLayerInterface _angle _otherAngle _weaponProperties _scoreable)
         (jreturn _weaponLayer))))))
 (define (WeaponLayerCircularPool.jclassValue) WeaponLayerCircularPool%)
 

@@ -31,15 +31,15 @@
     (define/public (jm_onHealthChange_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_onHealthChange_1 (JR.idiv (JR.i32 (* (send (get-field f_healthInterface this) jm_getHealth_0) (send (get-field f_allbinaryLayer this) jm_getWidth_0))) (send (get-field f_healthInterface this) jm_getMaxHealth_0))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_onHealthChange_1 (JR.idiv (JR.i32 (* (JR.send (JR.get-field f_healthInterface this) jm_getHealth_0) (JR.send (JR.get-field f_allbinaryLayer this) jm_getWidth_0))) (JR.send (JR.get-field f_healthInterface this) jm_getMaxHealth_0))))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
     (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthBar.jclassValue) HealthBar%)
 
 (JR.registerClass! HealthBar% Paintable% #f)
@@ -51,11 +51,11 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_allbinaryLayer this _layerInterface)
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_healthInterface this _healthInterface)
-        (send (get-field f_healthInterface this) jm_addListener_1 this)
-        (send this jm_onHealthChange_0))))
+        (JR.set-field! f_allbinaryLayer this _layerInterface)
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_healthInterface this _healthInterface)
+        (JR.send (JR.get-field f_healthInterface this) jm_addListener_1 this)
+        (JR.send this jm_onHealthChange_0))))
 (define (HealthBar.jnew_4 _layerInterface _healthInterface _animationInterface _direction)
   (JR.clinitChain Paintable%)
   (define this (new HealthBar% [jclass "HealthBar"]))

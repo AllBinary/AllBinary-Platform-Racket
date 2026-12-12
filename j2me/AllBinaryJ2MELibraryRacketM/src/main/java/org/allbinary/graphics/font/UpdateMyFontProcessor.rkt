@@ -27,7 +27,7 @@
     (define/override (jm_process_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_updateMeasurementProcessor this) jm_updateMeasurement_1 _graphics))))))
+        (JR.send (JR.get-field f_updateMeasurementProcessor this) jm_updateMeasurement_1 _graphics))))))
 (define (UpdateMyFontProcessor.jclassValue) UpdateMyFontProcessor%)
 
 (JR.registerClass! UpdateMyFontProcessor% MyFontProcessor% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_updateMeasurementProcessor this _keyValueDrawCharArray))))
+        (JR.set-field! f_updateMeasurementProcessor this _keyValueDrawCharArray))))
 (define (UpdateMyFontProcessor.jnew_1 _keyValueDrawCharArray)
   (JR.clinitChain MyFontProcessor%)
   (define this (new UpdateMyFontProcessor% [jclass "UpdateMyFontProcessor"]))

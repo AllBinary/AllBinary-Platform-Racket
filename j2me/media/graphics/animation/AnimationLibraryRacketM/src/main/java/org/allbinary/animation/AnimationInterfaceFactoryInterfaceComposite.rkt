@@ -29,11 +29,11 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
+        (jreturn (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0)))))
     (define/public (jm_getAnimationInterfaceFactoryInterfaceArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationInterfaceFactoryInterfaceArray this)))))
+        (jreturn (JR.get-field f_animationInterfaceFactoryInterfaceArray this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -44,7 +44,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationInterfaceFactoryInterfaceArray this _basicAnimationInterfaceFactoryInterfaceArray))))
+        (JR.set-field! f_animationInterfaceFactoryInterfaceArray this _basicAnimationInterfaceFactoryInterfaceArray))))
 (define (AnimationInterfaceFactoryInterfaceComposite.jnew_1 _basicAnimationInterfaceFactoryInterfaceArray)
   (define this (new AnimationInterfaceFactoryInterfaceComposite% [jclass "AnimationInterfaceFactoryInterfaceComposite"]))
   (AnimationInterfaceFactoryInterfaceComposite.jinit_1 this _basicAnimationInterfaceFactoryInterfaceArray)

@@ -30,13 +30,13 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (if (get-field f_isEven this)
+        (if (JR.get-field f_isEven this)
             (begin
-            (super jm_processKeyAI_1 (vector-ref (get-field f_direction this) 0))
-            (set-field! f_isEven this #f))
+            (super jm_processKeyAI_1 (vector-ref (JR.get-field f_direction this) 0))
+            (JR.set-field! f_isEven this #f))
             (begin
             (super jm_processKeyAI_1 (Canvas.jstatic_KEY_NUM1))
-            (set-field! f_isEven this #t))))))))
+            (JR.set-field! f_isEven this #t))))))))
 (define (SpinnerAI.jclassValue) SpinnerAI%)
 
 (JR.registerClass! SpinnerAI% BasicAI% #f)
@@ -48,7 +48,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_direction this _direction))))
+        (JR.set-field! f_direction this _direction))))
 (define (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)
   (JR.clinitChain BasicAI%)
   (define this (new SpinnerAI% [jclass "SpinnerAI"]))

@@ -28,7 +28,7 @@
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/public (jm_onInputMappingEvent_1 _inputMappingEvent)
     (let ()
       (let/ec jreturn (void))))))

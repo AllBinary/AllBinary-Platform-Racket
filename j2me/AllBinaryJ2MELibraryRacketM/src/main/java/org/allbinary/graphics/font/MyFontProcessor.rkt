@@ -42,7 +42,7 @@
 (define (MyFontProcessor.jm_defaultCharWidth_1 _font)
     (let ()
       (let/ec jreturn
-        (jreturn (send _font jm_charWidth_1 (char->integer #\C))))))
+        (jreturn (JR.send _font jm_charWidth_1 (char->integer #\C))))))
 
 (define (MyFontProcessor.jm_defaultStringWidth_2 _font _size)
     (let ()

@@ -26,7 +26,7 @@
 
 (define WebappClassLoaderInfo.jcell_classLoader 'jnone)
 (define (WebappClassLoaderInfo.jstatic_classLoader)
-  (when (eq? WebappClassLoaderInfo.jcell_classLoader 'jnone) (set! WebappClassLoaderInfo.jcell_classLoader (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? WebappClassLoaderInfo.jcell_classLoader 'jnone) (set! WebappClassLoaderInfo.jcell_classLoader (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   WebappClassLoaderInfo.jcell_classLoader)
 (define (WebappClassLoaderInfo.jsetstatic_classLoader value) (set! WebappClassLoaderInfo.jcell_classLoader value))
 

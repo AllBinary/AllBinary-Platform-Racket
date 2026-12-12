@@ -27,7 +27,7 @@
     (define/override (jm_processEvent_2 _allbinaryLayerManager _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send (get-field f_collidableDestroyableDamageableLayer this) jm_special2_2 _allbinaryLayerManager _gameKeyEvent))))))
+        (JR.send (JR.get-field f_collidableDestroyableDamageableLayer this) jm_special2_2 _allbinaryLayerManager _gameKeyEvent))))))
 (define (Special2GameInputProcessor.jclassValue) Special2GameInputProcessor%)
 (JR.registerType "Special2GameInputProcessor" Special2GameInputProcessor%)
 

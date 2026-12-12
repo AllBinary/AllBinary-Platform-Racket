@@ -36,11 +36,11 @@
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_RESOURCE_LOADING_LEVEL_ARRAY this)))
                 (let/ec jcontinue
-            (when (= _level (send (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getLevel_0))
+            (when (= _level (JR.send (vector-ref (JR.get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getLevel_0))
                 (begin
-                (jreturn (send (vector-ref (get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getName_0)))))
+                (jreturn (JR.send (vector-ref (JR.get-field f_RESOURCE_LOADING_LEVEL_ARRAY this) _index) jm_getName_0)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (JR.str _level)))))))
 (define (ResourceLoadingLevelFactory.jclassValue) ResourceLoadingLevelFactory%)
@@ -53,13 +53,13 @@
 (define (ResourceLoadingLevelFactory.jsetstatic_instance value) (set! ResourceLoadingLevelFactory.jcell_instance value))
 
 (define (ResourceLoadingLevelFactory.jinit_0 this)
-    (set-field! f_LOAD_EARLY this (ResourceLoadingLevel.jnew_2 "Load Early" (Integer.jstatic_MAX_VALUE)))
-    (set-field! f_LOAD_TOUCH this (ResourceLoadingLevel.jnew_2 "Load Touch" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 1))))
-    (set-field! f_LOAD_GAME this (ResourceLoadingLevel.jnew_2 "Load Game" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 2))))
-    (set-field! f_LEVEL this (ResourceLoadingLevel.jnew_2 "Level" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 99))))
-    (set-field! f_MAX_LEVEL this (ResourceLoadingLevel.jnew_2 "Max Level" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 100))))
-    (set-field! f_LOAD_ALL this (ResourceLoadingLevel.jnew_2 "Load All" (JR.i32 (- 1))))
-    (set-field! f_RESOURCE_LOADING_LEVEL_ARRAY this (vector (get-field f_LOAD_ALL this) (get-field f_MAX_LEVEL this) (get-field f_LEVEL this) (get-field f_LOAD_GAME this) (get-field f_LOAD_TOUCH this) (get-field f_LOAD_EARLY this)))
+    (JR.set-field! f_LOAD_EARLY this (ResourceLoadingLevel.jnew_2 "Load Early" (Integer.jstatic_MAX_VALUE)))
+    (JR.set-field! f_LOAD_TOUCH this (ResourceLoadingLevel.jnew_2 "Load Touch" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 1))))
+    (JR.set-field! f_LOAD_GAME this (ResourceLoadingLevel.jnew_2 "Load Game" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 2))))
+    (JR.set-field! f_LEVEL this (ResourceLoadingLevel.jnew_2 "Level" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 99))))
+    (JR.set-field! f_MAX_LEVEL this (ResourceLoadingLevel.jnew_2 "Max Level" (JR.i32 (- (Integer.jstatic_MAX_VALUE) 100))))
+    (JR.set-field! f_LOAD_ALL this (ResourceLoadingLevel.jnew_2 "Load All" (JR.i32 (- 1))))
+    (JR.set-field! f_RESOURCE_LOADING_LEVEL_ARRAY this (vector (JR.get-field f_LOAD_ALL this) (JR.get-field f_MAX_LEVEL this) (JR.get-field f_LEVEL this) (JR.get-field f_LOAD_GAME this) (JR.get-field f_LOAD_TOUCH this) (JR.get-field f_LOAD_EARLY this)))
   (void))
 (define (ResourceLoadingLevelFactory.jnew_0)
   (define this (new ResourceLoadingLevelFactory% [jclass "ResourceLoadingLevelFactory"]))

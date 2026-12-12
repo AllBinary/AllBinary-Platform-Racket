@@ -28,19 +28,19 @@
     (define/public (jm_getInstanceByName_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_hashtable this) jm_get_1 _name)))))
+        (jreturn (JR.send (JR.get-field f_hashtable this) jm_get_1 _name)))))
     (define/public (jm_getOptionsBasicArrayList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))
+        (jreturn (JR.get-field f_list this)))))
     (define/public (jm_add_1 _gameConfiguration)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _gameConfiguration))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _gameConfiguration))))
     (define/public (jm_getHashtable_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_hashtable this)))))))
+        (jreturn (JR.get-field f_hashtable this)))))))
 (define (GameConfigurationSingleton.jclassValue) GameConfigurationSingleton%)
 
 (define GameConfigurationSingleton.jcell_SINGLETON 'jnone)
@@ -54,8 +54,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_list this (BasicArrayListD.jnew_0))
-        (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
+        (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+        (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))))
 (define (GameConfigurationSingleton.jnew_0)
   (define this (new GameConfigurationSingleton% [jclass "GameConfigurationSingleton"]))
   (GameConfigurationSingleton.jinit_0 this)

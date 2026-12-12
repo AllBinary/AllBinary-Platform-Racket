@@ -32,23 +32,23 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e))])
-            (send (get-field f_runnableCanvas this) jm_run_0)))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e))])
+            (JR.send (JR.get-field f_runnableCanvas this) jm_run_0)))))
     (define/override (jm_processLoopSleep_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_runnableCanvas this) jm_processLoopSleep_0))))))
+        (JR.send (JR.get-field f_runnableCanvas this) jm_processLoopSleep_0))))))
 (define (RunnableCanvasSingleThreadStartRunnable.jclassValue) RunnableCanvasSingleThreadStartRunnable%)
 
 (JR.registerClass! RunnableCanvasSingleThreadStartRunnable% GameRunnable% #f)
 
 (define (RunnableCanvasSingleThreadStartRunnable.jinit_1 this _demoCanvas)
   (GameRunnable.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_runnableCanvas this _demoCanvas))))
+        (JR.set-field! f_runnableCanvas this _demoCanvas))))
 (define (RunnableCanvasSingleThreadStartRunnable.jnew_1 _demoCanvas)
   (JR.clinitChain GameRunnable%)
   (define this (new RunnableCanvasSingleThreadStartRunnable% [jclass "RunnableCanvasSingleThreadStartRunnable"]))

@@ -30,17 +30,17 @@
     (define/public (jm_run_0)
     (let ()
       (let/ec jreturn
-        (send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))))
+        (JR.send (DisplayInfoSingleton.jm_getInstance_0) jm_process_0))))
     (define/public (jm_processLoopSleep_0)
     (let ()
       (let/ec jreturn
-        (Thread.jm_sleep_1 (get-field f_waitInMillis this)))))))
+        (Thread.jm_sleep_1 (JR.get-field f_waitInMillis this)))))))
 (define (GameRunnable.jclassValue) GameRunnable%)
 
 (define (GameRunnable.jinit_0 this)
-    (set-field! f_WAIT this 240)
-    (set-field! f_FAST this 60)
-    (set-field! f_waitInMillis this (get-field f_WAIT this))
+    (JR.set-field! f_WAIT this 240)
+    (JR.set-field! f_FAST this 60)
+    (JR.set-field! f_waitInMillis this (JR.get-field f_WAIT this))
     (let ()
       (let/ec jreturn (void))))
 (define (GameRunnable.jnew_0)

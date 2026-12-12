@@ -26,10 +26,10 @@
     (define/public (jm_visit_1 _sourceLayerInterface)
     (let ([_lifeLayer JR.null][_lifeInterfaceCompositeInterface JR.null][_lifeInterface JR.null])
       (let/ec jreturn
-        (set! _lifeLayer (send this jm_getNextInstance_0))
+        (set! _lifeLayer (JR.send this jm_getNextInstance_0))
         (set! _lifeInterfaceCompositeInterface _sourceLayerInterface)
-        (set! _lifeInterface (send _lifeInterfaceCompositeInterface jm_getLifeInterface_0))
-        (send _lifeLayer jm_visit_1 _lifeInterface))))))
+        (set! _lifeInterface (JR.send _lifeInterfaceCompositeInterface jm_getLifeInterface_0))
+        (JR.send _lifeLayer jm_visit_1 _lifeInterface))))))
 (define (LifeLayerCircularStaticPool.jclassValue) LifeLayerCircularStaticPool%)
 
 (JR.registerClass! LifeLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
@@ -38,7 +38,7 @@
   (AllBinaryLayerCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
+        (JR.send this jm_initAllBinaryLayerCircularPool_2 _allbinaryLayerFactoryInterface _total))))
 (define (LifeLayerCircularStaticPool.jnew_2 _allbinaryLayerFactoryInterface _total)
   (JR.clinitChain AllBinaryLayerCircularPool%)
   (define this (new LifeLayerCircularStaticPool% [jclass "LifeLayerCircularStaticPool"]))

@@ -34,7 +34,7 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0))))))))
 (define (NoHardwareComponent.jclassValue) NoHardwareComponent%)
 
 (define NoHardwareComponent.jcell_instance 'jnone)

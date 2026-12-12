@@ -33,7 +33,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_collidableDestroyableDamageableLayer this _collidableDestroyableDamageableLayer))))
+        (JR.set-field! f_collidableDestroyableDamageableLayer this _collidableDestroyableDamageableLayer))))
 (define (SpecialGameInputProcessor.jnew_1 _collidableDestroyableDamageableLayer)
   (JR.clinitChain GameInputProcessor%)
   (define this (new SpecialGameInputProcessor% [jclass "SpecialGameInputProcessor"]))

@@ -31,11 +31,11 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_ANIMATION this)))))
+        (jreturn (JR.get-field f_NULL_ANIMATION this)))))
     (define/public (jm_getInstanceAnimation_1 _animationInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_ANIMATION this)))))
+        (jreturn (JR.get-field f_NULL_ANIMATION this)))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
@@ -54,7 +54,7 @@
 (define (NullAnimationFactory.jsetstatic_NULL_ANIMATION_FACTORY value) (set! NullAnimationFactory.jcell_NULL_ANIMATION_FACTORY value))
 
 (define (NullAnimationFactory.jinit_0 this)
-    (set-field! f_NULL_ANIMATION this (let* (
+    (JR.set-field! f_NULL_ANIMATION this (let* (
       [janon_m1 (lambda (janonSelf _graphics _x _y)
     (let ()
       (let/ec jreturn (void))))]
@@ -63,7 +63,7 @@
     (JR.clinitChain (Animation.jclassValue))
     (Animation.jinit_0 janon)
     janon))
-    (set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))
+    (JR.set-field! f_EMPTY_ARRAY this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn (void))))
 (define (NullAnimationFactory.jnew_0)

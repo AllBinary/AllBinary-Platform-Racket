@@ -37,22 +37,22 @@
       (let/ec jreturn
         (set! _FILEABPATH (AbPath.jnew_2 _path _fileName))
         (set! _file (AbFile.jm_createAbFileFromAbPath_1 _FILEABPATH))
-        (when (send _file jm_exists_0)
+        (when (JR.send _file jm_exists_0)
             (begin
-            (send _file jm_delete_0)
-            (send _file jm_createNewFile_0)))
+            (JR.send _file jm_delete_0)
+            (JR.send _file jm_createNewFile_0)))
         (jreturn (AbFileOutputStream.jm_createFromAbFile_1 _file)))))
     (define/public (jm_delete_2 _path _fileName)
     (let ([_FILEABPATH JR.null][_file JR.null])
       (let/ec jreturn
         (set! _FILEABPATH (AbPath.jnew_2 _path _fileName))
         (set! _file (AbFile.jm_createAbFileFromAbPath_1 _FILEABPATH))
-        (send _file jm_delete_0))))))
+        (JR.send _file jm_delete_0))))))
 (define (FileStreamFactory.jclassValue) FileStreamFactory%)
 
 (define FileStreamFactory.jcell_SINGLETON 'jnone)
 (define (FileStreamFactory.jstatic_SINGLETON)
-  (when (eq? FileStreamFactory.jcell_SINGLETON 'jnone) (set! FileStreamFactory.jcell_SINGLETON (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? FileStreamFactory.jcell_SINGLETON 'jnone) (set! FileStreamFactory.jcell_SINGLETON (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   FileStreamFactory.jcell_SINGLETON)
 (define (FileStreamFactory.jsetstatic_SINGLETON value) (set! FileStreamFactory.jcell_SINGLETON value))
 
@@ -67,7 +67,7 @@
 (define (FileStreamFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (FileStreamFactory.jstatic_SINGLETON) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (FileStreamFactory.jstatic_SINGLETON) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! FileStreamFactory.jcell_SINGLETON (FileStreamFactory.jnew_0))))
         (jreturn (FileStreamFactory.jstatic_SINGLETON)))))

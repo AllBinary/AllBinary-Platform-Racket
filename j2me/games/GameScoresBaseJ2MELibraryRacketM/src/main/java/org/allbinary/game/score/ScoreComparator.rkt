@@ -34,7 +34,7 @@
     (define/public (jm_getBestScore_0)
     (let ()
       (let/ec jreturn
-        (jreturn (if (get-field f_isHighestBest this) (Long.jstatic_MAX_VALUE) 0)))))
+        (jreturn (if (JR.get-field f_isHighestBest this) (Long.jstatic_MAX_VALUE) 0)))))
     (define/public (jm_compare_2 _recordOne _recordTwo)
     (let ([_byteArrayInputStreamOne JR.null][_inputStreamOne JR.null][_byteArrayInputStreamTwo JR.null][_inputStreamTwo JR.null][_scoreOne JR.null][_scoreTwo JR.null][_commonStrings JR.null])
       (let/ec jreturn
@@ -46,16 +46,16 @@
         (set! _scoreTwo 0)
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this "compare" _e))])
-            (send _inputStreamOne jm_readUTF_0)
-            (send _inputStreamTwo jm_readUTF_0)
-            (set! _scoreOne (send _inputStreamOne jm_readLong_0))
-            (set! _scoreTwo (send _inputStreamTwo jm_readLong_0)))
-        (if (get-field f_isHighestBest this)
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "compare" _e))])
+            (JR.send _inputStreamOne jm_readUTF_0)
+            (JR.send _inputStreamTwo jm_readUTF_0)
+            (set! _scoreOne (JR.send _inputStreamOne jm_readLong_0))
+            (set! _scoreTwo (JR.send _inputStreamTwo jm_readLong_0)))
+        (if (JR.get-field f_isHighestBest this)
             (begin
-            (jreturn (send this jm_getHighTooLow_2 _scoreOne _scoreTwo)))
+            (jreturn (JR.send this jm_getHighTooLow_2 _scoreOne _scoreTwo)))
             (begin
-            (jreturn (send this jm_getLowTooHigh_2 _scoreOne _scoreTwo)))))))
+            (jreturn (JR.send this jm_getLowTooHigh_2 _scoreOne _scoreTwo)))))))
     (define/public (jm_getHighTooLow_2 _scoreOne _scoreTwo)
     (let ()
       (let/ec jreturn
@@ -81,11 +81,11 @@
 (define (ScoreComparator.jclassValue) ScoreComparator%)
 
 (define (ScoreComparator.jinit_1 this _isHighestBest)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_isHighestBest this _isHighestBest))))
+        (JR.set-field! f_isHighestBest this _isHighestBest))))
 (define (ScoreComparator.jnew_1 _isHighestBest)
   (define this (new ScoreComparator% [jclass "ScoreComparator"]))
   (ScoreComparator.jinit_1 this _isHighestBest)

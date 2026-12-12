@@ -30,17 +30,17 @@
     (define/override (jm_init_1 _abeClientInformation)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_INIT (get-field f_commonStrings this)))
-        (send (J2MEKeyFactory.jm_getInstance_0) jm_init_0)
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this)))
+        (JR.send (J2MEKeyFactory.jm_getInstance_0) jm_init_0)
         (super jm_init_1 _abeClientInformation)
-        (when (or (= (send this jm_getTotalMapped_0) 0) (send this jm_isDefaultNew_0))
+        (when (or (= (JR.send this jm_getTotalMapped_0) 0) (JR.send this jm_isDefaultNew_0))
             (begin
-            (send (send this jm_getInputMapping_0) jm_addMapping_1 (send this jm_getDefault_0))
-            (send this jm_save_1 _abeClientInformation))))))
+            (JR.send (JR.send this jm_getInputMapping_0) jm_addMapping_1 (JR.send this jm_getDefault_0))
+            (JR.send this jm_save_1 _abeClientInformation))))))
     (define/override (jm_isDelete_1 _input)
     (let ()
       (let/ec jreturn
-        (if (eq? _input (get-field f_GAME_D (GameKeyFactory.jm_getInstance_0)))
+        (if (eq? _input (JR.get-field f_GAME_D (GameKeyFactory.jm_getInstance_0)))
             (begin
             (jreturn #t))
             (begin
@@ -55,7 +55,7 @@
 (JR.registerClass! J2MEGameInputMapping% PersistentInputMapping% #f)
 
 (define (J2MEGameInputMapping.jinit_0 this)
-  (PersistentInputMapping.jinit_1 this (get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
+  (PersistentInputMapping.jinit_1 this (JR.get-field f_SAVED_INPUT_CONFIGURATION_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

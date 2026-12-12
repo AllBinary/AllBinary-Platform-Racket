@@ -33,12 +33,12 @@
 (define (UpdateMyFontProperties.jclassValue) UpdateMyFontProperties%)
 
 (define (UpdateMyFontProperties.jinit_0 this)
-    (set-field! f_actionStringArray this (send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0))
-    (set-field! f_keymappingBeginWidthArray this (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
-    (set-field! f_actionStringDeltaXArray this (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
-    (set-field! f_inputDeltaXArray this (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (set-field! f_sepArray this (get-field f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS (StringUtil.jm_getInstance_0)))
-    (set-field! f_sepWidthArray this (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_actionStringArray this (JR.send (StringUtil.jm_getInstance_0) jm_getArrayInstance_0))
+    (JR.set-field! f_keymappingBeginWidthArray this (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_actionStringDeltaXArray this (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_inputDeltaXArray this (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_sepArray this (JR.get-field f_ONE_EMPTY_STRING_ARRAY_OF_ARRAYS (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_sepWidthArray this (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     
   (void))
 (define (UpdateMyFontProperties.jnew_0)

@@ -27,7 +27,7 @@
     (define/override (jm_process_1 _display)
     (let ()
       (let/ec jreturn
-        (send (get-field f_runnable this) jm_run_0))))))
+        (JR.send (JR.get-field f_runnable this) jm_run_0))))))
 (define (SWTRunnableProcessor.jclassValue) SWTRunnableProcessor%)
 (JR.registerType "SWTRunnableProcessor" SWTRunnableProcessor%)
 

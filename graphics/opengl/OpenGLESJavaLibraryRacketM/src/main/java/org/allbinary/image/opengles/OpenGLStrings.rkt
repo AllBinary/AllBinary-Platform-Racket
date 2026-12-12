@@ -20,8 +20,8 @@
 (define (OpenGLStrings.jsetstatic_instance value) (set! OpenGLStrings.jcell_instance value))
 
 (define (OpenGLStrings.jinit_0 this)
-    (set-field! f_GL_ERROR_LABEL this "GLError: ")
-    (set-field! f_SET this "set(GL10)")
+    (JR.set-field! f_GL_ERROR_LABEL this "GLError: ")
+    (JR.set-field! f_SET this "set(GL10)")
   (void))
 (define (OpenGLStrings.jnew_0)
   (define this (new OpenGLStrings% [jclass "OpenGLStrings"]))

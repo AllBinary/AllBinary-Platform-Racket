@@ -37,7 +37,7 @@
   (JR.clinitChain KeyValuePersistance%) (set! GamePersistanceSingleton.jcell_GAME_PERSISTANCE value))
 
 (define (GamePersistanceSingleton.jinit_0 this)
-  (KeyValuePersistance.jinit_1 this (get-field f_SAVED_GAME_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
+  (KeyValuePersistance.jinit_1 this (JR.get-field f_SAVED_GAME_RECORD_ID (GamePersistanceStrings.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

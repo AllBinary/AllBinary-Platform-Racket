@@ -34,18 +34,18 @@
     (define/public (jm_visit_1 _scoreableInterface)
     (let ()
       (let/ec jreturn
-        (send _scoreableInterface jm_addPoints_1 (get-field f_points this)))))))
+        (JR.send _scoreableInterface jm_addPoints_1 (JR.get-field f_points this)))))))
 (define (PointsLayer.jclassValue) PointsLayer%)
 
 (JR.registerClass! PointsLayer% AllBinaryLayer% #f)
 
 (define (PointsLayer.jinit_1 this _points)
-  (AllBinaryLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
+  (AllBinaryLayer.jinit_3 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (ViewPosition.jm_getInstanceD_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_points this _points))))
+        (JR.set-field! f_points this _points))))
 (define (PointsLayer.jnew_1 _points)
   (JR.clinitChain AllBinaryLayer%)
   (define this (new PointsLayer% [jclass "PointsLayer"]))

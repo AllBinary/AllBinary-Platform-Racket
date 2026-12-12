@@ -27,7 +27,7 @@
     (let ([_trackingEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _trackingEventListenerInterface _eventListenerInterface)
-        (send _trackingEventListenerInterface jm_onMovement_1 _eventObject))))))
+        (JR.send _trackingEventListenerInterface jm_onMovement_1 _eventObject))))))
 (define (TrackingEventHandler.jclassValue) TrackingEventHandler%)
 
 (JR.registerClass! TrackingEventHandler% BasicEventHandler% #f)

@@ -33,15 +33,15 @@
     (define/public (jm_onHealthChange_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_onHealthChange_1 (JR.idiv (JR.i32 (* (JR.i32 (+ (send (get-field f_healthInterface this) jm_getHealth_0) (JR.i32 (* (send (get-field f_healthInterface this) jm_getMaxHealth_0) (send (get-field f_life this) jm_get_0))))) (send (get-field f_allbinaryLayer this) jm_getWidth_0))) (JR.i32 (+ (send (get-field f_healthInterface this) jm_getMaxHealth_0) (JR.i32 (* (send (get-field f_healthInterface this) jm_getMaxHealth_0) (send (get-field f_life this) jm_getStartLives_0))))))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_onHealthChange_1 (JR.idiv (JR.i32 (* (JR.i32 (+ (JR.send (JR.get-field f_healthInterface this) jm_getHealth_0) (JR.i32 (* (JR.send (JR.get-field f_healthInterface this) jm_getMaxHealth_0) (JR.send (JR.get-field f_life this) jm_get_0))))) (JR.send (JR.get-field f_allbinaryLayer this) jm_getWidth_0))) (JR.i32 (+ (JR.send (JR.get-field f_healthInterface this) jm_getMaxHealth_0) (JR.i32 (* (JR.send (JR.get-field f_healthInterface this) jm_getMaxHealth_0) (JR.send (JR.get-field f_life this) jm_getStartLives_0))))))))))
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics 0 0))))
     (define/override (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
+        (JR.send (JR.get-field f_animationInterface this) jm_paintThreedXYZ_4 _graphics 0 0 0))))))
 (define (HealthIncludingLifeBar.jclassValue) HealthIncludingLifeBar%)
 
 (JR.registerClass! HealthIncludingLifeBar% Paintable% #f)
@@ -54,12 +54,12 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_allbinaryLayer this _layerInterface)
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_life this _life)
-        (set-field! f_healthInterface this _healthInterface)
-        (send (get-field f_healthInterface this) jm_addListener_1 this)
-        (send this jm_onHealthChange_0))))
+        (JR.set-field! f_allbinaryLayer this _layerInterface)
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_life this _life)
+        (JR.set-field! f_healthInterface this _healthInterface)
+        (JR.send (JR.get-field f_healthInterface this) jm_addListener_1 this)
+        (JR.send this jm_onHealthChange_0))))
 (define (HealthIncludingLifeBar.jnew_5 _layerInterface _life _healthInterface _animationInterface _direction)
   (JR.clinitChain Paintable%)
   (define this (new HealthIncludingLifeBar% [jclass "HealthIncludingLifeBar"]))

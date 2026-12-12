@@ -31,11 +31,11 @@
     (define/public (jm_readLine_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_tmpIn this) jm_readLine_0)))))
+        (jreturn (JR.send (JR.get-field f_tmpIn this) jm_readLine_0)))))
     (define/public (jm_ready_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_tmpIn this) jm_ready_0)))))
+        (jreturn (JR.send (JR.get-field f_tmpIn this) jm_ready_0)))))
     (define/public (jm_getSize_0)
     (let ()
       (let/ec jreturn
@@ -50,7 +50,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_tmpIn this (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _file)))))))
+        (JR.set-field! f_tmpIn this (BufferedReader.jnew_1 (FileReader.jnew_1 (AbFileNativeUtil.jm_get_1 _file)))))))
 (define (BufferedLineReader.jnew_1 _file)
   (define this (new BufferedLineReader% [jclass "BufferedLineReader"]))
   (BufferedLineReader.jinit_1 this _file)

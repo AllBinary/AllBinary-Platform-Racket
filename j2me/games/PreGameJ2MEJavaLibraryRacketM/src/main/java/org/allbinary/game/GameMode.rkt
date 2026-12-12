@@ -26,20 +26,20 @@
     (define/public (jm_setName_1 _name)
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getName_0)))))))
+        (jreturn (JR.send this jm_getName_0)))))))
 (define (GameMode.jclassValue) GameMode%)
 
 (define GameMode.jcell_NONE 'jnone)
 (define (GameMode.jstatic_NONE)
-  (when (eq? GameMode.jcell_NONE 'jnone) (set! GameMode.jcell_NONE (GameMode.jnew_1 (get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
+  (when (eq? GameMode.jcell_NONE 'jnone) (set! GameMode.jcell_NONE (GameMode.jnew_1 (JR.get-field f_NULL_STRING (StringUtil.jm_getInstance_0)))))
   GameMode.jcell_NONE)
 (define (GameMode.jsetstatic_NONE value) (set! GameMode.jcell_NONE value))
 
@@ -56,10 +56,10 @@
 (define (GameMode.jsetstatic_CLIENT value) (set! GameMode.jcell_CLIENT value))
 
 (define (GameMode.jinit_1 this _name)
-    (set-field! f_name this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
-        (send this jm_setName_1 _name))))
+        (JR.send this jm_setName_1 _name))))
 (define (GameMode.jnew_1 _name)
   (define this (new GameMode% [jclass "GameMode"]))
   (GameMode.jinit_1 this _name)

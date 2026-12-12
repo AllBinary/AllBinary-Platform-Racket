@@ -45,15 +45,15 @@
     (define/public (jm_open_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this "open"))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this "open"))))
     (define/public (jm_close_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_logUtil this) jm_putF_3 (get-field f_START (get-field f_commonStrings this)) this (get-field f_CLOSE (get-field f_commonStrings this))))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_CLOSE (JR.get-field f_commonStrings this))))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_repaintProcessor this) jm_process_0))))
+        (JR.send (JR.get-field f_repaintProcessor this) jm_process_0))))
     (define/public (jm_getSourceId_0)
     (let ()
       (let/ec jreturn
@@ -61,17 +61,17 @@
     (define/override (jm_addCommand_1 _command)
     (let ()
       (let/ec jreturn
-        (send (get-field f_commandStack this) jm_push_1 _command)
+        (JR.send (JR.get-field f_commandStack this) jm_push_1 _command)
         (super jm_addCommand_1 _command))))
     (define/public (jm_removeAllCommands_0)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send (get-field f_commandStack this) jm_size_0))
+        (set! _size (JR.send (JR.get-field f_commandStack this) jm_size_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (super jm_removeCommand_1 (send (get-field f_commandStack this) jm_pop_0)))
+            (super jm_removeCommand_1 (JR.send (JR.get-field f_commandStack this) jm_pop_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (CommandForm.jclassValue) CommandForm%)
 
@@ -80,24 +80,24 @@
 (define CommandForm.jcell_NULL_COMMAND_FORM 'jnone)
 (define (CommandForm.jstatic_NULL_COMMAND_FORM)
   (JR.clinitChain Form%)
-  (when (eq? CommandForm.jcell_NULL_COMMAND_FORM 'jnone) (set! CommandForm.jcell_NULL_COMMAND_FORM (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? CommandForm.jcell_NULL_COMMAND_FORM 'jnone) (set! CommandForm.jcell_NULL_COMMAND_FORM (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CommandForm.jcell_NULL_COMMAND_FORM)
 (define (CommandForm.jsetstatic_NULL_COMMAND_FORM value)
   (JR.clinitChain Form%) (set! CommandForm.jcell_NULL_COMMAND_FORM value))
 
 (define (CommandForm.jinit_4 this _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (Form.jinit_1 this _formTitle)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
-    (set-field! f_repaintProcessor this (send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_repaintProcessor this (JR.send (ScreenRepaintProcessorFactory.jm_getInstance_0) jm_create_1 this))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_commandStack this (send (StdUtil.jm_getInstance_0) jm_createStack_0))
+        (JR.set-field! f_commandStack this (JR.send (StdUtil.jm_getInstance_0) jm_createStack_0))
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION (get-field f_commonStrings this)) this (get-field f_CONSTRUCTOR (get-field f_commonStrings this)) _e))])
-            (send (get-field f_repaintProcessor this) jm_process_0)))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION (JR.get-field f_commonStrings this)) this (JR.get-field f_CONSTRUCTOR (JR.get-field f_commonStrings this)) _e))])
+            (JR.send (JR.get-field f_repaintProcessor this) jm_process_0)))))
 (define (CommandForm.jnew_4 _commandListener _formTitle _backgrounBasicColor _foregroundBasicColor)
   (JR.clinitChain Form%)
   (define this (new CommandForm% [jclass "CommandForm"]))
@@ -108,9 +108,9 @@
   (JR.clinitChain Form%)
     (let ()
       (let/ec jreturn
-        (when (eq? (CommandForm.jstatic_NULL_COMMAND_FORM) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (CommandForm.jstatic_NULL_COMMAND_FORM) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
-            (set! CommandForm.jcell_NULL_COMMAND_FORM (CommandForm.jnew_4 (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
+            (set! CommandForm.jcell_NULL_COMMAND_FORM (CommandForm.jnew_4 (NullCommandListener.jstatic_NULL_COMMAND_LISTENER) (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)) (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))
         (jreturn (CommandForm.jstatic_NULL_COMMAND_FORM)))))
 
 

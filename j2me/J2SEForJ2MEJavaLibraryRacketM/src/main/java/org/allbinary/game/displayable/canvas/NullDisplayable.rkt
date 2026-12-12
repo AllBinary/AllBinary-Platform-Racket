@@ -16,7 +16,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_baseGameStatistics this) jm_nextRefresh_0))))))
+        (JR.send (JR.get-field f_baseGameStatistics this) jm_nextRefresh_0))))))
 (define (NullDisplayable.jclassValue) NullDisplayable%)
 
 (define NullDisplayable.jcell_SINGLETON 'jnone)
@@ -26,7 +26,7 @@
 (define (NullDisplayable.jsetstatic_SINGLETON value) (set! NullDisplayable.jcell_SINGLETON value))
 
 (define (NullDisplayable.jinit_0 this)
-    (set-field! f_baseGameStatistics this (GameStatisticsFactory.jm_getInstance_0))
+    (JR.set-field! f_baseGameStatistics this (GameStatisticsFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (NullDisplayable.jnew_0)

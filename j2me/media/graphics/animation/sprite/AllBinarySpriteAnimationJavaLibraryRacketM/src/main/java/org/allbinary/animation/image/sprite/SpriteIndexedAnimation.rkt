@@ -35,66 +35,66 @@
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSize_0)))))
+        (jreturn (JR.send this jm_getSize_0)))))
     (define/override (jm_setBasicColorP_1 _basicColor)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_basicColorArray this)))
+            (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_basicColorArray this)))
                 (let/ec jcontinue
-            (when (eq? _basicColor (vector-ref (get-field f_basicColorArray this) _index))
+            (when (eq? _basicColor (vector-ref (JR.get-field f_basicColorArray this) _index))
                 (begin
-                (send this jm_setFrame_1 _index)
+                (JR.send this jm_setFrame_1 _index)
                 (jbreak (void)))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (if (< (JR.length (get-field f_basicColorArray this)) (send this jm_getFrame_0))
+        (if (< (JR.length (JR.get-field f_basicColorArray this)) (JR.send this jm_getFrame_0))
             (begin
-            (jreturn (vector-ref (get-field f_basicColorArray this) (send this jm_getFrame_0))))
+            (jreturn (vector-ref (JR.get-field f_basicColorArray this) (JR.send this jm_getFrame_0))))
             (begin
-            (jreturn (get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))))
+            (jreturn (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0))))))))
     (define/public (jm_paintFrame_4 _graphics _frame _x _y)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 _frame)
-        (send (get-field f_sprite this) jm_setPosition_2 _x _y)
-        (send (get-field f_sprite this) jm_paint_1 _graphics))))
+        (JR.send this jm_setFrame_1 _frame)
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 _x _y)
+        (JR.send (JR.get-field f_sprite this) jm_paint_1 _graphics))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setPosition_2 _x _y)
-        (send (get-field f_sprite this) jm_paint_1 _graphics))))
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 _x _y)
+        (JR.send (JR.get-field f_sprite this) jm_paint_1 _graphics))))
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_paint_1 _graphics))))
+        (JR.send (JR.get-field f_sprite this) jm_paint_1 _graphics))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_nextFrame_0))))
+        (JR.send (JR.get-field f_sprite this) jm_nextFrame_0))))
     (define/override (jm_previousFrame_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_prevFrame_0))))
+        (JR.send (JR.get-field f_sprite this) jm_prevFrame_0))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_sprite this) jm_getRawFrameCount_0)))))
+        (jreturn (JR.send (JR.get-field f_sprite this) jm_getRawFrameCount_0)))))
     (define/override (jm_setFrame_1 _frame)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setFrame_1 _frame))))
+        (JR.send (JR.get-field f_sprite this) jm_setFrame_1 _frame))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_sprite this) jm_getFrame_0)))))
+        (jreturn (JR.send (JR.get-field f_sprite this) jm_getFrame_0)))))
     (define/override (jm_isLastFrame_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (send (get-field f_sprite this) jm_getFrame_0) (JR.i32 (- (send this jm_getSize_0) 1)))
+        (if (eq? (JR.send (JR.get-field f_sprite this) jm_getFrame_0) (JR.i32 (- (JR.send this jm_getSize_0) 1)))
             (begin
             (jreturn #t))
             (begin
@@ -102,7 +102,7 @@
     (define/public (jm_getLastFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSize_0)))))
+        (jreturn (JR.send this jm_getSize_0)))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -128,12 +128,12 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_sprite this _sprite)
-        (set-field! f_image this _image)
-        (set-field! f_basicColorArray this _basicColorArray)
-        (when (and (not (= (JR.length (get-field f_basicColorArray this)) 0)) (not (= (send this jm_getSize_0) (JR.length (get-field f_basicColorArray this)))))
+        (JR.set-field! f_sprite this _sprite)
+        (JR.set-field! f_image this _image)
+        (JR.set-field! f_basicColorArray this _basicColorArray)
+        (when (and (not (= (JR.length (JR.get-field f_basicColorArray this)) 0)) (not (= (JR.send this jm_getSize_0) (JR.length (JR.get-field f_basicColorArray this)))))
             (begin
-            (raise (JR.newException "Exception" (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (send this jm_getSize_0)) jm_append_1 "!=") jm_appendint_1 (JR.length (get-field f_basicColorArray this))) jm_toString_0))))))))
+            (raise (JR.newException "Exception" (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_TOTAL_LABEL (CommonLabels.jm_getInstance_0))) jm_appendint_1 (JR.send this jm_getSize_0)) jm_append_1 "!=") jm_appendint_1 (JR.length (JR.get-field f_basicColorArray this))) jm_toString_0))))))))
 (define (SpriteIndexedAnimation.jnew_4 _sprite _image _basicColorArray _animationBehavior)
   (JR.clinitChain IndexedAnimation%)
   (define this (new SpriteIndexedAnimation% [jclass "SpriteIndexedAnimation"]))

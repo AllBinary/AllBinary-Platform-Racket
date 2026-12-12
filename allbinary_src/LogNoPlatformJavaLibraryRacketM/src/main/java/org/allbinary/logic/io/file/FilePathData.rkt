@@ -33,13 +33,13 @@
 (define (FilePathData.jsetstatic_instance value) (set! FilePathData.jcell_instance value))
 
 (define (FilePathData.jinit_0 this)
-    (set-field! f_SEPARATORCHAR this (File.jstatic_separatorChar))
-    (set-field! f_PATH_START this (File.jstatic_separator))
+    (JR.set-field! f_SEPARATORCHAR this (File.jstatic_separatorChar))
+    (JR.set-field! f_PATH_START this (File.jstatic_separator))
     (let ()
       (let/ec jreturn
         (when (eq? (File.jstatic_separatorChar) 92)
             (begin
-            (set-field! f_PATH_START this (JR.concat (File.jstatic_separator) (File.jstatic_separator))))))))
+            (JR.set-field! f_PATH_START this (JR.concat (File.jstatic_separator) (File.jstatic_separator))))))))
 (define (FilePathData.jnew_0)
   (define this (new FilePathData% [jclass "FilePathData"]))
   (FilePathData.jinit_0 this)

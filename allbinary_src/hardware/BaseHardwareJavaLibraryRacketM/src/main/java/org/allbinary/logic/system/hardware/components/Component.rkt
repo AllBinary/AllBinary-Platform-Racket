@@ -25,14 +25,14 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (Component.jclassValue) Component%)
 
 (define (Component.jinit_1 this _componentName)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _componentName))))
+        (JR.set-field! f_name this _componentName))))
 (define (Component.jnew_1 _componentName)
   (define this (new Component% [jclass "Component"]))
   (Component.jinit_1 this _componentName)

@@ -32,7 +32,7 @@
     (define/override (jm_process_1 _layer)
     (let ()
       (let/ec jreturn
-        (when (send (get-field f_timeDelayHelper this) jm_isTime_1 (get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
+        (when (JR.send (JR.get-field f_timeDelayHelper this) jm_isTime_1 (JR.get-field f_startTime (GameTickTimeDelayHelperFactory.jm_getInstance_0)))
             (begin
             (super jm_process_1 _layer))))))))
 (define (DelayedConstantVelocityMovement.jclassValue) DelayedConstantVelocityMovement%)
@@ -41,7 +41,7 @@
 
 (define (DelayedConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
   (BasicConstantVelocityMovement.jinit_2 this _basicDecimal _velocityProperties)
-    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
+    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 60))
     (let ()
       (let/ec jreturn
         (void))))

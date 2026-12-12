@@ -39,12 +39,12 @@
       (let/ec jreturn
         (set! _stringUtil (StringUtil.jm_getInstance_0))
         (set! _nullUtil (NullUtil.jm_getInstance_0))
-        (jreturn (Log.jnew_4 (get-field f_EMPTY_STRING _stringUtil) (get-field f_NULL_OBJECT _nullUtil) (get-field f_EMPTY_STRING _stringUtil) (get-field f_NULL_OBJECT _nullUtil))))))
+        (jreturn (Log.jnew_4 (JR.get-field f_EMPTY_STRING _stringUtil) (JR.get-field f_NULL_OBJECT _nullUtil) (JR.get-field f_EMPTY_STRING _stringUtil) (JR.get-field f_NULL_OBJECT _nullUtil))))))
 
 (define (LogFactory.jm_getInstanceNoF_3 _specialMessage _anyType _exception)
     (let ()
       (let/ec jreturn
-        (jreturn (Log.jnew_4 _specialMessage _anyType (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _exception)))))
+        (jreturn (Log.jnew_4 _specialMessage _anyType (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) _exception)))))
 
 (define (LogFactory.jm_getInstance_4 _specialMessage _anyType _functionName _exception)
     (let ()
@@ -55,7 +55,7 @@
     (let ([_nullUtil JR.null])
       (let/ec jreturn
         (set! _nullUtil (NullUtil.jm_getInstance_0))
-        (jreturn (Log.jnew_4 _specialMessage _anyType _functionName (get-field f_NULL_OBJECT _nullUtil))))))
+        (jreturn (Log.jnew_4 _specialMessage _anyType _functionName (JR.get-field f_NULL_OBJECT _nullUtil))))))
 
 
 

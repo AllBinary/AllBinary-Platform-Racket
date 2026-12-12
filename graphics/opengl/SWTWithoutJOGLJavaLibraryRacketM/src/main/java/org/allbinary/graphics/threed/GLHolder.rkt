@@ -34,7 +34,7 @@
 (define (GLHolder.jclassValue) GLHolder%)
 
 (define (GLHolder.jinit_0 this)
-    (set-field! f_isCreated this #t)
+    (JR.set-field! f_isCreated this #t)
     (let ()
       (let/ec jreturn (void))))
 (define (GLHolder.jnew_0)

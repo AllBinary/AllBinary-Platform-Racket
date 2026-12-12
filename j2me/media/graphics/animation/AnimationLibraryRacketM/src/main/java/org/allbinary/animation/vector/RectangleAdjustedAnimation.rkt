@@ -36,24 +36,24 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
-        (send _graphics jm_drawRect_4 (JR.i32 (+ _x (get-field f_offsetX this))) (JR.i32 (+ _y (get-field f_offsetY this))) (get-field f_width this) (get-field f_height this)))))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.send this jm_getBasicColorP_0) (JR.send this jm_getColor_0))
+        (JR.send _graphics jm_drawRect_4 (JR.i32 (+ _x (JR.get-field f_offsetX this))) (JR.i32 (+ _y (JR.get-field f_offsetY this))) (JR.get-field f_width this) (JR.get-field f_height this)))))
     (define/public (jm_setWidth_1 _width)
     (let ()
       (let/ec jreturn
-        (set-field! f_width this _width))))
+        (JR.set-field! f_width this _width))))
     (define/public (jm_setHeight_1 _height)
     (let ()
       (let/ec jreturn
-        (set-field! f_height this _height))))
+        (JR.set-field! f_height this _height))))
     (define/public (jm_setOffsetX_1 _offsetX)
     (let ()
       (let/ec jreturn
-        (set-field! f_offsetX this _offsetX))))
+        (JR.set-field! f_offsetX this _offsetX))))
     (define/public (jm_setOffsetY_1 _offsetY)
     (let ()
       (let/ec jreturn
-        (set-field! f_offsetY this _offsetY))))
+        (JR.set-field! f_offsetY this _offsetY))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -75,11 +75,11 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_width this _width)
-        (set-field! f_height this _height)
-        (set-field! f_offsetX this _offsetX)
-        (set-field! f_offsetY this _offsetY)
-        (send this jm_setBasicColorP_1 _basicColor))))
+        (JR.set-field! f_width this _width)
+        (JR.set-field! f_height this _height)
+        (JR.set-field! f_offsetX this _offsetX)
+        (JR.set-field! f_offsetY this _offsetY)
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
 (define (RectangleAdjustedAnimation.jnew_5 _width _height _offsetX _offsetY _basicColor)
   (JR.clinitChain Animation%)
   (define this (new RectangleAdjustedAnimation% [jclass "RectangleAdjustedAnimation"]))

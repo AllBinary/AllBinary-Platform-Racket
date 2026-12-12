@@ -25,11 +25,11 @@
     (define/public (jm_encrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))))
     (define/public (jm_decrypt_1 _array)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_NULL_BYTE_ARRAY (NullUtil.jm_getInstance_0))))))))
 (define (BaseSecretComposite.jclassValue) BaseSecretComposite%)
 
 (define BaseSecretComposite.jcell_NULL_SECRET_COMPOSITE 'jnone)

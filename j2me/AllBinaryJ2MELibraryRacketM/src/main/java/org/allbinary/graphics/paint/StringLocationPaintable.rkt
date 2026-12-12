@@ -27,7 +27,7 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawString_4 (get-field f_value this) _x _y 0))))))
+        (JR.send _graphics jm_drawString_4 (JR.get-field f_value this) _x _y 0))))))
 (define (StringLocationPaintable.jclassValue) StringLocationPaintable%)
 
 (JR.registerClass! StringLocationPaintable% LocationPaintable% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_value this _value))))
+        (JR.set-field! f_value this _value))))
 (define (StringLocationPaintable.jnew_1 _value)
   (JR.clinitChain LocationPaintable%)
   (define this (new StringLocationPaintable% [jclass "StringLocationPaintable"]))

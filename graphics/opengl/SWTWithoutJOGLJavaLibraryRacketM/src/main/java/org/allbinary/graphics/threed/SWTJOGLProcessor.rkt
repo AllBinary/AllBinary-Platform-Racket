@@ -31,7 +31,7 @@
     (define/public (jm_isHolderCreated_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_isCreated (get-field f_glHolder this))))))
+        (jreturn (JR.get-field f_isCreated (JR.get-field f_glHolder this))))))
     (define/public (jm_setRenderer_1 _renderer)
     (let ()
       (let/ec jreturn (void))))
@@ -97,7 +97,7 @@
 (define (SWTJOGLProcessor.jsetstatic_instance value) (set! SWTJOGLProcessor.jcell_instance value))
 
 (define (SWTJOGLProcessor.jinit_0 this)
-    (set-field! f_glHolder this (let* (
+    (JR.set-field! f_glHolder this (let* (
       [janon_m1 (lambda (janonSelf _renderer)
     (let ()
       (let/ec jreturn (void))))]

@@ -26,7 +26,7 @@
     (define/public (jm_getMovmentInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_movement this)))))))
+        (jreturn (JR.get-field f_movement this)))))))
 (define (NoMovementFactory.jclassValue) NoMovementFactory%)
 
 (define NoMovementFactory.jcell_instance 'jnone)
@@ -36,7 +36,7 @@
 (define (NoMovementFactory.jsetstatic_instance value) (set! NoMovementFactory.jcell_instance value))
 
 (define (NoMovementFactory.jinit_0 this)
-    (set-field! f_movement this (Movement.jnew_0))
+    (JR.set-field! f_movement this (Movement.jnew_0))
   (void))
 (define (NoMovementFactory.jnew_0)
   (define this (new NoMovementFactory% [jclass "NoMovementFactory"]))

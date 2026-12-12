@@ -32,38 +32,38 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_index JR.null])
       (let/ec jreturn
-        (when (get-field f_on this)
+        (when (JR.get-field f_on this)
             (begin
             (begin
                 (set! _index 0)
-                (let/ec jbreak (let jloop () (when (< _index (JR.length (get-field f_keys this)))
+                (let/ec jbreak (let jloop () (when (< _index (JR.length (JR.get-field f_keys this)))
                     (let/ec jcontinue
-                (super jm_processKeyAI_1 (JR.valueCall (vector-ref (get-field f_keys this) _index) 'jm_intValue_0)))
+                (super jm_processKeyAI_1 (JR.valueCall (vector-ref (JR.get-field f_keys this) _index) 'jm_intValue_0)))
                     (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
     (define/public (jm_toggle_0)
     (let ()
       (let/ec jreturn
-        (if (send this jm_isOn_0)
+        (if (JR.send this jm_isOn_0)
             (begin
-            (send this jm_setOn_1 #f))
+            (JR.send this jm_setOn_1 #f))
             (begin
-            (send this jm_setOn_1 #t))))))
+            (JR.send this jm_setOn_1 #t))))))
     (define/public (jm_disable_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setOn_1 #f))))
+        (JR.send this jm_setOn_1 #f))))
     (define/public (jm_enable_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setOn_1 #t))))
+        (JR.send this jm_setOn_1 #t))))
     (define/public (jm_setOn_1 _on)
     (let ()
       (let/ec jreturn
-        (set-field! f_on this _on))))
+        (JR.set-field! f_on this _on))))
     (define/public (jm_isOn_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_on this)))))))
+        (jreturn (JR.get-field f_on this)))))))
 (define (KeyPressesAI.jclassValue) KeyPressesAI%)
 (JR.registerType "KeyPressesAI" KeyPressesAI%)
 
@@ -71,19 +71,19 @@
 
 (define (KeyPressesAI.jinit_3 this _hashtable _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (set-field! f_on this #t)
+    (JR.set-field! f_on this #t)
     
     (let ([_objectArray JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (void)
-        (set-field! f_keys this (JR.newArray JR.null (send _hashtable jm_size_0)))
-        (set! _objectArray (send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
+        (JR.set-field! f_keys this (JR.newArray JR.null (JR.send _hashtable jm_size_0)))
+        (set! _objectArray (JR.send (HashtableUtil.jm_getInstance_0) jm_getKeysAsArray_1 _hashtable))
         (set! _size (JR.length _objectArray))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! (get-field f_keys this) _index (send _hashtable jm_get_1 (vector-ref _objectArray _index))))
+            (vector-set! (JR.get-field f_keys this) _index (JR.send _hashtable jm_get_1 (vector-ref _objectArray _index))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
 (define (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)
   (JR.clinitChain BasicAI%)

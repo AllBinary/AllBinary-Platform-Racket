@@ -29,34 +29,34 @@
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (vector-ref (send this jm_getSequence_0) 0) (JR.i32 (- 1)))
+        (if (eq? (vector-ref (JR.send this jm_getSequence_0) 0) (JR.i32 (- 1)))
             (begin
             (super jm_previousFrame_0))
             (begin
             (super jm_nextFrame_0)))
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/override (jm_previousFrame_0)
     (let ()
       (let/ec jreturn
-        (if (eq? (vector-ref (send this jm_getSequence_0) 0) (JR.i32 (- 1)))
+        (if (eq? (vector-ref (JR.send this jm_getSequence_0) 0) (JR.i32 (- 1)))
             (begin
             (super jm_nextFrame_0))
             (begin
             (super jm_previousFrame_0)))
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/override (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
         (super jm_setFrame_1 _index)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_currentWidth this (JR.idiv (JR.i32 (* (send this jm_getDrawWidth_0) (send this jm_getFrame_0))) (send this jm_getSize_0))))))
+        (JR.set-field! f_currentWidth this (JR.idiv (JR.i32 (* (JR.send this jm_getDrawWidth_0) (JR.send this jm_getFrame_0))) (JR.send this jm_getSize_0))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawRegion_9 (send this jm_getImage_0) (send this jm_getStartX_0) (send this jm_getStartY_0) (get-field f_currentWidth this) (send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) _x _y (get-field f_anchor this)))))))
+        (JR.send _graphics jm_drawRegion_9 (JR.send this jm_getImage_0) (JR.send this jm_getStartX_0) (JR.send this jm_getStartY_0) (JR.get-field f_currentWidth this) (JR.send this jm_getDrawHeight_0) (Sprite.jstatic_TRANS_NONE) _x _y (JR.get-field f_anchor this)))))))
 (define (LeftToRightImageAnimation.jclassValue) LeftToRightImageAnimation%)
 
 (JR.registerClass! LeftToRightImageAnimation% ImageSegmentAnimation% #f)
@@ -64,14 +64,14 @@
 (define (LeftToRightImageAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
   (ImageSegmentAnimation.jinit_3 this _image _sequenceArray _animationBehavior)
     
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_currentWidth this 0)
-        (when (eq? (vector-ref (send this jm_getSequence_0) 0) (JR.i32 (- 1)))
+        (JR.set-field! f_currentWidth this 0)
+        (when (eq? (vector-ref (JR.send this jm_getSequence_0) 0) (JR.i32 (- 1)))
             (begin
-            (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))))
+            (JR.send this jm_setFrame_1 (JR.i32 (- (JR.send this jm_getSize_0) 1))))))))
 (define (LeftToRightImageAnimation.jnew_3 _image _sequenceArray _animationBehavior)
   (JR.clinitChain ImageSegmentAnimation%)
   (define this (new LeftToRightImageAnimation% [jclass "LeftToRightImageAnimation"]))

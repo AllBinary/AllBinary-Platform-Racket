@@ -35,12 +35,12 @@
 (define (PrimitiveIntUtil.jm_getArrayInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_INT_ARRAY (NullUtil.jm_getInstance_0))))))
 
 (define (PrimitiveIntUtil.jm_getTwoDimensionalArrayInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0))))))
+        (jreturn (JR.get-field f_NULL_INT_ARRAY_ARRAY (NullUtil.jm_getInstance_0))))))
 
 
 

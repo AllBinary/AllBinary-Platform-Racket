@@ -32,10 +32,10 @@
             (begin
             (set! _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
             (set! _printStream (PrintStream.jnew_1 _byteArrayOutputStream))
-            (send _e jm_printStackTrace_1 _printStream)
-            (set! _output (send _byteArrayOutputStream jm_toString_0))
+            (JR.send _e jm_printStackTrace_1 _printStream)
+            (set! _output (JR.send _byteArrayOutputStream jm_toString_0))
             (jreturn _output)))
-        (jreturn (get-field f_NONE this)))))))
+        (jreturn (JR.get-field f_NONE this)))))))
 (define (ExceptionUtil.jclassValue) ExceptionUtil%)
 
 (define ExceptionUtil.jcell_instance 'jnone)
@@ -51,7 +51,7 @@
 (define (ExceptionUtil.jsetstatic_PRETEND_EXCEPTION value) (set! ExceptionUtil.jcell_PRETEND_EXCEPTION value))
 
 (define (ExceptionUtil.jinit_0 this)
-    (set-field! f_NONE this "No Stack Trace")
+    (JR.set-field! f_NONE this "No Stack Trace")
     (let ()
       (let/ec jreturn (void))))
 (define (ExceptionUtil.jnew_0)

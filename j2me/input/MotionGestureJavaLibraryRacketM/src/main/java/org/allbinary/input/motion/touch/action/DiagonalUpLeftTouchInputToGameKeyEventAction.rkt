@@ -35,13 +35,13 @@
 (define DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance 'jnone)
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
-  (when (eq? DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance 'jnone) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance)
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jsetstatic_instance value)
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%) (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance value))
 
 (define (DiagonalUpLeftTouchInputToGameKeyEventAction.jinit_0 this)
-  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Left Action" (get-field f_DIAGONAL_UP_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (send (send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
+  (GameKeyCompleteMotionGestureInputEvent.jinit_3 this "Diagonal Up Left Action" (JR.get-field f_DIAGONAL_UP_LEFT (TouchMotionGestureFactory.jm_getInstance_0)) (JR.send (JR.send (PlatformInputMappingFactory.jm_getInstance_0) jm_getPersistentInputMappingInstance_0) jm_getInputMapping_0))
     (let ()
       (let/ec jreturn
         (void))))
@@ -55,7 +55,7 @@
   (JR.clinitChain GameKeyCompleteMotionGestureInputEvent%)
     (let ()
       (let/ec jreturn
-        (when (eq? (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! DiagonalUpLeftTouchInputToGameKeyEventAction.jcell_instance (DiagonalUpLeftTouchInputToGameKeyEventAction.jnew_0))))
         (jreturn (DiagonalUpLeftTouchInputToGameKeyEventAction.jstatic_instance)))))

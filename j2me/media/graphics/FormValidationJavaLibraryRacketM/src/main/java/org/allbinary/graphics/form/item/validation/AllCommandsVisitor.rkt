@@ -27,7 +27,7 @@
     (define/override (jm_visit_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_TRUE (BooleanFactory.jm_getInstance_0))))))))
 (define (AllCommandsVisitor.jclassValue) AllCommandsVisitor%)
 
 (JR.registerClass! AllCommandsVisitor% Visitor% #f)

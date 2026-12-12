@@ -26,15 +26,15 @@
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getRawX_0)))))
+        (jreturn (JR.send this jm_getRawX_0)))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getRawY_0)))))
+        (jreturn (JR.send this jm_getRawY_0)))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getRawZ_0)))))))
+        (jreturn (JR.send this jm_getRawZ_0)))))))
 (define (StaticViewPosition.jclassValue) StaticViewPosition%)
 
 (JR.registerClass! StaticViewPosition% ViewPosition% #f)

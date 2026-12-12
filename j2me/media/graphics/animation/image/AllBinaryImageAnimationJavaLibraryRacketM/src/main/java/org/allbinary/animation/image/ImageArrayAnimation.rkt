@@ -34,27 +34,27 @@
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSize_0)))))
+        (jreturn (JR.send this jm_getSize_0)))))
     (define/override (jm_nextFrame_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_next_0))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_next_0))))
     (define/override (jm_previousFrame_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_previous_0))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_previous_0))))
     (define/override (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_setIndex_1 _index))))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_setIndex_1 _index))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_circularIndexUtil this) jm_getIndex_0)))))
+        (jreturn (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0)))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_totalFrames this)))))
+        (jreturn (JR.get-field f_totalFrames this)))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -65,35 +65,35 @@
     (define/public (jm_getImage_1 _index)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_imageArray this) _index)))))
+        (jreturn (vector-ref (JR.get-field f_imageArray this) _index)))))
     (define/public (jm_getImageArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_imageArray this)))))
+        (jreturn (JR.get-field f_imageArray this)))))
     (define/public (jm_setImageArray_1 _imageArray)
     (let ()
       (let/ec jreturn
-        (set-field! f_imageArray this _imageArray)
-        (set-field! f_totalFrames this (JR.length _imageArray))
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (get-field f_totalFrames this))))))
+        (JR.set-field! f_imageArray this _imageArray)
+        (JR.set-field! f_totalFrames this (JR.length _imageArray))
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 (JR.get-field f_totalFrames this))))))
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send _graphics jm_drawImage_4 (vector-ref (get-field f_imageArray this) (send (get-field f_circularIndexUtil this) jm_getIndex_0)) _x _y (get-field f_anchor this)))))))
+        (JR.send _graphics jm_drawImage_4 (vector-ref (JR.get-field f_imageArray this) (JR.send (JR.get-field f_circularIndexUtil this) jm_getIndex_0)) _x _y (JR.get-field f_anchor this)))))))
 (define (ImageArrayAnimation.jclassValue) ImageArrayAnimation%)
 
 (JR.registerClass! ImageArrayAnimation% IndexedAnimation% #f)
 
 (define (ImageArrayAnimation.jinit_2 this _imageArray _animationBehavior)
   (IndexedAnimation.jinit_1 this _animationBehavior)
-    (set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
+    (JR.set-field! f_imageArray this (NullImage.jstatic_NULL_IMAGE_ARRAY))
     
-    (set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setImageArray_1 _imageArray))))
+        (JR.send this jm_setImageArray_1 _imageArray))))
 (define (ImageArrayAnimation.jnew_2 _imageArray _animationBehavior)
   (JR.clinitChain IndexedAnimation%)
   (define this (new ImageArrayAnimation% [jclass "ImageArrayAnimation"]))

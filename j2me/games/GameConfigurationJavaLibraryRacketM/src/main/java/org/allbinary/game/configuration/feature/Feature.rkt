@@ -28,17 +28,17 @@
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getName_0)))))
+        (jreturn (JR.send this jm_getName_0)))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (Feature.jclassValue) Feature%)
 (JR.registerType "Feature" Feature%)
 
 (define Feature.jcell_hashtable 'jnone)
 (define (Feature.jstatic_hashtable)
-  (when (eq? Feature.jcell_hashtable 'jnone) (set! Feature.jcell_hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
+  (when (eq? Feature.jcell_hashtable 'jnone) (set! Feature.jcell_hashtable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0)))
   Feature.jcell_hashtable)
 (define (Feature.jsetstatic_hashtable value) (set! Feature.jcell_hashtable value))
 
@@ -46,9 +46,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name)
+        (JR.set-field! f_name this _name)
         (Feature.jm_add_2 _name this)
-        (send (ChangedGameFeatureListener.jm_getInstance_0) jm_add_1 this))))
+        (JR.send (ChangedGameFeatureListener.jm_getInstance_0) jm_add_1 this))))
 (define (Feature.jnew_1 _name)
   (define this (new Feature% [jclass "Feature"]))
   (Feature.jinit_1 this _name)
@@ -57,12 +57,12 @@
 (define (Feature.jm_getInstance_1 _name)
     (let ()
       (let/ec jreturn
-        (jreturn (send (Feature.jstatic_hashtable) jm_get_1 _name)))))
+        (jreturn (JR.send (Feature.jstatic_hashtable) jm_get_1 _name)))))
 
 (define (Feature.jm_add_2 _name _gameFeature)
     (let ()
       (let/ec jreturn
-        (send (Feature.jstatic_hashtable) jm_put_2 _name _gameFeature))))
+        (JR.send (Feature.jstatic_hashtable) jm_put_2 _name _gameFeature))))
 
 
 

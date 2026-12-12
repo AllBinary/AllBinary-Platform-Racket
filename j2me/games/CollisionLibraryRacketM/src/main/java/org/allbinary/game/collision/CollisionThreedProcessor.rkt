@@ -14,7 +14,7 @@
     (define/override (jm_isCollision_2 _myLayer _myLayer2)
     (let ()
       (let/ec jreturn
-        (if (or (or (or (or (or (>= (send _myLayer2 jm_getXP_0) (send _myLayer jm_getX2_0)) (>= (send _myLayer2 jm_getYP_0) (send _myLayer jm_getY2_0))) (<= (send _myLayer2 jm_getX2_0) (send _myLayer jm_getXP_0))) (<= (send _myLayer2 jm_getY2_0) (send _myLayer jm_getYP_0))) (< (send _myLayer2 jm_getZP_0) (send _myLayer jm_getZ2_0))) (> (send _myLayer2 jm_getZ2_0) (send _myLayer jm_getZP_0)))
+        (if (or (or (or (or (or (>= (JR.send _myLayer2 jm_getXP_0) (JR.send _myLayer jm_getX2_0)) (>= (JR.send _myLayer2 jm_getYP_0) (JR.send _myLayer jm_getY2_0))) (<= (JR.send _myLayer2 jm_getX2_0) (JR.send _myLayer jm_getXP_0))) (<= (JR.send _myLayer2 jm_getY2_0) (JR.send _myLayer jm_getYP_0))) (< (JR.send _myLayer2 jm_getZP_0) (JR.send _myLayer jm_getZ2_0))) (> (JR.send _myLayer2 jm_getZ2_0) (JR.send _myLayer jm_getZP_0)))
             (begin
             (jreturn #f))
             (begin

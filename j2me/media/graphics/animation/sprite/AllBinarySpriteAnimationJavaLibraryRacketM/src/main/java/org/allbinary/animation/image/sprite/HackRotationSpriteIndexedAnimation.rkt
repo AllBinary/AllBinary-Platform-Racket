@@ -31,41 +31,41 @@
     (define/override (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_getSize_0)))))
+        (jreturn (JR.send this jm_getSize_0)))))
     (define/public (jm_paintFrame_4 _g _frame _x _y)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 _frame)
-        (send this jm_paintXY_3 _g _x _y))))
+        (JR.send this jm_setFrame_1 _frame)
+        (JR.send this jm_paintXY_3 _g _x _y))))
     (define/override (jm_paintXY_3 _g _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setPosition_2 _x _y)
-        (send this jm_paint_1 _g))))
+        (JR.send (JR.get-field f_sprite this) jm_setPosition_2 _x _y)
+        (JR.send this jm_paint_1 _g))))
     (define/public (jm_paint_1 _g)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_paint_1 _g))))
+        (JR.send (JR.get-field f_sprite this) jm_paint_1 _g))))
     (define/override (jm_nextRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_nextFrame_0))))
+        (JR.send (JR.get-field f_sprite this) jm_nextFrame_0))))
     (define/override (jm_previousRotation_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_prevFrame_0))))
+        (JR.send (JR.get-field f_sprite this) jm_prevFrame_0))))
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_sprite this) jm_getRawFrameCount_0)))))
+        (jreturn (JR.send (JR.get-field f_sprite this) jm_getRawFrameCount_0)))))
     (define/override (jm_setFrame_1 _frame)
     (let ()
       (let/ec jreturn
-        (send (get-field f_sprite this) jm_setFrame_1 _frame))))
+        (JR.send (JR.get-field f_sprite this) jm_setFrame_1 _frame))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_sprite this) jm_getFrame_0)))))
+        (jreturn (JR.send (JR.get-field f_sprite this) jm_getFrame_0)))))
     (define/override (jm_setSequence_1 _sequence)
     (let ()
       (let/ec jreturn (void))))
@@ -79,14 +79,14 @@
 (JR.registerClass! HackRotationSpriteIndexedAnimation% RotationAnimation% #f)
 
 (define (HackRotationSpriteIndexedAnimation.jinit_4 this _sprite _image _angleInfo _animationBehavior)
-  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (send (send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
+  (RotationAnimation.jinit_3 this _angleInfo (CircularIndexUtil.jm_createInstance_1 (JR.idiv 360 (JR.send (JR.send _angleInfo jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))) _animationBehavior)
     
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_sprite this _sprite)
-        (set-field! f_image this _image))))
+        (JR.set-field! f_sprite this _sprite)
+        (JR.set-field! f_image this _image))))
 (define (HackRotationSpriteIndexedAnimation.jnew_4 _sprite _image _angleInfo _animationBehavior)
   (JR.clinitChain RotationAnimation%)
   (define this (new HackRotationSpriteIndexedAnimation% [jclass "HackRotationSpriteIndexedAnimation"]))

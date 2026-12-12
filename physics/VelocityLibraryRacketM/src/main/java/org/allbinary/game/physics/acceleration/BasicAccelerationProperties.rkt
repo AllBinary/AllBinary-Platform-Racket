@@ -26,19 +26,19 @@
     (define/public (jm_setReverse_1 _reverse)
     (let ()
       (let/ec jreturn
-        (set-field! f_reverse this _reverse))))
+        (JR.set-field! f_reverse this _reverse))))
     (define/public (jm_getReverse_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_reverse this)))))
+        (jreturn (JR.get-field f_reverse this)))))
     (define/public (jm_setForward_1 _forward)
     (let ()
       (let/ec jreturn
-        (set-field! f_forward this _forward))))
+        (JR.set-field! f_forward this _forward))))
     (define/public (jm_getForward_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_forward this)))))))
+        (jreturn (JR.get-field f_forward this)))))))
 (define (BasicAccelerationProperties.jclassValue) BasicAccelerationProperties%)
 
 (define (BasicAccelerationProperties.jinit_2 this _forward _reverse)
@@ -46,8 +46,8 @@
     
     (let ()
       (let/ec jreturn
-        (send this jm_setForward_1 _forward)
-        (send this jm_setReverse_1 _reverse))))
+        (JR.send this jm_setForward_1 _forward)
+        (JR.send this jm_setReverse_1 _reverse))))
 (define (BasicAccelerationProperties.jnew_2 _forward _reverse)
   (define this (new BasicAccelerationProperties% [jclass "BasicAccelerationProperties"]))
   (BasicAccelerationProperties.jinit_2 this _forward _reverse)

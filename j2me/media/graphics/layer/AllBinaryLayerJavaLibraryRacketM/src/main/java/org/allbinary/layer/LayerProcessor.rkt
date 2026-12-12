@@ -29,34 +29,34 @@
     (define/public (jm_processAt_3 _allBinaryLayerManager _layerInterface _index)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_getLayerManager_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_layerManager this)))))
+        (jreturn (JR.get-field f_layerManager this)))))
     (define/public (jm_process_1 _allBinaryLayerManager)
     (let ([_layerManager JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _layerManager (send this jm_getLayerManager_0))
-        (set! _size (send _layerManager jm_getSize_0))
+        (set! _layerManager (JR.send this jm_getLayerManager_0))
+        (set! _size (JR.send _layerManager jm_getSize_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send this jm_processAt_3 _allBinaryLayerManager (send _layerManager jm_getLayerAt_1 _index) _index))
+            (JR.send this jm_processAt_3 _allBinaryLayerManager (JR.send _layerManager jm_getLayerAt_1 _index) _index))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (LayerProcessor.jclassValue) LayerProcessor%)
 
 (define (LayerProcessor.jinit_1 this _layerManager)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_layerManager this _layerManager))))
+        (JR.set-field! f_layerManager this _layerManager))))
 (define (LayerProcessor.jnew_1 _layerManager)
   (define this (new LayerProcessor% [jclass "LayerProcessor"]))
   (LayerProcessor.jinit_1 this _layerManager)

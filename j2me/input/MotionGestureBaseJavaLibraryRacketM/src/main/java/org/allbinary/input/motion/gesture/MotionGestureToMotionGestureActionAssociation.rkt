@@ -26,31 +26,31 @@
     (define/public (jm_getMotionGesture_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))
+        (jreturn (JR.get-field f_list this)))))
     (define/public (jm_setMotionGestures_1 _list)
     (let ()
       (let/ec jreturn
-        (set-field! f_list this _list))))
+        (JR.set-field! f_list this _list))))
     (define/public (jm_getCommandAction_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_motionGestureAction this)))))
+        (jreturn (JR.get-field f_motionGestureAction this)))))
     (define/public (jm_setMotionGestureAction_1 _commandAction)
     (let ()
       (let/ec jreturn
-        (set-field! f_motionGestureAction this _commandAction))))
+        (JR.set-field! f_motionGestureAction this _commandAction))))
     (define/public (jm_isMotionGestureArrayEquals_1 _aList)
     (let ([_size JR.null][_i JR.null])
       (let/ec jreturn
-        (set! _size (send _aList jm_size_0))
-        (when (not (= (send (get-field f_list this) jm_size_0) _size))
+        (set! _size (JR.send _aList jm_size_0))
+        (when (not (= (JR.send (JR.get-field f_list this) jm_size_0) _size))
             (begin
             (jreturn #f)))
         (begin
             (set! _i (JR.i32 (- _size 1)))
             (let/ec jbreak (let jloop () (when (>= _i 0)
                 (let/ec jcontinue
-            (when (not (eq? (vector-ref (get-field f_objectArray _aList) _i) (vector-ref (get-field f_objectArray (get-field f_list this)) _i)))
+            (when (not (eq? (vector-ref (JR.get-field f_objectArray _aList) _i) (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _i)))
                 (begin
                 (jreturn #f))))
                 (set! _i (JR.i32 (- _i 1))) (jloop)))))
@@ -62,8 +62,8 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_list this _list)
-        (set-field! f_motionGestureAction this _commandAction))))
+        (JR.set-field! f_list this _list)
+        (JR.set-field! f_motionGestureAction this _commandAction))))
 (define (MotionGestureToMotionGestureActionAssociation.jnew_2 _list _commandAction)
   (define this (new MotionGestureToMotionGestureActionAssociation% [jclass "MotionGestureToMotionGestureActionAssociation"]))
   (MotionGestureToMotionGestureActionAssociation.jinit_2 this _list _commandAction)

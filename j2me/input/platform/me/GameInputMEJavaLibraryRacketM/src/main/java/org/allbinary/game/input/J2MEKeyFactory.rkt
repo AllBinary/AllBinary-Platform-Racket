@@ -28,24 +28,24 @@
     (define/public (jm_init_0)
     (let ([_gameKeyArray JR.null][_inputFactory JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _gameKeyArray (vector (get-field f_DOWN (get-field f_gameKeyFactory this)) (get-field f_FIRE (get-field f_gameKeyFactory this)) (get-field f_GAME_A (get-field f_gameKeyFactory this)) (get-field f_GAME_B (get-field f_gameKeyFactory this)) (get-field f_GAME_C (get-field f_gameKeyFactory this)) (get-field f_GAME_D (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM0 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM1 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM2 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM3 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM4 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM5 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM6 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM7 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM8 (get-field f_gameKeyFactory this)) (get-field f_KEY_NUM9 (get-field f_gameKeyFactory this)) (get-field f_KEY_POUND (get-field f_gameKeyFactory this)) (get-field f_KEY_STAR (get-field f_gameKeyFactory this)) (get-field f_LEFT (get-field f_gameKeyFactory this)) (get-field f_LEVEL_DOWN (get-field f_gameKeyFactory this)) (get-field f_LEVEL_UP (get-field f_gameKeyFactory this)) (get-field f_NONE (get-field f_gameKeyFactory this)) (get-field f_RIGHT (get-field f_gameKeyFactory this)) (get-field f_UP (get-field f_gameKeyFactory this))))
+        (set! _gameKeyArray (vector (JR.get-field f_DOWN (JR.get-field f_gameKeyFactory this)) (JR.get-field f_FIRE (JR.get-field f_gameKeyFactory this)) (JR.get-field f_GAME_A (JR.get-field f_gameKeyFactory this)) (JR.get-field f_GAME_B (JR.get-field f_gameKeyFactory this)) (JR.get-field f_GAME_C (JR.get-field f_gameKeyFactory this)) (JR.get-field f_GAME_D (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM0 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM1 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM2 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM3 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM4 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM5 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM6 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM7 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM8 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_NUM9 (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_POUND (JR.get-field f_gameKeyFactory this)) (JR.get-field f_KEY_STAR (JR.get-field f_gameKeyFactory this)) (JR.get-field f_LEFT (JR.get-field f_gameKeyFactory this)) (JR.get-field f_LEVEL_DOWN (JR.get-field f_gameKeyFactory this)) (JR.get-field f_LEVEL_UP (JR.get-field f_gameKeyFactory this)) (JR.get-field f_NONE (JR.get-field f_gameKeyFactory this)) (JR.get-field f_RIGHT (JR.get-field f_gameKeyFactory this)) (JR.get-field f_UP (JR.get-field f_gameKeyFactory this))))
         (set! _inputFactory (InputFactory.jm_getInstance_0))
         (begin
             (set! _index (JR.length _gameKeyArray))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (send _inputFactory jm_add_2 (send (vector-ref _gameKeyArray _index) jm_getId_0) (vector-ref _gameKeyArray _index))) (jloop))))))))
+            (JR.send _inputFactory jm_add_2 (JR.send (vector-ref _gameKeyArray _index) jm_getId_0) (vector-ref _gameKeyArray _index))) (jloop))))))))
     (define/public (jm_isSubmission_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_FIRE (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_FIRE (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isDelete_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_GAME_D (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_GAME_D (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
@@ -56,35 +56,35 @@
     (define/public (jm_isUp_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_UP (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_UP (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isDown_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_DOWN (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_DOWN (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isLeft_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_LEFT (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_LEFT (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isRight_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_RIGHT (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_RIGHT (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))
     (define/public (jm_isEnter_1 _input)
     (let ()
       (let/ec jreturn
-        (when (eq? _input (get-field f_FIRE (get-field f_gameKeyFactory this)))
+        (when (eq? _input (JR.get-field f_FIRE (JR.get-field f_gameKeyFactory this)))
             (begin
             (jreturn #t)))
         (jreturn #f))))))
@@ -98,7 +98,7 @@
 (define (J2MEKeyFactory.jsetstatic_instance value) (set! J2MEKeyFactory.jcell_instance value))
 
 (define (J2MEKeyFactory.jinit_0 this)
-    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (J2MEKeyFactory.jnew_0)

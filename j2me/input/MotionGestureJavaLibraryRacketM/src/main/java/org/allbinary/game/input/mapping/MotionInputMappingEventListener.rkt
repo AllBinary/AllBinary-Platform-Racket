@@ -30,12 +30,12 @@
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/public (jm_onInputMappingEvent_1 _inputMappingEvent)
     (let ()
       (let/ec jreturn
-        (send (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0) jm_updateAll_0)
-        (send (BasicTouchInputFactory.jm_getInstance_0) jm_updateAll_1 (send _inputMappingEvent jm_getInputToGameKeyMapping_0)))))))
+        (JR.send (GameKeyCompleteMotionGestureInputEventFactory.jm_getInstance_0) jm_updateAll_0)
+        (JR.send (BasicTouchInputFactory.jm_getInstance_0) jm_updateAll_1 (JR.send _inputMappingEvent jm_getInputToGameKeyMapping_0)))))))
 (define (MotionInputMappingEventListener.jclassValue) MotionInputMappingEventListener%)
 
 (define (MotionInputMappingEventListener.jinit_0 this)

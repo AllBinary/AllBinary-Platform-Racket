@@ -37,7 +37,7 @@
     (let ([_configuration JR.null])
       (let/ec jreturn
         (set! _configuration (MotionGestureConfigurationFactory.jm_getInstance_0))
-        (if (not (send _configuration jm_isExecutingActionsAllowed_0))
+        (if (not (JR.send _configuration jm_isExecutingActionsAllowed_0))
             (begin
             (jreturn (NullCompleteMotionGestureReceiver.jnew_0)))
             (begin

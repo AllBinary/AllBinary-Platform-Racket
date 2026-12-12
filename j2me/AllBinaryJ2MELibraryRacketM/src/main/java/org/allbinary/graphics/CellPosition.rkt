@@ -31,19 +31,19 @@
     (define/public (jm_getColumn_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_column this)))))
+        (jreturn (JR.get-field f_column this)))))
     (define/public (jm_getRow_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_row this)))))
+        (jreturn (JR.get-field f_row this)))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (CellPosition.jm_toStringColRow_2 (send this jm_getColumn_0) (send this jm_getRow_0))))))
+        (jreturn (CellPosition.jm_toStringColRow_2 (JR.send this jm_getColumn_0) (JR.send this jm_getRow_0))))))
     (define/override (jm_getId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))))
+        (jreturn (JR.get-field f_id this)))))))
 (define (CellPosition.jclassValue) CellPosition%)
 
 (JR.registerClass! CellPosition% V% #f)
@@ -55,9 +55,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_column this _column)
-        (set-field! f_row this _row)
-        (set-field! f_id this (JR.i32 (+ (JR.i32 (* _row _columns)) _column))))))
+        (JR.set-field! f_column this _column)
+        (JR.set-field! f_row this _row)
+        (JR.set-field! f_id this (JR.i32 (+ (JR.i32 (* _row _columns)) _column))))))
 (define (CellPosition.jnew_4 _column _row _columns _rows)
   (JR.clinitChain V%)
   (define this (new CellPosition% [jclass "CellPosition"]))
@@ -68,7 +68,7 @@
   (JR.clinitChain V%)
     (let ()
       (let/ec jreturn
-        (jreturn (CellPosition.jm_toStringColRow_2 (send _basicGeographicMapCellPosition jm_getColumn_0) (send _basicGeographicMapCellPosition jm_getRow_0))))))
+        (jreturn (CellPosition.jm_toStringColRow_2 (JR.send _basicGeographicMapCellPosition jm_getColumn_0) (JR.send _basicGeographicMapCellPosition jm_getRow_0))))))
 
 (define (CellPosition.jm_toStringColRow_2 _i_column _i_row)
   (JR.clinitChain V%)
@@ -76,12 +76,12 @@
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (send _stringBuffer jm_append_1 (get-field f_PARENTHESIS_OPEN _commonSeps))
-        (send _stringBuffer jm_appendint_1 _i_column)
-        (send _stringBuffer jm_append_1 (get-field f_COMMA _commonSeps))
-        (send _stringBuffer jm_appendint_1 _i_row)
-        (send _stringBuffer jm_append_1 (get-field f_PARENTHESIS_CLOSE _commonSeps))
-        (jreturn (send _stringBuffer jm_toString_0)))))
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_PARENTHESIS_OPEN _commonSeps))
+        (JR.send _stringBuffer jm_appendint_1 _i_column)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_COMMA _commonSeps))
+        (JR.send _stringBuffer jm_appendint_1 _i_row)
+        (JR.send _stringBuffer jm_append_1 (JR.get-field f_PARENTHESIS_CLOSE _commonSeps))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))
 
 
 

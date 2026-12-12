@@ -34,16 +34,16 @@
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (send this jm_getBasicColorP_0) (send this jm_getColor_0))
-        (send _graphics jm_fillRect_4 _x _y (get-field f_widthP this) (get-field f_heightP this)))))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.send this jm_getBasicColorP_0) (JR.send this jm_getColor_0))
+        (JR.send _graphics jm_fillRect_4 _x _y (JR.get-field f_widthP this) (JR.get-field f_heightP this)))))
     (define/public (jm_setWidth_1 _width)
     (let ()
       (let/ec jreturn
-        (set-field! f_widthP this _width))))
+        (JR.set-field! f_widthP this _width))))
     (define/public (jm_setHeight_1 _height)
     (let ()
       (let/ec jreturn
-        (set-field! f_heightP this _height))))
+        (JR.set-field! f_heightP this _height))))
     (define/override (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
@@ -63,9 +63,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_widthP this _width)
-        (set-field! f_heightP this _height)
-        (send this jm_setBasicColorP_1 _basicColor))))
+        (JR.set-field! f_widthP this _width)
+        (JR.set-field! f_heightP this _height)
+        (JR.send this jm_setBasicColorP_1 _basicColor))))
 (define (RectangleFilledAnimation.jnew_3 _width _height _basicColor)
   (JR.clinitChain Animation%)
   (define this (new RectangleFilledAnimation% [jclass "RectangleFilledAnimation"]))

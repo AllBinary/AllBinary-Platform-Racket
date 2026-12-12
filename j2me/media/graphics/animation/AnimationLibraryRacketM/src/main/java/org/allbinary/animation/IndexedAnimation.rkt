@@ -34,12 +34,12 @@
     (define/public (jm_getAnimationBehavior_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_animationBehaviorP this)))))
+        (jreturn (JR.get-field f_animationBehaviorP this)))))
     (define/public (jm_reset_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_animationBehaviorP this) jm_reset_0)
-        (send this jm_setFrame_1 0))))
+        (JR.send (JR.get-field f_animationBehaviorP this) jm_reset_0)
+        (JR.send this jm_setFrame_1 0))))
     (define/public (jm_setFrame_1 _index)
     (let ()
       (let/ec jreturn (void))))
@@ -50,7 +50,7 @@
     (define/public (jm_getAnimationSize_0)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_getSize_0)
     (let ()
       (let/ec jreturn
@@ -61,7 +61,7 @@
     (define/public (jm_isLastFrame_0)
     (let ()
       (let/ec jreturn
-        (if (= (send this jm_getFrame_0) (JR.i32 (- (send this jm_getSize_0) 1)))
+        (if (= (JR.send this jm_getFrame_0) (JR.i32 (- (JR.send this jm_getSize_0) 1)))
             (begin
             (jreturn #t))
             (begin
@@ -76,9 +76,9 @@
     (define/public (jm_setState_1 _indexedAnimation)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 (send _indexedAnimation jm_getFrame_0))
-        (send this jm_setDx_1 (send _indexedAnimation jm_getDx_0))
-        (send this jm_setDy_1 (send _indexedAnimation jm_getDy_0)))))
+        (JR.send this jm_setFrame_1 (JR.send _indexedAnimation jm_getFrame_0))
+        (JR.send this jm_setDx_1 (JR.send _indexedAnimation jm_getDx_0))
+        (JR.send this jm_setDy_1 (JR.send _indexedAnimation jm_getDy_0)))))
     (define/public (jm_getWidth_0)
     (let ()
       (let/ec jreturn
@@ -93,12 +93,12 @@
 
 (define (IndexedAnimation.jinit_1 this _animationBehavior)
   (Animation.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_animationBehaviorP this _animationBehavior))))
+        (JR.set-field! f_animationBehaviorP this _animationBehavior))))
 (define (IndexedAnimation.jnew_1 _animationBehavior)
   (JR.clinitChain Animation%)
   (define this (new IndexedAnimation% [jclass "IndexedAnimation"]))

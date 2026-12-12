@@ -28,26 +28,26 @@
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (send (get-field f_layer this) jm_getXP_0) (super jm_getX_0)))))))
+        (jreturn (JR.i32 (+ (JR.send (JR.get-field f_layer this) jm_getXP_0) (super jm_getX_0)))))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (send (get-field f_layer this) jm_getYP_0) (super jm_getY_0)))))))
+        (jreturn (JR.i32 (+ (JR.send (JR.get-field f_layer this) jm_getYP_0) (super jm_getY_0)))))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.i32 (+ (send (get-field f_layer this) jm_getZP_0) (super jm_getZ_0)))))))))
+        (jreturn (JR.i32 (+ (JR.send (JR.get-field f_layer this) jm_getZP_0) (super jm_getZ_0)))))))))
 (define (RelativeLayerRelationship.jclassValue) RelativeLayerRelationship%)
 
 (JR.registerClass! RelativeLayerRelationship% RelativeRelationship% #f)
 
 (define (RelativeLayerRelationship.jinit_3 this _layer _point _typesAllowedList)
   (RelativeRelationship.jinit_2 this _point _typesAllowedList)
-    (set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (JR.set-field! f_layer this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_layer this _layer))))
+        (JR.set-field! f_layer this _layer))))
 (define (RelativeLayerRelationship.jnew_3 _layer _point _typesAllowedList)
   (JR.clinitChain RelativeRelationship%)
   (define this (new RelativeLayerRelationship% [jclass "RelativeLayerRelationship"]))

@@ -30,19 +30,19 @@
         (when (JR.null? _image)
             (begin
             (jreturn (void))))
-        (if (send _image jm_isMutable_0)
+        (if (JR.send _image jm_isMutable_0)
             (begin
             (set! _mutableImage _image)
-            (send this jm_disposeResource_1 (send _mutableImage jm_getImage_0)))
+            (JR.send this jm_disposeResource_1 (JR.send _mutableImage jm_getImage_0)))
             (begin
             (void))))))
     (define/public (jm_disposeResource_1 _resource)
     (let ()
       (let/ec jreturn
-        (when (not (send _resource jm_isDisposed_0))
+        (when (not (JR.send _resource jm_isDisposed_0))
             (begin
-            (JR.println (get-field f_CLOSE (get-field f_commonStrings this)))
-            (send _resource jm_dispose_0))))))))
+            (JR.println (JR.get-field f_CLOSE (JR.get-field f_commonStrings this)))
+            (JR.send _resource jm_dispose_0))))))))
 (define (DisposalUtil.jclassValue) DisposalUtil%)
 
 (define DisposalUtil.jcell_instance 'jnone)
@@ -52,7 +52,7 @@
 (define (DisposalUtil.jsetstatic_instance value) (set! DisposalUtil.jcell_instance value))
 
 (define (DisposalUtil.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
   (void))
 (define (DisposalUtil.jnew_0)
   (define this (new DisposalUtil% [jclass "DisposalUtil"]))

@@ -29,18 +29,18 @@
     (define/public (jm_getOwnerLayerInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_sourceLayerInterface this)))))
+        (jreturn (JR.get-field f_sourceLayerInterface this)))))
     (define/public (jm_setOwnerLayerInterface_1 _sourceLayerInterface)
     (let ()
       (let/ec jreturn
-        (set-field! f_sourceLayerInterface this _sourceLayerInterface))))))
+        (JR.set-field! f_sourceLayerInterface this _sourceLayerInterface))))))
 (define (CollisionHelper.jclassValue) CollisionHelper%)
 
 (define (CollisionHelper.jinit_1 this _sourceLayerInterface)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_sourceLayerInterface this _sourceLayerInterface))))
+        (JR.set-field! f_sourceLayerInterface this _sourceLayerInterface))))
 (define (CollisionHelper.jnew_1 _sourceLayerInterface)
   (define this (new CollisionHelper% [jclass "CollisionHelper"]))
   (CollisionHelper.jinit_1 this _sourceLayerInterface)

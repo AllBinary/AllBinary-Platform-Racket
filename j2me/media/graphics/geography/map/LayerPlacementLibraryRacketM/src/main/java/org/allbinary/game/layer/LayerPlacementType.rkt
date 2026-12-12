@@ -25,18 +25,18 @@
     (define/public (jm_getType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_type this)))))
+        (jreturn (JR.get-field f_type this)))))
     (define/public (jm_setType_1 _type)
     (let ()
       (let/ec jreturn
-        (set-field! f_type this _type))))))
+        (JR.set-field! f_type this _type))))))
 (define (LayerPlacementType.jclassValue) LayerPlacementType%)
 
 (define (LayerPlacementType.jinit_1 this _type)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_type this _type))))
+        (JR.set-field! f_type this _type))))
 (define (LayerPlacementType.jnew_1 _type)
   (define this (new LayerPlacementType% [jclass "LayerPlacementType"]))
   (LayerPlacementType.jinit_1 this _type)

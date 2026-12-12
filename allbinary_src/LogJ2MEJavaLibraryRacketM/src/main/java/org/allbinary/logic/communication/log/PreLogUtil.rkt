@@ -45,28 +45,28 @@
 (define (PreLogUtil.jm_put_3 _specialMessage _anyType _functionName)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+        (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
 
 (define (PreLogUtil.jm_putOE_4 _specialMessage _anyType _functionName _exception)
     (let ([_className JR.null][_message JR.null])
       (let/ec jreturn
-        (set! _className (get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
+        (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
         (when (not (JR.null? (JR.className _anyType)))
             (begin
             (set! _className (JR.className _anyType))))
-        (set! _message (send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
+        (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (PreLogUtil.jstatic_LOG_SUCCESS))
         (JR.println _message))))
 
 (define (PreLogUtil.jm_putS_3 _specialMessage _className _functionName)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_putSE_4 _specialMessage _className _functionName (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
+        (PreLogUtil.jm_putSE_4 _specialMessage _className _functionName (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))))
 
 (define (PreLogUtil.jm_putSE_4 _specialMessage _className _functionName _exception)
     (let ([_message JR.null])
       (let/ec jreturn
-        (set! _message (send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
+        (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (PreLogUtil.jstatic_LOG_SUCCESS))
         (JR.println _message))))
 

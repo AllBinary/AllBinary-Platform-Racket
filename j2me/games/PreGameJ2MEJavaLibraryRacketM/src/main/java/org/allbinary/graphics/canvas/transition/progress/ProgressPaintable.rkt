@@ -27,7 +27,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_progressCanvas this) jm_paint2_1 _graphics))))))
+        (JR.send (JR.get-field f_progressCanvas this) jm_paint2_1 _graphics))))))
 (define (ProgressPaintable.jclassValue) ProgressPaintable%)
 
 (JR.registerClass! ProgressPaintable% Paintable% #f)
@@ -37,7 +37,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_progressCanvas this _progressCanvas))))
+        (JR.set-field! f_progressCanvas this _progressCanvas))))
 (define (ProgressPaintable.jnew_1 _progressCanvas)
   (JR.clinitChain Paintable%)
   (define this (new ProgressPaintable% [jclass "ProgressPaintable"]))

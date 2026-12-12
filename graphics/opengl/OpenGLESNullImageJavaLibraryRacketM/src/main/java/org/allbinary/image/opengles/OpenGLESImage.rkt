@@ -42,7 +42,7 @@
     (define/public (jm_set_1 _gl)
     (let ()
       (let/ec jreturn
-        (raise (JR.newException "Exception" (get-field f_NOT_IMPLEMENTED (get-field f_commonStrings this)))))))
+        (raise (JR.newException "Exception" (JR.get-field f_NOT_IMPLEMENTED (JR.get-field f_commonStrings this)))))))
     (define/public (jm_initTexture_1 _gl)
     (let ()
       (let/ec jreturn
@@ -87,16 +87,16 @@
 
 (define (OpenGLESImage.jinit_3 this _image _bitmapFactory _textureFactory)
   (Image.jinit_0 this)
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
-    (set-field! f_openGLESImageProperties this (OpenGLESImageProperties.jnew_0))
-    (set-field! f_imageProcessor this (OpenGLESImageProcessor.jm_getInstance_0))
-    (set-field! f_openGLESImageTranslate this (OpenGLESImageTranslate.jm_getInstance_0))
+    (JR.set-field! f_openGLESImageProperties this (OpenGLESImageProperties.jnew_0))
+    (JR.set-field! f_imageProcessor this (OpenGLESImageProcessor.jm_getInstance_0))
+    (JR.set-field! f_openGLESImageTranslate this (OpenGLESImageTranslate.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_openGLBitmap this (send _bitmapFactory jm_createBitmap_1 _image))
-        (set-field! f_textureFactory this _textureFactory))))
+        (JR.set-field! f_openGLBitmap this (JR.send _bitmapFactory jm_createBitmap_1 _image))
+        (JR.set-field! f_textureFactory this _textureFactory))))
 (define (OpenGLESImage.jnew_3 _image _bitmapFactory _textureFactory)
   (JR.clinitChain Image%)
   (define this (new OpenGLESImage% [jclass "OpenGLESImage"]))

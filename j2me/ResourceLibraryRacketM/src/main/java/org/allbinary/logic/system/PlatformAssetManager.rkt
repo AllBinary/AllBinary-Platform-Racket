@@ -27,7 +27,7 @@
     (let ([_resourceUtil JR.null][_inputStream JR.null])
       (let/ec jreturn
         (set! _resourceUtil (ResourceUtil.jm_getInstance_0))
-        (set! _inputStream (send _resourceUtil jm_getResourceAsStream_1 _resource))
+        (set! _inputStream (JR.send _resourceUtil jm_getResourceAsStream_1 _resource))
         (jreturn _inputStream))))))
 (define (PlatformAssetManager.jclassValue) PlatformAssetManager%)
 

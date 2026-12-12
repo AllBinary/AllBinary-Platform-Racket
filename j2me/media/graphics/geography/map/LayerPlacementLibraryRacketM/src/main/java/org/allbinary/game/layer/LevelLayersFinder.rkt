@@ -33,18 +33,18 @@
       (let/ec jreturn
         (set! _smallIntegerSingletonFactory (SmallIntegerSingletonFactory.jm_getInstance_0))
         (set! _list (BasicArrayListD.jnew_0))
-        (set! _enumeration (send _hashtable jm_keys_0))
+        (set! _enumeration (JR.send _hashtable jm_keys_0))
         (set! _layerHashtableCanBeNull JR.null)
         (set! _integerCanBeNull JR.null)
         (set! _cachedIntegerCanBeNull JR.null)
-        (let/ec jbreak (let jloop () (when (send (get-field f_enumerationUtil this) jm_hasMoreElements_1 _enumeration)
+        (let/ec jbreak (let jloop () (when (JR.send (JR.get-field f_enumerationUtil this) jm_hasMoreElements_1 _enumeration)
                 (let/ec jcontinue
-            (set! _layerHashtableCanBeNull (send _hashtable jm_get_1 (send (get-field f_enumerationUtil this) jm_nextElement_1 _enumeration)))
-            (set! _integerCanBeNull (send _layerHashtableCanBeNull jm_get_1 (Layer.jstatic_ID)))
-            (set! _cachedIntegerCanBeNull (send _smallIntegerSingletonFactory jm_getAt_1 (JR.i32 (JR.toIntegral _integerCanBeNull))))
-            (when (not (send _list jm_contains_1 _cachedIntegerCanBeNull))
+            (set! _layerHashtableCanBeNull (JR.send _hashtable jm_get_1 (JR.send (JR.get-field f_enumerationUtil this) jm_nextElement_1 _enumeration)))
+            (set! _integerCanBeNull (JR.send _layerHashtableCanBeNull jm_get_1 (Layer.jstatic_ID)))
+            (set! _cachedIntegerCanBeNull (JR.send _smallIntegerSingletonFactory jm_getAt_1 (JR.i32 (JR.toIntegral _integerCanBeNull))))
+            (when (not (JR.send _list jm_contains_1 _cachedIntegerCanBeNull))
                 (begin
-                (send _list jm_add_1 _cachedIntegerCanBeNull)))) (jloop))))
+                (JR.send _list jm_add_1 _cachedIntegerCanBeNull)))) (jloop))))
         (jreturn _list))))))
 (define (LevelLayersFinder.jclassValue) LevelLayersFinder%)
 
@@ -55,7 +55,7 @@
 (define (LevelLayersFinder.jsetstatic_instance value) (set! LevelLayersFinder.jcell_instance value))
 
 (define (LevelLayersFinder.jinit_0 this)
-    (set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
+    (JR.set-field! f_enumerationUtil this (EnumerationUtil.jm_getInstance_0))
   (void))
 (define (LevelLayersFinder.jnew_0)
   (define this (new LevelLayersFinder% [jclass "LevelLayersFinder"]))

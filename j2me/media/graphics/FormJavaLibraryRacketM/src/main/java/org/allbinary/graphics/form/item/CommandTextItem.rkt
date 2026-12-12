@@ -31,18 +31,18 @@
     (define/public (jm_getCommand_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_command this)))))))
+        (jreturn (JR.get-field f_command this)))))))
 (define (CommandTextItem.jclassValue) CommandTextItem%)
 
 (JR.registerClass! CommandTextItem% ABTextItem% #f)
 
 (define (CommandTextItem.jinit_5 this _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
-  (ABTextItem.jinit_5 this (send _command jm_getLabel_0) _layout _altText _backgroundBasicColor _foregroundBasicColor)
+  (ABTextItem.jinit_5 this (JR.send _command jm_getLabel_0) _layout _altText _backgroundBasicColor _foregroundBasicColor)
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_command this _command))))
+        (JR.set-field! f_command this _command))))
 (define (CommandTextItem.jnew_5 _command _layout _altText _backgroundBasicColor _foregroundBasicColor)
   (JR.clinitChain ABTextItem%)
   (define this (new CommandTextItem% [jclass "CommandTextItem"]))

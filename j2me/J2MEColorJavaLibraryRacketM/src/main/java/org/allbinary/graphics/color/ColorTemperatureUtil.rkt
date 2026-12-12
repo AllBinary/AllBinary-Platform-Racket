@@ -26,28 +26,28 @@
     (define/public (jm_getBasicColor_1 _thirdTemp)
     (let ([_basicColor JR.null])
       (let/ec jreturn
-        (set! _basicColor (get-field f_RED (get-field f_basicColorFactory this)))
+        (set! _basicColor (JR.get-field f_RED (JR.get-field f_basicColorFactory this)))
         (if (> _thirdTemp 3700)
             (begin
-            (set! _basicColor (get-field f_PURPLE (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_PURPLE (JR.get-field f_basicColorFactory this))))
             (if (> _thirdTemp 3200)
             (begin
-            (set! _basicColor (get-field f_BLUE (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_BLUE (JR.get-field f_basicColorFactory this))))
             (if (> _thirdTemp 2700)
             (begin
-            (set! _basicColor (get-field f_PUCE (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_PUCE (JR.get-field f_basicColorFactory this))))
             (if (> _thirdTemp 2200)
             (begin
-            (set! _basicColor (get-field f_WHITE (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_WHITE (JR.get-field f_basicColorFactory this))))
             (if (> _thirdTemp 1700)
             (begin
-            (set! _basicColor (get-field f_GREEN (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_GREEN (JR.get-field f_basicColorFactory this))))
             (if (> _thirdTemp 1200)
             (begin
-            (set! _basicColor (get-field f_YELLOW (get-field f_basicColorFactory this))))
+            (set! _basicColor (JR.get-field f_YELLOW (JR.get-field f_basicColorFactory this))))
             (when (> _thirdTemp 700)
             (begin
-            (set! _basicColor (get-field f_ORANGE (get-field f_basicColorFactory this)))))))))))
+            (set! _basicColor (JR.get-field f_ORANGE (JR.get-field f_basicColorFactory this)))))))))))
         (jreturn _basicColor))))))
 (define (ColorTemperatureUtil.jclassValue) ColorTemperatureUtil%)
 
@@ -58,7 +58,7 @@
 (define (ColorTemperatureUtil.jsetstatic_instance value) (set! ColorTemperatureUtil.jcell_instance value))
 
 (define (ColorTemperatureUtil.jinit_0 this)
-    (set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
+    (JR.set-field! f_basicColorFactory this (BasicColorFactory.jm_getInstance_0))
   (void))
 (define (ColorTemperatureUtil.jnew_0)
   (define this (new ColorTemperatureUtil% [jclass "ColorTemperatureUtil"]))

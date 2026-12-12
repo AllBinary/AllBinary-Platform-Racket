@@ -39,37 +39,37 @@
     (define/override (jm_updateMeasurement_1 _graphics)
     (let ([_font JR.null])
       (let/ec jreturn
-        (set! _font (send _graphics jm_getFont_0))
-        (set-field! f_updateMaxWidth this (JR.i32 (* (send _font jm_getSize_0) 4)))
-        (set-field! f_offset this (JR.i32 (+ (send _font jm_charsWidth_3 (get-field f_levelString this) 0 (JR.length (get-field f_levelString this))) (send _font jm_getSize_0))))
+        (set! _font (JR.send _graphics jm_getFont_0))
+        (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send _font jm_getSize_0) 4)))
+        (JR.set-field! f_offset this (JR.i32 (+ (JR.send _font jm_charsWidth_3 (JR.get-field f_levelString this) 0 (JR.length (JR.get-field f_levelString this))) (JR.send _font jm_getSize_0))))
         (super jm_updateMeasurement_1 _graphics))))
     (define/public (jm_update_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_levelNumberCharArray this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (get-field f_level this)))
-        (set-field! f_levelNumberTotalDigits this (send (get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0)))))
+        (JR.set-field! f_levelNumberCharArray this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.get-field f_level this)))
+        (JR.set-field! f_levelNumberTotalDigits this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0)))))
     (define/public (jm_setLevel_1 _level)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this _level)
-        (send this jm_update_0))))
+        (JR.set-field! f_level this _level)
+        (JR.send this jm_update_0))))
     (define/public (jm_nextLevel_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this (JR.i32 (+ (get-field f_level this) 1)))
-        (send this jm_update_0))))
+        (JR.set-field! f_level this (JR.i32 (+ (JR.get-field f_level this) 1)))
+        (JR.send this jm_update_0))))
     (define/public (jm_previousLevel_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this (JR.i32 (- (get-field f_level this) 1)))
-        (when (< (get-field f_level this) 0)
+        (JR.set-field! f_level this (JR.i32 (- (JR.get-field f_level this) 1)))
+        (when (< (JR.get-field f_level this) 0)
             (begin
-            (set-field! f_level this 0)))
-        (send this jm_update_0))))
+            (JR.set-field! f_level this 0)))
+        (JR.send this jm_update_0))))
     (define/public (jm_isComplete_0)
     (let ()
       (let/ec jreturn
-        (if (<= (get-field f_level this) (get-field f_maxlevel this))
+        (if (<= (JR.get-field f_level this) (JR.get-field f_maxlevel this))
             (begin
             (jreturn #f))
             (begin
@@ -77,7 +77,7 @@
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (super jm_paintDX_8 _graphics (get-field f_levelString this) 0 (JR.length (get-field f_levelString this)) (get-field f_levelNumberCharArray this) 0 (get-field f_levelNumberTotalDigits this) (get-field f_offset this)))))
+        (super jm_paintDX_8 _graphics (JR.get-field f_levelString this) 0 (JR.length (JR.get-field f_levelString this)) (JR.get-field f_levelNumberCharArray this) 0 (JR.get-field f_levelNumberTotalDigits this) (JR.get-field f_offset this)))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
@@ -86,24 +86,24 @@
 (JR.registerClass! LevelHudWidget% BasicHud% #f)
 
 (define (LevelHudWidget.jinit_3 this _maxlevel _location _direction)
-  (BasicHud.jinit_4 this _location _direction 2 (get-field f_GREY (BasicColorFactory.jm_getInstance_0)))
+  (BasicHud.jinit_4 this _location _direction 2 (JR.get-field f_GREY (BasicColorFactory.jm_getInstance_0)))
     
     
     
-    (set-field! f_levelNumberCharArray this (get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
+    (JR.set-field! f_levelNumberCharArray this (JR.get-field f_NULL_CHAR_ARRAY (NullUtil.jm_getInstance_0)))
     
     
     
     (let ([_LEVEL JR.null])
       (let/ec jreturn
         (void)
-        (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
+        (JR.set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 1000))
         (set! _LEVEL "Lv ")
-        (set-field! f_levelString this (JR.toCharArray _LEVEL))
-        (set-field! f_maxlevel this _maxlevel)
-        (set-field! f_level this _maxlevel)
-        (send this jm_update_0)
-        (set-field! f_updateMaxHeight this 14))))
+        (JR.set-field! f_levelString this (JR.toCharArray _LEVEL))
+        (JR.set-field! f_maxlevel this _maxlevel)
+        (JR.set-field! f_level this _maxlevel)
+        (JR.send this jm_update_0)
+        (JR.set-field! f_updateMaxHeight this 14))))
 (define (LevelHudWidget.jnew_3 _maxlevel _location _direction)
   (JR.clinitChain BasicHud%)
   (define this (new LevelHudWidget% [jclass "LevelHudWidget"]))

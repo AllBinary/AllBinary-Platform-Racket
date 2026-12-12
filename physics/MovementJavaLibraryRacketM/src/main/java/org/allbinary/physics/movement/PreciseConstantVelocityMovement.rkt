@@ -25,20 +25,20 @@
     (let ([_mathUtil JR.null][_velocityProperties JR.null])
       (let/ec jreturn
         (set! _mathUtil (MathUtil.jm_getInstance_0))
-        (set! _velocityProperties (send this jm_getVelocityProperties_0))
-        (set-field! f_accumulatedX this (JR.i32 (JR.i64 (+ (get-field f_accumulatedX this) (send (send _velocityProperties jm_getVelocityXBasicDecimalP_0) jm_getUnscaled_0)))))
-        (set-field! f_accumulatedY this (JR.i32 (JR.i64 (+ (get-field f_accumulatedY this) (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0)))))
-        (set-field! f_accumulatedZ this (JR.i32 (JR.i64 (+ (get-field f_accumulatedZ this) (send (send _velocityProperties jm_getVelocityZBasicDecimalP_0) jm_getUnscaled_0)))))
-        (send _layer jm_moveDXYZ_3 (JR.idiv (get-field f_accumulatedX this) (get-field f_factorValue this)) (JR.idiv (get-field f_accumulatedY this) (get-field f_factorValue this)) (JR.idiv (get-field f_accumulatedZ this) (get-field f_factorValue this)))
-        (when (> (send _mathUtil jm_abs_1 (get-field f_accumulatedX this)) (get-field f_factorValue this))
+        (set! _velocityProperties (JR.send this jm_getVelocityProperties_0))
+        (JR.set-field! f_accumulatedX this (JR.i32 (JR.i64 (+ (JR.get-field f_accumulatedX this) (JR.send (JR.send _velocityProperties jm_getVelocityXBasicDecimalP_0) jm_getUnscaled_0)))))
+        (JR.set-field! f_accumulatedY this (JR.i32 (JR.i64 (+ (JR.get-field f_accumulatedY this) (JR.send (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_getUnscaled_0)))))
+        (JR.set-field! f_accumulatedZ this (JR.i32 (JR.i64 (+ (JR.get-field f_accumulatedZ this) (JR.send (JR.send _velocityProperties jm_getVelocityZBasicDecimalP_0) jm_getUnscaled_0)))))
+        (JR.send _layer jm_moveDXYZ_3 (JR.idiv (JR.get-field f_accumulatedX this) (JR.get-field f_factorValue this)) (JR.idiv (JR.get-field f_accumulatedY this) (JR.get-field f_factorValue this)) (JR.idiv (JR.get-field f_accumulatedZ this) (JR.get-field f_factorValue this)))
+        (when (> (JR.send _mathUtil jm_abs_1 (JR.get-field f_accumulatedX this)) (JR.get-field f_factorValue this))
             (begin
-            (set-field! f_accumulatedX this 0)))
-        (when (> (send _mathUtil jm_abs_1 (get-field f_accumulatedY this)) (get-field f_factorValue this))
+            (JR.set-field! f_accumulatedX this 0)))
+        (when (> (JR.send _mathUtil jm_abs_1 (JR.get-field f_accumulatedY this)) (JR.get-field f_factorValue this))
             (begin
-            (set-field! f_accumulatedY this 0)))
-        (when (> (send _mathUtil jm_abs_1 (get-field f_accumulatedZ this)) (get-field f_factorValue this))
+            (JR.set-field! f_accumulatedY this 0)))
+        (when (> (JR.send _mathUtil jm_abs_1 (JR.get-field f_accumulatedZ this)) (JR.get-field f_factorValue this))
             (begin
-            (set-field! f_accumulatedZ this 0))))))))
+            (JR.set-field! f_accumulatedZ this 0))))))))
 (define (PreciseConstantVelocityMovement.jclassValue) PreciseConstantVelocityMovement%)
 (JR.registerType "PreciseConstantVelocityMovement" PreciseConstantVelocityMovement%)
 
@@ -49,7 +49,7 @@
     
     
     
-    (set-field! f_factorValue this (get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
+    (JR.set-field! f_factorValue this (JR.get-field f_DEFAULT_SCALE_VALUE (ScaleFactorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void))))

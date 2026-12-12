@@ -29,7 +29,7 @@
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_isSingleKeyProcessing JR.null])
       (let/ec jreturn
-        (set! _isSingleKeyProcessing (send (InputFeatureFactory.jm_getInstance_0) jm_isSingleKeyProcessing_0))
+        (set! _isSingleKeyProcessing (JR.send (InputFeatureFactory.jm_getInstance_0) jm_isSingleKeyProcessing_0))
         (if _isSingleKeyProcessing
             (begin
             (jreturn (KeyPressesAI.jnew_3 _hashtable _ownerLayerInterface _gameInput)))

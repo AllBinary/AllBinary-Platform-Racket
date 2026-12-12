@@ -28,7 +28,7 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (raise _e))])
-            (jreturn (get-field f_SINGLETON this))))))))
+            (jreturn (JR.get-field f_SINGLETON this))))))))
 (define (HardwareFactory.jclassValue) HardwareFactory%)
 
 (define HardwareFactory.jcell_instance 'jnone)
@@ -38,7 +38,7 @@
 (define (HardwareFactory.jsetstatic_instance value) (set! HardwareFactory.jcell_instance value))
 
 (define (HardwareFactory.jinit_0 this)
-    (set-field! f_SINGLETON this (NoHardware.jm_getInstance_0))
+    (JR.set-field! f_SINGLETON this (NoHardware.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (HardwareFactory.jnew_0)

@@ -30,7 +30,7 @@
     (define/override (jm_preInit_0)
     (let ()
       (let/ec jreturn
-        (send (LicenseServerInitFileUtil.jnew_0) jm_init_0))))))
+        (JR.send (LicenseServerInitFileUtil.jnew_0) jm_init_0))))))
 (define (SpecialDemoGameMidlet.jclassValue) SpecialDemoGameMidlet%)
 
 (JR.registerClass! SpecialDemoGameMidlet% DemoGameMidlet% #f)

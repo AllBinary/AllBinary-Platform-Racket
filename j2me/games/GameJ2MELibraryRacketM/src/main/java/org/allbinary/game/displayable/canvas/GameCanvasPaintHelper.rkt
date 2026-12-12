@@ -30,7 +30,7 @@
     (define/override (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn
-        (send (get-field f_gameCanvas this) jm_draw_1 _graphics))))))
+        (JR.send (JR.get-field f_gameCanvas this) jm_draw_1 _graphics))))))
 (define (GameCanvasPaintHelper.jclassValue) GameCanvasPaintHelper%)
 
 (JR.registerClass! GameCanvasPaintHelper% ProcessPaintable% #f)
@@ -40,7 +40,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_gameCanvas this _gameCanvas))))
+        (JR.set-field! f_gameCanvas this _gameCanvas))))
 (define (GameCanvasPaintHelper.jnew_1 _gameCanvas)
   (JR.clinitChain ProcessPaintable%)
   (define this (new GameCanvasPaintHelper% [jclass "GameCanvasPaintHelper"]))

@@ -32,13 +32,13 @@
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_visitorCanBeNull JR.null][_hashtable2 JR.null][_artificialIntelligenceInterface JR.null])
       (let/ec jreturn
-        (set! _visitorCanBeNull (send _hashtable jm_get_1 (BasicAI.jstatic_AI_VISITOR)))
+        (set! _visitorCanBeNull (JR.send _hashtable jm_get_1 (BasicAI.jstatic_AI_VISITOR)))
         (when (JR.null? _visitorCanBeNull)
             (begin
             (set! _visitorCanBeNull (ThrustAIVisitorFactory.jm_getInstance_0))))
-        (set! _hashtable2 (send (BasicProbabilityAIDataFactory.jnew_0) jm_getInstance_0))
-        (send _hashtable2 jm_put_2 (BasicAI.jstatic_AI_VISITOR) (LastKeyAIVisitorFactory.jm_getInstance_0))
-        (set! _artificialIntelligenceInterface (send (BasicRandomAIFactory.jnew_0) jm_getInstance_3 _hashtable2 _ownerLayerInterface _gameInput))
+        (set! _hashtable2 (JR.send (BasicProbabilityAIDataFactory.jnew_0) jm_getInstance_0))
+        (JR.send _hashtable2 jm_put_2 (BasicAI.jstatic_AI_VISITOR) (LastKeyAIVisitorFactory.jm_getInstance_0))
+        (set! _artificialIntelligenceInterface (JR.send (BasicRandomAIFactory.jnew_0) jm_getInstance_3 _hashtable2 _ownerLayerInterface _gameInput))
         (jreturn (DiveAndDirectionalTrackingAI.jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))))))
 (define (DiveAndDirectionalTrackingAIFactory.jclassValue) DiveAndDirectionalTrackingAIFactory%)
 

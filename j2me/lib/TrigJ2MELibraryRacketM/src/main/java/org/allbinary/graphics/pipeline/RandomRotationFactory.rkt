@@ -30,13 +30,13 @@
     (let ([_graphicsPipe JR.null])
       (let/ec jreturn
         (set! _graphicsPipe (BasicGraphicsPipeline.jnew_1 _vector))
-        (send _graphicsPipe jm_createMatrix_0)
-        (send _graphicsPipe jm_rotateToAngle_1 (send (get-field f_angleFactory this) jm_getAt_1 (send this jm_getNextRandomAngle_1 _howMuch)))
-        (jreturn (send _graphicsPipe jm_getMatrix_0)))))
+        (JR.send _graphicsPipe jm_createMatrix_0)
+        (JR.send _graphicsPipe jm_rotateToAngle_1 (JR.send (JR.get-field f_angleFactory this) jm_getAt_1 (JR.send this jm_getNextRandomAngle_1 _howMuch)))
+        (jreturn (JR.send _graphicsPipe jm_getMatrix_0)))))
     (define/public (jm_getNextRandomAngle_1 _howMuch)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_myRandomFactory this) jm_getNextInt_1 (JR.i32 (* _howMuch 10)))))))))
+        (jreturn (JR.send (JR.get-field f_myRandomFactory this) jm_getNextInt_1 (JR.i32 (* _howMuch 10)))))))))
 (define (RandomRotationFactory.jclassValue) RandomRotationFactory%)
 
 (define RandomRotationFactory.jcell_instance 'jnone)
@@ -46,8 +46,8 @@
 (define (RandomRotationFactory.jsetstatic_instance value) (set! RandomRotationFactory.jcell_instance value))
 
 (define (RandomRotationFactory.jinit_0 this)
-    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
-    (set-field! f_angleFactory this (AngleFactory.jm_getInstance_0))
+    (JR.set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (JR.set-field! f_angleFactory this (AngleFactory.jm_getInstance_0))
   (void))
 (define (RandomRotationFactory.jnew_0)
   (define this (new RandomRotationFactory% [jclass "RandomRotationFactory"]))

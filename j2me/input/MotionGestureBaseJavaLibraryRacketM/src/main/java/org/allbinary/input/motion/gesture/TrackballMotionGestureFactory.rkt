@@ -32,7 +32,7 @@
 
 (define TrackballMotionGestureFactory.jcell_instance 'jnone)
 (define (TrackballMotionGestureFactory.jstatic_instance)
-  (when (eq? TrackballMotionGestureFactory.jcell_instance 'jnone) (set! TrackballMotionGestureFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? TrackballMotionGestureFactory.jcell_instance 'jnone) (set! TrackballMotionGestureFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   TrackballMotionGestureFactory.jcell_instance)
 (define (TrackballMotionGestureFactory.jsetstatic_instance value) (set! TrackballMotionGestureFactory.jcell_instance value))
 
@@ -43,11 +43,11 @@
     
     (let ([_MAX JR.null])
       (let/ec jreturn
-        (set! _MAX (get-field f_MAX (InputFactory.jm_getInstance_0)))
-        (set-field! f_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 26)) "L Trackball"))
-        (set-field! f_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 27)) "R Trackball"))
-        (set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 28)) "Up Trackball"))
-        (set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 29)) "D Trackball")))))
+        (set! _MAX (JR.get-field f_MAX (InputFactory.jm_getInstance_0)))
+        (JR.set-field! f_LEFT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 26)) "L Trackball"))
+        (JR.set-field! f_RIGHT this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 27)) "R Trackball"))
+        (JR.set-field! f_UP this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 28)) "Up Trackball"))
+        (JR.set-field! f_DOWN this (MotionGestureInput.jnew_2 (JR.i32 (- _MAX 29)) "D Trackball")))))
 (define (TrackballMotionGestureFactory.jnew_0)
   (define this (new TrackballMotionGestureFactory% [jclass "TrackballMotionGestureFactory"]))
   (TrackballMotionGestureFactory.jinit_0 this)
@@ -56,7 +56,7 @@
 (define (TrackballMotionGestureFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (TrackballMotionGestureFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (TrackballMotionGestureFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! TrackballMotionGestureFactory.jcell_instance (TrackballMotionGestureFactory.jnew_0))))
         (jreturn (TrackballMotionGestureFactory.jstatic_instance)))))

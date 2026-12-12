@@ -26,7 +26,7 @@
 
 (define NullAudioFormat.jcell_NULL_AUDIO_FORMAT 'jnone)
 (define (NullAudioFormat.jstatic_NULL_AUDIO_FORMAT)
-  (when (eq? NullAudioFormat.jcell_NULL_AUDIO_FORMAT 'jnone) (set! NullAudioFormat.jcell_NULL_AUDIO_FORMAT (AudioFormat.jnew_7 (get-field f_PCM_UNSIGNED (AudioFormat.jstatic_Encoding)) 0.0 0 0 0 0.0 #f)))
+  (when (eq? NullAudioFormat.jcell_NULL_AUDIO_FORMAT 'jnone) (set! NullAudioFormat.jcell_NULL_AUDIO_FORMAT (AudioFormat.jnew_7 (JR.get-field f_PCM_UNSIGNED (AudioFormat.jstatic_Encoding)) 0.0 0 0 0 0.0 #f)))
   NullAudioFormat.jcell_NULL_AUDIO_FORMAT)
 (define (NullAudioFormat.jsetstatic_NULL_AUDIO_FORMAT value) (set! NullAudioFormat.jcell_NULL_AUDIO_FORMAT value))
 

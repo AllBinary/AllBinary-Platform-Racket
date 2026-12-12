@@ -33,16 +33,16 @@
 
 (define GroupCommonFactory.jcell_instance 'jnone)
 (define (GroupCommonFactory.jstatic_instance)
-  (when (eq? GroupCommonFactory.jcell_instance 'jnone) (set! GroupCommonFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? GroupCommonFactory.jcell_instance 'jnone) (set! GroupCommonFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   GroupCommonFactory.jcell_instance)
 (define (GroupCommonFactory.jsetstatic_instance value) (set! GroupCommonFactory.jcell_instance value))
 
 (define (GroupCommonFactory.jinit_0 this)
-    (set-field! f_ID this (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 10))
-    (set-field! f_GROUP_NAME_LABEL this "Group Name: ")
-    (set-field! f_ID_LABEL this " Id: ")
-    (set-field! f_ADDING_LABEL this "Adding: ")
-    (set-field! f_TO_LABEL this " to: ")
+    (JR.set-field! f_ID this (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 10))
+    (JR.set-field! f_GROUP_NAME_LABEL this "Group Name: ")
+    (JR.set-field! f_ID_LABEL this " Id: ")
+    (JR.set-field! f_ADDING_LABEL this "Adding: ")
+    (JR.set-field! f_TO_LABEL this " to: ")
   (void))
 (define (GroupCommonFactory.jnew_0)
   (define this (new GroupCommonFactory% [jclass "GroupCommonFactory"]))
@@ -52,7 +52,7 @@
 (define (GroupCommonFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (GroupCommonFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (GroupCommonFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! GroupCommonFactory.jcell_instance (GroupCommonFactory.jnew_0))))
         (jreturn (GroupCommonFactory.jstatic_instance)))))

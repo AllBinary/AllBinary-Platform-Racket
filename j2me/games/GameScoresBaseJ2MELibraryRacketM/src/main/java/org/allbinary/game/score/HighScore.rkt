@@ -34,40 +34,40 @@
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))
+        (jreturn (JR.get-field f_id this)))))
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))
+        (jreturn (JR.get-field f_name this)))))
     (define/public (jm_getScore_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_score this)))))
+        (jreturn (JR.get-field f_score this)))))
     (define/public (jm_getAsBytes_0)
     (let ([_byteArrayOutputStream JR.null][_outputStream JR.null])
       (let/ec jreturn
         (set! _byteArrayOutputStream (ByteArrayOutputStream.jnew_0))
         (set! _outputStream (DataOutputStream.jnew_1 _byteArrayOutputStream))
-        (send _outputStream jm_writeUTF_1 (send this jm_getName_0))
-        (send _outputStream jm_writeLong_1 (send this jm_getScore_0))
-        (jreturn (send _byteArrayOutputStream jm_toByteArray_0)))))
+        (JR.send _outputStream jm_writeUTF_1 (JR.send this jm_getName_0))
+        (JR.send _outputStream jm_writeLong_1 (JR.send this jm_getScore_0))
+        (jreturn (JR.send _byteArrayOutputStream jm_toByteArray_0)))))
     (define/public (jm_getGameInfo_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_gameInfo this)))))
+        (jreturn (JR.get-field f_gameInfo this)))))
     (define/public (jm_getScoreString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_scoreString this)))))
+        (jreturn (JR.get-field f_scoreString this)))))
     (define/public (jm_setName_1 _name)
     (let ()
       (let/ec jreturn
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
     (define/override (jm_toString_0)
     (let ([_commonSeps JR.null])
       (let/ec jreturn
         (set! _commonSeps (CommonSeps.jm_getInstance_0))
-        (jreturn (send (send (send (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_name this)) jm_append_1 (get-field f_COLON _commonSeps)) jm_appendlong_1 (get-field f_score this)) jm_append_1 (get-field f_FORWARD_SLASH _commonSeps)) jm_append_1 (get-field f_scoreString this)) jm_toString_0)))))))
+        (jreturn (JR.send (JR.send (JR.send (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_name this)) jm_append_1 (JR.get-field f_COLON _commonSeps)) jm_appendlong_1 (JR.get-field f_score this)) jm_append_1 (JR.get-field f_FORWARD_SLASH _commonSeps)) jm_append_1 (JR.get-field f_scoreString this)) jm_toString_0)))))))
 (define (HighScore.jclassValue) HighScore%)
 
 (define (HighScore.jinit_4 this _id _name _gameInfo _score)
@@ -78,11 +78,11 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_id this _id)
-        (set-field! f_name this _name)
-        (set-field! f_gameInfo this _gameInfo)
-        (set-field! f_score this _score)
-        (set-field! f_scoreString this (JR.str (get-field f_score this))))))
+        (JR.set-field! f_id this _id)
+        (JR.set-field! f_name this _name)
+        (JR.set-field! f_gameInfo this _gameInfo)
+        (JR.set-field! f_score this _score)
+        (JR.set-field! f_scoreString this (JR.str (JR.get-field f_score this))))))
 (define (HighScore.jnew_4 _id _name _gameInfo _score)
   (define this (new HighScore% [jclass "HighScore"]))
   (HighScore.jinit_4 this _id _name _gameInfo _score)

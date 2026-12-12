@@ -34,14 +34,14 @@
 (define (IndexedAnimationToImageArrayUtil.jm_getInstance_3 _width _height _sequentialAnimationInterface)
     (let ([_size JR.null][_imageArray JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (send _sequentialAnimationInterface jm_getAnimationSize_0))
+        (set! _size (JR.send _sequentialAnimationInterface jm_getAnimationSize_0))
         (set! _imageArray (JR.newArray JR.null _size))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send _sequentialAnimationInterface jm_setFrame_1 _index)
-            (vector-set! _imageArray _index (send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceWH_3 _width _height _sequentialAnimationInterface)))
+            (JR.send _sequentialAnimationInterface jm_setFrame_1 _index)
+            (vector-set! _imageArray _index (JR.send (AnimationFrameToImageUtil.jm_getInstance_0) jm_getInstanceWH_3 _width _height _sequentialAnimationInterface)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _imageArray))))
 

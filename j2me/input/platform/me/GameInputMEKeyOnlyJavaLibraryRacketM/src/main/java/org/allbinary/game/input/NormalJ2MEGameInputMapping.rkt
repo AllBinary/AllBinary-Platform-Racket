@@ -27,7 +27,7 @@
     (define/override (jm_getDefault_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (NormalJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
+        (jreturn (JR.send (NormalJ2MEDefaultGameInputMapping.jnew_0) jm_getInputMapping_0)))))))
 (define (NormalJ2MEGameInputMapping.jclassValue) NormalJ2MEGameInputMapping%)
 
 (JR.registerClass! NormalJ2MEGameInputMapping% J2MEGameInputMapping% #f)

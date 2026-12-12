@@ -37,48 +37,48 @@
     (define/public (jm_onPressGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send this jm_add_1 _gameKeyEvent)
-        (send this jm_addForRemoval_1 _gameKeyEvent))))
+        (JR.send this jm_add_1 _gameKeyEvent)
+        (JR.send this jm_addForRemoval_1 _gameKeyEvent))))
     (define/public (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send this jm_add_1 _gameKeyEvent))))
+        (JR.send this jm_add_1 _gameKeyEvent))))
     (define/public (jm_onDownKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send this jm_add_1 _gameKeyEvent)
-        (send this jm_addForRemoval_1 _gameKeyEvent))))
+        (JR.send this jm_add_1 _gameKeyEvent)
+        (JR.send this jm_addForRemoval_1 _gameKeyEvent))))
     (define/public (jm_onDownKey_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (PreLogUtil.jm_put_3 (send (send (send (StringMaker.jnew_0) jm_append_1 (get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 (send _gameKeyEvent jm_toString_0)) jm_toString_0) this (get-field f_ON_DOWN_GAME_KEY (get-field f_gameInputStrings this))))))
+        (PreLogUtil.jm_put_3 (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 (JR.get-field f_START_LABEL (CommonLabels.jm_getInstance_0))) jm_append_1 (JR.send _gameKeyEvent jm_toString_0)) jm_toString_0) this (JR.get-field f_ON_DOWN_GAME_KEY (JR.get-field f_gameInputStrings this))))))
     (define/public (jm_onUpGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
-        (send this jm_addForRemoval_1 _gameKeyEvent))))
+        (JR.send this jm_addForRemoval_1 _gameKeyEvent))))
     (define/public (jm_onUpKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/public (jm_getPlayerInputId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_playerInputId this)))))))
+        (jreturn (JR.get-field f_playerInputId this)))))))
 (define (PlayerGameInput.jclassValue) PlayerGameInput%)
 
 (JR.registerClass! PlayerGameInput% GameInput% #f)
 
 (define (PlayerGameInput.jinit_3 this _gameKeyEventList _removalGameKeyEventList _playerInputId)
   (GameInput.jinit_2 this _gameKeyEventList _removalGameKeyEventList)
-    (set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
+    (JR.set-field! f_gameInputStrings this (GameInputStrings.jm_getInstance_0))
     
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_playerInputId this _playerInputId))))
+        (JR.set-field! f_playerInputId this _playerInputId))))
 (define (PlayerGameInput.jnew_3 _gameKeyEventList _removalGameKeyEventList _playerInputId)
   (JR.clinitChain GameInput%)
   (define this (new PlayerGameInput% [jclass "PlayerGameInput"]))

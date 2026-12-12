@@ -27,19 +27,19 @@
     (define/public (jm_getWidth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_width this)))))
+        (jreturn (JR.get-field f_width this)))))
     (define/public (jm_getHeight_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_height this)))))
+        (jreturn (JR.get-field f_height this)))))
     (define/public (jm_getLayerType_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_layerType this)))))
+        (jreturn (JR.get-field f_layerType this)))))
     (define/public (jm_setLayerType_1 _layerType)
     (let ()
       (let/ec jreturn
-        (set-field! f_layerType this _layerType))))))
+        (JR.set-field! f_layerType this _layerType))))))
 (define (BasicLayerPlacement.jclassValue) BasicLayerPlacement%)
 
 (define (BasicLayerPlacement.jinit_3 this _layerType _width _height)
@@ -48,9 +48,9 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_layerType this _layerType)
-        (set-field! f_width this _width)
-        (set-field! f_height this _height))))
+        (JR.set-field! f_layerType this _layerType)
+        (JR.set-field! f_width this _width)
+        (JR.set-field! f_height this _height))))
 (define (BasicLayerPlacement.jnew_3 _layerType _width _height)
   (define this (new BasicLayerPlacement% [jclass "BasicLayerPlacement"]))
   (BasicLayerPlacement.jinit_3 this _layerType _width _height)

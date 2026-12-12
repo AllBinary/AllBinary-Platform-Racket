@@ -40,7 +40,7 @@
     (define/public (jm_getId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))))
+        (jreturn (JR.get-field f_id this)))))))
 (define (AllMotionRecognizer.jclassValue) AllMotionRecognizer%)
 
 (define AllMotionRecognizer.jcell_index 'jnone)
@@ -53,7 +53,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_id this (let ([jvalue (AllMotionRecognizer.jstatic_index)]) (set! AllMotionRecognizer.jcell_index (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1))) jvalue)))))
+        (JR.set-field! f_id this (let ([jvalue (AllMotionRecognizer.jstatic_index)]) (set! AllMotionRecognizer.jcell_index (JR.i32 (+ (AllMotionRecognizer.jstatic_index) 1))) jvalue)))))
 (define (AllMotionRecognizer.jnew_0)
   (define this (new AllMotionRecognizer% [jclass "AllMotionRecognizer"]))
   (AllMotionRecognizer.jinit_0 this)

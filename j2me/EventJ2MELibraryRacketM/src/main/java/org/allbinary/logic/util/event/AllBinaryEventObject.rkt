@@ -26,16 +26,16 @@
     (define/public (jm_getSource_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_source this)))))
+        (jreturn (JR.get-field f_source this)))))
     (define/public (jm_setSource_1 _source)
     (let ()
       (let/ec jreturn
-        (set-field! f_source this _source))))))
+        (JR.set-field! f_source this _source))))))
 (define (AllBinaryEventObject.jclassValue) AllBinaryEventObject%)
 
 (define AllBinaryEventObject.jcell_NULL_EVENT 'jnone)
 (define (AllBinaryEventObject.jstatic_NULL_EVENT)
-  (when (eq? AllBinaryEventObject.jcell_NULL_EVENT 'jnone) (set! AllBinaryEventObject.jcell_NULL_EVENT (AllBinaryEventObject.jnew_1 (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
+  (when (eq? AllBinaryEventObject.jcell_NULL_EVENT 'jnone) (set! AllBinaryEventObject.jcell_NULL_EVENT (AllBinaryEventObject.jnew_1 (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))))
   AllBinaryEventObject.jcell_NULL_EVENT)
 (define (AllBinaryEventObject.jsetstatic_NULL_EVENT value) (set! AllBinaryEventObject.jcell_NULL_EVENT value))
 
@@ -43,7 +43,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_source this _anyType))))
+        (JR.set-field! f_source this _anyType))))
 (define (AllBinaryEventObject.jnew_1 _anyType)
   (define this (new AllBinaryEventObject% [jclass "AllBinaryEventObject"]))
   (AllBinaryEventObject.jinit_1 this _anyType)

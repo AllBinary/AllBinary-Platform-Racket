@@ -34,44 +34,44 @@
     (define/public (jm_getString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_string this)))))
+        (jreturn (JR.get-field f_string this)))))
     (define/public (jm_getSeconds_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_seconds this)))))
+        (jreturn (JR.get-field f_seconds this)))))
     (define/public (jm_getBasicColorP_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicColor this)))))
+        (jreturn (JR.get-field f_basicColor this)))))
     (define/public (jm_getPermanent_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_removeable this)))))
+        (jreturn (JR.get-field f_removeable this)))))
     (define/public (jm_setString_1 _string)
     (let ()
       (let/ec jreturn
-        (set-field! f_string this _string))))
+        (JR.set-field! f_string this _string))))
     (define/public (jm_setBasicColorP_1 _basicColor)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicColor this _basicColor))))))
+        (JR.set-field! f_basicColor this _basicColor))))))
 (define (GameNotificationEvent.jclassValue) GameNotificationEvent%)
 
 (JR.registerClass! GameNotificationEvent% AllBinaryEventObject% #f)
 
 (define (GameNotificationEvent.jinit_5 this _anyType _string _seconds _basicColor _permanent)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (set-field! f_string this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_string this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     
-    (set-field! f_basicColor this (get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_basicColor this (JR.get-field f_BLACK (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setString_1 _string)
-        (set-field! f_seconds this _seconds)
-        (send this jm_setBasicColorP_1 _basicColor)
-        (set-field! f_removeable this _permanent))))
+        (JR.send this jm_setString_1 _string)
+        (JR.set-field! f_seconds this _seconds)
+        (JR.send this jm_setBasicColorP_1 _basicColor)
+        (JR.set-field! f_removeable this _permanent))))
 (define (GameNotificationEvent.jnew_5 _anyType _string _seconds _basicColor _permanent)
   (JR.clinitChain AllBinaryEventObject%)
   (define this (new GameNotificationEvent% [jclass "GameNotificationEvent"]))

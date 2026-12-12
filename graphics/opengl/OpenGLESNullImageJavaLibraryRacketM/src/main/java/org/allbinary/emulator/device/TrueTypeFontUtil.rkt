@@ -62,7 +62,7 @@
 
 (define (TrueTypeFontUtil.jinit_0 this)
   (TrueTypeFontUtilBase.jinit_1 this 1)
-    (set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
+    (JR.set-field! f_fontImage this (OpenGLESImage.jstatic_NULL_OPENGL_IMAGE))
     (let ()
       (let/ec jreturn
         (void))))

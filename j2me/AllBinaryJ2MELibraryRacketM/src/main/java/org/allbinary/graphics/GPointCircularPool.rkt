@@ -33,13 +33,13 @@
   (BaseCircularPool.jinit_0 this)
     (let ([_index JR.null])
       (let/ec jreturn
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _size))
-        (set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _size))
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _size))
+        (JR.set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _size))
         (begin
             (set! _index (JR.i32 (- _size 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (vector-set! (get-field f_OBJECT_ARRAY this) _index (CustomGPoint.jm_getInstance3_2 0 0)))
+            (vector-set! (JR.get-field f_OBJECT_ARRAY this) _index (CustomGPoint.jm_getInstance3_2 0 0)))
                 (set! _index (JR.i32 (- _index 1))) (jloop))))))))
 (define (GPointCircularPool.jnew_1 _size)
   (JR.clinitChain BaseCircularPool%)

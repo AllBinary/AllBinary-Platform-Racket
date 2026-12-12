@@ -29,14 +29,14 @@
     (define/override (jm_isDestroyed_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_destroyed this)))))
+        (jreturn (JR.get-field f_destroyed this)))))
     (define/override (jm_setDestroyed_1 _destroyed)
     (let ()
       (let/ec jreturn
-        (set-field! f_destroyed this _destroyed)
-        (when (send this jm_isDestroyed_0)
+        (JR.set-field! f_destroyed this _destroyed)
+        (when (JR.send this jm_isDestroyed_0)
             (begin
-            (send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 (get-field f_ownerLayer this)))))))))
+            (JR.send (DestroyedLayerProcessor.jm_getInstance_0) jm_add_1 (JR.get-field f_ownerLayer this)))))))))
 (define (DestroyableSimpleBehavior.jclassValue) DestroyableSimpleBehavior%)
 
 (JR.registerClass! DestroyableSimpleBehavior% DestroyableBaseBehavior% #f)
@@ -44,10 +44,10 @@
 (define (DestroyableSimpleBehavior.jinit_1 this _ownerLayer)
   (DestroyableBaseBehavior.jinit_0 this)
     
-    (set-field! f_destroyed this #f)
+    (JR.set-field! f_destroyed this #f)
     (let ()
       (let/ec jreturn
-        (set-field! f_ownerLayer this _ownerLayer))))
+        (JR.set-field! f_ownerLayer this _ownerLayer))))
 (define (DestroyableSimpleBehavior.jnew_1 _ownerLayer)
   (JR.clinitChain DestroyableBaseBehavior%)
   (define this (new DestroyableSimpleBehavior% [jclass "DestroyableSimpleBehavior"]))

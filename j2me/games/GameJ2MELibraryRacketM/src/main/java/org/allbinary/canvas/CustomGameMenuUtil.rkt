@@ -44,7 +44,7 @@
             (begin
             (void))
             (begin
-            (send _canvas jm_addCommand_1 (get-field f_EXIT_COMMAND _gameCommandsFactory))))))))
+            (JR.send _canvas jm_addCommand_1 (JR.get-field f_EXIT_COMMAND _gameCommandsFactory))))))))
 
 
 

@@ -34,85 +34,85 @@
     (define/public (jm_getLayerProcessorArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_basicLayerProcessorArray this)))))
+        (jreturn (JR.get-field f_basicLayerProcessorArray this)))))
     (define/public (jm_setLayerProcessorArray_1 _layerProcessorArray)
     (let ()
       (let/ec jreturn
-        (set-field! f_basicLayerProcessorArray this _layerProcessorArray))))
+        (JR.set-field! f_basicLayerProcessorArray this _layerProcessorArray))))
     (define/public (jm_log_0)
     (let ([_size JR.null][_layerProcessorInterface JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (JR.get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index)))
+            (set! _layerProcessorInterface (vector-ref (JR.get-field f_basicLayerProcessorArray this) _index)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_append_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (when (not (send this jm_contains_1 _layerInterface))
+        (when (not (JR.send this jm_contains_1 _layerInterface))
             (begin
-            (send this jm_appendProcessors_1 _layerInterface)
+            (JR.send this jm_appendProcessors_1 _layerInterface)
             (super jm_append_1 _layerInterface))))))
     (define/override (jm_appendAt_2 _layerInterface _index)
     (let ()
       (let/ec jreturn
-        (when (not (send this jm_contains_1 _layerInterface))
+        (when (not (JR.send this jm_contains_1 _layerInterface))
             (begin
-            (send this jm_appendProcessors_1 _layerInterface)
+            (JR.send this jm_appendProcessors_1 _layerInterface)
             (super jm_appendAt_2 _layerInterface _index))))))
     (define/public (jm_appendProcessors_1 _layerInterface)
     (let ([_layerProcessorInterface JR.null][_index JR.null])
       (let/ec jreturn
-        (send (get-field f_createLayerManagerEvent this) jm_setLayerInterface_1 _layerInterface)
-        (send (get-field f_layerManagerEventHandler this) jm_fireEvent_1 (get-field f_createLayerManagerEvent this))
+        (JR.send (JR.get-field f_createLayerManagerEvent this) jm_setLayerInterface_1 _layerInterface)
+        (JR.send (JR.get-field f_layerManagerEventHandler this) jm_fireEvent_1 (JR.get-field f_createLayerManagerEvent this))
         (set! _layerProcessorInterface JR.null)
         (begin
-            (set! _index (JR.length (get-field f_basicLayerProcessorArray this)))
+            (set! _index (JR.length (JR.get-field f_basicLayerProcessorArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (when (send _layerProcessorInterface jm_isProcessorLayer_1 _layerInterface)
+            (set! _layerProcessorInterface (vector-ref (JR.get-field f_basicLayerProcessorArray this) _index))
+            (when (JR.send _layerProcessorInterface jm_isProcessorLayer_1 _layerInterface)
                 (begin
-                (send (send _layerProcessorInterface jm_getLayerManager_0) jm_append_1 _layerInterface)))) (jloop))))))))
+                (JR.send (JR.send _layerProcessorInterface jm_getLayerManager_0) jm_append_1 _layerInterface)))) (jloop))))))))
     (define/override (jm_remove_1 _layerInterface)
     (let ([_layerProcessorInterface JR.null][_index JR.null])
       (let/ec jreturn
-        (send (get-field f_deleteLayerManagerEvent this) jm_setLayerInterface_1 _layerInterface)
-        (send (get-field f_layerManagerEventHandler this) jm_fireDeleteEvent_1 (get-field f_deleteLayerManagerEvent this))
+        (JR.send (JR.get-field f_deleteLayerManagerEvent this) jm_setLayerInterface_1 _layerInterface)
+        (JR.send (JR.get-field f_layerManagerEventHandler this) jm_fireDeleteEvent_1 (JR.get-field f_deleteLayerManagerEvent this))
         (set! _layerProcessorInterface JR.null)
         (begin
-            (set! _index (JR.length (get-field f_basicLayerProcessorArray this)))
+            (set! _index (JR.length (JR.get-field f_basicLayerProcessorArray this)))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (send (send _layerProcessorInterface jm_getLayerManager_0) jm_remove_1 _layerInterface)) (jloop)))))
+            (set! _layerProcessorInterface (vector-ref (JR.get-field f_basicLayerProcessorArray this) _index))
+            (JR.send (JR.send _layerProcessorInterface jm_getLayerManager_0) jm_remove_1 _layerInterface)) (jloop)))))
         (super jm_remove_1 _layerInterface))))
     (define/public (jm_process_0)
     (let ([_layerProcessorInterface JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerProcessorInterface JR.null)
-        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (JR.get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (send _layerProcessorInterface jm_process_1 this))
+            (set! _layerProcessorInterface (vector-ref (JR.get-field f_basicLayerProcessorArray this) _index))
+            (JR.send _layerProcessorInterface jm_process_1 this))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_cleanup_0)
     (let ([_layerProcessorInterface JR.null][_size JR.null][_index JR.null])
       (let/ec jreturn
         (set! _layerProcessorInterface JR.null)
-        (set! _size (JR.length (get-field f_basicLayerProcessorArray this)))
+        (set! _size (JR.length (JR.get-field f_basicLayerProcessorArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (set! _layerProcessorInterface (vector-ref (get-field f_basicLayerProcessorArray this) _index))
-            (send (send _layerProcessorInterface jm_getLayerManager_0) jm_cleanup_0))
+            (set! _layerProcessorInterface (vector-ref (JR.get-field f_basicLayerProcessorArray this) _index))
+            (JR.send (JR.send _layerProcessorInterface jm_getLayerManager_0) jm_cleanup_0))
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (super jm_cleanup_0))))))
 (define (AllBinaryLayerManager.jclassValue) AllBinaryLayerManager%)
@@ -122,10 +122,10 @@
 
 (define (AllBinaryLayerManager.jinit_0 this)
   (LayerManager.jinit_1 this (LayerManagerNoDebug.jm_getInstance_0))
-    (set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
-    (set-field! f_createLayerManagerEvent this (LayerManagerEvent.jnew_2 this (get-field f_CREATE (get-field f_layerManagerEventHandler this))))
-    (set-field! f_deleteLayerManagerEvent this (LayerManagerEvent.jnew_2 this (get-field f_DELETE (get-field f_layerManagerEventHandler this))))
-    (set-field! f_basicLayerProcessorArray this (JR.newArray JR.null 0))
+    (JR.set-field! f_layerManagerEventHandler this (LayerManagerEventHandler.jm_getInstance_0))
+    (JR.set-field! f_createLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_CREATE (JR.get-field f_layerManagerEventHandler this))))
+    (JR.set-field! f_deleteLayerManagerEvent this (LayerManagerEvent.jnew_2 this (JR.get-field f_DELETE (JR.get-field f_layerManagerEventHandler this))))
+    (JR.set-field! f_basicLayerProcessorArray this (JR.newArray JR.null 0))
     (let ()
       (let/ec jreturn
         (void))))

@@ -31,30 +31,30 @@
     (define/public (jm_getLikelyhoodIntegerArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_likelyhoodIntegerArray this)))))
+        (jreturn (JR.get-field f_likelyhoodIntegerArray this)))))
     (define/public (jm_getRepeatLikelyhoodIntegerArray_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_repeatLikelyhoodIntegerArray this)))))
+        (jreturn (JR.get-field f_repeatLikelyhoodIntegerArray this)))))
     (define/public (jm_getMax_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_max this)))))
+        (jreturn (JR.get-field f_max this)))))
     (define/public (jm_getTimeDelayHelper_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_timeDelayHelper this)))))
+        (jreturn (JR.get-field f_timeDelayHelper this)))))
     (define/public (jm_toHashtable_0)
     (let ([_hashtable JR.null])
       (let/ec jreturn
-        (set! _hashtable (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
-        (send _hashtable jm_put_2 (InputProbability.jstatic_INPUT_PROBABILITY) this)
+        (set! _hashtable (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+        (JR.send _hashtable jm_put_2 (InputProbability.jstatic_INPUT_PROBABILITY) this)
         (jreturn _hashtable))))))
 (define (InputProbability.jclassValue) InputProbability%)
 
 (define InputProbability.jcell_INPUT_PROBABILITY 'jnone)
 (define (InputProbability.jstatic_INPUT_PROBABILITY)
-  (when (eq? InputProbability.jcell_INPUT_PROBABILITY 'jnone) (set! InputProbability.jcell_INPUT_PROBABILITY (send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0)))
+  (when (eq? InputProbability.jcell_INPUT_PROBABILITY 'jnone) (set! InputProbability.jcell_INPUT_PROBABILITY (JR.send (SmallIntegerSingletonFactory.jm_getInstance_0) jm_getAt_1 0)))
   InputProbability.jcell_INPUT_PROBABILITY)
 (define (InputProbability.jsetstatic_INPUT_PROBABILITY value) (set! InputProbability.jcell_INPUT_PROBABILITY value))
 
@@ -65,10 +65,10 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_likelyhoodIntegerArray this _likelyhoodIntegerArray)
-        (set-field! f_repeatLikelyhoodIntegerArray this _repeatLikelyhoodIntegerArray)
-        (set-field! f_max this _max)
-        (set-field! f_timeDelayHelper this _timeDelayHelper))))
+        (JR.set-field! f_likelyhoodIntegerArray this _likelyhoodIntegerArray)
+        (JR.set-field! f_repeatLikelyhoodIntegerArray this _repeatLikelyhoodIntegerArray)
+        (JR.set-field! f_max this _max)
+        (JR.set-field! f_timeDelayHelper this _timeDelayHelper))))
 (define (InputProbability.jnew_4 _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)
   (define this (new InputProbability% [jclass "InputProbability"]))
   (InputProbability.jinit_4 this _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray _max _timeDelayHelper)

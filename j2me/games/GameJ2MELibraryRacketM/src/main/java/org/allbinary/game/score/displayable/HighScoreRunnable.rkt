@@ -35,29 +35,29 @@
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
         (set! _logUtil (LogUtil.jm_getInstance_0))
-        (set! _highScoresCanvas (get-field f_highScoresCanvas this))
+        (set! _highScoresCanvas (JR.get-field f_highScoresCanvas this))
         (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
-            (send _logUtil jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_RUN _commonStrings) _e)))])
+            (JR.send _logUtil jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_RUN _commonStrings) _e)))])
             (set! _isHTML (J2MEUtil.jm_isHTML_0))
             (when (not _isHTML)
                 (begin
-                (let/ec jbreak (let jloop () (when (not (get-field f_hasPainted _highScoresCanvas))
+                (let/ec jbreak (let jloop () (when (not (JR.get-field f_hasPainted _highScoresCanvas))
                         (let/ec jcontinue
                     (void)) (jloop))))
-                (set-field! f_hasPainted _highScoresCanvas #f)))
+                (JR.set-field! f_hasPainted _highScoresCanvas #f)))
             (set! _stringMaker (StringMaker.jnew_0))
             (set! _systemWrapper (ABSystemWrapper.jm_getInstance_0))
-            (set! _currentTimeMillis (send _systemWrapper jm_currentTimeMillis_0))
-            (send _logUtil jm_putF_3 (send (send (send _stringMaker jm_append_1 "HighScoresCanvas - Request repaint to be sure: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (get-field f_RUN _commonStrings))
-            (send (get-field f_repaintBehavior _highScoresCanvas) jm_onChangeRepaint_1 _highScoresCanvas)
+            (set! _currentTimeMillis (JR.send _systemWrapper jm_currentTimeMillis_0))
+            (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 "HighScoresCanvas - Request repaint to be sure: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (JR.get-field f_RUN _commonStrings))
+            (JR.send (JR.get-field f_repaintBehavior _highScoresCanvas) jm_onChangeRepaint_1 _highScoresCanvas)
             (when (not _isHTML)
                 (begin
-                (let/ec jbreak (let jloop () (when (not (get-field f_hasPainted _highScoresCanvas))
+                (let/ec jbreak (let jloop () (when (not (JR.get-field f_hasPainted _highScoresCanvas))
                         (let/ec jcontinue
                     (void)) (jloop))))))
-            (send _stringMaker jm_delete_2 0 (send _stringMaker jm_length_0))
-            (send _logUtil jm_putF_3 (send (send (send _stringMaker jm_append_1 "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (get-field f_RUN _commonStrings))
-            (send _highScoresCanvas jm_executeUpdate_0)))))))
+            (JR.send _stringMaker jm_delete_2 0 (JR.send _stringMaker jm_length_0))
+            (JR.send _logUtil jm_putF_3 (JR.send (JR.send (JR.send _stringMaker jm_append_1 "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ") jm_appendlong_1 _currentTimeMillis) jm_toString_0) this (JR.get-field f_RUN _commonStrings))
+            (JR.send _highScoresCanvas jm_executeUpdate_0)))))))
 (define (HighScoreRunnable.jclassValue) HighScoreRunnable%)
 (JR.registerType "HighScoreRunnable" HighScoreRunnable%)
 
@@ -68,7 +68,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_highScoresCanvas this _highScoresCanvas))))
+        (JR.set-field! f_highScoresCanvas this _highScoresCanvas))))
 (define (HighScoreRunnable.jnew_1 _highScoresCanvas)
   (JR.clinitChain ARunnable%)
   (define this (new HighScoreRunnable% [jclass "HighScoreRunnable"]))

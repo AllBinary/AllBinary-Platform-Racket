@@ -27,7 +27,7 @@
     (let ([_inputMappingEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _inputMappingEventListenerInterface _eventListenerInterface)
-        (send _inputMappingEventListenerInterface jm_onInputMappingEvent_1 _eventObject))))))
+        (JR.send _inputMappingEventListenerInterface jm_onInputMappingEvent_1 _eventObject))))))
 (define (InputMappingEventHandler.jclassValue) InputMappingEventHandler%)
 
 (JR.registerClass! InputMappingEventHandler% BasicEventHandler% #f)

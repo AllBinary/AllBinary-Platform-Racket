@@ -29,22 +29,22 @@
     (let ([_eventListenerInterface JR.null][_list JR.null])
       (let/ec jreturn
         (set! _eventListenerInterface (NullEventListener.jstatic_NULL_EVENT_LISTENER))
-        (set! _list (get-field f_eventListenerInterfaceList this))
-        (when (> (send _list jm_size_0) 0)
+        (set! _list (JR.get-field f_eventListenerInterfaceList this))
+        (when (> (JR.send _list jm_size_0) 0)
             (begin
-            (set! _eventListenerInterface (vector-ref (get-field f_objectArray _list) 0))))
+            (set! _eventListenerInterface (vector-ref (JR.get-field f_objectArray _list) 0))))
         (super jm_removeAllListeners_0)
         (when (not (eq? _eventListenerInterface (NullEventListener.jstatic_NULL_EVENT_LISTENER)))
             (begin
-            (send this jm_addListenerInterface_1 _eventListenerInterface))))))
+            (JR.send this jm_addListenerInterface_1 _eventListenerInterface))))))
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_gameNotificationListenerInterface JR.null])
       (let/ec jreturn
-        (when (not (get-field f_enabled this))
+        (when (not (JR.get-field f_enabled this))
             (begin
             (jreturn (void))))
         (set! _gameNotificationListenerInterface _eventListenerInterface)
-        (send _gameNotificationListenerInterface jm_onGameNotificationEvent_1 _eventObject))))))
+        (JR.send _gameNotificationListenerInterface jm_onGameNotificationEvent_1 _eventObject))))))
 (define (GameNotificationEventHandler.jclassValue) GameNotificationEventHandler%)
 
 (JR.registerClass! GameNotificationEventHandler% BasicEventHandler% #f)
@@ -59,7 +59,7 @@
 
 (define (GameNotificationEventHandler.jinit_0 this)
   (BasicEventHandler.jinit_0 this)
-    (set-field! f_enabled this #t)
+    (JR.set-field! f_enabled this #t)
     (let ()
       (let/ec jreturn (void))))
 (define (GameNotificationEventHandler.jnew_0)

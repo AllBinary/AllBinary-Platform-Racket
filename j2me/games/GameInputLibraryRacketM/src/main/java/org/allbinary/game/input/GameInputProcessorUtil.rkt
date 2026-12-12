@@ -36,7 +36,7 @@
     (let ([_noInputProcessor JR.null][_total JR.null][_inputProcessorCanBeNull JR.null][_index JR.null])
       (let/ec jreturn
         (set! _noInputProcessor (GameInputProcessor.jm_getInstance_0))
-        (set! _total (get-field f_MAX (InputFactory.jm_getInstance_0)))
+        (set! _total (JR.get-field f_MAX (InputFactory.jm_getInstance_0)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _total)

@@ -33,11 +33,11 @@
     (define/public (jm_left_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_testValue this (JR.i32 (+ (get-field f_testValue this) 1))))))
+        (JR.set-field! f_testValue this (JR.i32 (+ (JR.get-field f_testValue this) 1))))))
     (define/public (jm_right_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_testValue this (JR.i32 (- (get-field f_testValue this) 1))))))
+        (JR.set-field! f_testValue this (JR.i32 (- (JR.get-field f_testValue this) 1))))))
     (define/public (jm_strafeLeft_0)
     (let ()
       (let/ec jreturn (void))))

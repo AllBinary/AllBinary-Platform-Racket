@@ -29,27 +29,27 @@
     (define/public (jm_setX_1 _x)
     (let ()
       (let/ec jreturn
-        (set-field! f_cx this _x))))
+        (JR.set-field! f_cx this _x))))
     (define/override (jm_getX_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_cx this)))))
+        (jreturn (JR.get-field f_cx this)))))
     (define/public (jm_setY_1 _y)
     (let ()
       (let/ec jreturn
-        (set-field! f_cy this _y))))
+        (JR.set-field! f_cy this _y))))
     (define/override (jm_getY_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_cy this)))))
+        (jreturn (JR.get-field f_cy this)))))
     (define/public (jm_setZ_1 _z)
     (let ()
       (let/ec jreturn
-        (set-field! f_cz this _z))))
+        (JR.set-field! f_cz this _z))))
     (define/override (jm_getZ_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_cz this)))))))
+        (jreturn (JR.get-field f_cz this)))))))
 (define (CustomGPoint.jclassValue) CustomGPoint%)
 
 (JR.registerClass! CustomGPoint% GPoint% #f)
@@ -80,7 +80,7 @@
   (JR.clinitChain GPoint%)
     (let ()
       (let/ec jreturn
-        (jreturn (CustomGPoint.jnew_3 (send _point jm_getX_0) (send _point jm_getY_0) (send _point jm_getZ_0))))))
+        (jreturn (CustomGPoint.jnew_3 (JR.send _point jm_getX_0) (JR.send _point jm_getY_0) (JR.send _point jm_getZ_0))))))
 
 (define (CustomGPoint.jm_getInstance3_2 _x _y)
   (JR.clinitChain GPoint%)

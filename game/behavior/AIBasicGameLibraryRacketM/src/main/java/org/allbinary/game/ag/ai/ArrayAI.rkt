@@ -28,17 +28,17 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _size (JR.length (get-field f_artificialIntelligenceInterfaceArray this)))
+        (set! _size (JR.length (JR.get-field f_artificialIntelligenceInterfaceArray this)))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_artificialIntelligenceInterfaceArray this) _index) jm_processAI_1 _allBinaryLayerManager))
+            (JR.send (vector-ref (JR.get-field f_artificialIntelligenceInterfaceArray this) _index) jm_processAI_1 _allBinaryLayerManager))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_getArtificialIntelligenceInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_artificialIntelligenceInterfaceArray this)))))))
+        (jreturn (JR.get-field f_artificialIntelligenceInterfaceArray this)))))))
 (define (ArrayAI.jclassValue) ArrayAI%)
 (JR.registerType "ArrayAI" ArrayAI%)
 
@@ -50,7 +50,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_artificialIntelligenceInterfaceArray this _artificialIntelligenceInterface))))
+        (JR.set-field! f_artificialIntelligenceInterfaceArray this _artificialIntelligenceInterface))))
 (define (ArrayAI.jnew_3 _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (JR.clinitChain BasicAI%)
   (define this (new ArrayAI% [jclass "ArrayAI"]))

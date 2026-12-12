@@ -33,8 +33,8 @@
       (let/ec jreturn
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (send (get-field f_logUtil this) jm_put_4 (get-field f_EXCEPTION _commonStrings) this (get-field f_PROCESS _commonStrings) _e))])
-            (send (get-field f_list this) jm_removeAt_1 0)))))))
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_PROCESS _commonStrings) _e))])
+            (JR.send (JR.get-field f_list this) jm_removeAt_1 0)))))))
 (define (WebCommandProcessor.jclassValue) WebCommandProcessor%)
 
 (define WebCommandProcessor.jcell_instance 'jnone)
@@ -44,9 +44,9 @@
 (define (WebCommandProcessor.jsetstatic_instance value) (set! WebCommandProcessor.jcell_instance value))
 
 (define (WebCommandProcessor.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_aboutCommandProcessor this (AboutCommandProcessor.jm_getInstance_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (WebCommandProcessor.jnew_0)
   (define this (new WebCommandProcessor% [jclass "WebCommandProcessor"]))

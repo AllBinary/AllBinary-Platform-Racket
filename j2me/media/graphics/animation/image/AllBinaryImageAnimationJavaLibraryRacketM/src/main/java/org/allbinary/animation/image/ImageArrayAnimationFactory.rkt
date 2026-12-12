@@ -33,27 +33,27 @@
     (define/public (jm_getInstance_1 _instanceId)
     (let ()
       (let/ec jreturn
-        (if (or (not (= (get-field f_dx this) 0)) (not (= (get-field f_dy this) 0)))
+        (if (or (not (= (JR.get-field f_dx this) 0)) (not (= (JR.get-field f_dy this) 0)))
             (begin
-            (jreturn (AdjustedImageArrayAnimation.jnew_4 (get-field f_imageArray this) (get-field f_dx this) (get-field f_dy this) (send (get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
+            (jreturn (AdjustedImageArrayAnimation.jnew_4 (JR.get-field f_imageArray this) (JR.get-field f_dx this) (JR.get-field f_dy this) (JR.send (JR.get-field f_animationBehaviorFactory this) jm_getOrCreateInstance_0))))
             (begin
-            (jreturn (ImageArrayAnimation.jnew_2 (get-field f_imageArray this) (AnimationBehavior.jm_getInstance_0))))))))
+            (jreturn (ImageArrayAnimation.jnew_2 (JR.get-field f_imageArray this) (AnimationBehavior.jm_getInstance_0))))))))
     (define/public (jm_setInitialScale_1 _scaleProperties)
     (let ()
       (let/ec jreturn (void))))))
 (define (ImageArrayAnimationFactory.jclassValue) ImageArrayAnimationFactory%)
 
 (define (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)
-    (set-field! f_dx this 0)
-    (set-field! f_dy this 0)
+    (JR.set-field! f_dx this 0)
+    (JR.set-field! f_dy this 0)
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_imageArray this _imageArray)
-        (set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
-        (set-field! f_dx this _dx)
-        (set-field! f_dy this _dy))))
+        (JR.set-field! f_imageArray this _imageArray)
+        (JR.set-field! f_animationBehaviorFactory this _animationBehaviorFactory)
+        (JR.set-field! f_dx this _dx)
+        (JR.set-field! f_dy this _dy))))
 (define (ImageArrayAnimationFactory.jnew_4 _imageArray _dx _dy _animationBehaviorFactory)
   (define this (new ImageArrayAnimationFactory% [jclass "ImageArrayAnimationFactory"]))
   (ImageArrayAnimationFactory.jinit_4 this _imageArray _dx _dy _animationBehaviorFactory)

@@ -28,13 +28,13 @@
     (define/public (jm_initAllBinaryEventCircularPool_1 _allBinaryEventObjectFactoryInterface)
     (let ([_size JR.null][_index JR.null])
       (let/ec jreturn
-        (send (get-field f_circularIndexUtil this) jm_setIndex_1 0)
-        (set! _size (send (get-field f_circularIndexUtil this) jm_getSize_0))
+        (JR.send (JR.get-field f_circularIndexUtil this) jm_setIndex_1 0)
+        (set! _size (JR.send (JR.get-field f_circularIndexUtil this) jm_getSize_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _size)
                 (let/ec jcontinue
-            (vector-set! (get-field f_OBJECT_ARRAY this) _index (send _allBinaryEventObjectFactoryInterface jm_getInstance_0)))
+            (vector-set! (JR.get-field f_OBJECT_ARRAY this) _index (JR.send _allBinaryEventObjectFactoryInterface jm_getInstance_0)))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (AllBinaryEventCircularPool.jclassValue) AllBinaryEventCircularPool%)
 (JR.registerType "AllBinaryEventCircularPool" AllBinaryEventCircularPool%)
@@ -45,8 +45,8 @@
   (BaseCircularPool.jinit_0 this)
     (let ()
       (let/ec jreturn
-        (set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _max))
-        (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _max)))))
+        (JR.set-field! f_OBJECT_ARRAY this (JR.newArray JR.null _max))
+        (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstance_1 _max)))))
 (define (AllBinaryEventCircularPool.jnew_1 _max)
   (JR.clinitChain BaseCircularPool%)
   (define this (new AllBinaryEventCircularPool% [jclass "AllBinaryEventCircularPool"]))

@@ -36,62 +36,62 @@
     (define/public (jm_start_0)
     (let ()
       (let/ec jreturn
-        (set-field! f_hundredthTime this 0)
-        (set-field! f_startTime this (get-field f_startTime (get-field f_gameTickTimeDelayHelper this))))))
+        (JR.set-field! f_hundredthTime this 0)
+        (JR.set-field! f_startTime this (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this))))))
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_hundredthTime this)))))
+        (jreturn (JR.get-field f_hundredthTime this)))))
     (define/public (jm_update_0)
     (let ([_lastLowerTime JR.null][_currentTime JR.null])
       (let/ec jreturn
-        (set! _lastLowerTime (get-field f_hundredthTime this))
-        (set! _currentTime (JR.i64 (- (JR.i64 (+ (get-field f_modifier this) (get-field f_startTime (get-field f_gameTickTimeDelayHelper this)))) (get-field f_startTime this))))
+        (set! _lastLowerTime (JR.get-field f_hundredthTime this))
+        (set! _currentTime (JR.i64 (- (JR.i64 (+ (JR.get-field f_modifier this) (JR.get-field f_startTime (JR.get-field f_gameTickTimeDelayHelper this)))) (JR.get-field f_startTime this))))
         (when (< _currentTime 0)
             (begin
             (set! _currentTime 0)))
-        (set-field! f_hundredthTime this (JR.ldiv _currentTime 100))
-        (if (>= (get-field f_hundredthTime this) (get-field f_maxTime this))
+        (JR.set-field! f_hundredthTime this (JR.ldiv _currentTime 100))
+        (if (>= (JR.get-field f_hundredthTime this) (JR.get-field f_maxTime this))
             (begin
-            (when (> (get-field f_startTime this) 0)
+            (when (> (JR.get-field f_startTime this) 0)
                 (begin
-                (set-field! f_hundrethsString this (get-field f_MAX this)))))
-            (when (not (= _lastLowerTime (get-field f_hundredthTime this)))
+                (JR.set-field! f_hundrethsString this (JR.get-field f_MAX this)))))
+            (when (not (= _lastLowerTime (JR.get-field f_hundredthTime this)))
             (begin
-            (set-field! f_hundrethsString this (send (get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.i32 (get-field f_hundredthTime this))))
-            (set-field! f_totalDigits this (send (get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0))))))))
+            (JR.set-field! f_hundrethsString this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCharArray_1 (JR.i32 (JR.get-field f_hundredthTime this))))
+            (JR.set-field! f_totalDigits this (JR.send (JR.get-field f_primitiveLongUtil this) jm_getCurrentTotalDigits_0))))))))
     (define/public (jm_reduce_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_modifier this (JR.i64 (- (get-field f_modifier this) _value))))))
+        (JR.set-field! f_modifier this (JR.i64 (- (JR.get-field f_modifier this) _value))))))
     (define/public (jm_add_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_modifier this (JR.i64 (+ (get-field f_modifier this) _value))))))
+        (JR.set-field! f_modifier this (JR.i64 (+ (JR.get-field f_modifier this) _value))))))
     (define/public (jm_getTimeChars_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_hundrethsString this)))))
+        (jreturn (JR.get-field f_hundrethsString this)))))
     (define/public (jm_getCurrentTotalDigits_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_totalDigits this)))))))
+        (jreturn (JR.get-field f_totalDigits this)))))))
 (define (HudTimer.jclassValue) HudTimer%)
 
 (define (HudTimer.jinit_1 this _maxTime)
-    (set-field! f_startTime this (JR.i32 (- 1)))
+    (JR.set-field! f_startTime this (JR.i32 (- 1)))
     
     
     
-    (set-field! f_hundrethsString this (get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
-    (set-field! f_totalDigits this 1)
+    (JR.set-field! f_hundrethsString this (JR.get-field f_ZERO (PrimitiveLongSingleton.jm_getInstance_0)))
+    (JR.set-field! f_totalDigits this 1)
     
-    (set-field! f_MAX this (JR.typedArray #\C (vector (char->integer #\L) (char->integer #\O) (char->integer #\L))))
-    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (JR.set-field! f_MAX this (JR.typedArray #\C (vector (char->integer #\L) (char->integer #\O) (char->integer #\L))))
+    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 _maxTime))
-        (set-field! f_maxTime this _maxTime))))
+        (JR.set-field! f_primitiveLongUtil this (PrimitiveLongUtil.jm_createPowerOfTen_1 _maxTime))
+        (JR.set-field! f_maxTime this _maxTime))))
 (define (HudTimer.jnew_1 _maxTime)
   (define this (new HudTimer% [jclass "HudTimer"]))
   (HudTimer.jinit_1 this _maxTime)

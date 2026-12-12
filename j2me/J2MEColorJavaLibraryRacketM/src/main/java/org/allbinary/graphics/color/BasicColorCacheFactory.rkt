@@ -29,15 +29,15 @@
     (define/public (jm_add_1 _basicDefaultColor)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_put_2 (JR.valueCall _basicDefaultColor 'jm_intValue_0) _basicDefaultColor))))
+        (JR.send (JR.get-field f_hashtable this) jm_put_2 (JR.valueCall _basicDefaultColor 'jm_intValue_0) _basicDefaultColor))))
     (define/public (jm_getAndOrCreate_1 _integer)
     (let ([_basicColor JR.null])
       (let/ec jreturn
-        (set! _basicColor (send (get-field f_hashtable this) jm_get_1 _integer))
+        (set! _basicColor (JR.send (JR.get-field f_hashtable this) jm_get_1 _integer))
         (when (JR.null? _basicColor)
             (begin
-            (set! _basicColor (send (BasicColorFactory.jm_getInstance_0) jm_createInstance_1 (JR.i32 (JR.toIntegral _integer))))
-            (send (get-field f_hashtable this) jm_put_2 _integer _basicColor)))
+            (set! _basicColor (JR.send (BasicColorFactory.jm_getInstance_0) jm_createInstance_1 (JR.i32 (JR.toIntegral _integer))))
+            (JR.send (JR.get-field f_hashtable this) jm_put_2 _integer _basicColor)))
         (jreturn _basicColor))))))
 (define (BasicColorCacheFactory.jclassValue) BasicColorCacheFactory%)
 (JR.registerType "BasicColorCacheFactory" BasicColorCacheFactory%)
@@ -49,7 +49,7 @@
 (define (BasicColorCacheFactory.jsetstatic_instance value) (set! BasicColorCacheFactory.jcell_instance value))
 
 (define (BasicColorCacheFactory.jinit_0 this)
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn (void))))
 (define (BasicColorCacheFactory.jnew_0)

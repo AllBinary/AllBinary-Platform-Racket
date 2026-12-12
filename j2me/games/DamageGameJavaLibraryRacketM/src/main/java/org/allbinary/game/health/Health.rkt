@@ -33,20 +33,20 @@
     (define/public (jm_heal_1 _ahealth)
     (let ([_newHealth JR.null])
       (let/ec jreturn
-        (set! _newHealth (JR.i32 (+ (send this jm_getHealth_0) _ahealth)))
-        (if (> _newHealth (send this jm_getMaxHealth_0))
+        (set! _newHealth (JR.i32 (+ (JR.send this jm_getHealth_0) _ahealth)))
+        (if (> _newHealth (JR.send this jm_getMaxHealth_0))
             (begin
-            (send this jm_setHealth_1 (send this jm_getMaxHealth_0)))
+            (JR.send this jm_setHealth_1 (JR.send this jm_getMaxHealth_0)))
             (begin
-            (send this jm_setHealth_1 _newHealth))))))
+            (JR.send this jm_setHealth_1 _newHealth))))))
     (define/public (jm_healMax_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setHealth_1 (send this jm_getMaxHealth_0)))))
+        (JR.send this jm_setHealth_1 (JR.send this jm_getMaxHealth_0)))))
     (define/public (jm_isDamaged_0)
     (let ()
       (let/ec jreturn
-        (if (not (= (send this jm_getHealth_0) (send this jm_getMaxHealth_0)))
+        (if (not (= (JR.send this jm_getHealth_0) (JR.send this jm_getMaxHealth_0)))
             (begin
             (jreturn #t))
             (begin
@@ -57,18 +57,18 @@
         (when (< _ahealth 0)
             (begin
             (set! _stringBuffer (StringMaker.jnew_0))
-            (send _stringBuffer jm_append_1 "******* Trying to heal when damaging. Damage: ")
-            (send _stringBuffer jm_appendint_1 _ahealth)
-            (send _stringBuffer jm_append_1 (get-field f_SPACE (CommonSeps.jm_getInstance_0)))
-            (send _stringBuffer jm_append_1 (send this jm_toString_0))
-            (ForcedLogUtil.jm_log_2 (send _stringBuffer jm_toString_0) this)
+            (JR.send _stringBuffer jm_append_1 "******* Trying to heal when damaging. Damage: ")
+            (JR.send _stringBuffer jm_appendint_1 _ahealth)
+            (JR.send _stringBuffer jm_append_1 (JR.get-field f_SPACE (CommonSeps.jm_getInstance_0)))
+            (JR.send _stringBuffer jm_append_1 (JR.send this jm_toString_0))
+            (ForcedLogUtil.jm_log_2 (JR.send _stringBuffer jm_toString_0) this)
             (jreturn (void))))
-        (set! _health (JR.i32 (- (send this jm_getHealth_0) _ahealth)))
-        (send this jm_setHealth_1 _health))))
+        (set! _health (JR.i32 (- (JR.send this jm_getHealth_0) _ahealth)))
+        (JR.send this jm_setHealth_1 _health))))
     (define/public (jm_isAlive_0)
     (let ()
       (let/ec jreturn
-        (if (<= (send this jm_getHealth_0) 0)
+        (if (<= (JR.send this jm_getHealth_0) 0)
             (begin
             (jreturn #f))
             (begin
@@ -76,42 +76,42 @@
     (define/public (jm_getMaxHealth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_maxHealth this)))))
+        (jreturn (JR.get-field f_maxHealth this)))))
     (define/public (jm_setMaxHealth_1 _maxHealth)
     (let ()
       (let/ec jreturn
-        (set-field! f_maxHealth this _maxHealth))))
+        (JR.set-field! f_maxHealth this _maxHealth))))
     (define/public (jm_setHealth_1 _health)
     (let ()
       (let/ec jreturn
-        (if (> _health (send this jm_getMaxHealth_0))
+        (if (> _health (JR.send this jm_getMaxHealth_0))
             (begin
-            (set-field! f_health this (send this jm_getMaxHealth_0)))
+            (JR.set-field! f_health this (JR.send this jm_getMaxHealth_0)))
             (if (< _health 0)
             (begin
-            (set-field! f_health this 0))
+            (JR.set-field! f_health this 0))
             (begin
-            (set-field! f_health this _health))))
-        (when (not (JR.null? (get-field f_healthListenerInterface this)))
+            (JR.set-field! f_health this _health))))
+        (when (not (JR.null? (JR.get-field f_healthListenerInterface this)))
             (begin
-            (send (get-field f_healthListenerInterface this) jm_onHealthChange_0))))))
+            (JR.send (JR.get-field f_healthListenerInterface this) jm_onHealthChange_0))))))
     (define/public (jm_getHealth_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_health this)))))
+        (jreturn (JR.get-field f_health this)))))
     (define/public (jm_addListener_1 _healthGraphic)
     (let ()
       (let/ec jreturn
-        (set-field! f_healthListenerInterface this _healthGraphic))))
+        (JR.set-field! f_healthListenerInterface this _healthGraphic))))
     (define/override (jm_toString_0)
     (let ([_stringBuffer JR.null])
       (let/ec jreturn
         (set! _stringBuffer (StringMaker.jnew_0))
-        (send _stringBuffer jm_append_1 (Health.jstatic_HEALTH_LABEL))
-        (send _stringBuffer jm_appendint_1 (get-field f_health this))
-        (send _stringBuffer jm_append_1 (Health.jstatic_MAX_HEALTH_LABEL))
-        (send _stringBuffer jm_appendint_1 (get-field f_maxHealth this))
-        (jreturn (send _stringBuffer jm_toString_0)))))))
+        (JR.send _stringBuffer jm_append_1 (Health.jstatic_HEALTH_LABEL))
+        (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_health this))
+        (JR.send _stringBuffer jm_append_1 (Health.jstatic_MAX_HEALTH_LABEL))
+        (JR.send _stringBuffer jm_appendint_1 (JR.get-field f_maxHealth this))
+        (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (Health.jclassValue) Health%)
 
 (define Health.jcell_NULL_HEALTH 'jnone)
@@ -141,11 +141,11 @@
 (define (Health.jinit_1 this _maxHealth)
     
     
-    (set-field! f_healthListenerInterface this (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
+    (JR.set-field! f_healthListenerInterface this (NullHealthListener.jstatic_NULL_HEALTH_LISTENER))
     (let ()
       (let/ec jreturn
-        (send this jm_setMaxHealth_1 _maxHealth)
-        (send this jm_setHealth_1 _maxHealth))))
+        (JR.send this jm_setMaxHealth_1 _maxHealth)
+        (JR.send this jm_setHealth_1 _maxHealth))))
 (define (Health.jnew_1 _maxHealth)
   (define this (new Health% [jclass "Health"]))
   (Health.jinit_1 this _maxHealth)

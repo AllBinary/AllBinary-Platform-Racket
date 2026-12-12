@@ -41,7 +41,7 @@
     (define/public (jm_updateScreenButtonPaintable_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn
-        (send _allBinaryGameCanvas jm_setTouchPaintableP_1 (NullPaintable.jm_getInstance_0)))))
+        (JR.send _allBinaryGameCanvas jm_setTouchPaintableP_1 (NullPaintable.jm_getInstance_0)))))
     (define/public (jm_setGameState_1 _allBinaryGameCanvas)
     (let ()
       (let/ec jreturn (void))))
@@ -58,7 +58,7 @@
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (set! _commonStrings (CommonStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 (JR.toString (get-field f_BOT (GameTypeFactory.jm_getInstance_0))) this (get-field f_RUN _commonStrings)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.toString (JR.get-field f_BOT (GameTypeFactory.jm_getInstance_0))) this (JR.get-field f_RUN _commonStrings)))))
     (define/public (jm_setHighScore_6 _abeClientInformation _allBinaryGameCanvas _name _score _autoSubmit _isLast)
     (let ()
       (let/ec jreturn (void))))))
@@ -71,7 +71,7 @@
 (define (DemoGameBehavior.jsetstatic_instance value) (set! DemoGameBehavior.jcell_instance value))
 
 (define (DemoGameBehavior.jinit_0 this)
-    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (DemoGameBehavior.jnew_0)
   (define this (new DemoGameBehavior% [jclass "DemoGameBehavior"]))

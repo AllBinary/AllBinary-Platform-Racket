@@ -27,7 +27,7 @@
     (define/public (jm_process_2 _velocityProperties _customGravity)
     (let ()
       (let/ec jreturn
-        (send (send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_addint_1 _customGravity))))))
+        (JR.send (JR.send _velocityProperties jm_getVelocityYBasicDecimalP_0) jm_addint_1 _customGravity))))))
 (define (GravityUtil.jclassValue) GravityUtil%)
 (JR.registerType "GravityUtil" GravityUtil%)
 
@@ -38,8 +38,8 @@
 (define (GravityUtil.jsetstatic_instance value) (set! GravityUtil.jcell_instance value))
 
 (define (GravityUtil.jinit_0 this)
-    (set-field! f_GAME_GRAVITY_VELOCITY this 1800)
-    (set-field! f_MAX_GAME_VELOCITY this 18000)
+    (JR.set-field! f_GAME_GRAVITY_VELOCITY this 1800)
+    (JR.set-field! f_MAX_GAME_VELOCITY this 18000)
   (void))
 (define (GravityUtil.jnew_0)
   (define this (new GravityUtil% [jclass "GravityUtil"]))

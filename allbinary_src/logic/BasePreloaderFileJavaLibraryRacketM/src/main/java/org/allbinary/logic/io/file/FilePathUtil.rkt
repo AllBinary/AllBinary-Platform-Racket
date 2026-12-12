@@ -41,10 +41,10 @@
         (set! _abPathData (AbPathData.jm_getInstance_0))
         (set! _stringValidationUtil (StringValidationUtil.jm_getInstance_0))
         (set! _filePathData (FilePathData.jm_getInstance_0))
-        (when (send _stringValidationUtil jm_isEmpty_1 _path)
+        (when (JR.send _stringValidationUtil jm_isEmpty_1 _path)
             (begin
-            (jreturn (get-field f_PATH_START _filePathData))))
-        (set! _path (JR.replace _path (get-field f_SEPARATORCHAR _abPathData) (get-field f_SEPARATORCHAR _filePathData)))
+            (jreturn (JR.get-field f_PATH_START _filePathData))))
+        (set! _path (JR.replace _path (JR.get-field f_SEPARATORCHAR _abPathData) (JR.get-field f_SEPARATORCHAR _filePathData)))
         (jreturn _path))))
 
 

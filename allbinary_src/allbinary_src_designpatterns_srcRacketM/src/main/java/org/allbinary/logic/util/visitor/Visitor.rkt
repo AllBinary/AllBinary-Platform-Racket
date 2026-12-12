@@ -28,7 +28,7 @@
     (define/public (jm_visit_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_NULL_OBJECT (get-field f_nullUtil this))))))))
+        (jreturn (JR.get-field f_NULL_OBJECT (JR.get-field f_nullUtil this))))))))
 (define (Visitor.jclassValue) Visitor%)
 
 (define Visitor.jcell_instance 'jnone)
@@ -38,7 +38,7 @@
 (define (Visitor.jsetstatic_instance value) (set! Visitor.jcell_instance value))
 
 (define (Visitor.jinit_0 this)
-    (set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
+    (JR.set-field! f_nullUtil this (NullUtil.jm_getInstance_0))
   (void))
 (define (Visitor.jnew_0)
   (define this (new Visitor% [jclass "Visitor"]))

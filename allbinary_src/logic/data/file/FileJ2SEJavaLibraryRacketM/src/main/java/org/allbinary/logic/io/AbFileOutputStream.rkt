@@ -38,12 +38,12 @@
 (define (AbFileOutputStream.jm_createFromAbFile_1 _file)
     (let ()
       (let/ec jreturn
-        (jreturn (AbFileOutputStream.jnew_2 (send _file jm_getPath_0) #f)))))
+        (jreturn (AbFileOutputStream.jnew_2 (JR.send _file jm_getPath_0) #f)))))
 
 (define (AbFileOutputStream.jm_createFromAbFileAppend_2 _file _append)
     (let ()
       (let/ec jreturn
-        (jreturn (AbFileOutputStream.jnew_2 (send _file jm_getPath_0) _append)))))
+        (jreturn (AbFileOutputStream.jnew_2 (JR.send _file jm_getPath_0) _append)))))
 
 (define (AbFileOutputStream.jm_createFromFilePath_1 _name)
     (let ()

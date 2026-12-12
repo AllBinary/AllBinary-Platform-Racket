@@ -27,7 +27,7 @@
     (define/override (jm_getCollisionTypeWith_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_PICKUP (CollisionTypeFactory.jm_getInstance_0))))))))
+        (jreturn (JR.get-field f_PICKUP (CollisionTypeFactory.jm_getInstance_0))))))))
 (define (CollidableAlwaysPickupNeverCollideBehavior.jclassValue) CollidableAlwaysPickupNeverCollideBehavior%)
 
 (JR.registerClass! CollidableAlwaysPickupNeverCollideBehavior% CollidableNeverCollideBehavior% #f)

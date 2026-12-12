@@ -51,13 +51,13 @@
         (with-handlers ([(lambda (jerror) #t) (lambda (_e)
             (raise _e))])
             (set! _operatingSystems (OperatingSystems.jm_getInstance_0))
-            (if (eq? (JR.className (send _os jm_getName_0)) 0)
+            (if (eq? (JR.className (JR.send _os jm_getName_0)) 0)
                 (begin
                 (jreturn (LinuxHardware.jnew_0)))
-                (when (>= (JR.className (send _os jm_getName_0)) 0)
+                (when (>= (JR.className (JR.send _os jm_getName_0)) 0)
                 (begin
                 (jreturn (WindowsHardware.jnew_0)))))
-            (raise (JR.newException "Exception" (JR.concat "No Hardware Imp for: " (send _os jm_getName_0))))))))
+            (raise (JR.newException "Exception" (JR.concat "No Hardware Imp for: " (JR.send _os jm_getName_0))))))))
 
 
 

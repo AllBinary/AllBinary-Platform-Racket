@@ -28,16 +28,16 @@
     (define/override (jm_add_1 _e)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_name this) this)
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_name this) this)
         (jreturn #t))))
     (define/override (jm_addAt_2 _index _element)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_name this) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_name this) this))))
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_name this)))))))
+        (jreturn (JR.get-field f_name this)))))))
 (define (ImmutableBasicArrayList.jclassValue) ImmutableBasicArrayList%)
 
 (JR.registerClass! ImmutableBasicArrayList% BasicArrayListS% #f)
@@ -48,7 +48,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_name this _name))))
+        (JR.set-field! f_name this _name))))
 (define (ImmutableBasicArrayList.jnew_2 _name _size)
   (JR.clinitChain BasicArrayListS%)
   (define this (new ImmutableBasicArrayList% [jclass "ImmutableBasicArrayList"]))

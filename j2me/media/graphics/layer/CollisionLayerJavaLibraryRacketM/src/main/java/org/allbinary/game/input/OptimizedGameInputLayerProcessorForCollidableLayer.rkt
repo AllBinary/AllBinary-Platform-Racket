@@ -28,11 +28,11 @@
     (let ([_gameInputInterface JR.null])
       (let/ec jreturn
         (set! _gameInputInterface _layerInterface)
-        (send _gameInputInterface jm_processInput_1 _allBinaryLayerManager))))
+        (JR.send _gameInputInterface jm_processInput_1 _allBinaryLayerManager))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (if (send _layerInterface jm_implmentsGameInputInterface_0)
+        (if (JR.send _layerInterface jm_implmentsGameInputInterface_0)
             (begin
             (jreturn #t))
             (begin

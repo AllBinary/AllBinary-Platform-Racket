@@ -32,8 +32,8 @@
 (define (ErrorData.jsetstatic_instance value) (set! ErrorData.jcell_instance value))
 
 (define (ErrorData.jinit_0 this)
-    (set-field! f_NAME this "ERROR_NAME")
-    (set-field! f_TEXT this "ERROR_TEXT")
+    (JR.set-field! f_NAME this "ERROR_NAME")
+    (JR.set-field! f_TEXT this "ERROR_TEXT")
     (let ()
       (let/ec jreturn (void))))
 (define (ErrorData.jnew_0)

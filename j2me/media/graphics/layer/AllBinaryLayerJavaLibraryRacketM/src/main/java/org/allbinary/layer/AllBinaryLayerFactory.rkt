@@ -30,14 +30,14 @@
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (jreturn (AllBinaryLayer.jnew_3 (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (get-field f_rectangle this) (ViewPosition.jm_getInstanceD_0))))))))
+        (jreturn (AllBinaryLayer.jnew_3 (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (JR.get-field f_rectangle this) (ViewPosition.jm_getInstanceD_0))))))))
 (define (AllBinaryLayerFactory.jclassValue) AllBinaryLayerFactory%)
 
 (define (AllBinaryLayerFactory.jinit_1 this _rectangle)
     
     (let ()
       (let/ec jreturn
-        (set-field! f_rectangle this _rectangle))))
+        (JR.set-field! f_rectangle this _rectangle))))
 (define (AllBinaryLayerFactory.jnew_1 _rectangle)
   (define this (new AllBinaryLayerFactory% [jclass "AllBinaryLayerFactory"]))
   (AllBinaryLayerFactory.jinit_1 this _rectangle)

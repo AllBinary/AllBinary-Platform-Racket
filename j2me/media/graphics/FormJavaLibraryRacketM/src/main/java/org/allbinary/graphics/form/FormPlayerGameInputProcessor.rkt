@@ -28,7 +28,7 @@
     (define/override (jm_process_0)
     (let ()
       (let/ec jreturn
-        (send (send (get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0) jm_update_0))))))
+        (JR.send (JR.send (JR.get-field f_playerGameInputCompositeInterface this) jm_getPlayerGameInput_0) jm_update_0))))))
 (define (FormPlayerGameInputProcessor.jclassValue) FormPlayerGameInputProcessor%)
 (JR.registerType "FormPlayerGameInputProcessor" FormPlayerGameInputProcessor%)
 
@@ -39,7 +39,7 @@
     
     (let ()
       (let/ec jreturn
-        (set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
+        (JR.set-field! f_playerGameInputCompositeInterface this _playerGameInputCompositeInterface))))
 (define (FormPlayerGameInputProcessor.jnew_1 _playerGameInputCompositeInterface)
   (JR.clinitChain Processor%)
   (define this (new FormPlayerGameInputProcessor% [jclass "FormPlayerGameInputProcessor"]))

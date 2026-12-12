@@ -35,24 +35,24 @@
     (let ()
       (let/ec jreturn
         (super jm_onPressGameKeyEvent_1 _gameKeyEvent)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/override (jm_onDownGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
         (super jm_onDownGameKeyEvent_1 _gameKeyEvent)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/override (jm_onUpGameKeyEvent_1 _gameKeyEvent)
     (let ()
       (let/ec jreturn
         (super jm_onUpGameKeyEvent_1 _gameKeyEvent)
-        (send this jm_update_0))))
+        (JR.send this jm_update_0))))
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getHighScoresCanvas_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_highScoresCanvas this)))))))
+        (jreturn (JR.get-field f_highScoresCanvas this)))))))
 (define (HighScoresCanvasInputProcessor.jclassValue) HighScoresCanvasInputProcessor%)
 
 (JR.registerClass! HighScoresCanvasInputProcessor% PlayerGameInput% #f)
@@ -63,7 +63,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_highScoresCanvas this _highScoresCanvas))))
+        (JR.set-field! f_highScoresCanvas this _highScoresCanvas))))
 (define (HighScoresCanvasInputProcessor.jnew_1 _highScoresCanvas)
   (JR.clinitChain PlayerGameInput%)
   (define this (new HighScoresCanvasInputProcessor% [jclass "HighScoresCanvasInputProcessor"]))

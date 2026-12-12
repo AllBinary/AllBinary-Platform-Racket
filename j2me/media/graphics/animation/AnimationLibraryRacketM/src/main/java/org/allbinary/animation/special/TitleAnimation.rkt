@@ -47,21 +47,21 @@
     (define/override (jm_nextFrame_0)
     (let ([_currentTime JR.null][_totalTimeElapsed JR.null][_indexedAnimationBehavior JR.null])
       (let/ec jreturn
-        (set! _currentTime (send (get-field f_systemWrapper this) jm_currentTimeMillis_0))
-        (set! _totalTimeElapsed (JR.i64 (- _currentTime (get-field f_lastFrameStartTime this))))
-        (set! _indexedAnimationBehavior (send this jm_getAnimationBehavior_0))
-        (when (> _totalTimeElapsed (get-field f_frameDelayTime _indexedAnimationBehavior))
+        (set! _currentTime (JR.send (JR.get-field f_systemWrapper this) jm_currentTimeMillis_0))
+        (set! _totalTimeElapsed (JR.i64 (- _currentTime (JR.get-field f_lastFrameStartTime this))))
+        (set! _indexedAnimationBehavior (JR.send this jm_getAnimationBehavior_0))
+        (when (> _totalTimeElapsed (JR.get-field f_frameDelayTime _indexedAnimationBehavior))
             (begin
-            (send this jm_previousFrame_0)
-            (set-field! f_lastFrameStartTime this _currentTime)))
-        (when (eq? (send (vector-ref (get-field f_animationInterfaceArray this) 0) jm_getFrame_0) 0)
+            (JR.send this jm_previousFrame_0)
+            (JR.set-field! f_lastFrameStartTime this _currentTime)))
+        (when (eq? (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) 0) jm_getFrame_0) 0)
             (begin
-            (set-field! f_loopIndex _indexedAnimationBehavior (JR.i32 (+ (get-field f_loopIndex _indexedAnimationBehavior) 1))))))))
+            (JR.set-field! f_loopIndex _indexedAnimationBehavior (JR.i32 (+ (JR.get-field f_loopIndex _indexedAnimationBehavior) 1))))))))
     (define/override (jm_isComplete_0)
     (let ([_indexedAnimationBehavior JR.null])
       (let/ec jreturn
-        (set! _indexedAnimationBehavior (send this jm_getAnimationBehavior_0))
-        (if (or (or (= (get-field f_loopTotal _indexedAnimationBehavior) (JR.i32 (- 1))) (< (get-field f_loopIndex _indexedAnimationBehavior) (get-field f_loopTotal _indexedAnimationBehavior))) (not (= (send this jm_getFrame_0) 0)))
+        (set! _indexedAnimationBehavior (JR.send this jm_getAnimationBehavior_0))
+        (if (or (or (= (JR.get-field f_loopTotal _indexedAnimationBehavior) (JR.i32 (- 1))) (< (JR.get-field f_loopIndex _indexedAnimationBehavior) (JR.get-field f_loopTotal _indexedAnimationBehavior))) (not (= (JR.send this jm_getFrame_0) 0)))
             (begin
             (jreturn #f))
             (begin
@@ -76,63 +76,63 @@
     (define/override (jm_getSize_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) 0) jm_getSize_0)))))
+        (jreturn (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) 0) jm_getSize_0)))))
     (define/override (jm_getFrame_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (vector-ref (get-field f_animationInterfaceArray this) 0) jm_getFrame_0)))))
+        (jreturn (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) 0) jm_getFrame_0)))))
     (define/override (jm_setFrame_1 _frame)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (get-field f_sizeP this))
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_sizeP this))
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_setFrame_1 _frame))
+            (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _index) jm_setFrame_1 _frame))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_setLastFrame_0)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 (JR.i32 (- (send this jm_getSize_0) 1))))))
+        (JR.send this jm_setFrame_1 (JR.i32 (- (JR.send this jm_getSize_0) 1))))))
     (define/override (jm_reset_0)
     (let ([_indexedAnimationBehavior JR.null])
       (let/ec jreturn
-        (send this jm_setLastFrame_0)
-        (set! _indexedAnimationBehavior (send this jm_getAnimationBehavior_0))
-        (send _indexedAnimationBehavior jm_reset_0))))
+        (JR.send this jm_setLastFrame_0)
+        (set! _indexedAnimationBehavior (JR.send this jm_getAnimationBehavior_0))
+        (JR.send _indexedAnimationBehavior jm_reset_0))))
     (define/override (jm_previousFrame_0)
     (let ([_index JR.null])
       (let/ec jreturn
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (get-field f_sizeP this))
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_sizeP this))
                 (let/ec jcontinue
-            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_previousFrame_0))
+            (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _index) jm_previousFrame_0))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/public (jm_paintFrameXY_4 _graphics _frame _x _y)
     (let ()
       (let/ec jreturn
-        (send this jm_setFrame_1 _frame)
-        (send this jm_paintXY_3 _graphics _x _y))))
+        (JR.send this jm_setFrame_1 _frame)
+        (JR.send this jm_paintXY_3 _graphics _x _y))))
     (define/override (jm_paintXY_3 _graphics _ax _ay)
     (let ([_x JR.null][_deltaX JR.null][_deltaY JR.null][_index JR.null])
       (let/ec jreturn
         (set! _x 0)
-        (when (not (= (get-field f_widthP this) (Integer.jstatic_MIN_VALUE)))
+        (when (not (= (JR.get-field f_widthP this) (Integer.jstatic_MIN_VALUE)))
             (begin
-            (set! _x (JR.idiv (JR.i32 (- (send (get-field f_displayInfoSingleton this) jm_getLastWidth_0) (get-field f_widthP this))) 2))))
+            (set! _x (JR.idiv (JR.i32 (- (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastWidth_0) (JR.get-field f_widthP this))) 2))))
         (set! _deltaX 0)
         (set! _deltaY 0)
         (begin
             (set! _index 0)
-            (let/ec jbreak (let jloop () (when (< _index (get-field f_sizeP this))
+            (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_sizeP this))
                 (let/ec jcontinue
-            (set! _deltaX (JR.i32 (+ (vector-ref (get-field f_dxArray this) _index) _x)))
-            (set! _deltaY (JR.i32 (+ (vector-ref (get-field f_dyArray this) _index) (get-field f_y this))))
-            (when (not (eq? (vector-ref (get-field f_basicColorArray this) _index) (get-field f_CLEAR_COLOR this)))
+            (set! _deltaX (JR.i32 (+ (vector-ref (JR.get-field f_dxArray this) _index) _x)))
+            (set! _deltaY (JR.i32 (+ (vector-ref (JR.get-field f_dyArray this) _index) (JR.get-field f_y this))))
+            (when (not (eq? (vector-ref (JR.get-field f_basicColorArray this) _index) (JR.get-field f_CLEAR_COLOR this)))
                 (begin
-                (send (get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (vector-ref (get-field f_basicColorArray this) _index))))
-            (send (vector-ref (get-field f_animationInterfaceArray this) _index) jm_paintXY_3 _graphics _deltaX _deltaY))
+                (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP_2 _graphics (vector-ref (JR.get-field f_basicColorArray this) _index))))
+            (JR.send (vector-ref (JR.get-field f_animationInterfaceArray this) _index) jm_paintXY_3 _graphics _deltaX _deltaY))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
 (define (TitleAnimation.jclassValue) TitleAnimation%)
 (JR.registerType "TitleAnimation" TitleAnimation%)
@@ -141,7 +141,7 @@
 
 (define (TitleAnimation.jinit_7 this _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   (SpecialAnimation.jinit_1 this _animationBehavior)
-    (set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
+    (JR.set-field! f_systemWrapper this (ABSystemWrapper.jm_getInstance_0))
     
     
     
@@ -153,20 +153,20 @@
     
     
     
-    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (set-field! f_CLEAR_COLOR this (get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)))
+    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (JR.set-field! f_CLEAR_COLOR this (JR.get-field f_CLEAR_COLOR (BasicColorFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_lastFrameStartTime this (send (get-field f_systemWrapper this) jm_currentTimeMillis_0))
-        (set-field! f_animationInterfaceArray this _animationInterfaceArray)
-        (set-field! f_sizeP this (JR.length (get-field f_animationInterfaceArray this)))
-        (set-field! f_basicColorArray this _basicColorArray)
-        (set-field! f_dxArray this _dxArray)
-        (set-field! f_dyArray this _dyArray)
-        (set-field! f_y this _y)
-        (set-field! f_widthP this _width)
-        (send this jm_reset_0))))
+        (JR.set-field! f_lastFrameStartTime this (JR.send (JR.get-field f_systemWrapper this) jm_currentTimeMillis_0))
+        (JR.set-field! f_animationInterfaceArray this _animationInterfaceArray)
+        (JR.set-field! f_sizeP this (JR.length (JR.get-field f_animationInterfaceArray this)))
+        (JR.set-field! f_basicColorArray this _basicColorArray)
+        (JR.set-field! f_dxArray this _dxArray)
+        (JR.set-field! f_dyArray this _dyArray)
+        (JR.set-field! f_y this _y)
+        (JR.set-field! f_widthP this _width)
+        (JR.send this jm_reset_0))))
 (define (TitleAnimation.jnew_7 _animationInterfaceArray _basicColorArray _dxArray _dyArray _y _width _animationBehavior)
   (JR.clinitChain SpecialAnimation%)
   (define this (new TitleAnimation% [jclass "TitleAnimation"]))

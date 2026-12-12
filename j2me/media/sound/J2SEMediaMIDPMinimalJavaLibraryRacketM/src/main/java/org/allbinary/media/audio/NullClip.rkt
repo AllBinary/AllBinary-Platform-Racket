@@ -145,7 +145,7 @@
 
 (define NullClip.jcell_NULL_CONTROL 'jnone)
 (define (NullClip.jstatic_NULL_CONTROL)
-  (when (eq? NullClip.jcell_NULL_CONTROL 'jnone) (set! NullClip.jcell_NULL_CONTROL (NullJ2SEControl.jnew_1 (get-field f_MUTE (BooleanControl.jstatic_Type)))))
+  (when (eq? NullClip.jcell_NULL_CONTROL 'jnone) (set! NullClip.jcell_NULL_CONTROL (NullJ2SEControl.jnew_1 (JR.get-field f_MUTE (BooleanControl.jstatic_Type)))))
   NullClip.jcell_NULL_CONTROL)
 (define (NullClip.jsetstatic_NULL_CONTROL value) (set! NullClip.jcell_NULL_CONTROL value))
 

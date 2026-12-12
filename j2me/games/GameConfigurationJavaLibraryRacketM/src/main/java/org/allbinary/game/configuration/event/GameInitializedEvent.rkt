@@ -29,28 +29,28 @@
     (define/public (jm_setLevel_1 _level)
     (let ()
       (let/ec jreturn
-        (set-field! f_level this _level)
-        (set-field! f_resourceLoadingLevel this (get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0))))))
+        (JR.set-field! f_level this _level)
+        (JR.set-field! f_resourceLoadingLevel this (JR.get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0))))))
     (define/public (jm_getLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_level this)))))
+        (jreturn (JR.get-field f_level this)))))
     (define/public (jm_setResourceLoadingLevel_1 _resourceLoadingLevel)
     (let ()
       (let/ec jreturn
-        (set-field! f_resourceLoadingLevel this _resourceLoadingLevel)
-        (set-field! f_level this (send (get-field f_resourceLoadingLevel this) jm_getLevel_0)))))
+        (JR.set-field! f_resourceLoadingLevel this _resourceLoadingLevel)
+        (JR.set-field! f_level this (JR.send (JR.get-field f_resourceLoadingLevel this) jm_getLevel_0)))))
     (define/public (jm_getResourceLoadingLevel_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_resourceLoadingLevel this)))))))
+        (jreturn (JR.get-field f_resourceLoadingLevel this)))))))
 (define (GameInitializedEvent.jclassValue) GameInitializedEvent%)
 
 (JR.registerClass! GameInitializedEvent% AllBinaryEventObject% #f)
 
 (define (GameInitializedEvent.jinit_1 this _anyType)
   (AllBinaryEventObject.jinit_1 this _anyType)
-    (set-field! f_resourceLoadingLevel this (get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0)))
+    (JR.set-field! f_resourceLoadingLevel this (JR.get-field f_LEVEL (ResourceLoadingLevelFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

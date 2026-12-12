@@ -37,7 +37,7 @@
     (define/public (jm_getPlayerGameInput_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_playerGameInput this)))))
+        (jreturn (JR.get-field f_playerGameInput this)))))
     (define/public (jm_initInputProcessors_0)
     (let ()
       (let/ec jreturn (void))))
@@ -53,14 +53,14 @@
 (JR.registerClass! PlayerGameInputGameLayer% AllBinaryGameLayer% #f)
 
 (define (PlayerGameInputGameLayer.jinit_1 this _playerInputId)
-  (AllBinaryGameLayer.jinit_3 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (StaticViewPosition.jnew_3 0 0 0))
+  (AllBinaryGameLayer.jinit_3 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 0 0) (StaticViewPosition.jnew_3 0 0 0))
     
     (let ([_canvasStrings JR.null])
       (let/ec jreturn
         (void)
-        (set-field! f_playerGameInput this (PlayerGameInput.jnew_3 (send this jm_getGameKeyEventList_0) (BasicArrayListD.jnew_0) _playerInputId))
+        (JR.set-field! f_playerGameInput this (PlayerGameInput.jnew_3 (JR.send this jm_getGameKeyEventList_0) (BasicArrayListD.jnew_0) _playerInputId))
         (set! _canvasStrings (CanvasStrings.jm_getInstance_0))
-        (send (get-field f_logUtil this) jm_putF_3 "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (get-field f_PAINT _canvasStrings)))))
+        (JR.send (JR.get-field f_logUtil this) jm_putF_3 "Danger Danger Danger: Should Not Be Called Except For Testing Input" this (JR.get-field f_PAINT _canvasStrings)))))
 (define (PlayerGameInputGameLayer.jnew_1 _playerInputId)
   (JR.clinitChain AllBinaryGameLayer%)
   (define this (new PlayerGameInputGameLayer% [jclass "PlayerGameInputGameLayer"]))

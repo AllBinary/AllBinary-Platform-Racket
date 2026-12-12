@@ -16,21 +16,21 @@
     (let ([_analogLocationInput JR.null])
       (let/ec jreturn
         (set! _analogLocationInput (AnalogLocationInput.jstatic_NULL_ANALOG_LOCATION_INPUT))
-        (when (< _playerInputId (send (get-field f_list this) jm_size_0))
+        (when (< _playerInputId (JR.send (JR.get-field f_list this) jm_size_0))
             (begin
-            (set! _analogLocationInput (send (get-field f_list this) jm_get_1 _playerInputId))))
+            (set! _analogLocationInput (JR.send (JR.get-field f_list this) jm_get_1 _playerInputId))))
         (when (eq? _analogLocationInput (AnalogLocationInput.jstatic_NULL_ANALOG_LOCATION_INPUT))
             (begin
             (set! _analogLocationInput (AnalogLocationInput.jnew_1 _playerInputId))
-            (send (get-field f_list this) jm_add_1 _analogLocationInput))))))
+            (JR.send (JR.get-field f_list this) jm_add_1 _analogLocationInput))))))
     (define/public (jm_getInstanceForPlayer_1 _playerInputId)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_list this) jm_get_1 _playerInputId)))))
+        (jreturn (JR.send (JR.get-field f_list this) jm_get_1 _playerInputId)))))
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (AnalogLocationInputFactory.jclassValue) AnalogLocationInputFactory%)
 
 (define AnalogLocationInputFactory.jcell_instance 'jnone)
@@ -40,7 +40,7 @@
 (define (AnalogLocationInputFactory.jsetstatic_instance value) (set! AnalogLocationInputFactory.jcell_instance value))
 
 (define (AnalogLocationInputFactory.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (AnalogLocationInputFactory.jnew_0)

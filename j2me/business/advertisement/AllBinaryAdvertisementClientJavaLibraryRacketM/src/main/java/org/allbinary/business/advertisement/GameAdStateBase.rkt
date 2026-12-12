@@ -33,7 +33,7 @@
     (define/public (jm_onStart_1 _anyType)
     (let ()
       (let/ec jreturn
-        (send this jm_init_0))))
+        (JR.send this jm_init_0))))
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -54,7 +54,7 @@
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
-        (ForcedLogUtil.jm_log_2 (get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
+        (ForcedLogUtil.jm_log_2 (JR.get-field f_PERFORMANCE_MESSAGE (EventStrings.jm_getInstance_0)) this))))
     (define/public (jm_processAdState_2 _gameState _gameType)
     (let ()
       (let/ec jreturn (void))))
@@ -80,11 +80,11 @@
     (define/public (jm_getAdvertisements_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_advertisementsP this)))))
+        (jreturn (JR.get-field f_advertisementsP this)))))
     (define/public (jm_getAdConfiguration_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_adConfigurationP this)))))
+        (jreturn (JR.get-field f_adConfigurationP this)))))
     (define/public (jm_isOkayToShowPageAd_0)
     (let ()
       (let/ec jreturn
@@ -92,11 +92,11 @@
     (define/public (jm_setOkayToShowAds_1 _okayToShowAds)
     (let ()
       (let/ec jreturn
-        (set-field! f_okayToShowAdsP this _okayToShowAds))))
+        (JR.set-field! f_okayToShowAdsP this _okayToShowAds))))
     (define/public (jm_isOkayToShowAds_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_okayToShowAdsP this)))))
+        (jreturn (JR.get-field f_okayToShowAdsP this)))))
     (define/public (jm_isEnabled_0)
     (let ()
       (let/ec jreturn
@@ -105,11 +105,11 @@
 
 (define (GameAdStateBase.jinit_1 this _adConfiguration)
     
-    (set-field! f_advertisementsP this (Advertisements.jnew_0))
+    (JR.set-field! f_advertisementsP this (Advertisements.jnew_0))
     
     (let ()
       (let/ec jreturn
-        (set-field! f_adConfigurationP this _adConfiguration))))
+        (JR.set-field! f_adConfigurationP this _adConfiguration))))
 (define (GameAdStateBase.jnew_1 _adConfiguration)
   (define this (new GameAdStateBase% [jclass "GameAdStateBase"]))
   (GameAdStateBase.jinit_1 this _adConfiguration)

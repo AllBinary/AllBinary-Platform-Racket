@@ -26,11 +26,11 @@
     (define/public (jm_get_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_hashtable this)))))
+        (jreturn (JR.get-field f_hashtable this)))))
     (define/public (jm_add_2 _name _list)
     (let ()
       (let/ec jreturn
-        (send (get-field f_hashtable this) jm_put_2 _name _list))))))
+        (JR.send (JR.get-field f_hashtable this) jm_put_2 _name _list))))))
 (define (GameFeatureChoiceGroups.jclassValue) GameFeatureChoiceGroups%)
 
 (define GameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsExclusive 'jnone)
@@ -46,7 +46,7 @@
 (define (GameFeatureChoiceGroups.jsetstatic_gameFeatureChoiceGroupsMultiple value) (set! GameFeatureChoiceGroups.jcell_gameFeatureChoiceGroupsMultiple value))
 
 (define (GameFeatureChoiceGroups.jinit_0 this)
-    (set-field! f_hashtable this (send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
     (let ()
       (let/ec jreturn (void))))
 (define (GameFeatureChoiceGroups.jnew_0)

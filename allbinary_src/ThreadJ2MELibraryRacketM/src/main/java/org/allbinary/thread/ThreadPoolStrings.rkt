@@ -33,9 +33,9 @@
 (define (ThreadPoolStrings.jsetstatic_instance value) (set! ThreadPoolStrings.jcell_instance value))
 
 (define (ThreadPoolStrings.jinit_0 this)
-    (set-field! f_ADD_TASK this "addTask")
-    (set-field! f_START_TASK this "Started Task: ")
-    (set-field! f_COMPLETE_TASK this "Completed Task: ")
+    (JR.set-field! f_ADD_TASK this "addTask")
+    (JR.set-field! f_START_TASK this "Started Task: ")
+    (JR.set-field! f_COMPLETE_TASK this "Completed Task: ")
   (void))
 (define (ThreadPoolStrings.jnew_0)
   (define this (new ThreadPoolStrings% [jclass "ThreadPoolStrings"]))

@@ -26,7 +26,7 @@
     (define/public (jm_getList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_list this)))))))
+        (jreturn (JR.get-field f_list this)))))))
 (define (LockableFeatureFactory.jclassValue) LockableFeatureFactory%)
 
 (define LockableFeatureFactory.jcell_instance 'jnone)
@@ -36,7 +36,7 @@
 (define (LockableFeatureFactory.jsetstatic_instance value) (set! LockableFeatureFactory.jcell_instance value))
 
 (define (LockableFeatureFactory.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (LockableFeatureFactory.jnew_0)
   (define this (new LockableFeatureFactory% [jclass "LockableFeatureFactory"]))

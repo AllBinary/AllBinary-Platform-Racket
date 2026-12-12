@@ -30,13 +30,13 @@
     (let ([_collidableInterfaceCompositeInterface JR.null])
       (let/ec jreturn
         (set! _collidableInterfaceCompositeInterface _layerInterface)
-        (when (send (send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_isCollidable_1 _collidableInterfaceCompositeInterface)
+        (when (JR.send (JR.send _collidableInterfaceCompositeInterface jm_getCollidableInferface_0) jm_isCollidable_1 _collidableInterfaceCompositeInterface)
             (begin
-            (send (AllBinaryCollisionManager.jm_getInstance_0) jm_process_3 (send this jm_getLayerManager_0) _collidableInterfaceCompositeInterface _index))))))
+            (JR.send (AllBinaryCollisionManager.jm_getInstance_0) jm_process_3 (JR.send this jm_getLayerManager_0) _collidableInterfaceCompositeInterface _index))))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (if (send _layerInterface jm_implmentsCollidableInterface_0)
+        (if (JR.send _layerInterface jm_implmentsCollidableInterface_0)
             (begin
             (jreturn #t))
             (begin

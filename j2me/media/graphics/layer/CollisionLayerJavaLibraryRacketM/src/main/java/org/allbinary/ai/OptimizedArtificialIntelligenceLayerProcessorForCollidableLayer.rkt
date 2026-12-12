@@ -29,11 +29,11 @@
     (let ([_artificialIntelligenceCompositeInterface JR.null])
       (let/ec jreturn
         (set! _artificialIntelligenceCompositeInterface _layerInterface)
-        (send (send _artificialIntelligenceCompositeInterface jm_getArtificialIntelligenceInterface_0) jm_processAI_1 _allBinaryLayerManager))))
+        (JR.send (JR.send _artificialIntelligenceCompositeInterface jm_getArtificialIntelligenceInterface_0) jm_processAI_1 _allBinaryLayerManager))))
     (define/override (jm_isProcessorLayer_1 _layerInterface)
     (let ()
       (let/ec jreturn
-        (if (send _layerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0)
+        (if (JR.send _layerInterface jm_implmentsArtificialIntelligenceCompositeInterface_0)
             (begin
             (jreturn #t))
             (begin

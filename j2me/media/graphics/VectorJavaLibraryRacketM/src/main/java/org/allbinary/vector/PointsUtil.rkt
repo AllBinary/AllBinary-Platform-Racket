@@ -49,7 +49,7 @@
     (define/public (jm_adjust_2 _points _both)
     (let ()
       (let/ec jreturn
-        (jreturn (send this jm_adjust_3 _points _both _both)))))
+        (jreturn (JR.send this jm_adjust_3 _points _both _both)))))
     (define/public (jm_adjust_3 _points _x _y)
     (let ([_newPoints JR.null][_index2 JR.null])
       (let/ec jreturn

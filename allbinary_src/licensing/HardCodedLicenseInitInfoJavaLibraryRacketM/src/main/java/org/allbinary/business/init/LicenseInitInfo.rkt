@@ -30,46 +30,46 @@
     (define/public (jm_getLicenseId_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_id this)))))
+        (jreturn (JR.get-field f_id this)))))
     (define/public (jm_getServer_1 _index)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_serverList this) jm_get_1 _index)))))
+        (jreturn (JR.send (JR.get-field f_serverList this) jm_get_1 _index)))))
     (define/public (jm_getNumberOfServers_0)
     (let ()
       (let/ec jreturn
-        (jreturn (send (get-field f_serverList this) jm_size_0)))))
+        (jreturn (JR.send (JR.get-field f_serverList this) jm_size_0)))))
     (define/public (jm_setLicenseId_1 _value)
     (let ()
       (let/ec jreturn
-        (set-field! f_id this _value))))
+        (JR.set-field! f_id this _value))))
     (define/public (jm_clearServers_0)
     (let ()
       (let/ec jreturn
-        (send (get-field f_serverList this) jm_clear_0))))
+        (JR.send (JR.get-field f_serverList this) jm_clear_0))))
     (define/public (jm_setServer_2 _value _index)
     (let ()
       (let/ec jreturn
-        (send (get-field f_serverList this) jm_addAt_2 _index _value))))
+        (JR.send (JR.get-field f_serverList this) jm_addAt_2 _index _value))))
     (define/public (jm_addServer_1 _value)
     (let ()
       (let/ec jreturn
-        (send (get-field f_serverList this) jm_add_1 _value))))
+        (JR.send (JR.get-field f_serverList this) jm_add_1 _value))))
     (define/public (jm_getServerList_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_serverList this)))))
+        (jreturn (JR.get-field f_serverList this)))))
     (define/public (jm_setServerList_1 _servers)
     (let ()
       (let/ec jreturn
         (when (eq? (DebugFactory.jm_getInstance_0) (NoDebug.jm_getInstance_0))
             (begin
-            (set-field! f_serverList this _servers))))))))
+            (JR.set-field! f_serverList this _servers))))))))
 (define (LicenseInitInfo.jclassValue) LicenseInitInfo%)
 
 (define (LicenseInitInfo.jinit_0 this)
-    (set-field! f_id this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (set-field! f_serverList this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_id this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (JR.set-field! f_serverList this (BasicArrayListD.jnew_0))
     (let ()
       (let/ec jreturn (void))))
 (define (LicenseInitInfo.jnew_0)

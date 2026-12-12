@@ -28,30 +28,30 @@
     (define/public (jm_getCancel_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
-        (jreturn (vector-ref (get-field f_cancelInputArray this) (send _touchButtonInput jm_getId_0))))))))
+        (jreturn (vector-ref (JR.get-field f_cancelInputArray this) (JR.send _touchButtonInput jm_getId_0))))))))
 (define (CancelTouchButtonInputFactory.jclassValue) CancelTouchButtonInputFactory%)
 
 (define CancelTouchButtonInputFactory.jcell_instance 'jnone)
 (define (CancelTouchButtonInputFactory.jstatic_instance)
-  (when (eq? CancelTouchButtonInputFactory.jcell_instance 'jnone) (set! CancelTouchButtonInputFactory.jcell_instance (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
+  (when (eq? CancelTouchButtonInputFactory.jcell_instance 'jnone) (set! CancelTouchButtonInputFactory.jcell_instance (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0))))
   CancelTouchButtonInputFactory.jcell_instance)
 (define (CancelTouchButtonInputFactory.jsetstatic_instance value) (set! CancelTouchButtonInputFactory.jcell_instance value))
 
 (define (CancelTouchButtonInputFactory.jinit_0 this)
-    (set-field! f_cancelInputArray this (JR.newArray JR.null (get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (JR.set-field! f_cancelInputArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ([_basicTouchInputFactory JR.null][_index JR.null])
       (let/ec jreturn
         (set! _basicTouchInputFactory (BasicTouchInputFactory.jm_getInstance_0))
         (begin
-            (set! _index (JR.i32 (- (JR.length (get-field f_cancelInputArray this)) 1)))
+            (set! _index (JR.i32 (- (JR.length (JR.get-field f_cancelInputArray this)) 1)))
             (let/ec jbreak (let jloop () (when (>= _index 0)
                 (let/ec jcontinue
-            (vector-set! (get-field f_cancelInputArray this) _index (get-field f_NONE _basicTouchInputFactory)))
+            (vector-set! (JR.get-field f_cancelInputArray this) _index (JR.get-field f_NONE _basicTouchInputFactory)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_UP _basicTouchInputFactory)) (get-field f_DOWN _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_DOWN _basicTouchInputFactory)) (get-field f_UP _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_LEFT _basicTouchInputFactory)) (get-field f_RIGHT _basicTouchInputFactory))
-        (vector-set! (get-field f_cancelInputArray this) (JR.className (get-field f_RIGHT _basicTouchInputFactory)) (get-field f_LEFT _basicTouchInputFactory)))))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_UP _basicTouchInputFactory)) (JR.get-field f_DOWN _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_DOWN _basicTouchInputFactory)) (JR.get-field f_UP _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_LEFT _basicTouchInputFactory)) (JR.get-field f_RIGHT _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_RIGHT _basicTouchInputFactory)) (JR.get-field f_LEFT _basicTouchInputFactory)))))
 (define (CancelTouchButtonInputFactory.jnew_0)
   (define this (new CancelTouchButtonInputFactory% [jclass "CancelTouchButtonInputFactory"]))
   (CancelTouchButtonInputFactory.jinit_0 this)
@@ -60,7 +60,7 @@
 (define (CancelTouchButtonInputFactory.jm_getInstance_0)
     (let ()
       (let/ec jreturn
-        (when (eq? (CancelTouchButtonInputFactory.jstatic_instance) (get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
+        (when (eq? (CancelTouchButtonInputFactory.jstatic_instance) (JR.get-field f_NULL_OBJECT (NullUtil.jm_getInstance_0)))
             (begin
             (set! CancelTouchButtonInputFactory.jcell_instance (CancelTouchButtonInputFactory.jnew_0))))
         (jreturn (CancelTouchButtonInputFactory.jstatic_instance)))))

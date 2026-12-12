@@ -42,12 +42,12 @@
 (define (AbFileInputStream.jm_createFromAbFile_1 _file)
     (let ()
       (let/ec jreturn
-        (jreturn (AbFileInputStream.jnew_1 (send (AbFileNativeUtil.jm_get_1 _file) jm_getPath_0))))))
+        (jreturn (AbFileInputStream.jnew_1 (JR.send (AbFileNativeUtil.jm_get_1 _file) jm_getPath_0))))))
 
 (define (AbFileInputStream.jm_createFromFile_1 _file)
     (let ()
       (let/ec jreturn
-        (jreturn (AbFileInputStream.jnew_1 (send _file jm_getPath_0))))))
+        (jreturn (AbFileInputStream.jnew_1 (JR.send _file jm_getPath_0))))))
 
 
 

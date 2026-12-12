@@ -27,33 +27,33 @@
     (define/public (jm_set_1 _simpleWeaponProperties)
     (let ()
       (let/ec jreturn
-        (send this jm_setDamage_1 (send _simpleWeaponProperties jm_getDamage_0))
-        (send this jm_setDissipation_1 (send _simpleWeaponProperties jm_getDissipation_0))
-        (send this jm_setRange_1 (send _simpleWeaponProperties jm_getRange_0)))))
+        (JR.send this jm_setDamage_1 (JR.send _simpleWeaponProperties jm_getDamage_0))
+        (JR.send this jm_setDissipation_1 (JR.send _simpleWeaponProperties jm_getDissipation_0))
+        (JR.send this jm_setRange_1 (JR.send _simpleWeaponProperties jm_getRange_0)))))
     (define/public (jm_setDamage_1 _damage)
     (let ()
       (let/ec jreturn
-        (set-field! f_damage this _damage))))
+        (JR.set-field! f_damage this _damage))))
     (define/public (jm_getDamage_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_damage this)))))
+        (jreturn (JR.get-field f_damage this)))))
     (define/public (jm_setDissipation_1 _dissipation)
     (let ()
       (let/ec jreturn
-        (set-field! f_dissipation this _dissipation))))
+        (JR.set-field! f_dissipation this _dissipation))))
     (define/public (jm_getDissipation_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_dissipation this)))))
+        (jreturn (JR.get-field f_dissipation this)))))
     (define/public (jm_getRange_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_range this)))))
+        (jreturn (JR.get-field f_range this)))))
     (define/public (jm_setRange_1 _range)
     (let ()
       (let/ec jreturn
-        (set-field! f_range this _range))))))
+        (JR.set-field! f_range this _range))))))
 (define (SimpleWeaponProperties.jclassValue) SimpleWeaponProperties%)
 
 (define (SimpleWeaponProperties.jinit_0 this)

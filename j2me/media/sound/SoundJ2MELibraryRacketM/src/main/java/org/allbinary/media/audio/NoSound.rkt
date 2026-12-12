@@ -38,11 +38,11 @@
   (JR.clinitChain Sound%) (set! NoSound.jcell_instance value))
 
 (define (NoSound.jinit_0 this)
-  (Sound.jinit_1 this (get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+  (Sound.jinit_1 this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
     (let ()
       (let/ec jreturn
         (void)
-        (send this jm_setPlayerP_1 (NoPlayer.jstatic_NO_PLAYER)))))
+        (JR.send this jm_setPlayerP_1 (NoPlayer.jstatic_NO_PLAYER)))))
 (define (NoSound.jnew_0)
   (JR.clinitChain Sound%)
   (define this (new NoSound% [jclass "NoSound"]))

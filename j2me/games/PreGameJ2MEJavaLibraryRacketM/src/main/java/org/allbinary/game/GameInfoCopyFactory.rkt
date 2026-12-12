@@ -34,12 +34,12 @@
 (define (GameInfoCopyFactory.jm_getInstanceMaxLevel_2 _gameInfo _maxLevel)
     (let ()
       (let/ec jreturn
-        (jreturn (GameInfo.jnew_5 (send _gameInfo jm_getGameType_0) (send _gameInfo jm_getGameMode_0) (send _gameInfo jm_getPlayerType_0) _maxLevel (send _gameInfo jm_getCurrentLevel_0))))))
+        (jreturn (GameInfo.jnew_5 (JR.send _gameInfo jm_getGameType_0) (JR.send _gameInfo jm_getGameMode_0) (JR.send _gameInfo jm_getPlayerType_0) _maxLevel (JR.send _gameInfo jm_getCurrentLevel_0))))))
 
 (define (GameInfoCopyFactory.jm_getInstance_1 _gameInfo)
     (let ()
       (let/ec jreturn
-        (jreturn (GameInfo.jnew_5 (send _gameInfo jm_getGameType_0) (send _gameInfo jm_getGameMode_0) (send _gameInfo jm_getPlayerType_0) (send _gameInfo jm_getHighestLevel_0) (send _gameInfo jm_getCurrentLevel_0))))))
+        (jreturn (GameInfo.jnew_5 (JR.send _gameInfo jm_getGameType_0) (JR.send _gameInfo jm_getGameMode_0) (JR.send _gameInfo jm_getPlayerType_0) (JR.send _gameInfo jm_getHighestLevel_0) (JR.send _gameInfo jm_getCurrentLevel_0))))))
 
 
 

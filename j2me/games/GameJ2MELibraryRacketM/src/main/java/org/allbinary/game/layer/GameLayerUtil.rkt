@@ -36,8 +36,8 @@
     (let ([_displayInfo JR.null][_viewPosition JR.null])
       (let/ec jreturn
         (set! _displayInfo (DisplayInfoSingleton.jm_getInstance_0))
-        (set! _viewPosition (send _layer jm_getViewPosition_0))
-        (jreturn (GameLayerUtil.jm_isInside_8 (send _viewPosition jm_getX_0) (send _viewPosition jm_getY_0) (send _viewPosition jm_getX2_0) (send _viewPosition jm_getY2_0) 0 0 (send _displayInfo jm_getLastWidth_0) (send _displayInfo jm_getLastHeight_0))))))
+        (set! _viewPosition (JR.send _layer jm_getViewPosition_0))
+        (jreturn (GameLayerUtil.jm_isInside_8 (JR.send _viewPosition jm_getX_0) (JR.send _viewPosition jm_getY_0) (JR.send _viewPosition jm_getX2_0) (JR.send _viewPosition jm_getY2_0) 0 0 (JR.send _displayInfo jm_getLastWidth_0) (JR.send _displayInfo jm_getLastHeight_0))))))
 
 (define (GameLayerUtil.jm_isInside_8 _rectX1 _rectY1 _rectX2 _rectY2 _rect2X1 _rect2Y1 _rect2X2 _rect2Y2)
     (let ()

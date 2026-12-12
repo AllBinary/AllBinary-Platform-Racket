@@ -43,14 +43,14 @@
 (define (ShaderManager.jsetstatic_instance value) (set! ShaderManager.jcell_instance value))
 
 (define (ShaderManager.jinit_2 this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
-    (set-field! f_LOAD_SHADER this "loadShader")
-    (set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
+    (JR.set-field! f_LOAD_SHADER this "loadShader")
+    (JR.set-field! f_commonStrings this (CommonStrings.jm_getInstance_0))
     
     
     (let ()
       (let/ec jreturn
-        (set-field! f_GL_VERTEX_SHADER this _GL_VERTEX_SHADER)
-        (set-field! f_GL_FRAGMENT_SHADER this _GL_FRAGMENT_SHADER))))
+        (JR.set-field! f_GL_VERTEX_SHADER this _GL_VERTEX_SHADER)
+        (JR.set-field! f_GL_FRAGMENT_SHADER this _GL_FRAGMENT_SHADER))))
 (define (ShaderManager.jnew_2 _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)
   (define this (new ShaderManager% [jclass "ShaderManager"]))
   (ShaderManager.jinit_2 this _GL_VERTEX_SHADER _GL_FRAGMENT_SHADER)

@@ -27,20 +27,20 @@
     (define/public (jm_add_1 _displayChangeEventListener)
     (let ()
       (let/ec jreturn
-        (send (get-field f_list this) jm_add_1 _displayChangeEventListener)
-        (send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 _displayChangeEventListener))))
+        (JR.send (JR.get-field f_list this) jm_add_1 _displayChangeEventListener)
+        (JR.send (DisplayChangeEventHandler.jm_getInstance_0) jm_addListenerInterface_1 _displayChangeEventListener))))
     (define/public (jm_clear_0)
     (let ([_displayChangeEventHandler JR.null][_displayChangeEventListener JR.null][_index JR.null])
       (let/ec jreturn
         (set! _displayChangeEventHandler (DisplayChangeEventHandler.jm_getInstance_0))
         (set! _displayChangeEventListener JR.null)
         (begin
-            (set! _index (send (get-field f_list this) jm_size_0))
+            (set! _index (JR.send (JR.get-field f_list this) jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _displayChangeEventListener (vector-ref (get-field f_objectArray (get-field f_list this)) _index))
-            (send _displayChangeEventHandler jm_removeListener_1 _displayChangeEventListener)) (jloop)))))
-        (send (get-field f_list this) jm_clear_0))))))
+            (set! _displayChangeEventListener (vector-ref (JR.get-field f_objectArray (JR.get-field f_list this)) _index))
+            (JR.send _displayChangeEventHandler jm_removeListener_1 _displayChangeEventListener)) (jloop)))))
+        (JR.send (JR.get-field f_list this) jm_clear_0))))))
 (define (GameLevelDisplayChangeEventListenersFactory.jclassValue) GameLevelDisplayChangeEventListenersFactory%)
 
 (define GameLevelDisplayChangeEventListenersFactory.jcell_instance 'jnone)
@@ -50,7 +50,7 @@
 (define (GameLevelDisplayChangeEventListenersFactory.jsetstatic_instance value) (set! GameLevelDisplayChangeEventListenersFactory.jcell_instance value))
 
 (define (GameLevelDisplayChangeEventListenersFactory.jinit_0 this)
-    (set-field! f_list this (BasicArrayListD.jnew_0))
+    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
   (void))
 (define (GameLevelDisplayChangeEventListenersFactory.jnew_0)
   (define this (new GameLevelDisplayChangeEventListenersFactory% [jclass "GameLevelDisplayChangeEventListenersFactory"]))

@@ -34,58 +34,58 @@
     (let ([_maxLives JR.null][_index JR.null])
       (let/ec jreturn
         (super jm_updateMeasurement_1 _graphics)
-        (set! _maxLives (send (send this jm_getLifeInterface_0) jm_getMaxlives_0))
+        (set! _maxLives (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0))
         (begin
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index _maxLives)
                 (let/ec jcontinue
-            (vector-set! (get-field f_xArray this) _index (JR.i32 (+ (send this jm_getX_0) (JR.i32 (* _index 16))))))
+            (vector-set! (JR.get-field f_xArray this) _index (JR.i32 (+ (JR.send this jm_getX_0) (JR.i32 (* _index 16))))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))
     (define/override (jm_onDisplayChangeEvent_1 _displayChangeEvent)
     (let ()
       (let/ec jreturn
         (super jm_onDisplayChangeEvent_1 _displayChangeEvent)
-        (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
+        (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this)))))
     (define/override (jm_setX_1 _x)
     (let ()
       (let/ec jreturn
         (super jm_setX_1 _x)
-        (set-field! f_myFontProcessor this (get-field f_updateMyFontProcessor this)))))
+        (JR.set-field! f_myFontProcessor this (JR.get-field f_updateMyFontProcessor this)))))
     (define/public (jm_paint_1 _graphics)
     (let ([_index JR.null])
       (let/ec jreturn
-        (send (get-field f_myFontProcessor this) jm_process_1 _graphics)
+        (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
         (begin
-            (set! _index (send (send this jm_getLifeInterface_0) jm_get_0))
+            (set! _index (JR.send (JR.send this jm_getLifeInterface_0) jm_get_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (send (get-field f_animationInterface this) jm_paintXY_3 _graphics (vector-ref (get-field f_xArray this) _index) (send this jm_getY_0))) (jloop))))))))
+            (JR.send (JR.get-field f_animationInterface this) jm_paintXY_3 _graphics (vector-ref (JR.get-field f_xArray this) _index) (JR.send this jm_getY_0))) (jloop))))))))
     (define/public (jm_paintThreed_1 _graphics)
     (let ()
       (let/ec jreturn (void))))
     (define/public (jm_getLifeInterface_0)
     (let ()
       (let/ec jreturn
-        (jreturn (get-field f_lifeInterface this)))))))
+        (jreturn (JR.get-field f_lifeInterface this)))))))
 (define (LivesHudWidget.jclassValue) LivesHudWidget%)
 (JR.registerType "LivesHudWidget" LivesHudWidget%)
 
 (JR.registerClass! LivesHudWidget% BasicHud% #f)
 
 (define (LivesHudWidget.jinit_4 this _animationInterface _lifeInterface _location _direction)
-  (BasicHud.jinit_4 this _location _direction 2 (get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+  (BasicHud.jinit_4 this _location _direction 2 (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     
     
     (let ([_size JR.null])
       (let/ec jreturn
         (void)
-        (set-field! f_lifeInterface this _lifeInterface)
-        (set! _size (send (send this jm_getLifeInterface_0) jm_getMaxlives_0))
-        (set-field! f_xArray this (JR.newTypedArray #\I 0 _size))
-        (set-field! f_animationInterface this _animationInterface)
-        (set-field! f_updateMaxWidth this (JR.i32 (* (send (get-field f_lifeInterface this) jm_getMaxlives_0) 16)))
-        (set-field! f_updateMaxHeight this 16))))
+        (JR.set-field! f_lifeInterface this _lifeInterface)
+        (set! _size (JR.send (JR.send this jm_getLifeInterface_0) jm_getMaxlives_0))
+        (JR.set-field! f_xArray this (JR.newTypedArray #\I 0 _size))
+        (JR.set-field! f_animationInterface this _animationInterface)
+        (JR.set-field! f_updateMaxWidth this (JR.i32 (* (JR.send (JR.get-field f_lifeInterface this) jm_getMaxlives_0) 16)))
+        (JR.set-field! f_updateMaxHeight this 16))))
 (define (LivesHudWidget.jnew_4 _animationInterface _lifeInterface _location _direction)
   (JR.clinitChain BasicHud%)
   (define this (new LivesHudWidget% [jclass "LivesHudWidget"]))

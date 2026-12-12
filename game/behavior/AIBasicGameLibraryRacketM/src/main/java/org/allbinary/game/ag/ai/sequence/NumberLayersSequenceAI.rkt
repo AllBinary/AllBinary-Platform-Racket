@@ -27,11 +27,11 @@
     (define/override (jm_processAI_1 _allBinaryLayerManager)
     (let ()
       (let/ec jreturn
-        (when (= (send this jm_getIndex_0) 0)
+        (when (= (JR.send this jm_getIndex_0) 0)
             (begin
-            (when (< (send _allBinaryLayerManager jm_getSize_0) (get-field f_numberOfLayersLeft this))
+            (when (< (JR.send _allBinaryLayerManager jm_getSize_0) (JR.get-field f_numberOfLayersLeft this))
                 (begin
-                (send this jm_setIndex_1 1)))))
+                (JR.send this jm_setIndex_1 1)))))
         (super jm_processAI_1 _allBinaryLayerManager))))))
 (define (NumberLayersSequenceAI.jclassValue) NumberLayersSequenceAI%)
 
@@ -43,7 +43,7 @@
     (let ()
       (let/ec jreturn
         (void)
-        (set-field! f_numberOfLayersLeft this _numberOfEnemiesLeft))))
+        (JR.set-field! f_numberOfLayersLeft this _numberOfEnemiesLeft))))
 (define (NumberLayersSequenceAI.jnew_4 _numberOfEnemiesLeft _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
   (JR.clinitChain SequenceAI%)
   (define this (new NumberLayersSequenceAI% [jclass "NumberLayersSequenceAI"]))

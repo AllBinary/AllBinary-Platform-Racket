@@ -36,7 +36,7 @@
 (define (ImageRotationUtil.jsetstatic_instance value) (set! ImageRotationUtil.jcell_instance value))
 
 (define (ImageRotationUtil.jinit_0 this)
-    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     (let ()
       (let/ec jreturn (void))))
 (define (ImageRotationUtil.jnew_0)

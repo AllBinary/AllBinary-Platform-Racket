@@ -33,21 +33,21 @@
     (define/override (jm_paint_1 _graphics)
     (let ([_list JR.null][_touchButton JR.null][_index JR.null])
       (let/ec jreturn
-        (set! _list (send (get-field f_touchButtonFactory this) jm_getList_0))
-        (send (get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (get-field f_foregroundBasicColor this) (get-field f_foregroundColor this))
+        (set! _list (JR.send (JR.get-field f_touchButtonFactory this) jm_getList_0))
+        (JR.send (JR.get-field f_basicSetColorUtil this) jm_setBasicColorP3_3 _graphics (JR.get-field f_foregroundBasicColor this) (JR.get-field f_foregroundColor this))
         (set! _touchButton JR.null)
         (begin
-            (set! _index (send _list jm_size_0))
+            (set! _index (JR.send _list jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _touchButton (vector-ref (get-field f_objectArray _list) _index))
-            (send _touchButton jm_paint_1 _graphics)) (jloop)))))
+            (set! _touchButton (vector-ref (JR.get-field f_objectArray _list) _index))
+            (JR.send _touchButton jm_paint_1 _graphics)) (jloop)))))
         (begin
-            (set! _index (send _list jm_size_0))
+            (set! _index (JR.send _list jm_size_0))
             (let/ec jbreak (let jloop () (when (>= (let ([jvalue (JR.i32 (- _index 1))]) (set! _index jvalue) jvalue) 0)
                 (let/ec jcontinue
-            (set! _touchButton (vector-ref (get-field f_objectArray _list) _index))
-            (send _touchButton jm_paintHint_1 _graphics)) (jloop))))))))))
+            (set! _touchButton (vector-ref (JR.get-field f_objectArray _list) _index))
+            (JR.send _touchButton jm_paintHint_1 _graphics)) (jloop))))))))))
 (define (TouchButtonsPaintable.jclassValue) TouchButtonsPaintable%)
 (JR.registerType "TouchButtonsPaintable" TouchButtonsPaintable%)
 
@@ -57,12 +57,12 @@
   (Paintable.jinit_0 this)
     
     
-    (set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
-    (set-field! f_touchButtonFactory this (TouchButtonFactory.jm_getInstance_0))
+    (JR.set-field! f_basicSetColorUtil this (BasicColorSetUtil.jm_getInstance_0))
+    (JR.set-field! f_touchButtonFactory this (TouchButtonFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
-        (set-field! f_foregroundBasicColor this _basicColor)
-        (set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0)))))
+        (JR.set-field! f_foregroundBasicColor this _basicColor)
+        (JR.set-field! f_foregroundColor this (JR.valueCall _basicColor 'jm_intValue_0)))))
 (define (TouchButtonsPaintable.jnew_1 _basicColor)
   (JR.clinitChain Paintable%)
   (define this (new TouchButtonsPaintable% [jclass "TouchButtonsPaintable"]))
