@@ -24,6 +24,7 @@
 (define SpinnerAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.SpinnerAI")
     (inherit/super jm_processKeyAI_1)
     (field [f_isEven #f])
     (field [f_direction JR.null])
@@ -38,6 +39,7 @@
             (super jm_processKeyAI_1 (Canvas.jstatic_KEY_NUM1))
             (JR.set-field! f_isEven this #t))))))))
 (define (SpinnerAI.jclassValue) SpinnerAI%)
+(JR.registerType "SpinnerAI" SpinnerAI%)
 
 (JR.registerClass! SpinnerAI% BasicAI% #f)
 

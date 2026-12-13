@@ -25,12 +25,14 @@
 (define SpinnerAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.SpinnerAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_direction JR.null])
       (let/ec jreturn
         (set! _direction (JR.typedArray #\I (vector (Canvas.jstatic_LEFT))))
         (jreturn (SpinnerAI.jnew_3 _direction _ownerLayerInterface _gameInput)))))))
 (define (SpinnerAIFactory.jclassValue) SpinnerAIFactory%)
+(JR.registerType "SpinnerAIFactory" SpinnerAIFactory%)
 
 (define (SpinnerAIFactory.jinit_0 this)
   (void))

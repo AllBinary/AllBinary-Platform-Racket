@@ -25,6 +25,7 @@
 (define MotionInputMappingEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.mapping.MotionInputMappingEventListener")
     (define/public (jm_onEvent_1 _eventObject)
     (let ()
       (let/ec jreturn
@@ -33,6 +34,7 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (MotionInputMappingEventListener.jclassValue) MotionInputMappingEventListener%)
+(JR.registerType "MotionInputMappingEventListener" MotionInputMappingEventListener%)
 
 (define (MotionInputMappingEventListener.jinit_0 this)
   (void))

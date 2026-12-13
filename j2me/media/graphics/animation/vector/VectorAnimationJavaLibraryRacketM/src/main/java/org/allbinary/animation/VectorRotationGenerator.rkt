@@ -29,6 +29,7 @@
 (define VectorRotationGenerator%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorRotationGenerator")
     (field [f_logUtil JR.null])
     (field [f_vectorAnimationUtil JR.null])
     (field [f_angleFactory JR.null])
@@ -39,10 +40,10 @@
     (define/public (jm_getInstanceFrames_4 _width _height _points _frames)
     (let ([_totalAngle JR.null][_angleIncrement JR.null][_pointsBasicArrayList JR.null][_pointBasicArrayList JR.null][_pointFactory JR.null][_size JR.null][_index JR.null][_newPoints JR.null][_commonStrings JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
             (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this (JR.get-field f_GET_INSTANCE _commonStrings) _e)
-            (jreturn (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0))))])
+            (jreturn (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))))])
             (set! _totalAngle (JR.get-field f_TOTAL_ANGLE (JR.get-field f_angleFactory this)))
             (set! _angleIncrement (JR.idiv _totalAngle _frames))
             (set! _pointsBasicArrayList (BasicArrayListS.jnew_1 (JR.idiv _totalAngle _angleIncrement)))
@@ -72,6 +73,7 @@
         (JR.send _graphicsPipe jm_translate_2 (arithmetic-shift _width (- (bitwise-and 1 31))) (arithmetic-shift _height (- (bitwise-and 1 31))))
         (jreturn (JR.send _graphicsPipe jm_getMatrix_0)))))))
 (define (VectorRotationGenerator.jclassValue) VectorRotationGenerator%)
+(JR.registerType "VectorRotationGenerator" VectorRotationGenerator%)
 
 (define VectorRotationGenerator.jcell_instance 'jnone)
 (define (VectorRotationGenerator.jstatic_instance)
@@ -80,9 +82,9 @@
 (define (VectorRotationGenerator.jsetstatic_instance value) (set! VectorRotationGenerator.jcell_instance value))
 
 (define (VectorRotationGenerator.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
-    (JR.set-field! f_angleFactory this (AngleFactory.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
+    (set-field! f_angleFactory this (AngleFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (VectorRotationGenerator.jnew_0)

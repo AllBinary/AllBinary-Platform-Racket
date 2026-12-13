@@ -28,6 +28,7 @@
 (define NumberOnOwnGroupSequenceAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.NumberOnOwnGroupSequenceAIFactory")
     (field [f_logUtil JR.null])
     (define/public (jm_getInstance_4 _hashtable _artificialIntelligenceInterface _ownerLayerInterface _gameInput)
     (let ([_integerArray JR.null][_list JR.null][_integerCanBeNull JR.null][_index JR.null][_stringBuffer JR.null][_commonStrings JR.null][_numberOnSameTeam JR.null])
@@ -67,9 +68,10 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn (NumberOnOwnGroupSequenceAI.jnew_4 _numberOnSameTeam _artificialIntelligenceInterface _ownerLayerInterface _gameInput)))))))
 (define (NumberOnOwnGroupSequenceAIFactory.jclassValue) NumberOnOwnGroupSequenceAIFactory%)
+(JR.registerType "NumberOnOwnGroupSequenceAIFactory" NumberOnOwnGroupSequenceAIFactory%)
 
 (define (NumberOnOwnGroupSequenceAIFactory.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (NumberOnOwnGroupSequenceAIFactory.jnew_0)
   (define this (new NumberOnOwnGroupSequenceAIFactory% [jclass "NumberOnOwnGroupSequenceAIFactory"]))

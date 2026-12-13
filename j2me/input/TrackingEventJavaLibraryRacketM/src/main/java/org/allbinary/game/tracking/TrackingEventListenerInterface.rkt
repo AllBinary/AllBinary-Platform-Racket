@@ -23,9 +23,11 @@
 (define TrackingEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.TrackingEventListenerInterface")
     (define/public (jm_onMovement_1 _trackingEvent)
       (raise (JR.newException "AbstractMethodError" "onMovement")))))
 (define (TrackingEventListenerInterface.jclassValue) TrackingEventListenerInterface%)
+(JR.registerType "TrackingEventListenerInterface" TrackingEventListenerInterface%)
 
 (define (TrackingEventListenerInterface.jinit_0 this)
   (void))

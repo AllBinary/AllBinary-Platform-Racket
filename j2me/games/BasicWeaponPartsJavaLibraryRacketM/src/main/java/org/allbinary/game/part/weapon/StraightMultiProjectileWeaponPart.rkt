@@ -51,11 +51,11 @@
             (set! _index 0)
             (let/ec jbreak (let jloop () (when (< _index (JR.get-field f_total this))
                 (let/ec jcontinue
-            (set! _sine (JR.i64 (* _next (JR.send (JR.get-field f_noDecimalTrigTable this) jm_sin_1 _angle))))
-            (set! _beamX (JR.i32 (JR.ldiv _sine (JR.get-field f_SCALE (JR.get-field f_noDecimalTrigTable this)))))
-            (set! _cosine (JR.i64 (* _next (JR.send (JR.get-field f_noDecimalTrigTable this) jm_cos_1 _angle))))
-            (set! _beamY (JR.i32 (- (JR.i32 (JR.ldiv _cosine (JR.get-field f_SCALE (JR.get-field f_noDecimalTrigTable this)))))))
-            (set! _weaponLayer (JR.send (JR.get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface (JR.i32 (+ _x _beamX)) (JR.i32 (+ _y _beamY)) 0 _angle _otherAngle _weaponProperties _scoreableInterface))
+            (set! _sine (JR.castIntegral 'LONG (JR.i64 (* _next (JR.send (JR.get-field f_noDecimalTrigTable this) jm_sin_1 (JR.castIntegral 'INT _angle))))))
+            (set! _beamX (JR.castIntegral 'INT (JR.ldiv _sine (JR.get-field f_SCALE (JR.get-field f_noDecimalTrigTable this)))))
+            (set! _cosine (JR.castIntegral 'LONG (JR.i64 (* _next (JR.send (JR.get-field f_noDecimalTrigTable this) jm_cos_1 (JR.castIntegral 'INT _angle))))))
+            (set! _beamY (JR.i32 (- (JR.castIntegral 'INT (JR.ldiv _cosine (JR.get-field f_SCALE (JR.get-field f_noDecimalTrigTable this)))))))
+            (set! _weaponLayer (JR.send (JR.get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 _sourceLayerInterface (JR.i32 (+ _x _beamX)) (JR.i32 (+ _y _beamY)) 0 (JR.castIntegral 'INT _angle) (JR.castIntegral 'INT _otherAngle) _weaponProperties _scoreableInterface))
             (JR.send _allbinaryLayerManager jm_append_1 _weaponLayer)
             (set! _next (JR.i32 (+ _next _increment))))
                 (set! _index (JR.i32 (+ _index 1))) (jloop))))))))))
@@ -68,7 +68,7 @@
   (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
     
     
-    (JR.set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
+    (set-field! f_noDecimalTrigTable this (NoDecimalTrigTable.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

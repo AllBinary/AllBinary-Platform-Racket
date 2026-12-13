@@ -31,6 +31,7 @@
 (define AllBinaryVisualDebugVibration%
   (class AllBinaryVibrationME%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.AllBinaryVisualDebugVibration")
     (field [f_displayInfoSingleton JR.null])
     (field [f_timeDelayHelper JR.null])
     (field [f_VIBRATING JR.null])
@@ -56,16 +57,17 @@
             (JR.send (JR.get-field f_myFontProcessor this) jm_process_1 _graphics)
             (JR.send _graphics jm_drawString_4 (JR.get-field f_VIBRATING this) (JR.i32 (- (JR.send (JR.get-field f_displayInfoSingleton this) jm_getLastHalfWidth_0) (arithmetic-shift (JR.get-field f_width this) (- (bitwise-and 1 31))))) 0 (JR.get-field f_anchor this)))))))))
 (define (AllBinaryVisualDebugVibration.jclassValue) AllBinaryVisualDebugVibration%)
+(JR.registerType "AllBinaryVisualDebugVibration" AllBinaryVisualDebugVibration%)
 
 (JR.registerClass! AllBinaryVisualDebugVibration% AllBinaryVibrationME% #f)
 
 (define (AllBinaryVisualDebugVibration.jinit_0 this)
   (AllBinaryVibrationME.jinit_0 this)
-    (JR.set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
-    (JR.set-field! f_VIBRATING this "Vibrating")
-    (JR.set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
-    (JR.set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
+    (set-field! f_displayInfoSingleton this (DisplayInfoSingleton.jm_getInstance_0))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 (Integer.jstatic_MAX_VALUE)))
+    (set-field! f_VIBRATING this "Vibrating")
+    (set-field! f_myFontProcessor this (UpdateMyFontProcessor.jnew_1 this))
+    (set-field! f_anchor this (Anchor.jstatic_TOP_LEFT))
     
   (void))
 (define (AllBinaryVisualDebugVibration.jnew_0)

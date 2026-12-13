@@ -24,12 +24,14 @@
 (define CancelTouchButtonInputFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.CancelTouchButtonInputFactory")
     (field [f_cancelInputArray JR.null])
     (define/public (jm_getCancel_1 _touchButtonInput)
     (let ()
       (let/ec jreturn
         (jreturn (vector-ref (JR.get-field f_cancelInputArray this) (JR.send _touchButtonInput jm_getId_0))))))))
 (define (CancelTouchButtonInputFactory.jclassValue) CancelTouchButtonInputFactory%)
+(JR.registerType "CancelTouchButtonInputFactory" CancelTouchButtonInputFactory%)
 
 (define CancelTouchButtonInputFactory.jcell_instance 'jnone)
 (define (CancelTouchButtonInputFactory.jstatic_instance)
@@ -38,7 +40,7 @@
 (define (CancelTouchButtonInputFactory.jsetstatic_instance value) (set! CancelTouchButtonInputFactory.jcell_instance value))
 
 (define (CancelTouchButtonInputFactory.jinit_0 this)
-    (JR.set-field! f_cancelInputArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
+    (set-field! f_cancelInputArray this (JR.newArray JR.null (JR.get-field f_MAX (InputFactory.jm_getInstance_0))))
     (let ([_basicTouchInputFactory JR.null][_index JR.null])
       (let/ec jreturn
         (set! _basicTouchInputFactory (BasicTouchInputFactory.jm_getInstance_0))
@@ -48,10 +50,10 @@
                 (let/ec jcontinue
             (vector-set! (JR.get-field f_cancelInputArray this) _index (JR.get-field f_NONE _basicTouchInputFactory)))
                 (set! _index (JR.i32 (- _index 1))) (jloop)))))
-        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_UP _basicTouchInputFactory)) (JR.get-field f_DOWN _basicTouchInputFactory))
-        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_DOWN _basicTouchInputFactory)) (JR.get-field f_UP _basicTouchInputFactory))
-        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_LEFT _basicTouchInputFactory)) (JR.get-field f_RIGHT _basicTouchInputFactory))
-        (vector-set! (JR.get-field f_cancelInputArray this) (JR.className (JR.get-field f_RIGHT _basicTouchInputFactory)) (JR.get-field f_LEFT _basicTouchInputFactory)))))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.send (JR.get-field f_UP _basicTouchInputFactory) jm_getId_0) (JR.get-field f_DOWN _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.send (JR.get-field f_DOWN _basicTouchInputFactory) jm_getId_0) (JR.get-field f_UP _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.send (JR.get-field f_LEFT _basicTouchInputFactory) jm_getId_0) (JR.get-field f_RIGHT _basicTouchInputFactory))
+        (vector-set! (JR.get-field f_cancelInputArray this) (JR.send (JR.get-field f_RIGHT _basicTouchInputFactory) jm_getId_0) (JR.get-field f_LEFT _basicTouchInputFactory)))))
 (define (CancelTouchButtonInputFactory.jnew_0)
   (define this (new CancelTouchButtonInputFactory% [jclass "CancelTouchButtonInputFactory"]))
   (CancelTouchButtonInputFactory.jinit_0 this)

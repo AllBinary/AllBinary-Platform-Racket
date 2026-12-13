@@ -9,6 +9,7 @@
 (define OpenGLGLU%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.platform.opengl.OpenGLGLU")
     (define/public (jm_gluLookAt_10 _gl _eyeX _eyeY _eyeZ _centerX _centerY _centerZ _upX _upY _upZ)
     (let ()
       (let/ec jreturn
@@ -26,6 +27,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLGLU.jclassValue) OpenGLGLU%)
+(JR.registerType "OpenGLGLU" OpenGLGLU%)
 
 (define OpenGLGLU.jcell_instance 'jnone)
 (define (OpenGLGLU.jstatic_instance)

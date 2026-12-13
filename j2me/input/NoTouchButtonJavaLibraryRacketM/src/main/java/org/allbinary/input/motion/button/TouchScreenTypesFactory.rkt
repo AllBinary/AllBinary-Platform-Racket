@@ -22,11 +22,13 @@
 (define TouchScreenTypesFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchScreenTypesFactory")
     (field [f_FINGER JR.null])
     (field [f_NOTOUCH JR.null])
     (field [f_STYLUS JR.null])
     (field [f_UNDEFINED JR.null])))
 (define (TouchScreenTypesFactory.jclassValue) TouchScreenTypesFactory%)
+(JR.registerType "TouchScreenTypesFactory" TouchScreenTypesFactory%)
 
 (define TouchScreenTypesFactory.jcell_instance 'jnone)
 (define (TouchScreenTypesFactory.jstatic_instance)
@@ -35,10 +37,10 @@
 (define (TouchScreenTypesFactory.jsetstatic_instance value) (set! TouchScreenTypesFactory.jcell_instance value))
 
 (define (TouchScreenTypesFactory.jinit_0 this)
-    (JR.set-field! f_FINGER this (TouchScreenType.jnew_1 "Finger"))
-    (JR.set-field! f_NOTOUCH this (TouchScreenType.jnew_1 "No Touch"))
-    (JR.set-field! f_STYLUS this (TouchScreenType.jnew_1 "Stylus"))
-    (JR.set-field! f_UNDEFINED this (TouchScreenType.jnew_1 "Undefined"))
+    (set-field! f_FINGER this (TouchScreenType.jnew_1 "Finger"))
+    (set-field! f_NOTOUCH this (TouchScreenType.jnew_1 "No Touch"))
+    (set-field! f_STYLUS this (TouchScreenType.jnew_1 "Stylus"))
+    (set-field! f_UNDEFINED this (TouchScreenType.jnew_1 "Undefined"))
   (void))
 (define (TouchScreenTypesFactory.jnew_0)
   (define this (new TouchScreenTypesFactory% [jclass "TouchScreenTypesFactory"]))

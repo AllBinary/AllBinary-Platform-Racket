@@ -26,6 +26,7 @@
 (define IndependentVectorExplosionRotationAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.IndependentVectorExplosionRotationAnimationFactory")
     (field [f_framePoints JR.null])
     (field [f_vectorInfo JR.null])
     (field [f_basicColor JR.null])
@@ -46,13 +47,14 @@
         (set! _points (JR.send (JR.get-field f_vectorExplosionGenerator this) jm_getInstance_3 (vector-ref (JR.get-field f_framePoints this) _frame) 6 (JR.get-field f_ROTATION (JR.get-field f_vectorExplosionGenerator this))))
         (jreturn (JR.send (JR.get-field f_vectorAnimationFactoryInterface this) jm_getInstance_2 _points (JR.get-field f_basicColor this))))))))
 (define (IndependentVectorExplosionRotationAnimationFactory.jclassValue) IndependentVectorExplosionRotationAnimationFactory%)
+(JR.registerType "IndependentVectorExplosionRotationAnimationFactory" IndependentVectorExplosionRotationAnimationFactory%)
 
 (define (IndependentVectorExplosionRotationAnimationFactory.jinit_3 this _vectorInfo _basicColor _vectorAnimationFactoryInterface)
-    (JR.set-field! f_framePoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_framePoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
     
     
     
-    (JR.set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
+    (set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (JR.set-field! f_vectorInfo this _vectorInfo)

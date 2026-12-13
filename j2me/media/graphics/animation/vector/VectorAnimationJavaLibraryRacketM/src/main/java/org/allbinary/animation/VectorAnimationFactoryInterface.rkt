@@ -21,9 +21,11 @@
 (define VectorAnimationFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimationFactoryInterface")
     (define/public (jm_getInstance_2 _points _basicColor)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (VectorAnimationFactoryInterface.jclassValue) VectorAnimationFactoryInterface%)
+(JR.registerType "VectorAnimationFactoryInterface" VectorAnimationFactoryInterface%)
 
 (define (VectorAnimationFactoryInterface.jinit_0 this)
   (void))

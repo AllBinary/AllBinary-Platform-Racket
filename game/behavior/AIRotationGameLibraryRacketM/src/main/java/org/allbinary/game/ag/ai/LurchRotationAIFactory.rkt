@@ -24,11 +24,13 @@
 (define LurchRotationAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.LurchRotationAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (LurchRotationAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (LurchRotationAIFactory.jclassValue) LurchRotationAIFactory%)
+(JR.registerType "LurchRotationAIFactory" LurchRotationAIFactory%)
 
 (define (LurchRotationAIFactory.jinit_0 this)
   (void))

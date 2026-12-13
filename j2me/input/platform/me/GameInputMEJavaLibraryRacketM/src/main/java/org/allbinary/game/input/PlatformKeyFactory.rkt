@@ -24,6 +24,7 @@
 (define PlatformKeyFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.PlatformKeyFactory")
     (define/public (jm_getString_1 _keyCode)
     (let ()
       (let/ec jreturn
@@ -61,6 +62,7 @@
       (let/ec jreturn
         (jreturn (JR.send (J2MEKeyFactory.jm_getInstance_0) jm_isEnter_1 _input)))))))
 (define (PlatformKeyFactory.jclassValue) PlatformKeyFactory%)
+(JR.registerType "PlatformKeyFactory" PlatformKeyFactory%)
 
 (define PlatformKeyFactory.jcell_instance 'jnone)
 (define (PlatformKeyFactory.jstatic_instance)

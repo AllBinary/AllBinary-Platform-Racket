@@ -25,11 +25,13 @@
 (define TrackingEventFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.TrackingEventFactory")
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (TrackingEvent.jnew_1 (TrackingEventHandler.jm_getInstance_0))))))))
 (define (TrackingEventFactory.jclassValue) TrackingEventFactory%)
+(JR.registerType "TrackingEventFactory" TrackingEventFactory%)
 
 (define (TrackingEventFactory.jinit_0 this)
     (let ()

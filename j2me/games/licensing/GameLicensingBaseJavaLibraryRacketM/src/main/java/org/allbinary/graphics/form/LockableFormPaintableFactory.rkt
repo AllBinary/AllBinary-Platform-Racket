@@ -24,12 +24,14 @@
 (define LockableFormPaintableFactory%
   (class ItemPaintableFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.graphics.form.LockableFormPaintableFactory")
     (field [f_lockedIndex 0])
     (define/override (jm_getInstanceItemPaintable_1 _paintableForm)
     (let ()
       (let/ec jreturn
         (jreturn (LockablePaintable.jnew_1 (JR.get-field f_lockedIndex this))))))))
 (define (LockableFormPaintableFactory.jclassValue) LockableFormPaintableFactory%)
+(JR.registerType "LockableFormPaintableFactory" LockableFormPaintableFactory%)
 
 (JR.registerClass! LockableFormPaintableFactory% ItemPaintableFactory% #f)
 

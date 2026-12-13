@@ -29,6 +29,7 @@
 (define DiveAndDirectionalTrackingAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_visitorCanBeNull JR.null][_hashtable2 JR.null][_artificialIntelligenceInterface JR.null])
       (let/ec jreturn
@@ -41,6 +42,7 @@
         (set! _artificialIntelligenceInterface (JR.send (BasicRandomAIFactory.jnew_0) jm_getInstance_3 _hashtable2 _ownerLayerInterface _gameInput))
         (jreturn (DiveAndDirectionalTrackingAI.jnew_4 _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitorCanBeNull)))))))
 (define (DiveAndDirectionalTrackingAIFactory.jclassValue) DiveAndDirectionalTrackingAIFactory%)
+(JR.registerType "DiveAndDirectionalTrackingAIFactory" DiveAndDirectionalTrackingAIFactory%)
 
 (define (DiveAndDirectionalTrackingAIFactory.jinit_0 this)
   (void))

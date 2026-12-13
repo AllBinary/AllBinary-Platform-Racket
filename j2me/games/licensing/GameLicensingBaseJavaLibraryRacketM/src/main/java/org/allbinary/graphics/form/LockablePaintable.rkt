@@ -50,7 +50,7 @@
 
 (define (LockablePaintable.jinit_1 this _lockedIndex)
   (ItemPaintable.jinit_0 this)
-    (JR.set-field! f_animation this (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getInstance_1 0))
+    (set-field! f_animation this (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_LOCKED_DEMO_GAME_FEATURE_RESOURCE (LockedResources.jm_getInstance_0))) jm_getInstance_1 0))
     
     (let ()
       (let/ec jreturn

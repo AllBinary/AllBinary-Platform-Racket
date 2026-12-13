@@ -22,8 +22,10 @@
 
 (define DropWeaponSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ag.weapon.media.audio.DropWeaponSound")))
 (define (DropWeaponSound.jclassValue) DropWeaponSound%)
+(JR.registerType "DropWeaponSound" DropWeaponSound%)
 
 (JR.registerClass! DropWeaponSound% CompositeSound% #f)
 

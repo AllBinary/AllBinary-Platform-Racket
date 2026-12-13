@@ -71,11 +71,11 @@
 
 (define (BasicRandomAI.jinit_4 this _ownerLayerInterface _gameInput _inputProbability _visitor)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (JR.set-field! f_i_random this 0)
+    (set-field! f_i_random this 0)
     
     
-    (JR.set-field! f_keyArray this (JR.typedArray #\I (vector (Canvas.jstatic_UP) (Canvas.jstatic_DOWN) (Canvas.jstatic_LEFT) (Canvas.jstatic_RIGHT) (Canvas.jstatic_KEY_NUM1) (Canvas.jstatic_KEY_NUM7) (Canvas.jstatic_KEY_NUM9))))
-    (JR.set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
+    (set-field! f_keyArray this (JR.typedArray #\I (vector (Canvas.jstatic_UP) (Canvas.jstatic_DOWN) (Canvas.jstatic_LEFT) (Canvas.jstatic_RIGHT) (Canvas.jstatic_KEY_NUM1) (Canvas.jstatic_KEY_NUM7) (Canvas.jstatic_KEY_NUM9))))
+    (set-field! f_myRandomFactory this (MyRandomFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void)

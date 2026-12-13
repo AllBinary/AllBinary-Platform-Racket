@@ -98,9 +98,9 @@
 
 (define (PickupLayer.jinit_7 this _name _remoteInfo _total _pickedUpLayerInterfaceFactoryInterface _animationInterface _rectangle _viewPosition)
   (MultiPlayerGameLayer.jinit_5 this _remoteInfo (JR.get-field f_NONE_ARRAY (BasicGroupFactory.jm_getInstance_0)) _name _rectangle _viewPosition)
-    (JR.set-field! f_pickedUpLayerInterfaceFactoryInterface this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
+    (set-field! f_pickedUpLayerInterfaceFactoryInterface this (CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY))
     
-    (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
     (let ()
       (let/ec jreturn
         (void)

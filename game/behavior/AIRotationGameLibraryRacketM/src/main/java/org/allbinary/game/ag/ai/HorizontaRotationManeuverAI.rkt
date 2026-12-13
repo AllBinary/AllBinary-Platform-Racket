@@ -120,8 +120,8 @@
 
 (define (HorizontaRotationManeuverAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (JR.set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 10 (Integer.jstatic_MAX_VALUE)))
-    (JR.set-field! f_currentSpeedDivisor this 5)
+    (set-field! f_circularIndexUtil this (CircularIndexUtil.jm_createInstanceAt_2 10 (Integer.jstatic_MAX_VALUE)))
+    (set-field! f_currentSpeedDivisor this 5)
     
     
     

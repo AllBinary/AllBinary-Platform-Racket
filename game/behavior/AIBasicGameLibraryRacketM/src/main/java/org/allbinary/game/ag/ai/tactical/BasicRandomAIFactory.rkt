@@ -26,6 +26,7 @@
 (define BasicRandomAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.tactical.BasicRandomAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ([_visitor JR.null][_inputProbability JR.null])
       (let/ec jreturn
@@ -36,6 +37,7 @@
         (set! _inputProbability (JR.send _hashtable jm_get_1 (InputProbability.jstatic_INPUT_PROBABILITY)))
         (jreturn (BasicRandomAI.jnew_4 _ownerLayerInterface _gameInput _inputProbability _visitor)))))))
 (define (BasicRandomAIFactory.jclassValue) BasicRandomAIFactory%)
+(JR.registerType "BasicRandomAIFactory" BasicRandomAIFactory%)
 
 (define (BasicRandomAIFactory.jinit_0 this)
   (void))

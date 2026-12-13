@@ -20,8 +20,10 @@
 
 (define MineVectorData%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.vector.MineVectorData")))
 (define (MineVectorData.jclassValue) MineVectorData%)
+(JR.registerType "MineVectorData" MineVectorData%)
 
 (define MineVectorData.jcell_points 'jnone)
 (define (MineVectorData.jstatic_points)

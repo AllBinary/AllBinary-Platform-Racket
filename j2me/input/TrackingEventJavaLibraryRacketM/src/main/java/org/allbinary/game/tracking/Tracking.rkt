@@ -21,10 +21,12 @@
 (define Tracking%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.Tracking")
     (define/public (jm_paint_1 _graphics)
     (let ()
       (let/ec jreturn (void))))))
 (define (Tracking.jclassValue) Tracking%)
+(JR.registerType "Tracking" Tracking%)
 
 (define (Tracking.jinit_0 this)
     (let ()

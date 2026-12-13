@@ -21,8 +21,10 @@
 
 (define TouchButtonsPaintableCompositeFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchButtonsPaintableCompositeFactory")))
 (define (TouchButtonsPaintableCompositeFactory.jclassValue) TouchButtonsPaintableCompositeFactory%)
+(JR.registerType "TouchButtonsPaintableCompositeFactory" TouchButtonsPaintableCompositeFactory%)
 
 (define (TouchButtonsPaintableCompositeFactory.jinit_0 this)
   (void))

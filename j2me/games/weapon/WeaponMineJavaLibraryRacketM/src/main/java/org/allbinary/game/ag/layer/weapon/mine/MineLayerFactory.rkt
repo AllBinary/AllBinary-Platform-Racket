@@ -24,12 +24,14 @@
 (define MineLayerFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.weapon.mine.MineLayerFactory")
     (field [f_viewPositionFactoryInterface JR.null])
     (define/public (jm_getInstance_0)
     (let ()
       (let/ec jreturn
         (jreturn (MineLayer.jnew_1 (JR.send (JR.get-field f_viewPositionFactoryInterface this) jm_getInstance_0))))))))
 (define (MineLayerFactory.jclassValue) MineLayerFactory%)
+(JR.registerType "MineLayerFactory" MineLayerFactory%)
 
 (define (MineLayerFactory.jinit_1 this _viewPositionFactoryInterface)
     

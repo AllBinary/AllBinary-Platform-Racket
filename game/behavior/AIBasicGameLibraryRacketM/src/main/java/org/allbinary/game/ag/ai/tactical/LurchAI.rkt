@@ -25,6 +25,7 @@
 (define LurchAI%
   (class BasicAI%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.tactical.LurchAI")
     (inherit/super jm_processKeyAI_1)
     (field [f_currentRelativeAngle 0])
     (field [f_currentSpeed 0])
@@ -87,12 +88,13 @@
             (set! _y (JR.i32 (+ _y (JR.i32 (+ (JR.send _ownerLayerInterface jm_getHeight_0) 1)))))))
         (JR.send _ownerLayerInterface jm_setPosition_3 (JR.send _ownerLayerInterface jm_getXP_0) _y (JR.send _ownerLayerInterface jm_getZP_0)))))))
 (define (LurchAI.jclassValue) LurchAI%)
+(JR.registerType "LurchAI" LurchAI%)
 
 (JR.registerClass! LurchAI% BasicAI% #f)
 
 (define (LurchAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (JR.set-field! f_currentRelativeAngle this 0)
+    (set-field! f_currentRelativeAngle this 0)
     
     (let ()
       (let/ec jreturn

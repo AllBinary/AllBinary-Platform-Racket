@@ -10,8 +10,10 @@
 
 (define GL10%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.opengles.GL10")))
 (define (GL10.jclassValue) GL10%)
+(JR.registerType "GL10" GL10%)
 
 (define (GL10.jinit_0 this)
   (void))

@@ -8,8 +8,10 @@
 
 (define EGLConfig%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "javax.microedition.khronos.egl.EGLConfig")))
 (define (EGLConfig.jclassValue) EGLConfig%)
+(JR.registerType "EGLConfig" EGLConfig%)
 
 (define (EGLConfig.jinit_0 this)
     (let ()

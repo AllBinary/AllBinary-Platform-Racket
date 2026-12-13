@@ -22,8 +22,10 @@
 
 (define GyroSensorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.gyro.GyroSensorFactory")))
 (define (GyroSensorFactory.jclassValue) GyroSensorFactory%)
+(JR.registerType "GyroSensorFactory" GyroSensorFactory%)
 
 (define GyroSensorFactory.jcell_allBinaryGyroSensor 'jnone)
 (define (GyroSensorFactory.jstatic_allBinaryGyroSensor)

@@ -26,6 +26,7 @@
 (define BasicProbabilityAIDataFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.BasicProbabilityAIDataFactory")
     (define/public (jm_getInstance_0)
     (let ([_likelyhoodIntegerArray JR.null][_smallIntegerSingletonFactory JR.null][_repeatLikelyhoodIntegerArray JR.null][_inputProbability JR.null])
       (let/ec jreturn
@@ -56,6 +57,7 @@
         (set! _inputProbability (InputProbability.jnew_4 _likelyhoodIntegerArray _repeatLikelyhoodIntegerArray 42 (NoTimeDelayHelper.jstatic_SINGLETON)))
         (jreturn (JR.send _inputProbability jm_toHashtable_0)))))))
 (define (BasicProbabilityAIDataFactory.jclassValue) BasicProbabilityAIDataFactory%)
+(JR.registerType "BasicProbabilityAIDataFactory" BasicProbabilityAIDataFactory%)
 
 (define (BasicProbabilityAIDataFactory.jinit_0 this)
   (void))

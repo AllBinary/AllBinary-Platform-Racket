@@ -25,8 +25,10 @@
 ;ActualPlatform
 (define PreLogUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.PreLogUtil")))
 (define (PreLogUtil.jclassValue) PreLogUtil%)
+(JR.registerType "PreLogUtil" PreLogUtil%)
 
 (define PreLogUtil.jcell_LOG_SUCCESS 'jnone)
 (define (PreLogUtil.jstatic_LOG_SUCCESS)
@@ -51,9 +53,9 @@
     (let ([_className JR.null][_message JR.null])
       (let/ec jreturn
         (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (when (not (JR.null? (JR.className _anyType)))
+        (when (not (JR.null? (JR.javaClass _anyType)))
             (begin
-            (set! _className (JR.className _anyType))))
+            (set! _className (JR.copyString (JR.javaClass _anyType)))))
         (set! _message (JR.send (LogFormatUtil.jm_getInstance_0) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (PreLogUtil.jstatic_LOG_SUCCESS))
         (JR.println _message))))
@@ -73,7 +75,7 @@
 (define (PreLogUtil.jm_getClassName_1 _anyType)
     (let ()
       (let/ec jreturn
-        (jreturn (JR.className _anyType)))))
+        (jreturn (JR.javaClass _anyType)))))
 
 
 

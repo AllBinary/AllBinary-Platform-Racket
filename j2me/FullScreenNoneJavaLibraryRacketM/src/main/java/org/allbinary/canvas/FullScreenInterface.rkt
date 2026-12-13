@@ -20,8 +20,10 @@
 
 (define FullScreenInterface%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.FullScreenInterface")))
 (define (FullScreenInterface.jclassValue) FullScreenInterface%)
+(JR.registerType "FullScreenInterface" FullScreenInterface%)
 
 (define (FullScreenInterface.jinit_0 this)
   (void))

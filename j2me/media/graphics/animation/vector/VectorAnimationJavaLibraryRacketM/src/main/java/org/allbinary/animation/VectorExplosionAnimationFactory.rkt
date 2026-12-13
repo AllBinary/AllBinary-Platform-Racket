@@ -26,6 +26,7 @@
 (define VectorExplosionAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorExplosionAnimationFactory")
     (field [f_vectorExplosionGenerator JR.null])
     (field [f_basicColor JR.null])
     (field [f_animationBehaviorFactory JR.null])
@@ -46,10 +47,11 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_basicColor this)))))))
 (define (VectorExplosionAnimationFactory.jclassValue) VectorExplosionAnimationFactory%)
+(JR.registerType "VectorExplosionAnimationFactory" VectorExplosionAnimationFactory%)
 
 (define (VectorExplosionAnimationFactory.jinit_2 this _basicColor _animationBehaviorFactory)
-    (JR.set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_vectorExplosionGenerator this (VectorExplosionGenerator.jm_getInstance_0))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

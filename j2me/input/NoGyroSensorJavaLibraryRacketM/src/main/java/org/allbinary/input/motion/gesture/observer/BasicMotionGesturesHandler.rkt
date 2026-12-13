@@ -23,12 +23,14 @@
 (define BasicMotionGesturesHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_baseMotionGestureEventListener JR.null])
       (let/ec jreturn
         (set! _baseMotionGestureEventListener _eventListenerInterface)
         (JR.send _baseMotionGestureEventListener jm_onMotionGestureEvent_1 _eventObject))))))
 (define (BasicMotionGesturesHandler.jclassValue) BasicMotionGesturesHandler%)
+(JR.registerType "BasicMotionGesturesHandler" BasicMotionGesturesHandler%)
 
 (JR.registerClass! BasicMotionGesturesHandler% BasicEventHandler% #f)
 

@@ -27,6 +27,7 @@
 (define GameKeyCompleteMotionGestureInputEvent%
   (class CompleteMotionGestureInputEvent%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.motion.action.GameKeyCompleteMotionGestureInputEvent")
     (field [f_gameKey JR.null])
     (field [f_gameKeyEvent JR.null])
     (define/public (jm_getSourceId_0)
@@ -53,13 +54,14 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_gameKey this)))))))
 (define (GameKeyCompleteMotionGestureInputEvent.jclassValue) GameKeyCompleteMotionGestureInputEvent%)
+(JR.registerType "GameKeyCompleteMotionGestureInputEvent" GameKeyCompleteMotionGestureInputEvent%)
 
 (JR.registerClass! GameKeyCompleteMotionGestureInputEvent% CompleteMotionGestureInputEvent% #f)
 
 (define (GameKeyCompleteMotionGestureInputEvent.jinit_3 this _name _motionGestureInput _inputToGameKeyMapping)
   (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
-    (JR.set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
-    (JR.set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
+    (set-field! f_gameKey this (GameKey.jstatic_NULL_GAME_KEY))
+    (set-field! f_gameKeyEvent this (GameKeyEvent.jstatic_NONE))
     (let ()
       (let/ec jreturn
         (void))))

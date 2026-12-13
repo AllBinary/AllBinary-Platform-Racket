@@ -20,8 +20,10 @@
 
 (define HealthVectorData%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ag.game.vector.HealthVectorData")))
 (define (HealthVectorData.jclassValue) HealthVectorData%)
+(JR.registerType "HealthVectorData" HealthVectorData%)
 
 (define HealthVectorData.jcell_points 'jnone)
 (define (HealthVectorData.jstatic_points)

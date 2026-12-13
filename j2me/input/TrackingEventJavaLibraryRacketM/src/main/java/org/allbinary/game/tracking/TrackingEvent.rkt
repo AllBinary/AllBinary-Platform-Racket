@@ -26,6 +26,7 @@
 (define TrackingEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.TrackingEvent")
     (field [f_layerInterface JR.null])
     (define/public (jm_init_1 _anyType)
     (let ()
@@ -52,12 +53,13 @@
         (JR.send _stringBuffer jm_append_1 (JR.send (JR.get-field f_layerInterface this) jm_toString_0))
         (jreturn (JR.send _stringBuffer jm_toString_0)))))))
 (define (TrackingEvent.jclassValue) TrackingEvent%)
+(JR.registerType "TrackingEvent" TrackingEvent%)
 
 (JR.registerClass! TrackingEvent% AllBinaryEventObject% #f)
 
 (define (TrackingEvent.jinit_1 this _allBinaryLayerInterface)
   (AllBinaryEventObject.jinit_1 this _allBinaryLayerInterface)
-    (JR.set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_layerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     (let ()
       (let/ec jreturn
         (void)

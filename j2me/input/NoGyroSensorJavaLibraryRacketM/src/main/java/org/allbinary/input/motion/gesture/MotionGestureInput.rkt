@@ -23,8 +23,10 @@
 
 (define MotionGestureInput%
   (class Input%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.MotionGestureInput")))
 (define (MotionGestureInput.jclassValue) MotionGestureInput%)
+(JR.registerType "MotionGestureInput" MotionGestureInput%)
 
 (JR.registerClass! MotionGestureInput% Input% #f)
 

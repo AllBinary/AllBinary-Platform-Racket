@@ -23,6 +23,7 @@
 (define PickupLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.layer.pickup.PickupLayerCircularStaticPool")
     (define/public (jm_getInstanceXYZ_4 _pickedUpLayerInterfaceFactoryInterface _x _y _z)
     (let ([_pickupLayer JR.null])
       (let/ec jreturn
@@ -31,6 +32,7 @@
         (JR.send _pickupLayer jm_init_2 _pickedUpLayerInterfaceFactoryInterface (JR.send _pickedUpLayerInterfaceFactoryInterface jm_getAnimationInterface_0))
         (jreturn _pickupLayer))))))
 (define (PickupLayerCircularStaticPool.jclassValue) PickupLayerCircularStaticPool%)
+(JR.registerType "PickupLayerCircularStaticPool" PickupLayerCircularStaticPool%)
 
 (JR.registerClass! PickupLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
 

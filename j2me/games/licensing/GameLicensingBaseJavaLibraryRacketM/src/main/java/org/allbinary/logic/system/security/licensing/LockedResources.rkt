@@ -21,8 +21,10 @@
 (define LockedResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LockedResources")
     (field [f_LOCKED_DEMO_GAME_FEATURE_RESOURCE JR.null])))
 (define (LockedResources.jclassValue) LockedResources%)
+(JR.registerType "LockedResources" LockedResources%)
 
 (define LockedResources.jcell_instance 'jnone)
 (define (LockedResources.jstatic_instance)
@@ -31,7 +33,7 @@
 (define (LockedResources.jsetstatic_instance value) (set! LockedResources.jcell_instance value))
 
 (define (LockedResources.jinit_0 this)
-    (JR.set-field! f_LOCKED_DEMO_GAME_FEATURE_RESOURCE this "/locked_demo_game_feature_64_by_64.png")
+    (set-field! f_LOCKED_DEMO_GAME_FEATURE_RESOURCE this "/locked_demo_game_feature_64_by_64.png")
   (void))
 (define (LockedResources.jnew_0)
   (define this (new LockedResources% [jclass "LockedResources"]))

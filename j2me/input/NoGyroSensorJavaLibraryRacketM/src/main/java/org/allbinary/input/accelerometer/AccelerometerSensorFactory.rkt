@@ -24,8 +24,10 @@
 
 (define AccelerometerSensorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.accelerometer.AccelerometerSensorFactory")))
 (define (AccelerometerSensorFactory.jclassValue) AccelerometerSensorFactory%)
+(JR.registerType "AccelerometerSensorFactory" AccelerometerSensorFactory%)
 
 (define AccelerometerSensorFactory.jcell_allBinaryAccelerometerSensor 'jnone)
 (define (AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor)

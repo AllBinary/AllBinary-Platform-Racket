@@ -24,11 +24,13 @@
 (define HorizontalManeuverAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.tactical.HorizontalManeuverAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (HorizontalManeuverAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (HorizontalManeuverAIFactory.jclassValue) HorizontalManeuverAIFactory%)
+(JR.registerType "HorizontalManeuverAIFactory" HorizontalManeuverAIFactory%)
 
 (define (HorizontalManeuverAIFactory.jinit_0 this)
   (void))

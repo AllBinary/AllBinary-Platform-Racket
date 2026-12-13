@@ -23,6 +23,7 @@
 (define SystemProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.SystemProperties")
     (field [f_OS_NAME JR.null])
     (field [f_OS_ARCH JR.null])
     (field [f_OS_VERSION JR.null])
@@ -44,6 +45,7 @@
       (let/ec jreturn
         (jreturn (System.jm_getProperty_1 (JR.get-field f_USER_HOME this))))))))
 (define (SystemProperties.jclassValue) SystemProperties%)
+(JR.registerType "SystemProperties" SystemProperties%)
 
 (define SystemProperties.jcell_instance 'jnone)
 (define (SystemProperties.jstatic_instance)
@@ -52,10 +54,10 @@
 (define (SystemProperties.jsetstatic_instance value) (set! SystemProperties.jcell_instance value))
 
 (define (SystemProperties.jinit_0 this)
-    (JR.set-field! f_OS_NAME this "os.name")
-    (JR.set-field! f_OS_ARCH this "os.arch")
-    (JR.set-field! f_OS_VERSION this "os.version")
-    (JR.set-field! f_USER_HOME this "user.home")
+    (set-field! f_OS_NAME this "os.name")
+    (set-field! f_OS_ARCH this "os.arch")
+    (set-field! f_OS_VERSION this "os.version")
+    (set-field! f_USER_HOME this "user.home")
     (let ()
       (let/ec jreturn (void))))
 (define (SystemProperties.jnew_0)

@@ -10,6 +10,7 @@
 (define OpenGLResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.platform.OpenGLResources")
     (define/public (jm_init_0)
     (let ()
       (let/ec jreturn (void))))
@@ -38,6 +39,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLResources.jclassValue) OpenGLResources%)
+(JR.registerType "OpenGLResources" OpenGLResources%)
 
 (define OpenGLResources.jcell_instance 'jnone)
 (define (OpenGLResources.jstatic_instance)

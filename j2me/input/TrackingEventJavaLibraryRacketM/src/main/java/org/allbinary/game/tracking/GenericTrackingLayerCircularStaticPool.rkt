@@ -22,8 +22,10 @@
 
 (define GenericTrackingLayerCircularStaticPool%
   (class AllBinaryLayerCircularPool%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.GenericTrackingLayerCircularStaticPool")))
 (define (GenericTrackingLayerCircularStaticPool.jclassValue) GenericTrackingLayerCircularStaticPool%)
+(JR.registerType "GenericTrackingLayerCircularStaticPool" GenericTrackingLayerCircularStaticPool%)
 
 (JR.registerClass! GenericTrackingLayerCircularStaticPool% AllBinaryLayerCircularPool% #f)
 

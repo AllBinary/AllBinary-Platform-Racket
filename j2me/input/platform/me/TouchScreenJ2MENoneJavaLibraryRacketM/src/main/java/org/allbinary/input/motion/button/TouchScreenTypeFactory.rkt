@@ -21,8 +21,10 @@
 
 (define TouchScreenTypeFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchScreenTypeFactory")))
 (define (TouchScreenTypeFactory.jclassValue) TouchScreenTypeFactory%)
+(JR.registerType "TouchScreenTypeFactory" TouchScreenTypeFactory%)
 
 (define TouchScreenTypeFactory.jcell_instance 'jnone)
 (define (TouchScreenTypeFactory.jstatic_instance)

@@ -21,6 +21,7 @@
 (define PointsUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.vector.PointsUtil")
     (define/public (jm_adjustXY_3 _points _x _y)
     (let ([_size JR.null][_newPoints JR.null][_size2 JR.null][_index2 JR.null][_index JR.null])
       (let/ec jreturn
@@ -68,6 +69,7 @@
                 (set! _index2 (JR.i32 (+ _index2 1))) (jloop)))))
         (jreturn _newPoints))))))
 (define (PointsUtil.jclassValue) PointsUtil%)
+(JR.registerType "PointsUtil" PointsUtil%)
 
 (define PointsUtil.jcell_instance 'jnone)
 (define (PointsUtil.jstatic_instance)

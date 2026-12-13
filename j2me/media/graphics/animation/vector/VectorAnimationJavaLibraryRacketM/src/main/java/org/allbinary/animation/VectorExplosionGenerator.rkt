@@ -28,6 +28,7 @@
 (define VectorExplosionGenerator%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorExplosionGenerator")
     (field [f_RANDOM JR.null])
     (field [f_ROTATION JR.null])
     (field [f_vectorAnimationUtil JR.null])
@@ -57,8 +58,8 @@
     (define/public (jm_getInstanceStartFrame_4 _points _howMuch _type _startFrame)
     (let ([_pointsBasicArrayList JR.null][_frameIndex JR.null][_tempBasicArrayList JR.null][_pointBasicArrayList JR.null])
       (let/ec jreturn
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
-            (raise _e))])
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
+            (raise _e)))])
             (set! _pointsBasicArrayList (BasicArrayListS.jnew_1 _howMuch))
             (JR.send _pointsBasicArrayList jm_add_1 (JR.send this jm_createPointsBasicArrayList_1 _points))
             (set! _frameIndex 0)
@@ -125,6 +126,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _firstPointBasicArrayList))))))
 (define (VectorExplosionGenerator.jclassValue) VectorExplosionGenerator%)
+(JR.registerType "VectorExplosionGenerator" VectorExplosionGenerator%)
 
 (define VectorExplosionGenerator.jcell_instance 'jnone)
 (define (VectorExplosionGenerator.jstatic_instance)
@@ -133,10 +135,10 @@
 (define (VectorExplosionGenerator.jsetstatic_instance value) (set! VectorExplosionGenerator.jcell_instance value))
 
 (define (VectorExplosionGenerator.jinit_0 this)
-    (JR.set-field! f_RANDOM this (VectorExplosionType.jnew_0))
-    (JR.set-field! f_ROTATION this (VectorExplosionType.jnew_0))
-    (JR.set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
-    (JR.set-field! f_randomRotationFactory this (RandomRotationFactory.jm_getInstance_0))
+    (set-field! f_RANDOM this (VectorExplosionType.jnew_0))
+    (set-field! f_ROTATION this (VectorExplosionType.jnew_0))
+    (set-field! f_vectorAnimationUtil this (VectorAnimationUtil.jm_getInstance_0))
+    (set-field! f_randomRotationFactory this (RandomRotationFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (VectorExplosionGenerator.jnew_0)

@@ -24,10 +24,12 @@
 (define MineWeaponResources%
   (class BasicGameResources%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.layer.weapon.mine.MineWeaponResources")
     (field [f_DROP_TEXT_RESOURCE JR.null])
     (field [f_DROP_RESOURCE JR.null])
     (field [f_DROP_ICON_RESOURCE JR.null])))
 (define (MineWeaponResources.jclassValue) MineWeaponResources%)
+(JR.registerType "MineWeaponResources" MineWeaponResources%)
 
 (JR.registerClass! MineWeaponResources% BasicGameResources% #f)
 
@@ -41,9 +43,9 @@
 
 (define (MineWeaponResources.jinit_0 this)
   (BasicGameResources.jinit_0 this)
-    (JR.set-field! f_DROP_TEXT_RESOURCE this "/mine_drop_text_20_by_20.png")
-    (JR.set-field! f_DROP_RESOURCE this "/mine_drop_20_by_20.png")
-    (JR.set-field! f_DROP_ICON_RESOURCE this "/mine_drop_icon_20_by_20.png")
+    (set-field! f_DROP_TEXT_RESOURCE this "/mine_drop_text_20_by_20.png")
+    (set-field! f_DROP_RESOURCE this "/mine_drop_20_by_20.png")
+    (set-field! f_DROP_ICON_RESOURCE this "/mine_drop_icon_20_by_20.png")
     (let ([_ROOT JR.null][_SMALL JR.null][_MEDIUM JR.null][_SIZE_FOUR JR.null][_SIZE_FIVE JR.null][_SIZE_SIX JR.null][_SIZE JR.null])
       (let/ec jreturn
         (set! _ROOT "/mine")
@@ -53,7 +55,7 @@
         (set! _SIZE_FIVE _SMALL)
         (set! _SIZE_SIX _SMALL)
         (set! _SIZE (vector _SMALL _MEDIUM _SIZE_FOUR _SIZE_FIVE _SIZE_SIX))
-        (JR.send this jm_init_2 _ROOT _SIZE))))
+        (send this jm_init_2 _ROOT _SIZE))))
 (define (MineWeaponResources.jnew_0)
   (JR.clinitChain BasicGameResources%)
   (define this (new MineWeaponResources% [jclass "MineWeaponResources"]))

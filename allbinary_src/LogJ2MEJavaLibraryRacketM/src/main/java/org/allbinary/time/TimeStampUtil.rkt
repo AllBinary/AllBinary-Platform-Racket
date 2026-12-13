@@ -24,6 +24,7 @@
 (define TimeStampUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeStampUtil")
     (define/public (jm_getAsString_0)
     (let ([_calendar JR.null][_date JR.null])
       (let/ec jreturn
@@ -31,6 +32,7 @@
         (set! _date (JR.send _calendar jm_getTime_0))
         (jreturn (JR.send _date jm_toString_0)))))))
 (define (TimeStampUtil.jclassValue) TimeStampUtil%)
+(JR.registerType "TimeStampUtil" TimeStampUtil%)
 
 (define TimeStampUtil.jcell_instance 'jnone)
 (define (TimeStampUtil.jstatic_instance)

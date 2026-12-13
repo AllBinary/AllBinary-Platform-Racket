@@ -26,6 +26,7 @@
 (define LogUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogUtil")
     (field [f_logFormatUtil JR.null])
     (field [f_LOG_SUCCESS JR.null])
     (define/public (jm_putL_1 _log)
@@ -52,13 +53,14 @@
     (let ([_className JR.null][_message JR.null])
       (let/ec jreturn
         (set! _className (JR.get-field f_EMPTY (CommonStrings.jm_getInstance_0)))
-        (when (not (JR.null? (JR.className _anyType)))
+        (when (not (JR.null? (JR.javaClass _anyType)))
             (begin
-            (set! _className (JR.className _anyType))))
+            (set! _className (JR.copyString (JR.javaClass _anyType)))))
         (set! _message (JR.send (JR.get-field f_logFormatUtil this) jm_get_4 _className _functionName _specialMessage _exception))
         (JR.print (JR.get-field f_LOG_SUCCESS this))
         (JR.println _message))))))
 (define (LogUtil.jclassValue) LogUtil%)
+(JR.registerType "LogUtil" LogUtil%)
 
 (define LogUtil.jcell_instance 'jnone)
 (define (LogUtil.jstatic_instance)
@@ -67,8 +69,8 @@
 (define (LogUtil.jsetstatic_instance value) (set! LogUtil.jcell_instance value))
 
 (define (LogUtil.jinit_0 this)
-    (JR.set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
-    (JR.set-field! f_LOG_SUCCESS this "org.allbinary: ")
+    (set-field! f_logFormatUtil this (LogFormatUtil.jm_getInstance_0))
+    (set-field! f_LOG_SUCCESS this "org.allbinary: ")
     (let ()
       (let/ec jreturn (void))))
 (define (LogUtil.jnew_0)

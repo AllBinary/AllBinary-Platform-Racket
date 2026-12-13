@@ -23,10 +23,12 @@
 (define AllBinaryNoVibration%
   (class AllBinaryVibrationME%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.AllBinaryNoVibration")
     (define/override (jm_vibrate_3 _duration _type _volume)
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinaryNoVibration.jclassValue) AllBinaryNoVibration%)
+(JR.registerType "AllBinaryNoVibration" AllBinaryNoVibration%)
 
 (JR.registerClass! AllBinaryNoVibration% AllBinaryVibrationME% #f)
 

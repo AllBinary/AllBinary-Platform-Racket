@@ -21,9 +21,11 @@
 (define BasicWeaponPartFactoryInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.BasicWeaponPartFactoryInterface")
     (define/public (jm_getInstance_0)
       (raise (JR.newException "AbstractMethodError" "getInstance")))))
 (define (BasicWeaponPartFactoryInterface.jclassValue) BasicWeaponPartFactoryInterface%)
+(JR.registerType "BasicWeaponPartFactoryInterface" BasicWeaponPartFactoryInterface%)
 
 (define (BasicWeaponPartFactoryInterface.jinit_0 this)
   (void))

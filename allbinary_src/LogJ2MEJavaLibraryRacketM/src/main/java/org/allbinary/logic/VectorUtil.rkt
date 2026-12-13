@@ -22,6 +22,7 @@
 (define VectorUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.VectorUtil")
     (define/public (jm_getSize_1 _anyType)
     (let ([_vector JR.null])
       (let/ec jreturn
@@ -33,6 +34,7 @@
         (set! _vector _anyType)
         (jreturn (JR.send _vector jm_elementAt_1 _index)))))))
 (define (VectorUtil.jclassValue) VectorUtil%)
+(JR.registerType "VectorUtil" VectorUtil%)
 
 (define VectorUtil.jcell_instance 'jnone)
 (define (VectorUtil.jstatic_instance)

@@ -23,13 +23,15 @@
 (define PlatformAssetManager%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.PlatformAssetManager")
     (define/public (jm_getResourceAsStream_1 _resource)
     (let ([_resourceUtil JR.null][_inputStream JR.null])
       (let/ec jreturn
         (set! _resourceUtil (ResourceUtil.jm_getInstance_0))
-        (set! _inputStream (JR.send _resourceUtil jm_getResourceAsStream_1 _resource))
+        (set! _inputStream (JR.classCall _resourceUtil 'jm_getResourceAsStream_1 _resource))
         (jreturn _inputStream))))))
 (define (PlatformAssetManager.jclassValue) PlatformAssetManager%)
+(JR.registerType "PlatformAssetManager" PlatformAssetManager%)
 
 (define PlatformAssetManager.jcell_instance 'jnone)
 (define (PlatformAssetManager.jstatic_instance)

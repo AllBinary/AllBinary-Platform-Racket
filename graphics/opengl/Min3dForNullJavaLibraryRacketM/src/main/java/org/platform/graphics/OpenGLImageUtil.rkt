@@ -10,8 +10,10 @@
 
 (define OpenGLImageUtil%
   (class OpenGLImageUtilBase%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.platform.graphics.OpenGLImageUtil")))
 (define (OpenGLImageUtil.jclassValue) OpenGLImageUtil%)
+(JR.registerType "OpenGLImageUtil" OpenGLImageUtil%)
 
 (JR.registerClass! OpenGLImageUtil% OpenGLImageUtilBase% #f)
 

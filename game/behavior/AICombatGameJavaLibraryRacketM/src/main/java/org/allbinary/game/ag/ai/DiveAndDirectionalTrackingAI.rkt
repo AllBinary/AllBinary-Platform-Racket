@@ -290,22 +290,22 @@
 
 (define (DiveAndDirectionalTrackingAI.jinit_4 this _ownerLayerInterface _artificialIntelligenceInterface _gameInput _visitor)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
-    (JR.set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
-    (JR.set-field! f_directionFactory this (DirectionFactory.jm_getInstance_0))
-    (JR.set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
-    (JR.set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 500))
-    (JR.set-field! f_list this (BasicArrayListD.jnew_0))
+    (set-field! f_mathUtil this (MathUtil.jm_getInstance_0))
+    (set-field! f_directionFactory this (DirectionFactory.jm_getInstance_0))
+    (set-field! f_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory.jm_getInstance_0))
+    (set-field! f_timeDelayHelper this (TimeDelayHelper.jnew_1 500))
+    (set-field! f_list this (BasicArrayListD.jnew_0))
     
     
-    (JR.set-field! f_directionToKeyMap this (JR.typedArray #\I (vector (Canvas.jstatic_LEFT) (Canvas.jstatic_DOWN) (Canvas.jstatic_UP) (Canvas.jstatic_RIGHT))))
+    (set-field! f_directionToKeyMap this (JR.typedArray #\I (vector (Canvas.jstatic_LEFT) (Canvas.jstatic_DOWN) (Canvas.jstatic_UP) (Canvas.jstatic_RIGHT))))
     
     
-    (JR.set-field! f_directionOfTarget this (Direction.jm_getInstance_1 0))
-    (JR.set-field! f_MIN_DISTANCE this 40)
-    (JR.set-field! f_lastTrackingLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_directionOfTarget this (Direction.jm_getInstance_1 0))
+    (set-field! f_MIN_DISTANCE this 40)
+    (set-field! f_lastTrackingLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
     
     
-    (JR.set-field! f_lastDirection this (JR.get-field f_NO_DIRECTION (DirectionFactory.jm_getInstance_0)))
+    (set-field! f_lastDirection this (JR.get-field f_NO_DIRECTION (DirectionFactory.jm_getInstance_0)))
     (let ([_directionalCompositeInterface JR.null][_velocityInterfaceCompositeInterface JR.null])
       (let/ec jreturn
         (void)

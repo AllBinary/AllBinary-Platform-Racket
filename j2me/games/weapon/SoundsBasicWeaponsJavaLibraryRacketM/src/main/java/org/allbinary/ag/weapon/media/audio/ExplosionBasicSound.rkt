@@ -22,8 +22,10 @@
 
 (define ExplosionBasicSound%
   (class CompositeSound%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.ag.weapon.media.audio.ExplosionBasicSound")))
 (define (ExplosionBasicSound.jclassValue) ExplosionBasicSound%)
+(JR.registerType "ExplosionBasicSound" ExplosionBasicSound%)
 
 (JR.registerClass! ExplosionBasicSound% CompositeSound% #f)
 

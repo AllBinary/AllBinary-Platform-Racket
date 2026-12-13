@@ -24,11 +24,13 @@
 (define UpDownVectorAIFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.UpDownVectorAIFactory")
     (define/public (jm_getInstance_3 _hashtable _ownerLayerInterface _gameInput)
     (let ()
       (let/ec jreturn
         (jreturn (UpDownVectorAI.jnew_2 _ownerLayerInterface _gameInput)))))))
 (define (UpDownVectorAIFactory.jclassValue) UpDownVectorAIFactory%)
+(JR.registerType "UpDownVectorAIFactory" UpDownVectorAIFactory%)
 
 (define (UpDownVectorAIFactory.jinit_0 this)
   (void))

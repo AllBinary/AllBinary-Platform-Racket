@@ -24,8 +24,10 @@
 ;ActualPlatform
 (define LogFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFactory")))
 (define (LogFactory.jclassValue) LogFactory%)
+(JR.registerType "LogFactory" LogFactory%)
 
 (define LogFactory.jcell_LOG 'jnone)
 (define (LogFactory.jstatic_LOG)

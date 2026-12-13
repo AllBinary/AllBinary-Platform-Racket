@@ -23,11 +23,13 @@
 (define BaseMotionGestureEventListener%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.observer.BaseMotionGestureEventListener")
     (define/public (jm_onMotionGestureEvent_1 _motionGestureEvent)
       (raise (JR.newException "AbstractMethodError" "onMotionGestureEvent")))
     (define/public (jm_onScrolledMotionGestureEvent_1 _motionGestureEvent)
       (raise (JR.newException "AbstractMethodError" "onScrolledMotionGestureEvent")))))
 (define (BaseMotionGestureEventListener.jclassValue) BaseMotionGestureEventListener%)
+(JR.registerType "BaseMotionGestureEventListener" BaseMotionGestureEventListener%)
 
 (define (BaseMotionGestureEventListener.jinit_0 this)
   (void))

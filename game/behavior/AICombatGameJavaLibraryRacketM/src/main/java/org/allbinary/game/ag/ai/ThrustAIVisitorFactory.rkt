@@ -21,8 +21,10 @@
 
 (define ThrustAIVisitorFactory%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.ThrustAIVisitorFactory")))
 (define (ThrustAIVisitorFactory.jclassValue) ThrustAIVisitorFactory%)
+(JR.registerType "ThrustAIVisitorFactory" ThrustAIVisitorFactory%)
 
 (define ThrustAIVisitorFactory.jcell_instance 'jnone)
 (define (ThrustAIVisitorFactory.jstatic_instance)

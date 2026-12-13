@@ -21,8 +21,10 @@
 (define LicenseStrings%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.security.licensing.LicenseStrings")
     (field [f_LOCKED JR.null])))
 (define (LicenseStrings.jclassValue) LicenseStrings%)
+(JR.registerType "LicenseStrings" LicenseStrings%)
 
 (define LicenseStrings.jcell_instance 'jnone)
 (define (LicenseStrings.jstatic_instance)
@@ -31,7 +33,7 @@
 (define (LicenseStrings.jsetstatic_instance value) (set! LicenseStrings.jcell_instance value))
 
 (define (LicenseStrings.jinit_0 this)
-    (JR.set-field! f_LOCKED this "Demo Locked Feature")
+    (set-field! f_LOCKED this "Demo Locked Feature")
   (void))
 (define (LicenseStrings.jnew_0)
   (define this (new LicenseStrings% [jclass "LicenseStrings"]))

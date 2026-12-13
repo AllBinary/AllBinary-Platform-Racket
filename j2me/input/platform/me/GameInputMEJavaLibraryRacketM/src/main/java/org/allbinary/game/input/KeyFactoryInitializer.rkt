@@ -24,18 +24,20 @@
 (define KeyFactoryInitializer%
   (class Init%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.KeyFactoryInitializer")
     (field [f_logUtil JR.null])
     (define/override (jm_init_0)
     (let ()
       (let/ec jreturn
         (JR.send (JR.get-field f_logUtil this) jm_putF_3 (JR.get-field f_START (JR.get-field f_commonStrings this)) this (JR.get-field f_INIT (JR.get-field f_commonStrings this))))))))
 (define (KeyFactoryInitializer.jclassValue) KeyFactoryInitializer%)
+(JR.registerType "KeyFactoryInitializer" KeyFactoryInitializer%)
 
 (JR.registerClass! KeyFactoryInitializer% Init% #f)
 
 (define (KeyFactoryInitializer.jinit_0 this)
   (Init.jinit_0 this)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
   (void))
 (define (KeyFactoryInitializer.jnew_0)
   (JR.clinitChain Init%)

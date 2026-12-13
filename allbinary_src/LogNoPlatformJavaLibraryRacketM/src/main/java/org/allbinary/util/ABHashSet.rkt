@@ -21,8 +21,10 @@
 
 (define ABHashSet%
   (class HashSet%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABHashSet")))
 (define (ABHashSet.jclassValue) ABHashSet%)
+(JR.registerType "ABHashSet" ABHashSet%)
 
 (define (ABHashSet.jinit_0 this)
   (void))

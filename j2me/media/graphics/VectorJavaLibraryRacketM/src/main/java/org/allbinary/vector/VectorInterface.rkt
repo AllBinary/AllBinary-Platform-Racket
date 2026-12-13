@@ -21,11 +21,13 @@
 (define VectorInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.vector.VectorInterface")
     (define/public (jm_getPoints_1 _frame)
       (raise (JR.newException "AbstractMethodError" "getPoints")))
     (define/public (jm_setPoints_1 _currentPoints)
       (raise (JR.newException "AbstractMethodError" "setPoints")))))
 (define (VectorInterface.jclassValue) VectorInterface%)
+(JR.registerType "VectorInterface" VectorInterface%)
 
 (define (VectorInterface.jinit_0 this)
   (void))

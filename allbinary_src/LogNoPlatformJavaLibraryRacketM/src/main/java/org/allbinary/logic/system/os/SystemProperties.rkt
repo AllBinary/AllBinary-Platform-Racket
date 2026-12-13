@@ -22,6 +22,7 @@
 (define SystemProperties%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.system.os.SystemProperties")
     (define/public (jm_getName_0)
     (let ()
       (let/ec jreturn
@@ -39,6 +40,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (SystemProperties.jclassValue) SystemProperties%)
+(JR.registerType "SystemProperties" SystemProperties%)
 
 (define SystemProperties.jcell_instance 'jnone)
 (define (SystemProperties.jstatic_instance)

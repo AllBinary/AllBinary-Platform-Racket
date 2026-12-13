@@ -21,11 +21,13 @@
 (define SalvoInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.SalvoInterface")
     (define/public (jm_process_3 _allbinaryLayerManager _angle _otherAngle)
       (raise (JR.newException "AbstractMethodError" "process")))
     (define/public (jm_processScore_5 _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface)
       (raise (JR.newException "AbstractMethodError" "processScore")))))
 (define (SalvoInterface.jclassValue) SalvoInterface%)
+(JR.registerType "SalvoInterface" SalvoInterface%)
 
 (define (SalvoInterface.jinit_0 this)
   (void))

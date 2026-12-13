@@ -23,12 +23,14 @@
 (define TrackingEventHandler%
   (class BasicEventHandler%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.TrackingEventHandler")
     (define/override (jm_process_2 _eventObject _eventListenerInterface)
     (let ([_trackingEventListenerInterface JR.null])
       (let/ec jreturn
         (set! _trackingEventListenerInterface _eventListenerInterface)
         (JR.send _trackingEventListenerInterface jm_onMovement_1 _eventObject))))))
 (define (TrackingEventHandler.jclassValue) TrackingEventHandler%)
+(JR.registerType "TrackingEventHandler" TrackingEventHandler%)
 
 (JR.registerClass! TrackingEventHandler% BasicEventHandler% #f)
 

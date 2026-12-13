@@ -96,11 +96,11 @@
 (define (BasicWeaponPart.jsetstatic_NULL_BASIC_WEAPON_PART value) (set! BasicWeaponPart.jcell_NULL_BASIC_WEAPON_PART value))
 
 (define (BasicWeaponPart.jinit_5 this _animationInterface _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
-    (JR.set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
-    (JR.set-field! f_ownerLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
-    (JR.set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
-    (JR.set-field! f_scoreableInterface this (NoScoreable.jm_getInstance_0))
-    (JR.set-field! f_relativeRelationship this (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP))
+    (set-field! f_animationInterface this (JR.send (NullAnimationFactory.jm_getFactoryInstance_0) jm_getInstance_1 0))
+    (set-field! f_ownerLayerInterface this (AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER))
+    (set-field! f_weaponProperties this (WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES))
+    (set-field! f_scoreableInterface this (NoScoreable.jm_getInstance_0))
+    (set-field! f_relativeRelationship this (RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP))
     (let ()
       (let/ec jreturn
         (JR.send this jm_init_4 _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)

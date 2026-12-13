@@ -25,11 +25,13 @@
 (define TimedVectorAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.TimedVectorAnimationFactory")
     (define/public (jm_getInstance_2 _points _basicColor)
     (let ()
       (let/ec jreturn
         (jreturn (TimedVectorAnimation.jnew_3 _points _basicColor (AnimationBehavior.jm_getInstance_0))))))))
 (define (TimedVectorAnimationFactory.jclassValue) TimedVectorAnimationFactory%)
+(JR.registerType "TimedVectorAnimationFactory" TimedVectorAnimationFactory%)
 
 (define (TimedVectorAnimationFactory.jinit_0 this)
   (void))

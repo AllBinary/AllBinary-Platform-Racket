@@ -32,7 +32,7 @@
     (define/override (jm_processScore_5 _allbinaryLayerManager _angle _otherAngle _weaponProperties _scoreableInterface)
     (let ([_weaponLayer JR.null])
       (let/ec jreturn
-        (set! _weaponLayer (JR.send (JR.get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (JR.send this jm_getOwnerLayerInterface_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getX_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getY_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getZ_0) _angle _otherAngle _weaponProperties _scoreableInterface))
+        (set! _weaponLayer (JR.send (JR.get-field f_weaponLayerCircularStaticPool this) jm_getInstanceWeaponLayer_8 (JR.send this jm_getOwnerLayerInterface_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getX_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getY_0) (JR.send (JR.get-field f_relativeRelationship this) jm_getZ_0) (JR.castIntegral 'INT _angle) (JR.castIntegral 'INT _otherAngle) _weaponProperties _scoreableInterface))
         (JR.send _allbinaryLayerManager jm_append_1 _weaponLayer))))))
 (define (BasicProjectileWeaponPart.jclassValue) BasicProjectileWeaponPart%)
 (JR.registerType "BasicProjectileWeaponPart" BasicProjectileWeaponPart%)

@@ -21,10 +21,12 @@
 (define AllBinaryVibrationME%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.media.AllBinaryVibrationME")
     (define/public (jm_vibrate_3 _duration _type _volume)
     (let ()
       (let/ec jreturn (void))))))
 (define (AllBinaryVibrationME.jclassValue) AllBinaryVibrationME%)
+(JR.registerType "AllBinaryVibrationME" AllBinaryVibrationME%)
 
 (define (AllBinaryVibrationME.jinit_0 this)
   (void))

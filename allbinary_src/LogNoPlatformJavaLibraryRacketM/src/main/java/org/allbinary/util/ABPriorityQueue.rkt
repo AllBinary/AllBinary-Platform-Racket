@@ -21,8 +21,10 @@
 
 (define ABPriorityQueue%
   (class PriorityQueue%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABPriorityQueue")))
 (define (ABPriorityQueue.jclassValue) ABPriorityQueue%)
+(JR.registerType "ABPriorityQueue" ABPriorityQueue%)
 
 (define (ABPriorityQueue.jinit_0 this)
   (void))

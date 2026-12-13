@@ -22,6 +22,7 @@
 (define ThreedObjResources%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.platform.ThreedObjResources")
     (field [f_hashtable JR.null])
     (define/public (jm_get_1 _resourceName)
     (let ([_resourceName2 JR.null])
@@ -32,6 +33,7 @@
             (jreturn _resourceName2)))
         (jreturn _resourceName))))))
 (define (ThreedObjResources.jclassValue) ThreedObjResources%)
+(JR.registerType "ThreedObjResources" ThreedObjResources%)
 
 (define ThreedObjResources.jcell_instance 'jnone)
 (define (ThreedObjResources.jstatic_instance)
@@ -40,7 +42,7 @@
 (define (ThreedObjResources.jsetstatic_instance value) (set! ThreedObjResources.jcell_instance value))
 
 (define (ThreedObjResources.jinit_0 this)
-    (JR.set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
+    (set-field! f_hashtable this (JR.send (StdUtil.jm_getInstance_0) jm_createHashtable_0))
   (void))
 (define (ThreedObjResources.jnew_0)
   (define this (new ThreedObjResources% [jclass "ThreedObjResources"]))

@@ -22,6 +22,7 @@
 (define LogFormatUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.LogFormatUtil")
     (define/public (jm_get_4 _className _functionName _specialMessage _exception)
     (let ()
       (let/ec jreturn
@@ -35,6 +36,7 @@
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (LogFormatUtil.jclassValue) LogFormatUtil%)
+(JR.registerType "LogFormatUtil" LogFormatUtil%)
 
 (define LogFormatUtil.jcell_instance 'jnone)
 (define (LogFormatUtil.jstatic_instance)

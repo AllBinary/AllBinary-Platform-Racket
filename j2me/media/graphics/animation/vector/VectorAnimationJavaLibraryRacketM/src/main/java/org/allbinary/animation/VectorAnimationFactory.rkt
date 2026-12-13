@@ -25,11 +25,13 @@
 (define VectorAnimationFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimationFactory")
     (define/public (jm_getInstance_2 _points _basicColor)
     (let ()
       (let/ec jreturn
         (jreturn (VectorAnimation.jnew_3 _points _basicColor (AnimationBehavior.jm_getInstance_0))))))))
 (define (VectorAnimationFactory.jclassValue) VectorAnimationFactory%)
+(JR.registerType "VectorAnimationFactory" VectorAnimationFactory%)
 
 (define (VectorAnimationFactory.jinit_0 this)
   (void))

@@ -26,11 +26,13 @@
 (define J2MEGameKey%
   (class Input%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.J2MEGameKey")
     (define/override (jm_toString_0)
     (let ()
       (let/ec jreturn
         (jreturn (JR.send (JR.send (JR.send (StringMaker.jnew_0) jm_append_1 "J2MEGameKey: ") jm_append_1 (super jm_toString_0)) jm_toString_0)))))))
 (define (J2MEGameKey.jclassValue) J2MEGameKey%)
+(JR.registerType "J2MEGameKey" J2MEGameKey%)
 
 (JR.registerClass! J2MEGameKey% Input% #f)
 

@@ -26,6 +26,7 @@
 (define VectorRotationAnimationInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorRotationAnimationInterfaceFactory")
     (field [f_currentPoints JR.null])
     (field [f_basicColor JR.null])
     (field [f_animationBehaviorFactory JR.null])
@@ -45,10 +46,11 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (VectorRotationAnimationInterfaceFactory.jclassValue) VectorRotationAnimationInterfaceFactory%)
+(JR.registerType "VectorRotationAnimationInterfaceFactory" VectorRotationAnimationInterfaceFactory%)
 
 (define (VectorRotationAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
-    (JR.set-field! f_currentPoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_currentPoints this (JR.get-field f_NULL_INT_ARRAY_ARRAY_ARRAY (NullUtil.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

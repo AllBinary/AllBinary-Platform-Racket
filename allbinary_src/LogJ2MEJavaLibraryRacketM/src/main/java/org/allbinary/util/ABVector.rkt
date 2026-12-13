@@ -21,8 +21,10 @@
 
 (define ABVector%
   (class Vector%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABVector")))
 (define (ABVector.jclassValue) ABVector%)
+(JR.registerType "ABVector" ABVector%)
 
 (define (ABVector.jinit_0 this)
   (void))

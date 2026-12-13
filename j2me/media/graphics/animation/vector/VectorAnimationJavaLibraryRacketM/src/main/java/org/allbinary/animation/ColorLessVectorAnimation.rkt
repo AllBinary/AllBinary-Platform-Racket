@@ -24,11 +24,13 @@
 (define ColorLessVectorAnimation%
   (class VectorAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.ColorLessVectorAnimation")
     (define/override (jm_paintXY_3 _graphics _x _y)
     (let ()
       (let/ec jreturn
         (JR.send this jm_paintVectors_3 _graphics _x _y))))))
 (define (ColorLessVectorAnimation.jclassValue) ColorLessVectorAnimation%)
+(JR.registerType "ColorLessVectorAnimation" ColorLessVectorAnimation%)
 
 (JR.registerClass! ColorLessVectorAnimation% VectorAnimation% #f)
 

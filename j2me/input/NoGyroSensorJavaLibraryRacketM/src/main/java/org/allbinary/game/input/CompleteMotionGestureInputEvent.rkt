@@ -29,6 +29,7 @@
 (define CompleteMotionGestureInputEvent%
   (class AllBinaryEventObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.CompleteMotionGestureInputEvent")
     (field [f_logUtil JR.null])
     (field [f_name JR.null])
     (field [f_motionGestureInput JR.null])
@@ -49,21 +50,22 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_motionGestureInput this)))))))
 (define (CompleteMotionGestureInputEvent.jclassValue) CompleteMotionGestureInputEvent%)
+(JR.registerType "CompleteMotionGestureInputEvent" CompleteMotionGestureInputEvent%)
 
 (JR.registerClass! CompleteMotionGestureInputEvent% AllBinaryEventObject% #f)
 
 (define (CompleteMotionGestureInputEvent.jinit_2 this _name _motionGestureInput)
   (AllBinaryEventObject.jinit_1 this _motionGestureInput)
-    (JR.set-field! f_logUtil this (LogUtil.jm_getInstance_0))
-    (JR.set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
-    (JR.set-field! f_motionGestureInput this (JR.get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
+    (set-field! f_logUtil this (LogUtil.jm_getInstance_0))
+    (set-field! f_name this (JR.get-field f_EMPTY_STRING (StringUtil.jm_getInstance_0)))
+    (set-field! f_motionGestureInput this (JR.get-field f_NO_MOTION (TouchMotionGestureFactory.jm_getInstance_0)))
     (let ([_commonStrings JR.null])
       (let/ec jreturn
         (void)
         (JR.send this jm_setName_1 _name)
-        (with-handlers ([(lambda (jerror) #t) (lambda (_e)
+        (with-handlers ([(lambda (jerror) #t) (lambda (jerror) (let ([_e (JR.caughtThrowable jerror)])
             (set! _commonStrings (CommonStrings.jm_getInstance_0))
-            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "InputToGameKeyEventAction" _e))])
+            (JR.send (JR.get-field f_logUtil this) jm_put_4 (JR.get-field f_EXCEPTION _commonStrings) this "InputToGameKeyEventAction" _e)))])
             (JR.send this jm_setMotionGestureInput_1 _motionGestureInput)))))
 (define (CompleteMotionGestureInputEvent.jnew_2 _name _motionGestureInput)
   (JR.clinitChain AllBinaryEventObject%)

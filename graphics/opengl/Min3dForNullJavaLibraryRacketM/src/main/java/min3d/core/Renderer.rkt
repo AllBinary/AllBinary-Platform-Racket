@@ -21,6 +21,7 @@
 (define Renderer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "min3d.core.Renderer")
     (define/public (jm_onSurfaceCreated_2 _gl _config)
       (raise (JR.newException "AbstractMethodError" "onSurfaceCreated")))
     (define/public (jm_onSurfaceChanged_3 _gl _width _height)
@@ -28,6 +29,7 @@
     (define/public (jm_onDrawFrame_1 _gl)
       (raise (JR.newException "AbstractMethodError" "onDrawFrame")))))
 (define (Renderer.jclassValue) Renderer%)
+(JR.registerType "Renderer" Renderer%)
 
 (define (Renderer.jinit_0 this)
   (void))

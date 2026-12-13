@@ -21,8 +21,10 @@
 
 (define ABHashMap%
   (class HashMap%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.util.ABHashMap")))
 (define (ABHashMap.jclassValue) ABHashMap%)
+(JR.registerType "ABHashMap" ABHashMap%)
 
 (define (ABHashMap.jinit_0 this)
   (void))

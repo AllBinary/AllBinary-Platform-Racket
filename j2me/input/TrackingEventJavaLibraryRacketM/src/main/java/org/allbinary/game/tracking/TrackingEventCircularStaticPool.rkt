@@ -23,6 +23,7 @@
 (define TrackingEventCircularStaticPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.tracking.TrackingEventCircularStaticPool")
     (field [f_EVENT_POOL JR.null])
     (define/public (jm_init_0)
     (let ()
@@ -35,6 +36,7 @@
         (JR.send _trackingEvent jm_setLayerInterfaceForCircularStaticPool_1 _layerInterface)
         (jreturn _trackingEvent))))))
 (define (TrackingEventCircularStaticPool.jclassValue) TrackingEventCircularStaticPool%)
+(JR.registerType "TrackingEventCircularStaticPool" TrackingEventCircularStaticPool%)
 
 (define TrackingEventCircularStaticPool.jcell_instance 'jnone)
 (define (TrackingEventCircularStaticPool.jstatic_instance)
@@ -43,7 +45,7 @@
 (define (TrackingEventCircularStaticPool.jsetstatic_instance value) (set! TrackingEventCircularStaticPool.jcell_instance value))
 
 (define (TrackingEventCircularStaticPool.jinit_0 this)
-    (JR.set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
+    (set-field! f_EVENT_POOL this (AllBinaryEventCircularPool.jnew_1 20))
   (void))
 (define (TrackingEventCircularStaticPool.jnew_0)
   (define this (new TrackingEventCircularStaticPool% [jclass "TrackingEventCircularStaticPool"]))

@@ -98,7 +98,7 @@
 (define (J2MEKeyFactory.jsetstatic_instance value) (set! J2MEKeyFactory.jcell_instance value))
 
 (define (J2MEKeyFactory.jinit_0 this)
-    (JR.set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
+    (set-field! f_gameKeyFactory this (GameKeyFactory.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (J2MEKeyFactory.jnew_0)

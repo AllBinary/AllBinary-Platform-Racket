@@ -21,6 +21,7 @@
 (define VectorInfo%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.vector.VectorInfo")
     (field [f_width 0])
     (field [f_height 0])
     (field [f_points JR.null])
@@ -58,6 +59,7 @@
       (let/ec jreturn
         (JR.set-field! f_totalFrames this _totalFrames))))))
 (define (VectorInfo.jclassValue) VectorInfo%)
+(JR.registerType "VectorInfo" VectorInfo%)
 
 (define (VectorInfo.jinit_4 this _width _height _points _totalFrames)
     

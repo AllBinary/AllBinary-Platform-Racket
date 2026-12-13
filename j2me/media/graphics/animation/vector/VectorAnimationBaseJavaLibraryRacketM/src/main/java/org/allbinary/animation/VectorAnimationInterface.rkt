@@ -25,9 +25,11 @@
 (define VectorAnimationInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimationInterface")
     (define/public (jm_getPoints_1 _frame)
       (raise (JR.newException "AbstractMethodError" "getPoints")))))
 (define (VectorAnimationInterface.jclassValue) VectorAnimationInterface%)
+(JR.registerType "VectorAnimationInterface" VectorAnimationInterface%)
 
 (define (VectorAnimationInterface.jinit_0 this)
   (void))

@@ -25,6 +25,7 @@
 (define VectorAnimationInterfaceFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimationInterfaceFactory")
     (field [f_currentPoints JR.null])
     (field [f_basicColor JR.null])
     (field [f_animationBehaviorFactory JR.null])
@@ -44,10 +45,11 @@
     (let ()
       (let/ec jreturn (void))))))
 (define (VectorAnimationInterfaceFactory.jclassValue) VectorAnimationInterfaceFactory%)
+(JR.registerType "VectorAnimationInterfaceFactory" VectorAnimationInterfaceFactory%)
 
 (define (VectorAnimationInterfaceFactory.jinit_3 this _currentPoints _basicColor _animationBehaviorFactory)
     
-    (JR.set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
+    (set-field! f_basicColor this (JR.get-field f_WHITE (BasicColorFactory.jm_getInstance_0)))
     
     (let ()
       (let/ec jreturn

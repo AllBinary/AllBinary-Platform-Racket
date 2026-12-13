@@ -22,6 +22,7 @@
 (define TouchScreenFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.button.TouchScreenFactory")
     (field [f_multiTouch #f])
     (field [f_touch #f])
     (field [f_touchScreenType JR.null])
@@ -41,6 +42,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_touchScreenType this)))))))
 (define (TouchScreenFactory.jclassValue) TouchScreenFactory%)
+(JR.registerType "TouchScreenFactory" TouchScreenFactory%)
 
 (define TouchScreenFactory.jcell_SINGLETON 'jnone)
 (define (TouchScreenFactory.jstatic_SINGLETON)
@@ -51,7 +53,7 @@
 (define (TouchScreenFactory.jinit_0 this)
     
     
-    (JR.set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
+    (set-field! f_touchScreenType this (JR.get-field f_NOTOUCH (TouchScreenTypesFactory.jm_getInstance_0)))
     (let ()
       (let/ec jreturn (void))))
 (define (TouchScreenFactory.jnew_0)

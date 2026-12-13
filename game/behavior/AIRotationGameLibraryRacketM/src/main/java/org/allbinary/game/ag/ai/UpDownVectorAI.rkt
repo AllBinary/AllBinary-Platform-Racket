@@ -53,7 +53,7 @@
 (define (UpDownVectorAI.jinit_2 this _ownerLayerInterface _gameInput)
   (BasicAI.jinit_2 this _ownerLayerInterface _gameInput)
     
-    (JR.set-field! f_index this 0)
+    (set-field! f_index this 0)
     (let ([_velocityInterfaceCompositeInterface JR.null])
       (let/ec jreturn
         (void)

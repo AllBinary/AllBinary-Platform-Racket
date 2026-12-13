@@ -25,6 +25,7 @@
 (define TimedVectorAnimation%
   (class VectorAnimation%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.TimedVectorAnimation")
     (field [f_timeElapsedHelper JR.null])
     (define/override (jm_nextFrame_0)
     (let ()
@@ -33,12 +34,13 @@
             (begin
             (super jm_nextFrame_0))))))))
 (define (TimedVectorAnimation.jclassValue) TimedVectorAnimation%)
+(JR.registerType "TimedVectorAnimation" TimedVectorAnimation%)
 
 (JR.registerClass! TimedVectorAnimation% VectorAnimation% #f)
 
 (define (TimedVectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
   (VectorAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
-    (JR.set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 200))
+    (set-field! f_timeElapsedHelper this (TimeDelayHelper.jnew_1 200))
     (let ()
       (let/ec jreturn
         (void))))

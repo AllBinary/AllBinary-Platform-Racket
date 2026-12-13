@@ -12,12 +12,14 @@
 (define OpenGLTextureFactory%
   (class PlatformTextureBaseFactory%
     (super-new)
+    (define/override (jm_getClass_0) "org.platform.opengl.OpenGLTextureFactory")
     (field [f_gluUtils JR.null])
     (define/override (jm_load_6 _gl _target _level _image _border _flip)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (OpenGLTextureFactory.jclassValue) OpenGLTextureFactory%)
+(JR.registerType "OpenGLTextureFactory" OpenGLTextureFactory%)
 
 (JR.registerClass! OpenGLTextureFactory% PlatformTextureBaseFactory% #f)
 
@@ -31,7 +33,7 @@
 
 (define (OpenGLTextureFactory.jinit_0 this)
   (PlatformTextureBaseFactory.jinit_0 this)
-    (JR.set-field! f_gluUtils this (OpenGLGLUUtils.jm_getInstance_0))
+    (set-field! f_gluUtils this (OpenGLGLUUtils.jm_getInstance_0))
     (let ()
       (let/ec jreturn (void))))
 (define (OpenGLTextureFactory.jnew_0)

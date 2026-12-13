@@ -22,11 +22,13 @@
 (define TimeStampUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.time.TimeStampUtil")
     (define/public (jm_getAsString_0)
     (let ()
       (let/ec jreturn
         (raise (JR.newException "RuntimeException")))))))
 (define (TimeStampUtil.jclassValue) TimeStampUtil%)
+(JR.registerType "TimeStampUtil" TimeStampUtil%)
 
 (define TimeStampUtil.jcell_instance 'jnone)
 (define (TimeStampUtil.jstatic_instance)

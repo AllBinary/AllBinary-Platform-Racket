@@ -43,7 +43,7 @@
     (define/override (jm_adjustFrame_1 _newAngle)
     (let ()
       (let/ec jreturn
-        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _newAngle (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0))))))
+        (JR.send this jm_setFrame_1 (JR.send (JR.get-field f_frameUtil this) jm_getFrameForAngle_2 _newAngle (JR.castIntegral 'INT (JR.send (JR.send (JR.get-field f_angleInfo this) jm_getAngleIncrementInfo_0) jm_getAngleIncrement_0)))))))
     (define/override (jm_adjustFrameToAngle_1 _newAngle)
     (let ()
       (let/ec jreturn
@@ -54,7 +54,7 @@
 (JR.registerClass! VectorRotationAnimation% VectorBaseRotationAnimation% #f)
 
 (define (VectorRotationAnimation.jinit_3 this _currentPoints _basicColor _animationBehavior)
-  (VectorBaseRotationAnimation.jinit_4 this (AngleInfo.jm_getInstance_1 (JR.i16 (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.length _currentPoints)))) _currentPoints _basicColor _animationBehavior)
+  (VectorBaseRotationAnimation.jinit_4 this (AngleInfo.jm_getInstance_1 (JR.castIntegral 'SHORT (JR.idiv (JR.get-field f_TOTAL_ANGLE (AngleFactory.jm_getInstance_0)) (JR.length _currentPoints)))) _currentPoints _basicColor _animationBehavior)
     (let ()
       (let/ec jreturn
         (void)

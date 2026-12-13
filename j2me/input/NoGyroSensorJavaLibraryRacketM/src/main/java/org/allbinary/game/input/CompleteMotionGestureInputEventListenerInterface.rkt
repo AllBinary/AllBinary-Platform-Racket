@@ -23,9 +23,11 @@
 (define CompleteMotionGestureInputEventListenerInterface%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.input.CompleteMotionGestureInputEventListenerInterface")
     (define/public (jm_onCompleteMotionGestureInputEvent_1 _completeMotionGestureInputEvent)
       (raise (JR.newException "AbstractMethodError" "onCompleteMotionGestureInputEvent")))))
 (define (CompleteMotionGestureInputEventListenerInterface.jclassValue) CompleteMotionGestureInputEventListenerInterface%)
+(JR.registerType "CompleteMotionGestureInputEventListenerInterface" CompleteMotionGestureInputEventListenerInterface%)
 
 (define (CompleteMotionGestureInputEventListenerInterface.jinit_0 this)
   (void))

@@ -22,6 +22,7 @@
 (define BasicWeaponPartCircularPool%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.part.weapon.BasicWeaponPartCircularPool")
     (field [f_basicWeaponPart JR.null])
     (define/public (jm_init_1 _basicWeaponPartFactoryInterface)
     (let ()
@@ -33,6 +34,7 @@
         (JR.send (JR.get-field f_basicWeaponPart this) jm_init_4 _sourceLayerInterface _weaponProperties _scoreableInterface _relativeRelationship)
         (jreturn (JR.get-field f_basicWeaponPart this)))))))
 (define (BasicWeaponPartCircularPool.jclassValue) BasicWeaponPartCircularPool%)
+(JR.registerType "BasicWeaponPartCircularPool" BasicWeaponPartCircularPool%)
 
 (define BasicWeaponPartCircularPool.jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL 'jnone)
 (define (BasicWeaponPartCircularPool.jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL)
@@ -41,7 +43,7 @@
 (define (BasicWeaponPartCircularPool.jsetstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL value) (set! BasicWeaponPartCircularPool.jcell_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL value))
 
 (define (BasicWeaponPartCircularPool.jinit_0 this)
-    (JR.set-field! f_basicWeaponPart this (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
+    (set-field! f_basicWeaponPart this (BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART))
   (void))
 (define (BasicWeaponPartCircularPool.jnew_0)
   (define this (new BasicWeaponPartCircularPool% [jclass "BasicWeaponPartCircularPool"]))

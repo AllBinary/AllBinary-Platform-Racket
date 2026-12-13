@@ -22,8 +22,10 @@
 ;NoPlatform
 (define PreLogUtil%
   (class JObject%
-    (super-new)))
+    (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.logic.communication.log.PreLogUtil")))
 (define (PreLogUtil.jclassValue) PreLogUtil%)
+(JR.registerType "PreLogUtil" PreLogUtil%)
 
 (define (PreLogUtil.jinit_0 this)
     (let ()

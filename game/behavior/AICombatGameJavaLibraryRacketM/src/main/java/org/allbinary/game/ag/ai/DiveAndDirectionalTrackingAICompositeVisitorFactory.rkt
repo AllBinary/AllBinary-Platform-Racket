@@ -22,11 +22,13 @@
 (define DiveAndDirectionalTrackingAICompositeVisitorFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.DiveAndDirectionalTrackingAICompositeVisitorFactory")
     (define/public (jm_getInstance_1 _diveBombAI)
     (let ()
       (let/ec jreturn
         (jreturn (Visitor.jm_getInstance_0)))))))
 (define (DiveAndDirectionalTrackingAICompositeVisitorFactory.jclassValue) DiveAndDirectionalTrackingAICompositeVisitorFactory%)
+(JR.registerType "DiveAndDirectionalTrackingAICompositeVisitorFactory" DiveAndDirectionalTrackingAICompositeVisitorFactory%)
 
 (define (DiveAndDirectionalTrackingAICompositeVisitorFactory.jinit_0 this)
   (void))

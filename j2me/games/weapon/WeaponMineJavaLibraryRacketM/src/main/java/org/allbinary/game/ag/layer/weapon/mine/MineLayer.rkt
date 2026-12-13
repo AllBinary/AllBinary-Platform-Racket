@@ -71,7 +71,7 @@
 
 (define (MineLayer.jinit_1 this _viewPosition)
   (SimpleWeaponLayer.jinit_8 this (MineLayer.jstatic_NAME) (RemoteInfo.jstatic_REMOTE_INFO) (JR.i32 (- 1)) (JR.send (NoMovementFactory.jm_getInstance_0) jm_getMovmentInstance_0) (JR.send (JR.send (FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance_0) jm_get_1 (JR.get-field f_RESOURCE (MineWeaponResources.jm_getInstance_0))) jm_getInstance_1 0) (SimpleWeaponLayer.jm_createDestroyed_0) (Rectangle.jnew_3 (JR.get-field f_ZERO_ZERO (PointFactory.jm_getInstance_0)) 10 10) _viewPosition)
-    (JR.set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
+    (set-field! f_viewPositionEventHandler this (ViewPositionEventHandler.jm_getInstance_0))
     (let ()
       (let/ec jreturn
         (void))))

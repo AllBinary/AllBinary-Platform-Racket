@@ -23,6 +23,7 @@
 (define FullScreenUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.canvas.FullScreenUtil")
     (define/public (jm_initOnRun_2 _fullScreenInterface _commandListener)
     (let ()
       (let/ec jreturn
@@ -46,6 +47,7 @@
       (let/ec jreturn
         (jreturn (JR.send this jm_isScreenChange_1 #f)))))))
 (define (FullScreenUtil.jclassValue) FullScreenUtil%)
+(JR.registerType "FullScreenUtil" FullScreenUtil%)
 
 (define FullScreenUtil.jcell_instance 'jnone)
 (define (FullScreenUtil.jstatic_instance)

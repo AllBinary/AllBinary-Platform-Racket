@@ -23,6 +23,7 @@
 (define NumberInSameGroupSequence%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.game.ag.ai.NumberInSameGroupSequence")
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE_ZERO JR.null])
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE_ONE JR.null])
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE_TWO JR.null])
@@ -35,6 +36,7 @@
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE_NINE JR.null])
     (field [f_NUMBER_ON_SAME_TEAM_SEQUENCE JR.null])))
 (define (NumberInSameGroupSequence.jclassValue) NumberInSameGroupSequence%)
+(JR.registerType "NumberInSameGroupSequence" NumberInSameGroupSequence%)
 
 (define (NumberInSameGroupSequence.jinit_0 this)
     

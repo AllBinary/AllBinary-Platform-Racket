@@ -21,6 +21,7 @@
 (define VectorAnimationUtil%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.animation.VectorAnimationUtil")
     (define/public (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2 _vector _pointsPerFrame)
     (let ([_size JR.null][_points JR.null][_nextBasicArrayList JR.null][_framePoints JR.null][_pointIndex JR.null][_index JR.null])
       (let/ec jreturn
@@ -81,6 +82,7 @@
                 (set! _index (JR.i32 (+ _index 1))) (jloop)))))
         (jreturn _points))))))
 (define (VectorAnimationUtil.jclassValue) VectorAnimationUtil%)
+(JR.registerType "VectorAnimationUtil" VectorAnimationUtil%)
 
 (define VectorAnimationUtil.jcell_instance 'jnone)
 (define (VectorAnimationUtil.jstatic_instance)

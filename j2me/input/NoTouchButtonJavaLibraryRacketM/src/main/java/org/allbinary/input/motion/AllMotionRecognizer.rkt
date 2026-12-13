@@ -21,6 +21,7 @@
 (define AllMotionRecognizer%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.AllMotionRecognizer")
     (field [f_id 0])
     (define/public (jm_processStartMotionEvent_4 _x _y _deviceId _modifiers)
     (let ()
@@ -42,6 +43,7 @@
       (let/ec jreturn
         (jreturn (JR.get-field f_id this)))))))
 (define (AllMotionRecognizer.jclassValue) AllMotionRecognizer%)
+(JR.registerType "AllMotionRecognizer" AllMotionRecognizer%)
 
 (define AllMotionRecognizer.jcell_index 'jnone)
 (define (AllMotionRecognizer.jstatic_index)

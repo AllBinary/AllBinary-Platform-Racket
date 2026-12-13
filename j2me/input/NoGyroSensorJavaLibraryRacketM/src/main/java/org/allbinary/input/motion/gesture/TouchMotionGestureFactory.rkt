@@ -24,6 +24,7 @@
 (define TouchMotionGestureFactory%
   (class JObject%
     (super-new)
+    (define/override (jm_getClass_0) "org.allbinary.input.motion.gesture.TouchMotionGestureFactory")
     (field [f_LEFT JR.null])
     (field [f_RIGHT JR.null])
     (field [f_UP JR.null])
@@ -39,6 +40,7 @@
     (field [f_NO_MOTION JR.null])
     (field [f_LAST_MOTION JR.null])))
 (define (TouchMotionGestureFactory.jclassValue) TouchMotionGestureFactory%)
+(JR.registerType "TouchMotionGestureFactory" TouchMotionGestureFactory%)
 
 (define TouchMotionGestureFactory.jcell_instance 'jnone)
 (define (TouchMotionGestureFactory.jstatic_instance)
