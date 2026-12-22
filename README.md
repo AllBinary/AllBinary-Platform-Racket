@@ -26,3 +26,12 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/MatthiasFelleisen_Racket.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/MatthiasFelleisen_Racket.png" width="310" alt="Matthias Felleisen — Racket"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/MatthewFlatt_Racket.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/MatthewFlatt_Racket.png" width="310" alt="Matthew Flatt — Racket"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/RobbyFindler_Racket.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/RobbyFindler_Racket.png" width="310" alt="Robby Findler — Racket"></a>
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/ShriramKrishnamurthi_Racket.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/ShriramKrishnamurthi_Racket.png" width="310" alt="Shriram Krishnamurthi — Racket"></a>
+<!-- /polyglot-cards -->
